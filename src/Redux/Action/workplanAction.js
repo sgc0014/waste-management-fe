@@ -1,4 +1,4 @@
-import _, { add, isEmpty, uniq, uniqBy, differenceBy } from "lodash";
+import _, { differenceBy, uniqBy } from "lodash";
 
 import {
   ADD_NOTE_WORKPLAN_FAIL,
@@ -10,20 +10,16 @@ import {
   COMPARE_WORKPLAN_FAIL,
   COMPARE_WORKPLAN_START,
   COMPARE_WORKPLAN_SUCCESS,
+  DELETE_WORKPLAN_RULE_FAIL,
+  DELETE_WORKPLAN_RULE_START,
+  DELETE_WORKPLAN_RULE_SUCCESS,
   EXECUTE_WORKPLAN_FAIL,
   EXECUTE_WORKPLAN_START,
   EXECUTE_WORKPLAN_SUCCESS,
-  FETCH_DEFAULT_DATA_START,
-  FETCH_DRIVER_CONTAINER,
-  FETCH_DRIVER_CONTAINER_FAIL,
-  FETCH_DRIVER_CONTAINER_SUCCESS,
   FETCH_DRIVER_LIST_FAIL,
   FETCH_DRIVER_LIST_START,
   FETCH_DRIVER_LIST_SUCCESS,
   FETCH_MAP_CITY_POLYGON,
-  FETCH_MAP_DEFAULT_DATA_FAIL,
-  FETCH_MAP_DEFAULT_DATA_START,
-  FETCH_MAP_DEFAULT_DATA_SUCCESS,
   FETCH_MAP_MARKER,
   FETCH_MAP_MARKER_CLUSTER,
   FETCH_MAP_MARKER_FAIL,
@@ -44,14 +40,8 @@ import {
   FETCH_WORKPLAN_PERFORMANCE_FAIL,
   FETCH_WORKPLAN_PERFORMANCE_START,
   FETCH_WORKPLAN_PERFORMANCE_SUCCESS,
-  FETCH_WORKPLAN_RULE_FAIL,
-  FETCH_WORKPLAN_RULE_START,
-  FETCH_WORKPLAN_RULE_SUCCESS,
   FETCH_WORKPLAN_START,
   FETCH_WORKPLAN_SUCCESS,
-  FETCH_WORKPLAN_THRESHOLD_FAIL,
-  FETCH_WORKPLAN_THRESHOLD_START,
-  FETCH_WORKPLAN_THRESHOLD_SUCCESS,
   FETCH_WORKPLAN_VEHICLE_DATA_SUCCESS,
   FILTER_MAP_FAIL,
   FILTER_MAP_START,
@@ -62,7 +52,7 @@ import {
   GET_SUMMARY_WORKPLAN_FAIL,
   GET_SUMMARY_WORKPLAN_START,
   GET_SUMMARY_WORKPLAN_SUCCESS,
-  RESET_MAP_FILTER,
+  RESET_WORKPLAN,
   RESET_WORKPLAN_FILTER,
   SAVE_WORKPLAN_FAIL,
   SAVE_WORKPLAN_RULE_FAIL,
@@ -70,33 +60,20 @@ import {
   SAVE_WORKPLAN_RULE_SUCCESS,
   SAVE_WORKPLAN_START,
   SAVE_WORKPLAN_SUCCESS,
-  SAVE_WORKPLAN_THRESHOLD_FAIL,
-  SAVE_WORKPLAN_THRESHOLD_START,
-  SAVE_WORKPLAN_THRESHOLD_SUCCESS,
   SELECT_WORKPLAN,
-  SET_MAP_ALL_FILTER,
-  SET_MAP_FILTER,
   SET_WORKPLAN_ALL_FILTER,
   SET_WORKPLAN_FILTER,
   WORKPLAN_DASHBOARD_DELETE_FAIL,
   WORKPLAN_DASHBOARD_DELETE_START,
-  WORKPLAN_DASHBOARD_DELETE_SUCCESS,
-  DELETE_WORKPLAN_RULE_SUCCESS,
-  DELETE_WORKPLAN_RULE_FAIL,
-  DELETE_WORKPLAN_RULE_START,
-  DELETE_WORKPLAN_THRESHOLD_START,
-  DELETE_WORKPLAN_THRESHOLD_SUCCESS,
-  DELETE_WORKPLAN_THRESHOLD_FAIL,
-  RESET_WORKPLAN,
+  WORKPLAN_DASHBOARD_DELETE_SUCCESS
 } from "./types";
 
-import axios from "../../axiosConfig1";
-import djangoAxios from "../../axiosConfig";
-import axios3 from "../../axiosConfig3";
-import { toast } from "react-toastify";
-import moment from "moment";
-import { updateWorkplanListStart } from "./mapAction";
 import { getWorkplanType } from "@/Helper";
+import moment from "moment";
+import { toast } from "react-toastify";
+import axios from "../../axiosConfig1";
+import axios3 from "../../axiosConfig3";
+import { updateWorkplanListStart } from "./mapAction";
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -1021,15 +998,20 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
               "trigger_type": "MANUAL"
             }
             )
+            dispatch(resetWorkplan());
+
             dispatch(saveWorkplanSuccess(initializeResp, true));
 
           } catch (error) {
+            dispatch(resetWorkplan());
+
             dispatch(saveWorkplanSuccess(data, true));
 
           }
 
         }
       } catch (error) {
+        dispatch(resetWorkplan());
 
         dispatch(saveWorkplanSuccess(data, true));
       }
@@ -1905,131 +1887,9 @@ export const fetchWorkplanActualRouteFail = (value) => {
   };
 };
 
-export const fetchWorkplanThreshold = (cb) => async (dispatch, getState) => {
-  try {
-    dispatch(fetchWorkplanThresholdStart());
 
-    const authState = getState().authReducer;
-    const { data } = await axios3.get(`/workplan/threshold/`);
 
-    // dispatch(fetchWorkplanThresholdSuccess(data));
-  } catch (error) {
-    console.log("workplan save error", error);
-    dispatch(fetchWorkplanThresholdFail(error));
-  }
-};
 
-export const fetchWorkplanThresholdStart = (value) => {
-  return {
-    type: FETCH_WORKPLAN_THRESHOLD_START,
-  };
-};
-
-export const fetchWorkplanThresholdSuccess = (value) => {
-  return {
-    type: FETCH_WORKPLAN_THRESHOLD_SUCCESS,
-    payload: value,
-  };
-};
-
-export const fetchWorkplanThresholdFail = (value) => {
-  return {
-    type: FETCH_WORKPLAN_THRESHOLD_FAIL,
-    payload: value,
-  };
-};
-export const saveWorkplanThresholdSave = (cb) => async (dispatch, getState) => {
-  try {
-    dispatch(saveWorkplanThresholdStart());
-
-    const {
-      threshold: {
-        id,
-        name,
-        threshold_type,
-        min_threshold_value,
-        max_threshold_value,
-        since_last_pickup_repeat_type,
-        since_last_pickup_repeat,
-      },
-      selectedRuleList,
-    } = getState().workplanReducer;
-    const authState = getState().authReducer;
-    if (id) {
-      const { data } = await axios3.patch(`/workplan/threshold/${id}/`, {
-        name,
-        threshold_type:
-          threshold_type && !!threshold_type.length
-            ? threshold_type?.toUpperCase()
-            : "threshold",
-        min_threshold_value,
-        max_threshold_value,
-        since_last_pickup_repeat_type,
-        since_last_pickup_repeat,
-        rules:
-          selectedRuleList && !!selectedRuleList.length ? selectedRuleList : [],
-      });
-      dispatch(saveWorkplanThresholdSuccess(data));
-      if (cb) {
-        cb();
-      }
-    } else {
-      const { data } = await axios3.post(`/workplan/threshold/`, {
-        name,
-        threshold_type:
-          threshold_type && !!threshold_type.length
-            ? threshold_type?.toUpperCase()
-            : "threshold",
-        min_threshold_value,
-        max_threshold_value,
-        since_last_pickup_repeat_type,
-        since_last_pickup_repeat,
-        rules:
-          selectedRuleList && !!selectedRuleList.length ? selectedRuleList : [],
-      });
-      dispatch(saveWorkplanThresholdSuccess(data));
-      if (cb) {
-        cb();
-      }
-    }
-  } catch (error) {
-    console.log("workplan save error", error);
-    dispatch(saveWorkplanThresholdFail(error));
-  }
-};
-
-export const saveWorkplanThresholdStart = (value) => {
-  return {
-    type: SAVE_WORKPLAN_THRESHOLD_START,
-  };
-};
-
-export const saveWorkplanThresholdSuccess = (value) => {
-  return {
-    type: SAVE_WORKPLAN_THRESHOLD_SUCCESS,
-    payload: value,
-  };
-};
-
-export const saveWorkplanThresholdFail = (value) => {
-  return {
-    type: SAVE_WORKPLAN_THRESHOLD_FAIL,
-    payload: value,
-  };
-};
-
-export const fetchWorkplanRule = (cb) => async (dispatch, getState) => {
-  try {
-    dispatch(fetchWorkplanRuleStart());
-
-    const authState = getState().authReducer;
-    const { data } = await axios3.get(`workplan/rules`);
-    dispatch(fetchWorkplanRuleSuccess(data));
-  } catch (error) {
-    console.log("workplan save error", error);
-    dispatch(fetchWorkplanRuleFail(error));
-  }
-};
 
 export const filterVehicles = () => async (dispatch, getState) => {
   const siteState = getState().siteReducer;
@@ -2079,25 +1939,6 @@ export const filterVehicles = () => async (dispatch, getState) => {
     });
 };
 
-export const fetchWorkplanRuleStart = (value) => {
-  return {
-    type: FETCH_WORKPLAN_RULE_START,
-  };
-};
-
-export const fetchWorkplanRuleSuccess = (value) => {
-  return {
-    type: FETCH_WORKPLAN_RULE_SUCCESS,
-    payload: value,
-  };
-};
-
-export const fetchWorkplanRuleFail = (value) => {
-  return {
-    type: FETCH_WORKPLAN_RULE_FAIL,
-    payload: value,
-  };
-};
 
 export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
   try {
@@ -2330,108 +2171,3 @@ export const deleteWorkplanRuleFailure = (value) => {
   };
 };
 
-export const deleteWorkplanThresholdDelete =
-  (rule, cb) => async (dispatch, getState) => {
-    const { thresholdList } = getState().workplanReducer;
-    try {
-      dispatch(deleteWorkplanThresholdStart());
-      const response = await axios3.delete(`workplan/threshold/${rule?.id}/`);
-      if (response && response.status === 204) {
-        const filteredRules = thresholdList?.filter(
-          (each) => each?.id !== rule?.id
-        );
-
-        dispatch(deleteWorkplanThresholdSuccess(filteredRules));
-      }
-    } catch (error) {
-      console.log(error);
-      dispatch(deleteWorkplanThresholdFailure());
-    }
-  };
-
-export const deleteWorkplanThresholdStart = (value) => {
-  return {
-    type: DELETE_WORKPLAN_THRESHOLD_START,
-    payload: value,
-  };
-};
-export const deleteWorkplanThresholdSuccess = (value) => {
-  return {
-    type: DELETE_WORKPLAN_THRESHOLD_SUCCESS,
-    payload: value,
-  };
-};
-
-export const deleteWorkplanThresholdFailure = (value) => {
-  return {
-    type: DELETE_WORKPLAN_THRESHOLD_FAIL,
-    payload: value,
-  };
-};
-
-/// saveworkplansave payload for ref
-/* 
-
-
-
-
-    {
-          customer_id: authState?.userDetails?.customer_id,
-          contract_id: authState?.userDetails?.contract_id,
-          name: workplanState?.workplanName,
-          city: finalCityIds,
-          zone: finalZoneIds,
-          location: finalLocationIds,
-
-          // "dumping_city": [502],
-          work_plan_threshold: workplanState?.selectedThresholdList,
-          // "managed_route": [1],
-          driver: workplanState?.selectedDriver,
-          selectedVehicle: workplanState?.selectedVechile,
-          day_week_month: [workplanState?.repeat], // WEEK/ MONTH
-          week_days: workplanState?.day_week_month,
-          period: workplanState?.period,
-          schedule_time:
-            workplanState?.start_date +
-            " " +
-            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-          min_collected_container:
-            workplanState?.target?.collectedContainerNumber[0],
-          max_collected_container:
-            workplanState?.target?.collectedContainerNumber[1],
-          min_collected_container_percentage:
-            workplanState?.target?.collectedContainerPercentage[0],
-          max_collected_container_percentage:
-            workplanState?.target?.collectedContainerPercentage[1],
-          min_collected_container_weight:
-            workplanState?.target?.collectedWeight[0],
-          max_collected_container_weight:
-            workplanState?.target?.collectedWeight[1],
-          min_working_hour: workplanState?.target?.workingHours[0],
-          max_working_hour: workplanState?.target?.workingHours[1],
-          fastest_route: workplanState?.bestRoute, //false
-          limitation: {
-            // if selected
-            min_time: `${[workplanState?.limitation?.time[0]]}:00`,
-            max_time: `${[
-              workplanState?.limitation?.time[1] === 24
-                ? 23
-                : workplanState?.limitation?.time[1],
-            ]}:00`,
-            min_truck_weight: workplanState?.limitation?.weight[0],
-            max_truck_weight: workplanState?.limitation?.weight[1],
-          },
-          priority: {
-            // if selected
-            full_priority: findPriority("FULL"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-            must_priority: findPriority("MUST"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-            offline_priority: findPriority("OFFLINE"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-            last_priority: findPriority("LAST"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY',
-            min_container_fullness: 20,
-            max_container_fullness: 50,
-            min_container_weight: 20,
-            max_container_weight: 30,
-            weight_unit: "kg",
-          },
-        }
-*/

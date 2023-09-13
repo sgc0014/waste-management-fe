@@ -1,41 +1,27 @@
 import {
-  ClickAwayListener,
+  Box,
   Divider,
-  IconButton,
   Typography as MuiTypography,
   Typography,
-  styled,
-  Box,
+  styled
 } from "@mui/material";
-import Popper from "@mui/material/Popper";
-import Fade from "@mui/material/Fade";
-import ResetButton from "../../../../ResetButton";
-import { Add, Remove } from "@mui/icons-material";
-import dotsSvg from "../../../../../../../../../assets/images/dots-vertical.svg";
 import React, { useEffect } from "react";
-import refreshSvg from "../../../../../../../../../assets/images/refresh.svg";
-import pencilSvg from "../../../../../../../../../assets/images/pencil-outline.svg";
-import deleteSvg from "../../../../../../../../../assets/images/delete-outline.svg";
-import eyeOutlineSvg from "../../../../../../../../../assets/images/eye-outline.svg";
 
-import whiteDustbinsSvg from "../../../../../../../../../assets/images/white-dustbins.svg";
-import whiteClipboardSvg from "../../../../../../../../../assets/images/white-clipboard.svg";
-import whitePencilSvg from "../../../../../../../../../assets/images/white-pencil.svg";
+import {
+  getAllContainersCount
+} from "@/API/Container/Container";
+import {
+  setWorkplanAllFilter
+} from "@/Redux/Action/workplanAction";
+import { useDispatch, useSelector } from "react-redux";
+import greenClipboardSvg from "../../../../../../../../../assets/images/green-clipboard.svg";
+import greenDustbinSvg from "../../../../../../../../../assets/images/green-dustbin.svg";
+import greenEditSvg from "../../../../../../../../../assets/images/green-edit.svg";
 import greenEyeSvg from "../../../../../../../../../assets/images/green-eye.svg";
 import whiteEyeSvg from "../../../../../../../../../assets/images/light-eye.svg";
-import greenDustbinSvg from "../../../../../../../../../assets/images/green-dustbin.svg";
-import greenClipboardSvg from "../../../../../../../../../assets/images/green-clipboard.svg";
-import greenEditSvg from "../../../../../../../../../assets/images/green-edit.svg";
-import { BackButton } from "@/Components/Buttons";
-import { useDispatch, useSelector } from "react-redux";
-import {
-  deleteWorkplanThresholdDelete,
-  setWorkplanAllFilter,
-} from "@/Redux/Action/workplanAction";
-import {
-  getAllContainers,
-  getAllContainersCount,
-} from "@/API/Container/Container";
+import whiteClipboardSvg from "../../../../../../../../../assets/images/white-clipboard.svg";
+import whiteDustbinsSvg from "../../../../../../../../../assets/images/white-dustbins.svg";
+import whitePencilSvg from "../../../../../../../../../assets/images/white-pencil.svg";
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
