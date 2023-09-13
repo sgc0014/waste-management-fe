@@ -34,7 +34,6 @@ import { BackButton } from "@/Components/Buttons";
 import { useDispatch, useSelector } from "react-redux";
 import {
   deleteWorkplanRuleDelete,
-  deleteWorkplanThresholdDelete,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import { translate } from "@/helpers/common";

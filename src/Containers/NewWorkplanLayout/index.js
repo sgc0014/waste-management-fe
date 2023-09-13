@@ -17,8 +17,6 @@ import { ToastContainer } from "react-toastify";
 import {
   fetchDriverList,
   fetchWorkplan,
-  fetchWorkplanRule,
-  fetchWorkplanThreshold,
   setWorkplanAllFilter,
 } from "../../Redux/Action/workplanAction";
 
@@ -180,7 +178,6 @@ const LayoutContainer = ({ children }) => {
     dispatch(fetchWorkplan());
     dispatch(fetchDriverList());
     // dispatch(fetchWorkplanRule());
-    dispatch(fetchWorkplanThreshold());
   }, []);
 
   useEffect(() => {
