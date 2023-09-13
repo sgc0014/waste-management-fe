@@ -33,9 +33,12 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     containerOptions,
     containergroupResponse,
   } = useSelector((state) => state.workplanReducer);
-  const { allRegion } = useSelector((state) => state.regionReducer);
-  const { allSite } = useSelector((state) => state.siteReducer);
+
   const { allContainers } = useSelector((state) => state.containerReducer);
+  const { allSite } = useSelector((state) => state.siteReducer);
+  const { allRegion } = useSelector((state) => state.regionReducer);
+  const { allCity } = useSelector((state) => state.cityReducer);
+  const { AllCustomer } = useSelector((state) => state.userReducer);
 
   const { containers, containerSiteOptions } = useSelector(
     (state) => state.filterReducer
@@ -51,9 +54,6 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   } = newRule;
   console.log("rrrr", ruleList);
 
-  useEffect(() => {
-    dispatch(getRegionList(1, 99999));
-  }, []);
 
   const handleAddVechile = (vechile, type) => {
     console.log("ttype", type, vechile, containerOptions);
@@ -475,6 +475,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             activeTab={"containerRegion"}
             handleSelectAll={() => handleSelectAll("containerRegion")}
           />
+          {console.log('allSite?.results', allSite?.results)}
           <CollapseList
             selectedData={container_sites}
             handleAddData={(label, data) =>
