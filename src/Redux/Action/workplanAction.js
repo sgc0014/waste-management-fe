@@ -998,12 +998,12 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
               "trigger_type": "MANUAL"
             }
             )
-            dispatch(resetWorkplan());
+            // dispatch(resetWorkplan());
 
             dispatch(saveWorkplanSuccess(initializeResp, true));
 
           } catch (error) {
-            dispatch(resetWorkplan());
+            // dispatch(resetWorkplan());
 
             dispatch(saveWorkplanSuccess(data, true));
 
@@ -1011,7 +1011,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
         }
       } catch (error) {
-        dispatch(resetWorkplan());
+        // dispatch(resetWorkplan());
 
         dispatch(saveWorkplanSuccess(data, true));
       }

@@ -102,6 +102,8 @@ const initialState = {
   dumpingStationsData: [],
   selectedContainers: [],
   selectedCity: [],
+  selectedRegion: [],
+  selectedSite: [],
   selectedZone: [],
   selectedVechile: [],
   selectedLocation: [],
@@ -343,6 +345,8 @@ const workplanReducer = (state = initialState, action) => {
         previewMode: initialState?.previewMode,
         workplanName: initialState?.workplanName,
         selectedCity: initialState?.selectedCity,
+        selectedRuleList: initialState.selectedRuleList,
+        allSelectedRuleList: initialState.allSelectedRuleList,
 
         thresholdList: initialState?.thresholdList,
         selectedZone: initialState?.selectedZone,
