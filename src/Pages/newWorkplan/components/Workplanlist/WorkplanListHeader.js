@@ -88,7 +88,7 @@ function WorkpanListHeader({
   const {
     searchWord,
     searchCity,
-    searchSite,
+    searchSite, searchZone,
     searchRegion,
     searchStatus,
     searchCustomer,
@@ -102,6 +102,7 @@ function WorkpanListHeader({
   const { allRegion } = useSelector((state) => state.regionReducer);
   const { allCity } = useSelector((state) => state.cityReducer);
   const { AllCustomer } = useSelector((state) => state.userReducer);
+  const { allZone } = useSelector((state) => state.zoneReducer);
 
 
 
@@ -175,6 +176,7 @@ function WorkpanListHeader({
   };
 
   const handleApply = () => {
+    setFilterAnchor(null);
     dispatch(fetchWorkplan());
   };
 
@@ -361,6 +363,27 @@ function WorkpanListHeader({
                     dispatch(
                       setWorkplanAllFilter({
                         searchCity: data,
+                      })
+                    );
+                  }}
+                  mode="light"
+                />
+                <CustomMultiSelect
+                  options={allZone.results}
+                  displayValue="name"
+                  placeholder={translate("Zones")}
+                  selectedValues={searchZone}
+                  onSelect={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchZone: data,
+                      })
+                    );
+                  }}
+                  onRemove={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchZone: data,
                       })
                     );
                   }}
