@@ -26,6 +26,11 @@ import { fetchGroupData } from "../../Redux/Action/workplanAction";
 import Loader from "../LayoutContainer/loader";
 import styles from "./layout.module.css";
 import { setExpandStatus } from "@/Redux/Action/newWorkplanAction";
+import { getSiteList } from "@/Redux/Action/siteAction";
+import { getRegionList } from "@/Redux/Action/regionAction";
+import { getAllCities } from "@/Redux/Action/cityAction";
+import { getZoneList } from "@/Redux/Action/zoneAction";
+import { getAllCustomers } from "@/Redux/Action/userAction";
 
 const drawerWidth = 100;
 
@@ -222,6 +227,14 @@ const LayoutContainer = ({ children }) => {
       setVisited([]);
     }
   }, [activeTab]);
+
+  useEffect(() => {
+    dispatch(getSiteList());
+    dispatch(getRegionList());
+    dispatch(getAllCities());
+    dispatch(getZoneList());
+    dispatch(getAllCustomers())
+  }, []);
 
   console.log("eee", visited);
   return (

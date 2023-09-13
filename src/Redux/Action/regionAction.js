@@ -55,13 +55,18 @@ export const getAllRegionTypes = (allZoneTypes) => {
 
 // Get zones
 export const getRegionList =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "", filterData) =>
     (dispatch) => {
+      console.log("filterData", filterData)
+
       const pageNo = (page - 1) * page_size;
       let baseurl =
         `/region/allRegions/?` +
-        queryString +
         (searchString ? `&q=${searchString}` : ``) +
+        (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `&site_id=${filterData?.siteIds}` : ``) +
+        (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
+        (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
+        (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
         (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
       axios.get(baseurl).then((response) => dispatch(getAllRegion(response.data)));
     };

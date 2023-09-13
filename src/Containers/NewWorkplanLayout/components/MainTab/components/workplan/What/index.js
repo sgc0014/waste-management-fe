@@ -61,11 +61,7 @@ function What({
   const dispatch = useDispatch();
 
   const {
-    type,
-    showWorkplanRoute,
-    selectedWorkplan,
     thresholdTab: value,
-    previewMode,
   } = useSelector((state) => state.workplanReducer);
   const anchorRef = React.useRef(null);
 
@@ -81,43 +77,9 @@ function What({
     );
   };
 
-  const handleShow = () => {
-    if (selectedWorkplan) {
-      dispatch(
-        setWorkplanAllFilter({
-          showWorkplanRoute: true,
-          previewWorkplan: false,
-        })
-      );
-    } else {
-      // dispatch(setWorkplanAllFilter({
-      //   showWorkplanRoute: false,
-      //   previewWorkplan: true
-      // }))
-    }
-    setActiveTab(null);
-    toggleExpand();
-  };
-  const handleHide = () => {
-    dispatch(
-      setWorkplanAllFilter({
-        showWorkplanRoute: false,
-        selectedWorkplan: null,
-        previewWorkplan: false,
-      })
-    );
-    dispatch(
-      setAllFilter({
-        resetMap: true,
-      })
-    );
-    handleReset();
-    // toggleExpand()
-    setActiveTab(null);
-  };
-  const { selectedCity, selectedZone, selectedLocation } = useSelector(
-    (state) => state.workplanReducer
-  );
+
+
+
   return (
     <div ref={anchorRef}>
       <Box>

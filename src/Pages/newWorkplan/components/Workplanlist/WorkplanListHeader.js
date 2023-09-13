@@ -72,19 +72,8 @@ const StyledFormControlLabel = styled((props) => {
 }));
 
 function WorkpanListHeader({
-  selectedCity,
-  search,
-  setSearch,
-  setSelectedCity,
-  cityData,
-  selectedStatus,
-  setSelectedStatus,
+
 }) {
-  const {
-    selectedVechile,
-    vechiles,
-    selectedDate: { dateFrom },
-  } = useSelector((state) => state.mapReducer);
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [filterAnchor, setFilterAnchor] = React.useState(null);
   const filterOpen = Boolean(filterAnchor);
@@ -95,22 +84,25 @@ function WorkpanListHeader({
     setFilterAnchor(null);
   };
   const dispatch = useDispatch();
-  const {
-    compareWorkplan: { compareWorkplanList, totalCount },
-  } = useSelector((state) => state.workplanReducer);
+
   const {
     searchWord,
     searchCity,
+    searchSite,
+    searchRegion,
     searchStatus,
     searchCustomer,
-    page,
-    searchDateFrom,
-    searchDateTo,
-    searchWorkplanList,
+
     searchExecutedDate,
     workplanType,
     searchPeriod,
   } = useSelector((state) => state.workplanReducer);
+
+  const { allSite } = useSelector((state) => state.siteReducer);
+  const { allRegion } = useSelector((state) => state.regionReducer);
+  const { allCity } = useSelector((state) => state.cityReducer);
+  const { AllCustomer } = useSelector((state) => state.userReducer);
+
 
 
 
@@ -203,7 +195,6 @@ function WorkpanListHeader({
     debouncedFunction();
   };
 
-  const { AllCustomer } = useSelector((state) => state.userReducer);
 
   return (
     <Box p={"30px 10px 0px 10px"}>
@@ -355,7 +346,7 @@ function WorkpanListHeader({
                 />
 
                 <CustomMultiSelect
-                  options={cityData}
+                  options={allCity.results}
                   displayValue="name"
                   placeholder={translate("City/Area")}
                   selectedValues={searchCity}
@@ -370,6 +361,48 @@ function WorkpanListHeader({
                     dispatch(
                       setWorkplanAllFilter({
                         searchCity: data,
+                      })
+                    );
+                  }}
+                  mode="light"
+                />
+                <CustomMultiSelect
+                  options={allRegion.results}
+                  displayValue="name"
+                  placeholder={translate("Region")}
+                  selectedValues={searchRegion}
+                  onSelect={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchRegion: data,
+                      })
+                    );
+                  }}
+                  onRemove={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchRegion: data,
+                      })
+                    );
+                  }}
+                  mode="light"
+                />
+                <CustomMultiSelect
+                  options={allSite.results}
+                  displayValue="name"
+                  placeholder={translate("Site")}
+                  selectedValues={searchSite}
+                  onSelect={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchSite: data,
+                      })
+                    );
+                  }}
+                  onRemove={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchSite: data,
                       })
                     );
                   }}

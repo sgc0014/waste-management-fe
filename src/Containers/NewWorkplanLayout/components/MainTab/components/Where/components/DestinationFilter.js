@@ -1,62 +1,34 @@
-import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import {
-  default as Close,
-  default as CloseIcon,
-} from "@mui/icons-material/Close";
-import DirectionsCarFilledIcon from "@mui/icons-material/DirectionsCarFilled";
-import FlagOutlinedIcon from "@mui/icons-material/FlagOutlined";
-import DoneIcon from "@mui/icons-material/Done";
-import FmdGoodIcon from "@mui/icons-material/FmdGood";
-import SearchIcon from "@mui/icons-material/Search";
-import { Tooltip, useMediaQuery, useTheme } from "@mui/material";
-import {
-  Button,
-  Grid,
-  IconButton,
-  InputAdornment,
-  Typography as MuiTypography,
-  TextField,
-  styled,
-  FormControl,
-  Select,
-  OutlinedInput,
-  Checkbox,
-  ListItemText,
-  MenuItem,
-} from "@mui/material";
-import { Box } from "@mui/system";
-import { isEmpty } from "lodash";
-import moment from "moment";
-import React, { Fragment, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useLocation } from "react-router-dom";
-import {
-  favoriteDashboard,
-  favoriteDashboardDelete,
-  onSelectFavorite,
-  resetFilterAndFilter,
-  setFilterTabValue,
-} from "../../../../../../../Redux/Action/filterAction";
-import darkBar from "../../../../../../../assets/images/darkBar.svg";
-import darkCharger from "../../../../../../../assets/images/darkCharger.svg";
-import successCharger from "../../../../../../../assets/images/successCharger.svg";
-import sucessBar from "../../../../../../../assets/images/sucessBar.svg";
-import { translate } from "../../../../../../../helpers/common";
-import { AccessTime } from "@mui/icons-material";
-import { toast } from "react-toastify";
+import { getAllContainers } from "@/API/Container/Container";
 import { ContainedButton } from "@/Components/Buttons";
+import { getRegionList } from "@/Redux/Action/regionAction";
+import { getSiteList } from "@/Redux/Action/siteAction";
+import { GET_ALL_CONTAINER_SUCCESS } from "@/Redux/Action/types";
 import {
   filterVehicles,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
-import { getSiteList } from "@/Redux/Action/siteAction";
-import { getRegionList } from "@/Redux/Action/regionAction";
-import { getAllContainers } from "@/API/Container/Container";
-import { GET_ALL_CONTAINER_SUCCESS } from "@/Redux/Action/types";
-import { getAllCities } from "@/Redux/Action/cityAction";
-import { getZoneList } from "@/Redux/Action/zoneAction";
+import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import {
+  default as CloseIcon
+} from "@mui/icons-material/Close";
+import DoneIcon from "@mui/icons-material/Done";
+import FlagOutlinedIcon from "@mui/icons-material/FlagOutlined";
+import FmdGoodIcon from "@mui/icons-material/FmdGood";
+import SearchIcon from "@mui/icons-material/Search";
+import {
+  Button, Checkbox, Grid,
+  IconButton,
+  InputAdornment,
+  Typography as MuiTypography,
+  TextField, Tooltip, styled, useMediaQuery, useTheme
+} from "@mui/material";
+import { Box } from "@mui/system";
+import { isEmpty } from "lodash";
+import { Fragment, useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
+import { translate } from "../../../../../../../helpers/common";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -215,12 +187,7 @@ function DestinationFilter({
     }
   }, [favoriteList]);
   console.log("has", hasChange());
-  useEffect(() => {
-    dispatch(getSiteList());
-    dispatch(getRegionList());
-    dispatch(getAllCities());
-    dispatch(getZoneList());
-  }, []);
+
 
   const handleClickNext = () => {
     console.log(
@@ -240,6 +207,22 @@ function DestinationFilter({
       })
     );
     dispatch(filterVehicles());
+    const filterData = {
+      zone: allZone?.results
+        ?.filter((el) => selectedZone?.includes(el?.name))
+        ?.map((el) => el?.id),
+      siteIds: allSite?.results
+        ?.filter((el) => stateSelectedSite?.includes(el?.name))
+        ?.map((el) => el?.id),
+      city: allCity?.results
+        ?.filter((el) => selectedCity?.includes(el?.name))
+        ?.map((el) => el?.id),
+      region: allRegion?.results
+        ?.filter((el) => stateSelectedRegion?.includes(el?.name))
+        ?.map((el) => el?.id)
+    }
+    dispatch(getSiteList(1, 999999999, null, null, filterData));
+    dispatch(getRegionList(1, 999999999, null, null, filterData));
     getAllContainers(
       1,
       99999999999,
