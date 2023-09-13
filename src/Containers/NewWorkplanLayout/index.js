@@ -86,6 +86,8 @@ const LayoutContainer = ({ children }) => {
     name,
     selectedCity,
     selectedZone,
+    selectedSite,
+    selectedRegion,
     selectedLocation,
     start_date,
     repeat,
@@ -117,6 +119,22 @@ const LayoutContainer = ({ children }) => {
     name: "Vehicle",
     value: "plate",
   });
+
+  useEffect(() => {
+    setSelectedCity(selectedCity)
+  }, [selectedCity])
+
+  useEffect(() => {
+    setSelectedZone(selectedZone)
+  }, [selectedZone])
+
+  useEffect(() => {
+    setSelectedSite(selectedSite)
+  }, [selectedSite])
+
+  useEffect(() => {
+    setSelectedRegion(selectedRegion)
+  }, [selectedRegion])
 
   const [stateSelectedDate, setStateSelectedDate] = useState({
     name: "2023",
