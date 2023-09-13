@@ -544,14 +544,14 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
-    selectedZone: !!selectedZone.length ? selectedZone.join(':') : 'all',
-    selectedCity: !!selectedCity.length ? selectedCity.join(':') : 'all',
+    selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
+    selectedCity: !!selectedCity.length ? selectedCity.join(':') : undefined,
     selectSerial: !!selectSerial.length ? selectSerial.join(':') : undefined,
     selectedSite: !!selectedSite.length ? selectedSite.join(':') : undefined,
     selectedRegion: !!selectedRegion.length ? selectedRegion.join(':') : undefined,
     selectedVechile: !!selectedVechile.length
       ? selectedVechile.join(':')
-      : 'all',
+      : undefined,
     selectBinPositionOptions: !!selectBinPositionOptions.length
       ? selectBinPositionOptions.join(':')
       : undefined,
@@ -616,7 +616,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   console.log('selectSerial===>', selectSerial);
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
-    : `'all'`;
+    : undefined;
   const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
     : !!serialsList.length
@@ -624,7 +624,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
       : undefined;
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-    : `'all'`;
+    : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -662,11 +662,11 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     // zone_list: finalZone ? "'" + finalZone + "'" : "all",
-    city_list: finalCity ? "'" + finalCity + "'" : `'all'`,
+    city_list: finalCity ? "'" + finalCity + "'" : undefined,
     site: finalSite ? "'" + finalSite + "'" : undefined,
     region: finalRegion ? "'" + finalRegion + "'" : undefined,
     serial: finalSerial ? "'" + finalSerial + "'" : undefined,
-    plate_id_list: finalVechile ? "'" + finalVechile + "'" : `'all'`,
+    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
     blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
