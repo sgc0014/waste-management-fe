@@ -1021,15 +1021,20 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
               "trigger_type": "MANUAL"
             }
             )
+            dispatch(resetWorkplan());
+
             dispatch(saveWorkplanSuccess(initializeResp, true));
 
           } catch (error) {
+            dispatch(resetWorkplan());
+
             dispatch(saveWorkplanSuccess(data, true));
 
           }
 
         }
       } catch (error) {
+        dispatch(resetWorkplan());
 
         dispatch(saveWorkplanSuccess(data, true));
       }
