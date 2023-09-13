@@ -574,7 +574,9 @@ const ThresholdAdd = ({
 
         <Divider />
         {console.log("rulelist", ruleList, selectedRuleList)}
-        <Box mt={"21px"}>
+        <Box mt={"21px"}
+          pb={'36px'}
+        >
           <Box>
 
             {ruleList
@@ -606,6 +608,7 @@ const ThresholdAdd = ({
             border={"1px solid #DDDDDD"}
             borderRadius={"40px"}
             onClick={handleClick}
+
           >
             <Typography sx={{ whiteSpace: "noWrap" }}>
               {translate("+ Add Waste Category")}
@@ -744,8 +747,10 @@ const ThresholdAdd = ({
         justifyContent={"space-between"}
         margin={"1rem 0"}
         bgColor={'#fff'}
+        style={{ background: '#fff' }}
+
         position={"absolute"}
-        bottom={"0"}
+        bottom={"-9px"}
         width={"96%"}
       >
         <BackButton
