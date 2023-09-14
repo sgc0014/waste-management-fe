@@ -1486,7 +1486,7 @@ export const filterStart = () => async (dispatch, getState) => {
 
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined,
-            performance_type: 'sensor_or_work_plan_driver_id',
+            performance_type: 'sensor_or_work_plan_driver_name',
             group_by: containerQuery.group_by.toLowerCase(),
 
 
@@ -1498,7 +1498,6 @@ export const filterStart = () => async (dispatch, getState) => {
 
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined,
-            performance_type: 'sensor_or_work_plan_driver_id',
             group_by: containerQuery.group_by.toLowerCase(),
 
 

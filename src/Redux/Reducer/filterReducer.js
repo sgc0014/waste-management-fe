@@ -660,8 +660,7 @@ const filterReducer = (state = initialState, action) => {
     case FETCH_DEFAULT_DATA_START:
       return {
         ...state,
-        defaultLoading: true,
-        loading: true
+
 
       };
     case FETCH_VSS_DATA_START:
