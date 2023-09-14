@@ -619,9 +619,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     : undefined;
   const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
-    : !!serialsList.length
-      ? serialsList.reduce((f, s) => `${f}','${s}`)
-      : undefined;
+    : undefined;
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -658,14 +656,13 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const finalRegion = (!!selectedRegion.length)
     ? selectedRegion.reduce((f, s) => `${f}','${s}`)
     : undefined;
-
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     // zone_list: finalZone ? "'" + finalZone + "'" : "all",
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
     site: finalSite ? "'" + finalSite + "'" : undefined,
     region: finalRegion ? "'" + finalRegion + "'" : undefined,
-    serial: finalSerial ? "'" + finalSerial + "'" : undefined,
+    serial: finalSerial && dashboardType === 'input3' ? "'" + finalSerial + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
