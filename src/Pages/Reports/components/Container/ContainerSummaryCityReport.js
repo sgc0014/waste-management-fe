@@ -95,15 +95,15 @@ function SummaryCityReport({
 
 
     },
-    {
-      id: 'CODE_ID',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CODE_ID'),
-      visible: true,
-      sortKey: 'CODE_ID'
-    },
+    // {
+    //   id: 'CODE_ID',
+    //   numeric: false,
+    //   disablePadding: false,
+    //   sortable: true,
+    //   label: translate('CODE_ID'),
+    //   visible: true,
+    //   sortKey: 'CODE_ID'
+    // },
     {
       id: 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE',
       numeric: false,
