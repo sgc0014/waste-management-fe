@@ -1085,6 +1085,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     }
   } catch (error) {
     console.log("workplan save error", error);
+    if (error && error?.response && error?.response?.status === 403) {
+      toast.error('You do not have permission to perform this action.')
+    }
     dispatch(saveWorkplanFail(error));
   }
 };
