@@ -162,7 +162,7 @@ const CustomMarker = (props) => {
                     fontSize={"medium"}
                     fontWeight={"400"}
                   >
-                    {data?.IMEI}
+                    {data?.CONTAINER_NAME}
                   </Typography>
                 </Typography>
               </Box>
@@ -171,6 +171,16 @@ const CustomMarker = (props) => {
                   {data?.address}
                 </StyledTypo2>
                 <Box textAlign={"left"}>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Container ID:{" "}
+                    <StyledTypo2
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
+                    >
+                      {data?.CONTAINER_ID}
+                    </StyledTypo2>
+                  </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
                     Type:{" "}
                     <StyledTypo2
