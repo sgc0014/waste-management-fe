@@ -1199,7 +1199,7 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
       params: {
         page_size: 10 ?? 0,
         page: page * 10 ?? 0,
-        city: finalCity,
+        cities: finalCity,
         sites: finalSite,
         regions: finalRegion,
         zones: finalZone,
