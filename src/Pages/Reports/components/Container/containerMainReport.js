@@ -96,17 +96,17 @@ function MainReport({
 
 
     },
-    {
-      id: 'CODE_ID',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CODE_ID'),
-      visible: true,
-      sortKey: 'CODE_ID'
+    // {
+    //   id: 'CODE_ID',
+    //   numeric: false,
+    //   disablePadding: false,
+    //   sortable: true,
+    //   label: translate('CODE_ID'),
+    //   visible: true,
+    //   sortKey: 'CODE_ID'
 
 
-    },
+    // },
 
 
     {
@@ -153,7 +153,7 @@ function MainReport({
 
 
     },
-    
+
 
   ]
   )

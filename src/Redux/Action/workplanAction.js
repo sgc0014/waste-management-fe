@@ -1085,6 +1085,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     }
   } catch (error) {
     console.log("workplan save error", error);
+    if (error && error?.response && error?.response?.status === 403) {
+      toast.error('You do not have permission to perform this action.')
+    }
     dispatch(saveWorkplanFail(error));
   }
 };
@@ -1196,7 +1199,7 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
       params: {
         page_size: 10 ?? 0,
         page: page * 10 ?? 0,
-        city: finalCity,
+        cities: finalCity,
         sites: finalSite,
         regions: finalRegion,
         zones: finalZone,

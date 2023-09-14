@@ -1007,10 +1007,13 @@ const ContainerList = () => {
                                       <td>{item?.customer ? item?.customer?.map(el => el?.customer_name).join(', ') : '-'}</td>
                                     ) : el?.id === "UPDATED_AT" ? (
                                       <td>
-                                        {moment
-                                          .utc(item?.UPDATED_AT)
-                                          .tz("Israel")
-                                          .format("LT ddd, MMM DD") ?? "-"}
+                                        <p style={{ minWidth: '72px' }}>
+                                          {moment
+                                            .utc(item?.UPDATED_AT)
+                                            .tz("Israel")
+                                            .format("LT ddd, MMM DD") ?? "-"}
+                                        </p>
+
                                       </td>
                                     ) : el?.id === "status" ? (
                                       <td>
