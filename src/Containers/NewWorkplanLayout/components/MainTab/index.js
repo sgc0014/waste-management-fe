@@ -12,6 +12,7 @@ import {
 import Filter from "./components/workplan";
 import Compare from "./components/compare";
 import { translate } from "@/helpers/common";
+import { CheckIsItAccessible } from "@/Helper";
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "isFavorite",
@@ -123,10 +124,16 @@ function MainTab({
         <Tabs
           value={tabValue}
           onChange={(e, value) => {
-            setTabValue(value);
+            if (CheckIsItAccessible("add", "workplan")) {
+              setTabValue(value);
 
-            setExpand(true);
-            setActiveTab("where");
+              setExpand(true);
+              setActiveTab("where");
+            } else {
+              toast.error('You do not have permission to create the workplan')
+
+            }
+
           }}
           textColor="inherit"
           indicatorColor="inherit"
@@ -139,7 +146,7 @@ function MainTab({
               ) : (
                 <Typography sx={{ fontWeight: "400" }} fontSize={"16px"}>
                   {" "}
-                 {translate("CREATE WORKPLAN")} 
+                  {translate("CREATE WORKPLAN")}
                 </Typography>
               )
             }

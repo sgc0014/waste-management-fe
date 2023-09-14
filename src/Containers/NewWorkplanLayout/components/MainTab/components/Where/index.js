@@ -2,11 +2,12 @@ import { Typography as MuiTypography, Paper, styled } from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
 import React from "react";
-import { inWords } from "../../../../../../Helper";
+import { CheckIsItAccessible, inWords } from "../../../../../../Helper";
 import { translate } from "../../../../../../helpers/common";
 import styles from "../../../../layout.module.css";
 import Wrapper from "../Wrapper";
 import DestinationFilter from "./components/DestinationFilter";
+import { toast } from "react-toastify";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -91,10 +92,17 @@ function Where({
         {!expand ? (
           <Box
             onClick={() => {
-              toggleExpand();
-              setTimeout(() => {
-                setActiveTab("where");
-              }, 200);
+              if (CheckIsItAccessible("add", "workplan")) {
+                toggleExpand();
+                setTimeout(() => {
+                  setActiveTab("where");
+                }, 200);
+              } else {
+                toast.error('You do not have permission to create the workplan')
+
+              }
+
+
             }}
             position={"relative"}
             sx={{}}
