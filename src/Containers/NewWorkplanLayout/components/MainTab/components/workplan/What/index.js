@@ -19,6 +19,8 @@ import Target from "./components/Target";
 import ThresholdComponent from "./components/Threshold";
 import Logic from "./components/Logic";
 import WasteCategory from "./components/WasteCategory";
+import { CheckIsItAccessible } from "@/Helper";
+import { toast } from "react-toastify";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -86,12 +88,19 @@ function What({
         {!expand ? (
           <Box
             onClick={() => {
-              toggleExpand();
-              setTimeout(() => {
-                visited && visited?.length > 0 && visited.includes("what")
-                  ? setActiveTab("what")
-                  : setActiveTab("where");
-              }, 200);
+              if (CheckIsItAccessible("add", "workplan")) {
+                toggleExpand();
+                setTimeout(() => {
+                  visited && visited?.length > 0 && visited.includes("what")
+                    ? setActiveTab("what")
+                    : setActiveTab("where");
+                }, 200);
+              } else {
+                toast.error('You do not have permission to create the workplan')
+
+              }
+
+
             }}
             position={"relative"}
             sx={{}}

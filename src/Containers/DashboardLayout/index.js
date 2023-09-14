@@ -178,7 +178,7 @@ const LayoutContainer = ({ children }) => {
         selectPickup: stateSelectedPickup,
         selectedContainerGroup: stateContainerGroup,
         selectedVehicleGroup: stateVehicleGroup,
-        
+
       })
     );
 
@@ -200,7 +200,7 @@ const LayoutContainer = ({ children }) => {
 
   return (
     <Box>
-      {(mapLoading || loading || favoriteLoading || defaultLoading) && <Loader />}
+      {(mapLoading || loading || defaultLoading) && <Loader />}
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
