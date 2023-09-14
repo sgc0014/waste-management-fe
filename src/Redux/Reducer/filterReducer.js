@@ -507,7 +507,8 @@ const initialState = {
   selectedContainerGroup: [],
   selectedVehicleGroup: [],
   favoriteList: [],
-  defaultLoading: true
+  defaultLoading: true,
+  totalContainersCount: 0
 
 
 };
