@@ -350,7 +350,9 @@ function WorkpanListHeader({
                       })
                     );
                   }}
-                  mode="light"
+
+                  onIt={true}
+
                 />
 
                 <CustomMultiSelect
@@ -372,7 +374,9 @@ function WorkpanListHeader({
                       })
                     );
                   }}
-                  mode="light"
+
+                  onIt={true}
+
                 />
                 <CustomMultiSelect
                   options={allZone.results}
@@ -393,7 +397,9 @@ function WorkpanListHeader({
                       })
                     );
                   }}
-                  mode="light"
+
+                  onIt={true}
+
                 />
                 <CustomMultiSelect
                   options={allRegion.results}
@@ -414,7 +420,9 @@ function WorkpanListHeader({
                       })
                     );
                   }}
-                  mode="light"
+
+                  onIt={true}
+
                 />
                 <CustomMultiSelect
                   options={allSite.results}
@@ -435,7 +443,9 @@ function WorkpanListHeader({
                       })
                     );
                   }}
-                  mode="light"
+
+                  onIt={true}
+
                 />
                 <CustomMultiSelect
                   options={workplanType}
@@ -456,7 +466,9 @@ function WorkpanListHeader({
                       })
                     );
                   }}
-                  mode="light"
+
+                  onIt={true}
+
                 />
                 <Box>
                   <Box>

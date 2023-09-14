@@ -7,7 +7,7 @@ import { translate } from "../../helpers/common";
 import checkMarkSvg from "../../assets/images/checkmark.svg";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
-import { Box } from "@mui/material";
+import { Box, Tooltip } from "@mui/material";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -117,140 +117,151 @@ const CustomMultiSelect = ({
                 return (
                   <span
                     key={key}
-                    style={{ marginTop: '7px' }}
                   >
-                    {turnicateName(value[displayValue])}{" "}
-                    <span className={styles.close_selected_item}>
-                      <img
-                        onClick={() => hanldeRemove(value)}
-                        src={closeIcon}
-                        alt="close"
-                      />{" "}
-                    </span>
-                    {selectedValues?.length > 1 && (
-                      <span style={{ cursor: "pointer" }} onClick={handleClick}>
-                        {onIt && "..."}{" "}
+                    <>
+                      <Tooltip title={value[displayValue]}>
+                        <span style={{ background: 'transparent' }}>
+
+                          {turnicateName(value[displayValue])}{" "}
+                        </span>
+                      </Tooltip>
+                      <span className={styles.close_selected_item}>
+                        <img
+                          onClick={() => hanldeRemove(value)}
+                          src={closeIcon}
+                          alt="close"
+                        />{" "}
                       </span>
-                    )}
-                    <Popover
-                      id={id}
-                      open={open}
-                      anchorEl={anchorEl}
-                      onClose={handleClose}
-                      anchorOrigin={{
-                        vertical: "bottom",
-                        horizontal: "left",
-                      }}
-                      style={{ zIndex: "9999999" }}
-                    >
-                      <Box sx={{ p: 2 }}>
-                        {selectedValues &&
-                          selectedValues?.length > 0 &&
-                          selectedValues?.map((value, key) => {
-                            if (value?.hasOwnProperty(displayValue))
-                              return (
-                                <Typography
-                                  key={key}
-                                  sx={{
-                                    display: "flex",
-                                    justifyContent: "space-between",
-                                    marginBottom: "5px",
-                                  }}
-                                >
-                                  {value[displayValue]}{" "}
-                                  <span className={styles.close_selected_item}>
-                                    <img
-                                      onClick={() => hanldeRemove(value)}
-                                      src={closeIcon}
-                                      alt="close"
-                                      style={{
-                                        width: "1rem",
-                                        cursor: "pointer",
-                                      }}
-                                    />{" "}
-                                  </span>
-                                </Typography>
-                              );
-                          })}
-                      </Box>
-                    </Popover>
+                      {selectedValues?.length > 1 && (
+                        <span style={{ cursor: "pointer" }} onClick={handleClick}>
+                          {onIt && "..."}{" "}
+                        </span>
+                      )}
+                      <Popover
+                        id={id}
+                        open={open}
+                        anchorEl={anchorEl}
+                        onClose={handleClose}
+                        anchorOrigin={{
+                          vertical: "bottom",
+                          horizontal: "left",
+                        }}
+                        style={{ zIndex: "9999999" }}
+                      >
+                        <Box sx={{ p: 2 }}>
+                          {selectedValues &&
+                            selectedValues?.length > 0 &&
+                            selectedValues?.map((value, key) => {
+                              if (value?.hasOwnProperty(displayValue))
+                                return (
+                                  <Typography
+                                    key={key}
+                                    sx={{
+                                      display: "flex",
+                                      justifyContent: "space-between",
+                                      marginBottom: "5px",
+                                    }}
+                                  >
+                                    {value[displayValue]}{" "}
+                                    <span className={styles.close_selected_item}>
+                                      <img
+                                        onClick={() => hanldeRemove(value)}
+                                        src={closeIcon}
+                                        alt="close"
+                                        style={{
+                                          width: "1rem",
+                                          cursor: "pointer",
+                                        }}
+                                      />{" "}
+                                    </span>
+                                  </Typography>
+                                );
+                            })}
+                        </Box>
+                      </Popover>
+                    </>
+
                   </span>
                 );
             })}
-        </div>
+        </div >
       )}
-      {onlyShowSelected === false && hideSelect === false && (
-        <Form.Control
-          className={styles.custom_select_input}
-          style={
-            dontShowSelected
-              ? { background: "#fff", border: "1px solid #E9E9ED" }
-              : mode === "light"
-                ? {}
-                : {
-                  border: "1px solid #E9E9ED",
-                  height: "44px",
-                  color: "#B5B5C3",
-                }
-          }
-          type="text"
-          placeholder={placeholder || translate("Select")}
-          value={searchString}
-          disabled={disabled}
-          onChange={(e) => setSearchString(e.target.value)}
-          onClick={() => setOpenSelectMenu(true)}
-        />
-      )}
-      {openSelectMenu && (
-        <>
-          <div className={styles.custom_select_items_box} ref={menuRef}>
-            <div className={styles.custom_select_list}>
-              {options &&
-                options?.length > 0 &&
-                options?.map((option, index) => {
-                  if (
-                    option?.hasOwnProperty(displayValue) &&
-                    option?.[displayValue]
-                      ?.toLowerCase()
-                      .includes(searchString?.toLocaleLowerCase()) &&
-                    Array?.isArray(selectedValues) &&
-                    (!isAssignContainer
-                      ? !selectedValues?.some((x) => x?.id === option?.id)
-                      : true)
-                  ) {
-                    return (
-                      <span
-                        key={index}
-                        onClick={() => hanldeSelect(option)}
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                        }}
-                      >
-                        {console.log(
-                          "testtest",
-                          selectedValues?.map((el) => el?.id),
-                          option?.id
-                        )}{" "}
-                        {option[displayValue]}{" "}
-                        {isAssignContainer &&
-                          selectedValues
-                            ?.map((el) => el?.id)
-                            ?.includes(option?.id) ? (
-                          <img src={checkMarkSvg} alt="checkmark" />
-                        ) : (
-                          ""
-                        )}
-                      </span>
-                    );
-                  } else return null;
-                })}
+      {
+        onlyShowSelected === false && hideSelect === false && (
+          <Form.Control
+            className={styles.custom_select_input}
+            style={
+              dontShowSelected
+                ? { background: "#fff", border: "1px solid #E9E9ED" }
+                : mode === "light"
+                  ? {}
+                  : {
+                    border: "1px solid #E9E9ED",
+                    height: "44px",
+                    color: "#B5B5C3",
+                  }
+            }
+            type="text"
+            placeholder={placeholder || translate("Select")}
+            value={searchString}
+            disabled={disabled}
+            onChange={(e) => setSearchString(e.target.value)}
+            onClick={() => setOpenSelectMenu(true)}
+          />
+        )
+      }
+      {
+        openSelectMenu && (
+          <>
+            <div className={styles.custom_select_items_box} ref={menuRef}>
+              <div className={styles.custom_select_list}>
+                {options &&
+                  options?.length > 0 &&
+                  options?.map((option, index) => {
+                    if (
+                      option?.hasOwnProperty(displayValue) &&
+                      option?.[displayValue]
+                        ?.toLowerCase()
+                        .includes(searchString?.toLocaleLowerCase()) &&
+                      Array?.isArray(selectedValues) &&
+                      (!isAssignContainer
+                        ? !selectedValues?.some((x) => x?.id === option?.id)
+                        : true)
+                    ) {
+                      return (
+                        <span
+                          key={index}
+                          onClick={() => hanldeSelect(option)}
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                          }}
+                        >
+                          {console.log(
+                            "testtest",
+                            selectedValues?.map((el) => el?.id),
+                            option?.id
+                          )}{" "}
+                          {option[displayValue]}{" "}
+                          {isAssignContainer &&
+                            selectedValues
+                              ?.map((el) => el?.id)
+                              ?.includes(option?.id) ? (
+                            <img src={checkMarkSvg} alt="checkmark" />
+                          ) : (
+                            ""
+                          )}
+                        </span>
+                      );
+                    } else return null;
+                  })}
+              </div>
             </div>
-          </div>
-        </>
-      )}
-    </div>
+          </>
+        )
+      }
+    </div >
   );
 };
 

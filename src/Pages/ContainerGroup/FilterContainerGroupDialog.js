@@ -34,6 +34,8 @@ export const FilterContainerGroupDialog = ({
               selectedValues={selectedContainer}
               onSelect={(data) => setSelectedContainer(data)}
               onRemove={(data) => setSelectedContainer(data)}
+              onIt={true}
+
             />
           </Col>
           {CheckIsItAccessible("assignCustomer", "customer") && (
@@ -45,6 +47,8 @@ export const FilterContainerGroupDialog = ({
                 selectedValues={selectedCustomer}
                 onSelect={(data) => setSelectedCustomer(data)}
                 onRemove={(data) => setSelectedCustomer(data)}
+                onIt={true}
+
               />
             </Col>
           )}

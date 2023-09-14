@@ -68,6 +68,7 @@ export const FilterContainerDialog = ({
                 selectedValues={selectedCustomer}
                 onSelect={(data) => setSelectedCustomer(data)}
                 onRemove={(data) => setSelectedCustomer(data)}
+                onIt={true}
               />
             </Col>
           )}
@@ -80,6 +81,7 @@ export const FilterContainerDialog = ({
                 selectedValues={selectedCity}
                 onSelect={(data) => setSelectedCity(data)}
                 onRemove={(data) => setSelectedCity(data)}
+                onIt={true}
               />
             </Col>
           }
@@ -92,6 +94,7 @@ export const FilterContainerDialog = ({
                 selectedValues={selectedZone}
                 onSelect={(data) => setSelectedZone(data)}
                 onRemove={(data) => setSelectedZone(data)}
+                onIt={true}
               />
             </Col>
           }
@@ -104,6 +107,7 @@ export const FilterContainerDialog = ({
                 selectedValues={selectedRegion}
                 onSelect={(data) => setSelectedRegion(data)}
                 onRemove={(data) => setSelectedRegion(data)}
+                onIt={true}
               />
             </Col>
           }
