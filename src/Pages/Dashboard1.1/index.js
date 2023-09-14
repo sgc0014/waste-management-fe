@@ -461,7 +461,8 @@ function Dashboard() {
     containerWeightOptions,
     plannedResponse,
     unPlannedResponse,
-    weightResponse
+    weightResponse,
+    totalContainersCount
   } = useSelector((state) => state.filterReducer);
   const colors = [
     "rgba(248, 189, 25, 0.6)",
@@ -1218,11 +1219,7 @@ function Dashboard() {
                   <CardOverview
                     title={translate("Total Container")}
                     total={
-                      _.chain(totalResponse)
-                        .filter((item) => !_.isNil(item["VALUE"]))
-                        .map((item) => item["VALUE"])
-                        .sum()
-                        .value() ?? 0
+                      totalContainersCount
                     }
                     filter={null}
                     chartConfig={totalSource.chart}

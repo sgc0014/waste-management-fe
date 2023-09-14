@@ -19,6 +19,8 @@ import charger from "../../../../../../../assets/images/charger.svg";
 import { Add, Done, Error, Remove, Search } from "@mui/icons-material";
 import { useLocation } from "react-router-dom";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import { CheckIsItAccessible } from "@/Helper";
+import { toast } from "react-toastify";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -150,13 +152,19 @@ function Whom({
         {!expand ? (
           <Box
             onClick={() => {
-              toggleExpand();
+              if (CheckIsItAccessible("add", "workplan")) {
+                toggleExpand();
 
-              setTimeout(() => {
-                visited && visited?.length > 0 && visited?.includes("whom")
-                  ? setActiveTab("whom")
-                  : setActiveTab("where");
-              }, 200);
+                setTimeout(() => {
+                  visited && visited?.length > 0 && visited?.includes("whom")
+                    ? setActiveTab("whom")
+                    : setActiveTab("where");
+                }, 200);
+              } else {
+                toast.error('You do not have permission to create the workplan')
+
+              }
+
             }}
             position={"relative"}
             sx={{}}
@@ -401,7 +409,7 @@ export const ListShow = ({
             .filter((el) =>
               el?.first_name
                 ? el?.first_name.toLowerCase().includes(search.toLowerCase()) ||
-                  el?.last_name.toLowerCase().includes(search.toLowerCase())
+                el?.last_name.toLowerCase().includes(search.toLowerCase())
                 : el?.licence_plate.toLowerCase().includes(search.toLowerCase())
             )
             .map((singleData) => {
@@ -422,8 +430,8 @@ export const ListShow = ({
                   borderBottom={"1px solid #E2E2E2"}
                   flexDirection={
                     localStorage.getItem("language") === "he" &&
-                    (location.pathname.includes("dashboard") ||
-                      location.pathname.includes("reports"))
+                      (location.pathname.includes("dashboard") ||
+                        location.pathname.includes("reports"))
                       ? "row-reverse"
                       : "row"
                   }

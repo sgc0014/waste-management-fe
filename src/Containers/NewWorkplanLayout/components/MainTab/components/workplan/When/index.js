@@ -7,6 +7,8 @@ import Wrapper from "../Wrapper";
 import Calendar from "./Calendar";
 import { translate } from "@/helpers/common";
 import { useSelector } from "react-redux";
+import { CheckIsItAccessible } from "@/Helper";
+import { toast } from "react-toastify";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -59,13 +61,21 @@ function When({
         {!expand ? (
           <Box
             onClick={() => {
-              toggleExpand();
+              if (CheckIsItAccessible("add", "workplan")) {
+                toggleExpand();
 
-              setTimeout(() => {
-                visited && visited.length > 0 && visited?.includes("when")
-                  ? setActiveTab("when")
-                  : setActiveTab("where");
-              }, 200);
+                setTimeout(() => {
+                  visited && visited.length > 0 && visited?.includes("when")
+                    ? setActiveTab("when")
+                    : setActiveTab("where");
+                }, 200);
+              } else {
+                toast.error('You do not have permission to create the workplan')
+
+              }
+
+
+
             }}
             position={"relative"}
             sx={{}}

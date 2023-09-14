@@ -1123,8 +1123,9 @@ export const executeWorkplanSave =
           "trigger_type": "MANUAL"
         }
         );
+        dispatch(onSelectCurrentWorkplan(workplan, false))
         dispatch(executeWorkplanSuccess(data));
-        onSelectCurrentWorkplan(workplan)
+        toast.success('Workplan executed successfully!')
         if (cb) {
           cb();
         }
@@ -1332,6 +1333,7 @@ export const onSelectCurrentWorkplan =
   (workplan, edit = false) =>
     async (dispatch, getState) => {
       const { searchWorkplanList } = getState().workplanReducer
+
       try {
         if (!edit) {
           dispatch(
@@ -1342,7 +1344,6 @@ export const onSelectCurrentWorkplan =
           //get container list of workplan
 
           let allContainers = []
-          let status = workplan?.status
 
 
           const { data } = await axios3.get(`workplan/workplan_status/${workplan?.id}`);

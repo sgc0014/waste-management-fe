@@ -1417,6 +1417,7 @@ export const filterStart = () => async (dispatch, getState) => {
         vehiclePerformanceResponse,
         truckPerformanceResponse,
         driverPerformanceResponse,
+        totalContainerCountResponse,
       ] = await Promise.all([
         axios.get(`api/container/total_containers_count`, {
           params: {
@@ -1485,7 +1486,18 @@ export const filterStart = () => async (dispatch, getState) => {
 
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined,
-            performance_type: 'sensor_or_work_plan_driver_id',
+            performance_type: 'sensor_or_work_plan_driver_name',
+            group_by: containerQuery.group_by.toLowerCase(),
+
+
+          }
+        }),
+        axios.get(`/api/container/total_containers`, {
+          params: {
+            ...containerQuery,
+
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
             group_by: containerQuery.group_by.toLowerCase(),
 
 
@@ -1565,6 +1577,7 @@ export const filterStart = () => async (dispatch, getState) => {
           driverAverageFullness,
           driverAverageBeforeCollected,
           driverAverageAfterCollected,
+          totalContainersCount: totalContainerCountResponse?.data && !!totalContainerCountResponse?.data.length ? totalContainerCountResponse?.data[0]?.COUNT : 0
         })
       );
     }
