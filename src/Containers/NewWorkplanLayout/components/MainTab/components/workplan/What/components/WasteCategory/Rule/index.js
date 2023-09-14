@@ -32,6 +32,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     containerGroupOptions,
     containerOptions,
     containergroupResponse,
+    selectedRegion,
+    selectedSite
   } = useSelector((state) => state.workplanReducer);
 
   const { allContainers } = useSelector((state) => state.containerReducer);
@@ -461,8 +463,9 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             title={translate("Containers Region")}
             handleSetTab={handleSetTab}
             data={
+
               allRegion?.results
-                ? allRegion?.results.map((el) => ({
+                ? allRegion?.results.filter(el => !!selectedRegion.length ? selectedRegion.includes(el?.name) : true).map((el) => ({
                   name: el?.name,
                   value: el?.id,
                 }))
@@ -489,8 +492,9 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             title={"Container Site"}
             handleSetTab={handleSetTab}
             data={
+
               allSite?.results
-                ? allSite?.results.map((el) => ({
+                ? allSite?.results.filter(el => !!selectedSite.length ? selectedSite.includes(el?.name) : true).map((el) => ({
                   name: el?.name,
                   value: el?.id,
                 }))
