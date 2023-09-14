@@ -27,6 +27,7 @@ import { Check, Favorite, FavoriteBorder } from "@mui/icons-material";
 import { useState } from "react";
 import {
   onSelectCurrentWorkplan,
+  resetWorkplan,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import FilterAlt from "@mui/icons-material/FilterAlt";
@@ -193,7 +194,21 @@ function WorkplanList({ handleChange }) {
   };
   const handleViewSelectWorkplan = (workplan, preview) => {
     console.log("preview", preview, workplan);
-    dispatch(onSelectCurrentWorkplan(workplan, preview));
+    if (!preview) {
+      //select deselect workplan on click
+      if (workplan?.id === selectedWorkplan?.id) {
+        dispatch(
+          setWorkplanAllFilter({ selectedWorkplan: null }))
+        dispatch(resetWorkplan())
+      } else {
+        dispatch(onSelectCurrentWorkplan(workplan, preview));
+
+      }
+
+    } else {
+      dispatch(onSelectCurrentWorkplan(workplan, preview));
+
+    }
     if (preview) {
       dispatch(
         setWorkplanAllFilter({
