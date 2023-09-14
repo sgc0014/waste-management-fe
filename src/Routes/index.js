@@ -143,6 +143,7 @@ export default function RoutesWrapper() {
       if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
         console.log("router.pathname1", router.pathname.includes("/workplan"));
         dispatch(fetchDefaultData());
+        dispatch(fetchFavoriteDashboard());
       }
     }
   }, [router.pathname]);
