@@ -103,14 +103,7 @@ const CustomMarker = (props) => {
           : data?.FIRE_ALARM
             ? 'Fire'
             : 'Fall',
-        capacity: data?.CAPACITY_FULL
-          ? 'Full'
-          : data?.CAPACITY_80
-            ? '80%'
-            : data?.CAPACITY_50
-              ? '50%'
-              :
-              'Empty',
+        capacity: data?.FULLNESS,
 
         collected: data?.COLLECTED
           ? translate('Collected')
