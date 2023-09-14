@@ -18,6 +18,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   fetchWorkplan,
   onSelectCurrentWorkplan,
+  resetWorkplan,
   setWorkplanAllFilter
 } from "../../../../Redux/Action/workplanAction";
 
@@ -178,6 +179,11 @@ function WorkpanListHeader({
   const handleApply = () => {
     setFilterAnchor(null);
     dispatch(fetchWorkplan());
+
+    //reset selected workplan
+    dispatch(
+      setWorkplanAllFilter({ selectedWorkplan: null }))
+    dispatch(resetWorkplan())
   };
 
   const debouncedFunction = React.useCallback(
