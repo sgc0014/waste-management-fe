@@ -13,6 +13,7 @@ import {
   workplanDashboardDelete
 } from "@/Redux/Action/workplanAction";
 import CustomDialog from "@/Components/CustomDialog";
+import { CheckIsItAccessible } from "@/Helper";
 
 
 export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
@@ -133,7 +134,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
             alignItems={"center"}
             p={"5px 10px"}
           >
-            <Box
+            {CheckIsItAccessible("view", "workplan") && <Box
               sx={{ cursor: "pointer" }}
               onClick={() => {
                 handleViewSelectWorkplan(workplan, false);
@@ -152,8 +153,8 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
               <Typography style={{ color: "#707070" }} fontSize="12px">
                 View
               </Typography>
-            </Box>
-            <Box
+            </Box>}
+            {CheckIsItAccessible("edit", "workplan") && <Box
               sx={{ cursor: "pointer" }}
               onClick={() => {
                 handleViewSelectWorkplan(workplan, true);
@@ -171,7 +172,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
               <Typography style={{ color: "#707070" }} fontSize="12px">
                 Edit
               </Typography>
-            </Box>
+            </Box>}
             <Box
               sx={{ cursor: "pointer" }}
               onClick={(e) => {
@@ -195,10 +196,8 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
             <Box
               sx={{ cursor: "pointer" }}
               onClick={(e) => {
-                console.log("12134");
                 e.stopPropagation()
-
-                handleClickOpenDelete(workplan);
+                // handleClickOpenExecute(workplan);
               }}
               display="flex"
               width={"100%"}
@@ -208,12 +207,36 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
             >
               <img
                 style={{ width: "18px", height: "12px" }}
-                src={del}
+                src={exec}
                 alt="view" />
               <Typography style={{ color: "#707070" }} fontSize="12px">
-                Delete
+                Deactivate
               </Typography>
             </Box>
+            {CheckIsItAccessible("delete", "workplan") &&
+              <Box
+                sx={{ cursor: "pointer" }}
+                onClick={(e) => {
+                  console.log("12134");
+                  e.stopPropagation()
+
+                  handleClickOpenDelete(workplan);
+                }}
+                display="flex"
+                width={"100%"}
+                gap={"5px"}
+                cursor="pointer"
+                alignItems={"center"}
+              >
+                <img
+                  style={{ width: "18px", height: "12px" }}
+                  src={del}
+                  alt="view" />
+                <Typography style={{ color: "#707070" }} fontSize="12px">
+                  Delete
+                </Typography>
+              </Box>
+            }
           </Box>
         </Box>
       </Popover>

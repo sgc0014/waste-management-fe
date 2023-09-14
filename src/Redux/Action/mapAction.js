@@ -432,10 +432,10 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
     );
     const finalCity = !!filterState?.destinations.length
       ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
-      : "all";
+      : undefined;
     const finalVehicle = !!filterState?.vechiles.length
       ? filterState?.vechiles.reduce((f, s) => `${f}','${s}`)
-      : "all";
+      : undefined;
     console.log("name", name, "address", address, "finalCity", finalCity);
     const cityQuery = address
       ? address?.name
@@ -457,7 +457,7 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
           lat: !cityQuery ? address?.lat : undefined,
           lng: !cityQuery ? address?.lng : undefined,
           distance: !cityQuery ? 1000 : undefined,
-          plate_id: finalVehicle ? "'" + finalVehicle + "'" : "all",
+          plate_id: finalVehicle ? "'" + finalVehicle + "'" : undefined,
         },
       }),
     ]);
@@ -690,7 +690,7 @@ export const onFetchWorkplanStart =
         // );
 
         const finalCity =
-          cityData && cityData.length
+          cityData && cityData.length && city
             ? cityData
               ?.filter((elem) => elem?.name === city)
               .map((el) => el?.id)

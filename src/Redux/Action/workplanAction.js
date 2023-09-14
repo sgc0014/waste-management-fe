@@ -405,9 +405,9 @@ export const filterQueryParams = (
 
   const params = {
     bin_type: !noQuery ? "Waste_Bin_Lift" : undefined,
-    zone_list: finalZone ? "'" + finalZone + "'" : "all",
-    city_list: finalCity ? "'" + finalCity + "'" : "all",
-    plate_id_list: finalVechile ? "'" + finalVechile + "'" : "all",
+    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+    city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
     occurence_to: selectedDate?.dateTo ?? "2022-01-01",
     group_by: group_by ? group_by?.value : undefined,
@@ -433,7 +433,7 @@ export const filterStart = (address) => async (dispatch, getState) => {
     );
     const finalCity = !!filterState?.destinations.length
       ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
-      : "all";
+      : undefined;
 
     const cityQuery = address
       ? address?.name

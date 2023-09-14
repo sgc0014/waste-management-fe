@@ -254,8 +254,8 @@ export default function TruckReport() {
     const params = {
       bin_type: 'Waste_Bin_Lift',
       // zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-      city_list: finalCity ? "'" + finalCity + "'" : "'all'",
-      plate_id_list: finalVechile ? "'" + finalVechile + "'" : "'all'",
+      city_list: finalCity ? "'" + finalCity + "'" : undefined,
+      plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
       blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
