@@ -253,6 +253,7 @@ function Dashboard() {
     loading,
     selectedRegion,
     selectedSite,
+    end_date
   } = useSelector((state) => state.workplanReducer);
 
   const saveWorkplanStart = () => {
@@ -586,67 +587,87 @@ function Dashboard() {
                         }}
                         xs={5}
                       >
-                        <Box>
-                          <Typography
-                            sx={{ fontSize: "15px", marginBottom: "7px" }}
-                          >
-                            <img
-                              src={clockSvg}
-                              alt="clock"
-                              style={{ marginRight: "7px" }}
-                            />{" "}
-                            {translate("Working Start Day")}{" "}
-                          </Typography>
-                          <Typography
-                            sx={{
-                              fontSize: "14px",
-                              color: "lightgray",
-                              marignLeft: "7px",
-                            }}
-                          >
-                            {start_date &&
-                              moment(start_date).format(
-                                "dddd, DD MMM YYYY"
-                              )}{" "}
-                            {start_time &&
-                              `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`}
-                          </Typography>
-                        </Box>
-                        <Box>
-                          <Typography
-                            sx={{ fontSize: "15px", marginBottom: "7px" }}
-                          >
-                            <img
-                              src={clockSvg}
-                              alt="clock"
-                              style={{ marginRight: "7px" }}
-                            />
-                            {translate("Repeat Period")}
-                          </Typography>
-                          <Typography
-                            sx={{
-                              fontSize: "14px",
-                              color: "lightgray",
-                              marignLeft: "7px",
-                            }}
-                          >
-                            {translate("Every")} {period && period}{" "}
-                            {repeat && repeat}{" "}
-                          </Typography>
-                          <Typography
-                            sx={{
-                              fontSize: "14px",
-                              color: "lightgray",
-                              marignLeft: "7px",
-                            }}
-                          >
-                            {repeat === "DAY"
-                              ? null
-                              : repeat === "WEEK"
-                              ? `Days: ${day_week_month?.join(",")}`
-                              : `'Month': ${day_week_month[0]}, Date: ${day_week_month[1]?.dateTo}`}{" "}
-                          </Typography>
-                        </Box>
+                        {repeat !== 'INSTANT' ?
+                          <>
+                            <Box>
+                              <Typography
+                                sx={{ fontSize: "15px", marginBottom: "7px" }}
+                              >
+                                <img
+                                  src={clockSvg}
+                                  alt="clock"
+                                  style={{ marginRight: "7px" }}
+                                />{" "}
+                                {translate("Working Start Day")}{" "}
+                              </Typography>
+                              <Typography
+                                sx={{
+                                  fontSize: "14px",
+                                  color: "lightgray",
+                                  marignLeft: "7px",
+                                }}
+                              >
+                                {start_date &&
+                                  moment(start_date).format(
+                                    "dddd, DD MMM YYYY"
+                                  )}{" "}
+                                {start_time &&
+                                  `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`}
+                              </Typography>
+                            </Box>
+                            <Box>
+                              <Typography
+                                sx={{ fontSize: "15px", marginBottom: "7px" }}
+                              >
+                                <img
+                                  src={clockSvg}
+                                  alt="clock"
+                                  style={{ marginRight: "7px" }}
+                                />{" "}
+                                {translate("Working End Day")}{" "}
+                              </Typography>
+                              <Typography
+                                sx={{
+                                  fontSize: "14px",
+                                  color: "lightgray",
+                                  marignLeft: "7px",
+                                }}
+                              >
+                                {end_date &&
+                                  moment(end_date).format(
+                                    "dddd, DD MMM YYYY"
+                                  )}{" "}
+
+                              </Typography>
+                            </Box>
+
+                          </>
+
+                          :
+                          <Box>
+                            <Typography
+                              sx={{ fontSize: "15px", marginBottom: "7px" }}
+                            >
+                              <img
+                                src={clockSvg}
+                                alt="clock"
+                                style={{ marginRight: "7px" }}
+                              />{" "}
+                              {translate("Instant Mode")}{" "}
+                            </Typography>
+                            <Typography
+                              sx={{
+                                fontSize: "14px",
+                                color: "lightgray",
+                                marignLeft: "7px",
+                              }}
+                            >
+
+                            </Typography>
+                          </Box>
+
+                        }
+
                       </Grid>
                       <Grid item margin={"1rem"} xs={5}>
                         <Typography
@@ -774,7 +795,7 @@ function Dashboard() {
                                           ?.regular_bin_vehicles &&
                                           threshold?.rules[index]
                                             ?.regular_bin_vehicles?.length >
-                                            0 && (
+                                          0 && (
                                             <li>
                                               {threshold?.rules[
                                                 index
