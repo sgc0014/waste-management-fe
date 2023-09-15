@@ -960,19 +960,17 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
           start_time_type: workplanState?.start_time?.type,
           week_days:
-            workplanState?.repeat !== "MONTH"
-              ? workplanState?.day_week_month
-              : [`${workplanState?.day_week_month[0]}`],
+            workplanState?.day_week_month,
           start_date_gmt: "UTC",
+          end_date:
+            workplanState?.end_date,
           schedule_date:
             workplanState?.start_date +
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
           day_week_month: workplanState?.repeat,
           month_type_date:
-            workplanState?.repeat === "MONTH"
-              ? `${workplanState?.day_week_month[1]?.dateTo} 12:00`
-              : null,
+            null,
           customer: authState?.AuthData?.userDetails?.customer_id,
           contract: authState?.AuthData?.userDetails?.contract_id,
           zones: finalZoneIds,
@@ -1049,10 +1047,10 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
           start_time_type: workplanState?.start_time?.type,
           week_days:
-            workplanState?.repeat !== "month"
-              ? workplanState?.day_week_month
-              : [`${workplanState?.day_week_month[0]}`],
+            workplanState?.day_week_month,
           start_date_gmt: "UTC",
+          end_date:
+            workplanState?.end_date,
           schedule_date:
             workplanState?.start_date +
             " " +
@@ -1060,9 +1058,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           day_week_month: workplanState?.repeat,
 
           month_type_date:
-            workplanState?.repeat === "month"
-              ? `${workplanState?.day_week_month[1]?.dataTo} 12:00`
-              : null,
+            null,
 
           // work_plan_threshold: workplanState?.selectedThresholdList,
 
