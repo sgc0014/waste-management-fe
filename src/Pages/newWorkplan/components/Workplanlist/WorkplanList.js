@@ -273,6 +273,10 @@ function WorkplanList({ handleChange }) {
             (workplan?.schedule_date
               ? workplan?.schedule_date.split("T")[0]
               : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
+          end_date:
+            (workplan?.end_date
+              ? workplan?.end_date.split("T")[0]
+              : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
           start_time: {
             hours:
               (workplan.schedule_date
