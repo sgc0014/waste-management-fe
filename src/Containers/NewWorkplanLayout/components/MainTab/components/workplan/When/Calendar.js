@@ -148,6 +148,7 @@ function Calendar({
     period,
     day_week_month,
     previewMode,
+    end_date
   } = useSelector((state) => state.workplanReducer);
 
   const [value, setValue] = useState(0);
@@ -215,36 +216,6 @@ function Calendar({
     October: 9,
     November: 10,
     December: 11,
-  };
-  const handleSetSelectedDate = (name) => {
-    let final = [];
-    if (day_week_month.find((el) => el === name)) {
-      final = day_week_month.filter((el) => el !== name);
-      if (repeat === "WEEK") {
-        final = final.sort((a, b) => weekOrder[a] - weekOrder[b]);
-      } else if (repeat === "MONTH") {
-        final = final.sort((a, b) => monthOrder[a] - monthOrder[b]);
-      }
-
-      dispatch(
-        setWorkplanAllFilter({
-          day_week_month: final,
-        })
-      );
-    } else {
-      final = [...day_week_month, name];
-      if (repeat === "WEEK") {
-        final = final.sort((a, b) => weekOrder[a] - weekOrder[b]);
-      } else if (repeat === "MONTH") {
-        final = final.sort((a, b) => monthOrder[a] - monthOrder[b]);
-      }
-
-      dispatch(
-        setWorkplanAllFilter({
-          day_week_month: final,
-        })
-      );
-    }
   };
 
   const handleChangeHour = (event) => {
@@ -365,9 +336,11 @@ function Calendar({
     return moment().isAfter(moment(dateToCheck));
   };
   const [isOpen, setIsOpen] = useState(false);
+  const [isOpenEnd, setIsOpenEnd] = useState(false);
   const [calendarDate, setCalendarDate] = useState(null);
 
   const anchorRef = React.useRef < HTMLDivElement > null;
+  const anchorRef1 = React.useRef < HTMLDivElement > null;
 
   const handleClose = (event) => {
     console.log("a");
@@ -380,6 +353,18 @@ function Calendar({
     // }
 
     setIsOpen(false);
+  };
+  const handleCloseEnd = (event) => {
+    console.log("a");
+    // if (
+    //   anchorRef.current &&
+    //   event &&
+    //   anchorRef.current.contains(event.target)
+    // ) {
+    //   return;
+    // }
+
+    setIsOpenEnd(false);
   };
 
 
@@ -405,28 +390,11 @@ function Calendar({
             label={`${translate(repeat)}: ${start_time?.hours}:${start_time?.minutes
               }`}
           />
-          <div
-            style={{
-              height: "15px",
-              width: "10px",
-              border: "1.5px solid #000",
-              borderRadius: "10px",
-              marginTop: "1.2rem",
-            }}
-          ></div>
-          <StyledTab
-            whereSection={true}
-            label={`${translate("Every")} ${period} ${repeat === "daily"
-              ? translate("Day")
-              : repeat === "weekly"
-                ? translate("Week")
-                : translate("Month")
-              }`}
-          />
+
         </StyledTabs>
       </Box>
       {value === 0 ? (
-        <Box pt={"32px "} maxHeight={'500px'} overflow={'auto'} >
+        <Box pt={"32px "} maxHeight={'500px'} minHeight={'323px'} overflow={'auto'} >
           <Box
             display={"flex"}
             justifyContent={"center"}
@@ -434,14 +402,17 @@ function Calendar({
             alignItems={"center"}
             gap={"10px"}
           >
-            <Typography>
+            {repeat !== 'INSTANT' && <Typography>
               {translate("What is the Start Day of the Workplan?")}
-            </Typography>
-            <Box display={"flex"} alignItems={"center"} gap={"20px"}>
+            </Typography>}
+            {repeat !== 'INSTANT' && <Box display={"flex"} alignItems={"center"} gap={"20px"}>
               <Box>
+                {console.log('isOpen,isOpenEnd', isOpen, isOpenEnd)}
+
+                <Typography fontWeight={400}>{translate("Start Date")}</Typography>
                 <LocalizationProvider dateAdapter={AdapterMoment}>
-                  <Typography fontWeight={400}>{translate("Date")}</Typography>
                   <ClickAwayListener onClickAway={handleClose}>
+
                     <DatePicker
                       ref={anchorRef}
                       value={start_date}
@@ -452,6 +423,9 @@ function Calendar({
                           })
                         );
                         setIsOpen(false);
+                      }}
+                      onOpen={() => {
+                        handleCloseEnd()
                       }}
                       InputProps={{
                         placeholder: "Today",
@@ -490,57 +464,115 @@ function Calendar({
                 </LocalizationProvider>
               </Box>
               <Box>
-                <Typography>{translate("Start Time")}</Typography>
-                <Box display={"flex"} alignItems={"center"} gap={"6px"}>
-                  <Select
-                    value={start_time?.hours}
-                    onChange={handleChangeHour}
-                    disablePortal
-                    style={{ height: "35px" }}
-                    IconComponent={KeyboardArrowDownIcon}
-                  >
-                    <MenuItem value={"01"}>01</MenuItem>
-                    <MenuItem value={"02"}>02</MenuItem>
-                    <MenuItem value={"03"}>03</MenuItem>
-                    <MenuItem value={"04"}>04</MenuItem>
-                    <MenuItem value={"05"}>05</MenuItem>
-                    <MenuItem value={"06"}>06</MenuItem>
-                    <MenuItem value={"07"}>07</MenuItem>
-                    <MenuItem value={"08"}>08</MenuItem>
-                    <MenuItem value={"09"}>09</MenuItem>
-                    <MenuItem value={"10"}>10</MenuItem>
-                    <MenuItem value={"11"}>11</MenuItem>
-                    <MenuItem value={"12"}>12</MenuItem>
-                  </Select>
-                  <Select
-                    value={start_time?.minutes}
-                    onChange={handleChangeMin}
-                    disablePortal
-                    IconComponent={KeyboardArrowDownIcon}
-                    style={{ height: "35px" }}
-                  >
-                    <MenuItem value={"00"}>00</MenuItem>
-                    <MenuItem value={"10"}>10</MenuItem>
-                    <MenuItem value={"20"}>20</MenuItem>
-                    <MenuItem value={"30"}>30</MenuItem>
-                    <MenuItem value={"40"}>40</MenuItem>
-                    <MenuItem value={"50"}>50</MenuItem>
-                    <MenuItem value={"60"}>60</MenuItem>
-                  </Select>
-                  <Select
-                    value={start_time?.type}
-                    onChange={handleChangeType}
-                    disablePortal
-                    IconComponent={KeyboardArrowDownIcon}
-                    style={{ height: "35px" }}
-                  >
-                    <MenuItem value={"am"}>AM</MenuItem>
-                    <MenuItem value={"pm"}>PM</MenuItem>
-                  </Select>
+                <Box>
+                  <Typography fontWeight={400}>{translate("End Date")}</Typography>
+                  <LocalizationProvider dateAdapter={AdapterMoment}>
+                    <ClickAwayListener onClickAway={handleCloseEnd}>
+                      <DatePicker
+                        ref={anchorRef1}
+                        value={end_date}
+                        onOpen={() => {
+                          handleClose()
+                        }}
+                        onChange={(newValue) => {
+                          dispatch(
+                            setWorkplanAllFilter({
+                              end_date: moment(newValue).format("YYYY-MM-DD"),
+                            })
+                          );
+                          setIsOpenEnd(false);
+                        }}
+                        InputProps={{
+                          placeholder: "Today",
+                          style: {
+                            flexDirection: "row-reverse",
+                          },
+                        }}
+                        components={{
+                          OpenPickerIcon: CalendarTodayIcon,
+                        }}
+                        PopoverProps={{
+                          onClose: () => {
+                            setIsOpenEnd(false);
+                          },
+                        }}
+                        onClose={() => {
+                          setIsOpenEnd(true);
+                        }}
+                        open={isOpenEnd}
+                        renderInput={(params) => (
+                          <TextField
+                            onClick={() => {
+                              setIsOpenEnd(true);
+                            }}
+                            {...params}
+                            size="small"
+                            maxRows={"40px"}
+                            InputProps={{
+                              placeholder: "Today", // Placeholder text
+                              style: { maxWidth: "150px" },
+                            }}
+                          />
+                        )}
+                      />
+                    </ClickAwayListener>
+                  </LocalizationProvider>
                 </Box>
               </Box>
-            </Box>
-            <Typography>{translate("Repeat Period Every")}</Typography>
+
+            </Box>}
+            {repeat !== 'INSTANT' && <Box>
+              <Typography>{translate("Start Time")}</Typography>
+              <Box display={"flex"} alignItems={"center"} gap={"6px"}>
+                <Select
+                  value={start_time?.hours}
+                  onChange={handleChangeHour}
+                  disablePortal
+                  style={{ height: "35px" }}
+                  IconComponent={KeyboardArrowDownIcon}
+                >
+                  <MenuItem value={"01"}>01</MenuItem>
+                  <MenuItem value={"02"}>02</MenuItem>
+                  <MenuItem value={"03"}>03</MenuItem>
+                  <MenuItem value={"04"}>04</MenuItem>
+                  <MenuItem value={"05"}>05</MenuItem>
+                  <MenuItem value={"06"}>06</MenuItem>
+                  <MenuItem value={"07"}>07</MenuItem>
+                  <MenuItem value={"08"}>08</MenuItem>
+                  <MenuItem value={"09"}>09</MenuItem>
+                  <MenuItem value={"10"}>10</MenuItem>
+                  <MenuItem value={"11"}>11</MenuItem>
+                  <MenuItem value={"12"}>12</MenuItem>
+                </Select>
+                <Select
+                  value={start_time?.minutes}
+                  onChange={handleChangeMin}
+                  disablePortal
+                  IconComponent={KeyboardArrowDownIcon}
+                  style={{ height: "35px" }}
+                >
+                  <MenuItem value={"00"}>00</MenuItem>
+                  <MenuItem value={"10"}>10</MenuItem>
+                  <MenuItem value={"20"}>20</MenuItem>
+                  <MenuItem value={"30"}>30</MenuItem>
+                  <MenuItem value={"40"}>40</MenuItem>
+                  <MenuItem value={"50"}>50</MenuItem>
+                  <MenuItem value={"60"}>60</MenuItem>
+                </Select>
+                <Select
+                  value={start_time?.type}
+                  onChange={handleChangeType}
+                  disablePortal
+                  IconComponent={KeyboardArrowDownIcon}
+                  style={{ height: "35px" }}
+                >
+                  <MenuItem value={"am"}>AM</MenuItem>
+                  <MenuItem value={"pm"}>PM</MenuItem>
+                </Select>
+              </Box>
+            </Box>}
+
+            <Typography>{repeat !== 'INSTANT' ? translate("Repeat Period Every") : translate("Run Workplan")}</Typography>
             <Box
               display={"flex"}
               flexDirection={"column"}
@@ -563,7 +595,7 @@ function Calendar({
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
-                  label={<Typography1> {translate("Day")}</Typography1>}
+                  label={<Typography1> {translate("Daily")}</Typography1>}
                 />
                 <Chip
                   onClick={() => {
@@ -579,263 +611,29 @@ function Calendar({
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
-                  label={<Typography1> {translate("Week")}</Typography1>}
+                  label={<Typography1> {translate("Weekly")}</Typography1>}
                 />
                 <Chip
                   onClick={() => {
                     dispatch(
                       setWorkplanAllFilter({
-                        repeat: "MONTH",
-                        day_week_month: ["January"],
+                        repeat: "INSTANT",
+                        day_week_month: [],
                       })
                     );
                   }}
                   sx={{
-                    opacity: repeat === "MONTH" ? "1" : "0.2",
+                    opacity: repeat === "INSTANT" ? "1" : "0.2",
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
-                  label={<Typography1> {translate("Month")}</Typography1>}
+                  label={<Typography1> {translate("Instant")}</Typography1>}
                 />
               </Box>
 
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "100%",
-                }}
-              >
-                <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                  <Typography4> {translate("Repeat every")}</Typography4>
-                  <Select
-                    value={period}
-                    label="Age"
-                    onChange={handleChangeDay}
-                    disablePortal
-                    IconComponent={KeyboardArrowDownIcon}
-                    style={{ height: "35px", zIndex: 1301 }}
-                  >
-                    <MenuItem value={1}>1</MenuItem>
-                    <MenuItem value={2}>2</MenuItem>
-                    <MenuItem value={3}>3</MenuItem>
-                    <MenuItem value={4}>4</MenuItem>
-                    <MenuItem value={5}>5</MenuItem>
-                  </Select>
-                  <Typography4 variant={"caption"}>
-                    {repeat === "DAY"
-                      ? translate("Days")
-                      : repeat === "WEEK"
-                        ? translate("Weeks")
-                        : translate("Months")}
-                  </Typography4>
-                </Box>
-              </Box>
+
             </Box>
-            {repeat === "MONTH" ? (
-              <Box position={"relative"} width={"100%"} p={"10px 42px 10px"}>
-                <LocalizationProvider dateAdapter={AdapterMoment}>
-                  <Box display={"flex"} justifyContent={"center"} pt={"22px"}>
-                    <StaticDateRangePicker
-                      increaseWidth={true}
-                      sx={{
 
-                      }}
-                      disableFuture
-                      displayStaticWrapperAs="desktop"
-                      value={date}
-                      calendars={1}
-                      renderDay={renderWeekPickerDay}
-                      onChange={(newValue) => {
-                        if (newValue[0] && !newValue[1]) {
-                          setDate([newValue[0], newValue[0]]);
-                          setSelectedCalendarChip({ name: "Exact Dates" });
-
-                          handleSetSelectedDate({
-                            name: "Exact Dates",
-                            dateFrom: newValue[0].format("YYYY-MM-DD"),
-                            dateTo: newValue[0].format("YYYY-MM-DD"),
-                          });
-                        } else {
-                          setDate(newValue);
-                          setSelectedCalendarChip({ name: "Exact Dates" });
-                          handleSetSelectedDate({
-                            name: "Exact Dates",
-                            dateFrom: newValue[0].format("YYYY-MM-DD"),
-                            dateTo: newValue[1].format("YYYY-MM-DD"),
-                          });
-                        }
-                      }}
-                      renderInput={(startProps, endProps) => (
-                        <React.Fragment>
-                          <TextField {...startProps} />
-                          <Box sx={{ mx: 2 }}> to </Box>
-                          <TextField {...endProps} />
-                        </React.Fragment>
-                      )}
-                    />
-                  </Box>
-                </LocalizationProvider>
-              </Box>
-            ) : repeat === "WEEK" ? (
-              <Box>
-                <Box
-                  display={"flex"}
-                  justifyContent={"center"}
-                  gap={"8px"}
-                  position={"relative"}
-                  width={"100%"}
-                  p={"1px 47px 9px"}
-                >
-                  {weekName()
-                    .slice(0, 4)
-                    .map((data) => (
-                      <div>
-                        <Box
-                          sx={{ cursor: "pointer" }}
-                          height={"55px"}
-                          borderRadius={"12px"}
-                          border={"1px solid #EBEBEB"}
-                          width={"100px"}
-                          display={"flex"}
-                          justifyContent={"center"}
-                          flexDirection={"column"}
-                          alignItems={"center"}
-                          bgcolor={"transparent"}
-                          position={"relative"}
-                          onClick={() => {
-                            handleSetSelectedDate(data?.name);
-                          }}
-                        >
-                          <Box
-                            display={"flex"}
-                            justifyContent={"space-between"}
-                            alignItems={"center"}
-                            flexDirection={"row"}
-                            width={"100%"}
-                            padding={"1px 6px"}
-                            height={"22px"}
-                            position={"absolute"}
-                            top={"0px"}
-                          >
-                            {day_week_month.includes(data?.name) && (
-                              <Fragment>
-                                <IconButton
-                                  sx={{
-                                    width: "14px",
-                                    height: "14px",
-                                    background: "#E6E6E6",
-                                  }}
-                                >
-                                  <CloseIcon
-                                    sx={{ width: "7px ", height: "7px" }}
-                                  />
-                                </IconButton>
-                                <IconButton
-                                  sx={{
-                                    width: "14px",
-                                    height: "14px",
-                                    bgcolor: "success.main",
-                                  }}
-                                >
-                                  <DoneIcon
-                                    sx={{
-                                      width: "7px ",
-                                      height: "7px",
-                                      color: "#fff",
-                                    }}
-                                  />
-                                </IconButton>
-                              </Fragment>
-                            )}
-                          </Box>
-                          <MonthTypo>{translate(data?.name)}</MonthTypo>
-                          {/* <MonthTypo>{data?.year}</MonthTypo> */}
-                        </Box>
-                      </div>
-                    ))}
-                </Box>
-                <Box
-                  display={"flex"}
-                  justifyContent={"center"}
-                  gap={"8px"}
-                  position={"relative"}
-                  width={"100%"}
-                  p={"10px 42px 10px"}
-                >
-                  {weekName()
-                    .slice(4)
-                    .map((data) => (
-                      <div>
-                        <Box
-                          sx={{ cursor: "pointer" }}
-                          height={"55px"}
-                          borderRadius={"12px"}
-                          border={"1px solid #EBEBEB"}
-                          width={"100px"}
-                          display={"flex"}
-                          justifyContent={"center"}
-                          flexDirection={"column"}
-                          alignItems={"center"}
-                          bgcolor={"transparent"}
-                          position={"relative"}
-                          onClick={() => {
-                            handleSetSelectedDate(data?.name);
-                          }}
-                        >
-                          <Box
-                            display={"flex"}
-                            justifyContent={"space-between"}
-                            alignItems={"center"}
-                            flexDirection={"row"}
-                            width={"100%"}
-                            padding={"1px 6px"}
-                            height={"22px"}
-                            position={"absolute"}
-                            top={"0px"}
-                          >
-                            {day_week_month.includes(data?.name) && (
-                              <Fragment>
-                                <IconButton
-                                  sx={{
-                                    width: "15px",
-                                    height: "15px",
-                                    background: "#E6E6E6",
-                                  }}
-                                >
-                                  <CloseIcon
-                                    sx={{ width: "7px ", height: "7px" }}
-                                  />
-                                </IconButton>
-                                <IconButton
-                                  sx={{
-                                    width: "15px",
-                                    height: "15px",
-                                    bgcolor: "success.main",
-                                  }}
-                                >
-                                  <DoneIcon
-                                    sx={{
-                                      width: "7px ",
-                                      height: "7px",
-                                      color: "#fff",
-                                    }}
-                                  />
-                                </IconButton>
-                              </Fragment>
-                            )}
-                          </Box>
-                          <MonthTypo>{translate(data?.name)}</MonthTypo>
-                          {/* <MonthTypo>{data?.year}</MonthTypo> */}
-                        </Box>
-                      </div>
-                    ))}
-                </Box>
-              </Box>
-            ) : (
-              ""
-            )}
           </Box>
         </Box>
       ) : value === 1 ? (
@@ -855,7 +653,7 @@ function Calendar({
         {!previewMode && <BackButton onClick={() => setActiveTab("where")} />}{" "}
         {!previewMode && (
           <ContainedButton setActiveTab={() => setActiveTab("what")}>
-           {translate('Next Step')} 
+            {translate('Next Step')}
           </ContainedButton>
         )}
       </Box>

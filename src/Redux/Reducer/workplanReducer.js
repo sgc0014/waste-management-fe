@@ -142,6 +142,7 @@ const initialState = {
   favoriteLoading: false,
   mapLoading: false,
   start_date: moment().format("YYYY-MM-DD"),
+  end_date: null,
   start_time: {
     hours: "12",
     minutes: "00",

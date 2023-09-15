@@ -10,7 +10,6 @@ import {
   setWorkplanAllFilter,
 } from "../../../../Redux/Action/workplanAction";
 import Filter from "./components/workplan";
-import Compare from "./components/compare";
 import { translate } from "@/helpers/common";
 import { CheckIsItAccessible } from "@/Helper";
 

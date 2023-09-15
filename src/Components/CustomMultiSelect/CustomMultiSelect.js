@@ -119,7 +119,7 @@ const CustomMultiSelect = ({
                     key={key}
                   >
                     <>
-                      <Tooltip title={value[displayValue]}>
+                      <Tooltip PopperProps={{ style: { zIndex: 9999999 } }} title={value[displayValue]}>
                         <span style={{ background: 'transparent' }}>
 
                           {turnicateName(value[displayValue])}{" "}
