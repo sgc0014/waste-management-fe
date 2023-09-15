@@ -1134,6 +1134,28 @@ export const executeWorkplanSave =
         dispatch(executeWorkplanFail(error));
       }
     };
+export const deactivateWorkplanSave =
+  (workplan, autoSelect, preSelectedWorkplan = false, cb) =>
+    async (dispatch, getState) => {
+      try {
+
+        const workplanState = getState().workplanReducer;
+        const { data } = await axios3.post(
+          `/workplan/deactivate/`, {
+          "work_plan_id": workplan?.id,
+        }
+        );
+        dispatch(onSelectCurrentWorkplan(workplan, false))
+
+        toast.success('Workplan deactivated successfully!')
+        if (cb) {
+          cb();
+        }
+      } catch (error) {
+        console.log("error execute", error);
+        dispatch(executeWorkplanFail(error));
+      }
+    };
 
 export const executeWorkplanStart = (value) => {
   return {
@@ -1383,14 +1405,15 @@ export const onSelectCurrentWorkplan =
         }
       } catch (error) {
         console.log(error)
-
+        const finalWorkplan = {
+          ...workplan,
+          status: "INACTIVE"
+        }
 
         dispatch(
           setWorkplanAllFilter({
-            selectedWorkplan: {
-              ...workplan,
-
-            },
+            selectedWorkplan: finalWorkplan,
+            searchWorkplanList: searchWorkplanList ? searchWorkplanList.map(el => el?.id === finalWorkplan?.id ? finalWorkplan : el) : [],
             selectedWorkplanCountainers: [],
             selectWorkplanLoading: false
 
