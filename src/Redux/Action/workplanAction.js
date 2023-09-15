@@ -959,8 +959,6 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           ),
 
           start_time_type: workplanState?.start_time?.type,
-          week_days:
-            workplanState?.day_week_month,
           start_date_gmt: "UTC",
           end_date:
             workplanState?.end_date,
@@ -1046,8 +1044,6 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           ),
 
           start_time_type: workplanState?.start_time?.type,
-          week_days:
-            workplanState?.day_week_month,
           start_date_gmt: "UTC",
           end_date:
             workplanState?.end_date,
