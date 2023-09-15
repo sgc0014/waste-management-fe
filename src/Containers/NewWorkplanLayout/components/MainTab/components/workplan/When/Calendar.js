@@ -217,36 +217,6 @@ function Calendar({
     November: 10,
     December: 11,
   };
-  const handleSetSelectedDate = (name) => {
-    let final = [];
-    if (day_week_month.find((el) => el === name)) {
-      final = day_week_month.filter((el) => el !== name);
-      if (repeat === "WEEK") {
-        final = final.sort((a, b) => weekOrder[a] - weekOrder[b]);
-      } else if (repeat === "MONTH") {
-        final = final.sort((a, b) => monthOrder[a] - monthOrder[b]);
-      }
-
-      dispatch(
-        setWorkplanAllFilter({
-          day_week_month: final,
-        })
-      );
-    } else {
-      final = [...day_week_month, name];
-      if (repeat === "WEEK") {
-        final = final.sort((a, b) => weekOrder[a] - weekOrder[b]);
-      } else if (repeat === "MONTH") {
-        final = final.sort((a, b) => monthOrder[a] - monthOrder[b]);
-      }
-
-      dispatch(
-        setWorkplanAllFilter({
-          day_week_month: final,
-        })
-      );
-    }
-  };
 
   const handleChangeHour = (event) => {
     dispatch(
@@ -420,24 +390,7 @@ function Calendar({
             label={`${translate(repeat)}: ${start_time?.hours}:${start_time?.minutes
               }`}
           />
-          <div
-            style={{
-              height: "15px",
-              width: "10px",
-              border: "1.5px solid #000",
-              borderRadius: "10px",
-              marginTop: "1.2rem",
-            }}
-          ></div>
-          <StyledTab
-            whereSection={true}
-            label={`${translate("Every")} ${period} ${repeat === "daily"
-              ? translate("Day")
-              : repeat === "weekly"
-                ? translate("Week")
-                : translate("Month")
-              }`}
-          />
+
         </StyledTabs>
       </Box>
       {value === 0 ? (
@@ -642,7 +595,7 @@ function Calendar({
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
-                  label={<Typography1> {translate("Day")}</Typography1>}
+                  label={<Typography1> {translate("Daily")}</Typography1>}
                 />
                 <Chip
                   onClick={() => {
@@ -658,7 +611,7 @@ function Calendar({
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
-                  label={<Typography1> {translate("Week")}</Typography1>}
+                  label={<Typography1> {translate("Weekly")}</Typography1>}
                 />
                 <Chip
                   onClick={() => {
@@ -678,199 +631,9 @@ function Calendar({
                 />
               </Box>
 
-              {repeat !== 'INSTANT' &&
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: "100%",
-                  }}
-                >
-                  <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                    <Typography4> {translate("Repeat every")}</Typography4>
-                    <Select
-                      value={period}
-                      label="Age"
-                      onChange={handleChangeDay}
-                      disablePortal
-                      IconComponent={KeyboardArrowDownIcon}
-                      style={{ height: "35px", zIndex: 1301 }}
-                    >
-                      <MenuItem value={1}>1</MenuItem>
-                      <MenuItem value={2}>2</MenuItem>
-                      <MenuItem value={3}>3</MenuItem>
-                      <MenuItem value={4}>4</MenuItem>
-                      <MenuItem value={5}>5</MenuItem>
-                    </Select>
-                    <Typography4 variant={"caption"}>
-                      {repeat === "DAY"
-                        ? translate("Days")
-                        : repeat === "WEEK"
-                          ? translate("Weeks")
-                          : translate("Instant")}
-                    </Typography4>
-                  </Box>
-                </Box>}
+
             </Box>
-            {repeat === "WEEK" ? (
-              <Box>
-                <Box
-                  display={"flex"}
-                  justifyContent={"center"}
-                  gap={"8px"}
-                  position={"relative"}
-                  width={"100%"}
-                  p={"1px 47px 9px"}
-                >
-                  {weekName()
-                    .slice(0, 4)
-                    .map((data) => (
-                      <div>
-                        <Box
-                          sx={{ cursor: "pointer" }}
-                          height={"55px"}
-                          borderRadius={"12px"}
-                          border={"1px solid #EBEBEB"}
-                          width={"100px"}
-                          display={"flex"}
-                          justifyContent={"center"}
-                          flexDirection={"column"}
-                          alignItems={"center"}
-                          bgcolor={"transparent"}
-                          position={"relative"}
-                          onClick={() => {
-                            handleSetSelectedDate(data?.name);
-                          }}
-                        >
-                          <Box
-                            display={"flex"}
-                            justifyContent={"space-between"}
-                            alignItems={"center"}
-                            flexDirection={"row"}
-                            width={"100%"}
-                            padding={"1px 6px"}
-                            height={"22px"}
-                            position={"absolute"}
-                            top={"0px"}
-                          >
-                            {day_week_month.includes(data?.name) && (
-                              <Fragment>
-                                <IconButton
-                                  sx={{
-                                    width: "14px",
-                                    height: "14px",
-                                    background: "#E6E6E6",
-                                  }}
-                                >
-                                  <CloseIcon
-                                    sx={{ width: "7px ", height: "7px" }}
-                                  />
-                                </IconButton>
-                                <IconButton
-                                  sx={{
-                                    width: "14px",
-                                    height: "14px",
-                                    bgcolor: "success.main",
-                                  }}
-                                >
-                                  <DoneIcon
-                                    sx={{
-                                      width: "7px ",
-                                      height: "7px",
-                                      color: "#fff",
-                                    }}
-                                  />
-                                </IconButton>
-                              </Fragment>
-                            )}
-                          </Box>
-                          <MonthTypo>{translate(data?.name)}</MonthTypo>
-                          {/* <MonthTypo>{data?.year}</MonthTypo> */}
-                        </Box>
-                      </div>
-                    ))}
-                </Box>
-                <Box
-                  display={"flex"}
-                  justifyContent={"center"}
-                  gap={"8px"}
-                  position={"relative"}
-                  width={"100%"}
-                  p={"10px 42px 10px"}
-                >
-                  {weekName()
-                    .slice(4)
-                    .map((data) => (
-                      <div>
-                        <Box
-                          sx={{ cursor: "pointer" }}
-                          height={"55px"}
-                          borderRadius={"12px"}
-                          border={"1px solid #EBEBEB"}
-                          width={"100px"}
-                          display={"flex"}
-                          justifyContent={"center"}
-                          flexDirection={"column"}
-                          alignItems={"center"}
-                          bgcolor={"transparent"}
-                          position={"relative"}
-                          onClick={() => {
-                            handleSetSelectedDate(data?.name);
-                          }}
-                        >
-                          <Box
-                            display={"flex"}
-                            justifyContent={"space-between"}
-                            alignItems={"center"}
-                            flexDirection={"row"}
-                            width={"100%"}
-                            padding={"1px 6px"}
-                            height={"22px"}
-                            position={"absolute"}
-                            top={"0px"}
-                          >
-                            {day_week_month.includes(data?.name) && (
-                              <Fragment>
-                                <IconButton
-                                  sx={{
-                                    width: "15px",
-                                    height: "15px",
-                                    background: "#E6E6E6",
-                                  }}
-                                >
-                                  <CloseIcon
-                                    sx={{ width: "7px ", height: "7px" }}
-                                  />
-                                </IconButton>
-                                <IconButton
-                                  sx={{
-                                    width: "15px",
-                                    height: "15px",
-                                    bgcolor: "success.main",
-                                  }}
-                                >
-                                  <DoneIcon
-                                    sx={{
-                                      width: "7px ",
-                                      height: "7px",
-                                      color: "#fff",
-                                    }}
-                                  />
-                                </IconButton>
-                              </Fragment>
-                            )}
-                          </Box>
-                          <MonthTypo>{translate(data?.name)}</MonthTypo>
-                          {/* <MonthTypo>{data?.year}</MonthTypo> */}
-                        </Box>
-                      </div>
-                    ))}
-                </Box>
-              </Box>
-            ) : (
-              ""
-            )}
+
           </Box>
         </Box>
       ) : value === 1 ? (

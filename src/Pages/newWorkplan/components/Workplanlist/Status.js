@@ -7,6 +7,7 @@ import del from "@/assets/images/del.svg";
 import exec from "@/assets/images/exec.svg";
 import view from "@/assets/images/view.svg";
 import {
+  deactivateWorkplanSave,
   executeWorkplanSave,
   onSelectCurrentWorkplan,
   setWorkplanAllFilter,
@@ -29,9 +30,16 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
   };
 
   const [openExecute, setOpenExecute] = useState(false);
+  const [openDeactivate, setOpenDeactivate] = useState(false);
 
   const handleClickOpenExecute = (workplan) => {
     setOpenExecute(workplan);
+    setAnchorpieGrEl(null);
+
+  };
+
+  const handleClickOpenDeactivate = (workplan) => {
+    setOpenDeactivate(workplan);
     setAnchorpieGrEl(null);
 
   };
@@ -41,10 +49,20 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
 
     setOpenExecute(false);
   };
+  const handleCloseDeactivateModal = (e) => {
+    e?.stopPropagation()
+
+    setOpenExecute(false);
+  };
 
   const handleConfirmExecute = () => {
     dispatch(executeWorkplanSave(workplan));
     setOpenExecute(false);
+
+  };
+  const handleConfirmDeactivate = () => {
+    dispatch(deactivateWorkplanSave(workplan));
+    setOpenDeactivate(false);
 
   };
 
@@ -81,6 +99,11 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
           open={openExecute}
           onConfirm={handleConfirmExecute}
           title={"Are you sure you want to execute the workplan?"} />
+        <CustomDialog
+          onClose={handleCloseDeactivateModal}
+          open={openDeactivate}
+          onConfirm={handleConfirmDeactivate}
+          title={"Are you sure you want to deactivate the workplan?"} />
         {console.log("openDelete", openDelete)}
         <CustomDialog
           onClose={handleCloseDeleteModal}
@@ -197,7 +220,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
               sx={{ cursor: "pointer" }}
               onClick={(e) => {
                 e.stopPropagation()
-                // handleClickOpenExecute(workplan);
+                handleClickOpenDeactivate(workplan);
               }}
               display="flex"
               width={"100%"}

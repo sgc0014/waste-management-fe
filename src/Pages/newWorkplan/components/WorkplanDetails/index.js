@@ -648,7 +648,7 @@ function WorkplanDetails() {
               >
                 <StyledTypo1>
                   {StyledImg(clock2Svg)}
-                  {translate("Last Execution Date")}
+                  {translate("View Latest Results")}
                 </StyledTypo1>{" "}
                 <Typography
                   sx={{
