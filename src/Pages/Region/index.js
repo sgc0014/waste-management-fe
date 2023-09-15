@@ -210,7 +210,11 @@ function Location() {
   };
 
   useEffect(() => {
-    dispatch(getRegionList(1, PageSize, queryString, debouncedSearch));
+    dispatch(getRegionList(1, PageSize, queryString, debouncedSearch, {
+      siteIds: selectedFilterSites.map(el => el?.id),
+      city: selectedFilterCity.map(el => el?.id),
+      location: selectedFilterLocation.map(el => el?.id),
+    }));
     setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
@@ -227,7 +231,11 @@ function Location() {
   useEffect(() => {
     if (successUpdateLocation) {
       toast.success(translate('Region_Updated_Sucessfully.'));
-      dispatch(getRegionList(1, PageSize, '', ''));
+      dispatch(getRegionList(1, PageSize, '', '', {
+        siteIds: selectedFilterSites.map(el => el?.id),
+        city: selectedFilterCity.map(el => el?.id),
+        location: selectedFilterLocation.map(el => el?.id),
+      }));
       setVisibilityEditLocationModel(false);
       // it's for reseting object.
       dispatch({ type: EDIT_LOCATION_FAILED, payload: {} });
@@ -289,7 +297,11 @@ function Location() {
       }
       CheckIsItAccessible('assignCustomer', 'customer') &&
         dispatch(getAllCustomerNamesList());
-      dispatch(getRegionList(1, PageSize, '', ''));
+      dispatch(getRegionList(1, PageSize, '', '', {
+        siteIds: selectedFilterSites.map(el => el?.id),
+        city: selectedFilterCity.map(el => el?.id),
+        location: selectedFilterLocation.map(el => el?.id),
+      }));
     } else if (
       SuccessAddRegion.status === 409 ||
       SuccessAddRegion.status === 404 ||
@@ -313,7 +325,11 @@ function Location() {
       }
       CheckIsItAccessible('assignCustomer', 'customer') &&
         dispatch(getAllCustomerNamesList());
-      dispatch(getRegionList(1, PageSize, '', ''));
+      dispatch(getRegionList(1, PageSize, '', '', {
+        siteIds: selectedFilterSites.map(el => el?.id),
+        city: selectedFilterCity.map(el => el?.id),
+        location: selectedFilterLocation.map(el => el?.id),
+      }));
     } else if (
       SuccessUpdateRegion.status === 409 ||
       SuccessUpdateRegion.status === 404 ||
@@ -384,7 +400,11 @@ function Location() {
 
   useEffect(() => {
     if (deleteLocationById === 204) {
-      dispatch(getRegionList(1, PageSize, '', ''));
+      dispatch(getRegionList(1, PageSize, '', '', {
+        siteIds: selectedFilterSites.map(el => el?.id),
+        city: selectedFilterCity.map(el => el?.id),
+        location: selectedFilterLocation.map(el => el?.id),
+      }));
       // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success(translate('Site Successfully Deleted'));
@@ -453,7 +473,11 @@ function Location() {
   useEffect(() => {
     if (SuccessDeleteRegion === 204) {
       toast.success(translate('Region_deleted_successfully'));
-      dispatch(getRegionList(1, PageSize, '', '', orderByAsc));
+      dispatch(getRegionList(1, PageSize, '', '', {
+        siteIds: selectedFilterSites.map(el => el?.id),
+        city: selectedFilterCity.map(el => el?.id),
+        location: selectedFilterLocation.map(el => el?.id),
+      }));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
       dispatch(setInitialVal());
@@ -464,7 +488,11 @@ function Location() {
     if (page !== currentPage) {
       setCurrentPage(page);
       dispatch(
-        getRegionList(page, PageSize, queryString, searchString, orderByAsc)
+        getRegionList(page, PageSize, queryString, searchString, {
+          siteIds: selectedFilterSites.map(el => el?.id),
+          city: selectedFilterCity.map(el => el?.id),
+          location: selectedFilterLocation.map(el => el?.id),
+        })
       );
     }
   };
@@ -480,7 +508,11 @@ function Location() {
   const onSortByClick = () => {
     setOrderByAsc(!orderByAsc);
     dispatch(
-      getRegionList(1, PageSize, queryString, debouncedSearch, !orderByAsc)
+      getRegionList(1, PageSize, queryString, debouncedSearch, {
+        siteIds: selectedFilterSites.map(el => el?.id),
+        city: selectedFilterCity.map(el => el?.id),
+        location: selectedFilterLocation.map(el => el?.id),
+      })
     );
   };
 

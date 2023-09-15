@@ -2,8 +2,12 @@ import { Col, Form, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { CheckIsItAccessible } from '../../Helper';
 import { translate } from "../../helpers/common";
+import { useSelector } from "react-redux";
 
 export default function FilterLocationModel(props) {
+
+  const { Locations } = useSelector((state) => state.locationReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header">
@@ -40,7 +44,37 @@ export default function FilterLocationModel(props) {
               })}
             </Form.Select>
           </Col>
-        
+          <Col lg={12}>
+
+            <Form.Label>{translate("City(s)")}</Form.Label>
+            <CustomMultiSelect
+              options={Cities}
+              displayValue="name"
+              placeholder={translate("City")}
+              selectedValues={props.selectedFilterCity}
+              onSelect={(data) => props?.setSelectedFilterCity(data)}
+              onRemove={(data) => props?.setSelectedFilterCity(data)}
+              onIt={true}
+
+            />
+          </Col>
+
+
+          <Col lg={12}>
+
+            <Form.Label>{translate("Location(s)")}</Form.Label>
+            <CustomMultiSelect
+              options={Locations}
+              displayValue="name"
+              placeholder={translate("Location")}
+              selectedValues={props.selectedFilterLocation}
+              onSelect={(data) => props?.setSelectedFilterLocation(data)}
+              onRemove={(data) => props?.setSelectedFilterLocation(data)}
+              onIt={true}
+
+            />
+          </Col>
+
         </Row>
       </div>
       <div className="filter-footer modal-footer">
