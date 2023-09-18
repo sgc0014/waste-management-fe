@@ -306,8 +306,8 @@ export default function CardOverview({
     driverOptions,
   } = useSelector((state) => state.filterReducer);
 
-  const { allSite } = useSelector((state) => state.siteReducer);
-  const { allRegion } = useSelector((state) => state.regionReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
 
 
 
@@ -493,8 +493,8 @@ export default function CardOverview({
                   <MenuItem disabled value="">
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
-                  {allRegion && allRegion.results &&
-                    allRegion.results?.map(el => el?.name).map((item) => (
+                  {Region &&
+                    Region?.map(el => el?.name).map((item) => (
                       <MenuItem
                         key={item}
                         value={item}
@@ -527,8 +527,8 @@ export default function CardOverview({
                   <MenuItem disabled value="">
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
-                  {allSite && allSite.results &&
-                    allSite.results?.map(el => el?.name).map((item) => (
+                  {Sites &&
+                    Sites?.map(el => el?.name).map((item) => (
                       <MenuItem
                         key={item}
                         value={item}

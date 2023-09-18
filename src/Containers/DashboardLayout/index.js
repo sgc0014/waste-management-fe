@@ -27,8 +27,8 @@ import {
 } from "../../Redux/Action/filterAction";
 import { useLocation } from "react-router-dom";
 import { translate } from "../../helpers/common";
-import { getSiteList } from "@/Redux/Action/siteAction";
-import { getRegionList } from "@/Redux/Action/regionAction";
+import { getAllSitesWithLimitedData, getSiteList } from "@/Redux/Action/siteAction";
+import { getAllRegionWithLimitedData, getRegionList } from "@/Redux/Action/regionAction";
 
 const drawerWidth = 100;
 
@@ -192,8 +192,8 @@ const LayoutContainer = ({ children }) => {
 
 
   useEffect(() => {
-    dispatch(getSiteList());
-    dispatch(getRegionList());
+    dispatch(getAllSitesWithLimitedData());
+    dispatch(getAllRegionWithLimitedData());
     // dispatch(getAllCities());
     // dispatch(getAllZones());
   }, []);

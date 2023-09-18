@@ -966,6 +966,10 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             workplanState?.start_date +
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+          start_date:
+            workplanState?.start_date +
+            " " +
+            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
           day_week_month: workplanState?.repeat,
           month_type_date:
             null,
@@ -1049,6 +1053,10 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           end_date:
             `${workplanState?.end_date} 12:00`,
           schedule_date:
+            workplanState?.start_date +
+            " " +
+            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+          start_date:
             workplanState?.start_date +
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
