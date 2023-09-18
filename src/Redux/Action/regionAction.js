@@ -68,6 +68,7 @@ export const getRegionList =
         (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
         (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
         (filterData?.location && filterData?.location?.length > 0 ? `&location_id=${filterData?.location}` : ``) +
+        (filterData?.region_type && filterData?.region_type?.length > 0 ? `&region_type_id=${filterData?.region_type}` : ``) +
         (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
       axios.get(baseurl).then((response) => dispatch(getAllRegion(response.data)));
     };
