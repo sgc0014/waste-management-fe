@@ -1076,7 +1076,6 @@
   "Delete_Site_Type": "Delete Site Type",
   "Are_you_sure_you_want_to_delete_all_selected_Site_types": "Are you sure you want to delete all selected Site types",
   "Site_Type": "Site Type",
-
   "Exact date": "Exact Date",
   "From last day": "From Last Day",
   "From last 7 days": "From Last 7 Days",
@@ -1113,7 +1112,6 @@
   "container_offline": "Container Offline",
   "From Last_Quarter": "From Last Quarter",
   "Select Serial": "Select Serial",
-
   "Select Site": "Select Site",
   "Select Site Type": "Select Site Type",
   "Select Region": "Select Region",
@@ -1184,12 +1182,10 @@
   "Are you sure you want to delete these Region Types?": "Are you sure you want to delete these Region Types?",
   "Delete_Regions": "Delete Regions",
   "Delete Regions": "Delete Regions",
-
   "Gram (g)": "Gram (g)",
   "Milligram (mg)": "Milligram (mg)",
   "Centigram (cg)": "Centigram (cg)",
   "The geofence radius is used to determine the location entries that are associated with this place.": "The geofence radius is used to determine the location entries that are associated with this place.",
-
   "Last Modified": "Last Modified",
   "Weekly": "Weekly",
   "Monthly": "Monthly",
@@ -1200,7 +1196,6 @@
   "NOT COLLECTED": "NOT COLLECTED",
   "All data": "All data",
   "Page data": "Page data",
-
   "Search Workplan": "Search Workplan",
   "Advanced Search": "Advanced Search",
   "City / area": "City / Area",
@@ -1223,15 +1218,11 @@
   "Delete Workplan": "Delete Workplan",
   "Execute Now": "Execute Now",
   "Save Edits": "Save Edits",
-
   "+ Create New Workplan": "+ Create New Workplan",
-
   "CREATE WORKPLAN": "CREATE WORKPLAN",
-
   "Next Step": "Next Step",
   "Search Destination": "Search Destination",
   "Set Workplan Schedule": "Set Workplan Schedule",
-
   "Threshold": "Threshold",
   "Create your first Threshold": "Create your first Threshold",
   "Set New Threshold": "Set New Threshold",
@@ -1244,7 +1235,6 @@
   "Select Rule": "Select Rule",
   "New Rule": "New Rule",
   "Rule": "Rule",
-
   "Truck Disposal": "Truck Disposal",
   "Save Rule": "Save Rule",
   "Empty": "Empty",
@@ -1295,11 +1285,9 @@
   "Assign now vehicles": "Assign now vehicles",
   "Assign Vehicle(s)": "Assign Vehicle(s)",
   "ASSIGN VEHICLES": "ASSIGN VEHICLES",
-
   "Add Workplan to list": "Add Workplan to list",
   "Add": "Add",
   "Whom": "Whom",
-
   "Working Start Day": "Working Start Day",
   "Assign to Driver": "Assign to Driver",
   "Assign to Vehicle": "Assign to Vehicle",
@@ -1313,9 +1301,7 @@
   "Select Waste Category": "Select Waste Category",
   "Conatiner Region": "Container Region",
   "Container Site": "Container Site",
-
   "Back": "Back",
-
   "Select Vehicle or Drive": "Select Vehicle or Drive",
   "Total Vechicles": "Total Vechicles",
   "Collected Unplanned": "Collected Unplanned",
@@ -1326,33 +1312,24 @@
   "VEHICLES": "VEHICLES",
   "DRIVERS": "DRIVERS",
   "CUSTOMERS": "CUSTOMERS",
-
   "Account Operator": "Account Operator",
-
   "Link type": "Link type",
-
   "EMPTY": "EMPTY",
-
   "Weight Collected": "Weight Collected",
-
   "Driver Filter": "Driver Filter",
-
   "Vehicle Filter": "Vehicle Filter",
-
   "Weight Collected (KG)": "Weight Collected (KG)",
-
   "PARTIAL": "PARTIAL",
-
   "Total Collected": "Total Collected",
-
   "Total Not Collected": "Total Not Collected",
-
   "Collected planned": "Collected planned",
-
   "Contracts": "Contracts",
   "Myprofile": "Myprofile",
   "Link": "Link",
   "Add New Contract": "Add New Contract",
   "Contract Map Coverage": "Contract Map Coverage",
-  "Review": "Review"
+  "Review": "Review",
+  "View Latest Results": "View Latest Results",
+  "Total": "Total",
+  "Year": "Year"
 }
