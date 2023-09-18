@@ -32,6 +32,8 @@ import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import CalendarTodayIcon from "@/assets/images/calendar.svg";
 import { BackButton, ContainedButton } from "@/Components/Buttons";
+import SingleCalendarPicker from "@/Components/SingleCalendarPicker";
+import { toast } from "react-toastify";
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open, expand }) => ({
@@ -217,7 +219,36 @@ function Calendar({
     November: 10,
     December: 11,
   };
+  const handleSetSelectedDate = (name) => {
+    let final = [];
+    if (day_week_month.find((el) => el === name)) {
+      final = day_week_month.filter((el) => el !== name);
+      if (repeat === "WEEK") {
+        final = final.sort((a, b) => weekOrder[a] - weekOrder[b]);
+      } else if (repeat === "MONTH") {
+        final = final.sort((a, b) => monthOrder[a] - monthOrder[b]);
+      }
 
+      dispatch(
+        setWorkplanAllFilter({
+          day_week_month: final,
+        })
+      );
+    } else {
+      final = [...day_week_month, name];
+      if (repeat === "WEEK") {
+        final = final.sort((a, b) => weekOrder[a] - weekOrder[b]);
+      } else if (repeat === "MONTH") {
+        final = final.sort((a, b) => monthOrder[a] - monthOrder[b]);
+      }
+
+      dispatch(
+        setWorkplanAllFilter({
+          day_week_month: final,
+        })
+      );
+    }
+  };
   const handleChangeHour = (event) => {
     dispatch(
       setWorkplanAllFilter({
@@ -339,23 +370,24 @@ function Calendar({
   const [isOpenEnd, setIsOpenEnd] = useState(false);
   const [calendarDate, setCalendarDate] = useState(null);
 
-  const anchorRef = React.useRef < HTMLDivElement > null;
-  const anchorRef1 = React.useRef < HTMLDivElement > null;
-
+  const anchorRef = React.useRef(null);
+  const anchorRef1 = React.useRef(null);
+  console.log('v', anchorRef, 'anchorRef')
   const handleClose = (event) => {
-    console.log("a");
-    // if (
-    //   anchorRef.current &&
-    //   event &&
-    //   anchorRef.current.contains(event.target)
-    // ) {
-    //   return;
-    // }
+    console.log("a", event, 'event', 'anchorRef', anchorRef);
+
+    if (
+      anchorRef.current &&
+      event &&
+      anchorRef.current.contains(event.target)
+    ) {
+      return;
+    }
 
     setIsOpen(false);
   };
   const handleCloseEnd = (event) => {
-    console.log("a");
+    console.log("a", event);
     // if (
     //   anchorRef.current &&
     //   event &&
@@ -413,9 +445,8 @@ function Calendar({
                 <LocalizationProvider dateAdapter={AdapterMoment}>
                   <ClickAwayListener onClickAway={handleClose}>
 
-                    <DatePicker
-                      ref={anchorRef}
-                      value={start_date}
+                    <SingleCalendarPicker
+                      date={start_date}
                       onChange={(newValue) => {
                         dispatch(
                           setWorkplanAllFilter({
@@ -424,41 +455,8 @@ function Calendar({
                         );
                         setIsOpen(false);
                       }}
-                      onOpen={() => {
-                        handleCloseEnd()
-                      }}
-                      InputProps={{
-                        placeholder: "Today",
-                        style: {
-                          flexDirection: "row-reverse",
-                        },
-                      }}
-                      components={{
-                        OpenPickerIcon: CalendarTodayIcon,
-                      }}
-                      PopoverProps={{
-                        onClose: () => {
-                          setIsOpen(false);
-                        },
-                      }}
-                      onClose={() => {
-                        setIsOpen(true);
-                      }}
-                      open={isOpen}
-                      renderInput={(params) => (
-                        <TextField
-                          onClick={() => {
-                            setIsOpen(true);
-                          }}
-                          {...params}
-                          size="small"
-                          maxRows={"40px"}
-                          InputProps={{
-                            placeholder: "Today", // Placeholder text
-                            style: { maxWidth: "150px" },
-                          }}
-                        />
-                      )}
+
+
                     />
                   </ClickAwayListener>
                 </LocalizationProvider>
@@ -468,53 +466,27 @@ function Calendar({
                   <Typography fontWeight={400}>{translate("End Date")}</Typography>
                   <LocalizationProvider dateAdapter={AdapterMoment}>
                     <ClickAwayListener onClickAway={handleCloseEnd}>
-                      <DatePicker
-                        ref={anchorRef1}
-                        value={end_date}
-                        onOpen={() => {
-                          handleClose()
-                        }}
+                      <SingleCalendarPicker
+                        date={end_date}
                         onChange={(newValue) => {
+                          if (start_date && moment(start_date).isAfter(moment(newValue))) {
+                            toast.error('Start date cannot be later than end date.')
+                            setIsOpen(false);
+
+                            return
+                          }
                           dispatch(
                             setWorkplanAllFilter({
                               end_date: moment(newValue).format("YYYY-MM-DD"),
                             })
                           );
-                          setIsOpenEnd(false);
+                          setIsOpen(false);
+
                         }}
-                        InputProps={{
-                          placeholder: "Today",
-                          style: {
-                            flexDirection: "row-reverse",
-                          },
-                        }}
-                        components={{
-                          OpenPickerIcon: CalendarTodayIcon,
-                        }}
-                        PopoverProps={{
-                          onClose: () => {
-                            setIsOpenEnd(false);
-                          },
-                        }}
-                        onClose={() => {
-                          setIsOpenEnd(true);
-                        }}
-                        open={isOpenEnd}
-                        renderInput={(params) => (
-                          <TextField
-                            onClick={() => {
-                              setIsOpenEnd(true);
-                            }}
-                            {...params}
-                            size="small"
-                            maxRows={"40px"}
-                            InputProps={{
-                              placeholder: "Today", // Placeholder text
-                              style: { maxWidth: "150px" },
-                            }}
-                          />
-                        )}
+
+
                       />
+
                     </ClickAwayListener>
                   </LocalizationProvider>
                 </Box>
@@ -633,6 +605,164 @@ function Calendar({
 
 
             </Box>
+            {repeat === "WEEK" ? (
+              <Box>
+                <Box
+                  display={"flex"}
+                  justifyContent={"center"}
+                  gap={"8px"}
+                  position={"relative"}
+                  width={"100%"}
+                  p={"1px 47px 9px"}
+                >
+                  {weekName()
+                    .slice(0, 4)
+                    .map((data) => (
+                      <div>
+                        <Box
+                          sx={{ cursor: "pointer" }}
+                          height={"55px"}
+                          borderRadius={"12px"}
+                          border={"1px solid #EBEBEB"}
+                          width={"100px"}
+                          display={"flex"}
+                          justifyContent={"center"}
+                          flexDirection={"column"}
+                          alignItems={"center"}
+                          bgcolor={"transparent"}
+                          position={"relative"}
+                          onClick={() => {
+                            handleSetSelectedDate(data?.name);
+                          }}
+                        >
+                          <Box
+                            display={"flex"}
+                            justifyContent={"space-between"}
+                            alignItems={"center"}
+                            flexDirection={"row"}
+                            width={"100%"}
+                            padding={"1px 6px"}
+                            height={"22px"}
+                            position={"absolute"}
+                            top={"0px"}
+                          >
+                            {day_week_month.includes(data?.name) && (
+                              <Fragment>
+                                <IconButton
+                                  sx={{
+                                    width: "14px",
+                                    height: "14px",
+                                    background: "#E6E6E6",
+                                  }}
+                                >
+                                  <CloseIcon
+                                    sx={{ width: "7px ", height: "7px" }}
+                                  />
+                                </IconButton>
+                                <IconButton
+                                  sx={{
+                                    width: "14px",
+                                    height: "14px",
+                                    bgcolor: "success.main",
+                                  }}
+                                >
+                                  <DoneIcon
+                                    sx={{
+                                      width: "7px ",
+                                      height: "7px",
+                                      color: "#fff",
+                                    }}
+                                  />
+                                </IconButton>
+                              </Fragment>
+                            )}
+                          </Box>
+                          <MonthTypo>{translate(data?.name)}</MonthTypo>
+                          {/* <MonthTypo>{data?.year}</MonthTypo> */}
+                        </Box>
+                      </div>
+                    ))}
+                </Box>
+                <Box
+                  display={"flex"}
+                  justifyContent={"center"}
+                  gap={"8px"}
+                  position={"relative"}
+                  width={"100%"}
+                  p={"10px 42px 10px"}
+                >
+                  {weekName()
+                    .slice(4)
+                    .map((data) => (
+                      <div>
+                        <Box
+                          sx={{ cursor: "pointer" }}
+                          height={"55px"}
+                          borderRadius={"12px"}
+                          border={"1px solid #EBEBEB"}
+                          width={"100px"}
+                          display={"flex"}
+                          justifyContent={"center"}
+                          flexDirection={"column"}
+                          alignItems={"center"}
+                          bgcolor={"transparent"}
+                          position={"relative"}
+                          onClick={() => {
+                            handleSetSelectedDate(data?.name);
+                          }}
+                        >
+                          <Box
+                            display={"flex"}
+                            justifyContent={"space-between"}
+                            alignItems={"center"}
+                            flexDirection={"row"}
+                            width={"100%"}
+                            padding={"1px 6px"}
+                            height={"22px"}
+                            position={"absolute"}
+                            top={"0px"}
+                          >
+                            {day_week_month.includes(data?.name) && (
+                              <Fragment>
+                                <IconButton
+                                  sx={{
+                                    width: "15px",
+                                    height: "15px",
+                                    background: "#E6E6E6",
+                                  }}
+                                >
+                                  <CloseIcon
+                                    sx={{ width: "7px ", height: "7px" }}
+                                  />
+                                </IconButton>
+                                <IconButton
+                                  sx={{
+                                    width: "15px",
+                                    height: "15px",
+                                    bgcolor: "success.main",
+                                  }}
+                                >
+                                  <DoneIcon
+                                    sx={{
+                                      width: "7px ",
+                                      height: "7px",
+                                      color: "#fff",
+                                    }}
+                                  />
+                                </IconButton>
+                              </Fragment>
+                            )}
+                          </Box>
+                          <MonthTypo>{translate(data?.name)}</MonthTypo>
+                          {/* <MonthTypo>{data?.year}</MonthTypo> */}
+                        </Box>
+                      </div>
+                    ))}
+                </Box>
+              </Box>
+            ) : (
+              ""
+            )}
 
           </Box>
         </Box>

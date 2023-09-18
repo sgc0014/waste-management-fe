@@ -722,6 +722,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             threshold_value: el?.thresholdValue[1],
             threshold_unit: el?.threshold_type === "FULL" ? "%" : null,
           })),
+          week_days:
+            workplanState?.day_week_month,
           removed_threshold: differenceBy(
             workplanState?.editWorkplan?.thresholds?.map((el) => el?.id),
             workplanState?.thresholdList
@@ -844,7 +846,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             null,
 
           // work_plan_threshold: workplanState?.selectedThresholdList,
-
+          week_days:
+            workplanState?.day_week_month,
           vehicle: workplanState?.selectedVehicle,
           period: workplanState?.period,
           fastest_route: workplanState?.bestRoute, //false

@@ -197,6 +197,7 @@ function Location() {
     dispatch(getSiteList(1, PageSize, queryString, debouncedSearch, {
       city: selectedFilterCity.map(el => el?.id),
       location: selectedFilterLocation.map(el => el?.id),
+      site_type: LocationTypeFilter
     }));
     setFilterModal(false);
   };
@@ -704,7 +705,7 @@ function Location() {
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>{translate('location_name')}</th>
+                        <th>{translate('Site_name')}</th>
                         <th>{translate('TYPE')}</th>
                         <th>{translate('Linked City')}</th>
                         <th>{translate('Linked Location')}</th>

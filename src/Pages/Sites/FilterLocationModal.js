@@ -28,7 +28,7 @@ export default function FilterLocationModel(props) {
             </Col>
           )}
           <Col lg={12}>
-            <Form.Label>{translate("Location_Type")}</Form.Label>
+            <Form.Label>{translate("Site_Type")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               defaultValue={props?.LocationTypeFilter}

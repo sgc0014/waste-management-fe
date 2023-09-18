@@ -55,7 +55,7 @@ import ViewLocationModal from './ViewLocationModal.js';
 import { getAllCitiesWithLimitedData } from '@/Redux/Action/cityAction.js';
 import { getAllZonesWithLimitedData } from '@/Redux/Action/zoneAction.js';
 import { getAllSitesWithLimitedData } from '@/Redux/Action/siteAction.js';
-import { deleteSelectedRegion, deleteSingleRegion, getRegionList } from '@/Redux/Action/regionAction.js';
+import { deleteSelectedRegion, deleteSingleRegion, getRegionList, getRegionTypesList } from '@/Redux/Action/regionAction.js';
 let PageSize = 10;
 
 function Location() {
@@ -189,7 +189,7 @@ function Location() {
     const customerIds = CustomersFilter.map((data) => data.id);
 
     const queryObject = {
-      location_type: LocationTypeFilter,
+      region_type: LocationTypeFilter,
       created_by: CreatedByFilter,
       customer: customerIds.join(',')
     };
@@ -200,6 +200,7 @@ function Location() {
       siteIds: selectedFilterSites.map(el => el?.id),
       city: selectedFilterCity.map(el => el?.id),
       location: selectedFilterLocation.map(el => el?.id),
+      region_type: LocationTypeFilter
     }));
     setFilterModal(false);
   };
@@ -523,6 +524,7 @@ function Location() {
     dispatch(getAllZonesWithLimitedData());
     dispatch(getAllSitesWithLimitedData());
     dispatch(getAllLocationWithLimitedData());
+    dispatch(getRegionTypesList());
   }, []);
 
   useEffect(() => {
@@ -727,7 +729,7 @@ function Location() {
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>{translate('location_name')}</th>
+                        <th>{translate('Region_name')}</th>
                         <th>{translate('TYPE')}</th>
                         <th>{translate('Linked City')}</th>
                         <th>{translate('Linked Site')}</th>
