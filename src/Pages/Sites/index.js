@@ -197,7 +197,8 @@ function Location() {
     dispatch(getSiteList(1, PageSize, queryString, debouncedSearch, {
       city: selectedFilterCity.map(el => el?.id),
       location: selectedFilterLocation.map(el => el?.id),
-      site_type: LocationTypeFilter
+      site_type: LocationTypeFilter,
+      customer_id: CustomersFilter.map((data) => data?.id)
     }));
     setFilterModal(false);
   };
@@ -211,6 +212,8 @@ function Location() {
     dispatch(getSiteList(1, PageSize, queryString, debouncedSearch, {
       city: selectedFilterCity.map(el => el?.id),
       location: selectedFilterLocation.map(el => el?.id),
+      customer_id: CustomersFilter.map((data) => data?.id)
+
     }));
     setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -222,13 +225,23 @@ function Location() {
     setCreatedByFilter('');
     setLocationTypeFilter('');
     setFilterModal(false);
-    dispatch(getSiteList(1, PageSize, '', ''));
+    dispatch(getSiteList(1, PageSize, '', '', {
+      city: selectedFilterCity.map(el => el?.id),
+      location: selectedFilterLocation.map(el => el?.id),
+      customer_id: CustomersFilter.map((data) => data?.id)
+
+    }));
   };
 
   useEffect(() => {
     if (successUpdateLocation) {
       toast.success(translate('Location_Updated_Sucessfully.'));
-      dispatch(getSiteList(1, PageSize, '', ''));
+      dispatch(getSiteList(1, PageSize, '', '', {
+        city: selectedFilterCity.map(el => el?.id),
+        location: selectedFilterLocation.map(el => el?.id),
+        customer_id: CustomersFilter.map((data) => data?.id)
+
+      }));
       setVisibilityEditLocationModel(false);
       // it's for reseting object.
       dispatch({ type: EDIT_LOCATION_FAILED, payload: {} });
@@ -290,7 +303,12 @@ function Location() {
       }
       CheckIsItAccessible('assignCustomer', 'customer') &&
         dispatch(getAllCustomerNamesList());
-      dispatch(getSiteList(1, PageSize, '', ''));
+      dispatch(getSiteList(1, PageSize, '', '', {
+        city: selectedFilterCity.map(el => el?.id),
+        location: selectedFilterLocation.map(el => el?.id),
+        customer_id: CustomersFilter.map((data) => data?.id)
+
+      }));
     } else if (
       SuccessAddSite.status === 409 ||
       SuccessAddSite.status === 404 ||
@@ -314,7 +332,12 @@ function Location() {
       }
       CheckIsItAccessible('assignCustomer', 'customer') &&
         dispatch(getAllCustomerNamesList());
-      dispatch(getSiteList(1, PageSize, '', ''));
+      dispatch(getSiteList(1, PageSize, '', '', {
+        city: selectedFilterCity.map(el => el?.id),
+        location: selectedFilterLocation.map(el => el?.id),
+        customer_id: CustomersFilter.map((data) => data?.id)
+
+      }));
     } else if (
       SuccessUpdateSites.status === 409 ||
       SuccessUpdateSites.status === 404 ||
@@ -388,6 +411,8 @@ function Location() {
       dispatch(getSiteList(1, PageSize, '', '', {
         city: selectedFilterCity.map(el => el?.id),
         location: selectedFilterLocation.map(el => el?.id),
+        customer_id: CustomersFilter.map((data) => data?.id)
+
       }));
       // dispatch(setInitialVal());
       clearAllCheckbox();
@@ -460,6 +485,8 @@ function Location() {
       dispatch(getSiteList(1, PageSize, '', '', {
         city: selectedFilterCity.map(el => el?.id),
         location: selectedFilterLocation.map(el => el?.id),
+        customer_id: CustomersFilter.map((data) => data?.id)
+
       }));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
@@ -474,6 +501,8 @@ function Location() {
         getSiteList(page, PageSize, queryString, searchString, {
           city: selectedFilterCity.map(el => el?.id),
           location: selectedFilterLocation.map(el => el?.id),
+          customer_id: CustomersFilter.map((data) => data?.id)
+
         })
       );
     }
@@ -493,6 +522,8 @@ function Location() {
       getSiteList(1, PageSize, queryString, debouncedSearch, {
         city: selectedFilterCity.map(el => el?.id),
         location: selectedFilterLocation.map(el => el?.id),
+        customer_id: CustomersFilter.map((data) => data?.id)
+
       })
     );
   };

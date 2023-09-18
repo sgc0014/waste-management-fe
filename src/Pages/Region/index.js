@@ -200,7 +200,8 @@ function Location() {
       siteIds: selectedFilterSites.map(el => el?.id),
       city: selectedFilterCity.map(el => el?.id),
       location: selectedFilterLocation.map(el => el?.id),
-      region_type: LocationTypeFilter
+      region_type: LocationTypeFilter,
+      customer_id: customerIds
     }));
     setFilterModal(false);
   };
@@ -211,10 +212,14 @@ function Location() {
   };
 
   useEffect(() => {
+    const customerIds = CustomersFilter.map((data) => data.id);
+
     dispatch(getRegionList(1, PageSize, queryString, debouncedSearch, {
       siteIds: selectedFilterSites.map(el => el?.id),
       city: selectedFilterCity.map(el => el?.id),
       location: selectedFilterLocation.map(el => el?.id),
+      customer_id: customerIds
+
     }));
     setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -231,11 +236,15 @@ function Location() {
 
   useEffect(() => {
     if (successUpdateLocation) {
+      const customerIds = CustomersFilter.map((data) => data.id);
+
       toast.success(translate('Region_Updated_Sucessfully.'));
       dispatch(getRegionList(1, PageSize, '', '', {
         siteIds: selectedFilterSites.map(el => el?.id),
         city: selectedFilterCity.map(el => el?.id),
         location: selectedFilterLocation.map(el => el?.id),
+        customer_id: customerIds
+
       }));
       setVisibilityEditLocationModel(false);
       // it's for reseting object.
@@ -287,6 +296,8 @@ function Location() {
 
   useEffect(() => {
     if (SuccessAddRegion.status === 201) {
+      const customerIds = CustomersFilter.map((data) => data.id);
+
       toast.success(translate('Region_Added_Sucessfully.'));
       setCurrentPage(1);
       if (!(AddLocationBtnType === 'save&add')) {
@@ -302,6 +313,8 @@ function Location() {
         siteIds: selectedFilterSites.map(el => el?.id),
         city: selectedFilterCity.map(el => el?.id),
         location: selectedFilterLocation.map(el => el?.id),
+        customer_id: customerIds
+
       }));
     } else if (
       SuccessAddRegion.status === 409 ||
@@ -317,6 +330,8 @@ function Location() {
   }, [SuccessAddRegion]);
   useEffect(() => {
     if (SuccessUpdateRegion.status === 200) {
+      const customerIds = CustomersFilter.map((data) => data.id);
+
       toast.success(translate('Region_Updated_Sucessfully.'));
       setCurrentPage(1);
       setVisibilityEditLocationModel(false);
@@ -330,6 +345,8 @@ function Location() {
         siteIds: selectedFilterSites.map(el => el?.id),
         city: selectedFilterCity.map(el => el?.id),
         location: selectedFilterLocation.map(el => el?.id),
+        customer_id: customerIds
+
       }));
     } else if (
       SuccessUpdateRegion.status === 409 ||
@@ -401,10 +418,14 @@ function Location() {
 
   useEffect(() => {
     if (deleteLocationById === 204) {
+      const customerIds = CustomersFilter.map((data) => data.id);
+
       dispatch(getRegionList(1, PageSize, '', '', {
         siteIds: selectedFilterSites.map(el => el?.id),
         city: selectedFilterCity.map(el => el?.id),
         location: selectedFilterLocation.map(el => el?.id),
+        customer_id: customerIds
+
       }));
       // dispatch(setInitialVal());
       clearAllCheckbox();
@@ -473,11 +494,15 @@ function Location() {
 
   useEffect(() => {
     if (SuccessDeleteRegion === 204) {
+      const customerIds = CustomersFilter.map((data) => data.id);
+
       toast.success(translate('Region_deleted_successfully'));
       dispatch(getRegionList(1, PageSize, '', '', {
         siteIds: selectedFilterSites.map(el => el?.id),
         city: selectedFilterCity.map(el => el?.id),
         location: selectedFilterLocation.map(el => el?.id),
+        customer_id: customerIds
+
       }));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
@@ -487,12 +512,16 @@ function Location() {
 
   const handlePageChange = (page) => {
     if (page !== currentPage) {
+      const customerIds = CustomersFilter.map((data) => data.id);
+
       setCurrentPage(page);
       dispatch(
         getRegionList(page, PageSize, queryString, searchString, {
           siteIds: selectedFilterSites.map(el => el?.id),
           city: selectedFilterCity.map(el => el?.id),
           location: selectedFilterLocation.map(el => el?.id),
+          customer_id: customerIds
+
         })
       );
     }
@@ -508,11 +537,15 @@ function Location() {
 
   const onSortByClick = () => {
     setOrderByAsc(!orderByAsc);
+    const customerIds = CustomersFilter.map((data) => data.id);
+
     dispatch(
       getRegionList(1, PageSize, queryString, debouncedSearch, {
         siteIds: selectedFilterSites.map(el => el?.id),
         city: selectedFilterCity.map(el => el?.id),
         location: selectedFilterLocation.map(el => el?.id),
+        customer_id: customerIds
+
       })
     );
   };
