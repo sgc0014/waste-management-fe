@@ -292,18 +292,7 @@ function DestinationFilter({
                 handleSelectAll={handleSelectAll}
                 setSearchVechile={setSearchSite}
               />
-              <Box pt={"26px"} textAlign={"end"}>
-                <Button
-                  onClick={() => {
-                    setFavoriteMode(!favoriteMode);
-                  }}
-                  endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
-                >
-                  <Typography5 sx={{ color: "#717171" }}>
-                    {translate("Favorite_list")}
-                  </Typography5>
-                </Button>
-              </Box>
+
             </Grid>
 
             <Grid item xs={3}>
