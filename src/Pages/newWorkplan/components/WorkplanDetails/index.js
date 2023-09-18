@@ -39,10 +39,14 @@ import { ChevronLeft, ChevronRight, FilterAlt } from "@mui/icons-material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { translate } from "@/helpers/common";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getWorkplanType } from "@/Helper";
 import moment from "moment";
 import { OutlinedButton } from "@/Components/Buttons";
+import { exportWorkplanSummary } from "@/Redux/Action/workplanAction";
+import { toast } from "react-toastify";
+import axios1, { API } from '../../../../axiosConfig1';
+
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -130,6 +134,7 @@ function WorkplanDetails() {
   const [isAllSelected, setIsAllSelected] = React.useState(true);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [email, setEmail] = React.useState(null);
   const [dateAnchorEl, setStartDateEl] = React.useState(null);
   const openDate = Boolean(dateAnchorEl);
   const open = Boolean(anchorEl);
@@ -201,8 +206,97 @@ function WorkplanDetails() {
   };
 
   const [exportType, setExportType] = React.useState("email");
+  const [pendingTask, setPendingTask] = React.useState(null)
+
+
+  const dispatch = useDispatch()
 
   console.log("selectedworkplan", selectedWorkplan);
+
+  const handleSendReport = () => {
+    if (email && !!email.length) {
+      handleExportClose()
+      sendDoc()
+    } else {
+      toast.error('Please enter a valid email.')
+    }
+  }
+
+  React.useEffect(() => {
+    if (pendingTask) {
+      toast.info('Please wait preparing your file.')
+
+      getLinkForPending()
+    }
+  }, [pendingTask])
+
+  const getLinkForPending = async () => {
+    const status = await axios1
+      .get(`/api/${pendingTask?.task_id}/status`)
+    if (status?.data?.state === 'SUCCESS') {
+      setPendingTask(null)
+      window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
+
+    } else {
+      setTimeout(() => {
+        getLinkForPending()
+      }, 5000);
+    }
+  }
+
+
+  const generateDoc = async (email) => {
+
+    handleExportClose()
+    const link = document.createElement('a');
+    link.target = '_blank';
+    link.download = 'report_' + new Date().getTime();
+
+
+    await axios1
+      .post(
+        `/api/work_plan/export_work_plan_summary/${selectedWorkplan?.id}`,
+        {
+          isHebrew: localStorage.getItem('language') === 'he' ? true : false,
+          email: email,
+          file_format: 'xls'
+        },
+        { responseType: 'json' }
+      )
+      .then((res) => {
+        setPendingTask(res.data)
+
+
+      }).catch((err) => {
+        console.log(err)
+
+      })
+      ;
+  };
+  const sendDoc = async (email) => {
+
+    handleExportClose()
+
+
+    await axios1
+      .post(
+        `/api/work_plan/export_work_plan_summary/${selectedWorkplan?.id}`,
+        {
+          isHebrew: localStorage.getItem('language') === 'he' ? true : false,
+          email: email,
+          file_format: 'xls'
+        },
+        { responseType: 'json' }
+      )
+      .then((res) => {
+        toast.success('Email sent successfully')
+
+      }).catch((err) => {
+        console.log(err)
+
+      })
+      ;
+  };
   return (
     <Card sx={{ height: "100%" }}>
       <Box p={2}>
@@ -398,7 +492,10 @@ function WorkplanDetails() {
                   }}
                 >
                   <Box display={"flex"} flexDirection={"column"}>
-                    <StyledBox1 onClick={() => setExportType("excel")}>
+                    <StyledBox1 onClick={() => {
+                      generateDoc()
+                      setExportType("excel")
+                    }}>
                       <img
                         src={
                           exportType === "excel" ? excelLightSvg : excelDarkSvg
@@ -407,7 +504,7 @@ function WorkplanDetails() {
                       />
                       <Typography sx={{ fontSize: "9px" }}>
                         {" "}
-                        {translate("Export as")}{" "}
+                        {translate("Export as")}{" .xls"}
                       </Typography>
                     </StyledBox1>
                     <StyledBox1 onClick={() => setExportType("print")}>
@@ -437,33 +534,38 @@ function WorkplanDetails() {
                       </Typography>
                     </StyledBox1>
 
-                    <TextField
-                      sx={{
-                        maxWidth: "250px",
-                        mr: "10px",
-                        backgroundColor: "#F5F8FA",
-                        height: "44px",
-                        outline: "none",
-                        borderRadius: "6px",
-                        fontSize: "9px",
-                        border: "none !important",
-                        textAlign: "left",
-                        margin: ".4rem 0",
+                    {exportType === "email" && <>
+                      <TextField
+                        sx={{
+                          maxWidth: "250px",
+                          mr: "10px",
+                          backgroundColor: "#F5F8FA",
+                          height: "44px",
+                          outline: "none",
+                          borderRadius: "6px",
+                          fontSize: "9px",
+                          border: "none !important",
+                          textAlign: "left",
+                          margin: ".4rem 0",
 
-                        "& fieldset": {
-                          borderWidth: 0,
-                        },
-                      }}
-                      value={""}
-                      onChange={(e) => { }}
-                      variant="outlined"
-                      placeholder={"Email Here"}
-                      InputProps={{
-                        style: { height: "100%", fontSize: "9px" },
-                      }}
-                    />
+                          "& fieldset": {
+                            borderWidth: 0,
+                          },
+                        }}
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value)
+                        }}
+                        variant="outlined"
+                        placeholder={"Email Here"}
+                        InputProps={{
+                          style: { height: "100%", fontSize: "9px" },
+                        }}
+                      />
 
-                    <OutlinedButton>{translate("Send")}</OutlinedButton>
+                      <OutlinedButton onClick={() => handleSendReport()}>{translate("Send")}</OutlinedButton>
+                    </>}
+
                   </Box>
                 </Popover>
                 <IconButton

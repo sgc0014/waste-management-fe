@@ -139,7 +139,7 @@ function SingleCalendarPicker({ date, onChange, label, placeholder = null }) {
               placeholder: placeholder
             }}
             value={
-              String(moment(String(date)).format("DD/MM/YY"))
+              date ? String(moment(String(date)).format("DD/MM/YYYY")) : 'DD/MM/YYYY'
             }
           />
 
@@ -166,6 +166,7 @@ function SingleCalendarPicker({ date, onChange, label, placeholder = null }) {
                       ref={anchorRef}
                       value={date}
                       onChange={(newValue) => {
+                        setOpen(false);
                         onChange(newValue);
 
                       }}
@@ -187,7 +188,7 @@ function SingleCalendarPicker({ date, onChange, label, placeholder = null }) {
                           size="small"
                           maxRows={"40px"}
                           InputProps={{
-                            placeholder: "Today", // Placeholder text
+                            placeholder: "DD/MM/YYYY", // Placeholder text
                             style: { maxWidth: "150px" },
                           }}
                         />

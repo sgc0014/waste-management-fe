@@ -126,9 +126,11 @@ export const OutlinedButton = ({
   radius = "6px",
   size = "14px",
   children,
+  onClick
 }) => {
   return (
     <Box
+      onClick={onClick}
       sx={{
         display: "flex",
         justifyContent: "center",

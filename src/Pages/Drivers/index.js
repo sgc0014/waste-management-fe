@@ -809,7 +809,7 @@ function Drivers(props) {
                     </div>
                     {props?.isFromUser && (
                       <>
-                       {translate("Drivers")} 
+                        {translate("Drivers")}
                         <Switch {...label} onChange={() => props.setChange()} />
                         {translate("Users List")}
                       </>
@@ -915,7 +915,7 @@ function Drivers(props) {
                               });
                             }}
                           >
-                            <MdOutlineAdd /> {translate("Add Driver")} 
+                            <MdOutlineAdd /> {translate("Add Driver")}
                           </Button>
                         )}
                       </>
@@ -1302,9 +1302,7 @@ function Drivers(props) {
                                         {translate('View')}
                                       </Dropdown.Item>
                                     )}
-                                    {AuthData?.user_id ===
-                                      data?.created_by?.id && 
-                                      CheckIsItAccessible('edit', 'driver') ? (
+                                    {CheckIsItAccessible('change', 'driver') ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           EditViewGroup('edit', data.id);
@@ -1315,9 +1313,7 @@ function Drivers(props) {
                                     ) : (
                                       ''
                                     )}
-                                    {AuthData?.user_id ===
-                                      data?.created_by?.id &&
-                                      CheckIsItAccessible('delete', 'driver') ? (
+                                    {CheckIsItAccessible('delete', 'driver') ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           EditViewGroup('delete', data.id);

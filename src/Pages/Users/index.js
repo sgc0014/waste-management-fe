@@ -414,7 +414,7 @@ const Users = () => {
                         )}
 
                         {!buttonVisible &&
-                        CheckIsItAccessible("add", "user_data") ? (
+                          CheckIsItAccessible("add", "user_data") ? (
                           <Button
                             variant=""
                             className="btn btn-fill"
@@ -492,23 +492,23 @@ const Users = () => {
                                     variant=""
                                     id="dropdown-basic"
                                   >
-                                 {translate("Action")}  
+                                    {translate("Action")}
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
                                     {CheckIsItAccessible(
                                       "view",
                                       "user_data"
                                     ) && (
-                                      <Dropdown.Item
-                                        href={"/userdetails/" + data.id}
+                                        <Dropdown.Item
+                                          href={"/userdetails/" + data.id}
                                         // onClick={userViewHandleShow}
-                                      >
-                                   {translate("View")}    
-                                      </Dropdown.Item>
-                                    )}
+                                        >
+                                          {translate("View")}
+                                        </Dropdown.Item>
+                                      )}
                                     {data.disable_action === false &&
                                       CheckIsItAccessible(
-                                        "edit",
+                                        "change",
                                         "user_data"
                                       ) && (
                                         <Dropdown.Item
@@ -517,7 +517,7 @@ const Users = () => {
                                             handleUserUpdate(data.id)
                                           }
                                         >
-                                       {translate("Edit")}  
+                                          {translate("Edit")}
                                         </Dropdown.Item>
                                       )}
                                     {data.disable_action === false &&
@@ -531,7 +531,7 @@ const Users = () => {
                                             handleDeleteUserModal(data.id)
                                           }
                                         >
-                                        {translate("Delete")} 
+                                          {translate("Delete")}
                                         </Dropdown.Item>
                                       )}
                                   </Dropdown.Menu>
