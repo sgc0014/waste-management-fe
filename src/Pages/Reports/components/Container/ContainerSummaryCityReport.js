@@ -205,17 +205,17 @@ function SummaryCityReport({
 
 
     },
-    {
-      id: 'AVERAGE_CAPACITY_DURING_COLLECTION',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('AVERAGE_CAPACITY_DURING_COLLECTION'),
-      visible: true,
-      sortKey: 'AVERAGE_CAPACITY_DURING_COLLECTION'
+    // {
+    //   id: 'AVERAGE_CAPACITY_DURING_COLLECTION',
+    //   numeric: false,
+    //   disablePadding: false,
+    //   sortable: true,
+    //   label: translate('AVERAGE_CAPACITY_DURING_COLLECTION'),
+    //   visible: true,
+    //   sortKey: 'AVERAGE_CAPACITY_DURING_COLLECTION'
 
 
-    },
+    // },
 
 
   ]

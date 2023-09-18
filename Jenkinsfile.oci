@@ -1,9 +1,20 @@
-def custom_msg()
+def custom_msg_success()
 {
   def JENKINS_URL= "https://build.projaix.com"
   def JOB_NAME = env.JOB_NAME
   def BUILD_ID= env.BUILD_ID
-  def JENKINS_LOG= " FAILED: Job [${env.JOB_NAME}] Logs path: ${JENKINS_URL}/job/${JOB_NAME}/${BUILD_ID}/consoleText"
+  def JENKINS_JOB_URL = "${JENKINS_URL}/job/${JOB_NAME.replace('/', '/job/')}/${BUILD_ID}/consoleText"
+  def JENKINS_LOG = "SUCCESS: Job [${env.JOB_NAME}] URL: ${JENKINS_JOB_URL}"
+  return JENKINS_LOG
+}
+
+def custom_msg_failed ()
+{
+  def JENKINS_URL= "https://build.projaix.com"
+  def JOB_NAME = env.JOB_NAME
+  def BUILD_ID= env.BUILD_ID
+  def JENKINS_JOB_URL = "${JENKINS_URL}/job/${JOB_NAME.replace('/', '/job/')}/${BUILD_ID}/consoleText"
+  def JENKINS_LOG = "SUCCESS: Job [${env.JOB_NAME}] URL: ${JENKINS_JOB_URL}"
   return JENKINS_LOG
 }
 
@@ -252,11 +263,11 @@ pipeline {
     post {
         success {
           //slackSend color: '#36a64f', message: "${custom_msg()}"
-            slackSend( channel: "projaix-devops-alerts", color: "#36a64f", message: "${custom_msg()}")
+            slackSend( channel: "projaix-devops-alerts", color: "#36a64f", message: "${custom_msg_success()}")
         }
         failure {
           //slackSend color: '#ff0000', message: "${custom_msg()}"
-            slackSend( channel: "projaix-devops-alerts", color: "#ff0000", message: "${custom_msg()}")
+            slackSend( channel: "projaix-devops-alerts", color: "#ff0000", message: "${custom_msg_failed()}")
         }
     }
 }

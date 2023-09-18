@@ -480,7 +480,7 @@ export function EnhancedTableToolbar(props) {
         dashboardType === "input3" ?
 
           "/api/input3/summary_report/download"
-          : '/api/export_summary_report',
+          : '/api/summary_report/download',
         {
           ...filterQueryParams,
           offset: (allEvents) ? (dashboardType === "input3" ? 1000000 : 6000) : rowsPerPage,
@@ -528,7 +528,7 @@ export function EnhancedTableToolbar(props) {
 
   const getLinkForPending = async () => {
     const status = await axios1
-      .get(`/api/${pendingTask?.task_id}/status`)
+      .get(`/api/oci/${pendingTask?.task_id}/status`)
     if (status?.data?.state === 'SUCCESS') {
       setPendingTask(null)
       window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
