@@ -15,6 +15,7 @@ import {
 } from "@/Redux/Action/workplanAction";
 import CustomDialog from "@/Components/CustomDialog";
 import { CheckIsItAccessible } from "@/Helper";
+import { translate } from "@/helpers/common";
 
 
 export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
@@ -121,7 +122,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
           }}
           width={"95px"}
         >
-          {workplan?.status ?? "INACTIVE"}
+          {translate(workplan?.status) ?? translate("INACTIVE")}
         </Box>
         <IconButton onClick={(event) => {
           event.stopPropagation()
