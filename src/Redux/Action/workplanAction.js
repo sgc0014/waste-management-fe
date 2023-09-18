@@ -959,20 +959,20 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           ),
 
           start_time_type: workplanState?.start_time?.type,
-          week_days:
-            workplanState?.repeat !== "MONTH"
-              ? workplanState?.day_week_month
-              : [`${workplanState?.day_week_month[0]}`],
           start_date_gmt: "UTC",
+          end_date:
+            `${workplanState?.end_date} 12:00`,
           schedule_date:
+            workplanState?.start_date +
+            " " +
+            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+          start_date:
             workplanState?.start_date +
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
           day_week_month: workplanState?.repeat,
           month_type_date:
-            workplanState?.repeat === "MONTH"
-              ? `${workplanState?.day_week_month[1]?.dateTo} 12:00`
-              : null,
+            null,
           customer: authState?.AuthData?.userDetails?.customer_id,
           contract: authState?.AuthData?.userDetails?.contract_id,
           zones: finalZoneIds,
@@ -1048,21 +1048,22 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           ),
 
           start_time_type: workplanState?.start_time?.type,
-          week_days:
-            workplanState?.repeat !== "month"
-              ? workplanState?.day_week_month
-              : [`${workplanState?.day_week_month[0]}`],
           start_date_gmt: "UTC",
+
+          end_date:
+            `${workplanState?.end_date} 12:00`,
           schedule_date:
+            workplanState?.start_date +
+            " " +
+            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+          start_date:
             workplanState?.start_date +
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
           day_week_month: workplanState?.repeat,
 
           month_type_date:
-            workplanState?.repeat === "month"
-              ? `${workplanState?.day_week_month[1]?.dataTo} 12:00`
-              : null,
+            null,
 
           // work_plan_threshold: workplanState?.selectedThresholdList,
 
@@ -1126,6 +1127,28 @@ export const executeWorkplanSave =
         dispatch(onSelectCurrentWorkplan(workplan, false))
         dispatch(executeWorkplanSuccess(data));
         toast.success('Workplan executed successfully!')
+        if (cb) {
+          cb();
+        }
+      } catch (error) {
+        console.log("error execute", error);
+        dispatch(executeWorkplanFail(error));
+      }
+    };
+export const deactivateWorkplanSave =
+  (workplan, autoSelect, preSelectedWorkplan = false, cb) =>
+    async (dispatch, getState) => {
+      try {
+
+        const workplanState = getState().workplanReducer;
+        const { data } = await axios3.post(
+          `/workplan/deactivate/`, {
+          "work_plan_id": workplan?.id,
+        }
+        );
+        dispatch(onSelectCurrentWorkplan(workplan, false))
+
+        toast.success('Workplan deactivated successfully!')
         if (cb) {
           cb();
         }
@@ -1383,14 +1406,15 @@ export const onSelectCurrentWorkplan =
         }
       } catch (error) {
         console.log(error)
-
+        const finalWorkplan = {
+          ...workplan,
+          status: "INACTIVE"
+        }
 
         dispatch(
           setWorkplanAllFilter({
-            selectedWorkplan: {
-              ...workplan,
-
-            },
+            selectedWorkplan: finalWorkplan,
+            searchWorkplanList: searchWorkplanList ? searchWorkplanList.map(el => el?.id === finalWorkplan?.id ? finalWorkplan : el) : [],
             selectedWorkplanCountainers: [],
             selectWorkplanLoading: false
 

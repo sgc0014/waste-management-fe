@@ -273,6 +273,10 @@ function WorkplanList({ handleChange }) {
             (workplan?.schedule_date
               ? workplan?.schedule_date.split("T")[0]
               : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
+          end_date:
+            (workplan?.end_date
+              ? workplan?.end_date.split("T")[0]
+              : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
           start_time: {
             hours:
               (workplan.schedule_date
@@ -288,10 +292,6 @@ function WorkplanList({ handleChange }) {
           period: workplan?.period ?? 3,
 
           type: workplan?.type ?? "container",
-          day_week_month:
-            workplan?.repeat !== "MONTH"
-              ? workplan?.week_days
-              : [workplan?.week_days[0], { dateTo: workplan?.month_type_date }],
 
           activeDriver: workplan?.driver ?? null,
           vehicles:
@@ -401,7 +401,7 @@ function WorkplanList({ handleChange }) {
               {headCells
                 ?.filter((el) => el.visible)
                 .map((head) => (
-                  <TableCell sortDirection={"asc"}>
+                  <TableCell style={localStorage.getItem('language') === 'he' ? { textAlign: 'right' } : {}} sortDirection={"asc"}>
                     <StyledTypo> {head?.label}</StyledTypo>
                   </TableCell>
                 ))}
@@ -425,7 +425,7 @@ function WorkplanList({ handleChange }) {
                     ?.filter((el) => el.visible)
                     .map((head) =>
                       head?.id === "name" ? (
-                        <TableCell id="name">
+                        <TableCell id="name" style={localStorage.getItem('language') === 'he' ? { textAlign: 'right' } : {}}>
                           <Box
                             display="inline-flex"
                             alignItems={"center"}
@@ -480,13 +480,13 @@ function WorkplanList({ handleChange }) {
                           </Typography>
                         </TableCell>
                       ) : head?.id === "customer" ? (
-                        <TableCell>
+                        <TableCell style={localStorage.getItem('language') === 'he' ? { textAlign: 'right' } : {}}>
                           <StyledTypo2>
                             {workplan?.customer?.customer_name ?? "-"}
                           </StyledTypo2>
                         </TableCell>
                       ) : head?.id === "city" ? (
-                        <TableCell>
+                        <TableCell style={localStorage.getItem('language') === 'he' ? { textAlign: 'right' } : {}}>
                           <StyledTypo2>
                             {" "}
                             {workplan?.cities
@@ -495,9 +495,9 @@ function WorkplanList({ handleChange }) {
                                 .join(", ")
                               : "-"}
                           </StyledTypo2>
-                        </TableCell>
+                        </TableCell >
                       ) : head?.id === "last_executed" ? (
-                        <TableCell>
+                        <TableCell style={localStorage.getItem('language') === 'he' ? { textAlign: 'right' } : {}}>
                           <StyledTypo2>
                             {workplan?.last_executed
                               ? moment(workplan?.last_executed).format(
@@ -507,7 +507,7 @@ function WorkplanList({ handleChange }) {
                           </StyledTypo2>
                         </TableCell>
                       ) : head?.id === "status" ? (
-                        <TableCell>
+                        <TableCell style={localStorage.getItem('language') === 'he' ? { textAlign: 'right' } : {}}>
                           <Status
                             workplan={workplan}
                             dispatch={dispatch}

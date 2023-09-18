@@ -167,7 +167,7 @@ function WorkplanDetails() {
   const { selectedWorkplan, selectedWorkplanCountainers, workplanType } = useSelector((state) => state.workplanReducer);
 
   const StyledImg = (url) => {
-    return <img src={url} alt="alt text" style={{ marginRight: "7px" }} />;
+    return <img src={url} alt="alt text" style={localStorage.getItem('language') === 'he' ? { marginLeft: "7px" } : { marginRight: "7px" }} />;
   };
 
   console.log("selected", selectedOption);
@@ -648,7 +648,7 @@ function WorkplanDetails() {
               >
                 <StyledTypo1>
                   {StyledImg(clock2Svg)}
-                  {translate("Last Execution Date")}
+                  {translate("View Latest Results")}
                 </StyledTypo1>{" "}
                 <Typography
                   sx={{
@@ -668,7 +668,7 @@ function WorkplanDetails() {
                   </Link>
                 </Typography>
                 <IconButton>
-                  <img src={arrow1Svg} alt="calendar" />
+                  <img src={arrow1Svg} style={localStorage.getItem('language') === 'he' ? { transform: 'rotate(180deg)' } : {}} alt="calendar" />
                 </IconButton>
               </StyledBox1>
               <StyledBox1
@@ -695,7 +695,7 @@ function WorkplanDetails() {
                   </Link>
                 </Typography>
                 <IconButton>
-                  <img src={arrow1Svg} alt="calendar" />
+                  <img src={arrow1Svg} style={localStorage.getItem('language') === 'he' ? { transform: 'rotate(180deg)' } : {}} alt="calendar" />
                 </IconButton>
               </StyledBox1>
               <StyledBox1

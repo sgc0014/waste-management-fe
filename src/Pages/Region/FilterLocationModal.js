@@ -2,8 +2,14 @@ import { Col, Form, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { CheckIsItAccessible } from '../../Helper';
 import { translate } from "../../helpers/common";
+import { useSelector } from "react-redux";
 
 export default function FilterLocationModel(props) {
+
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Locations } = useSelector((state) => state.locationReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header">
@@ -20,9 +26,54 @@ export default function FilterLocationModel(props) {
                 selectedValues={props?.CustomersFilter}
                 onSelect={(data) => props?.setCustomersFilter(data)}
                 onRemove={(data) => props?.setCustomersFilter(data)}
+                onIt={true}
+
               />
             </Col>
           )}
+          <Col lg={12}>
+
+            <Form.Label>{translate("City(s)")}</Form.Label>
+            <CustomMultiSelect
+              options={Cities}
+              displayValue="name"
+              placeholder={translate("City")}
+              selectedValues={props.selectedFilterCity}
+              onSelect={(data) => props?.setSelectedFilterCity(data)}
+              onRemove={(data) => props?.setSelectedFilterCity(data)}
+              onIt={true}
+
+            />
+          </Col>
+          <Col lg={12}>
+
+            <Form.Label>{translate("Site(s)")}</Form.Label>
+            <CustomMultiSelect
+              options={Sites}
+              displayValue="name"
+              placeholder={translate("Site")}
+              selectedValues={props.selectedFilterSites}
+              onSelect={(data) => props?.setSelectedFilterSites(data)}
+              onRemove={(data) => props?.setSelectedFilterSites(data)}
+              onIt={true}
+
+            />
+          </Col>
+
+          <Col lg={12}>
+
+            <Form.Label>{translate("Location(s)")}</Form.Label>
+            <CustomMultiSelect
+              options={Locations}
+              displayValue="name"
+              placeholder={translate("Location")}
+              selectedValues={props.selectedFilterLocation}
+              onSelect={(data) => props?.setSelectedFilterLocation(data)}
+              onRemove={(data) => props?.setSelectedFilterLocation(data)}
+              onIt={true}
+
+            />
+          </Col>
           <Col lg={12}>
             <Form.Label>{translate("Location_Type")}</Form.Label>
             <Form.Select

@@ -126,8 +126,8 @@ function DestinationFilter({
   const { destinations, zones, locations, dashboardType, favoriteList } =
     useSelector((state) => state.filterReducer);
 
-  const { allSite } = useSelector((state) => state.siteReducer);
-  const { allRegion } = useSelector((state) => state.regionReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
   const handleSelectAll = (name, value) => {
 
     if (name.toLowerCase()?.includes("city")) {
@@ -249,7 +249,7 @@ function DestinationFilter({
             <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
               <RegionSection
                 selectedVechile={stateSelectedRegion}
-                vechiles={allRegion?.results?.map((el) => el?.name)}
+                vechiles={Region?.map((el) => el?.name)}
                 searchVechile={searchRegion}
                 setSelectedVechile={setSelectedRegion}
                 handleSelectAll={handleSelectAll}
@@ -260,7 +260,7 @@ function DestinationFilter({
           <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
             <SiteSection
               selectedVechile={stateSelectedSite}
-              vechiles={allSite?.results?.map((el) => el?.name)}
+              vechiles={Sites?.map((el) => el?.name)}
               searchVechile={searchSite}
               setSelectedVechile={setSelectedSite}
               handleSelectAll={handleSelectAll}
@@ -336,7 +336,7 @@ function DestinationFilter({
             <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
               <RegionSection
                 selectedVechile={stateSelectedRegion}
-                vechiles={allRegion?.results?.map((el) => el?.name)}
+                vechiles={Region?.map((el) => el?.name)}
                 searchVechile={searchRegion}
                 setSelectedVechile={setSelectedRegion}
                 handleSelectAll={handleSelectAll}
@@ -348,7 +348,7 @@ function DestinationFilter({
           <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
             <SiteSection
               selectedVechile={stateSelectedSite}
-              vechiles={allSite?.results?.map((el) => el?.name)}
+              vechiles={Sites?.map((el) => el?.name)}
               searchVechile={searchSite}
               setSelectedVechile={setSelectedSite}
               handleSelectAll={handleSelectAll}
