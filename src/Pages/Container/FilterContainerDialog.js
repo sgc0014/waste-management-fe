@@ -113,7 +113,7 @@ export const FilterContainerDialog = ({
           }
           {
             <Col lg={12}>
-              <Form.Label>{translate("Site_ID")}</Form.Label>
+              <Form.Label>{translate("Site")}</Form.Label>
               <CustomMultiSelect
                 options={allContainerSiteIds?.map((el) => ({
                   id: el?.id,
