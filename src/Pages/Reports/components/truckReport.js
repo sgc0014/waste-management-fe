@@ -478,8 +478,10 @@ export function EnhancedTableToolbar(props) {
     await axios1
       .post(
         dashboardType === "input3" ?
-
-          "/api/input3/summary_report/download"
+          allEvents ?
+            "/api/input3/summary_report/mass"
+            :
+            "/api/input3/summary_report/download"
           : '/api/summary_report/download',
         {
           ...filterQueryParams,
