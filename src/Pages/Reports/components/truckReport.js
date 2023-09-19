@@ -528,10 +528,15 @@ export function EnhancedTableToolbar(props) {
 
   const getLinkForPending = async () => {
     const status = await axios1
-      .get(`/api/oci/${pendingTask?.task_id}/status`)
+      .get(allEvents ? `/api/oci/${pendingTask?.task_id}/status` : `/api/${pendingTask?.task_id}/status`)
     if (status?.data?.state === 'SUCCESS') {
       setPendingTask(null)
-      window.open(pendingTask?.path, '_blank');
+      if (allEvents) {
+        window.open(pendingTask?.path, '_blank');
+      } else {
+
+        window.open(API.slice(0, -1) + pendingTask?.path, '_blank')
+      }
 
     }
     else if (status?.data?.state === 'FAILURE') {
