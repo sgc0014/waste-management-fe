@@ -333,7 +333,7 @@ export default function Share({
               ? allEvents && allowAll && type === "csv"
                 ? "/api/mass/summary_report"
                 : "/api/export_summary_report"
-              : "/api/export_docs_v2",
+              : "/api/detail_report",
           {
             ...finalQuery,
             all_event: (allEvents && allowAll) ? true : false
