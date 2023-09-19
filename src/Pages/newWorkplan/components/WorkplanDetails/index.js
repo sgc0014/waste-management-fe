@@ -255,7 +255,7 @@ function WorkplanDetails() {
 
     await axios1
       .post(
-        `/api/work_plan/export_work_plan_summary/${selectedWorkplan?.id}`,
+        `/api/work_plan/export_work_plan/${selectedWorkplan?.id}`,
         {
           isHebrew: localStorage.getItem('language') === 'he' ? true : false,
           email: email,
@@ -280,7 +280,7 @@ function WorkplanDetails() {
 
     await axios1
       .post(
-        `/api/work_plan/export_work_plan_summary/${selectedWorkplan?.id}`,
+        `/api/work_plan/export_work_plan/${selectedWorkplan?.id}`,
         {
           isHebrew: localStorage.getItem('language') === 'he' ? true : false,
           email: email,
