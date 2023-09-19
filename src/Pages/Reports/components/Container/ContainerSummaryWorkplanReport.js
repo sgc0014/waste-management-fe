@@ -21,17 +21,7 @@ function SummaryWorkplanReport({
 
 
   const {
-    zones,
-    destinations,
-    vechiles,
-    selectedDate,
-    selectedCity,
-    selectedZone,
-    selectedVechile,
-    selectBinPosition,
-    selectBinColorOptions,
-    selectBinSizeOptions,
-    selectedCapacityOptions,
+
     containerReport: {
       summaryWorkplan: reportsData
     },
@@ -201,17 +191,17 @@ function SummaryWorkplanReport({
 
 
     },
-    {
-      id: 'CAPACITY_DURING_COLLECTION',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CAPACITY_DURING_COLLECT'),
-      visible: true,
-      sortKey: 'CAPACITY_DURING_COLLECTION'
+    // {
+    //   id: 'CAPACITY_DURING_COLLECTION',
+    //   numeric: false,
+    //   disablePadding: false,
+    //   sortable: true,
+    //   label: translate('CAPACITY_DURING_COLLECT'),
+    //   visible: true,
+    //   sortKey: 'CAPACITY_DURING_COLLECTION'
 
 
-    },
+    // },
     {
       id: 'AFTER_COLLECTED_CAPACITY',
       numeric: false,

@@ -237,6 +237,10 @@ function WorkplanDetails() {
       setPendingTask(null)
       window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
 
+    } else if (status?.data?.state === 'FAILURE') {
+      setPendingTask(null)
+      toast.error('Something went wrong.')
+
     } else {
       setTimeout(() => {
         getLinkForPending()
@@ -255,7 +259,7 @@ function WorkplanDetails() {
 
     await axios1
       .post(
-        `/api/work_plan/export_work_plan_summary/${selectedWorkplan?.id}`,
+        `/api/work_plan/export_work_plan/${selectedWorkplan?.id}`,
         {
           isHebrew: localStorage.getItem('language') === 'he' ? true : false,
           email: email,
@@ -280,7 +284,7 @@ function WorkplanDetails() {
 
     await axios1
       .post(
-        `/api/work_plan/export_work_plan_summary/${selectedWorkplan?.id}`,
+        `/api/work_plan/export_work_plan/${selectedWorkplan?.id}`,
         {
           isHebrew: localStorage.getItem('language') === 'he' ? true : false,
           email: email,
@@ -487,7 +491,7 @@ function WorkplanDetails() {
                       borderRadius: "6px",
                       marginTop: "6px",
                       padding: "1rem",
-                      width: "150px",
+                      width: "200px",
                     },
                   }}
                 >

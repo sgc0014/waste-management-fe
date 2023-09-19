@@ -741,7 +741,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           start_time_type: workplanState?.start_time?.type,
           start_date_gmt: "UTC",
           end_date:
-            `${workplanState?.end_date} 12:00`,
+            workplanState?.repeat === 'INSTANT' || workplanState?.end_date === null ? null : `${workplanState?.end_date} 12:00`,
           schedule_date:
             workplanState?.start_date +
             " " +
@@ -831,7 +831,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           start_date_gmt: "UTC",
 
           end_date:
-            `${workplanState?.end_date} 12:00`,
+            workplanState?.repeat === 'INSTANT' || workplanState?.end_date === null ? null : `${workplanState?.end_date} 12:00`,
           schedule_date:
             workplanState?.start_date +
             " " +
