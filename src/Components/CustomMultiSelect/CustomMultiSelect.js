@@ -74,12 +74,12 @@ const CustomMultiSelect = ({
 
   const hanldeRemove = (option) => {
     let newSelectedValues = [...selectedValues];
-    if (newSelectedValues?.includes(option)) {
-      let index = newSelectedValues?.findIndex((x) => x.id === option.id);
-      if (index > -1) {
-        newSelectedValues?.splice(index, 1);
-        onRemove(newSelectedValues);
-      }
+    console.log('index', option, newSelectedValues)
+
+    let index = newSelectedValues?.findIndex((x) => x.id === option.id);
+    if (index > -1) {
+      newSelectedValues?.splice(index, 1);
+      onRemove(newSelectedValues);
     }
   };
   const selectedFinal = onIt
@@ -215,6 +215,7 @@ const CustomMultiSelect = ({
           <>
             <div className={styles.custom_select_items_box} ref={menuRef}>
               <div className={styles.custom_select_list}>
+                {console.log('selectedValues', selectedValues)}
                 {options &&
                   options?.length > 0 &&
                   options?.map((option, index) => {
@@ -231,7 +232,15 @@ const CustomMultiSelect = ({
                       return (
                         <span
                           key={index}
-                          onClick={() => hanldeSelect(option)}
+                          onClick={() => {
+                            if (isAssignContainer) {
+                              if (selectedValues.find(el => el?.id === option?.id)) {
+                                hanldeRemove(option)
+                                return;
+                              }
+                            }
+                            hanldeSelect(option)
+                          }}
                           style={{
                             display: "flex",
                             justifyContent: "space-between",
