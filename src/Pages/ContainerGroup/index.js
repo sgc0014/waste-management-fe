@@ -553,7 +553,7 @@ const Test = () => {
                                           className="customer-list mb-1"
                                           key={inner_item?.id}
                                         >
-                                          {inner_item?.container_id}
+                                          {inner_item?.name}
                                         </span>
                                       );
                                     })}
