@@ -487,7 +487,7 @@ function WorkplanDetails() {
                       borderRadius: "6px",
                       marginTop: "6px",
                       padding: "1rem",
-                      width: "150px",
+                      width: "200px",
                     },
                   }}
                 >
