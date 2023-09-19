@@ -21,23 +21,11 @@ function SummaryCityReport({
 
 
   const {
-    zones,
-    destinations,
-    vechiles,
-    selectedDate,
-    selectedCity,
-    selectedZone,
-    selectedVechile,
-    selectBinPosition,
-    selectBinColorOptions,
-    selectBinSizeOptions,
-    selectedCapacityOptions,
+
     containerReport: {
       summaryCity: reportsData
     },
-    selectedMeasures,
-    selectBinPositionOptions,
-    group_by
+
   } = useSelector((state) => state.filterReducer);
 
   const rows = reportsData?.data ?? [];
