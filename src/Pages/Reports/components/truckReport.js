@@ -483,7 +483,7 @@ export function EnhancedTableToolbar(props) {
           : '/api/summary_report/download',
         {
           ...filterQueryParams,
-          offset: (allEvents) ? (dashboardType === "input3" ? 1000000 : 6000) : rowsPerPage,
+          offset: (allEvents) ? 6000 : rowsPerPage,
           occurence_from: filterQueryParams?.occurence_from,
           occurence_to: filterQueryParams?.occurence_to,
           file_format: type,
