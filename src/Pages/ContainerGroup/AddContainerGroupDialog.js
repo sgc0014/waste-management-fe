@@ -19,8 +19,8 @@ import { translate } from "../../helpers/common";
 import { CurrencyInput } from "../../Components/Currency";
 import { Form } from "react-bootstrap";
 import { getContainerTypeLimited } from "@/API/Container/ContainerType";
-import { getRegionList } from "@/Redux/Action/regionAction";
-import { fetchSiteDefault } from "@/Redux/Action/siteAction";
+import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction";
+import { getAllSitesWithLimitedData } from "@/Redux/Action/siteAction";
 import { getAllContainers } from "@/API/Container/Container";
 
 export const AddContainerGroupDialog = (props) => {
@@ -135,7 +135,7 @@ export const AddContainerGroupDialog = (props) => {
         }
       }
 
-      addContainerGroup({ ...form, customer })
+      addContainerGroup({ ...form, customer, containers: selectedContainer.map((el) => el?.id) })
         .then(async (response) => {
           await getAllContainerGroupList();
           toast.success("Successfully Container group added!!");
@@ -152,9 +152,9 @@ export const AddContainerGroupDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ": " +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              "Something went wrong. Please try again!!"
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
           );
         });
     }
@@ -171,8 +171,8 @@ export const AddContainerGroupDialog = (props) => {
       .catch((error) => {
         toast.error("Something went wrong please try again");
       });
-    dispatch(getRegionList());
-    dispatch(fetchSiteDefault());
+    dispatch(getAllRegionWithLimitedData());
+    dispatch(getAllSitesWithLimitedData());
 
     getAllContainers(1, 99999999)
       .then((response) => {
@@ -189,8 +189,8 @@ export const AddContainerGroupDialog = (props) => {
   const { allContainerType, allContainers } = useSelector(
     (state) => state.containerReducer
   );
-  const { allRegion } = useSelector((state) => state.regionReducer);
-  const { siteIdOptions, allSite } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { siteIdOptions, Sites } = useSelector((state) => state.siteReducer);
   const handleAddOption = (data, type) => {
     if (type === "container_type") {
       console.log("addremove", data);
@@ -463,7 +463,7 @@ export const AddContainerGroupDialog = (props) => {
                   <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div>
                       <CustomMultiSelect
-                        options={allRegion?.results?.map((el) => ({
+                        options={Region?.map((el) => ({
                           id: el?.id,
                           name: el?.name,
                         }))}
@@ -484,7 +484,7 @@ export const AddContainerGroupDialog = (props) => {
                   <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div style={{ marginBottom: "10px" }}>
                       <CustomMultiSelect
-                        options={allSite?.results?.map((el) => ({
+                        options={Sites?.map((el) => ({
                           id: el?.id,
                           name: el?.name,
                         }))}
