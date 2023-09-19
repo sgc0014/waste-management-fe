@@ -524,32 +524,40 @@ export function EnhancedTableToolbar(props) {
     if (pendingTask) {
       toast.info('Please wait preparing your file.')
 
-      getLinkForPending()
+      setTimeout(() => {
+        getLinkForPending()
+      }, 2000);
     }
   }, [pendingTask])
 
   const getLinkForPending = async () => {
-    const status = await axios1
-      .get(allEvents ? `/api/oci/${pendingTask?.task_id}/status` : `/api/${pendingTask?.task_id}/status`)
-    if (status?.data?.state === 'SUCCESS') {
-      setPendingTask(null)
-      if (allEvents) {
-        window.open(pendingTask?.path, '_blank');
-      } else {
+    try {
+      const status = await axios1
+        .get(allEvents ? `/api/oci/${pendingTask?.task_id}/status` : `/api/${pendingTask?.task_id}/status`)
+      if (status?.data?.state === 'SUCCESS') {
+        setPendingTask(null)
+        if (allEvents) {
+          window.open(pendingTask?.path, '_blank');
+        } else {
 
-        window.open(API.slice(0, -1) + pendingTask?.path, '_blank')
+          window.open(API.slice(0, -1) + pendingTask?.path, '_blank')
+        }
+
       }
+      else if (status?.data?.state === 'FAILURE') {
+        setPendingTask(null)
+        toast.error('Something went wrong.')
 
-    }
-    else if (status?.data?.state === 'FAILURE') {
+      } else {
+        setTimeout(() => {
+          getLinkForPending()
+        }, 5000);
+      }
+    } catch (error) {
       setPendingTask(null)
       toast.error('Something went wrong.')
-
-    } else {
-      setTimeout(() => {
-        getLinkForPending()
-      }, 5000);
     }
+
   }
 
   const handleClick = (event) => {
