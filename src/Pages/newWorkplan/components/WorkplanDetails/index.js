@@ -237,6 +237,10 @@ function WorkplanDetails() {
       setPendingTask(null)
       window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
 
+    } else if (status?.data?.state === 'FAILURE') {
+      setPendingTask(null)
+      toast.error('Something went wrong.')
+
     } else {
       setTimeout(() => {
         getLinkForPending()
