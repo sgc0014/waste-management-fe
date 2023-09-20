@@ -427,6 +427,8 @@ export const AddContainerGroupDialog = (props) => {
                             name: el?.container_id,
                           }))}
                           displayValue={"name"}
+                          onSearch={handleSetFilter}
+
                           selectedValues={selectedContainer}
                           onSelect={(data) =>
                             handleAddOption(data, "container")
