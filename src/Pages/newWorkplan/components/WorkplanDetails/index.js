@@ -231,21 +231,11 @@ function WorkplanDetails() {
   }, [pendingTask])
 
   const getLinkForPending = async () => {
-    const status = await axios1
-      .get(`/api/${pendingTask?.task_id}/status`)
-    if (status?.data?.state === 'SUCCESS') {
-      setPendingTask(null)
-      window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
 
-    } else if (status?.data?.state === 'FAILURE') {
-      setPendingTask(null)
-      toast.error('Something went wrong.')
+    setPendingTask(null)
+    window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
 
-    } else {
-      setTimeout(() => {
-        getLinkForPending()
-      }, 5000);
-    }
+
   }
 
 
