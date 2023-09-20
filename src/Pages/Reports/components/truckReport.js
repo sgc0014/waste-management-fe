@@ -482,7 +482,13 @@ export function EnhancedTableToolbar(props) {
             "/api/input3/summary_report/mass"
             :
             "/api/input3/summary_report/download"
-          : '/api/summary_report/download',
+          :
+          allEvents ?
+            '/api/summary_report/download'
+            :
+            '/api/summary_report/page/download'
+
+        ,
         {
           ...filterQueryParams,
           offset: (allEvents) ? 6000 : rowsPerPage,

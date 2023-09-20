@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { Form } from "react-bootstrap";
 import styles from "./CustomMultiSelect.module.css";
 import closeIcon from "../../assets/images/close.svg";
@@ -40,6 +40,7 @@ const CustomMultiSelect = ({
   onIt = false,
   isAssignContainer = false,
   isUserPage = false,
+  onSearch = null
 }) => {
   const [openSelectMenu, setOpenSelectMenu] = useState(false);
   const [searchString, setSearchString] = useState("");
@@ -91,6 +92,18 @@ const CustomMultiSelect = ({
   const turnicateName = (name) => {
     return name.length > 6 ? `${name.slice(0, 6)}...` : name
   }
+
+  useEffect(() => {
+    const delayDebounceFn = setTimeout(() => {
+      console.log(searchString)
+      if (onSearch) {
+        onSearch(searchString)
+      }
+      // Send Axios request here
+    }, 1000)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [searchString])
   return (
     <div className={styles.custom_select_box}>
       {/* <Form.Label>{label}</Form.Label> */}
