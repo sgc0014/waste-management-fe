@@ -562,15 +562,9 @@ export function EnhancedTableToolbar(props) {
         }
 
       } else {
-        if (pendingTask?.status === 'SUCCESS') {
-          window.open(API.slice(0, -1) + pendingTask?.path, '_blank')
-          setPendingTask(null)
+        window.open(API.slice(0, -1) + pendingTask?.path, '_blank')
+        setPendingTask(null)
 
-        } else {
-
-          setPendingTask(null)
-          toast.error('Something went wrong.')
-        }
 
 
       }
