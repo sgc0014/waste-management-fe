@@ -179,7 +179,7 @@ export const EditContainerGroupDialog = (props) => {
     dispatch(getAllRegionWithLimitedData());
     dispatch(getAllSitesWithLimitedData());
 
-    getAllContainers(1, 99999999)
+    getAllContainers(1, 100)
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_SUCCESS,
@@ -223,19 +223,18 @@ export const EditContainerGroupDialog = (props) => {
       setSelectedContainer(data);
     }
   };
-  const handleSetFilter = (e) => {
-    e.preventDefault();
+  const handleSetFilter = (search) => {
     setLoading(true);
     getAllContainers(
       1,
-      99999999,
+      100,
       null,
       selectedContainerType
         ? selectedContainerType?.map((el) => el?.id)?.join(",")
         : null,
       null,
 
-      containerName,
+      search ?? containerName,
       null,
 
       selectedSiteId ? selectedSiteId?.map((el) => el?.id)?.join(",") : null,
@@ -261,7 +260,7 @@ export const EditContainerGroupDialog = (props) => {
     setSelectedRegion([]);
     setSelectedSiteId([]);
     setContainerName("");
-    getAllContainers(1, 99999999)
+    getAllContainers(1, 100)
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_SUCCESS,
@@ -441,6 +440,8 @@ export const EditContainerGroupDialog = (props) => {
                           }))}
                           displayValue={"name"}
                           selectedValues={selectedContainer}
+                          onSearch={handleSetFilter}
+
                           onSelect={(data) =>
                             handleAddOption(data, "container")
                           }
