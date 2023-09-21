@@ -8,7 +8,7 @@ import axios from "../../../../axiosConfig";
 import axios3 from "../../../../axiosConfig3";
 import axiosConfig from "axios";
 import useWebSocket, { ReadyState } from "react-use-websocket";
-import { isEmpty } from "lodash";
+import { isArray, isEmpty } from "lodash";
 
 import _ from "lodash";
 
@@ -713,8 +713,8 @@ export default function Index() {
   const [showPolygon, setShowPolygon] = React.useState(false);
   const [pins, setShowPins] = React.useState(true);
   const [containerPins, setShowContainerPins] = React.useState(true);
-  const [route, setShowRoute] = React.useState(true);
   const [singleVehicleMode, setSingleVehicleMode] = React.useState(null);
+  const [route, setShowRoute] = React.useState(true);
 
   const [pickDate, setPickDate] = React.useState(moment().format("YYYY-MM-DD"));
 
@@ -772,6 +772,108 @@ export default function Index() {
     searchPolygon,
     selectedTruckWeightDetail,
   } = useSelector((state) => state.mapReducer);
+  const {
+    selectedWorkplanCountainers
+  } = useSelector((state) => state.workplanReducer);
+  const [workplanRoutePolygon, setWorkplanPolygon] = React.useState([]);
+  const [workplanContainerRoute, setWorkplanContainerRoute] = React.useState(true);
+  const [selectedPoint, setSelectedPoint] = React.useState([]);
+
+
+
+
+  React.useEffect(() => {
+    if (selectedWorkplanCountainers && selectedWorkplanCountainers.length) {
+      let polygonsList = isArray(selectedWorkplanCountainers)
+        ? selectedWorkplanCountainers.map((el) => {
+          return {
+            ...el,
+            longitude: el?.LONGITUDE,
+            latitude: el?.LATITUDE,
+          };
+        })
+        : [];
+
+      // let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
+      console.log("polygonsList", polygonsList);
+      setWorkplanPolygon(polygonsList);
+      const lineCoord1 = getDirectionCoord(
+        polygonsList.map((el) => {
+          return {
+            location: {
+              lat: Number(el?.latitude),
+              lng: Number(el?.longitude),
+            },
+          };
+        })
+      );
+      console.log("lineCoord1==>", lineCoord1);
+    } else {
+      setWorkplanPolygon([]);
+    }
+  }, [selectedWorkplanCountainers]);
+  const getDirectionCoord = (formattedMapRoute, actual) => {
+    var routeCoord = [];
+    //lineCoordinates
+    for (
+      var i = 0, parts = [], max = 15;
+      i < formattedMapRoute.length;
+      i = i + max
+    )
+      parts.push(formattedMapRoute.slice(i, i + max + 1));
+
+    const directionsService = new window.google.maps.DirectionsService();
+
+    for (var i = 0; i < parts.length; i++) {
+      var lastIndex = parts[i].length - 1;
+      var start = parts[i][0].location;
+      var end = parts[i][lastIndex].location;
+      // Waypoints does not include first station (origin) and last station (destination)
+      var waypoints = [];
+      waypoints = parts[i];
+      waypoints = orderBy(parts[i], "EVENT_START");
+
+      waypoints.splice(0, 1);
+      waypoints.splice(waypoints.length - 1, 1);
+
+      // for (var j = 1; j < parts[i].length - 1; j++) {
+      //   waypoints.push({ location: { lat: parts[i][j]?.lat, lng: parts[i][j]?.lng } });
+      // }
+      // Service options
+
+      // Send request
+      directionsService.route(
+        {
+          origin: start,
+          destination: end,
+          waypoints: waypoints,
+          travelMode: window.google.maps.TravelMode.DRIVING,
+          optimizeWaypoints: true,
+        },
+
+        (result, status) => {
+          setZoom(15);
+          setCenter({
+            lat: formattedMapRoute[0]?.location?.lat,
+            lng: formattedMapRoute[0]?.location?.lng,
+          });
+
+          if (status === window.google.maps.DirectionsStatus.OK) {
+            const overViewCoords = result.routes[0].overview_path;
+            console.log("overViewCoords", overViewCoords, route);
+
+            setWorkplanContainerRoute(overViewCoords);
+
+
+          } else {
+            console.warn(`error fetching directions ${status}`);
+          }
+        }
+      );
+    }
+    console.log("lineCoord", routeCoord);
+    return routeCoord;
+  };
 
   const { readyState, lastJsonMessage, sendMessage } = useWebSocket(
     process.env.REACT_APP_WS_URL,
@@ -1946,6 +2048,7 @@ export default function Index() {
                         />
                       );
                     })
+
                 }
               </MarkerClusterer>
               <MarkerClusterer
@@ -1976,6 +2079,29 @@ export default function Index() {
                   })
                 }
               </MarkerClusterer>
+              {activeMapTab === 'workplan' && workplanContainerRoute.length > 0 && (
+                <Polyline
+                  path={workplanContainerRoute}
+                  geodesic={false}
+                  options={{
+                    strokeColor: "#7854C2",
+                    strokeOpacity: 1,
+                    strokeWeight: 7,
+                  }}
+                />
+              )}
+              {activeMapTab === 'workplan' && workplanRoutePolygon.map((marker, i) => (
+                <CustomMarker1
+                  lat={Number(marker.latitude)}
+                  lng={Number(marker.longitude)}
+                  num={i + 1}
+                  isLast={i + 1 === workplanRoutePolygon.length}
+                  data={marker}
+
+                  selectedPoint={selectedPoint}
+                  setSelectedPoint={setSelectedPoint}
+                />
+              ))}
               {
                 (!selectedTruckWeightDetail ||
                   selectedTruckWeightDetail?.length === 0) &&

@@ -115,10 +115,9 @@ export default function RoutesWrapper() {
 
   useEffect(() => {
     if (
-      router.pathname.includes("/newWorkplan")
+      router.pathname.includes("/newWorkplan") || router.pathname.includes("/interactivemap")
     ) {
       if (
-        !mapLoading &&
         isLoggedIn
       ) {
         dispatch(fetchWorkplanDefaultData());
