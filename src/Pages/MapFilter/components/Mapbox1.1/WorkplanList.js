@@ -45,10 +45,10 @@ export default function WorkplanList({ setZoom }) {
 
 
   const workplanType = [
-    { value: "open", label: translate("Active"), color: "#41C76D" }, //workplan executed
-    { value: "active", label: translate("In Progress"), color: "#3292EB" }, //workplan currently in_progress
-    { value: "completed", label: translate("Inactive"), color: "#EF0C1A" }, //workplan ended
-    { value: "in_active", label: translate("Completed"), color: "#7239EA" }, //workplan not scheduled for today or not executed
+    { value: "ACTIVE", label: translate("Active"), color: "#41C76D" }, //workplan executed
+    { value: "IN_PROGRESS", label: translate("In Progress"), color: "#3292EB" }, //workplan currently in_progress
+    { value: "COMPLETED", label: translate("Inactive"), color: "#EF0C1A" }, //workplan ended
+    { value: "INACTIVE", label: translate("Completed"), color: "#7239EA" }, //workplan not scheduled for today or not executed
   ];
   const [expanded, setExpanded] = React.useState(null);
   const [city, setCity] = React.useState(null);
