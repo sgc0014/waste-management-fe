@@ -253,7 +253,8 @@ function WorkplanDetails() {
         {
           isHebrew: localStorage.getItem('language') === 'he' ? true : false,
           email: email,
-          file_format: 'xls'
+          file_format: 'xls',
+          total_containers: selectedWorkplanCountainers.length
         },
         { responseType: 'json' }
       )
