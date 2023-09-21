@@ -643,7 +643,7 @@ export function EnhancedTableToolbar(props) {
           <Stack direction="row" spacing={1} alignItems="center">
             <Typography fontSize={"small"}>
               {" "}
-              {translate("Page_events")}
+              {/* {translate("Page_events")} */}
             </Typography>
 
             <CustomSwitch
@@ -655,11 +655,11 @@ export function EnhancedTableToolbar(props) {
                     : allEvents3
               }
               onChange={() => {
-                tabValue === 0
-                  ? setAllEvents1(!allEvents1)
-                  : tabValue === 1
-                    ? setAllEvents2(!allEvents2)
-                    : setAllEvents3(!allEvents3);
+                // tabValue === 0
+                //   ? setAllEvents1(!allEvents1)
+                //   : tabValue === 1
+                //     ? setAllEvents2(!allEvents2)
+                //     : setAllEvents3(!allEvents3);
               }}
               inputProps={{ "aria-label": "ant design" }}
             />
