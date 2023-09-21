@@ -105,13 +105,8 @@ const WorkplanListTable = ({
   const isOnline = (data) => !!data?.latitude;
 
   const filteredData =
-    data &&
-    data.filter((el) =>
-      !!search.length
-        ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-        el?.name?.toLowerCase()?.includes(search?.toLowerCase())
-        : true
-    );
+    data
+
   const handleClickWorkplan = (data) => {
     dispatch(
       setAllFilter({
