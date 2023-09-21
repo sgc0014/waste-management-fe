@@ -272,7 +272,7 @@ export default function Share({
       type: "email",
       file_format: type,
       email,
-      page: dashboardType === 'container' ? page : (reportType === "summary" && !allEvents) ? page : 1,
+      page: dashboardType === 'container' ? page : (reportType === "summary" && !allEvents) ? page : !allEvents ? page : 1,
       order: dashboardType === 'container' ? order.toUpperCase() : order,
       sort,
       columns_headers: uniq(finalHeaders),
