@@ -14,7 +14,7 @@ def custom_msg_failed ()
   def JOB_NAME = env.JOB_NAME
   def BUILD_ID= env.BUILD_ID
   def JENKINS_JOB_URL = "${JENKINS_URL}/job/${JOB_NAME.replace('/', '/job/')}/${BUILD_ID}/consoleText"
-  def JENKINS_LOG = "SUCCESS: Job [${env.JOB_NAME}] URL: ${JENKINS_JOB_URL}"
+  def JENKINS_LOG = "FAILED: Job [${env.JOB_NAME}] URL: ${JENKINS_JOB_URL}"
   return JENKINS_LOG
 }
 
