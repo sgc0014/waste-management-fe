@@ -730,7 +730,7 @@ export function EnhancedTableToolbar(props) {
         <Stack direction={localStorage.getItem('language') === 'he' ? "row-reverse" : "row"} spacing={1} alignItems="center">
           <Typography sx={{
             marginRight: localStorage.getItem('language') === 'he' ? '8px' : '0'
-          }} fontSize={'small'}> {translate("Page_events")}</Typography>
+          }} fontSize={'small'}> { }</Typography>
 
           <CustomSwitch checked={
             tabValue === 0 ?
@@ -738,13 +738,13 @@ export function EnhancedTableToolbar(props) {
               tabValue === 1 ? allEvents2
                 : allEvents3
           } onChange={() => {
-            tabValue === 0 ?
-              setAllEvents1(!allEvents1)
-              :
-              tabValue === 1 ?
-                setAllEvents2(!allEvents2)
-                :
-                setAllEvents3(!allEvents3)
+            // tabValue === 0 ?
+            //   setAllEvents1(!allEvents1)
+            //   :
+            //   tabValue === 1 ?
+            //     setAllEvents2(!allEvents2)
+            //     :
+            //     setAllEvents3(!allEvents3)
 
           }} inputProps={{ 'aria-label': 'ant design' }} />
           <Typography fontSize={'small'}> {translate("All_events")}</Typography>

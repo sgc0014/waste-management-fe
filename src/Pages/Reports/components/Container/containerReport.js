@@ -599,7 +599,9 @@ export function EnhancedTableToolbar(props) {
       </Box>
       {!hidePageEvents && <FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
-          <Typography fontSize={'small'}> {translate("Page events")}</Typography>
+          <Typography fontSize={'small'}>
+            {/* {translate("Page events")} */}
+          </Typography>
 
           <CustomSwitch checked={
             tabValue === 0 ?
@@ -607,16 +609,16 @@ export function EnhancedTableToolbar(props) {
               tabValue === 1 ? allEvents2
                 : allEvents3
           } onChange={() => {
-            tabValue === 0 ?
-              setAllEvents1(!allEvents1)
-              :
-              tabValue === 1 ?
-                setAllEvents2(!allEvents2)
-                :
-                setAllEvents3(!allEvents3)
-                  ?
-                  setAllEvents3(!allEvents3)
-                  : setAllEvents4(!allEvents4)
+            // tabValue === 0 ?
+            //   setAllEvents1(!allEvents1)
+            //   :
+            //   tabValue === 1 ?
+            //     setAllEvents2(!allEvents2)
+            //     :
+            //     setAllEvents3(!allEvents3)
+            //       ?
+            //       setAllEvents3(!allEvents3)
+            //       : setAllEvents4(!allEvents4)
 
           }} inputProps={{ 'aria-label': 'ant design' }} />
           <Typography fontSize={'small'}> {translate("All events")}</Typography>
