@@ -745,10 +745,10 @@ function Location() {
                           <th>{translate('customer(s)')}</th>
                         )}
                         <th>{translate('DESCRIPTION_(OPTIONAL)')}</th>
-                        <th>{translate('CREATED_BY')}</th>
+                        <th style={{ minWidth: '72px' }}>{translate('CREATED_BY')}</th>
                         <th>
                           <span
-                            style={{ display: 'flex' }}
+                            style={{ display: 'flex', minWidth: '72px' }}
                             className="cursor-pointer"
                             onClick={onSortByClick}
                           >
