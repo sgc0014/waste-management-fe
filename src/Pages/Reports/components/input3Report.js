@@ -464,7 +464,8 @@ export function EnhancedTableToolbar(props) {
     const status = await axios1.get(`/api/${pendingTask?.task_id}/status`);
     if (status?.data?.state === "SUCCESS") {
       setPendingTask(null);
-      window.open(API.slice(0, -1) + pendingTask?.path, "_blank");
+      window.open(API.slice(0, -1) + status?.data?.path, '_blank');
+
     } else {
       setTimeout(() => {
         getLinkForPending();
