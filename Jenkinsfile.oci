@@ -105,6 +105,7 @@ pipeline {
                           sh label: "Setting image tag", script: '''
                           argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
                           argocd --plaintext app set ${APP_DEV} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          argocd app sync ${APP_DEV} # Do not need to wait 3 mins https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automated-sync-semantics
                           '''
                       }
                       retry(2) {
@@ -152,6 +153,7 @@ pipeline {
                           sh label: "Setting image tag", script: '''
                           argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
                           argocd --plaintext app set ${APP_PRE_QA} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          argocd app sync ${APP_PRE_QA} # Do not need to wait 3 mins https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automated-sync-semantics
                           '''
                       }
                       retry(2) {
@@ -199,6 +201,7 @@ pipeline {
                           sh label: "Setting image tag", script: '''
                           argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
                           argocd --plaintext app set ${APP_QA} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          argocd app sync ${APP_QA} # Do not need to wait 3 mins https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automated-sync-semantics
                           '''
                       }
                       retry(2) {
@@ -246,12 +249,15 @@ pipeline {
                           sh label: "Setting image tag", script: '''
                           argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
                           argocd --plaintext app set ${APP_PROD} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          argocd app sync ${APP_PROD} # Do not need to wait 3 mins https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automated-sync-semantics
+
                           '''
                       }
                       retry(2) {
                           timeout(time: 25, unit: 'MINUTES') {
                             sh label: "Wait for sync to finish", script: '''
                             argocd --plaintext app wait ${APP_PROD} --health --timeout 30
+            
                             '''
                           }
                       }
@@ -263,11 +269,11 @@ pipeline {
     post {
         success {
           //slackSend color: '#36a64f', message: "${custom_msg()}"
-            slackSend( channel: "projaix-devops-alerts", color: "#36a64f", message: "${custom_msg_success()}")
+            slackSend( channel: "projaix-devops-alerts", color: "good", message: "${custom_msg_success()}")
         }
         failure {
           //slackSend color: '#ff0000', message: "${custom_msg()}"
-            slackSend( channel: "projaix-devops-alerts", color: "#ff0000", message: "${custom_msg_failed()}")
+            slackSend( channel: "projaix-devops-alerts", color: "danger", message: "${custom_msg_failed()}")
         }
     }
 }
