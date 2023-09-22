@@ -1990,6 +1990,7 @@ export const deleteWorkplanRuleDelete =
         const filteredRules = ruleList?.filter((each) => each?.id !== rule?.id);
 
         dispatch(deleteWorkplanRuleSuccess(filteredRules));
+        toast.success('Waste Category deleted successfully')
       }
     } catch (error) {
       console.log(error);

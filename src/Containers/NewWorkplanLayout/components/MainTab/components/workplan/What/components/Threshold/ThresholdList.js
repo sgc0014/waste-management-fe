@@ -5,7 +5,7 @@ import {
   Typography,
   styled
 } from "@mui/material";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import {
   getAllContainersCount
@@ -22,6 +22,7 @@ import whiteEyeSvg from "../../../../../../../../../assets/images/light-eye.svg"
 import whiteClipboardSvg from "../../../../../../../../../assets/images/white-clipboard.svg";
 import whiteDustbinsSvg from "../../../../../../../../../assets/images/white-dustbins.svg";
 import whitePencilSvg from "../../../../../../../../../assets/images/white-pencil.svg";
+import CustomDialog from "@/Components/CustomDialog";
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
@@ -75,13 +76,7 @@ const ThresholdList = ({
     }
   };
 
-  const handleDeleteThreshold = (threshold) => {
-    dispatch(
-      setWorkplanAllFilter({
-        thresholdList: thresholdList?.filter((el) => el?.id !== threshold?.id),
-      })
-    );
-  };
+
 
   const handleAddThresholdToWorkplan = (data) => {
     dispatch(
@@ -116,11 +111,7 @@ const ThresholdList = ({
 
         });
       });
-      getAllContainersCount({
-        site: container_sites_ids.join(","),
-        region: container_regions_ids.join(","),
-        group: container_groups_ids.join(","),
-      })
+
       getAllContainersCount(
         {
           site: container_sites_ids.join(','),
@@ -133,10 +124,10 @@ const ThresholdList = ({
         .then(res => {
 
           dispatch(setWorkplanAllFilter({
-            containersCount: res?.data?.container_count + container_ids.length,
+            containersCount: res?.data?.container_count,
             target: {
               ...target,
-              collectedContainerNumber: [0, res?.data?.container_count + container_ids.length ?? 100],
+              collectedContainerNumber: [0, res?.data?.container_count ?? 100],
             },
           }))
 
@@ -155,8 +146,37 @@ const ThresholdList = ({
     }
   }, [thresholdList]);
 
+  const [openDelete, setOpenDelete] = useState(false);
+
+
+  const handleClickOpenDelete = (thres) => {
+    setOpenDelete(thres);
+
+
+  };
+
+  const handleCloseDeleteModal = (value) => {
+    setOpenDelete(false);
+  };
+
+  const handleConfirmDelete = () => {
+    dispatch(
+      setWorkplanAllFilter({
+        thresholdList: thresholdList?.filter((el) => el?.id !== openDelete?.id),
+      })
+    );
+    setOpenDelete(false);
+
+
+  };
+
   return (
     <Box className={"test"} sx={{ position: "relative" }}>
+      <CustomDialog
+        onClose={handleCloseDeleteModal}
+        open={openDelete}
+        onConfirm={handleConfirmDelete}
+        title={"Are you sure you want to delete the collection reason?"} />
       <Box mt={"20px"}>
         <Divider />
         <Box
@@ -201,7 +221,7 @@ const ThresholdList = ({
                 threshold={threshold}
                 handleSelectThreshold={handleSelectThreshold}
                 selectedThresholdList={selectedThresholdList}
-                handleDeleteThreshold={handleDeleteThreshold}
+                handleDeleteThreshold={handleClickOpenDelete}
                 handleAddThresholdToWorkplan={handleAddThresholdToWorkplan}
                 handleRemoveThresholdToWorkplan={
                   handleRemoveThresholdToWorkplan

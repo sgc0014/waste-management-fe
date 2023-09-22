@@ -37,6 +37,7 @@ import {
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import { translate } from "@/helpers/common";
+import CustomDialog from "@/Components/CustomDialog";
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
@@ -72,6 +73,8 @@ const WasteCategoryList = ({
 
   const [search, setSearch] = useState("");
   const [filtered, setfiltered] = useState([]);
+  const [openDelete, setOpenDelete] = useState(false);
+
 
   const { allSelectedRuleList, ruleList } = useSelector(
     (state) => state.workplanReducer
@@ -103,8 +106,30 @@ const WasteCategoryList = ({
       setfiltered([]);
     }
   }, [search,]);
+
+  const handleClickOpenDelete = (workplan) => {
+    setOpenDelete(workplan);
+
+
+  };
+
+  const handleCloseDeleteModal = (value) => {
+    setOpenDelete(false);
+  };
+
+  const handleConfirmDelete = () => {
+    dispatch(deleteWorkplanRuleDelete(openDelete?.id));
+    setOpenDelete(false);
+
+
+  };
   return (
     <Box className={"test"} sx={{ position: "relative" }}>
+      <CustomDialog
+        onClose={handleCloseDeleteModal}
+        open={openDelete}
+        onConfirm={handleConfirmDelete}
+        title={"Are you sure you want to delete the waste category?"} />
       <Box mt={"20px"}>
         <Divider />
         <Box
@@ -187,6 +212,7 @@ const WasteCategoryList = ({
                 handleAddRule={handleAddRule}
                 handleRemoveRule={handleRemoveRule}
                 setNameMode={setNameMode}
+                handleClickOpenDelete={handleClickOpenDelete}
               />
             ))}
 
@@ -212,6 +238,7 @@ export const SingleWasteCategory = ({
   handleAddRule,
   handleRemoveRule,
   setNameMode,
+  handleClickOpenDelete
 }) => {
   const dispatch = useDispatch();
   const [open, setOpen] = React.useState(false);
@@ -324,7 +351,7 @@ export const SingleWasteCategory = ({
               src={hover === "delete" ? greenDustbinSvg : whiteDustbinsSvg}
               alt="dustbin"
               onClick={() => {
-                dispatch(deleteWorkplanRuleDelete(rule));
+                handleClickOpenDelete(rule)
               }}
               onMouseOver={() => setHover("delete")}
               onMouseLeave={() => setHover("")}
