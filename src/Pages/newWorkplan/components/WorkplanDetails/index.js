@@ -642,7 +642,7 @@ function WorkplanDetails() {
             <StyledBox1>
               <StyledTypo1>
                 {StyledImg(clock3Svg)}
-                {translate("Start Date")}
+                {translate("Schedule Info")}
               </StyledTypo1>{" "}
               <StyledTypo2>
                 {console.log('selectedWorkplan', selectedWorkplan, selectedWorkplan?.day_week_month === 'DAY'
