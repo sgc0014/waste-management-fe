@@ -16,6 +16,7 @@ import ThresholdList from "./ThresholdList";
 import ThresholdAdd from "./AddThreshold";
 import ThresholdView from "./ViewThreshold";
 import { BackButton, ContainedButton } from "@/Components/Buttons";
+import { toast } from "react-toastify";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
@@ -35,7 +36,7 @@ const Typography3 = styled(MuiTypography, {
 const ThresholdComponent = ({ handleReset, setActiveTab }) => {
   const [mode, setMode] = useState("list");
   const [thAction, setThAction] = useState("");
-  const { previewMode, selectedThresholdList } = useSelector(
+  const { previewMode, thresholdList } = useSelector(
     (state) => state.workplanReducer
   );
   const dispatch = useDispatch();
@@ -67,11 +68,17 @@ const ThresholdComponent = ({ handleReset, setActiveTab }) => {
             showIcon={false}
             sx={{ marginLeft: "auto" }}
             onClick={() => {
-              dispatch(
-                setWorkplanAllFilter({
-                  thresholdTab: 2,
-                })
-              );
+              if (thresholdList && !!thresholdList.length) {
+
+                dispatch(
+                  setWorkplanAllFilter({
+                    thresholdTab: 2,
+                  })
+                );
+                return
+              }
+              toast.error('Please create atleast one collection reason')
+
             }}
           >
             Select Collection Logic

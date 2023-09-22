@@ -18,6 +18,7 @@ import {
 } from "@/Redux/Action/workplanAction";
 import { max } from "lodash";
 import { translate } from "@/helpers/common";
+import { toast } from "react-toastify";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -32,7 +33,7 @@ function Target({ setActiveTab }) {
   const dispatch = useDispatch();
 
   const { previewMode, target, selectedRuleList,
-    containersCount
+    containersCount, thresholdList
   } = useSelector(
     (state) => state.workplanReducer
   );
@@ -41,7 +42,7 @@ function Target({ setActiveTab }) {
     collectedContainerPercentage,
     collectedWeight,
     workingHours,
-    stateActiveTasks=[],
+    stateActiveTasks = [],
   } = target;
 
   console.log("ut", collectedContainerNumber, collectedContainerPercentage);
@@ -180,7 +181,13 @@ function Target({ setActiveTab }) {
         </Button>
         {!previewMode && (
           <ContainedButton
-            setActiveTab={() => setActiveTab("whom")}
+            setActiveTab={() => {
+              if (thresholdList && !!thresholdList.length) {
+                setActiveTab("whom")
+                return
+              }
+              toast.error('Please create atleast one collection reason')
+            }}
             showIcon={false}
           >
             {translate("Assign Workplan")}
