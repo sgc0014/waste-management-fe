@@ -810,6 +810,7 @@ export default function Index() {
       console.log("lineCoord1==>", lineCoord1);
     } else {
       setWorkplanPolygon([]);
+      setWorkplanContainerRoute([])
     }
   }, [selectedWorkplanCountainers]);
   const getDirectionCoord = (formattedMapRoute, actual) => {
