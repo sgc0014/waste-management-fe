@@ -645,9 +645,24 @@ function WorkplanDetails() {
                 {translate("Start Date")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-                {selectedWorkplan && selectedWorkplan?.schedule_date
+                {console.log('selectedWorkplan', selectedWorkplan, selectedWorkplan?.day_week_month === 'DAY'
                   ?
-                  (selectedWorkplan?.schedule_date.split("T")[0] + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type)
+
+                  (selectedWorkplan?.day_week_month + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type) : '')}
+                {selectedWorkplan && selectedWorkplan?.day_week_month
+                  ?
+                  selectedWorkplan?.day_week_month === 'DAY'
+                    ?
+
+                    ('Daily' + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type)
+                    :
+                    selectedWorkplan?.day_week_month === 'WEEK' ?
+                      'Weekly' + " " + (selectedWorkplan?.week_days && !!selectedWorkplan?.week_days.length ? selectedWorkplan?.week_days.join(', ') + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type : ' ')
+                      :
+                      selectedWorkplan?.day_week_month === 'INSTANT' ?
+                        'Instant'
+                        :
+                        ''
                   : '-'
 
                 }
