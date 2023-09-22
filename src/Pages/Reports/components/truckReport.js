@@ -544,7 +544,7 @@ export function EnhancedTableToolbar(props) {
         if (status?.data?.state === 'SUCCESS') {
           setPendingTask(null)
           if (allEvents) {
-            window.open(pendingTask?.path, '_blank');
+            window.open(API.slice(0, -1) + status?.data?.path, '_blank');
           } else {
 
             window.open(API.slice(0, -1) + pendingTask?.path, '_blank')
