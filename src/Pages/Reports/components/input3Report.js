@@ -424,7 +424,7 @@ export function EnhancedTableToolbar(props) {
           offset: allEvents ? dashboardType === "input3" ? 100000 : 6000 : rowsPerPage,
           occurence_from: filterQueryParams?.occurence_from,
           occurence_to: filterQueryParams?.occurence_to,
-          file_format: type,
+          file_format: 'xls',
           page: (allEvents && dashboardType === "input3") ? 1 : page,
           all_event: allEvents ? true : false,
           order: order,
@@ -704,7 +704,7 @@ export function EnhancedTableToolbar(props) {
           onClick={() => generateDoc()}
           disabled={loading || pendingTask}
         >
-          {pendingTask ? "Generating" : translate("Save_as_CSV")}
+          {pendingTask ? "Generating" : translate("Save_as_XLS")}
         </Button>
       )}
     </Toolbar>
