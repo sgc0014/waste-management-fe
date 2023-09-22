@@ -379,7 +379,7 @@ function Dashboard() {
                       borderTopLeftRadius: "30px 30px",
                       borderBottomLeftRadius: "30px 30px",
                     }}
-                    onClick={() => setPanel(["panel1"])}
+                    onClick={() => setPanel("panel1")}
                     selected={expanded.includes("panel1") ? true : false}
                   >
                     {translate("Where")}
@@ -1069,7 +1069,7 @@ function Dashboard() {
                 </Accordion>
                 <Accordion
                   expanded={expanded.includes("panel4")}
-                  onChange={handleChange("panel4")}
+                  onChange={() => setPanel("panel4")}
                 >
                   <AccordionSummary
                     aria-controls="panel4d-content"

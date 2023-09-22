@@ -782,7 +782,15 @@ function Calendar({
       >
         {!previewMode && <BackButton onClick={() => setActiveTab("where")} />}{" "}
         {!previewMode && (
-          <ContainedButton setActiveTab={() => setActiveTab("what")}>
+          <ContainedButton setActiveTab={() => {
+            if ((end_date && !!end_date.length) && (start_date && !!start_date.length)) {
+              setActiveTab("what")
+              return
+            }
+
+            toast.error('Please select start date and end date')
+
+          }}>
             {translate('Next Step')}
           </ContainedButton>
         )}
