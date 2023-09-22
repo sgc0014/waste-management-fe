@@ -249,7 +249,7 @@ const initialState = {
     {
       id: "COMPLETED",
       value: "COMPLETED",
-      name: translate("COMPLETED"),
+      name: translate("ENDED"),
       color: "#1CB000",
     }, //workplan ended
     {

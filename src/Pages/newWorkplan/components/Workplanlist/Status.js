@@ -160,7 +160,9 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
           >
             {CheckIsItAccessible("view", "workplan") && <Box
               sx={{ cursor: "pointer" }}
-              onClick={() => {
+              onClick={(e) => {
+                e?.stopPropagation()
+
                 handleViewSelectWorkplan(workplan, false);
                 handlePieClose();
               }}
@@ -180,7 +182,9 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
             </Box>}
             {CheckIsItAccessible("edit", "workplan") && <Box
               sx={{ cursor: "pointer" }}
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation()
+
                 handleViewSelectWorkplan(workplan, true);
               }}
               display="flex"

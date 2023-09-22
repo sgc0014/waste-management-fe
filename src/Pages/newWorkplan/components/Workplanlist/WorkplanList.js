@@ -192,27 +192,15 @@ function WorkplanList({ handleChange }) {
       })
     );
   };
-  const handleViewSelectWorkplan = (workplan, preview) => {
-    console.log("preview", preview, workplan);
-    if (!preview) {
-      //select deselect workplan on click
-      if (workplan?.id === selectedWorkplan?.id) {
-        dispatch(
-          setWorkplanAllFilter({ selectedWorkplan: null }))
-        dispatch(resetWorkplan())
-      } else {
-        dispatch(onSelectCurrentWorkplan(workplan, preview));
+  const handleViewSelectWorkplan = (workplan, edit) => {
+    console.log("edit", edit, workplan);
 
-      }
+    if (edit) {
+      dispatch(onSelectCurrentWorkplan(workplan, edit));
 
-    } else {
-      dispatch(onSelectCurrentWorkplan(workplan, preview));
-
-    }
-    if (preview) {
       dispatch(
         setWorkplanAllFilter({
-          previewMode: preview,
+          previewMode: edit,
           workplanName: workplan?.name,
           selectedCity:
             (workplan?.cities ? workplan?.cities.map((el) => el?.name) : []) ??
@@ -319,6 +307,16 @@ function WorkplanList({ handleChange }) {
             : [],
         })
       );
+    } else {
+      //select deselect workplan on click
+      if (workplan?.id === selectedWorkplan?.id) {
+        dispatch(
+          setWorkplanAllFilter({ selectedWorkplan: null }))
+        dispatch(resetWorkplan())
+      } else {
+        dispatch(onSelectCurrentWorkplan(workplan, edit));
+
+      }
     }
 
     // handlePieClose();
@@ -422,6 +420,8 @@ function WorkplanList({ handleChange }) {
                   tabIndex={-1}
                   key={workplan?.id}
                   onClick={(e) => {
+                    e?.stopPropagation()
+
                     console.log('e', e)
                     handleViewSelectWorkplan(workplan, false);
                   }}

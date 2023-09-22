@@ -48,6 +48,7 @@ import { BackButton, ContainedButton } from "@/Components/Buttons";
 import { useDispatch, useSelector } from "react-redux";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import { translate } from "@/helpers/common";
+import { toast } from "react-toastify";
 
 const StyledBox = styled((props) => {
   const { ...other } = props;
@@ -100,7 +101,7 @@ const Logic = ({
   setStateGroupBy,
   setActiveTab,
 }) => {
-  const { logic } = useSelector((state) => state.workplanReducer);
+  const { thresholdList } = useSelector((state) => state.workplanReducer);
   const [enableTab, setEnableTab] = useState(null);
 
   const [activeTasks, setActiveTasks] = useState([]);
@@ -301,7 +302,13 @@ const Logic = ({
           </Button>
 
           <ContainedButton
-            setActiveTab={() => setActiveTab("whom")}
+            setActiveTab={() => {
+              if (thresholdList && !!thresholdList.length) {
+                setActiveTab("whom")
+                return
+              }
+              toast.error('Please create atleast one collection reason')
+            }}
             showIcon={false}
           >
             {translate("Assign Workplan")}
@@ -508,8 +515,8 @@ export const Priority = ({
       <CollapseList
         displaySelectedValue
         selectedData={[]}
-        handleAddData={(data) => {}}
-        handleRemoveData={(data) => {}}
+        handleAddData={(data) => { }}
+        handleRemoveData={(data) => { }}
         enableTab={enableTab}
         handleReset={handleReset}
         title={"Priority"}
@@ -734,8 +741,8 @@ export const ManagedRoute = ({
       <CollapseList
         displaySelectedValue
         selectedData={[]}
-        handleAddData={(data) => {}}
-        handleRemoveData={(data) => {}}
+        handleAddData={(data) => { }}
+        handleRemoveData={(data) => { }}
         enableTab={enableTab}
         handleReset={handleReset}
         title={"Managed Route"}
@@ -1099,7 +1106,7 @@ export const ManagedRoute = ({
                   sx={{ color: "grey", marginRight: "auto" }}
                   aria-label="Explore Bahamas Islands"
                 >
-                 {translate("Reset")} 
+                  {translate("Reset")}
                 </Button>
 
                 <ContainedButton showIcon={false}>
@@ -1148,7 +1155,7 @@ export const ManagedRoute = ({
                         lineHeight: "24px",
                       }}
                     >
-                     {translate("Route Point")} 
+                      {translate("Route Point")}
                     </Typography>
                     <img
                       src={closeSvg}
@@ -1224,7 +1231,7 @@ export const ManagedRoute = ({
                         cursor: "pointer",
                       }}
                     >
-                     {translate("Cancel")} 
+                      {translate("Cancel")}
                     </Typography>
                     <Typography
                       sx={{
@@ -1243,7 +1250,7 @@ export const ManagedRoute = ({
                         cursor: "pointer",
                       }}
                     >
-                     {translate("Save")} 
+                      {translate("Save")}
                     </Typography>
                   </Box>
                 </Box>
@@ -1278,7 +1285,7 @@ export const ManagedRoute = ({
                       color: "#181C32",
                     }}
                   >
-                  {translate("Address or Lat/Lng")} 
+                    {translate("Address or Lat/Lng")}
                   </Typography>
                 </Box>
                 <Box
@@ -1300,7 +1307,7 @@ export const ManagedRoute = ({
                       color: "#181C32",
                     }}
                   >
-                   {translate("Address or Lat/Lng")} 
+                    {translate("Address or Lat/Lng")}
                   </Typography>
                 </Box>
               </Box>
@@ -1423,7 +1430,7 @@ export const ManagedRoute = ({
                   </Box>
                   <Box display={"flex"} gap={"4px"} alignItems={"center"}>
                     <IconButton
-                      onClick={() => {}}
+                      onClick={() => { }}
                       sx={{
                         border: "1px solid #5E5E5E",
                         width: "32px",
@@ -1433,7 +1440,7 @@ export const ManagedRoute = ({
                       <Add />
                     </IconButton>
                     <IconButton
-                      onClick={() => {}}
+                      onClick={() => { }}
                       sx={{
                         border: "1px solid #5E5E5E",
                         width: "32px",
@@ -1476,7 +1483,7 @@ export const ManagedRoute = ({
                   </Box>
                   <Box display={"flex"} gap={"4px"} alignItems={"center"}>
                     <IconButton
-                      onClick={() => {}}
+                      onClick={() => { }}
                       sx={{
                         border: "1px solid #5E5E5E",
                         width: "32px",
@@ -1486,7 +1493,7 @@ export const ManagedRoute = ({
                       <Add />
                     </IconButton>
                     <IconButton
-                      onClick={() => {}}
+                      onClick={() => { }}
                       sx={{
                         border: "1px solid #5E5E5E",
                         width: "32px",
@@ -1529,7 +1536,7 @@ export const ManagedRoute = ({
                   </Box>
                   <Box display={"flex"} gap={"4px"} alignItems={"center"}>
                     <IconButton
-                      onClick={() => {}}
+                      onClick={() => { }}
                       sx={{
                         border: "1px solid #5E5E5E",
                         width: "32px",
@@ -1539,7 +1546,7 @@ export const ManagedRoute = ({
                       <Add />
                     </IconButton>
                     <IconButton
-                      onClick={() => {}}
+                      onClick={() => { }}
                       sx={{
                         border: "1px solid #5E5E5E",
                         width: "32px",
@@ -1585,7 +1592,7 @@ export const ManagedRoute = ({
                 </Box>
                 <Box display={"flex"} gap={"4px"} alignItems={"center"}>
                   <IconButton
-                    onClick={() => {}}
+                    onClick={() => { }}
                     sx={{
                       border: "1px solid #5E5E5E",
                       width: "32px",
@@ -1595,7 +1602,7 @@ export const ManagedRoute = ({
                     <Add />
                   </IconButton>
                   <IconButton
-                    onClick={() => {}}
+                    onClick={() => { }}
                     sx={{
                       border: "1px solid #5E5E5E",
                       width: "32px",
@@ -1628,7 +1635,7 @@ export const ManagedRoute = ({
                   sx={{ color: "grey" }}
                   aria-label="Explore Bahamas Islands"
                 >
-                 {translate('Reset')}
+                  {translate('Reset')}
                 </Button>
               </Box>
             </Box>
