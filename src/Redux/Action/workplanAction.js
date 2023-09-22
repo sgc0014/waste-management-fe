@@ -1795,135 +1795,151 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
     const userDetails = authState?.AuthData?.userDetails;
 
     if (!type && id) {
-      const { data } = await axios3.patch(`workplan/waste_category_update/${id}/`, {
-        name: name, // required
-        customer: authState?.AuthData?.userDetails?.customer_id,
-        contract: authState?.AuthData?.userDetails?.contract_id,
-        containers:
-          containers && containers?.length
-            ? containers?.map((el) => (typeof el === "object" ? el?.value : el))
-            : [], // id
+      if ((containers && !!containers.length) || (container_groups && !!container_groups.length) || (container_sites && !!container_sites.length) || (container_regions && !!container_regions.length)) {
 
-        container_groups:
-          container_groups && !!container_groups.length
-            ? container_groups?.map((el) =>
-              typeof el === "object" ? el?.value : el
-            )
-            : [], // id
-        container_sites:
-          container_sites && !!container_sites.length
-            ? container_sites?.map((el) =>
-              typeof el === "object" ? el?.value : el
-            )
-            : [], // id
-        container_regions:
-          container_regions && !!container_regions.length
-            ? container_regions?.map((el) =>
-              typeof el === "object" ? el.value : el
-            )
-            : [],
+        const { data } = await axios3.patch(`workplan/waste_category_update/${id}/`, {
+          name: name, // required
+          customer: authState?.AuthData?.userDetails?.customer_id,
+          contract: authState?.AuthData?.userDetails?.contract_id,
+          containers:
+            containers && containers?.length
+              ? containers?.map((el) => (typeof el === "object" ? el?.value : el))
+              : [], // id
 
-        regular_bin_vehicles:
-          regular_bin_vehicles && !!regular_bin_vehicles.length
-            ? regular_bin_vehicles?.map((el) =>
-              typeof el === "object" ? el.value : el
-            )
+          container_groups:
+            container_groups && !!container_groups.length
+              ? container_groups?.map((el) =>
+                typeof el === "object" ? el?.value : el
+              )
+              : [], // id
+          container_sites:
+            container_sites && !!container_sites.length
+              ? container_sites?.map((el) =>
+                typeof el === "object" ? el?.value : el
+              )
+              : [], // id
+          container_regions:
+            container_regions && !!container_regions.length
+              ? container_regions?.map((el) =>
+                typeof el === "object" ? el.value : el
+              )
+              : [],
+
+          regular_bin_vehicles:
+            regular_bin_vehicles && !!regular_bin_vehicles.length
+              ? regular_bin_vehicles?.map((el) =>
+                typeof el === "object" ? el.value : el
+              )
+              : [],
+          larger_container_vehicles:
+            larger_container_vehicles && !!larger_container_vehicles.length
+              ? larger_container_vehicles?.map((el) =>
+                typeof el === "object" ? el.value : el
+              )
+              : [],
+        });
+        const formattedValue = {
+          ...data,
+          containers: !!data?.containers.length
+            ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
             : [],
-        larger_container_vehicles:
-          larger_container_vehicles && !!larger_container_vehicles.length
-            ? larger_container_vehicles?.map((el) =>
-              typeof el === "object" ? el.value : el
-            )
+          container_groups: !!data?.container_groups.length
+            ? data?.container_groups.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
             : [],
-      });
-      const formattedValue = {
-        ...data,
-        containers: !!data?.containers.length
-          ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
-          : [],
-        container_groups: !!data?.container_groups.length
-          ? data?.container_groups.map((el) => ({
-            name: el?.name,
-            value: el?.id,
-          }))
-          : [],
-        container_regions: !!data?.container_regions.length
-          ? data?.container_regions.map((el) => ({
-            name: el?.name,
-            value: el?.id,
-          }))
-          : [],
-        container_sites: !!data?.container_sites.length
-          ? data?.container_sites.map((el) => ({
-            name: el?.name,
-            value: el?.id,
-          }))
-          : [],
-      };
-      dispatch(saveWorkplanRuleSuccess(formattedValue));
+          container_regions: !!data?.container_regions.length
+            ? data?.container_regions.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+            : [],
+          container_sites: !!data?.container_sites.length
+            ? data?.container_sites.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+            : [],
+        };
+        dispatch(saveWorkplanRuleSuccess(formattedValue));
+      }
+      else {
+        toast.error('Please select atleast one value.')
+        dispatch(saveWorkplanRuleFail());
+
+      }
     } else {
-      const { data } = await axios3.post(`workplan/waste_category_create/`, {
-        name: name, // required
-        customer: authState?.AuthData?.userDetails?.customer_id,
-        contract: authState?.AuthData?.userDetails?.contract_id,
-        containers:
-          containers && containers?.length
-            ? containers?.map((el) => (typeof el === "object" ? el?.value : el))
-            : [], // id
+      if ((containers && !!containers.length) || (container_groups && !!container_groups.length) || (container_sites && !!container_sites.length) || (container_regions && !!container_regions.length)) {
 
-        container_groups:
-          container_groups && !!container_groups.length
-            ? container_groups?.map((el) =>
-              typeof el === "object" ? el?.value : el
-            )
-            : [], // id
-        container_sites:
-          container_sites && !!container_sites.length
-            ? container_sites?.map((el) =>
-              typeof el === "object" ? el?.value : el
-            )
-            : [], // id
-        container_regions:
-          container_regions && !!container_regions.length
-            ? container_regions?.map((el) =>
-              typeof el === "object" ? el.value : el
-            )
+        const { data } = await axios3.post(`workplan/waste_category_create/`, {
+          name: name, // required
+          customer: authState?.AuthData?.userDetails?.customer_id,
+          contract: authState?.AuthData?.userDetails?.contract_id,
+          containers:
+            containers && containers?.length
+              ? containers?.map((el) => (typeof el === "object" ? el?.value : el))
+              : [], // id
+
+          container_groups:
+            container_groups && !!container_groups.length
+              ? container_groups?.map((el) =>
+                typeof el === "object" ? el?.value : el
+              )
+              : [], // id
+          container_sites:
+            container_sites && !!container_sites.length
+              ? container_sites?.map((el) =>
+                typeof el === "object" ? el?.value : el
+              )
+              : [], // id
+          container_regions:
+            container_regions && !!container_regions.length
+              ? container_regions?.map((el) =>
+                typeof el === "object" ? el.value : el
+              )
+              : [],
+
+          regular_bin_vehicles:
+            regular_bin_vehicles && !!regular_bin_vehicles.length
+              ? regular_bin_vehicles
+              : [], // id
+          larger_container_vehicles:
+            regular_bin_vehicles && !!regular_bin_vehicles.length
+              ? regular_bin_vehicles
+              : [], // id
+        });
+        const formattedValue = {
+          ...data,
+          containers: !!data?.containers.length
+            ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
             : [],
+          container_groups: !!data?.container_groups.length
+            ? data?.container_groups.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+            : [],
+          container_regions: !!data?.container_regions.length
+            ? data?.container_regions.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+            : [],
+          container_sites: !!data?.container_sites.length
+            ? data?.container_sites.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+            : [],
+        };
+        dispatch(saveWorkplanRuleSuccess(formattedValue));
+      } else {
+        toast.error('Please select atleast one value.')
+        dispatch(saveWorkplanRuleFail());
 
-        regular_bin_vehicles:
-          regular_bin_vehicles && !!regular_bin_vehicles.length
-            ? regular_bin_vehicles
-            : [], // id
-        larger_container_vehicles:
-          regular_bin_vehicles && !!regular_bin_vehicles.length
-            ? regular_bin_vehicles
-            : [], // id
-      });
-      const formattedValue = {
-        ...data,
-        containers: !!data?.containers.length
-          ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
-          : [],
-        container_groups: !!data?.container_groups.length
-          ? data?.container_groups.map((el) => ({
-            name: el?.name,
-            value: el?.id,
-          }))
-          : [],
-        container_regions: !!data?.container_regions.length
-          ? data?.container_regions.map((el) => ({
-            name: el?.name,
-            value: el?.id,
-          }))
-          : [],
-        container_sites: !!data?.container_sites.length
-          ? data?.container_sites.map((el) => ({
-            name: el?.name,
-            value: el?.id,
-          }))
-          : [],
-      };
-      dispatch(saveWorkplanRuleSuccess(formattedValue));
+      }
+
     }
 
     if (cb) {
