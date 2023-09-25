@@ -100,11 +100,11 @@ function WorkpanListHeader({
     searchPeriod,
   } = useSelector((state) => state.workplanReducer);
 
-  const { allSite } = useSelector((state) => state.siteReducer);
-  const { allRegion } = useSelector((state) => state.regionReducer);
-  const { allCity } = useSelector((state) => state.cityReducer);
   const { AllCustomer } = useSelector((state) => state.userReducer);
-  const { allZone } = useSelector((state) => state.zoneReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
 
 
 
@@ -360,7 +360,7 @@ function WorkpanListHeader({
                 )}
 
                 <CustomMultiSelect
-                  options={allCity.results}
+                  options={Cities}
                   displayValue="name"
                   placeholder={translate("City/Area")}
                   selectedValues={searchCity}
@@ -383,7 +383,7 @@ function WorkpanListHeader({
 
                 />
                 <CustomMultiSelect
-                  options={allZone.results}
+                  options={Zones}
                   displayValue="name"
                   placeholder={translate("Zones")}
                   selectedValues={searchZone}
@@ -406,7 +406,7 @@ function WorkpanListHeader({
 
                 />
                 <CustomMultiSelect
-                  options={allRegion.results}
+                  options={Region}
                   displayValue="name"
                   placeholder={translate("Region")}
                   selectedValues={searchRegion}
@@ -429,7 +429,7 @@ function WorkpanListHeader({
 
                 />
                 <CustomMultiSelect
-                  options={allSite.results}
+                  options={Sites}
                   displayValue="name"
                   placeholder={translate("Site")}
                   selectedValues={searchSite}

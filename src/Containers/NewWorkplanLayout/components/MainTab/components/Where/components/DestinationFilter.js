@@ -131,16 +131,16 @@ function DestinationFilter({
   const { destinations, zones, locations, favoriteList } = useSelector(
     (state) => state.filterReducer
   );
-  useEffect(() => {
-    dispatch(getSiteList());
-    dispatch(getRegionList());
-    dispatch(getAllCities());
-    dispatch(getZoneList());
-  }, []);
-  const { allSite } = useSelector((state) => state.siteReducer);
-  const { allRegion } = useSelector((state) => state.regionReducer);
-  const { allCity } = useSelector((state) => state.cityReducer);
-  const { allZone } = useSelector((state) => state.zoneReducer);
+  // useEffect(() => {
+  //   dispatch(getSiteList());
+  //   dispatch(getRegionList());
+  //   dispatch(getAllCities());
+  //   dispatch(getZoneList());
+  // }, []);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
   console.log("locationss", locations);
 
   const handleSelectAll = (name, value) => {
@@ -215,16 +215,16 @@ function DestinationFilter({
     );
     dispatch(filterVehicles());
     const filterData = {
-      zone: allZone?.results
+      zone: Zones
         ?.filter((el) => selectedZone?.includes(el?.name))
         ?.map((el) => el?.id),
-      siteIds: allSite?.results
+      siteIds: Sites
         ?.filter((el) => stateSelectedSite?.includes(el?.name))
         ?.map((el) => el?.id),
-      city: allCity?.results
+      city: Cities
         ?.filter((el) => selectedCity?.includes(el?.name))
         ?.map((el) => el?.id),
-      region: allRegion?.results
+      region: Region
         ?.filter((el) => stateSelectedRegion?.includes(el?.name))
         ?.map((el) => el?.id)
     }
@@ -238,16 +238,16 @@ function DestinationFilter({
       null,
       null,
       null,
-      allSite?.results
+      Sites
         ?.filter((el) => stateSelectedSite?.includes(el?.name))
         ?.map((el) => el?.id),
-      allRegion?.results
+      Region
         ?.filter((el) => stateSelectedRegion?.includes(el?.name))
         ?.map((el) => el?.id),
-      allCity?.results
+      Cities
         ?.filter((el) => selectedCity?.includes(el?.name))
         ?.map((el) => el?.id),
-      allZone?.results
+      Zones
         ?.filter((el) => selectedZone?.includes(el?.name))
         ?.map((el) => el?.id)
     )
@@ -267,7 +267,7 @@ function DestinationFilter({
     }
   };
 
-  console.log("selectedd", destinations, zones, allRegion);
+  console.log("selectedd", destinations, zones, Region);
 
   const theme = useTheme();
   const smallSc = useMediaQuery(theme.breakpoints.down(1300))
@@ -286,7 +286,7 @@ function DestinationFilter({
             <Grid item xs={3} sx={{ paddingRight: "15px" }}>
               <SiteSection
                 selectedVechile={stateSelectedSite}
-                vechiles={allSite?.results?.map((el) => el?.name)}
+                vechiles={Sites?.map((el) => el?.name)}
                 searchVechile={searchSite}
                 setSelectedVechile={setSelectedSite}
                 handleSelectAll={handleSelectAll}
@@ -298,7 +298,7 @@ function DestinationFilter({
             <Grid item xs={3}>
               <RegionSection
                 selectedVechile={stateSelectedRegion}
-                vechiles={allRegion?.results?.map((el) => el?.name)}
+                vechiles={Region?.map((el) => el?.name)}
                 searchVechile={searchRegion}
                 setSelectedVechile={setSelectedRegion}
                 handleSelectAll={handleSelectAll}
@@ -308,7 +308,7 @@ function DestinationFilter({
             <Grid item xs={3}>
               <ZoneSection
                 selectedZone={selectedZone}
-                zones={allZone?.results?.map((el) => el?.name)}
+                zones={Zones?.map((el) => el?.name)}
                 searchZone={searchZone}
                 setSelectedZone={setSelectedZone}
                 handleSelectAll={handleSelectAll}
@@ -319,7 +319,7 @@ function DestinationFilter({
               {smallSc ?
                 <SmallCitySection
                   selectedCity={selectedCity}
-                  destinations={allCity?.results?.map((el) => el?.name)}
+                  destinations={Cities?.map((el) => el?.name)}
                   searchCity={searchCity}
                   setSearchCity={setSearchCity}
                   handleSelectAll={handleSelectAll}
@@ -327,7 +327,7 @@ function DestinationFilter({
                 />
                 : <CitySection
                   selectedCity={selectedCity}
-                  destinations={allCity?.results?.map((el) => el?.name)}
+                  destinations={Cities?.map((el) => el?.name)}
                   searchCity={searchCity}
                   setSearchCity={setSearchCity}
                   handleSelectAll={handleSelectAll}
@@ -348,7 +348,7 @@ function DestinationFilter({
               {smallSc ?
                 <SmallCitySection
                   selectedCity={selectedCity}
-                  destinations={allCity?.results?.map((el) => el?.name)}
+                  destinations={Cities?.map((el) => el?.name)}
                   searchCity={searchCity}
                   setSearchCity={setSearchCity}
                   handleSelectAll={handleSelectAll}
@@ -356,7 +356,7 @@ function DestinationFilter({
                 />
                 : <CitySection
                   selectedCity={selectedCity}
-                  destinations={allCity?.results?.map((el) => el?.name)}
+                  destinations={Cities?.map((el) => el?.name)}
                   searchCity={searchCity}
                   setSearchCity={setSearchCity}
                   handleSelectAll={handleSelectAll}
@@ -373,7 +373,7 @@ function DestinationFilter({
             >
               <ZoneSection
                 selectedZone={selectedZone}
-                zones={allZone?.results?.map((el) => el?.name)}
+                zones={Zones?.map((el) => el?.name)}
                 searchZone={searchZone}
                 setSelectedZone={setSelectedZone}
                 handleSelectAll={handleSelectAll}
@@ -383,7 +383,7 @@ function DestinationFilter({
             <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
               <RegionSection
                 selectedVechile={stateSelectedRegion}
-                vechiles={allRegion?.results?.map((el) => el?.name)}
+                vechiles={Region?.map((el) => el?.name)}
                 searchVechile={searchRegion}
                 setSelectedVechile={setSelectedRegion}
                 handleSelectAll={handleSelectAll}
@@ -393,7 +393,7 @@ function DestinationFilter({
             <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
               <SiteSection
                 selectedVechile={stateSelectedSite}
-                vechiles={allSite?.results?.map((el) => el?.name)}
+                vechiles={Sites?.map((el) => el?.name)}
                 searchVechile={searchSite}
                 setSelectedVechile={setSelectedSite}
                 handleSelectAll={handleSelectAll}
