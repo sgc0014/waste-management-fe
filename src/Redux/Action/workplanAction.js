@@ -1201,13 +1201,14 @@ export const onSelectCurrentWorkplan =
         } else {
           dispatch(
             setWorkplanAllFilter({
+
               previewMode: edit,
-              workplanName: workplan?.name,
+              workplanName: latestWorkplanDetail.name,
               selectedCity:
-                (workplan?.cities ? workplan?.cities.map((el) => el?.name) : []) ??
+                (latestWorkplanDetail.cities ? latestWorkplanDetail.cities.map((el) => el?.name) : []) ??
                 [],
 
-              thresholdList: workplan?.thresholds?.map((el) => ({
+              thresholdList: latestWorkplanDetail.thresholds?.map((el) => ({
                 id: el?.id,
                 name: el?.name,
                 threshold_type: el?.threshold_type,
@@ -1224,52 +1225,52 @@ export const onSelectCurrentWorkplan =
               })),
 
               selectedZone:
-                (workplan?.zones ? workplan?.zones?.map((el) => el?.name) : []) ??
+                (latestWorkplanDetail.zones ? latestWorkplanDetail.zones?.map((el) => el?.name) : []) ??
                 [],
               selectedSite:
-                (workplan?.sites ? workplan?.sites?.map((el) => el?.name) : []) ??
+                (latestWorkplanDetail.sites ? latestWorkplanDetail.sites?.map((el) => el?.name) : []) ??
                 [],
               selectedRegion:
-                (workplan?.regions
-                  ? workplan?.regions?.map((el) => el?.name)
+                (latestWorkplanDetail.regions
+                  ? latestWorkplanDetail.regions?.map((el) => el?.name)
                   : []) ?? [],
               containerGroup:
-                (workplan?.container_group_id
-                  ? workplan?.container_group_id
+                (latestWorkplanDetail.container_group_id
+                  ? latestWorkplanDetail.container_group_id
                   : []) ?? [],
               // selectedLocation:
-              //   (workplan?.location
-              //     ? workplan?.location.map((el) => el?.name)
+              //   (latestWorkplanDetail.location
+              //     ? latestWorkplanDetail.location.map((el) => el?.name)
               //     : []) ?? [],
               target: {
                 collectedContainerNumber: [
                   0,
-                  workplan?.collection_container_number ?? 80,
+                  latestWorkplanDetail.collection_container_number ?? 80,
                 ],
-                workingHours: [0, workplan?.working_hour ?? 18],
+                workingHours: [0, latestWorkplanDetail.working_hour ?? 18],
               },
-              totalContainers: workplan?.total_containers
-                ? workplan?.total_containers
+              totalContainers: latestWorkplanDetail.total_containers
+                ? latestWorkplanDetail.total_containers
                 : 0,
-              lastExecutionDate: workplan?.last_schedule_date
-                ? workplan?.last_schedule_date
+              lastExecutionDate: latestWorkplanDetail.last_schedule_date
+                ? latestWorkplanDetail.last_schedule_date
                 : null,
               selectedContainers:
-                (workplan?.container_id ? workplan?.container_id : []) ?? [],
+                (latestWorkplanDetail.container_id ? latestWorkplanDetail.container_id : []) ?? [],
               selectedVehicle:
-                (workplan?.selectedVehicle ? workplan?.selectedVehicle : []) ?? [],
+                (latestWorkplanDetail.selectedVehicle ? latestWorkplanDetail.selectedVehicle : []) ?? [],
               start_date:
-                (workplan?.schedule_date
-                  ? workplan?.schedule_date.split("T")[0]
+                (latestWorkplanDetail.schedule_date
+                  ? latestWorkplanDetail.schedule_date.split("T")[0]
                   : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
               end_date:
-                (workplan?.end_date
-                  ? workplan?.end_date.split("T")[0]
+                (latestWorkplanDetail.end_date
+                  ? latestWorkplanDetail.end_date.split("T")[0]
                   : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
               day_week_month:
-                workplan?.repeat !== "MONTH"
-                  ? workplan?.week_days
-                  : [workplan?.week_days[0], { dateTo: workplan?.month_type_date }],
+                latestWorkplanDetail.repeat !== "MONTH"
+                  ? latestWorkplanDetail.week_days
+                  : [latestWorkplanDetail.week_days[0], { dateTo: latestWorkplanDetail.month_type_date }],
 
               start_time: {
                 hours:
@@ -1282,26 +1283,26 @@ export const onSelectCurrentWorkplan =
                     : "00") ?? "00",
                 type: workplan.start_time_type ?? "am",
               },
-              repeat: workplan?.day_week_month ? workplan?.day_week_month : "DAY",
-              period: workplan?.period ?? 3,
+              repeat: latestWorkplanDetail.day_week_month ? latestWorkplanDetail.day_week_month : "DAY",
+              period: latestWorkplanDetail.period ?? 3,
 
-              type: workplan?.type ?? "container",
+              type: latestWorkplanDetail.type ?? "container",
 
-              activeDriver: workplan?.driver ?? null,
+              activeDriver: latestWorkplanDetail.driver ?? null,
               vehicles:
                 (workplan &&
-                  workplan?.assigned_vehicles &&
-                  workplan?.assigned_vehicles.map((el) => el?.vehicle_name)) ??
+                  latestWorkplanDetail.assigned_vehicles &&
+                  latestWorkplanDetail.assigned_vehicles.map((el) => el?.vehicle_name)) ??
                 null,
-              driversData: workplan?.drivers,
-              selectedDriver: workplan?.assigned_drivers
-                ? workplan?.assigned_drivers?.map((el) => ({
+              driversData: latestWorkplanDetail.drivers,
+              selectedDriver: latestWorkplanDetail.assigned_drivers
+                ? latestWorkplanDetail.assigned_drivers?.map((el) => ({
                   value: el?.id,
                   name: `${el?.first_name} ${el?.last_name}`,
                 }))
                 : [],
-              selectedVechile: workplan?.assigned_vehicles
-                ? workplan?.assigned_vehicles?.map((el) => ({
+              selectedVechile: latestWorkplanDetail.assigned_vehicles
+                ? latestWorkplanDetail.assigned_vehicles?.map((el) => ({
                   value: el?.id,
                   name: el?.vehicle_name,
                 }))

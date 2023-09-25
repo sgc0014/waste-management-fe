@@ -34,6 +34,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import { debounce } from "lodash";
 import FilterCalendar from "./FilterCalendar";
+import { CheckIsItAccessible } from "@/Helper";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -331,29 +332,32 @@ function WorkpanListHeader({
                   gap: "1rem",
                 }}
               >
-                <CustomMultiSelect
-                  options={AllCustomer?.results}
-                  displayValue="customer_name"
-                  placeholder={translate("Customer")}
-                  selectedValues={searchCustomer}
-                  onSelect={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchCustomer: data,
-                      })
-                    );
-                  }}
-                  onRemove={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchCustomer: data,
-                      })
-                    );
-                  }}
+                {CheckIsItAccessible("assignCustomer", "customer") && (
 
-                  onIt={true}
+                  <CustomMultiSelect
+                    options={AllCustomer?.results}
+                    displayValue="customer_name"
+                    placeholder={translate("Customer")}
+                    selectedValues={searchCustomer}
+                    onSelect={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchCustomer: data,
+                        })
+                      );
+                    }}
+                    onRemove={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchCustomer: data,
+                        })
+                      );
+                    }}
 
-                />
+                    onIt={true}
+
+                  />
+                )}
 
                 <CustomMultiSelect
                   options={allCity.results}

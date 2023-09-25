@@ -48,6 +48,7 @@ import {
 } from "@/Redux/Action/workplanAction";
 import { toast } from "react-toastify";
 import moment from "moment";
+import { useNavigate } from "react-router-dom";
 const StyledTextField = styled((props) => {
   const { ...other } = props;
   return <TextField {...other} size={"small"} />;
@@ -165,6 +166,7 @@ function Dashboard() {
   const [enable, setEnable] = React.useState(false);
   const [expand, setExpand] = React.useState(null);
   const dispatch = useDispatch();
+  const navigate = useNavigate()
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -173,7 +175,7 @@ function Dashboard() {
     setOpen(false);
   };
 
-  const { editWorkplan, previewMode, workplanName } = useSelector(
+  const { editWorkplan, previewMode, workplanName, FromInteractivePage } = useSelector(
     (state) => state.workplanReducer
   );
 
@@ -1252,13 +1254,26 @@ function Dashboard() {
               >
                 <Box
                   onClick={() => {
-                    dispatch(resetWorkplan());
-                    dispatch(
-                      setWorkplanAllFilter({
-                        previewMode: false,
-                        editWorkplan: null,
-                      })
-                    );
+                    if (FromInteractivePage) {
+                      dispatch(resetWorkplan());
+                      dispatch(
+                        setWorkplanAllFilter({
+                          previewMode: false,
+                          editWorkplan: null,
+                        })
+                      );
+
+                      navigate('/interactivemap')
+                    } else {
+                      dispatch(resetWorkplan());
+                      dispatch(
+                        setWorkplanAllFilter({
+                          previewMode: false,
+                          editWorkplan: null,
+                        })
+                      );
+                    }
+
                   }}
                 >
                   <Typography
