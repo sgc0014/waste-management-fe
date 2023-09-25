@@ -1255,6 +1255,14 @@ function Dashboard() {
                 <Box
                   onClick={() => {
                     if (FromInteractivePage) {
+                      dispatch(resetWorkplan());
+                      dispatch(
+                        setWorkplanAllFilter({
+                          previewMode: false,
+                          editWorkplan: null,
+                        })
+                      );
+
                       navigate('/interactivemap')
                     } else {
                       dispatch(resetWorkplan());
