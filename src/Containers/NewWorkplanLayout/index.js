@@ -29,6 +29,8 @@ import { getAllRegionWithLimitedData, getRegionList } from "@/Redux/Action/regio
 import { getAllCities, getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction";
 import { getAllZonesWithLimitedData, getZoneList } from "@/Redux/Action/zoneAction";
 import { getAllCustomers } from "@/Redux/Action/userAction";
+import { getAllContainers } from "@/API/Container/Container";
+import { GET_ALL_CONTAINER_SUCCESS } from "@/Redux/Action/types";
 
 const drawerWidth = 100;
 
@@ -94,6 +96,7 @@ const LayoutContainer = ({ children }) => {
     period,
     previewMode,
   } = useSelector((state) => state.workplanReducer);
+
 
   const {
     previewEditStatus: { enableEdit, activeTabEdit },
@@ -249,6 +252,15 @@ const LayoutContainer = ({ children }) => {
     dispatch(getAllCitiesWithLimitedData());
     dispatch(getAllZonesWithLimitedData());
     dispatch(getAllCustomers())
+    getAllContainers(
+      1,
+      99999999999).then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
+      })
+
   }, []);
 
   console.log("eee", visited);

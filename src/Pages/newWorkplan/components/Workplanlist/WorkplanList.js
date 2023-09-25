@@ -22,7 +22,7 @@ import {
 import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
 
-import { getWorkplanType } from "@/Helper";
+import { CheckIsItAccessible, getWorkplanType } from "@/Helper";
 import { Check, Favorite, FavoriteBorder } from "@mui/icons-material";
 import { useState } from "react";
 import {
@@ -34,6 +34,7 @@ import FilterAlt from "@mui/icons-material/FilterAlt";
 import { translate } from "@/helpers/common";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { Status } from "./Status";
+import { useNavigate } from "react-router-dom";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -108,6 +109,7 @@ function WorkplanList({ handleChange }) {
   console.log("searchWorkplanList", workplanList);
   const dispatch = useDispatch();
   const [anchorEl, setAnchorEl] = useState(null);
+  const navigate = useNavigate()
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -136,7 +138,7 @@ function WorkplanList({ handleChange }) {
       disablePadding: true,
       sortable: true,
       label: translate("Customer"),
-      visible: true,
+      visible: CheckIsItAccessible('menu', 'customer'),
       sortKey: "customer",
     },
 

@@ -1898,8 +1898,10 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
         type,
       },
       newRule,
-
+      editWorkplan,
+      previewMode,
       containerOptions,
+      thresholdList
     } = getState().workplanReducer;
     console.log("payloaddd", containerOptions, containers, newRule);
     const authState = getState().authReducer;
@@ -1973,13 +1975,33 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
             }))
             : [],
         };
+
+        //mutate threshold to show currate value in preview screen
         dispatch(saveWorkplanRuleSuccess(formattedValue));
+        const finalThresholdList = thresholdList.map(threshold => {
+          let newRule = threshold?.rules.map(rule => {
+            if (rule?.id === id) {
+              return formattedValue
+            }
+            return rule
+          })
+          return { ...threshold, rules: newRule }
+        }
+        )
+        dispatch(setWorkplanAllFilter({
+          thresholdList: finalThresholdList
+        }))
+
+
+
       }
       else {
         toast.error('Please select atleast one value.')
         dispatch(saveWorkplanRuleFail());
 
       }
+
+
     } else {
       if ((containers && !!containers.length) || (container_groups && !!container_groups.length) || (container_sites && !!container_sites.length) || (container_regions && !!container_regions.length)) {
 
@@ -2052,6 +2074,7 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
       }
 
     }
+
 
     if (cb) {
       cb();

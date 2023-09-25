@@ -37,10 +37,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   } = useSelector((state) => state.workplanReducer);
 
   const { allContainers } = useSelector((state) => state.containerReducer);
-  const { allSite } = useSelector((state) => state.siteReducer);
-  const { allRegion } = useSelector((state) => state.regionReducer);
-  const { allCity } = useSelector((state) => state.cityReducer);
-  const { AllCustomer } = useSelector((state) => state.userReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
 
   const { containers, containerSiteOptions } = useSelector(
     (state) => state.filterReducer
@@ -285,7 +283,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
       }
     }
     if (type === "containerRegion") {
-      if (container_regions?.length === allRegion?.results?.length) {
+      if (container_regions?.length === Region?.length) {
         dispatch(
           setWorkplanAllFilter({
             newRule: {
@@ -299,8 +297,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           setWorkplanAllFilter({
             newRule: {
               ...newRule,
-              container_regions: allRegion?.results
-                ? allRegion?.results.map((el) => ({
+              container_regions: Region
+                ? Region.map((el) => ({
                   name: el?.name,
                   value: el?.id,
                 }))
@@ -311,7 +309,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
       }
     }
     if (type === "containerSite") {
-      if (container_sites?.length === allSite?.results?.length) {
+      if (container_sites?.length === Sites?.length) {
         dispatch(
           setWorkplanAllFilter({
             newRule: {
@@ -325,8 +323,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           setWorkplanAllFilter({
             newRule: {
               ...newRule,
-              container_sites: allSite?.results
-                ? allSite?.results.map((el) => ({
+              container_sites: Sites
+                ? Sites.map((el) => ({
                   name: el?.name,
                   value: el?.id,
                 }))
@@ -464,8 +462,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleSetTab={handleSetTab}
             data={
 
-              allRegion?.results
-                ? allRegion?.results.filter(el => !!selectedRegion.length ? selectedRegion.includes(el?.name) : true).map((el) => ({
+              Region
+                ? Region.filter(el => !!selectedRegion.length ? selectedRegion.includes(el?.name) : true).map((el) => ({
                   name: el?.name,
                   value: el?.id,
                 }))
@@ -478,7 +476,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             activeTab={"containerRegion"}
             handleSelectAll={() => handleSelectAll("containerRegion")}
           />
-          {console.log('allSite?.results', allSite?.results)}
+          {console.log('Sites', Sites)}
           <CollapseList
             selectedData={container_sites}
             handleAddData={(label, data) =>
@@ -493,8 +491,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleSetTab={handleSetTab}
             data={
 
-              allSite?.results
-                ? allSite?.results.filter(el => !!selectedSite.length ? selectedSite.includes(el?.name) : true).map((el) => ({
+              Sites
+                ? Sites.filter(el => !!selectedSite.length ? selectedSite.includes(el?.name) : true).map((el) => ({
                   name: el?.name,
                   value: el?.id,
                 }))
