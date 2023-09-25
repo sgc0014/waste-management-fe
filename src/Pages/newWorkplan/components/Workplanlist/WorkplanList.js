@@ -22,7 +22,7 @@ import {
 import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
 
-import { getWorkplanType } from "@/Helper";
+import { CheckIsItAccessible, getWorkplanType } from "@/Helper";
 import { Check, Favorite, FavoriteBorder } from "@mui/icons-material";
 import { useState } from "react";
 import {
@@ -138,7 +138,7 @@ function WorkplanList({ handleChange }) {
       disablePadding: true,
       sortable: true,
       label: translate("Customer"),
-      visible: true,
+      visible: CheckIsItAccessible('menu', 'customer'),
       sortKey: "customer",
     },
 
