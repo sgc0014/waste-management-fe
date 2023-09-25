@@ -48,6 +48,13 @@ pipeline {
                           volumeMounts:
                           - name: docker-config
                             mountPath: /kaniko/.docker/
+                        resources:
+                          requests:
+                            memory: "256Mi"    # Request 256 megabytes of memory
+                            cpu: "0.1"         # Request 0.1 CPU cores (100 milliCPU)
+                          limits:
+                            memory: "4096Mi"    # Limit memory usage
+                            cpu: "2"         # Limit CPU usage
                         volumes:
                           - name: docker-config
                             secret:
