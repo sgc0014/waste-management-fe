@@ -9,7 +9,6 @@ import view from "@/assets/images/view.svg";
 import {
   deactivateWorkplanSave,
   executeWorkplanSave,
-  onSelectCurrentWorkplan,
   setWorkplanAllFilter,
   workplanDashboardDelete
 } from "@/Redux/Action/workplanAction";

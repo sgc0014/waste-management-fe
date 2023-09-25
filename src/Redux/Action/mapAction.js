@@ -710,7 +710,7 @@ export const onFetchWorkplanStart =
               .map((el) => el?.id)
               .join(",")
             : undefined;
-        const { data } = await axios3.get(`/workplan/work_plan`, {
+        const { data } = await axios3.get(`/workplan/interactive_map`, {
           params: {
             page_size: 10 ?? 0,
             cities: finalCity && !!finalCity.length ? finalCity : undefined,
