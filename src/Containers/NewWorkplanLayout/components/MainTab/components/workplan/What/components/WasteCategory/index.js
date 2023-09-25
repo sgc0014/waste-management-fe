@@ -15,6 +15,7 @@ import { translate } from "@/helpers/common";
 import { BackButton, ContainedButton } from "@/Components/Buttons";
 import WasteCategoryList from "./WasteCategoryList";
 import WasteCategoryCreate from "./WasteCategoryCreate";
+import { toast } from "react-toastify";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
@@ -34,7 +35,7 @@ const Typography3 = styled(MuiTypography, {
 const WasteCategory = ({ handleReset, setActiveTab }) => {
   const [mode, setMode] = useState("list");
   const [nameMode, setNameMode] = useState("view");
-  const { previewMode, selectedThresholdList } = useSelector(
+  const { previewMode, allSelectedRuleList } = useSelector(
     (state) => state.workplanReducer
   );
   const dispatch = useDispatch();
@@ -74,11 +75,16 @@ const WasteCategory = ({ handleReset, setActiveTab }) => {
               showIcon={false}
               sx={{ marginLeft: "auto" }}
               onClick={() => {
-                dispatch(
-                  setWorkplanAllFilter({
-                    thresholdTab: 1,
-                  })
-                );
+                if (allSelectedRuleList && allSelectedRuleList.length > 0) {
+                  dispatch(
+                    setWorkplanAllFilter({
+                      thresholdTab: 1,
+                    })
+                  );
+                } else {
+                  toast.error('Please select atleast one waste category.')
+                }
+
               }}
             >
               {translate("Select Collection Reason")}

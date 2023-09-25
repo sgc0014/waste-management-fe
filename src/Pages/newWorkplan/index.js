@@ -600,6 +600,43 @@ function Dashboard() {
                                   alt="clock"
                                   style={{ marginRight: "7px" }}
                                 />{" "}
+                                {translate("Schedule Info")}{" "}
+                              </Typography>
+                              <Typography
+                                sx={{
+                                  fontSize: "14px",
+                                  color: "lightgray",
+                                  marignLeft: "7px",
+                                }}
+                              >
+
+                                {
+                                  repeat === 'DAY'
+                                    ?
+
+                                    ('Daily' + " " +
+                                      `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`)
+                                    :
+                                    repeat === 'WEEK' ?
+                                      ('Weekly' + " " + ((day_week_month && !!day_week_month.length) ?
+                                        day_week_month.join(', ') : '') + " " + `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`)
+                                      :
+                                      repeat === 'INSTANT' ?
+                                        'Instant'
+                                        : '-'
+
+                                }
+                              </Typography>
+                            </Box>
+                            <Box>
+                              <Typography
+                                sx={{ fontSize: "15px", marginBottom: "7px" }}
+                              >
+                                <img
+                                  src={clockSvg}
+                                  alt="clock"
+                                  style={{ marginRight: "7px" }}
+                                />{" "}
                                 {translate("Working Start Day")}{" "}
                               </Typography>
                               <Typography
@@ -613,8 +650,7 @@ function Dashboard() {
                                   moment(start_date).format(
                                     "dddd, DD MMM YYYY"
                                   )}{" "}
-                                {start_time &&
-                                  `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`}
+
                               </Typography>
                             </Box>
                             <Box>
