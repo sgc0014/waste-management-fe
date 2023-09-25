@@ -645,10 +645,7 @@ function WorkplanDetails() {
                 {translate("Schedule Info")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-                {console.log('selectedWorkplan', selectedWorkplan, selectedWorkplan?.day_week_month === 'DAY'
-                  ?
 
-                  (selectedWorkplan?.day_week_month + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type) : '')}
                 {selectedWorkplan && selectedWorkplan?.day_week_month
                   ?
                   selectedWorkplan?.day_week_month === 'DAY'
