@@ -790,7 +790,7 @@ function WorkplanDetails() {
               >
                 <StyledTypo1>
                   {StyledImg(clock1Svg)}
-                  {translate("Previously Completed")}
+                  {translate("Previously Ended")}
                 </StyledTypo1>{" "}
                 <Typography
                   sx={{

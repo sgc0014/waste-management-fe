@@ -1157,9 +1157,11 @@ export const onSelectWorkplan =
 export const onSelectCurrentWorkplan =
   (workplan, edit = false) =>
     async (dispatch, getState) => {
-      const { searchWorkplanList } = getState().workplanReducer
+      const { searchWorkplanList, ruleList } = getState().workplanReducer
 
       try {
+        const { data: latestWorkplanDetail } = await axios3.get(`/workplan/work_plan/${workplan?.id}`)
+
         if (!edit) {
           dispatch(
             setWorkplanAllFilter({
@@ -1184,7 +1186,6 @@ export const onSelectCurrentWorkplan =
             ]);
             allContainers = containerSensorResponse?.data
           }
-          const { data: latestWorkplanDetail } = await axios3.get(`/workplan/work_plan/${workplan?.id}`)
           const finalWorkplan = latestWorkplanDetail ? latestWorkplanDetail : {
             ...workplan,
           }
@@ -1200,8 +1201,117 @@ export const onSelectCurrentWorkplan =
         } else {
           dispatch(
             setWorkplanAllFilter({
+              previewMode: edit,
+              workplanName: workplan?.name,
+              selectedCity:
+                (workplan?.cities ? workplan?.cities.map((el) => el?.name) : []) ??
+                [],
+
+              thresholdList: workplan?.thresholds?.map((el) => ({
+                id: el?.id,
+                name: el?.name,
+                threshold_type: el?.threshold_type,
+                thresholdValue: [0, el?.threshold_value],
+                thresholdUnit: el?.threshold_unit,
+                active: el?.active,
+                work_plan: el?.work_plan,
+                created_by: el?.created_by,
+                since_last_pickup_repeat_type: el?.since_last_pickup_repeat_type,
+                since_last_pickup_repeat: el?.since_last_pickup_repeat,
+                rules: ruleList?.filter((each) =>
+                  el?.waste_categories?.includes(each?.id)
+                ),
+              })),
+
+              selectedZone:
+                (workplan?.zones ? workplan?.zones?.map((el) => el?.name) : []) ??
+                [],
+              selectedSite:
+                (workplan?.sites ? workplan?.sites?.map((el) => el?.name) : []) ??
+                [],
+              selectedRegion:
+                (workplan?.regions
+                  ? workplan?.regions?.map((el) => el?.name)
+                  : []) ?? [],
+              containerGroup:
+                (workplan?.container_group_id
+                  ? workplan?.container_group_id
+                  : []) ?? [],
+              // selectedLocation:
+              //   (workplan?.location
+              //     ? workplan?.location.map((el) => el?.name)
+              //     : []) ?? [],
+              target: {
+                collectedContainerNumber: [
+                  0,
+                  workplan?.collection_container_number ?? 80,
+                ],
+                workingHours: [0, workplan?.working_hour ?? 18],
+              },
+              totalContainers: workplan?.total_containers
+                ? workplan?.total_containers
+                : 0,
+              lastExecutionDate: workplan?.last_schedule_date
+                ? workplan?.last_schedule_date
+                : null,
+              selectedContainers:
+                (workplan?.container_id ? workplan?.container_id : []) ?? [],
+              selectedVehicle:
+                (workplan?.selectedVehicle ? workplan?.selectedVehicle : []) ?? [],
+              start_date:
+                (workplan?.schedule_date
+                  ? workplan?.schedule_date.split("T")[0]
+                  : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
+              end_date:
+                (workplan?.end_date
+                  ? workplan?.end_date.split("T")[0]
+                  : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
+              day_week_month:
+                workplan?.repeat !== "MONTH"
+                  ? workplan?.week_days
+                  : [workplan?.week_days[0], { dateTo: workplan?.month_type_date }],
+
+              start_time: {
+                hours:
+                  (workplan.schedule_date
+                    ? workplan.schedule_date?.split("T")[1]?.split(":")[0]
+                    : "12") ?? "12",
+                minutes:
+                  (workplan.schedule_date
+                    ? workplan.schedule_date?.split("T")[1]?.split(":")[1]
+                    : "00") ?? "00",
+                type: workplan.start_time_type ?? "am",
+              },
+              repeat: workplan?.day_week_month ? workplan?.day_week_month : "DAY",
+              period: workplan?.period ?? 3,
+
+              type: workplan?.type ?? "container",
+
+              activeDriver: workplan?.driver ?? null,
+              vehicles:
+                (workplan &&
+                  workplan?.assigned_vehicles &&
+                  workplan?.assigned_vehicles.map((el) => el?.vehicle_name)) ??
+                null,
+              driversData: workplan?.drivers,
+              selectedDriver: workplan?.assigned_drivers
+                ? workplan?.assigned_drivers?.map((el) => ({
+                  value: el?.id,
+                  name: `${el?.first_name} ${el?.last_name}`,
+                }))
+                : [],
+              selectedVechile: workplan?.assigned_vehicles
+                ? workplan?.assigned_vehicles?.map((el) => ({
+                  value: el?.id,
+                  name: el?.vehicle_name,
+                }))
+                : [],
+            })
+          );
+          dispatch(
+            setWorkplanAllFilter({
               editWorkplan: {
-                ...workplan,
+                ...latestWorkplanDetail,
               },
             })
           );
