@@ -20,7 +20,7 @@ function Dashboard() {
     <div>
       <LayoutContainer>
         {
-          previewMode && editWorkplan ?
+          previewMode || editWorkplan ?
 
             <PreviewWorkplan />
             :
