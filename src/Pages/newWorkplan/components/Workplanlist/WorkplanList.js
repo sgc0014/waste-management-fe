@@ -196,6 +196,9 @@ function WorkplanList({ handleChange }) {
     console.log("edit", edit, workplan);
 
     if (edit) {
+      dispatch(setWorkplanAllFilter({ FromInteractivePage: false }))
+
+
       dispatch(onSelectCurrentWorkplan(workplan, edit));
 
     } else {

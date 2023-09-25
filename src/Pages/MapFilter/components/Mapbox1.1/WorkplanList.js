@@ -47,8 +47,8 @@ export default function WorkplanList({ setZoom }) {
   const workplanType = [
     { value: "ACTIVE", label: translate("Active"), color: "#41C76D" }, //workplan executed
     { value: "IN_PROGRESS", label: translate("In Progress"), color: "#3292EB" }, //workplan currently in_progress
-    { value: "COMPLETED", label: translate("Inactive"), color: "#EF0C1A" }, //workplan ended
-    { value: "INACTIVE", label: translate("Ended"), color: "#7239EA" }, //workplan not scheduled for today or not executed
+    { value: "INACTIVE", label: translate("Inactive"), color: "#EF0C1A" }, //workplan ended
+    { value: "ENDED", label: translate("Ended"), color: "#7239EA" }, //workplan not scheduled for today or not executed
   ];
   const [expanded, setExpanded] = React.useState(null);
   const [city, setCity] = React.useState(null);
@@ -157,6 +157,8 @@ const WorkplanListTable = ({
   };
 
   const handleEditWorkplan = (workplan) => {
+    dispatch(setWorkplanAllFilter({ FromInteractivePage: true }))
+
     dispatch(onSelectCurrentWorkplan(workplan, true));
 
 
@@ -323,8 +325,8 @@ const WorkplanListTable = ({
                   <TableCell>{data?.result ?? "-"}</TableCell>
                   <TableCell><Button onClick={(e) => {
                     e.stopPropagation()
-                    navigate('/newWorkplan')
                     handleEditWorkplan(data)
+                    navigate('/newWorkplan')
 
                   }}>Edit</Button></TableCell>
                 </TableRow>
