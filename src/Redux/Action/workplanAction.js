@@ -357,38 +357,6 @@ export const filterQueryParams = (
     defaultDateFrom,
   } = filterState;
 
-  let queryParams = {
-    selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
-    selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
-    selectedVechile: !!selectedVechile.length
-      ? selectedVechile.join(":")
-      : undefined,
-    dateFrom: selectedDate?.dateFrom ?? undefined,
-    dateTo: selectedDate?.dateTo ?? undefined,
-    selectedDateName: selectedDate?.name ?? undefined,
-    selectedRangeName: selectedRange?.name ?? undefined,
-    filterDashboardSeparator: true, //property below are dashboard query and above are filter query
-    isFlexible: isFlexible,
-    isDynamicDate,
-    defaultDateTo,
-    defaultDateFrom,
-  };
-  const queryString = Object.keys(queryParams)
-    .filter((key) => queryParams[key] !== undefined)
-    .map((key) => key + "=" + queryParams[key])
-    .join("&");
-  let currentURL =
-    window &&
-    window.location.protocol +
-    "//" +
-    window.location.host +
-    window.location.pathname +
-    `?${queryString}`;
-  if (!noQuery) {
-    //update query
-    window.history.pushState({ path: currentURL }, "", currentURL);
-  }
-
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -1199,6 +1167,14 @@ export const onSelectCurrentWorkplan =
             })
           );
         } else {
+          let waste_categories = []
+          try {
+            const { data: wasteCategoryResponse } = await axios3.get(`/workplan/workplan_object_waste_category/${workplan?.id}`)
+            waste_categories = wasteCategoryResponse
+          } catch (error) {
+            waste_categories = []
+          }
+
           dispatch(
             setWorkplanAllFilter({
 
@@ -1219,9 +1195,7 @@ export const onSelectCurrentWorkplan =
                 created_by: el?.created_by,
                 since_last_pickup_repeat_type: el?.since_last_pickup_repeat_type,
                 since_last_pickup_repeat: el?.since_last_pickup_repeat,
-                rules: ruleList?.filter((each) =>
-                  el?.waste_categories?.includes(each?.id)
-                ),
+                rules: waste_categories,
               })),
 
               selectedZone:
