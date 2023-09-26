@@ -158,8 +158,8 @@ const WorkplanListTable = ({
 
   const handleEditWorkplan = (workplan) => {
     dispatch(setWorkplanAllFilter({ FromInteractivePage: true }))
+    navigate(`/previewWorkplan/${workplan?.id}`)
 
-    dispatch(onSelectCurrentWorkplan(workplan, true));
 
 
   }
@@ -326,7 +326,6 @@ const WorkplanListTable = ({
                   <TableCell><Button onClick={(e) => {
                     e.stopPropagation()
                     handleEditWorkplan(data)
-                    navigate('/newWorkplan')
 
                   }}>Edit</Button></TableCell>
                 </TableRow>

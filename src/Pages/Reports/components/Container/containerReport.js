@@ -29,7 +29,7 @@ import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 import { FormControlLabel, FormGroup, IconButton, Popover, Tab, Tabs, Typography } from '@mui/material';
 import { Stack } from '@mui/system';
-import _ from 'lodash';
+import _, { uniq } from 'lodash';
 import LayoutContainer from '../../../../Containers/DashboardLayout';
 
 import { ContentCopy, FilterAlt } from '@mui/icons-material';
@@ -429,6 +429,8 @@ export function EnhancedTableToolbar(props) {
   const [allEvents3, setAllEvents3] = React.useState(true);
   const [allEvents4, setAllEvents4] = React.useState(true);
   const [detailedReports, setDetailedReports] = React.useState(true);
+  const [pendingTask, setPendingTask] = React.useState(null);
+
 
   const { group_by } = useSelector(state => state.filterReducer)
 
@@ -475,6 +477,87 @@ export function EnhancedTableToolbar(props) {
 
   const handleChange = (event, newValue) => {
     setTabValue(newValue);
+  };
+
+  React.useEffect(() => {
+    if (pendingTask) {
+      toast.info("Please wait preparing your file.");
+
+      getLinkForPending();
+    }
+  }, [pendingTask]);
+
+  const getLinkForPending = async () => {
+    const status = await axios1.get(`/api/${pendingTask?.task_id}/status`);
+    if (status?.data?.state === "SUCCESS") {
+      setPendingTask(null);
+      window.open(API.slice(0, -1) + status?.data?.path, '_blank');
+
+    } else {
+      setTimeout(() => {
+        getLinkForPending();
+      }, 5000);
+    }
+  };
+
+
+  const generateDoc = async () => {
+    const filterQueryParams = props.filterParamsData();
+    const rowsId =
+      !selected.length &&
+      !!rows.length &&
+      rows.map((el) => (altEvent ? el?.LIFT_ID : el?.EVENT_ID));
+
+    const finalEventId = !!selected.length
+      ? selected.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+      : rowsId && !!rowsId.length
+        ? rowsId.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+        : undefined;
+
+    let finalHeaders = headers;
+
+    console.log("headers", headers);
+    finalHeaders = [
+      ...headers.map((el) => {
+        return el;
+      }),
+    ];
+
+    const finalQuery = {
+      ...filterQueryParams,
+      offset: 9999999999,
+      type: "email",
+      file_format: 'xls',
+      page: !allEvents ? page : 1,
+      order: order.toUpperCase(),
+      sort: orderBy,
+      columns_headers: uniq(finalHeaders),
+      all_event: allEvents ? true : false,
+      isHebrew: localStorage.getItem("language")
+        ? localStorage.getItem("language") === "he"
+          ? true
+          : false
+        : false,
+    };
+
+    axios1
+      .post(
+        allEvents
+          ? "/api/container/summary_collection_report/download"
+          : "/api/container/summary_collection_report/download",
+        {
+          ...finalQuery,
+          all_event: (allEvents) ? true : false
+        }
+      )
+      .then((res) => {
+        setPendingTask(res.data);
+
+
+
+        handleClose();
+      });
+
   };
   return (
     <Toolbar
@@ -643,6 +726,16 @@ export function EnhancedTableToolbar(props) {
         headers={headers}
         allowAll={true}
       />
+      {tabValue === 0 && (
+        <Button
+          variant="outlined"
+          sx={{ ml: 2, textDecoration: "none" }}
+          onClick={() => generateDoc()}
+          disabled={loading || pendingTask}
+        >
+          {pendingTask ? "Generating" : translate("Save_as_XLS")}
+        </Button>
+      )}
 
 
     </Toolbar >
@@ -861,71 +954,7 @@ export function TreeTable(props) {
                   <TableCell >{row[head?.id]}</TableCell>
         ))}
 
-        {/* <TableCell component="th" id={labelId} scope="row" padding="none">
-          {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
-            <>
-              <ExpandMore
-                expand={expanded}
-                onClick={handleExpandClick}
-                endIcon={<ExpandMoreIcon />}
-                aria-expanded={expanded}
-                aria-label="show more"
-                disableRipple
-              >
-                {row['EVENT_ID']}
-              </ExpandMore>
-            </>
-          ) : (
-            row['EVENT_ID']
-          )}
-        </TableCell>
-        <TableCell align="right">{row['CITY']}</TableCell>
-        <TableCell align="right">{row['ZONE']}</TableCell>
-        <TableCell align="right">{row['PLATE_ID']}</TableCell>
-        <TableCell align="right">{row['START_TIME']}</TableCell>
-        <TableCell align="right">{row['END_TIME']}</TableCell>
-        <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
-        <TableCell align="right">
-          <Button
-            id="demo-customized-button"
-            aria-controls={open ? 'demo-customized-menu' : undefined}
-            aria-haspopup="true"
-            aria-expanded={open ? 'true' : undefined}
-            variant="contained"
-            disableElevation
-            onClick={handleClick}
-            endIcon={<KeyboardArrowDownIcon />}
-          >
-            Options
-          </Button>
-          <StyledMenu
-            id="demo-customized-menu"
-            MenuListProps={{
-              'aria-labelledby': 'demo-customized-button'
-            }}
-            anchorEl={anchorEl}
-            open={open}
-            onClose={handleClose}
-          >
-            <MenuItem onClick={handleClose} disableRipple>
-              <EditIcon />
-              Edit
-            </MenuItem>
-            <MenuItem onClick={handleClose} disableRipple>
-              <FileCopyIcon />
-              Duplicate
-            </MenuItem>
-            <Divider sx={{ my: 0.5 }} />
-            <MenuItem onClick={handleClose} disableRipple>
-              <ArchiveIcon />
-              Archive
-            </MenuItem>
-            <MenuItem onClick={handleClose} disableRipple>
-              <MoreHorizIcon />
-              More
-            </MenuItem>
-          </StyledMenu>
-        </TableCell> */}
+
       </TableRow>
       {
         expanded ? (
