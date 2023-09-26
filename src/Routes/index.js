@@ -102,6 +102,7 @@ export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
   const dispatch = useDispatch();
   const router = useLocation();
+
   useSetFilterFromQuery();
   const { vechiles, destinations, loading } = useSelector(
     (state) => state.filterReducer
