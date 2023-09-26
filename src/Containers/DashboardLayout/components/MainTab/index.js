@@ -1,28 +1,21 @@
+import {
+  FavoriteBorder,
+  FavoriteOutlined
+} from "@mui/icons-material";
 import { Button, Tab, Tabs, Typography, styled } from "@mui/material";
 import { Box } from "@mui/system";
-import React, { useState } from "react";
-import Filter from "./components/Filter";
+import React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useLocation } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
 import {
-  Favorite,
-  FavoriteBorder,
-  FavoriteOutlined,
-} from "@mui/icons-material";
-import { useLocation, useSearchParams } from "react-router-dom";
-import {
-  favoriteDashboard,
-  filterReport,
-  filterStart,
   onSelectFavorite,
   resetFilterAndFilter,
-  setAllFilter,
-  setFilterTabValue,
+  setFilterTabValue
 } from "../../../../Redux/Action/filterAction";
-import { useDispatch, useSelector } from "react-redux";
-import { ToastContainer, toast } from "react-toastify";
-import FavoriteModal from "../FavoriteModal";
-import moment from "moment";
 import { translate } from "../../../../helpers/common";
-import { Form } from "react-bootstrap";
+import FavoriteModal from "../FavoriteModal";
+import Filter from "./components/Filter";
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "isFavorite",

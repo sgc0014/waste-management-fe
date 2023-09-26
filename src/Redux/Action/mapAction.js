@@ -356,37 +356,6 @@ export const filterQueryParams = (
     defaultDateFrom,
   } = filterState;
 
-  let queryParams = {
-    selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
-    selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
-    selectedVechile: !!selectedVechile.length
-      ? selectedVechile.join(":")
-      : undefined,
-    dateFrom: selectedDate?.dateFrom ?? undefined,
-    dateTo: selectedDate?.dateTo ?? undefined,
-    selectedDateName: selectedDate?.name ?? undefined,
-    selectedRangeName: selectedRange?.name ?? undefined,
-    filterDashboardSeparator: true, //property below are dashboard query and above are filter query
-    isFlexible: isFlexible,
-    isDynamicDate,
-    defaultDateTo,
-    defaultDateFrom,
-  };
-  const queryString = Object.keys(queryParams)
-    .filter((key) => queryParams[key] !== undefined)
-    .map((key) => key + "=" + queryParams[key])
-    .join("&");
-  let currentURL =
-    window &&
-    window.location.protocol +
-    "//" +
-    window.location.host +
-    window.location.pathname +
-    `?${queryString}`;
-  if (!noQuery) {
-    //update query
-    window.history.pushState({ path: currentURL }, "", currentURL);
-  }
 
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
