@@ -20,6 +20,8 @@ import { translate } from "@/helpers/common";
 export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
   const [pieGrEl, setAnchorpieGrEl] = useState(null);
 
+
+  const { AuthData } = useSelector((state) => state.authReducer);
   const { ruleList, workplanType } = useSelector((state) => state.workplanReducer);
   const pieOpen = Boolean(pieGrEl);
 
@@ -200,7 +202,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 Edit
               </Typography>
             </Box>}
-            <Box
+            {!AuthData?.userDetails?.role.includes('Support') && <Box
               sx={{ cursor: "pointer" }}
               onClick={(e) => {
                 e.stopPropagation()
@@ -219,8 +221,8 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
               <Typography style={{ color: "#707070" }} fontSize="12px">
                 Execute
               </Typography>
-            </Box>
-            <Box
+            </Box>}
+            {!AuthData?.userDetails?.role.includes('Support') && <Box
               sx={{ cursor: "pointer" }}
               onClick={(e) => {
                 e.stopPropagation()
@@ -239,7 +241,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
               <Typography style={{ color: "#707070" }} fontSize="12px">
                 Deactivate
               </Typography>
-            </Box>
+            </Box>}
             {CheckIsItAccessible("delete", "workplan") &&
               <Box
                 sx={{ cursor: "pointer" }}
