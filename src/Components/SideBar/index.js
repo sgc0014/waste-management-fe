@@ -282,6 +282,7 @@ const SideBar = () => {
               path.includes("workplan") ||
               path.includes("newWorkplan") ||
               path.includes("interactivemap") ||
+              path.includes("previewWorkplan") ||
               path.includes("notifications")
               ? "1100"
               : "",
@@ -646,10 +647,10 @@ const SideBar = () => {
                                       <div
                                         key={index}
                                         className={`${showAddNewContract &&
-                                            currentlySelectedContract?.id ===
-                                            data?.id
-                                            ? "active"
-                                            : ""
+                                          currentlySelectedContract?.id ===
+                                          data?.id
+                                          ? "active"
+                                          : ""
                                           } contract-main d-flex align-items-center`}
                                       >
                                         <div
@@ -1038,8 +1039,8 @@ const SideBar = () => {
                               )}
                               <div
                                 className={`subMenu-List ${localStorage.getItem("language") === "he"
-                                    ? "rtl"
-                                    : ""
+                                  ? "rtl"
+                                  : ""
                                   }`}
                               >
                                 <Accordion

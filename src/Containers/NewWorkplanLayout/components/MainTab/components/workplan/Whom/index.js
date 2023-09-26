@@ -17,7 +17,7 @@ import Wrapper from "../Wrapper";
 import { useDispatch, useSelector } from "react-redux";
 import charger from "../../../../../../../assets/images/charger.svg";
 import { Add, Done, Error, Remove, Search } from "@mui/icons-material";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import { CheckIsItAccessible } from "@/Helper";
 import { toast } from "react-toastify";
@@ -73,6 +73,7 @@ function Whom({
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch();
   const location = useLocation();
+  const navigate = useNavigate()
 
   const [value, setValue] = useState(0);
   React.useEffect(() => {
@@ -86,6 +87,8 @@ function Whom({
   };
 
   const handleShow = () => {
+    navigate(`/previewWorkplan/new`)
+
     dispatch(
       setWorkplanAllFilter({
         previewMode: true,

@@ -199,9 +199,7 @@ function WorkplanList({ handleChange }) {
 
     if (edit) {
       dispatch(setWorkplanAllFilter({ FromInteractivePage: false }))
-
-
-      dispatch(onSelectCurrentWorkplan(workplan, edit));
+      navigate(`/previewWorkplan/${workplan?.id}`)
 
     } else {
       //select deselect workplan on click

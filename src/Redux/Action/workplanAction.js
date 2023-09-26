@@ -829,6 +829,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       dispatch(resetWorkplan());
 
       dispatch(saveWorkplanSuccess(data));
+
       if (cb) {
         cb();
       }
