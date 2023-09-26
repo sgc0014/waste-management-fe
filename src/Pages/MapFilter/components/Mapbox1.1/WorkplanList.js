@@ -322,7 +322,7 @@ const WorkplanListTable = ({
                   </TableCell>
                   <TableCell>{getAssignedToDriver(data) ?? "-"}</TableCell>
                   <TableCell>{getAssignedToVehicle(data) ?? "-"}</TableCell>
-                  <TableCell>{data?.result ?? "-"}</TableCell>
+                  <TableCell>{data?.percentage ?? "-"} {" %"}</TableCell>
                   <TableCell><Button onClick={(e) => {
                     e.stopPropagation()
                     handleEditWorkplan(data)
