@@ -424,7 +424,7 @@ export function EnhancedTableToolbar(props) {
           offset: allEvents ? dashboardType === "input3" ? 100000 : 6000 : rowsPerPage,
           occurence_from: filterQueryParams?.occurence_from,
           occurence_to: filterQueryParams?.occurence_to,
-          file_format: type,
+          file_format: 'xls',
           page: (allEvents && dashboardType === "input3") ? 1 : page,
           all_event: allEvents ? true : false,
           order: order,
@@ -461,10 +461,13 @@ export function EnhancedTableToolbar(props) {
   }, [pendingTask]);
 
   const getLinkForPending = async () => {
-    const status = await axios1.get(`/api/${pendingTask?.task_id}/status`);
+    const status = await axios1.get(
+      allEvents ? `/api/oci/${pendingTask?.task_id}/status` : `/api/${pendingTask?.task_id}/status`
+    );
     if (status?.data?.state === "SUCCESS") {
       setPendingTask(null);
-      window.open(API.slice(0, -1) + pendingTask?.path, "_blank");
+      window.open(API.slice(0, -1) + status?.data?.path, '_blank');
+
     } else {
       setTimeout(() => {
         getLinkForPending();
@@ -704,7 +707,7 @@ export function EnhancedTableToolbar(props) {
           onClick={() => generateDoc()}
           disabled={loading || pendingTask}
         >
-          {pendingTask ? "Generating" : translate("Save_as_CSV")}
+          {pendingTask ? "Generating" : translate("Save_as_XLS")}
         </Button>
       )}
     </Toolbar>

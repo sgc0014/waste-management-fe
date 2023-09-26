@@ -356,37 +356,6 @@ export const filterQueryParams = (
     defaultDateFrom,
   } = filterState;
 
-  let queryParams = {
-    selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
-    selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
-    selectedVechile: !!selectedVechile.length
-      ? selectedVechile.join(":")
-      : undefined,
-    dateFrom: selectedDate?.dateFrom ?? undefined,
-    dateTo: selectedDate?.dateTo ?? undefined,
-    selectedDateName: selectedDate?.name ?? undefined,
-    selectedRangeName: selectedRange?.name ?? undefined,
-    filterDashboardSeparator: true, //property below are dashboard query and above are filter query
-    isFlexible: isFlexible,
-    isDynamicDate,
-    defaultDateTo,
-    defaultDateFrom,
-  };
-  const queryString = Object.keys(queryParams)
-    .filter((key) => queryParams[key] !== undefined)
-    .map((key) => key + "=" + queryParams[key])
-    .join("&");
-  let currentURL =
-    window &&
-    window.location.protocol +
-    "//" +
-    window.location.host +
-    window.location.pathname +
-    `?${queryString}`;
-  if (!noQuery) {
-    //update query
-    window.history.pushState({ path: currentURL }, "", currentURL);
-  }
 
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
@@ -710,13 +679,13 @@ export const onFetchWorkplanStart =
               .map((el) => el?.id)
               .join(",")
             : undefined;
-        const { data } = await axios3.get(`/workplan/work_plan/`, {
+        const { data } = await axios3.get(`/workplan/interactive_map`, {
           params: {
             page_size: 10 ?? 0,
-            city: finalCity,
-            site: finalSite,
-            region: finalRegion,
-            page: page * 10 ?? 0,
+            cities: finalCity && !!finalCity.length ? finalCity : undefined,
+            sites: finalSite && !!finalSite.length ? finalSite : undefined,
+            regions: finalRegion && !!finalRegion.length ? finalRegion : undefined,
+            page: page - 1 ?? 0,
             occurence_from: dateFrom,
             occurence_to: dateTo,
             workplan_name: !!search.length ? search : undefined,

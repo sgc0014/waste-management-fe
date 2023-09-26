@@ -64,6 +64,7 @@ function What({
 
   const {
     thresholdTab: value,
+    allSelectedRuleList
   } = useSelector((state) => state.workplanReducer);
   const anchorRef = React.useRef(null);
 
@@ -72,11 +73,20 @@ function What({
   const handleChange = (event, newValue) => {
     console.log("currentTab", newValue);
     // setValue(newValue);
+    if (value === 0 && newValue === 1 && allSelectedRuleList && allSelectedRuleList.length === 0) {
+      toast.error('Please select atleast one waste category.')
+      return
+
+    }
+
     dispatch(
       setWorkplanAllFilter({
         thresholdTab: newValue,
       })
     );
+
+
+
   };
 
 

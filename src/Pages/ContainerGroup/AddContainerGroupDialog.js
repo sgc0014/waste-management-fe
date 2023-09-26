@@ -224,7 +224,10 @@ export const AddContainerGroupDialog = (props) => {
   };
 
   const handleSetFilter = (e) => {
-    e.preventDefault();
+    if (e) {
+
+      e.preventDefault();
+    }
     setLoading(true);
     getAllContainers(
       1,
@@ -418,7 +421,7 @@ export const AddContainerGroupDialog = (props) => {
                 >
                   <div className="col-lg-12">
                     <div className="mb-3">
-                      <label className="form-label">Assign Containers</label>
+                      <label className="form-label">{translate("Assign Containers")}</label>
                       <div>
                         <CustomMultiSelect
                           dontShowSelected={true}

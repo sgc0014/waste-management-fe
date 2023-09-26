@@ -1355,7 +1355,7 @@ export const filterStart = () => async (dispatch, getState) => {
       const finalData = santizeMapData(mapResponse?.data);
       console.log('finalData', finalData);
       dispatch(
-        fetchMapCluster(finalData.filter((el) => el?.LABEL !== 'unknown'))
+        fetchMapCluster(finalData)
       );
 
       // filterState?.destinations

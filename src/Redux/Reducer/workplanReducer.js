@@ -247,9 +247,9 @@ const initialState = {
       color: "#FFBC51",
     }, //workplan currently in_progress
     {
-      id: "COMPLETED",
-      value: "COMPLETED",
-      name: translate("COMPLETED"),
+      id: "ENDED",
+      value: "ENDED",
+      name: translate("ENDED"),
       color: "#1CB000",
     }, //workplan ended
     {
@@ -322,7 +322,8 @@ const initialState = {
   vehicleListing: [],
   workplanName: "",
   selectedWorkplanCountainers: [],
-  selectWorkplanLoading: false
+  selectWorkplanLoading: false,
+  FromInteractivePage: false
 };
 
 const workplanReducer = (state = initialState, action) => {

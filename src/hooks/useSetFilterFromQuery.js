@@ -21,133 +21,138 @@ export default function useSetFilterFromQuery() {
   let [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
-
-    const getDataFromQuery = (name, multiple = true, boolean = false) => {
-      const data = searchParams.get(name);
-      if (data || boolean) {
-        if (multiple) {
-          return data.split(":");
-        }
-        if (boolean) {
-          return data === "true" || data === null ? true : false;
-        }
-
-        return data;
-      }
-      return null;
-    };
-
-    const queryParams = {
-      isDynamicDate: getDataFromQuery("isDynamicDate", false, true),
-      isFlexible: searchParams.get("isFlexible") === "true" ? true : false,
-      selectedZone:
-        getDataFromQuery("selectedZone") ? !getDataFromQuery("selectedZone")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedZone") : null : null,
-      selectedCity: getDataFromQuery("selectedCity") ? !getDataFromQuery("selectedCity")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedCity") : null : null,
-      selectSerial: getDataFromQuery("selectSerial") ? !getDataFromQuery("selectSerial")?.find(el => el?.includes('all')) ? getDataFromQuery("selectSerial") : null : null,
-      selectedSite: getDataFromQuery("selectedSite") ? !getDataFromQuery("selectedSite")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedSite") : null : null,
-      selectedRegion: getDataFromQuery("selectedRegion") ? !getDataFromQuery("selectedRegion")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedRegion") : null : null,
-      selectedVechile: getDataFromQuery("selectedVechile") ? !getDataFromQuery("selectedVechile")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedVechile") : null : null,
-
-      selectedMeasures: getDataFromQuery("selectedMeasures"),
-      selectBinPositionOptions: getDataFromQuery("selectBinPositionOptions"),
-      selectBinColorOptions: getDataFromQuery("selectBinColorOptions"),
-      selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),
-      group_by:
-        getDataFromQuery("groupByName", false) &&
-          getDataFromQuery("groupByValue", false)
-          ? {
-            name: getDataFromQuery("groupByName", false),
-            value: getDataFromQuery("groupByValue", false),
-          }
-          : null,
-      selectedRange: getDataFromQuery("selectedRangeName", false)
-        ? {
-          name: getDataFromQuery("selectedRangeName", false),
-        }
-        : null,
-      selectedDate:
-        getDataFromQuery("selectedDateName", false) &&
-          getDataFromQuery("dateFrom", false) &&
-          getDataFromQuery("dateTo", false)
-          ? {
-            name: getDataFromQuery("selectedDateName", false),
-            dateFrom: getDataFromQuery("dateFrom", false),
-            dateTo: getDataFromQuery("dateTo", false),
-            defaultDateTo: getDataFromQuery("defaultDateTo", false),
-            defaultDateFrom: getDataFromQuery("defaultDateFrom", false),
-          }
-          : null,
-      filterControl: {
-        binPosition: getDataFromQuery("binPosition", false, true),
-        binSize: getDataFromQuery("binSize", false, true),
-        binCapacity: getDataFromQuery("binCapacity", false, true),
-        binColor: getDataFromQuery("binColor", false, true),
-        totalVechile: getDataFromQuery("totalVechile", false, true),
-        vechilePerformance: getDataFromQuery(
-          "vechilePerformance",
-          false,
-          true
-        ),
-        driverPerformance: getDataFromQuery(
-          "driverPerformance",
-          false,
-          true
-        ),
-        totalLifts: getDataFromQuery("totalLifts", false, true),
-        totalBins: getDataFromQuery("totalBins", false, true),
-        average: getDataFromQuery("average", false, true),
-        totalSerial: getDataFromQuery("totalSerial", false, true),
-      },
-      defaultDateTo: getDataFromQuery("defaultDateTo", false),
-      defaultDateFrom: getDataFromQuery("defaultDateFrom", false),
-      selectLiftStatusOptions: getDataFromQuery("selectLiftStatusOptions"),
-      dashboardType: getDataFromQuery("dashboardType", false),
-    };
     if (
-      queryParams?.isDynamicDate &&
-      !queryParams?.isFlexible &&
-      queryParams?.selectedDate &&
-      !queryParams?.selectedDate?.name?.includes("Exact")
+      router.pathname.includes("/dashboard") || router.pathname.includes("/reports")
     ) {
-      //set dynamic date for last day , last 7 day last 14 days...
-      let date0 = queryParams?.selectedDate?.dateFrom;
-      let date1 = queryParams?.selectedDate?.dateTo;
-      if (queryParams?.selectedDate?.name?.includes("7")) {
-        console.log("7");
-        date0 = moment().subtract(7, "days").format("YYYY-MM-DD");
-        date1 = moment().format("YYYY-MM-DD");
-      } else if (queryParams?.selectedDate?.name?.includes("14")) {
-        date0 = moment().subtract(14, "days").format("YYYY-MM-DD");
-        date1 = moment().format("YYYY-MM-DD");
-      } else if (queryParams?.selectedDate?.name?.includes("30")) {
-        date0 = moment().subtract(30, "days").format("YYYY-MM-DD");
-        date1 = moment().format("YYYY-MM-DD");
-      } else {
-        date0 = moment().subtract(1, "days").format("YYYY-MM-DD");
-        date1 = moment().format("YYYY-MM-DD");
+
+      const getDataFromQuery = (name, multiple = true, boolean = false) => {
+        const data = searchParams.get(name);
+        if (data || boolean) {
+          if (multiple) {
+            return data.split(":");
+          }
+          if (boolean) {
+            return data === "true" || data === null ? true : false;
+          }
+
+          return data;
+        }
+        return null;
+      };
+
+      const queryParams = {
+        isDynamicDate: getDataFromQuery("isDynamicDate", false, true),
+        isFlexible: searchParams.get("isFlexible") === "true" ? true : false,
+        selectedZone:
+          getDataFromQuery("selectedZone") ? !getDataFromQuery("selectedZone")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedZone") : null : null,
+        selectedCity: getDataFromQuery("selectedCity") ? !getDataFromQuery("selectedCity")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedCity") : null : null,
+        selectSerial: getDataFromQuery("selectSerial") ? !getDataFromQuery("selectSerial")?.find(el => el?.includes('all')) ? getDataFromQuery("selectSerial") : null : null,
+        selectedSite: getDataFromQuery("selectedSite") ? !getDataFromQuery("selectedSite")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedSite") : null : null,
+        selectedRegion: getDataFromQuery("selectedRegion") ? !getDataFromQuery("selectedRegion")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedRegion") : null : null,
+        selectedVechile: getDataFromQuery("selectedVechile") ? !getDataFromQuery("selectedVechile")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedVechile") : null : null,
+
+        selectedMeasures: getDataFromQuery("selectedMeasures"),
+        selectBinPositionOptions: getDataFromQuery("selectBinPositionOptions"),
+        selectBinColorOptions: getDataFromQuery("selectBinColorOptions"),
+        selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),
+        group_by:
+          getDataFromQuery("groupByName", false) &&
+            getDataFromQuery("groupByValue", false)
+            ? {
+              name: getDataFromQuery("groupByName", false),
+              value: getDataFromQuery("groupByValue", false),
+            }
+            : null,
+        selectedRange: getDataFromQuery("selectedRangeName", false)
+          ? {
+            name: getDataFromQuery("selectedRangeName", false),
+          }
+          : null,
+        selectedDate:
+          getDataFromQuery("selectedDateName", false) &&
+            getDataFromQuery("dateFrom", false) &&
+            getDataFromQuery("dateTo", false)
+            ? {
+              name: getDataFromQuery("selectedDateName", false),
+              dateFrom: getDataFromQuery("dateFrom", false),
+              dateTo: getDataFromQuery("dateTo", false),
+              defaultDateTo: getDataFromQuery("defaultDateTo", false),
+              defaultDateFrom: getDataFromQuery("defaultDateFrom", false),
+            }
+            : null,
+        filterControl: {
+          binPosition: getDataFromQuery("binPosition", false, true),
+          binSize: getDataFromQuery("binSize", false, true),
+          binCapacity: getDataFromQuery("binCapacity", false, true),
+          binColor: getDataFromQuery("binColor", false, true),
+          totalVechile: getDataFromQuery("totalVechile", false, true),
+          vechilePerformance: getDataFromQuery(
+            "vechilePerformance",
+            false,
+            true
+          ),
+          driverPerformance: getDataFromQuery(
+            "driverPerformance",
+            false,
+            true
+          ),
+          totalLifts: getDataFromQuery("totalLifts", false, true),
+          totalBins: getDataFromQuery("totalBins", false, true),
+          average: getDataFromQuery("average", false, true),
+          totalSerial: getDataFromQuery("totalSerial", false, true),
+        },
+        defaultDateTo: getDataFromQuery("defaultDateTo", false),
+        defaultDateFrom: getDataFromQuery("defaultDateFrom", false),
+        selectLiftStatusOptions: getDataFromQuery("selectLiftStatusOptions"),
+        dashboardType: getDataFromQuery("dashboardType", false),
+      };
+      if (
+        queryParams?.isDynamicDate &&
+        !queryParams?.isFlexible &&
+        queryParams?.selectedDate &&
+        !queryParams?.selectedDate?.name?.includes("Exact")
+      ) {
+        //set dynamic date for last day , last 7 day last 14 days...
+        let date0 = queryParams?.selectedDate?.dateFrom;
+        let date1 = queryParams?.selectedDate?.dateTo;
+        if (queryParams?.selectedDate?.name?.includes("7")) {
+          console.log("7");
+          date0 = moment().subtract(7, "days").format("YYYY-MM-DD");
+          date1 = moment().format("YYYY-MM-DD");
+        } else if (queryParams?.selectedDate?.name?.includes("14")) {
+          date0 = moment().subtract(14, "days").format("YYYY-MM-DD");
+          date1 = moment().format("YYYY-MM-DD");
+        } else if (queryParams?.selectedDate?.name?.includes("30")) {
+          date0 = moment().subtract(30, "days").format("YYYY-MM-DD");
+          date1 = moment().format("YYYY-MM-DD");
+        } else {
+          date0 = moment().subtract(1, "days").format("YYYY-MM-DD");
+          date1 = moment().format("YYYY-MM-DD");
+        }
+        queryParams.selectedDate.dateFrom = date0;
+        queryParams.selectedDate.dateTo = date1;
       }
-      queryParams.selectedDate.dateFrom = date0;
-      queryParams.selectedDate.dateTo = date1;
-    }
-    let filteredNullValues = Object.fromEntries(
-      Object.entries(queryParams).filter(([_, v]) => v != null)
-    );
-    dispatch(setAllFilter(filteredNullValues));
-    if (getDataFromQuery("id", false)) {
-      dispatch(onSelectFavorite(getDataFromQuery("id", false)));
+      let filteredNullValues = Object.fromEntries(
+        Object.entries(queryParams).filter(([_, v]) => v != null)
+      );
+      dispatch(setAllFilter(filteredNullValues));
+      if (getDataFromQuery("id", false)) {
+        dispatch(onSelectFavorite(getDataFromQuery("id", false)));
+      }
+
+      if (router.pathname.includes("dashboard")) {
+        dispatch(filterStart());
+        // dispatch(fetchWasteBinMore())
+      } else if (router.pathname.includes("reports")) {
+        dispatch(filterReport());
+      }
     }
 
-    if (router.pathname.includes("dashboard")) {
-      dispatch(filterStart());
-      // dispatch(fetchWasteBinMore())
-    } else if (router.pathname.includes("reports")) {
-      dispatch(filterReport());
-    }
 
   }, [router.pathname]);
   useEffect(() => {
     if (mapVechiles.length) {
-      if (router.pathname.includes("/workplan") || router.pathname.includes("/interactivemap")) {
+      if (router.pathname.includes("/interactivemap")) {
         if (mapVechiles.length) {
           dispatch(mapFilterStart());
           // dispatch(fetchWasteBinMore())

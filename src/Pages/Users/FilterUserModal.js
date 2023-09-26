@@ -111,7 +111,7 @@ export const FilterUserModal = ({
             {translate("Cancel")}
           </button>
           <button type="button" className="btn-fill btn" onClick={applyFilter}>
-            {translate("Save Place")}
+            {translate("Set Filters")}
           </button>
         </div>
       </div>

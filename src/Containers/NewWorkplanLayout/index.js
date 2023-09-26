@@ -24,11 +24,13 @@ import { fetchGroupData } from "../../Redux/Action/workplanAction";
 import Loader from "../LayoutContainer/loader";
 import styles from "./layout.module.css";
 import { setExpandStatus } from "@/Redux/Action/newWorkplanAction";
-import { getSiteList } from "@/Redux/Action/siteAction";
-import { getRegionList } from "@/Redux/Action/regionAction";
-import { getAllCities } from "@/Redux/Action/cityAction";
-import { getZoneList } from "@/Redux/Action/zoneAction";
+import { getAllSitesWithLimitedData, getSiteList } from "@/Redux/Action/siteAction";
+import { getAllRegionWithLimitedData, getRegionList } from "@/Redux/Action/regionAction";
+import { getAllCities, getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction";
+import { getAllZonesWithLimitedData, getZoneList } from "@/Redux/Action/zoneAction";
 import { getAllCustomers } from "@/Redux/Action/userAction";
+import { getAllContainers } from "@/API/Container/Container";
+import { GET_ALL_CONTAINER_SUCCESS } from "@/Redux/Action/types";
 
 const drawerWidth = 100;
 
@@ -94,6 +96,7 @@ const LayoutContainer = ({ children }) => {
     period,
     previewMode,
   } = useSelector((state) => state.workplanReducer);
+
 
   const {
     previewEditStatus: { enableEdit, activeTabEdit },
@@ -244,12 +247,25 @@ const LayoutContainer = ({ children }) => {
   }, [activeTab]);
 
   useEffect(() => {
-    dispatch(getSiteList());
-    dispatch(getRegionList());
-    dispatch(getAllCities());
-    dispatch(getZoneList());
-    dispatch(getAllCustomers())
-  }, []);
+    if (expand && activeTab === "where") {
+
+      dispatch(getAllSitesWithLimitedData());
+      dispatch(getAllRegionWithLimitedData());
+      dispatch(getAllCitiesWithLimitedData());
+      dispatch(getAllZonesWithLimitedData());
+      dispatch(getAllCustomers())
+      getAllContainers(
+        1,
+        99999999999).then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+    }
+
+
+  }, [expand, activeTab]);
 
   console.log("eee", visited);
   return (

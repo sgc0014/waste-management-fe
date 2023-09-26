@@ -253,7 +253,8 @@ function WorkplanDetails() {
         {
           isHebrew: localStorage.getItem('language') === 'he' ? true : false,
           email: email,
-          file_format: 'xls'
+          file_format: 'xls',
+          total_containers: selectedWorkplanCountainers.length
         },
         { responseType: 'json' }
       )
@@ -641,12 +642,24 @@ function WorkplanDetails() {
             <StyledBox1>
               <StyledTypo1>
                 {StyledImg(clock3Svg)}
-                {translate("Start Date")}
+                {translate("Schedule Info")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-                {selectedWorkplan && selectedWorkplan?.schedule_date
+
+                {selectedWorkplan && selectedWorkplan?.day_week_month
                   ?
-                  (selectedWorkplan?.schedule_date.split("T")[0] + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type)
+                  selectedWorkplan?.day_week_month === 'DAY'
+                    ?
+
+                    ('Daily' + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type)
+                    :
+                    selectedWorkplan?.day_week_month === 'WEEK' ?
+                      'Weekly' + " " + (selectedWorkplan?.week_days && !!selectedWorkplan?.week_days.length ? selectedWorkplan?.week_days.join(', ') + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type : ' ')
+                      :
+                      selectedWorkplan?.day_week_month === 'INSTANT' ?
+                        'Instant'
+                        :
+                        ''
                   : '-'
 
                 }
@@ -774,7 +787,7 @@ function WorkplanDetails() {
               >
                 <StyledTypo1>
                   {StyledImg(clock1Svg)}
-                  {translate("Previously Completed")}
+                  {translate("Previously Ended")}
                 </StyledTypo1>{" "}
                 <Typography
                   sx={{

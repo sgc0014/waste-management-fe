@@ -357,38 +357,6 @@ export const filterQueryParams = (
     defaultDateFrom,
   } = filterState;
 
-  let queryParams = {
-    selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
-    selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
-    selectedVechile: !!selectedVechile.length
-      ? selectedVechile.join(":")
-      : undefined,
-    dateFrom: selectedDate?.dateFrom ?? undefined,
-    dateTo: selectedDate?.dateTo ?? undefined,
-    selectedDateName: selectedDate?.name ?? undefined,
-    selectedRangeName: selectedRange?.name ?? undefined,
-    filterDashboardSeparator: true, //property below are dashboard query and above are filter query
-    isFlexible: isFlexible,
-    isDynamicDate,
-    defaultDateTo,
-    defaultDateFrom,
-  };
-  const queryString = Object.keys(queryParams)
-    .filter((key) => queryParams[key] !== undefined)
-    .map((key) => key + "=" + queryParams[key])
-    .join("&");
-  let currentURL =
-    window &&
-    window.location.protocol +
-    "//" +
-    window.location.host +
-    window.location.pathname +
-    `?${queryString}`;
-  if (!noQuery) {
-    //update query
-    window.history.pushState({ path: currentURL }, "", currentURL);
-  }
-
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -861,6 +829,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       dispatch(resetWorkplan());
 
       dispatch(saveWorkplanSuccess(data));
+
       if (cb) {
         cb();
       }
@@ -1157,9 +1126,11 @@ export const onSelectWorkplan =
 export const onSelectCurrentWorkplan =
   (workplan, edit = false) =>
     async (dispatch, getState) => {
-      const { searchWorkplanList } = getState().workplanReducer
+      const { searchWorkplanList, ruleList } = getState().workplanReducer
 
       try {
+        const { data: latestWorkplanDetail } = await axios3.get(`/workplan/work_plan/${workplan?.id}`)
+
         if (!edit) {
           dispatch(
             setWorkplanAllFilter({
@@ -1184,7 +1155,6 @@ export const onSelectCurrentWorkplan =
             ]);
             allContainers = containerSensorResponse?.data
           }
-          const { data: latestWorkplanDetail } = await axios3.get(`/workplan/work_plan/${workplan?.id}`)
           const finalWorkplan = latestWorkplanDetail ? latestWorkplanDetail : {
             ...workplan,
           }
@@ -1198,10 +1168,126 @@ export const onSelectCurrentWorkplan =
             })
           );
         } else {
+          let waste_categories = []
+          try {
+            const { data: wasteCategoryResponse } = await axios3.get(`/workplan/workplan_object_waste_category/${workplan?.id}`)
+            waste_categories = wasteCategoryResponse
+          } catch (error) {
+            waste_categories = []
+          }
+
+          dispatch(
+            setWorkplanAllFilter({
+
+              previewMode: edit,
+              workplanName: latestWorkplanDetail.name,
+              selectedCity:
+                (latestWorkplanDetail.cities ? latestWorkplanDetail.cities.map((el) => el?.name) : []) ??
+                [],
+
+              thresholdList: latestWorkplanDetail.thresholds?.map((el) => ({
+                id: el?.id,
+                name: el?.name,
+                threshold_type: el?.threshold_type,
+                thresholdValue: [0, el?.threshold_value],
+                thresholdUnit: el?.threshold_unit,
+                active: el?.active,
+                work_plan: el?.work_plan,
+                created_by: el?.created_by,
+                since_last_pickup_repeat_type: el?.since_last_pickup_repeat_type,
+                since_last_pickup_repeat: el?.since_last_pickup_repeat,
+                rules: waste_categories,
+              })),
+
+              selectedZone:
+                (latestWorkplanDetail.zones ? latestWorkplanDetail.zones?.map((el) => el?.name) : []) ??
+                [],
+              selectedSite:
+                (latestWorkplanDetail.sites ? latestWorkplanDetail.sites?.map((el) => el?.name) : []) ??
+                [],
+              selectedRegion:
+                (latestWorkplanDetail.regions
+                  ? latestWorkplanDetail.regions?.map((el) => el?.name)
+                  : []) ?? [],
+              containerGroup:
+                (latestWorkplanDetail.container_group_id
+                  ? latestWorkplanDetail.container_group_id
+                  : []) ?? [],
+              // selectedLocation:
+              //   (latestWorkplanDetail.location
+              //     ? latestWorkplanDetail.location.map((el) => el?.name)
+              //     : []) ?? [],
+              target: {
+                collectedContainerNumber: [
+                  0,
+                  latestWorkplanDetail.collection_container_number ?? 80,
+                ],
+                workingHours: [0, latestWorkplanDetail.working_hour ?? 18],
+              },
+              totalContainers: latestWorkplanDetail.total_containers
+                ? latestWorkplanDetail.total_containers
+                : 0,
+              lastExecutionDate: latestWorkplanDetail.last_schedule_date
+                ? latestWorkplanDetail.last_schedule_date
+                : null,
+              selectedContainers:
+                (latestWorkplanDetail.container_id ? latestWorkplanDetail.container_id : []) ?? [],
+              selectedVehicle:
+                (latestWorkplanDetail.selectedVehicle ? latestWorkplanDetail.selectedVehicle : []) ?? [],
+              start_date:
+                (latestWorkplanDetail.schedule_date
+                  ? latestWorkplanDetail.schedule_date.split("T")[0]
+                  : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
+              end_date:
+                (latestWorkplanDetail.end_date
+                  ? latestWorkplanDetail.end_date.split("T")[0]
+                  : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
+              day_week_month:
+                latestWorkplanDetail.repeat !== "MONTH"
+                  ? latestWorkplanDetail.week_days
+                  : [latestWorkplanDetail.week_days[0], { dateTo: latestWorkplanDetail.month_type_date }],
+
+              start_time: {
+                hours:
+                  (workplan.schedule_date
+                    ? workplan.schedule_date?.split("T")[1]?.split(":")[0]
+                    : "12") ?? "12",
+                minutes:
+                  (workplan.schedule_date
+                    ? workplan.schedule_date?.split("T")[1]?.split(":")[1]
+                    : "00") ?? "00",
+                type: workplan.start_time_type ?? "am",
+              },
+              repeat: latestWorkplanDetail.day_week_month ? latestWorkplanDetail.day_week_month : "DAY",
+              period: latestWorkplanDetail.period ?? 3,
+
+              type: latestWorkplanDetail.type ?? "container",
+
+              activeDriver: latestWorkplanDetail.driver ?? null,
+              vehicles:
+                (workplan &&
+                  latestWorkplanDetail.assigned_vehicles &&
+                  latestWorkplanDetail.assigned_vehicles.map((el) => el?.vehicle_name)) ??
+                null,
+              driversData: latestWorkplanDetail.drivers,
+              selectedDriver: latestWorkplanDetail.assigned_drivers
+                ? latestWorkplanDetail.assigned_drivers?.map((el) => ({
+                  value: el?.id,
+                  name: `${el?.first_name} ${el?.last_name}`,
+                }))
+                : [],
+              selectedVechile: latestWorkplanDetail.assigned_vehicles
+                ? latestWorkplanDetail.assigned_vehicles?.map((el) => ({
+                  value: el?.id,
+                  name: el?.vehicle_name,
+                }))
+                : [],
+            })
+          );
           dispatch(
             setWorkplanAllFilter({
               editWorkplan: {
-                ...workplan,
+                ...latestWorkplanDetail,
               },
             })
           );
@@ -1787,144 +1873,183 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
         type,
       },
       newRule,
-
+      editWorkplan,
+      previewMode,
       containerOptions,
+      thresholdList
     } = getState().workplanReducer;
     console.log("payloaddd", containerOptions, containers, newRule);
     const authState = getState().authReducer;
     const userDetails = authState?.AuthData?.userDetails;
 
     if (!type && id) {
-      const { data } = await axios3.patch(`workplan/waste_category_update/${id}/`, {
-        name: name, // required
-        customer: authState?.AuthData?.userDetails?.customer_id,
-        contract: authState?.AuthData?.userDetails?.contract_id,
-        containers:
-          containers && containers?.length
-            ? containers?.map((el) => (typeof el === "object" ? el?.value : el))
-            : [], // id
+      if ((containers && !!containers.length) || (container_groups && !!container_groups.length) || (container_sites && !!container_sites.length) || (container_regions && !!container_regions.length)) {
 
-        container_groups:
-          container_groups && !!container_groups.length
-            ? container_groups?.map((el) =>
-              typeof el === "object" ? el?.value : el
-            )
-            : [], // id
-        container_sites:
-          container_sites && !!container_sites.length
-            ? container_sites?.map((el) =>
-              typeof el === "object" ? el?.value : el
-            )
-            : [], // id
-        container_regions:
-          container_regions && !!container_regions.length
-            ? container_regions?.map((el) =>
-              typeof el === "object" ? el.value : el
-            )
-            : [],
+        const { data } = await axios3.patch(`workplan/waste_category_update/${id}/`, {
+          name: name, // required
+          customer: authState?.AuthData?.userDetails?.customer_id,
+          contract: authState?.AuthData?.userDetails?.contract_id,
+          containers:
+            containers && containers?.length
+              ? containers?.map((el) => (typeof el === "object" ? el?.value : el))
+              : [], // id
 
-        regular_bin_vehicles:
-          regular_bin_vehicles && !!regular_bin_vehicles.length
-            ? regular_bin_vehicles?.map((el) =>
-              typeof el === "object" ? el.value : el
-            )
+          container_groups:
+            container_groups && !!container_groups.length
+              ? container_groups?.map((el) =>
+                typeof el === "object" ? el?.value : el
+              )
+              : [], // id
+          container_sites:
+            container_sites && !!container_sites.length
+              ? container_sites?.map((el) =>
+                typeof el === "object" ? el?.value : el
+              )
+              : [], // id
+          container_regions:
+            container_regions && !!container_regions.length
+              ? container_regions?.map((el) =>
+                typeof el === "object" ? el.value : el
+              )
+              : [],
+
+          regular_bin_vehicles:
+            regular_bin_vehicles && !!regular_bin_vehicles.length
+              ? regular_bin_vehicles?.map((el) =>
+                typeof el === "object" ? el.value : el
+              )
+              : [],
+          larger_container_vehicles:
+            larger_container_vehicles && !!larger_container_vehicles.length
+              ? larger_container_vehicles?.map((el) =>
+                typeof el === "object" ? el.value : el
+              )
+              : [],
+        });
+        const formattedValue = {
+          ...data,
+          containers: !!data?.containers.length
+            ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
             : [],
-        larger_container_vehicles:
-          larger_container_vehicles && !!larger_container_vehicles.length
-            ? larger_container_vehicles?.map((el) =>
-              typeof el === "object" ? el.value : el
-            )
+          container_groups: !!data?.container_groups.length
+            ? data?.container_groups.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
             : [],
-      });
-      const formattedValue = {
-        ...data,
-        containers: !!data?.containers.length
-          ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
-          : [],
-        container_groups: !!data?.container_groups.length
-          ? data?.container_groups.map((el) => ({
-            name: el?.name,
-            value: el?.id,
-          }))
-          : [],
-        container_regions: !!data?.container_regions.length
-          ? data?.container_regions.map((el) => ({
-            name: el?.name,
-            value: el?.id,
-          }))
-          : [],
-        container_sites: !!data?.container_sites.length
-          ? data?.container_sites.map((el) => ({
-            name: el?.name,
-            value: el?.id,
-          }))
-          : [],
-      };
-      dispatch(saveWorkplanRuleSuccess(formattedValue));
+          container_regions: !!data?.container_regions.length
+            ? data?.container_regions.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+            : [],
+          container_sites: !!data?.container_sites.length
+            ? data?.container_sites.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+            : [],
+        };
+
+        //mutate threshold to show currate value in preview screen
+        dispatch(saveWorkplanRuleSuccess(formattedValue));
+        const finalThresholdList = thresholdList.map(threshold => {
+          let newRule = threshold?.rules.map(rule => {
+            if (rule?.id === id) {
+              return formattedValue
+            }
+            return rule
+          })
+          return { ...threshold, rules: newRule }
+        }
+        )
+        dispatch(setWorkplanAllFilter({
+          thresholdList: finalThresholdList
+        }))
+
+
+
+      }
+      else {
+        toast.error('Please select atleast one value.')
+        dispatch(saveWorkplanRuleFail());
+
+      }
+
+
     } else {
-      const { data } = await axios3.post(`workplan/waste_category_create/`, {
-        name: name, // required
-        customer: authState?.AuthData?.userDetails?.customer_id,
-        contract: authState?.AuthData?.userDetails?.contract_id,
-        containers:
-          containers && containers?.length
-            ? containers?.map((el) => (typeof el === "object" ? el?.value : el))
-            : [], // id
+      if ((containers && !!containers.length) || (container_groups && !!container_groups.length) || (container_sites && !!container_sites.length) || (container_regions && !!container_regions.length)) {
 
-        container_groups:
-          container_groups && !!container_groups.length
-            ? container_groups?.map((el) =>
-              typeof el === "object" ? el?.value : el
-            )
-            : [], // id
-        container_sites:
-          container_sites && !!container_sites.length
-            ? container_sites?.map((el) =>
-              typeof el === "object" ? el?.value : el
-            )
-            : [], // id
-        container_regions:
-          container_regions && !!container_regions.length
-            ? container_regions?.map((el) =>
-              typeof el === "object" ? el.value : el
-            )
+        const { data } = await axios3.post(`workplan/waste_category_create/`, {
+          name: name, // required
+          customer: authState?.AuthData?.userDetails?.customer_id,
+          contract: authState?.AuthData?.userDetails?.contract_id,
+          containers:
+            containers && containers?.length
+              ? containers?.map((el) => (typeof el === "object" ? el?.value : el))
+              : [], // id
+
+          container_groups:
+            container_groups && !!container_groups.length
+              ? container_groups?.map((el) =>
+                typeof el === "object" ? el?.value : el
+              )
+              : [], // id
+          container_sites:
+            container_sites && !!container_sites.length
+              ? container_sites?.map((el) =>
+                typeof el === "object" ? el?.value : el
+              )
+              : [], // id
+          container_regions:
+            container_regions && !!container_regions.length
+              ? container_regions?.map((el) =>
+                typeof el === "object" ? el.value : el
+              )
+              : [],
+
+          regular_bin_vehicles:
+            regular_bin_vehicles && !!regular_bin_vehicles.length
+              ? regular_bin_vehicles
+              : [], // id
+          larger_container_vehicles:
+            regular_bin_vehicles && !!regular_bin_vehicles.length
+              ? regular_bin_vehicles
+              : [], // id
+        });
+        const formattedValue = {
+          ...data,
+          containers: !!data?.containers.length
+            ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
             : [],
+          container_groups: !!data?.container_groups.length
+            ? data?.container_groups.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+            : [],
+          container_regions: !!data?.container_regions.length
+            ? data?.container_regions.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+            : [],
+          container_sites: !!data?.container_sites.length
+            ? data?.container_sites.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+            : [],
+        };
+        dispatch(saveWorkplanRuleSuccess(formattedValue));
+      } else {
+        toast.error('Please select atleast one value.')
+        dispatch(saveWorkplanRuleFail());
 
-        regular_bin_vehicles:
-          regular_bin_vehicles && !!regular_bin_vehicles.length
-            ? regular_bin_vehicles
-            : [], // id
-        larger_container_vehicles:
-          regular_bin_vehicles && !!regular_bin_vehicles.length
-            ? regular_bin_vehicles
-            : [], // id
-      });
-      const formattedValue = {
-        ...data,
-        containers: !!data?.containers.length
-          ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
-          : [],
-        container_groups: !!data?.container_groups.length
-          ? data?.container_groups.map((el) => ({
-            name: el?.name,
-            value: el?.id,
-          }))
-          : [],
-        container_regions: !!data?.container_regions.length
-          ? data?.container_regions.map((el) => ({
-            name: el?.name,
-            value: el?.id,
-          }))
-          : [],
-        container_sites: !!data?.container_sites.length
-          ? data?.container_sites.map((el) => ({
-            name: el?.name,
-            value: el?.id,
-          }))
-          : [],
-      };
-      dispatch(saveWorkplanRuleSuccess(formattedValue));
+      }
+
     }
+
 
     if (cb) {
       cb();
@@ -1974,6 +2099,7 @@ export const deleteWorkplanRuleDelete =
         const filteredRules = ruleList?.filter((each) => each?.id !== rule?.id);
 
         dispatch(deleteWorkplanRuleSuccess(filteredRules));
+        toast.success('Waste Category deleted successfully')
       }
     } catch (error) {
       console.log(error);

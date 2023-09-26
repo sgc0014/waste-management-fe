@@ -64,6 +64,7 @@ const WasteCategoryCreate = ({
 
     ruleLoading,
     ruleList,
+
   } = useSelector((state) => state.workplanReducer);
 
   const { name } = newRule;
@@ -90,13 +91,21 @@ const WasteCategoryCreate = ({
   }, [enteredName]);
 
   const handleSaveRule = () => {
-    dispatch(
-      saveWorkplanRuleSave(() => {
+    if ((newRule?.containers && !!newRule?.containers.length) || (newRule?.container_groups && !!newRule?.container_groups.length) || (newRule?.container_sites && !!newRule?.container_sites.length) || (newRule?.container_regions && !!newRule?.container_regions.length)) {
+
+      dispatch(
+        saveWorkplanRuleSave(() => {
 
 
-        setMode("list");
-      })
-    );
+          setMode("list");
+        })
+      );
+    } else {
+
+      toast.error('Please select atleast one value.')
+    }
+
+
   };
   return (
     <Box>

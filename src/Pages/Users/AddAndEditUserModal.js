@@ -689,7 +689,7 @@ export const AddAndEditUserModal = ({
                                     <Form.Group>
                                       <Form.Label htmlFor="accountAdmin">
                                         {Role === data?.roles__priority
-                                          ? `${linkType === "link type"
+                                          ? `${linkType === "link type" || data?.roles__name?.toLowerCase().includes('operator')
                                             ? ""
                                             : linkType &&
                                             translate(linkType)
@@ -707,7 +707,7 @@ export const AddAndEditUserModal = ({
                                   </div>
                                 </div>
                               </Col>
-                              {Role === data.roles__priority && (
+                              {Role === data.roles__priority && !data?.roles__name?.toLowerCase().includes('operator') && (
                                 <>
                                   <Col sm={3} style={{
                                     paddingBottom: '16px'

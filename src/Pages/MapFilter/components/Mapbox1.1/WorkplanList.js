@@ -1,6 +1,7 @@
 import { Search } from "@mui/icons-material";
 import {
   Box,
+  Button,
   FormControlLabel,
   FormGroup,
   InputAdornment,
@@ -29,6 +30,8 @@ import moment from "moment";
 import CustomCheckbox from "@/Components/CustomCheckbox";
 import FilterCalendar from "./FilterCalendar";
 import { translate } from "@/helpers/common";
+import { onSelectCurrentWorkplan, setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import { useNavigate } from "react-router-dom";
 
 export default function WorkplanList({ setZoom }) {
   const {
@@ -40,11 +43,12 @@ export default function WorkplanList({ setZoom }) {
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   const dispatch = useDispatch();
 
+
   const workplanType = [
-    { value: "open", label: translate("Active"), color: "#41C76D" }, //workplan executed
-    { value: "active", label: translate("In Progress"), color: "#3292EB" }, //workplan currently in_progress
-    { value: "completed", label: translate("Inactive"), color: "#EF0C1A" }, //workplan ended
-    { value: "in_active", label: translate("Completed"), color: "#7239EA" }, //workplan not scheduled for today or not executed
+    { value: "ACTIVE", label: translate("Active"), color: "#41C76D" }, //workplan executed
+    { value: "IN_PROGRESS", label: translate("In Progress"), color: "#3292EB" }, //workplan currently in_progress
+    { value: "INACTIVE", label: translate("Inactive"), color: "#EF0C1A" }, //workplan ended
+    { value: "ENDED", label: translate("Ended"), color: "#7239EA" }, //workplan not scheduled for today or not executed
   ];
   const [expanded, setExpanded] = React.useState(null);
   const [city, setCity] = React.useState(null);
@@ -94,17 +98,16 @@ const WorkplanListTable = ({
   const dispatch = useDispatch();
   console.log('data', data)
   const [openDialog, setOpenDialog] = React.useState(false);
+  const {
+    selectedWorkplan,
+    ruleList
+  } = useSelector((state) => state.workplanReducer);
 
   const isOnline = (data) => !!data?.latitude;
 
   const filteredData =
-    data &&
-    data.filter((el) =>
-      !!search.length
-        ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-        el?.name?.toLowerCase()?.includes(search?.toLowerCase())
-        : true
-    );
+    data
+
   const handleClickWorkplan = (data) => {
     dispatch(
       setAllFilter({
@@ -131,29 +134,38 @@ const WorkplanListTable = ({
     dispatch(onFetchWorkplanStart(city, page, 10, type, value));
   };
   const getAssignedToDriver = (selectedWorkplan) => {
-    if (selectedWorkplan?.is_active === "driver") {
-      return selectedWorkplan && selectedWorkplan.drivers
-        ? selectedWorkplan.drivers
-          .map((el) => {
-            return `${el?.first_name} ${el?.last_name}`;
-          })
-          .join(", ")
-        : "-";
-    }
+
+
+    return selectedWorkplan && selectedWorkplan.assigned_drivers
+      ? selectedWorkplan.assigned_drivers
+        .map((el) => {
+          return `${el?.first_name} ${el?.last_name}`;
+        })
+        .join(", ")
+      : "-";
     return "-";
   };
   const getAssignedToVehicle = (selectedWorkplan) => {
-    if (selectedWorkplan?.is_active !== "driver") {
-      return selectedWorkplan && selectedWorkplan.vehicles
-        ? selectedWorkplan.vehicles
-          .map((el) => {
-            return `${el?.licence_plate}`;
-          })
-          .join(", ")
-        : "-";
-    }
+    return selectedWorkplan && selectedWorkplan.assigned_vehicles
+      ? selectedWorkplan.assigned_vehicles
+        .map((el) => {
+          return `${el?.vehicle_name}`;
+        })
+        .join(", ")
+      : "-";
     return "-";
   };
+
+  const handleEditWorkplan = (workplan) => {
+    dispatch(setWorkplanAllFilter({ FromInteractivePage: true }))
+    navigate(`/previewWorkplan/${workplan?.id}`)
+
+
+
+  }
+
+  const navigate = useNavigate();
+
 
   return (
     <Box>
@@ -272,14 +284,30 @@ const WorkplanListTable = ({
                   {translate("Results")}
                 </Typography>
               </TableCell>
+              <TableCell align="left">
+
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {filteredData &&
               filteredData?.map((data) => (
-                <TableRow hover onClick={() => handleClickWorkplan(data)}>
+                <TableRow selected={data?.id === selectedWorkplan?.id} hover onClick={(e) => {
+                  e.stopPropagation()
+                  if (selectedWorkplan?.id === data?.id) {
+                    dispatch(setWorkplanAllFilter({
+                      selectedWorkplan: null,
+                      selectedWorkplanCountainers: []
+                    }))
+                  } else {
+
+                    dispatch(onSelectCurrentWorkplan(data, false));
+                  }
+
+                }}>
                   {console.log("filteredData", filteredData)}
                   <TableCell key={data?.sensor_id}>
+
                     <Box display={"flex"} alignItems={"center"} gap={"10px"}>
                       <img
                         src={
@@ -294,7 +322,12 @@ const WorkplanListTable = ({
                   </TableCell>
                   <TableCell>{getAssignedToDriver(data) ?? "-"}</TableCell>
                   <TableCell>{getAssignedToVehicle(data) ?? "-"}</TableCell>
-                  <TableCell>{data?.result ?? "-"}</TableCell>
+                  <TableCell>{data?.percentage ?? "-"} {" %"}</TableCell>
+                  <TableCell><Button onClick={(e) => {
+                    e.stopPropagation()
+                    handleEditWorkplan(data)
+
+                  }}>Edit</Button></TableCell>
                 </TableRow>
               ))}
           </TableBody>

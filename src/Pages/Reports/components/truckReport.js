@@ -494,7 +494,7 @@ export function EnhancedTableToolbar(props) {
           offset: (allEvents) ? 6000 : rowsPerPage,
           occurence_from: filterQueryParams?.occurence_from,
           occurence_to: filterQueryParams?.occurence_to,
-          file_format: type,
+          file_format: 'xls',
           page: (allEvents) ? 1 : page,
           all_event: allEvents ? true : false,
           order: order,
@@ -544,7 +544,7 @@ export function EnhancedTableToolbar(props) {
         if (status?.data?.state === 'SUCCESS') {
           setPendingTask(null)
           if (allEvents) {
-            window.open(pendingTask?.path, '_blank');
+            window.open(API.slice(0, -1) + status?.data?.path, '_blank');
           } else {
 
             window.open(API.slice(0, -1) + pendingTask?.path, '_blank')
@@ -783,7 +783,7 @@ export function EnhancedTableToolbar(props) {
         onClick={() => generateDoc()}
         disabled={loading || pendingTask}
       >
-        {pendingTask ? 'Generating' : translate('Save_as_CSV')}
+        {pendingTask ? 'Generating' : translate('Save_as_XLS')}
       </Button>}
     </Toolbar >
   );

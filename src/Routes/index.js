@@ -97,11 +97,13 @@ import "../Css/Zones.css";
 import "../Css/ZonesGroups.css";
 import "../Css/ZoneTypes.css";
 import "../Css/container.css";
+import PreviewWorkplan from "@/Pages/newWorkplan/components/previewWorkplan";
 
 export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
   const dispatch = useDispatch();
   const router = useLocation();
+
   useSetFilterFromQuery();
   const { vechiles, destinations, loading } = useSelector(
     (state) => state.filterReducer
@@ -118,7 +120,6 @@ export default function RoutesWrapper() {
       router.pathname.includes("/newWorkplan")
     ) {
       if (
-        !mapLoading &&
         isLoggedIn
       ) {
         dispatch(fetchWorkplanDefaultData());
@@ -182,6 +183,7 @@ export default function RoutesWrapper() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/workplan" element={<Workplan />} />
           <Route path="/newWorkplan" element={<NewWorkplan />} />
+          <Route path="/previewWorkplan/:id" element={<PreviewWorkplan />} />
           <Route path="/interactivemap" element={<InteractiveMap />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/drivers" element={<Drivers />} />
