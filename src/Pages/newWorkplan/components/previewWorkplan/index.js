@@ -314,7 +314,12 @@ function PreviewWorkplan() {
 
       navigate('/interactivemap')
     } else {
-      dispatch(onSelectCurrentWorkplan(editWorkplan, false));
+      dispatch(
+        setWorkplanAllFilter({
+          selectWorkplanLoading: true
+        })
+      );
+      dispatch(onSelectCurrentWorkplan({ id: id }, false));
 
       dispatch(resetWorkplan());
       dispatch(
