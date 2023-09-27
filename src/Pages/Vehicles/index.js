@@ -963,7 +963,7 @@ function Vehicles() {
       const cityIds = VehicleCity.map((v) => v.id);
       const zoneIds = VehicleZone.map((v) => v.id);
       !!cityIds.length && dispatch(getCityLinked(cityIds));
-      dispatch(getLinkedZone(zoneIds[0]));
+      dispatch(getLinkedZone(zoneIds));
     }
   }, [VehicleZone]);
 
