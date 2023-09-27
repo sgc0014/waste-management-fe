@@ -326,9 +326,9 @@ export default function Share({
       axios1
         .post(
           reportType === "detailed"
-            ? allEvents && allowAll && type === "csv"
+            ? allEvents && allowAll
               ? "/api/mass/details_report"
-              : "/api/mass/details_report"
+              : "/api/main_report"
             : reportType === "summary"
               ? allEvents && allowAll
                 ? "/api/mass/summary_report"
