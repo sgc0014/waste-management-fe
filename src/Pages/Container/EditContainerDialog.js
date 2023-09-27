@@ -258,7 +258,7 @@ export const EditContainerDialog = (props) => {
   const onHandleSubmit = (e) => {
     form.geofence_radius = 0;
     const DeepCopy = JSON.parse(JSON.stringify(form));
-    const validationStatus = validateContainerDetails(DeepCopy);
+    const validationStatus = validateContainerDetails({ ...DeepCopy, cities, zones, region, site, locations });
     if (validationStatus) {
       e.preventDefault();
       const customer = [];
