@@ -121,7 +121,7 @@ function AddLocation(props) {
     }
   };
   function createLocation() {
-    const isValidLocationDetails = validateLocationDetails({ name, locationType });
+    const isValidLocationDetails = validateLocationDetails({ name, locationType, cities });
 
     if (isValidLocationDetails) {
       let customerIds = customerGroups.map((data) => data.id);

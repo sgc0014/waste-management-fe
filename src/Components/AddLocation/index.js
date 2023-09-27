@@ -15,13 +15,13 @@ import locationicon from "../../assets/images/locationicon.svg";
 import "../../Css/LocationTable.css";
 import { useDispatch, useSelector } from "react-redux";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
-import { validateLocationDetails } from "../../helpers/Validation.js";
 import { SUCCESS_ADD_LOCATION_DETAIL } from './../../Redux/Action/types';
 import { translate } from "../../helpers/common.js";
 import { allZoneByCustomer } from "@/Redux/Action/zoneAction.js";
 import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction.js";
 import { allRegionByCustomer } from "@/Redux/Action/regionAction.js";
 import { allSiteByCustomer } from "@/Redux/Action/siteAction.js";
+import { toast } from "react-toastify";
 
 function AddLocation(props) {
   const dispatch = useDispatch();
@@ -59,7 +59,7 @@ function AddLocation(props) {
     setRegion([]);
     setSite([]);
   };
-  
+
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
@@ -166,12 +166,41 @@ function AddLocation(props) {
       city: city,
     };
   };
+  const validateLocationDetails = (locationDetailsProps = {}) => {
+    const { locationName, address, locationType, site,
+      region,
+      zones,
+      city,
 
+    } = locationDetailsProps;
+
+    if (locationName === "") {
+      toast.error("Please enter name");
+      return false;
+    }
+    if (locationType === "") {
+      toast.error("Please select location type");
+      return false;
+    }
+    if (address === "") {
+      toast.error("Please enter address");
+      return false;
+    }
+    if (city.length === 0 && zones.length === 0 && region.length === 0 && site.length === 0) {
+      toast.error("Please select atleast one city or zone or region or site");
+      return false;
+    }
+    return true;
+  };
   function createLocation() {
     const isValidLocationDetails = validateLocationDetails({
       locationName,
       address,
       locationType,
+      site: site.map((el) => el?.id),
+      region: region.map((el) => el?.id),
+      zones: zones.map((el) => el?.id),
+      city: cities.map((el) => el?.id)
     });
     if (isValidLocationDetails) {
       let customerIds = customerGroups.map((data) => data.id);

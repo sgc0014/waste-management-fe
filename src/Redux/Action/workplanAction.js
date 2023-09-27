@@ -1546,13 +1546,19 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
       selectedDriverGraph,
       selectedVehicleGraph,
       selectedDate,
+      selectedWorkplan,
+
     } = getState().workplanReducer;
     if (!!workplanList.length) {
       dispatch(fetchWorkplanPerformanceStart());
 
-      const finalWorkplan = !!workplanList.length
-        ? workplanList.map((el) => el?.id).reduce((f, s) => `${f}','${s}`)
-        : undefined;
+      const finalWorkplan =
+        selectedWorkplan ?
+          [selectedWorkplan?.id]
+          :
+          !!workplanList.length
+            ? workplanList.map((el) => el?.id).reduce((f, s) => `${f}','${s}`)
+            : undefined;
 
       const final_driver_ids = !!selectedDriverGraph.length
         ? selectedDriverGraph
@@ -1566,7 +1572,7 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
 
       try {
         const { data } = await axios.get(
-          `/api/work_plan/graph/get_work_plan_performance`,
+          `/api/work_plan/graph/get_work_plan_vehicle`,
           {
             params: {
               work_plan_ids: finalWorkplan
@@ -1580,6 +1586,8 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
                 : undefined,
               group_by: performanceGroupBy,
               container_collection: performanceContainerCollection,
+              occurence_from: selectedDate?.dateFrom,
+              occurence_to: selectedDate?.dateTo,
             },
           }
         );
