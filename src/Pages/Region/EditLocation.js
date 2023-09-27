@@ -116,7 +116,8 @@ function AddLocation(props) {
       description,
       type: locationType,
       customer: customerIds,
-      link_city: cities
+      link_city: cities,
+
     }
   };
   function createLocation() {
@@ -130,6 +131,8 @@ function AddLocation(props) {
         locationType,
         customerIds,
         cities: cities.map(el => el?.id),
+        entrance_point: 1,
+        exit_point: 1
 
       });
       dispatch(
