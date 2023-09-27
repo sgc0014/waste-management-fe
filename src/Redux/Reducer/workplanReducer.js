@@ -323,6 +323,7 @@ const initialState = {
   workplanName: "",
   selectedWorkplanCountainers: [],
   selectWorkplanLoading: false,
+  selectWorkplanForEditLoading: false,
   FromInteractivePage: false
 };
 
