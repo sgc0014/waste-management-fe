@@ -121,7 +121,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
             color: (theme) => `${workplanType.find(el => el?.value === workplan?.status)?.color ?? theme.palette.success.main}`,
             textAlign: "center",
           }}
-          width={"95px"}
+          width={"111px"}
         >
           {translate(workplan?.status) ?? translate("INACTIVE")}
         </Box>

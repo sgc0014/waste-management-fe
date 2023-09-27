@@ -1168,6 +1168,11 @@ export const onSelectCurrentWorkplan =
             })
           );
         } else {
+          dispatch(
+            setWorkplanAllFilter({
+              selectWorkplanForEditLoading: true
+            })
+          );
           let waste_categories = []
           try {
             const { data: wasteCategoryResponse } = await axios3.get(`/workplan/workplan_object_waste_category/${workplan?.id}`)
@@ -1289,6 +1294,11 @@ export const onSelectCurrentWorkplan =
               editWorkplan: {
                 ...latestWorkplanDetail,
               },
+            })
+          );
+          dispatch(
+            setWorkplanAllFilter({
+              selectWorkplanForEditLoading: false
             })
           );
         }

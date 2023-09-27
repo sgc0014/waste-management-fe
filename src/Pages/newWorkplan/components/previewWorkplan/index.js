@@ -266,7 +266,8 @@ function PreviewWorkplan() {
     loading,
     selectedRegion,
     selectedSite,
-    end_date
+    end_date,
+    selectWorkplanForEditLoading
   } = useSelector((state) => state.workplanReducer);
 
   const saveWorkplanStart = () => {
@@ -313,6 +314,8 @@ function PreviewWorkplan() {
 
       navigate('/interactivemap')
     } else {
+      dispatch(onSelectCurrentWorkplan(editWorkplan, false));
+
       dispatch(resetWorkplan());
       dispatch(
         setWorkplanAllFilter({
@@ -320,6 +323,7 @@ function PreviewWorkplan() {
           editWorkplan: null,
         })
       );
+
       navigate('/newWorkplan')
 
     }
@@ -1339,6 +1343,7 @@ function PreviewWorkplan() {
                     color: "white",
                   }}
                   onClick={handleClickOpen}
+                  disabled={selectWorkplanForEditLoading}
                 >
                   {" "}
                   {true && (
@@ -1413,7 +1418,7 @@ function PreviewWorkplan() {
                       }}
                       onClick={() => saveWorkplanStart()}
                     >
-                      {editWorkplan ? translate("Edit") : translate("Add")}
+                      {editWorkplan ? translate("Save") : translate("Add")}
                     </button>
                   </Box>
                 ) : (
