@@ -102,7 +102,7 @@ function AddLocation(props) {
     }
   };
   function createLocation() {
-    const isValidLocationDetails = validateLocationDetails({ name, locationType });
+    const isValidLocationDetails = validateLocationDetails({ name, locationType, cities });
 
     if (isValidLocationDetails) {
       let customerIds = customerGroups.map((data) => data.id);
@@ -201,7 +201,8 @@ function AddLocation(props) {
             </Col>
             <Col lg={12} className="my-3">
               <Form.Label>{translate("Link City")}</Form.Label>
-              {console.log("customerGroups", customerGroups, Cities, allCity)}
+              <span className="require-star">*</span>
+
               <CustomMultiSelect
                 singleSelect
                 options={customerGroups.length === 0 ? Cities : allCity?.results}

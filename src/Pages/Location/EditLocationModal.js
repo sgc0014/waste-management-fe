@@ -23,6 +23,7 @@ import { allRegionByCustomer } from "@/Redux/Action/regionAction";
 import { allZoneByCustomer } from "@/Redux/Action/zoneAction";
 import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction";
 import { allSiteByCustomer } from "@/Redux/Action/siteAction";
+import { toast } from "react-toastify";
 
 function EditLocationModel(props) {
   const { locationDetails } = props;
@@ -31,7 +32,7 @@ function EditLocationModel(props) {
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
-  
+
   const { allRegion, Region } = useSelector((state) => state.regionReducer);
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
 
@@ -162,22 +163,64 @@ function EditLocationModel(props) {
     }
   }
 
+  const validateLocationDetails = (locationDetailsProps = {}) => {
+    const { locationName, address, locationType, site,
+      region,
+      zones,
+      city,
+
+    } = locationDetailsProps;
+
+    if (locationName === "") {
+      toast.error("Please enter name");
+      return false;
+    }
+    if (locationType === "") {
+      toast.error("Please select location type");
+      return false;
+    }
+    if (address === "") {
+      toast.error("Please enter address");
+      return false;
+    }
+    if (city.length === 0 && zones.length === 0 && region.length === 0 && site.length === 0) {
+      toast.error("Please select atleast one city or zone or region or site");
+      return false;
+    }
+    return true;
+  };
+
   const saveLocation = () => {
     const locationId = locationType?.id || locationType;
 
-    props.onSave({
+    const isValidLocationDetails = validateLocationDetails({
       locationName,
-      description,
       address,
-      coords,
-      geofenceRadius,
-      locationType: locationId,
-      customerIds,
+      locationType,
       site: site.map((el) => el?.id),
       region: region.map((el) => el?.id),
-      zone: zones.map((el) => el?.id),
+      zones: zones.map((el) => el?.id),
       city: cities.map((el) => el?.id)
     });
+
+    if (isValidLocationDetails) {
+
+
+      props.onSave({
+        locationName,
+        description,
+        address,
+        coords,
+        geofenceRadius,
+        locationType: locationId,
+        customerIds,
+        site: site.map((el) => el?.id),
+        region: region.map((el) => el?.id),
+        zone: zones.map((el) => el?.id),
+        city: cities.map((el) => el?.id)
+      });
+    }
+
   };
 
   return (
