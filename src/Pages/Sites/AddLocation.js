@@ -108,7 +108,9 @@ function AddLocation(props) {
       type: locationType,
       customer: customerIds,
       link_city: cities, link_zone: zones,
-      link_region: region
+      link_region: region,
+      entrance_point: 1,
+      exit_point: 1
     }
   };
   function createLocation() {
@@ -124,6 +126,8 @@ function AddLocation(props) {
         cities: cities.map(el => el?.id),
         zones: zones.map(el => el?.id),
         region: region.map(el => el?.id),
+        entrance_point: null,
+        exit_point: null
 
 
       });
@@ -170,7 +174,7 @@ function AddLocation(props) {
                 />
               </Col>
             )}
-                     <Col lg={12}>
+            <Col lg={12}>
               <Form.Group className=" ">
                 <Form.Label>
                   {" "}
@@ -244,7 +248,7 @@ function AddLocation(props) {
               />
             </Col>
 
-   
+
             <Col lg={12}>
               <Form.Group className="mb-3">
                 <Form.Label>{translate("Description")} </Form.Label>

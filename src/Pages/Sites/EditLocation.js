@@ -143,6 +143,7 @@ function AddLocation(props) {
       link_city: cities,
       link_zone: zones,
       link_region: region,
+
     };
   };
   function createLocation() {
@@ -164,6 +165,8 @@ function AddLocation(props) {
         cities: cities.map((el) => el?.id),
         zones: zones.map((el) => el?.id),
         region: region.map((el) => el?.id),
+        entrance_point: 1,
+        exit_point: 1
       });
       dispatch(updateSingleSite(siteDetails?.id, locationDetailsJson));
     }
@@ -224,19 +227,19 @@ function AddLocation(props) {
 
                   {!!customerGroups.length
                     ? getAllSiteTypeResponse?.results?.map((data, index) => {
-                        return (
-                          <option key={index} value={data.id}>
-                            {data.name}
-                          </option>
-                        );
-                      })
+                      return (
+                        <option key={index} value={data.id}>
+                          {data.name}
+                        </option>
+                      );
+                    })
                     : allSiteType?.results?.map((data, index) => {
-                        return (
-                          <option key={index} value={data.id}>
-                            {data.name}
-                          </option>
-                        );
-                      })}
+                      return (
+                        <option key={index} value={data.id}>
+                          {data.name}
+                        </option>
+                      );
+                    })}
                 </Form.Select>
               </Form.Group>
               {/* {CheckIsItAccessible("add", "sitetype") && (
