@@ -328,9 +328,9 @@ export default function Share({
           reportType === "detailed"
             ? allEvents && allowAll && type === "csv"
               ? "/api/mass/details_report"
-              : "/api/main_report"
+              : "/api/mass/details_report"
             : reportType === "summary"
-              ? allEvents && allowAll && type === "csv"
+              ? allEvents && allowAll
                 ? "/api/mass/summary_report"
                 : "/api/export_summary_report"
               : "/api/detail_report",

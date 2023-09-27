@@ -105,6 +105,7 @@ function WorkplanList({ handleChange }) {
     page,
     selectedWorkplan,
     ruleList,
+
   } = useSelector((state) => state.workplanReducer);
   console.log("searchWorkplanList", workplanList);
   const dispatch = useDispatch();
@@ -419,128 +420,7 @@ function WorkplanList({ handleChange }) {
                     )}
                 </TableRow>
               ))}
-            {/* <TableRow hover role="checkbox" tabIndex={-1}>
-              <TableCell>
-                <StyledTypo1> {"Workplan 1"}</StyledTypo1>
-                <Typography
-                  sx={{ fontSize: "11px", color: "rgba('#7E8299',0.6)" }}
-                >
-                  {translate("Created by")}{" "}
-                  <span style={{ color: "#7E8299" }}>Jonathan</span>
-                </Typography>
-              </TableCell>
-              <TableCell>
-                <StyledTypo2>Customer A</StyledTypo2>
-              </TableCell>
 
-              <TableCell>
-                <StyledTypo2>City Name</StyledTypo2>
-              </TableCell>
-              <TableCell>
-                <StyledTypo2>{moment().format("YYYY-MM-DD")}</StyledTypo2>
-              </TableCell>
-              <TableCell>
-                <Box
-                  p={"10px"}
-                  borderRadius={"20px"}
-                  sx={{
-                    border: (theme) =>
-                      `1px solid ${theme.palette.success.main}`,
-                    borderRadius: "6px",
-                    color: "success.main",
-                    textAlign: "center",
-                  }}
-                >
-                  {translate("Completed")}
-                </Box>
-              </TableCell>
-            </TableRow>
-            <TableRow hover role="checkbox" tabIndex={-1}>
-              <TableCell>
-                <StyledTypo1> {"Workplan 1"}</StyledTypo1>
-              </TableCell>
-              <TableCell>
-                <StyledTypo1>Customer A</StyledTypo1>
-              </TableCell>
-
-              <TableCell>
-                <StyledTypo1>City Name</StyledTypo1>
-              </TableCell>
-              <TableCell>
-                <StyledTypo1>{moment().format("YYYY-MM-DD")}</StyledTypo1>
-              </TableCell>
-              <TableCell>
-                <Box
-                  p={"10px"}
-                  borderRadius={"20px"}
-                  sx={{
-                    border: (theme) => `1px solid ${theme.palette.yellow.main}`,
-                    borderRadius: "6px",
-                    color: "yellow.main",
-                    textAlign: "center",
-                  }}
-                >
-                  {translate("Inactive")}
-                </Box>
-              </TableCell>
-            </TableRow>
-            <TableRow hover role="checkbox" tabIndex={-1}>
-              <TableCell>
-                <StyledTypo1> {"Workplan 1"}</StyledTypo1>
-              </TableCell>
-              <TableCell>
-                <StyledTypo1>Customer A</StyledTypo1>
-              </TableCell>
-
-              <TableCell>
-                <StyledTypo1>City Name</StyledTypo1>
-              </TableCell>
-              <TableCell>
-                <StyledTypo1>{moment().format("YYYY-MM-DD")}</StyledTypo1>
-              </TableCell>
-              <TableCell>
-                <Box
-                  p={"10px"}
-                  borderRadius={"20px"}
-                  sx={{
-                    border: (theme) =>
-                      `1px solid ${theme.palette.violet1.main}`,
-                    borderRadius: "6px",
-                    color: "violet1.main",
-                    textAlign: "center",
-                  }}
-                >
-                  In Progress
-                </Box>
-              </TableCell>
-            </TableRow>
-            <TableRow hover role="checkbox" tabIndex={-1}>
-              <TableCell>
-                <StyledTypo1> {"Workplan 1"}</StyledTypo1>
-              </TableCell>
-              <TableCell>
-                <StyledTypo1>Customer A</StyledTypo1>
-              </TableCell>
-
-              <TableCell>
-                <StyledTypo1>City Name</StyledTypo1>
-              </TableCell>
-              <TableCell>
-                <StyledTypo1>{moment().format("YYYY-MM-DD")}</StyledTypo1>
-              </TableCell>
-              <TableCell>
-                <Box
-                  p={"10px"}
-                  borderRadius={"20px"}
-                  sx={{
-                    border: (theme) => `1px solid ${theme.palette.blue1.main}`,
-                    borderRadius: "6px",
-                    color: "blue1.main",
-                    textAlign: "center",
-                  }}
-                ></Box>
-              </TableCell>
-            </TableRow> */}
           </TableBody>
         </Table>
       </TableContainer>
@@ -557,6 +437,8 @@ function WorkplanList({ handleChange }) {
             renderItem={(params) => <PaginationItem {...params} size="small" />}
             color="primary"
             count={totalPage}
+            page={page + 1}
+
           />
         </Box>
         {/* <Box display={'flex'} alignItems={'center'} gap={'10px'}>

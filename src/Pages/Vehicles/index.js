@@ -274,8 +274,13 @@ function Vehicles() {
       VehicleIdentiNumber,
       VehicleCustomer,
       hourlyCost,
-      currency
+      currency,
+      city,
+      site,
+      region,
+      zone,
     } = vehicleProps;
+    console.log('vehicleProps', vehicleProps)
     if (VehicleName === '') {
       toast.error('Please enter vehicle name');
       return false;
@@ -307,6 +312,10 @@ function Vehicles() {
       toast.error('Please select currency');
       return false;
     }
+    if (city.length === 0 && zone.length === 0 && region.length === 0 && site.length === 0) {
+      toast.error("Please select atleast one city or zone or region or site");
+      return false;
+    }
     return true;
   };
 
@@ -319,7 +328,11 @@ function Vehicles() {
       VehicleIdentiNumber,
       VehicleCustomer,
       hourlyCost,
-      currency
+      currency,
+      city: VehicleCity,
+      site,
+      region,
+      zone: VehicleZone,
     });
     let tempCities = [],
       tempCustomers = [],
@@ -334,9 +347,9 @@ function Vehicles() {
     VehicleCity && VehicleCity?.forEach((data) => tempCities.push(data.id));
     site && site?.forEach((data) => tempLinkSite.push(data.id));
     region && region?.forEach((data) => tempLinkRegion.push(data.id));
+    VehicleZone && VehicleZone?.forEach((data) => tempZones.push(data.id));
     VehicleCustomer &&
       VehicleCustomer?.forEach((data) => tempCustomers.push(data.id));
-    VehicleZone && VehicleZone?.forEach((data) => tempZones.push(data.id));
     VehicleDriver &&
       VehicleDriver?.forEach((data) => tempDriver.push(data?.id));
     // VehicleZoneGroup &&
@@ -684,7 +697,11 @@ function Vehicles() {
       VehicleIdentiNumber,
       VehicleCustomer,
       hourlyCost,
-      currency
+      currency,
+      city: VehicleCity,
+      site,
+      region,
+      zone: VehicleZone,
     });
     let tempCities = [];
     let tempCustomers = [];
@@ -946,7 +963,7 @@ function Vehicles() {
       const cityIds = VehicleCity.map((v) => v.id);
       const zoneIds = VehicleZone.map((v) => v.id);
       !!cityIds.length && dispatch(getCityLinked(cityIds));
-      dispatch(getLinkedZone(zoneIds[0]));
+      dispatch(getLinkedZone(zoneIds));
     }
   }, [VehicleZone]);
 

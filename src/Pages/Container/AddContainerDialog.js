@@ -245,7 +245,7 @@ export const AddContainerDialog = (props) => {
   };
   const onSubmit = async (e) => {
     e.preventDefault();
-    const validationStatus = await validateContainerDetails(form);
+    const validationStatus = await validateContainerDetails({ ...form, cities, zones, region, site, locations });
     if (validationStatus) {
       setDisableSave(true);
       form.geofence_radius = geofenceRadius;

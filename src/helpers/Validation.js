@@ -104,7 +104,9 @@ export const contractMapCoverageValidation = (contractMapCoverageProps) => {
 };
 
 export const validateLocationDetails = (locationDetailsProps = {}) => {
-  const { locationName, address, locationType } = locationDetailsProps;
+  const { locationName, address, locationType, cities,
+
+  } = locationDetailsProps;
 
   if (locationName === "") {
     toast.error("Please enter name");
@@ -116,6 +118,10 @@ export const validateLocationDetails = (locationDetailsProps = {}) => {
   }
   if (address === "") {
     toast.error("Please enter address");
+    return false;
+  }
+  if (cities && cities.length === 0) {
+    toast.error("Please select atleast one city");
     return false;
   }
   return true;
@@ -239,6 +245,7 @@ export const validateContainerDetails = (containerProps) => {
     // location,
     // waste_fraction,
     address,
+    cities, zones, region, site, locations
     // collection_day,
   } = containerProps;
 
@@ -307,6 +314,10 @@ export const validateContainerDetails = (containerProps) => {
   }
   if (!address) {
     toast.error("Please select Address location");
+    return false;
+  }
+  if (cities.length === 0 && zones.length === 0 && region.length === 0 && site.length === 0 && locations.length === 0) {
+    toast.error("Please select atleast one city or zone or region or site");
     return false;
   }
 
