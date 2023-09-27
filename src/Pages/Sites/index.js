@@ -764,7 +764,7 @@ function Location() {
                           return (
                             <tr key={index}>
                               <td>
-                                {data.disable_action === false && (
+                                {(
                                   <Form.Check
                                     className="table-check-box"
                                     aria-label="option 1"
@@ -879,18 +879,10 @@ function Location() {
                                       ''
                                     )}
 
-                                    {(roles.indexOf(AuthData?.role) !== -1 &&
-                                      CheckIsItAccessible(
-                                        'delete',
-                                        'site'
-                                      )) ||
-                                      (AuthData?.role === 'customer' &&
-                                        AuthData?.user_id ===
-                                        data?.created_by?.id &&
-                                        CheckIsItAccessible(
-                                          'delete',
-                                          'site'
-                                        )) ? (
+                                    {(CheckIsItAccessible(
+                                      'delete',
+                                      'site'
+                                    )) ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           setLocationDetailsForDelete(data);
