@@ -1254,14 +1254,14 @@ export const onSelectCurrentWorkplan =
 
               start_time: {
                 hours:
-                  (workplan.schedule_date
-                    ? workplan.schedule_date?.split("T")[1]?.split(":")[0]
+                  (latestWorkplanDetail.schedule_date
+                    ? latestWorkplanDetail.schedule_date?.split("T")[1]?.split(":")[0]
                     : "12") ?? "12",
                 minutes:
-                  (workplan.schedule_date
-                    ? workplan.schedule_date?.split("T")[1]?.split(":")[1]
+                  (latestWorkplanDetail.schedule_date
+                    ? latestWorkplanDetail.schedule_date?.split("T")[1]?.split(":")[1]
                     : "00") ?? "00",
-                type: workplan.start_time_type ?? "am",
+                type: latestWorkplanDetail.start_time_type ?? "am",
               },
               repeat: latestWorkplanDetail.day_week_month ? latestWorkplanDetail.day_week_month : "DAY",
               period: latestWorkplanDetail.period ?? 3,
