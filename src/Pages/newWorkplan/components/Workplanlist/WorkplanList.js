@@ -212,6 +212,11 @@ function WorkplanList({ handleChange }) {
           setWorkplanAllFilter({ selectedWorkplan: null }))
         dispatch(resetWorkplan())
       } else {
+        dispatch(
+          setWorkplanAllFilter({
+            selectWorkplanLoading: true
+          })
+        );
         dispatch(onSelectCurrentWorkplan(workplan, edit));
         dispatch(fetchWorkplanPerformance(workplan))
 
