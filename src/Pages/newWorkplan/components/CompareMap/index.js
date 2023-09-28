@@ -65,7 +65,7 @@ const MenuProps = {
 };
 const containerStyle = {
   width: "100%",
-  height: "650px",
+  height: "683px",
 };
 
 const StyledTypo = styled((props) => {
@@ -618,7 +618,6 @@ export default function Index() {
     selectedDate,
     selectedMeasures,
     stateCluster,
-    selectedDate: { dateFrom },
     selectedWorkplanCountainers,
     selectedWorkplan,
     actualRoute: actualRouteMarker

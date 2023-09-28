@@ -36,6 +36,7 @@ import {
   FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS,
   FETCH_WORKPLAN_FAIL,
   FETCH_WORKPLAN_PERFORMANCE_FAIL,
+  FETCH_WORKPLAN_PERFORMANCE_START,
   FETCH_WORKPLAN_PERFORMANCE_SUCCESS,
   FETCH_WORKPLAN_RULE_FAIL,
   FETCH_WORKPLAN_RULE_START,
@@ -215,11 +216,16 @@ const initialState = {
   previewMode: false,
   multiType: [],
   thresholdTab: 0,
-  performanceGroupBy: "week",
+  performanceGroupBy: "year",
   performanceData: [],
   performanceContainerCollection: false,
   selectedDriverGraph: [],
   selectedVehicleGraph: [],
+  selectedCustomerGraph: [],
+  selectedCities: [],
+  selectedSites: [],
+  selectedRegions: [],
+  selectedZones: [],
   vehicleData: [],
   performanceContainerCount: 0,
   routeLoading: false,
@@ -324,7 +330,8 @@ const initialState = {
   selectedWorkplanCountainers: [],
   selectWorkplanLoading: false,
   selectWorkplanForEditLoading: false,
-  FromInteractivePage: false
+  FromInteractivePage: false,
+  performanceLoading: false
 };
 
 const workplanReducer = (state = initialState, action) => {
@@ -666,17 +673,25 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         noteLoading: false,
       };
-
+    case FETCH_WORKPLAN_PERFORMANCE_START:
+      return {
+        ...state,
+        performanceLoading: true
+      }
     case FETCH_WORKPLAN_PERFORMANCE_SUCCESS:
       return {
         ...state,
-        performanceData: action.payload?.graph,
-        performanceContainerCount: action.payload?.TOTAL_WORKPLAN_CONTAINERS,
+        performanceData: action.payload,
+        performanceContainerCount: action.payload,
+        performanceLoading: false
+
       };
     case FETCH_WORKPLAN_PERFORMANCE_FAIL:
       return {
         ...state,
         vehicleData: [],
+        performanceLoading: false
+
       };
     case FETCH_WORKPLAN_VEHICLE_DATA_SUCCESS:
       return {

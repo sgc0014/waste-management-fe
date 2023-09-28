@@ -91,7 +91,8 @@ export const FillButton = ({
   size = "14px",
   children,
   onClick,
-  style
+  style,
+  disabled = false
 }) => {
   return (
     <Box
@@ -106,7 +107,8 @@ export const FillButton = ({
         height: "44px",
         padding: "11px 8px 11px 7px",
       }}
-      onClick={onClick}
+      onClick={!disabled ? onClick : () => { }}
+
     >
       <Typography
         sx={{
