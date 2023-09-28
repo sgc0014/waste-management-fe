@@ -16,18 +16,11 @@ import { useSelector } from "react-redux";
 import { translate } from "@/helpers/common";
 
 function Header({
-  selectedCity,
-  selectedZone,
-  selectedDate,
-  selectedVechile,
-  selectedMeasures,
   selectedWorkplan,
   routeMode,
   setRouteMode,
 }) {
-  const { driverList, vechileList } = useSelector(
-    (state) => state.workplanReducer
-  );
+
   const [selectedValue, setSelectedValue] = useState("Planned");
 
   const handleChange = (event) => {
