@@ -1557,6 +1557,11 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
       selectedVehicleGraph,
       selectedDate,
       selectedWorkplan,
+      selectedCustomerGraph,
+      selectedCities,
+      selectedSites,
+      selectedRegions,
+      selectedZones,
 
     } = getState().workplanReducer;
     if (!!workplanList.length) {
@@ -1572,12 +1577,27 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
 
       const final_driver_ids = !!selectedDriverGraph.length
         ? selectedDriverGraph
-          .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
         : undefined;
 
       const final_license_plate_ids = !!selectedVehicleGraph.length
-        ? selectedVehicleGraph.map((el) => el).reduce((f, s) => `${f}','${s}`)
+        ? selectedVehicleGraph.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+
+      const finalCustomer = !!selectedCustomerGraph.length
+        ? selectedCustomerGraph.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+      const finalCities = !!selectedCities.length
+        ? selectedCities.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+      const finalSites = !!selectedSites.length
+        ? selectedSites.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+      const finalRegions = !!selectedRegions.length
+        ? selectedRegions.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+      const finalZones = !!selectedZones.length
+        ? selectedZones.reduce((f, s) => `${f}','${s}`)
         : undefined;
 
       try {
@@ -1588,16 +1608,16 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
               work_plan_ids: finalWorkplan
                 ? "'" + finalWorkplan + "'"
                 : undefined,
-              license_plate_ids: final_license_plate_ids
-                ? "'" + final_license_plate_ids + "'"
-                : undefined,
-              driver_ids: final_driver_ids
-                ? "'" + final_driver_ids + "'"
-                : undefined,
+
+
               group_by: performanceGroupBy,
               container_collection: performanceContainerCollection,
               occurence_from: selectedDate?.dateFrom,
               occurence_to: selectedDate?.dateTo,
+
+
+
+
             },
           }
         );
@@ -1618,6 +1638,28 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
               container_collection: performanceContainerCollection,
               occurence_from: selectedDate?.dateFrom,
               occurence_to: selectedDate?.dateTo,
+              zones: finalZones
+                ? "'" + finalZones + "'"
+                : undefined,
+              sites: finalSites
+                ? "'" + finalSites + "'"
+                : undefined,
+              cities: finalCities
+                ? "'" + finalCities + "'"
+                : undefined,
+              region: finalRegions
+                ? "'" + finalRegions + "'"
+                : undefined,
+              driver_names: final_driver_ids
+                ? "'" + final_driver_ids + "'"
+                : undefined,
+              customer_names:
+                finalCustomer
+                  ? "'" + finalCustomer + "'"
+                  : undefined,
+              license_plate_ids: final_license_plate_ids
+                ? "'" + final_license_plate_ids + "'"
+                : undefined,
             },
           }
         );

@@ -618,7 +618,6 @@ export default function Index() {
     selectedDate,
     selectedMeasures,
     stateCluster,
-    selectedDate: { dateFrom },
     selectedWorkplanCountainers,
     selectedWorkplan,
     actualRoute: actualRouteMarker
