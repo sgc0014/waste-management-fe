@@ -215,7 +215,7 @@ const initialState = {
   previewMode: false,
   multiType: [],
   thresholdTab: 0,
-  performanceGroupBy: "week",
+  performanceGroupBy: "year",
   performanceData: [],
   performanceContainerCollection: false,
   selectedDriverGraph: [],
@@ -670,8 +670,8 @@ const workplanReducer = (state = initialState, action) => {
     case FETCH_WORKPLAN_PERFORMANCE_SUCCESS:
       return {
         ...state,
-        performanceData: action.payload?.graph,
-        performanceContainerCount: action.payload?.TOTAL_WORKPLAN_CONTAINERS,
+        performanceData: action.payload,
+        performanceContainerCount: action.payload,
       };
     case FETCH_WORKPLAN_PERFORMANCE_FAIL:
       return {

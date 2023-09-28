@@ -1582,7 +1582,7 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
 
       try {
         const { data } = await axios.get(
-          `/api/work_plan/graph/get_work_plan_vehicle`,
+          `/api/work_plan/graph/get_work_plan_performance`,
           {
             params: {
               work_plan_ids: finalWorkplan

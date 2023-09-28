@@ -94,21 +94,6 @@ export const PerformanceGraph = () => {
   const dispatch = useDispatch();
   const [checked, setChecked] = React.useState(false);
 
-  const sampleData = [
-    { name: "Mon", value: "34" },
-    { name: "Tue", value: "45" },
-    { name: "Wed", value: "12" },
-    { name: "Thu", value: "98" },
-    { name: "Fri", value: "63" },
-    { name: "Sat", value: "27" },
-    { name: "Sun", value: "81" },
-  ];
-  const sampleDataPie = [
-    { name: "a", value: 34 },
-    { name: "b", value: 45 },
-    { name: "c", value: 12 },
-  ];
-  const colors = ["#657798", "#6395F9", "#62DAAB"];
 
   const [lineGrEl, setAnchorlineGrEl] = React.useState(null);
   const [pieGrEl, setAnchorpieGrEl] = React.useState(null);
@@ -158,21 +143,46 @@ export const PerformanceGraph = () => {
   const handleChange = (event) => {
     dispatch(
       setWorkplanAllFilter({
-        performanceContainerCollection: event.target.checked,
+        performanceContainerCollection: !performanceContainerCollection,
       })
     );
-  };
+    dispatch(fetchWorkplanPerformance());
 
+  };
+  let formattedVehicleData = []
   const convertedArray =
     vehicleData &&
     vehicleData.map((obj) => {
-      const key = Object.keys(obj)[0]; // Get the first (and only) key in the object
-      const value = obj[key]; // Get the corresponding value
+      Object.keys(obj) && !!Object.keys(obj).length && Object.keys(obj).filter(label => !label.includes('TOTAL')).map(key => {
+        let name = ''
+        let color = '#657798'
+        if (key.includes("UNPLANNED")) {
+          name = 'Unplanned Collected'
+          color = '#DDB77F'
 
-      return { name: key, value: Math.ceil(value) };
+        } else if (key.includes('PLANNED')) {
+          name = 'Planned Collected'
+          color = '#657798'
+        }
+
+        else if (key.includes("SKIPPED")) {
+          name = 'Skipped'
+          color = '#6395F9'
+
+        } else if (key.includes("MISSED")) {
+          name = 'MISSED'
+          color = '#62DAAB'
+
+        }
+        let data = { name: name, value: Math.ceil(obj[key]), fill: color };
+        formattedVehicleData.push(data)
+        return data
+      })
+      return obj
+
     });
 
-  console.log("convertedArray", convertedArray, vehicleData);
+  console.log("convertedArray", convertedArray, vehicleData, formattedVehicleData);
 
   const [selectedType, setSelectedType] = React.useState(null);
 
@@ -186,11 +196,24 @@ export const PerformanceGraph = () => {
     setAnchorWhereEl(event.currentTarget);
   };
 
+  const getSum = (array) => {
+    let num = 0;
+
+    array.map(data => {
+      if (data?.VALUE) {
+        num = data?.VALUE + num
+
+      }
+      return data
+    })
+    return num
+  }
+
   return (
     <Grid container spacing={4}>
       {/* Pie chart */}
       <Grid sx={{}} xs={12} item>
-        <Card>
+        <Card sx={{ height: '340px' }}>
           <Box
             sx={{
               display: "flex",
@@ -284,157 +307,139 @@ export const PerformanceGraph = () => {
                   </Typography>
                 </Box>
                 {/* options list  for vehicle and driver */}
-                {performanceBy === "vehicle" ? (
-                  <Box
-                    sx={{
-                      marginTop: "1rem",
-                      display: "flex",
-                      flexDirection: "column",
-                      maxHeight: "200px",
-                      paddingBottom: "10px",
-                      overflow: "auto",
+                {performanceBy === "cities" ? (
+                  <RowSection
+                    selected={selectedVehicleGraph}
+                    onSelect={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          selectedVehicleGraph: [
+                            ...selectedVehicleGraph,
+                            data,
+                          ],
+                        })
+                      );
                     }}
-                  >
-                    {vechiles &&
-                      vechiles.map((driver) => (
-                        <FormControlLabel
-                          control={
-                            <Checkbox
-                              checked={selectedVehicleGraph.includes(driver)}
-                              onChange={(e, checked) => {
-                                if (checked) {
-                                  dispatch(
-                                    setWorkplanAllFilter({
-                                      selectedVehicleGraph: [
-                                        ...selectedVehicleGraph,
-                                        driver,
-                                      ],
-                                    })
-                                  );
-                                } else {
-                                  dispatch(
-                                    setWorkplanAllFilter({
-                                      selectedVehicleGraph:
-                                        selectedVehicleGraph.filter(
-                                          (el) => el !== driver
-                                        ),
-                                    })
-                                  );
-                                }
-                              }}
-                              color="success"
-                              size="small"
-                            />
-                          }
-                          label={
-                            <Typography sx={{ fontSize: "12px" }}>
-                              {driver ?? ""}
-                            </Typography>
-                          }
-                        />
-                      ))}
-                  </Box>
-                ) : performanceBy === "driver" ? (
-                  <Box
-                    sx={{
-                      marginTop: "1rem",
-                      display: "flex",
-                      flexDirection: "column",
-                      maxHeight: "200px",
-                      paddingBottom: "10px",
-                      overflow: "auto",
+                    onRemove={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          selectedVehicleGraph:
+                            selectedVehicleGraph.filter(
+                              (el) => el !== data
+                            ),
+                        })
+                      );
                     }}
-                  >
-                    {driverList &&
-                      driverList.map((driver) => (
-                        <FormControlLabel
-                          control={
-                            <Checkbox
-                              checked={selectedDriverGraph.includes(driver?.id)}
-                              onChange={(e, checked) => {
-                                if (checked) {
-                                  dispatch(
-                                    setWorkplanAllFilter({
-                                      selectedDriverGraph: [
-                                        ...selectedDriverGraph,
-                                        driver?.id,
-                                      ],
-                                    })
-                                  );
-                                } else {
-                                  dispatch(
-                                    setWorkplanAllFilter({
-                                      selectedDriverGraph:
-                                        selectedDriverGraph.filter(
-                                          (el) => el?.id !== driver?.id
-                                        ),
-                                    })
-                                  );
-                                }
-                              }}
-                              color="success"
-                              size="small"
-                            />
-                          }
-                          label={
-                            <Typography sx={{ fontSize: "12px" }}>
-                              {driver?.first_name}
-                            </Typography>
-                          }
-                        />
-                      ))}
-                  </Box>
-                ) : (
-                  <Box
-                    sx={{
-                      marginTop: "1rem",
-                      display: "flex",
-                      flexDirection: "column",
-                      maxHeight: "200px",
-                      paddingBottom: "10px",
-                      overflow: "auto",
-                    }}
-                  >
-                    {driverList &&
-                      driverList.map((driver) => (
-                        <FormControlLabel
-                          control={
-                            <Checkbox
-                              checked={selectedDriverGraph.includes(driver?.id)}
-                              onChange={(e, checked) => {
-                                if (checked) {
-                                  dispatch(
-                                    setWorkplanAllFilter({
-                                      selectedDriverGraph: [
-                                        ...selectedDriverGraph,
-                                        driver?.id,
-                                      ],
-                                    })
-                                  );
-                                } else {
-                                  dispatch(
-                                    setWorkplanAllFilter({
-                                      selectedDriverGraph:
-                                        selectedDriverGraph.filter(
-                                          (el) => el?.id !== driver?.id
-                                        ),
-                                    })
-                                  );
-                                }
-                              }}
-                              color="success"
-                              size="small"
-                            />
-                          }
-                          label={
-                            <Typography sx={{ fontSize: "12px" }}>
-                              {driver?.first_name}
-                            </Typography>
-                          }
-                        />
-                      ))}
-                  </Box>
-                )}
+                    options={vechiles}
+                  />
+
+                )
+                  :
+
+                  performanceBy === "vehicle" ? (
+                    <RowSection
+                      selected={selectedVehicleGraph}
+                      onSelect={(data) => {
+                        dispatch(
+                          setWorkplanAllFilter({
+                            selectedVehicleGraph: [
+                              ...selectedVehicleGraph,
+                              data,
+                            ],
+                          })
+                        );
+                      }}
+                      onRemove={(data) => {
+                        dispatch(
+                          setWorkplanAllFilter({
+                            selectedVehicleGraph:
+                              selectedVehicleGraph.filter(
+                                (el) => el !== data
+                              ),
+                          })
+                        );
+                      }}
+                      options={vechiles}
+                    />
+
+                  ) : performanceBy === "driver" ? (
+                    <RowSection
+                      label={'first_name'}
+                      selected={selectedDriverGraph}
+                      onSelect={(data) => {
+                        dispatch(
+                          setWorkplanAllFilter({
+                            selectedDriverGraph: [
+                              ...selectedDriverGraph,
+                              `${data?.first_name} ${data?.last_name}`,
+                            ],
+                          })
+                        )
+                      }}
+                      onRemove={(data) => {
+                        dispatch(
+                          setWorkplanAllFilter({
+                            selectedDriverGraph:
+                              selectedDriverGraph.filter(
+                                (el) => el?.id !== `${data?.first_name} ${data?.last_name}`
+                              ),
+                          })
+                        );
+                      }}
+                      options={driverList}
+                    />
+
+                  ) : (
+                    <Box
+                      sx={{
+                        marginTop: "1rem",
+                        display: "flex",
+                        flexDirection: "column",
+                        maxHeight: "200px",
+                        paddingBottom: "10px",
+                        overflow: "auto",
+                      }}
+                    >
+                      {driverList &&
+                        driverList.map((driver) => (
+                          <FormControlLabel
+                            control={
+                              <Checkbox
+                                checked={selectedDriverGraph.includes(`${driver?.first_name} ${driver?.last_name}`)}
+                                onChange={(e, checked) => {
+                                  if (checked) {
+                                    dispatch(
+                                      setWorkplanAllFilter({
+                                        selectedDriverGraph: [
+                                          ...selectedDriverGraph,
+                                          `${driver?.first_name} ${driver?.last_name}`,
+                                        ],
+                                      })
+                                    );
+                                  } else {
+                                    dispatch(
+                                      setWorkplanAllFilter({
+                                        selectedDriverGraph:
+                                          selectedDriverGraph.filter(
+                                            (el) => el?.id !== `${driver?.first_name} ${driver?.last_name}`
+                                          ),
+                                      })
+                                    );
+                                  }
+                                }}
+                                color="success"
+                                size="small"
+                              />
+                            }
+                            label={
+                              <Typography sx={{ fontSize: "12px" }}>
+                                {driver?.first_name}
+                              </Typography>
+                            }
+                          />
+                        ))}
+                    </Box>
+                  )}
 
                 <FillButton
                   onClick={() => {
@@ -720,23 +725,20 @@ export const PerformanceGraph = () => {
             <ResponsiveContainer height="100%">
               <PieChart>
                 <Pie
-                  data={convertedArray ? convertedArray : []}
+                  data={formattedVehicleData ? formattedVehicleData : []}
                   dataKey="value"
                   nameKey="name"
                   cx="50%"
                   cy="50%"
                   outerRadius={80}
                   innerRadius={50}
-                  fill="#f86181"
-                  label
                 >
-                  {convertedArray &&
-                    convertedArray.map((entry, index) => (
-                      <Cell fill={colors[index % colors.length]} />
-                    ))}
+
+
+
                 </Pie>
                 <Tooltip />
-                <Legend />
+
               </PieChart>
             </ResponsiveContainer>
             <Box
@@ -747,26 +749,14 @@ export const PerformanceGraph = () => {
                 alignItems: "start",
               }}
             >
-              <StyledTypo1>
-                <StyledBox color={"#657798"} />
-                {vehicleData[0]?.COLLECTED_PERCENTAGE ?? "-"} %{" "}
-                {translate("Collected")}
-              </StyledTypo1>
-              <StyledTypo1>
-                <StyledBox color={"#6395F9"} />
-                {vehicleData[0]?.SKIPPED_PERCENTAGE ?? "-"} %{" "}
-                {translate("Skipped")}
-              </StyledTypo1>
-              <StyledTypo1>
-                <StyledBox color={"#62DAAB"} />
-                {vehicleData[0]?.MISSED_PERCENTAGE ?? "-"} %{" "}
-                {translate("Missed")}
-              </StyledTypo1>
-              <StyledTypo1>
-                <StyledBox color={"#DDB77F"} />
-                {vehicleData[0]?.UNPLANNED_COLLECTED_PERCENTAGE ?? "-"} %
-                {translate("Unplanned")}
-              </StyledTypo1>
+              {formattedVehicleData.map(data => (
+                <StyledTypo1 sx={{ textAlign: 'center' }}>
+                  <StyledBox color={data?.fill} />
+                  {data?.value ?? "-"} %{" "}
+                  {translate(data?.name)}
+                </StyledTypo1>
+              ))}
+
             </Box>
           </Box>
         </Card>
@@ -824,7 +814,7 @@ export const PerformanceGraph = () => {
                 {translate("Collected Containers")}
               </Typography>
             </Box>
-            <IconButton
+            {/* <IconButton
               sx={{ background: (theme) => theme.palette.grey2.main }}
               onClick={handleLineClick}
             >
@@ -859,34 +849,34 @@ export const PerformanceGraph = () => {
                 ></Box>
                 Popover content here
               </Box>
-            </Popover>
+            </Popover> */}
           </Box>{" "}
           <Box
             sx={{
               display: "flex",
               justifyContent: "flex-end",
               alignItems: "center",
-              padding: "0 25px",
+              padding: " 10px  25px 0 25px",
             }}
           >
             <Typography sx={{ fontSize: "12px" }}>
               <span style={{ color: "#CECCDB" }}>{translate('Total')} :</span>{" "}
               <span>
-                {performanceContainerCount ?? "-"} {translate("Containers")}
+                {(performanceData && getSum(performanceData)) ?? "-"} {performanceContainerCollection ? translate("Containers") : translate("Hours")}
               </span>
             </Typography>
           </Box>
-          <Box style={{ width: "100%", height: "270px" }}>
+          <Box style={{
+            width: "100%", height: "270px",
+            padding: " 10px  25px 0 25px",
+
+          }}>
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart
                 width={730}
                 height={250}
                 data={
-                  performanceData &&
-                  performanceData.map((el) => ({
-                    name: el?.LABEL,
-                    value: el?.VALUE,
-                  }))
+                  performanceData ? performanceData : []
                 }
                 margin={{ top: 35, right: 30, left: -10, bottom: 0 }}
                 style={{ paddingTop: "5px", borderRadius: "5px" }}
@@ -905,10 +895,10 @@ export const PerformanceGraph = () => {
                     />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="name" tick={{ fontSize: 10 }} />
+                <XAxis dataKey="LABEL" tick={{ fontSize: 10 }} />
                 <YAxis
                   label={{
-                    value: "Collection",
+                    value: performanceContainerCollection ? 'Collected' : "Duration(Hours)",
                     position: "top",
                     offset: 13,
                     style: {
@@ -921,7 +911,7 @@ export const PerformanceGraph = () => {
                 <Tooltip />
                 <Area
                   type="monotone"
-                  dataKey="value"
+                  dataKey="VALUE"
                   stroke={checked ? "#19AEFF" : "#f86181"}
                   fillOpacity={1}
                   fill="url(#colorUv)"
@@ -971,3 +961,45 @@ export const PerformanceGraph = () => {
     </Grid>
   );
 };
+
+export const RowSection = (name, label, selected, onSelect, onRemove, options,) => {
+  return (
+
+    <Box
+      sx={{
+        marginTop: "1rem",
+        display: "flex",
+        flexDirection: "column",
+        maxHeight: "200px",
+        paddingBottom: "10px",
+        overflow: "auto",
+      }}
+    >
+      {options &&
+        options.map((driver) => (
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={selected}
+                onChange={(e, checked) => {
+                  if (checked) {
+                    onSelect(driver)
+                  } else {
+                    onRemove(driver)
+                  }
+                }}
+                color="success"
+                size="small"
+              />
+            }
+            label={
+              <Typography sx={{ fontSize: "12px" }}>
+                {driver[label] ? driver[label] : driver}
+              </Typography>
+            }
+          />
+        ))}
+    </Box>
+  )
+
+}
