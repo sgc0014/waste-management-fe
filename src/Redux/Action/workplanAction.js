@@ -1546,7 +1546,7 @@ export const onSaveNoteSuccess = (data) => ({
   payload: data,
 });
 
-export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
+export const fetchWorkplanPerformance = (workplan) => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
     const {
@@ -1564,109 +1564,107 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
       selectedZones,
 
     } = getState().workplanReducer;
-    if (!!workplanList.length) {
-      dispatch(fetchWorkplanPerformanceStart());
+    dispatch(fetchWorkplanPerformanceStart());
 
-      const finalWorkplan =
-        selectedWorkplan ?
-          [selectedWorkplan?.id]
-          :
-          !!workplanList.length
-            ? workplanList.map((el) => el?.id).reduce((f, s) => `${f}','${s}`)
-            : undefined;
+    const finalWorkplan =
+      workplan ?
+        [workplan?.id]
+        :
+        !!workplanList.length
+          ? workplanList.map((el) => el?.id).reduce((f, s) => `${f}','${s}`)
+          : undefined;
 
-      const final_driver_ids = !!selectedDriverGraph.length
-        ? selectedDriverGraph
-          .reduce((f, s) => `${f}','${s}`)
-        : undefined;
+    const final_driver_ids = !!selectedDriverGraph.length
+      ? selectedDriverGraph
+        .reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
-      const final_license_plate_ids = !!selectedVehicleGraph.length
-        ? selectedVehicleGraph.reduce((f, s) => `${f}','${s}`)
-        : undefined;
+    const final_license_plate_ids = !!selectedVehicleGraph.length
+      ? selectedVehicleGraph.reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
-      const finalCustomer = !!selectedCustomerGraph.length
-        ? selectedCustomerGraph.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-      const finalCities = !!selectedCities.length
-        ? selectedCities.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-      const finalSites = !!selectedSites.length
-        ? selectedSites.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-      const finalRegions = !!selectedRegions.length
-        ? selectedRegions.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-      const finalZones = !!selectedZones.length
-        ? selectedZones.reduce((f, s) => `${f}','${s}`)
-        : undefined;
+    const finalCustomer = !!selectedCustomerGraph.length
+      ? selectedCustomerGraph.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalCities = !!selectedCities.length
+      ? selectedCities.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalSites = !!selectedSites.length
+      ? selectedSites.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalRegions = !!selectedRegions.length
+      ? selectedRegions.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalZones = !!selectedZones.length
+      ? selectedZones.reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
-      try {
-        const { data } = await axios.get(
-          `/api/work_plan/graph/get_work_plan_performance`,
-          {
-            params: {
-              work_plan_ids: finalWorkplan
-                ? "'" + finalWorkplan + "'"
+    try {
+      const { data } = await axios.get(
+        `/api/work_plan/graph/get_work_plan_performance`,
+        {
+          params: {
+            work_plan_ids: finalWorkplan
+              ? "'" + finalWorkplan + "'"
+              : undefined,
+
+
+            group_by: performanceGroupBy,
+            container_collection: performanceContainerCollection,
+            occurence_from: selectedDate?.dateFrom,
+            occurence_to: selectedDate?.dateTo,
+
+
+
+
+          },
+        }
+      );
+      dispatch(fetchWorkplanPerformanceSuccess(data));
+    } catch (error) {
+      dispatch(fetchWorkplanPerformanceFail(error));
+    }
+
+    try {
+      const { data: vehicledata } = await axios.get(
+        `/api/work_plan/graph/get_work_plan_vehicle`,
+        {
+          params: {
+            work_plan_ids: finalWorkplan
+              ? "'" + finalWorkplan + "'"
+              : undefined,
+            group_by: performanceGroupBy,
+            container_collection: performanceContainerCollection,
+            occurence_from: selectedDate?.dateFrom,
+            occurence_to: selectedDate?.dateTo,
+            zones: finalZones
+              ? "'" + finalZones + "'"
+              : undefined,
+            sites: finalSites
+              ? "'" + finalSites + "'"
+              : undefined,
+            cities: finalCities
+              ? "'" + finalCities + "'"
+              : undefined,
+            region: finalRegions
+              ? "'" + finalRegions + "'"
+              : undefined,
+            driver_names: final_driver_ids
+              ? "'" + final_driver_ids + "'"
+              : undefined,
+            customer_names:
+              finalCustomer
+                ? "'" + finalCustomer + "'"
                 : undefined,
-
-
-              group_by: performanceGroupBy,
-              container_collection: performanceContainerCollection,
-              occurence_from: selectedDate?.dateFrom,
-              occurence_to: selectedDate?.dateTo,
-
-
-
-
-            },
-          }
-        );
-        dispatch(fetchWorkplanPerformanceSuccess(data));
-      } catch (error) {
-        dispatch(fetchWorkplanPerformanceFail(error));
-      }
-
-      try {
-        const { data: vehicledata } = await axios.get(
-          `/api/work_plan/graph/get_work_plan_vehicle`,
-          {
-            params: {
-              work_plan_ids: finalWorkplan
-                ? "'" + finalWorkplan + "'"
-                : undefined,
-              group_by: performanceGroupBy,
-              container_collection: performanceContainerCollection,
-              occurence_from: selectedDate?.dateFrom,
-              occurence_to: selectedDate?.dateTo,
-              zones: finalZones
-                ? "'" + finalZones + "'"
-                : undefined,
-              sites: finalSites
-                ? "'" + finalSites + "'"
-                : undefined,
-              cities: finalCities
-                ? "'" + finalCities + "'"
-                : undefined,
-              region: finalRegions
-                ? "'" + finalRegions + "'"
-                : undefined,
-              driver_names: final_driver_ids
-                ? "'" + final_driver_ids + "'"
-                : undefined,
-              customer_names:
-                finalCustomer
-                  ? "'" + finalCustomer + "'"
-                  : undefined,
-              license_plate_ids: final_license_plate_ids
-                ? "'" + final_license_plate_ids + "'"
-                : undefined,
-            },
-          }
-        );
-        dispatch(fetchWorkplanVehicleSuccess(vehicledata));
-      } catch (error) {
-        dispatch(fetchWorkplanPerformanceFail(error));
-      }
+            license_plate_ids: final_license_plate_ids
+              ? "'" + final_license_plate_ids + "'"
+              : undefined,
+          },
+        }
+      );
+      dispatch(fetchWorkplanVehicleSuccess(vehicledata));
+    } catch (error) {
+      dispatch(fetchWorkplanPerformanceFail(error));
     }
   } catch (error) {
     dispatch(fetchWorkplanPerformanceFail(error));

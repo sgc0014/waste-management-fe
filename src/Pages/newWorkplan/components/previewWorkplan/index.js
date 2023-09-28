@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { setPreviewEditStatus } from "@/Redux/Action/newWorkplanAction";
 import {
+  fetchWorkplanPerformance,
   onSelectCurrentWorkplan,
   resetWorkplan,
   saveWorkplanSave,
@@ -320,6 +321,8 @@ function PreviewWorkplan() {
         })
       );
       dispatch(onSelectCurrentWorkplan({ id: id }, false));
+      dispatch(fetchWorkplanPerformance({ id: id }, false));
+
 
       dispatch(resetWorkplan());
       dispatch(
