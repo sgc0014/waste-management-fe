@@ -26,6 +26,7 @@ import { CheckIsItAccessible, getWorkplanType } from "@/Helper";
 import { Check, Favorite, FavoriteBorder } from "@mui/icons-material";
 import { useState } from "react";
 import {
+  fetchWorkplanPerformance,
   onSelectCurrentWorkplan,
   resetWorkplan,
   setWorkplanAllFilter,
@@ -205,11 +206,15 @@ function WorkplanList({ handleChange }) {
     } else {
       //select deselect workplan on click
       if (workplan?.id === selectedWorkplan?.id) {
+        dispatch(fetchWorkplanPerformance())
+
         dispatch(
           setWorkplanAllFilter({ selectedWorkplan: null }))
         dispatch(resetWorkplan())
       } else {
         dispatch(onSelectCurrentWorkplan(workplan, edit));
+        dispatch(fetchWorkplanPerformance(workplan))
+
 
       }
     }
