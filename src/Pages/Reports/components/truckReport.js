@@ -49,6 +49,7 @@ import { translate } from './../../../helpers/common';
 import DetailedReport from './DetailedReport';
 import SummaryReport from './SummaryReport';
 import MainReport from './MainReport';
+import { setAllFilter } from '@/Redux/Action/filterAction';
 
 
 
@@ -435,8 +436,10 @@ export function EnhancedTableToolbar(props) {
   const [allEvents3, setAllEvents3] = React.useState(true);
   const [detailedReports, setDetailedReports] = React.useState(true);
   const [pendingTask, setPendingTask] = React.useState(null)
+  const dispatch = useDispatch()
 
-  const { group_by, dashboardType } = useSelector(state => state.filterReducer)
+
+  const { group_by, dashboardType, pendingProcess, inputPendingProcess } = useSelector(state => state.filterReducer)
 
   let allEvents = tabValue === 0 ?
     allEvents1 :
@@ -511,6 +514,7 @@ export function EnhancedTableToolbar(props) {
       )
       .then((res) => {
         setPendingTask(res.data)
+        setPendingProcess(false)
 
         setLoading(false)
 
@@ -531,18 +535,37 @@ export function EnhancedTableToolbar(props) {
       toast.info('Please wait preparing your file.')
 
       setTimeout(() => {
+        setPendingProcess(dashboardType)
+
         getLinkForPending()
       }, 2000);
     }
   }, [pendingTask])
+  console.log('oending', pendingTask, pendingProcess)
 
+  const setPendingProcess = (type) => {
+    if (dashboardType === "input3") {
+      dispatch(setAllFilter({
+        inputPendingProcess: type
+      }))
+    } else {
+      dispatch(setAllFilter({
+        pendingProcess: type
+      }))
+    }
+
+  }
   const getLinkForPending = async () => {
     try {
+      setPendingProcess(dashboardType)
+      console.log(' oending running')
       if (allEvents) {
         const status = await axios1
           .get(allEvents ? `/api/oci/${pendingTask?.task_id}/status` : `/api/${pendingTask?.task_id}/status`)
         if (status?.data?.state === 'SUCCESS') {
           setPendingTask(null)
+          setPendingProcess(false)
+
           if (allEvents) {
             window.open(API.slice(0, -1) + status?.data?.path, '_blank');
           } else {
@@ -553,6 +576,8 @@ export function EnhancedTableToolbar(props) {
         }
         else if (status?.data?.state === 'FAILURE' || status?.data?.state === 'ERROR') {
           setPendingTask(null)
+          setPendingProcess(false)
+
           toast.error('Something went wrong.')
 
         } else {
@@ -564,12 +589,16 @@ export function EnhancedTableToolbar(props) {
       } else {
         window.open(API.slice(0, -1) + pendingTask?.path, '_blank')
         setPendingTask(null)
+        setPendingProcess(false)
+
 
 
 
       }
     } catch (error) {
       setPendingTask(null)
+      setPendingProcess(false)
+
       toast.error('Something went wrong.')
     }
 
@@ -608,6 +637,17 @@ export function EnhancedTableToolbar(props) {
   const handleChange = (event, newValue) => {
     setTabValue(newValue);
   };
+
+  const checkPendingProcess = () => {
+    if (dashboardType === 'input3') {
+      return inputPendingProcess
+    }
+
+    if (dashboardType === 'truck') {
+      return pendingProcess
+    }
+    return false
+  }
   return (
     <Toolbar
       sx={{
@@ -781,9 +821,9 @@ export function EnhancedTableToolbar(props) {
         variant="outlined"
         sx={{ ml: 2, textDecoration: 'none' }}
         onClick={() => generateDoc()}
-        disabled={loading || pendingTask}
+        disabled={pendingTask || loading || checkPendingProcess()}
       >
-        {pendingTask ? 'Generating' : translate('Save_as_XLS')}
+        {pendingTask || (checkPendingProcess()) ? 'Generating' : translate('Save_as_XLS')}
       </Button>}
     </Toolbar >
   );

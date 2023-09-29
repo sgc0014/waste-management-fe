@@ -44,6 +44,7 @@ import DetailedReport from './containerDetailed';
 import SummaryCityReport from './ContainerSummaryCityReport';
 import SummaryWorkplanReport from './ContainerSummaryWorkplanReport';
 import Share from '../Share';
+import { setAllFilter } from '@/Redux/Action/filterAction';
 
 
 
@@ -430,9 +431,9 @@ export function EnhancedTableToolbar(props) {
   const [allEvents4, setAllEvents4] = React.useState(true);
   const [detailedReports, setDetailedReports] = React.useState(true);
   const [pendingTask, setPendingTask] = React.useState(null);
+  const dispatch = useDispatch()
 
-
-  const { group_by } = useSelector(state => state.filterReducer)
+  const { containerPendingProcess } = useSelector(state => state.filterReducer)
 
   let allEvents = tabValue === 0 ?
     allEvents1 :
@@ -482,30 +483,49 @@ export function EnhancedTableToolbar(props) {
   React.useEffect(() => {
     if (pendingTask) {
       toast.info("Please wait preparing your file.");
-
       getLinkForPending();
     }
   }, [pendingTask]);
 
-  const getLinkForPending = async () => {
-    const status = await axios1.get(
-      allEvents ? `/api/oci/${pendingTask?.task_id}/status` : `/api/${pendingTask?.task_id}/status`
-    );
-    if (status?.data?.state === "SUCCESS") {
-      setPendingTask(null);
-      window.open(API.slice(0, -1) + status?.data?.path, '_blank');
+  const setPendingProcess = (type) => {
+    dispatch(setAllFilter({
+      containerPendingProcess: type
+    }))
 
-    }
-    else if (status?.data?.state === 'FAILURE' || status?.data?.state === 'ERROR') {
+  }
+
+  const getLinkForPending = async () => {
+    try {
+      setPendingProcess(true)
+      const status = await axios1.get(
+        allEvents ? `/api/oci/${pendingTask?.task_id}/status` : `/api/${pendingTask?.task_id}/status`
+      );
+      if (status?.data?.state === "SUCCESS") {
+        setPendingTask(null);
+        setPendingProcess(false)
+        window.open(API.slice(0, -1) + status?.data?.path, '_blank');
+
+      }
+      else if (status?.data?.state === 'FAILURE' || status?.data?.state === 'ERROR') {
+        setPendingTask(null)
+        setPendingProcess(false)
+
+        toast.error('Something went wrong.')
+
+      }
+      else {
+        setTimeout(() => {
+          getLinkForPending();
+        }, 5000);
+      }
+    } catch (error) {
       setPendingTask(null)
+      setPendingProcess(false)
       toast.error('Something went wrong.')
 
+
     }
-    else {
-      setTimeout(() => {
-        getLinkForPending();
-      }, 5000);
-    }
+
   };
 
 
@@ -560,6 +580,7 @@ export function EnhancedTableToolbar(props) {
       )
       .then((res) => {
         setPendingTask(res.data);
+        setPendingProcess(true)
 
 
 
@@ -739,9 +760,9 @@ export function EnhancedTableToolbar(props) {
           variant="outlined"
           sx={{ ml: 2, textDecoration: "none" }}
           onClick={() => generateDoc()}
-          disabled={loading || pendingTask}
+          disabled={loading || pendingTask || containerPendingProcess}
         >
-          {pendingTask ? "Generating" : translate("Save_as_XLS")}
+          {pendingTask || containerPendingProcess ? "Generating" : translate("Save_as_XLS")}
         </Button>
       )}
 
