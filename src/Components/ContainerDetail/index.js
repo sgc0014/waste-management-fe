@@ -1,25 +1,23 @@
-import { useState, useEffect, useCallback } from "react";
 import { DeleteOutline } from "@mui/icons-material";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
-import { Box, Divider, SvgIcon, styled } from "@mui/material";
+import { Box, Divider, styled } from "@mui/material";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import Typography from "@mui/material/Typography";
 import moment from "moment-timezone";
 import PropTypes from "prop-types";
 import * as React from "react";
+import { useEffect, useState } from "react";
 import { Card } from "react-bootstrap";
 import errorPng from "../../assets/images/error.png";
 
-import ReactFC from "react-fusioncharts";
-import printer from "../../assets/images/printer.svg";
-import fileExcel from "../../assets/images/file-excel.svg";
-import email from "../../assets/images/email.svg";
 
-import { ContainerDetailsChart } from "./components/ContainerDetailsChart";
-import { useDispatch, useSelector } from "react-redux";
 import { getGraphDetails } from "@/Redux/Action/mapAction";
 import { translate } from "@/helpers/common";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "../../axiosConfig1";
+import { ContainerDetailsChart } from "./components/ContainerDetailsChart";
+
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -64,15 +62,32 @@ function SimpleDialog(props) {
   const { graphData } = useSelector((state) => state.mapReducer);
   const { onClose, open, openDialog: containerData } = props;
   const [period, setPeriod] = useState("week");
+  const [containerAllDetails, setContainerAllDetails] = useState("week");
 
   useEffect(() => {
     if (containerData) {
-      console.log('containerData', containerData)
       const id = containerData?.container_id ?? containerData?.CONTAINER_ID;
       dispatch(getGraphDetails(id, period));
     }
 
   }, [containerData?.container_id, period]);
+
+  useEffect(() => {
+    getContainerDetails(containerData)
+  }, [containerData])
+
+  const getContainerDetails = async (cont) => {
+    const { data } = await axios.post(`/api/container/latest_container_details`, {
+      imei: "'" + cont?.container_id + "'",
+    })
+    if (data && !!data.length) {
+      setContainerAllDetails(data[0])
+
+    } else {
+      setContainerAllDetails(containerData)
+    }
+  }
+
 
   const handleClose = () => {
     onClose();
@@ -100,28 +115,28 @@ function SimpleDialog(props) {
 
             <Box>
               <Box display={"flex"} mb={"10px"} gap={'5px'} alignItems={"center"}>
-                <StyledTypo style={{ textTransform: 'capitalize' }}>Container Name:</StyledTypo>  <StyledTypo>{containerData?.CONTAINER_NAME ?? "-"}</StyledTypo>
+                <StyledTypo style={{ textTransform: 'capitalize' }}>Container Name:</StyledTypo>  <StyledTypo>{containerAllDetails?.CONTAINER_NAME ?? "-"}</StyledTypo>
               </Box>
               <Box display={"flex"} mb={"10px"} alignItems={"center"}>
                 <DeleteOutline />{" "}
-                <StyledTypo>{containerData?.container_id ?? "-"}</StyledTypo>
+                <StyledTypo>{containerAllDetails?.CONTAINER_ID ?? "-"}</StyledTypo>
               </Box>
               <Box display={"flex"} alignItems={"center"}>
                 <LocationOnIcon />{" "}
                 <StyledTypo>
-                  {containerData?.CONTAINER_ADDRESS ?? "-"}
+                  {containerAllDetails?.CONTAINER_ADDRESS ?? "-"}
                 </StyledTypo>
               </Box>
             </Box>
 
             <Box mt={"20px"}>
-              {sensorError(containerData) && <Box display={"flex"} flexDirection={"column"}>
+              {sensorError(containerAllDetails) && <Box display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{('Sensor status')}:</StyledTypo1>
                 <StyledTypo2
 
                 >
                   Sensor error detected.
-                  {sensorError(containerData) ? <img src={errorPng} style={{ maxWidth: '24px', marginLeft: '5px' }} /> : ''}
+                  {sensorError(containerAllDetails) ? <img src={errorPng} style={{ maxWidth: '24px', marginLeft: '5px' }} /> : ''}
 
                 </StyledTypo2>
               </Box>}
@@ -130,24 +145,24 @@ function SimpleDialog(props) {
                 <StyledTypo2
                   sx={{
                     color: (theme) =>
-                      (Number(containerData?.HEIGHT) !== 9999 || Number(containerData?.HEIGHT) === 99)
+                      (Number(containerAllDetails?.HEIGHT) !== 9999 || Number(containerAllDetails?.HEIGHT) === 99)
                         ?
                         'grey'
                         :
-                        containerData?.ACTUAL_VOLUME >= 90
+                        containerAllDetails?.ACTUAL_VOLUME >= 90
                           ? theme.palette.error.main
-                          : containerData?.ACTUAL_VOLUME === 0
+                          : containerAllDetails?.ACTUAL_VOLUME === 0
                             ? "#1CB000"
                             : "#FFBC51",
                   }}
                 >
-                  {Math.round(containerData?.ACTUAL_VOLUME)}%
+                  {Math.round(containerAllDetails?.ACTUAL_VOLUME)}%
                 </StyledTypo2>
               </Box>
               {/* <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>Last serviced time</StyledTypo1>
                 <StyledTypo2>
-                  {moment(containerData?.CREATED_AT_DATE)
+                  {moment(containerAllDetails?.CREATED_AT_DATE)
                     .tz("Israel")
                     .format("LT ddd, MMM DD") ?? "-"}
                 </StyledTypo2>
@@ -156,8 +171,8 @@ function SimpleDialog(props) {
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Last updated')}</StyledTypo1>
                 <StyledTypo2>
-                  {console.log('containerData?.UPDATED_AT', containerData?.UPDATED_AT)}
-                  {moment.utc(containerData?.UPDATED_AT)
+                  {console.log('containerAllDetails?.UPDATED_AT', containerAllDetails?.UPDATED_AT)}
+                  {moment.utc(containerAllDetails?.UPDATED_AT)
                     .tz("Israel")
                     .format("LT ddd, MMM DD") ?? "-"}
                 </StyledTypo2>
@@ -165,55 +180,55 @@ function SimpleDialog(props) {
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Container type')}</StyledTypo1>
                 <StyledTypo2>
-                  {containerData?.CONTAINER_TYPE ?? "-"}
+                  {containerAllDetails?.CONTAINER_TYPE ?? "-"}
                 </StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Full Alarm')}</StyledTypo1>
                 <StyledTypo2>
-                  {containerData?.FULL_ALARM_THRESHOLD ?? "-"}
+                  {containerAllDetails?.FULL_ALARM_THRESHOLD ?? "-"}
                 </StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Empty Alarm')}</StyledTypo1>
 
                 <StyledTypo2>
-                  {containerData?.EMPTY_ALARM_THRESHOLD ?? "-"}%
+                  {containerAllDetails?.EMPTY_ALARM_THRESHOLD ?? "-"}%
                 </StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Last Pickup')}</StyledTypo1>
 
                 <StyledTypo2>
-                  {containerData?.LAST_PICKUP_DATE ?? "-"}
+                  {containerAllDetails?.LAST_PICKUP_DATE ?? "-"}
                 </StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Driver Name')}</StyledTypo1>
 
-                <StyledTypo2>{containerData?.DRIVER_NAME ?? "-"}</StyledTypo2>
+                <StyledTypo2>{containerAllDetails?.DRIVER_NAME ?? "-"}</StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Collection Cause')}</StyledTypo1>
-                <StyledTypo2>{containerData?.PICKUP_REASON ?? "-"}</StyledTypo2>
+                <StyledTypo2>{containerAllDetails?.PICKUP_REASON ?? "-"}</StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Actual Weight')}</StyledTypo1>
 
                 <StyledTypo2>
-                  {containerData?.ACTUAL_WEIGHT ?? "-"}kg
+                  {containerAllDetails?.ACTUAL_WEIGHT ?? "-"}kg
                 </StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Max Height')}</StyledTypo1>
 
-                <StyledTypo2>{containerData?.TOTAL_HEIGHT ?? "-"}m</StyledTypo2>
+                <StyledTypo2>{containerAllDetails?.TOTAL_HEIGHT ?? "-"}m</StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Max Weight')}</StyledTypo1>
 
                 <StyledTypo2>
-                  {containerData?.TOTAL_WEIGHT ?? "-"}kg
+                  {containerAllDetails?.TOTAL_WEIGHT ?? "-"}kg
                 </StyledTypo2>
               </Box>
 

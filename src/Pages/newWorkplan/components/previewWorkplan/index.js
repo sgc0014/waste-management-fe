@@ -1146,9 +1146,10 @@ function PreviewWorkplan() {
                             )
                             ?.map((el) => (
                               <li>
+                                {console.log('el', el)}
                                 Collected Containers Number:
                                 <span style={{ color: "lightgrey" }}>
-                                  {el[1].join(",")}
+                                  {(el[1][1])}
                                 </span>
                               </li>
                             ))}

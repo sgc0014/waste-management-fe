@@ -182,7 +182,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           page: 1,
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
-          city_list: cityData?.CITY,
+          city_list: "'" + cityData?.CITY + "'",
         },
       });
 
@@ -499,12 +499,12 @@ export const onFetchContainerStartInteractive =
 
           let containerSensorData = [];
           if (finalContainer) {
-            const [containerSensorResponse] = await Promise.all([
-              axios.post(`/api/container/latest_container_details`, {
-                imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-              }),
-            ]);
-            containerSensorData = containerSensorResponse?.data ?? [];
+            // const [containerSensorResponse] = await Promise.all([
+            //   axios.post(`/api/container/latest_container_details`, {
+            //     imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+            //   }),
+            // ]);
+            // containerSensorData = containerSensorResponse?.data ?? [];
           }
 
           dispatch(fetchContainerSuccess(data, containerSensorData));
