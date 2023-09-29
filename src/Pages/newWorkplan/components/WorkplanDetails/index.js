@@ -645,7 +645,7 @@ function WorkplanDetails() {
                 {translate("Schedule Info")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-
+                {console.log("selectedWorkplan", selectedWorkplan)}
                 {selectedWorkplan && selectedWorkplan?.day_week_month
                   ?
                   selectedWorkplan?.day_week_month === 'DAY'

@@ -734,6 +734,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           working_hour: workplanState?.target?.workingHours[1],
         }
       );
+      dispatch(setWorkplanAllFilter({
+        editWorkplanPressed: true
+      }))
       workplanState?.editWorkplan === null && dispatch(resetWorkplan());
       let workplanDetail = null
       try {
@@ -1141,32 +1144,44 @@ export const onSelectCurrentWorkplan =
 
           let allContainers = []
 
+          try {
+            const { data } = await axios3.get(`workplan/workplan_status/${workplan?.id}`);
+            if (data?.data && data?.data?.containers && !!data?.data?.containers.length) {
+              const finalContainer = !!data?.data?.containers.length ?
+                data?.data?.containers.map(el => el?.imei)
+                  .reduce((f, s) => `${f}','${s}`)
+                : [];
+              const [containerSensorResponse] = await Promise.all([
+                axios.post(`/api/container/latest_container_details`, {
+                  imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+                }),
+              ]);
+              allContainers = containerSensorResponse?.data
+            }
+            const finalWorkplan = latestWorkplanDetail ? latestWorkplanDetail : {
+              ...workplan,
+            }
+            dispatch(
+              setWorkplanAllFilter({
+                selectedWorkplan: latestWorkplanDetail,
+                selectedWorkplanCountainers: allContainers,
+                selectWorkplanLoading: false,
+                searchWorkplanList: searchWorkplanList ? searchWorkplanList.map(el => el?.id === latestWorkplanDetail?.id ? latestWorkplanDetail : el) : []
 
-          const { data } = await axios3.get(`workplan/workplan_status/${workplan?.id}`);
-          if (data?.data && data?.data?.containers && !!data?.data?.containers.length) {
-            const finalContainer = !!data?.data?.containers.length ?
-              data?.data?.containers.map(el => el?.imei)
-                .reduce((f, s) => `${f}','${s}`)
-              : [];
-            const [containerSensorResponse] = await Promise.all([
-              axios.post(`/api/container/latest_container_details`, {
-                imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-              }),
-            ]);
-            allContainers = containerSensorResponse?.data
-          }
-          const finalWorkplan = latestWorkplanDetail ? latestWorkplanDetail : {
-            ...workplan,
-          }
-          dispatch(
-            setWorkplanAllFilter({
-              selectedWorkplan: finalWorkplan,
-              selectedWorkplanCountainers: allContainers,
-              selectWorkplanLoading: false,
-              searchWorkplanList: searchWorkplanList ? searchWorkplanList.map(el => el?.id === finalWorkplan?.id ? finalWorkplan : el) : []
+              })
+            );
+          } catch (error) {
+            dispatch(
+              setWorkplanAllFilter({
+                selectedWorkplan: latestWorkplanDetail,
+                selectedWorkplanCountainers: allContainers,
+                selectWorkplanLoading: false,
+                searchWorkplanList: searchWorkplanList ? searchWorkplanList.map(el => el?.id === latestWorkplanDetail?.id ? latestWorkplanDetail : el) : []
 
-            })
-          );
+              })
+            );
+          }
+
         } else {
           dispatch(
             setWorkplanAllFilter({
@@ -1223,6 +1238,8 @@ export const onSelectCurrentWorkplan =
               //     ? latestWorkplanDetail.location.map((el) => el?.name)
               //     : []) ?? [],
               target: {
+                stateActiveTasks: ["collectedContainerNumber"],
+
                 collectedContainerNumber: [
                   0,
                   latestWorkplanDetail.collection_container_number ?? 80,
