@@ -172,18 +172,19 @@ const ContainerMarker = (props) => {
     handleClickContainer,
     selectedContainer,
     workplanList,
+    containerAllDetails,
     handleSaveExecuteNow,
     handleSaveExecuteNext,
     visible = true
 
   } = props;
+  const sensorError = (item) => (Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999) ? true : false
 
-  const [selectedWorkplan, setSelectedWorkplan] = React.useState(null);
-  const [showDetail, setShowDetail] = React.useState(null);
+
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   // const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
   const color =
-    data?.is_online === false
+    (data?.is_online === false || sensorError(data))
       ? "#808080"
       : data?.FULL_ALARM === 1
         ? "#EF0C1A"
@@ -214,7 +215,7 @@ const ContainerMarker = (props) => {
   const handleClick = (e) => {
     console.log(" click", e);
 
-    handleClickContainer(data?.container_id);
+    handleClickContainer(data);
   };
 
   return (
@@ -250,13 +251,13 @@ const ContainerMarker = (props) => {
                   color={"purple"}
 
                 >
-                  {Number(data?.CONTAINER_NAME)}
+                  {Number(containerAllDetails?.CONTAINER_NAME)}
                 </Typography>
               </Typography>
             </Box>
             <Box>
               <StyledTypo2 fontSize={"small"} fontWeight={"400"}>
-                {data?.address}
+                {containerAllDetails?.CONTAINER_ADDRESS}
               </StyledTypo2>
               <Box textAlign={"left"}>
                 <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
@@ -266,7 +267,7 @@ const ContainerMarker = (props) => {
                     fontSize={"medium"}
                     fontWeight={"400"}
                   >
-                    {Number(data?.CONTAINER_ID) ?? '-'}
+                    {Number(containerAllDetails?.CONTAINER_ID) ?? '-'}
 
                   </StyledTypo2>
                 </StyledTypo2>
@@ -277,7 +278,7 @@ const ContainerMarker = (props) => {
                     fontSize={"medium"}
                     fontWeight={"400"}
                   >
-                    {data?.CONTAINER_TYPE ?? "-"}
+                    {containerAllDetails?.CONTAINER_TYPE ?? "-"}
                   </StyledTypo2>
                 </StyledTypo2>
                 <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
@@ -287,9 +288,9 @@ const ContainerMarker = (props) => {
                     fontSize={"medium"}
                     fontWeight={"400"}
                   >
-                    {momentTz(data?.UPDATED_AT)
+                    {containerAllDetails?.UPDATED_AT ? (momentTz(containerAllDetails?.UPDATED_AT)
                       .tz("Israel")
-                      .format("LT ddd, MMM DD") ?? "-"}
+                      .format("LT ddd, MMM DD") ?? "-") : '-'}
                   </StyledTypo2>
                 </StyledTypo2>
                 <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
@@ -311,7 +312,7 @@ const ContainerMarker = (props) => {
                       fontSize={"medium"}
                       fontWeight={"400"}
                     >
-                      {data?.LAST_PICKUP_DATE ?? "-"}
+                      {containerAllDetails?.LAST_PICKUP_DATE ?? "-"}
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
@@ -333,7 +334,7 @@ const ContainerMarker = (props) => {
                       fontSize={"medium"}
                       fontWeight={"400"}
                     >
-                      {Math.round(data?.ACTUAL_VOLUME)}%
+                      {Math.round(containerAllDetails?.ACTUAL_VOLUME)}%
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
@@ -343,7 +344,7 @@ const ContainerMarker = (props) => {
                       fontSize={"medium"}
                       fontWeight={"400"}
                     >
-                      {Math.round(data?.ACTUAL_WEIGHT)}KG
+                      {Math.round(containerAllDetails?.ACTUAL_WEIGHT)}KG
                     </StyledTypo2>
                   </StyledTypo2>
                 </Box>
@@ -392,7 +393,7 @@ const ContainerMarker = (props) => {
                   justifyContent={"center"}
                 >
                   <img src={thermostat} alt={"dthermostatel"} />
-                  <p style={{ color: "#fff" }}>{data?.TEMPERATURE}C</p>
+                  <p style={{ color: "#fff" }}>{containerAllDetails?.TEMPERATURE}C</p>
                 </Box>
                 <Box
                   display={"flex"}
@@ -742,6 +743,7 @@ export default function Index() {
   const intervalRef = React.useRef(null);
 
   const [selectedContainer, setSelectedContainer] = React.useState(null);
+  const [containerAllDetails, setContainerAllDetails] = React.useState(null);
   const [currentLatLng, setCurrentLatLng] = React.useState([]);
 
   const [activeMapTab, setActiveMapTab] = React.useState(null);
@@ -1699,9 +1701,32 @@ export default function Index() {
     }
   };
 
-  const handleClickContainer = (id) => {
-    setSelectedContainer(id);
+  const handleClickContainer = (cont) => {
+    if (cont) {
+      setSelectedContainer(cont?.container_id);
+      getContainerDetails(cont)
+    } else {
+      setSelectedContainer(null)
+      setContainerAllDetails(null)
+    }
+
   };
+
+
+  const getContainerDetails = async (cont) => {
+    console.log("cont", cont)
+    const { data } = await axios1.post(`/api/container/latest_container_details`, {
+      imei: "'" + cont?.container_id + "'",
+    })
+    if (data && !!data.length) {
+      setContainerAllDetails(data[0])
+
+    } else {
+      setContainerAllDetails(cont)
+    }
+  }
+  console.log('setContainerAllDetails', containerAllDetails)
+
   const handleClickTruckWeight = (id) => {
     setSelectedTruckWeight(id);
   };
@@ -1970,6 +1995,7 @@ export default function Index() {
                         data={mark}
                         handleClickContainer={handleClickContainer}
                         selectedContainer={selectedContainer}
+                        containerAllDetails={containerAllDetails}
                         workplanList={workplanList}
                         handleSaveExecuteNow={handleSaveExecuteNow}
                         handleSaveExecuteNext={handleSaveExecuteNext}
@@ -2038,6 +2064,7 @@ export default function Index() {
                           lng={mark?.longitude}
                           data={mark}
                           handleClickContainer={handleClickContainer}
+                          containerAllDetails={containerAllDetails}
                           selectedContainer={selectedContainer}
                           workplanList={workplanList}
                           handleSaveExecuteNow={handleSaveExecuteNow}

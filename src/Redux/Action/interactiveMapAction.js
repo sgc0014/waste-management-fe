@@ -499,12 +499,12 @@ export const onFetchContainerStartInteractive =
 
           let containerSensorData = [];
           if (finalContainer) {
-            const [containerSensorResponse] = await Promise.all([
-              axios.post(`/api/container/latest_container_details`, {
-                imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-              }),
-            ]);
-            containerSensorData = containerSensorResponse?.data ?? [];
+            // const [containerSensorResponse] = await Promise.all([
+            //   axios.post(`/api/container/latest_container_details`, {
+            //     imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+            //   }),
+            // ]);
+            // containerSensorData = containerSensorResponse?.data ?? [];
           }
 
           dispatch(fetchContainerSuccess(data, containerSensorData));
