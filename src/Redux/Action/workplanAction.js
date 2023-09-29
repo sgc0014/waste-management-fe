@@ -1238,6 +1238,8 @@ export const onSelectCurrentWorkplan =
               //     ? latestWorkplanDetail.location.map((el) => el?.name)
               //     : []) ?? [],
               target: {
+                stateActiveTasks: ["collectedContainerNumber"],
+
                 collectedContainerNumber: [
                   0,
                   latestWorkplanDetail.collection_container_number ?? 80,
