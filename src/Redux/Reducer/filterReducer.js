@@ -508,8 +508,10 @@ const initialState = {
   selectedVehicleGroup: [],
   favoriteList: [],
   defaultLoading: true,
-  totalContainersCount: 0
-
+  totalContainersCount: 0,
+  pendingProcess: false,
+  inputPendingProcess: false,
+  containerPendingProcess: false,
 
 };
 
