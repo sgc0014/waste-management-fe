@@ -468,7 +468,12 @@ export function EnhancedTableToolbar(props) {
       setPendingTask(null);
       window.open(API.slice(0, -1) + status?.data?.path, '_blank');
 
-    } else {
+    } else if (status?.data?.state === 'FAILURE' || status?.data?.state === 'ERROR') {
+      setPendingTask(null)
+      toast.error('Something went wrong.')
+
+    }
+    else {
       setTimeout(() => {
         getLinkForPending();
       }, 5000);
