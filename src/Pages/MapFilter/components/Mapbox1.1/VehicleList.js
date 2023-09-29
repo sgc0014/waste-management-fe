@@ -218,9 +218,9 @@ export default function VehicleList({ newVechiles, setNewVechiles,
       <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
 
-        <FilterCalendar
+        <FilterCalendar 
           setZoom={setZoom}
-        />
+          />
       </Box>
 
 
@@ -327,7 +327,7 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
       </AccordionSummary>
 
       <AccordionDetails>
-        <Box display={'flex'} alignItems={'left'} justifyContent={'space-around'} >
+        <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} >
           <TextField
             sx={{
               maxWidth: "160px", mr: '10px',
@@ -348,7 +348,35 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
             }}
 
           />
+          <FormGroup>
+            <FormControlLabel control={<StyledCheckbox checked={filterType ? filterType === 'All' : type === 'All'} onChange={() => {
+              handleChangeType && handleChangeType('All');
+              !filterType && setType('All')
+            }} />} label={
+              <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >{translate('ALL')}</Typography>
 
+            } />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<StyledCheckbox checked={filterType ? filterType === 'Online' : type === 'Online'} onChange={() => {
+              handleChangeType && handleChangeType('Online')
+
+              !filterType && setType('Online')
+            }} />} label={
+              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >{translate('ONLINE')}</Typography>
+
+            } />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<StyledCheckbox color={'success'} checked={filterType ? filterType === 'Offline' : type === 'Offline'} onChange={() => {
+              handleChangeType && handleChangeType('Offline')
+
+              !filterType && setType('Offline')
+            }} />} label={
+              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >{translate('OFFLINE')}</Typography>
+
+            } />
+          </FormGroup>
         </Box>
         <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
 
