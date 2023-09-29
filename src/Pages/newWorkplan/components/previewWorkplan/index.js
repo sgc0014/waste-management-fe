@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { setPreviewEditStatus } from "@/Redux/Action/newWorkplanAction";
 import {
+  executeWorkplanSave,
   fetchWorkplanPerformance,
   onSelectCurrentWorkplan,
   resetWorkplan,
@@ -39,6 +40,7 @@ import logicSvg from "@/assets/images/logic.svg";
 import thresholdSvg from "@/assets/images/threshold.svg";
 import { ArrowBackIosNew, Close } from "@mui/icons-material";
 import LayoutContainer from "@/Containers/NewWorkplanLayout";
+import CustomDialog from "@/Components/CustomDialog";
 
 
 const StyledTextField = styled((props) => {
@@ -158,6 +160,10 @@ function PreviewWorkplan() {
   const [open, setOpen] = React.useState(false);
   const [enable, setEnable] = React.useState(false);
   const [expand, setExpand] = React.useState(null);
+
+  const [openExecute, setOpenExecute] = useState(false);
+  const [openWarning, setOpenWarning] = useState(false);
+
   const dispatch = useDispatch();
   const navigate = useNavigate()
   let { id } = useParams();
@@ -247,6 +253,7 @@ function PreviewWorkplan() {
     dispatch(
       setWorkplanAllFilter({
         previewMode: true,
+        editWorkplanPressed: false
       })
     );
 
@@ -268,7 +275,8 @@ function PreviewWorkplan() {
     selectedRegion,
     selectedSite,
     end_date,
-    selectWorkplanForEditLoading
+    selectWorkplanForEditLoading,
+    editWorkplanPressed
   } = useSelector((state) => state.workplanReducer);
 
   const saveWorkplanStart = () => {
@@ -335,11 +343,45 @@ function PreviewWorkplan() {
       navigate('/newWorkplan')
 
     }
+    setOpenWarning(false);
+
   }
+
+
+  const handleCloseExecuteModal = (e) => {
+    e?.stopPropagation()
+
+    setOpenExecute(false);
+  };
+
+
+  const handleConfirmExecute = () => {
+    dispatch(executeWorkplanSave(editWorkplan));
+    setOpenExecute(false);
+
+  };
+  const handleCloseWarningModal = (e) => {
+    e?.stopPropagation()
+
+    setOpenWarning(false);
+  };
+
+
+
   return (
     <div>
       <LayoutContainer>
         <>
+          <CustomDialog
+            onClose={handleCloseExecuteModal}
+            open={openExecute}
+            onConfirm={handleConfirmExecute}
+            title={"Are you sure you want to execute the workplan?"} />
+          <CustomDialog
+            onClose={handleCloseWarningModal}
+            open={openWarning}
+            onConfirm={handleClosePreview}
+            title={"Are you sure you want to go back? Any changes made will be discarded."} />
           <Box
             sx={{
               backgroundColor: "#ffffff",
@@ -367,7 +409,7 @@ function PreviewWorkplan() {
                 <IconButton
                   disableRipple
                   onClick={() => {
-                    handleClosePreview()
+                    setOpenWarning(true)
                   }}
                 >
                   <ArrowBackIosNew
@@ -456,7 +498,13 @@ function PreviewWorkplan() {
                     }}
                   >
                     <img src={calSvg} alt="calendar" />
-                    {translate("Last Execution")} : Jan 23, 2023
+                    {translate("Last Execution")} :{
+                      editWorkplan?.last_executed ?
+                        moment(editWorkplan?.last_executed).format(
+                          "LLLL"
+                        )
+                        : "-"
+                    }
                   </Typography>
                 </AccordionSummary>
                 <AccordionDetails>
@@ -1315,8 +1363,12 @@ function PreviewWorkplan() {
             >
               <Box
                 onClick={() => {
-                  handleClosePreview()
+                  if (!editWorkplanPressed) {
 
+                    setOpenWarning(true)
+                  } else {
+                    handleClosePreview()
+                  }
                 }}
               >
                 <Typography
@@ -1335,7 +1387,7 @@ function PreviewWorkplan() {
                       <ArrowBackIosNewIcon style={{ width: "12px" }} />
                     </IconButton>
                   )}
-                  {true ? translate("Cancel") : translate("Back to List")}
+                  {!editWorkplanPressed ? translate("Cancel") : translate("Back to List")}
                 </Typography>
               </Box>
               <Box
@@ -1370,12 +1422,16 @@ function PreviewWorkplan() {
                     height: "40px",
                     borderRadius: "40px",
                     padding: "8px 16px 8px 21px",
-                    backgroundColor: true ? "#F0EBFB" : "#7239EA",
+                    backgroundColor: !editWorkplan ? "#F0EBFB" : "#7239EA",
 
-                    cursor: true ? "not-allowed" : "pointer",
-                    pointerEvents: true ? "none" : "auto",
+                    cursor: !editWorkplan ? "not-allowed" : "pointer",
+                    pointerEvents: !editWorkplan ? "none" : "auto",
                     color: "white",
                   }}
+                  onClick={() => {
+                    setOpenExecute(true)
+                  }}
+
                 >
                   {" "}
                   <img src={chargerSvg} alt="charger" />
@@ -1397,7 +1453,7 @@ function PreviewWorkplan() {
                 onClose={handleClose}
               >
                 {editWorkplan
-                  ? translate("Edit Workplan")
+                  ? translate("Save Workplan")
                   : translate("Add Workplan to list")}
               </BootstrapDialogTitle>
               <DialogContent dividers>

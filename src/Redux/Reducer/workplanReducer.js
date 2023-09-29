@@ -331,7 +331,9 @@ const initialState = {
   selectWorkplanLoading: false,
   selectWorkplanForEditLoading: false,
   FromInteractivePage: false,
-  performanceLoading: false
+  performanceLoading: false,
+  editWorkplanPressed: true
+
 };
 
 const workplanReducer = (state = initialState, action) => {

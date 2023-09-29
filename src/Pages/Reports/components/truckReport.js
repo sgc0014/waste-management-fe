@@ -551,7 +551,7 @@ export function EnhancedTableToolbar(props) {
           }
 
         }
-        else if (status?.data?.state === 'FAILURE') {
+        else if (status?.data?.state === 'FAILURE' || status?.data?.state === 'ERROR') {
           setPendingTask(null)
           toast.error('Something went wrong.')
 

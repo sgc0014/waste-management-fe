@@ -623,9 +623,12 @@ export const resetWorkplan = () => {
 export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
   try {
     dispatch(saveWorkplanStart());
-    const siteState = getState().siteReducer;
-    const regionState = getState().regionReducer;
-    const zoneState = getState().zoneReducer;
+    const { Sites } = getState().siteReducer;
+    const { Region } = getState().regionReducer;
+    const { Zones } = getState().zoneReducer;
+    const { Cities } = getState().cityReducer;
+
+
     const workplanState = getState().workplanReducer;
     const authState = getState().authReducer;
 
@@ -653,23 +656,30 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       }
     };
 
-    const finalCityIds = workplanState?.cityData
-      ? workplanState?.cityData
-        .filter((el) => workplanState?.selectedCity.includes(el?.name))
-        .map((data) => data?.id)
+    const finalCityIds = Cities
+      ? Cities
+        ?.filter((el) => workplanState?.selectedCity?.includes(el?.name))
+        ?.map((el) => el?.id)
       : [];
-    const finalZoneIds = zoneState?.allZone?.results
-      ?.filter((el) => workplanState?.selectedZone?.includes(el?.name))
-      ?.map((el) => el?.id);
+    const finalZoneIds = Zones ?
+      Zones
+        ?.filter((el) => workplanState?.selectedZone?.includes(el?.name))
+        ?.map((el) => el?.id)
+      : [];
 
 
 
-    const finalSiteIds = siteState?.allSite?.results
-      ?.filter((el) => workplanState?.selectedSite?.includes(el?.name))
-      ?.map((el) => el?.id);
-    const finalRegionIds = regionState?.allRegion?.results
-      ?.filter((el) => workplanState?.selectedRegion?.includes(el?.name))
-      ?.map((el) => el?.id);
+    const finalSiteIds = Sites ?
+      Sites
+        ?.filter((el) => workplanState?.selectedSite?.includes(el?.name))
+        ?.map((el) => el?.id)
+      : [];
+    const finalRegionIds = Region
+      ?
+      Region
+        ?.filter((el) => workplanState?.selectedRegion?.includes(el?.name))
+        ?.map((el) => el?.id)
+      : []
 
 
 
@@ -721,8 +731,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           day_week_month: workplanState?.repeat,
           month_type_date:
             null,
-          customer: authState?.AuthData?.userDetails?.customer_id,
-          contract: authState?.AuthData?.userDetails?.contract_id,
+          customer: workplanState?.editWorkplan?.customer?.id ?? null,
+          contract: workplanState?.editWorkplan?.contract?.id ?? null,
           zones: finalZoneIds,
           // work_plan_threshold: workplanState?.selectedThresholdList,
 
@@ -734,6 +744,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           working_hour: workplanState?.target?.workingHours[1],
         }
       );
+      dispatch(setWorkplanAllFilter({
+        editWorkplanPressed: true
+      }))
       workplanState?.editWorkplan === null && dispatch(resetWorkplan());
       let workplanDetail = null
       try {
@@ -1141,32 +1154,44 @@ export const onSelectCurrentWorkplan =
 
           let allContainers = []
 
+          try {
+            const { data } = await axios3.get(`workplan/workplan_status/${workplan?.id}`);
+            if (data?.data && data?.data?.containers && !!data?.data?.containers.length) {
+              const finalContainer = !!data?.data?.containers.length ?
+                data?.data?.containers.map(el => el?.imei)
+                  .reduce((f, s) => `${f}','${s}`)
+                : [];
+              const [containerSensorResponse] = await Promise.all([
+                axios.post(`/api/container/latest_container_details`, {
+                  imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+                }),
+              ]);
+              allContainers = containerSensorResponse?.data
+            }
+            const finalWorkplan = latestWorkplanDetail ? latestWorkplanDetail : {
+              ...workplan,
+            }
+            dispatch(
+              setWorkplanAllFilter({
+                selectedWorkplan: latestWorkplanDetail,
+                selectedWorkplanCountainers: allContainers,
+                selectWorkplanLoading: false,
+                searchWorkplanList: searchWorkplanList ? searchWorkplanList.map(el => el?.id === latestWorkplanDetail?.id ? latestWorkplanDetail : el) : []
 
-          const { data } = await axios3.get(`workplan/workplan_status/${workplan?.id}`);
-          if (data?.data && data?.data?.containers && !!data?.data?.containers.length) {
-            const finalContainer = !!data?.data?.containers.length ?
-              data?.data?.containers.map(el => el?.imei)
-                .reduce((f, s) => `${f}','${s}`)
-              : [];
-            const [containerSensorResponse] = await Promise.all([
-              axios.post(`/api/container/latest_container_details`, {
-                imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-              }),
-            ]);
-            allContainers = containerSensorResponse?.data
-          }
-          const finalWorkplan = latestWorkplanDetail ? latestWorkplanDetail : {
-            ...workplan,
-          }
-          dispatch(
-            setWorkplanAllFilter({
-              selectedWorkplan: finalWorkplan,
-              selectedWorkplanCountainers: allContainers,
-              selectWorkplanLoading: false,
-              searchWorkplanList: searchWorkplanList ? searchWorkplanList.map(el => el?.id === finalWorkplan?.id ? finalWorkplan : el) : []
+              })
+            );
+          } catch (error) {
+            dispatch(
+              setWorkplanAllFilter({
+                selectedWorkplan: latestWorkplanDetail,
+                selectedWorkplanCountainers: allContainers,
+                selectWorkplanLoading: false,
+                searchWorkplanList: searchWorkplanList ? searchWorkplanList.map(el => el?.id === latestWorkplanDetail?.id ? latestWorkplanDetail : el) : []
 
-            })
-          );
+              })
+            );
+          }
+
         } else {
           dispatch(
             setWorkplanAllFilter({
@@ -1223,6 +1248,8 @@ export const onSelectCurrentWorkplan =
               //     ? latestWorkplanDetail.location.map((el) => el?.name)
               //     : []) ?? [],
               target: {
+                stateActiveTasks: ["collectedContainerNumber"],
+
                 collectedContainerNumber: [
                   0,
                   latestWorkplanDetail.collection_container_number ?? 80,
