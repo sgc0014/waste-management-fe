@@ -306,10 +306,8 @@ const mapReducer = (state = initialState, action) => {
         containerLoading: false,
         container: {
           containerlist: action.payload.data?.map((elem) => {
-            const selected = action.payload?.containerSensorData.find(
-              (el) => el?.CONTAINER_ID === elem?.container_id
-            );
-            return { ...elem, ...selected };
+
+            return { ...elem };
           }),
           total: action.payload.count,
         },
@@ -369,7 +367,7 @@ const mapReducer = (state = initialState, action) => {
         truckWeight: {
           truckWeightList: action.payload.data
             ? action.payload.data &&
-              action.payload.data.map((el) => ({ ...el, id: randomId() }))
+            action.payload.data.map((el) => ({ ...el, id: randomId() }))
             : [],
           total: action.payload.total,
         },
@@ -391,7 +389,7 @@ const mapReducer = (state = initialState, action) => {
         truckWeightLoading: false,
         selectedTruckWeightDetail: action.payload.data
           ? action.payload.data &&
-            action.payload.data.map((el) => ({ ...el, id: randomId() }))
+          action.payload.data.map((el) => ({ ...el, id: randomId() }))
           : [],
       };
 
