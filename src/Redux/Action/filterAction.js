@@ -204,9 +204,9 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           page: 1,
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
-          city_list: queryParams?.group_by?.includes('city') ? cityData?.LABEL : queryParams.city_list,
-          site: queryParams?.group_by?.includes('site') ? cityData?.LABEL : queryParams.site,
-          region: queryParams?.group_by?.includes('region') ? cityData?.LABEL : queryParams.region,
+          city_list: queryParams?.group_by?.includes('city') ? "'" + cityData?.LABEL + "'" : queryParams.city_list,
+          site: queryParams?.group_by?.includes('site') ? "'" + cityData?.LABEL + "'" : queryParams.site,
+          region: queryParams?.group_by?.includes('region') ? "'" + cityData?.LABEL + "'" : queryParams.region,
         }
       });
 
