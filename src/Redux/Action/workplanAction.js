@@ -734,6 +734,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           working_hour: workplanState?.target?.workingHours[1],
         }
       );
+      dispatch(setWorkplanAllFilter({
+        editWorkplanPressed: true
+      }))
       workplanState?.editWorkplan === null && dispatch(resetWorkplan());
       let workplanDetail = null
       try {
