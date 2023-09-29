@@ -124,7 +124,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
         page: 1,
         offset: 9999999,
         cid: authState?.AuthData?.user_id ?? undefined,
-        city_list: cityData?.CITY,
+        city_list: "'" + cityData?.CITY + "'",
       },
     });
 
