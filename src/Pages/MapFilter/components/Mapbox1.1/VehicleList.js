@@ -218,15 +218,15 @@ export default function VehicleList({ newVechiles, setNewVechiles,
       <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
 
-        <FilterCalendar 
+        <FilterCalendar
           setZoom={setZoom}
-          />
+        />
       </Box>
 
 
       <VehicleCollapse handleChangeType={handleChangeVehicleType} listType={'vehicle'} name={'Vehicle List'} data={newVechiles} onShowAll={handleShowAllList} onHideAll={handleHideAllList} expandedValue={'panel1'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHideList} selectedVechile={selectedVechile} Icon={<DirectionsCar />} />
 
-      <VehicleCollapse listType={'lift'} handleChangeType={handleChangeVehicleType} name={'Vehicle Lift'} data={vechilesList} onShowAll={handleShowAll} onHideAll={handleHideAll} expandedValue={'panel2'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHide} selectedVechile={selectedVechile} Icon={<LocationOn />} />
+      <VehicleCollapse noFilter={true} listType={'lift'} handleChangeType={handleChangeVehicleType} name={'Vehicle Lift'} data={vechilesList} onShowAll={handleShowAll} onHideAll={handleHideAll} expandedValue={'panel2'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHide} selectedVechile={selectedVechile} Icon={<LocationOn />} />
 
       <VehicleCollapse filterType={searchType} listType={'container'} handleChangeType={handleChangeContainerType} name={'Containers Lift'} data={containersList} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
         (show, name) => handleShowHide(show, name, 'container')}
@@ -240,7 +240,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   );
 }
 
-export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expanded, expandedValue, handleChange, data, onShowAll, onHideAll, selectedVechile, handleShowHide, Icon, handleChangeType }) => {
+export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expanded, expandedValue, handleChange, data, onShowAll, onHideAll, selectedVechile, handleShowHide, Icon, handleChangeType, noFilter = false }) => {
   const dispatch = useDispatch()
   const [showAll, setShowAll] = React.useState(true);
   const [hideAll, setHideAll] = React.useState(false);
@@ -327,7 +327,7 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
       </AccordionSummary>
 
       <AccordionDetails>
-        <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} >
+        <Box display={'flex'} alignItems={!noFilter ? 'center' : 'left'} justifyContent={'flex-start'} >
           <TextField
             sx={{
               maxWidth: "160px", mr: '10px',
@@ -348,7 +348,7 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
             }}
 
           />
-          <FormGroup>
+          {!noFilter && <FormGroup>
             <FormControlLabel control={<StyledCheckbox checked={filterType ? filterType === 'All' : type === 'All'} onChange={() => {
               handleChangeType && handleChangeType('All');
               !filterType && setType('All')
@@ -356,8 +356,8 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
               <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >{translate('ALL')}</Typography>
 
             } />
-          </FormGroup>
-          <FormGroup>
+          </FormGroup>}
+          {!noFilter && <FormGroup>
             <FormControlLabel control={<StyledCheckbox checked={filterType ? filterType === 'Online' : type === 'Online'} onChange={() => {
               handleChangeType && handleChangeType('Online')
 
@@ -366,8 +366,8 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
               <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >{translate('ONLINE')}</Typography>
 
             } />
-          </FormGroup>
-          <FormGroup>
+          </FormGroup>}
+          {!noFilter && <FormGroup>
             <FormControlLabel control={<StyledCheckbox color={'success'} checked={filterType ? filterType === 'Offline' : type === 'Offline'} onChange={() => {
               handleChangeType && handleChangeType('Offline')
 
@@ -376,7 +376,7 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
               <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >{translate('OFFLINE')}</Typography>
 
             } />
-          </FormGroup>
+          </FormGroup>}
         </Box>
         <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
 
