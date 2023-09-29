@@ -623,9 +623,12 @@ export const resetWorkplan = () => {
 export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
   try {
     dispatch(saveWorkplanStart());
-    const siteState = getState().siteReducer;
-    const regionState = getState().regionReducer;
-    const zoneState = getState().zoneReducer;
+    const { Sites } = getState().siteReducer;
+    const { Region } = getState().regionReducer;
+    const { Zones } = getState().zoneReducer;
+    const { Cities } = getState().cityReducer;
+
+
     const workplanState = getState().workplanReducer;
     const authState = getState().authReducer;
 
@@ -653,23 +656,30 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       }
     };
 
-    const finalCityIds = workplanState?.cityData
-      ? workplanState?.cityData
-        .filter((el) => workplanState?.selectedCity.includes(el?.name))
-        .map((data) => data?.id)
+    const finalCityIds = Cities
+      ? Cities
+        ?.filter((el) => workplanState?.selectedCity?.includes(el?.name))
+        ?.map((el) => el?.id)
       : [];
-    const finalZoneIds = zoneState?.allZone?.results
-      ?.filter((el) => workplanState?.selectedZone?.includes(el?.name))
-      ?.map((el) => el?.id);
+    const finalZoneIds = Zones ?
+      Zones
+        ?.filter((el) => workplanState?.selectedZone?.includes(el?.name))
+        ?.map((el) => el?.id)
+      : [];
 
 
 
-    const finalSiteIds = siteState?.allSite?.results
-      ?.filter((el) => workplanState?.selectedSite?.includes(el?.name))
-      ?.map((el) => el?.id);
-    const finalRegionIds = regionState?.allRegion?.results
-      ?.filter((el) => workplanState?.selectedRegion?.includes(el?.name))
-      ?.map((el) => el?.id);
+    const finalSiteIds = Sites ?
+      Sites
+        ?.filter((el) => workplanState?.selectedSite?.includes(el?.name))
+        ?.map((el) => el?.id)
+      : [];
+    const finalRegionIds = Region
+      ?
+      Region
+        ?.filter((el) => workplanState?.selectedRegion?.includes(el?.name))
+        ?.map((el) => el?.id)
+      : []
 
 
 
