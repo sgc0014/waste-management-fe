@@ -731,8 +731,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           day_week_month: workplanState?.repeat,
           month_type_date:
             null,
-          customer: authState?.AuthData?.userDetails?.customer_id,
-          contract: authState?.AuthData?.userDetails?.contract_id,
+          customer: workplanState?.editWorkplan?.customer?.id ?? null,
+          contract: workplanState?.editWorkplan?.contract?.id ?? null,
           zones: finalZoneIds,
           // work_plan_threshold: workplanState?.selectedThresholdList,
 
