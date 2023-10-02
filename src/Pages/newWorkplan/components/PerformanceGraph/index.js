@@ -299,6 +299,19 @@ export const PerformanceGraph = () => {
 
     return null;
   };
+  const CustomOtherTooltip = ({ active, payload, label }) => {
+    console.log('payload', payload, label)
+    if (active && payload && payload.length) {
+      return (
+        <Box textAlign={'left'}>
+          <Typography fontSize={'small'} className="label">{`Label : ${payload[0].payload?.LABEL}`}</Typography>
+          <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[0].payload?.VALUE}`}</Typography>
+        </Box>
+      );
+    }
+
+    return null;
+  };
 
   return (
     <Grid container spacing={4}>
@@ -1085,33 +1098,9 @@ export const PerformanceGraph = () => {
                   width={730}
                   height={250}
                   data={
-                    performanceData ? [
-                      {
-                        "LABEL": "מקום 2 ימים ראשון, שלישי וחמישי_deited",
-                        "WORK_PLAN_INSTANCE": 338,
-                        "VALUE": 316
-                      },
-                      {
-                        "LABEL": "מקום 2 ימים ראשון, שלישי וחמישי_deited",
-                        "WORK_PLAN_INSTANCE": 336,
-                        "VALUE": 495
-                      },
-                      {
-                        "LABEL": "מקום 2 ימים ראשון, שלישי וחמישי_deited",
-                        "WORK_PLAN_INSTANCE": 339,
-                        "VALUE": 304
-                      },
-                      {
-                        "LABEL": "מקום 2 ימים ראשון, שלישי וחמישי_deited",
-                        "WORK_PLAN_INSTANCE": 337,
-                        "VALUE": 718
-                      },
-                      {
-                        "LABEL": "מקום 2 ימים ראשון, שלישי וחמישי_deited",
-                        "WORK_PLAN_INSTANCE": 340,
-                        "VALUE": 632858
-                      }
-                    ] : []
+                    performanceData ?
+                      performanceData
+                      : []
                   }
                   margin={{ top: 35, right: 30, left: -10, bottom: 0 }}
                   style={{ paddingTop: "5px", borderRadius: "5px" }}
@@ -1164,7 +1153,9 @@ export const PerformanceGraph = () => {
                   width={730}
                   height={250}
                   data={
-                    performanceData ? performanceData : []
+                    performanceData ?
+
+                      performanceData : []
                   }
                   margin={{ top: 35, right: 30, left: -10, bottom: 0 }}
                   style={{ paddingTop: "5px", borderRadius: "5px" }}
@@ -1196,7 +1187,7 @@ export const PerformanceGraph = () => {
                     tick={{ fontSize: 10 }}
                   />
                   <CartesianGrid strokeDasharray="3 3" />
-                  <Tooltip />
+                  <Tooltip content={<CustomOtherTooltip />} />
                   <Area
                     type="monotone"
                     dataKey="VALUE"
