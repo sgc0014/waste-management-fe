@@ -1625,29 +1625,56 @@ export const fetchWorkplanPerformance = (workplan) => async (dispatch, getState)
     const finalZones = !!selectedZones.length
       ? selectedZones.reduce((f, s) => `${f}','${s}`)
       : undefined;
+    if (finalWorkplan) {
 
-    try {
-      const { data } = await axios.get(
-        `/api/work_plan/graph/get_work_plan_performance`,
-        {
-          params: {
-            work_plan_ids: finalWorkplan
-              ? "'" + finalWorkplan + "'"
-              : undefined,
-
-
-            group_by: performanceGroupBy,
-            container_collection: performanceContainerCollection,
-            occurence_from: selectedDate?.dateFrom,
-            occurence_to: selectedDate?.dateTo,
+    } try {
+      if (performanceGroupBy === 'daily') {
+        const { data } = await axios.get(
+          `/api/work_plan/graph/get_work_plan_performance_daily`,
+          {
+            params: {
+              work_plan_ids: finalWorkplan
+                ? "'" + finalWorkplan + "'"
+                : undefined,
 
 
+              group_by: performanceGroupBy,
+              container_collection: performanceContainerCollection,
+              occurence_from: selectedDate?.dateFrom,
+              occurence_to: selectedDate?.dateTo,
 
 
-          },
-        }
-      );
-      dispatch(fetchWorkplanPerformanceSuccess(data));
+
+
+            },
+          }
+        );
+        dispatch(fetchWorkplanPerformanceSuccess(data));
+
+      } else {
+        const { data } = await axios.get(
+          `/api/work_plan/graph/get_work_plan_performance`,
+          {
+            params: {
+              work_plan_ids: finalWorkplan
+                ? "'" + finalWorkplan + "'"
+                : undefined,
+
+
+              group_by: performanceGroupBy,
+              container_collection: performanceContainerCollection,
+              occurence_from: selectedDate?.dateFrom,
+              occurence_to: selectedDate?.dateTo,
+
+
+
+
+            },
+          }
+        );
+        dispatch(fetchWorkplanPerformanceSuccess(data));
+      }
+
     } catch (error) {
       dispatch(fetchWorkplanPerformanceFail(error));
     }
@@ -1693,6 +1720,7 @@ export const fetchWorkplanPerformance = (workplan) => async (dispatch, getState)
     } catch (error) {
       dispatch(fetchWorkplanPerformanceFail(error));
     }
+
   } catch (error) {
     dispatch(fetchWorkplanPerformanceFail(error));
   }

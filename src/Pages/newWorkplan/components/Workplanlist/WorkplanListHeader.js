@@ -13,7 +13,7 @@ import {
 } from "@mui/material";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import moment from "moment";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   fetchWorkplan,
@@ -35,6 +35,11 @@ import Select from "@mui/material/Select";
 import { debounce } from "lodash";
 import FilterCalendar from "./FilterCalendar";
 import { CheckIsItAccessible } from "@/Helper";
+import { getAllSitesWithLimitedData } from "@/Redux/Action/siteAction";
+import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction";
+import { getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction";
+import { getAllZonesWithLimitedData } from "@/Redux/Action/zoneAction";
+import { getAllCustomers } from "@/Redux/Action/userAction";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -100,14 +105,26 @@ function WorkpanListHeader({
     searchPeriod,
   } = useSelector((state) => state.workplanReducer);
 
-  const { AllCustomer } = useSelector((state) => state.userReducer);
+  const { allCustomer } = useSelector((state) => state.userReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
 
 
+  useEffect(() => {
+    if (filterOpen) {
 
+      dispatch(getAllSitesWithLimitedData());
+      dispatch(getAllRegionWithLimitedData());
+      dispatch(getAllCitiesWithLimitedData());
+      dispatch(getAllZonesWithLimitedData());
+      dispatch(getAllCustomers())
+
+    }
+
+
+  }, [filterOpen]);
 
   const [period, setPeriod] = React.useState("Today");
   const [isOpen, setIsOpen] = useState(false);
@@ -335,7 +352,7 @@ function WorkpanListHeader({
                 {CheckIsItAccessible("assignCustomer", "customer") && (
 
                   <CustomMultiSelect
-                    options={AllCustomer?.results}
+                    options={allCustomer?.results}
                     displayValue="customer_name"
                     placeholder={translate("Customer")}
                     selectedValues={searchCustomer}
