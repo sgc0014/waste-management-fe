@@ -1226,7 +1226,7 @@ export const onSelectCurrentWorkplan =
                 created_by: el?.created_by,
                 since_last_pickup_repeat_type: el?.since_last_pickup_repeat_type,
                 since_last_pickup_repeat: el?.since_last_pickup_repeat,
-                rules: waste_categories,
+                rules: waste_categories.filter(waste => waste?.thresholds.map(d => d?.id).includes(el?.id) ?? false) ?? [],
               })),
 
               selectedZone:
