@@ -44,6 +44,7 @@ import { getAllZonesWithLimitedData } from "@/Redux/Action/zoneAction";
 import { getAllCustomers } from "@/Redux/Action/userAction";
 import { getAllVehicleLimited } from "@/Redux/Action/fleetAction";
 import { getAllDrivers, getLimitedDriver } from "@/Redux/Action/driverAction";
+import { toast } from "react-toastify";
 
 const StyledSwitch = styled(Switch)(({ checked, theme }) => ({
   "&  .MuiSwitch-thumb": {
@@ -133,7 +134,22 @@ export const PerformanceGraph = () => {
     dispatch(fetchWorkplanPerformance());
   };
 
+  const handleShow = () => {
+    if (!performanceLoading) {
+      if (!!searchWorkplanList.length || selectedWorkplan) {
+
+        dispatch(fetchWorkplanPerformance());
+        handleWhereClose()
+      } else {
+        toast.error("No workplan to show results for")
+      }
+
+    }
+  }
+
   const {
+    selectedWorkplan,
+    searchWorkplanList,
     performanceGroupBy,
     performanceData,
     performanceContainerCollection,
@@ -589,11 +605,8 @@ export const PerformanceGraph = () => {
 
                 <FillButton
                   onClick={() => {
-                    if (!performanceLoading) {
+                    handleShow()
 
-                      dispatch(fetchWorkplanPerformance());
-                      handleWhereClose()
-                    }
                   }}
                 >
                   {performanceLoading ? translate("loading") : translate("Show")}
@@ -846,12 +859,7 @@ export const PerformanceGraph = () => {
                 }
                 <FillButton
                   onClick={() => {
-                    if (!performanceLoading) {
-
-                      dispatch(fetchWorkplanPerformance());
-                      handlePieClose()
-
-                    }
+                    handleShow()
                   }}
 
                 >
@@ -1094,6 +1102,15 @@ export const PerformanceGraph = () => {
               marginY: 2,
             }}
           >
+            <StyledTypo
+              onClick={() => {
+                handleSetGroupBy("daily");
+              }}
+              active={performanceGroupBy === "daily"}
+              checked={checked}
+            >
+              {translate("Daily")}{" "}
+            </StyledTypo>
             <StyledTypo
               onClick={() => {
                 handleSetGroupBy("week");
