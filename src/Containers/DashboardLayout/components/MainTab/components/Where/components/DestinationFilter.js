@@ -280,28 +280,7 @@ function DestinationFilter({
               </Button>
             </Box>
           </Box>
-          <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
-            <VehicleSection
-              selectedVechile={selectedLocation}
-              vechiles={locations}
-              searchVechile={searchVechile}
-              setSelectedVechile={setSelectedLocation}
-              handleSelectAll={handleSelectAll}
-              setSearchVechile={setSearchVechile}
-            />
-            <Box pt={"26px"} textAlign={"end"}>
-              <Button
-                onClick={() => {
-                  setFavoriteMode(!favoriteMode);
-                }}
-                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
-              >
-                <Typography5 sx={{ color: "#717171" }}>
-                  {translate("Favorite_list")}
-                </Typography5>
-              </Button>
-            </Box>
-          </Box>
+
         </Fragment>
       ) : (
         <Fragment>
