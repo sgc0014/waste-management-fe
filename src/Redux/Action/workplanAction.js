@@ -1226,7 +1226,7 @@ export const onSelectCurrentWorkplan =
                 created_by: el?.created_by,
                 since_last_pickup_repeat_type: el?.since_last_pickup_repeat_type,
                 since_last_pickup_repeat: el?.since_last_pickup_repeat,
-                rules: waste_categories,
+                rules: waste_categories.filter(waste => waste?.thresholds.map(d => d?.id).includes(el?.id) ?? false) ?? [],
               })),
 
               selectedZone:
@@ -1640,8 +1640,7 @@ export const fetchWorkplanPerformance = (workplan) => async (dispatch, getState)
 
               group_by: performanceGroupBy,
               container_collection: performanceContainerCollection,
-              occurence_from: selectedDate?.dateFrom,
-              occurence_to: selectedDate?.dateTo,
+
 
 
 

@@ -15,6 +15,8 @@ import {
   Pie,
   Cell,
   Label,
+  ScatterChart,
+  Scatter,
 } from "recharts";
 import Switch from "@mui/material/Switch";
 import { Popover, IconButton } from "@mui/material";
@@ -269,6 +271,47 @@ export const PerformanceGraph = () => {
 
 
   }, [selectedType]);
+
+  const getDriverList = () => {
+    if (selectedWorkplan) {
+      return selectedWorkplan?.assigned_drivers ?? []
+    }
+    return Drivers ?? []
+  }
+  const getVehicleList = () => {
+    if (selectedWorkplan) {
+      return selectedWorkplan?.assigned_vehicles ?? []
+    }
+    return Vehicles ?? []
+  }
+
+  const CustomTooltip = ({ active, payload, label }) => {
+    console.log('payload', payload, label)
+    if (active && payload && payload.length) {
+      return (
+        <Box textAlign={'left'}>
+          <Typography fontSize={'small'} className="label">{`Workplan : ${payload[0].value}`}</Typography>
+          <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[1].value}`}</Typography>
+          <Typography fontSize={'small'} className="label">{`WP Instance : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
+        </Box>
+      );
+    }
+
+    return null;
+  };
+  const CustomOtherTooltip = ({ active, payload, label }) => {
+    console.log('payload', payload, label)
+    if (active && payload && payload.length) {
+      return (
+        <Box textAlign={'left'}>
+          <Typography fontSize={'small'} className="label">{`Label : ${payload[0].payload?.LABEL}`}</Typography>
+          <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[0].payload?.VALUE}`}</Typography>
+        </Box>
+      );
+    }
+
+    return null;
+  };
 
   return (
     <Grid container spacing={4}>
@@ -675,7 +718,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Vehicle")} ({vechiles?.length ?? 0})
+                    {translate("Vehicle")} ({getVehicleList()?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("driver")}
@@ -684,7 +727,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Drivers")} ({Drivers?.length ?? 0})
+                    {translate("Drivers")} ({getDriverList()?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("customer")}
@@ -709,8 +752,8 @@ export const PerformanceGraph = () => {
                       overflow: "auto",
                     }}
                   >
-                    {Vehicles &&
-                      Vehicles.map((driver) => (
+                    {getVehicleList() &&
+                      getVehicleList().map((driver) => (
                         <FormControlLabel
                           control={
                             <Checkbox
@@ -761,8 +804,8 @@ export const PerformanceGraph = () => {
                       overflow: "auto",
                     }}
                   >
-                    {Drivers &&
-                      Drivers.map((driver) => (
+                    {getDriverList() &&
+                      getDriverList().map((driver) => (
                         <FormControlLabel
                           control={
                             <Checkbox
@@ -1025,6 +1068,7 @@ export const PerformanceGraph = () => {
               </Box>
             </Popover> */}
           </Box>{" "}
+
           <Box
             sx={{
               display: "flex",
@@ -1040,58 +1084,120 @@ export const PerformanceGraph = () => {
               </span>
             </Typography>
           </Box>
-          <Box style={{
-            width: "100%", height: "270px",
-            padding: " 10px  25px 0 25px",
+          <Box
+            key={performanceGroupBy}
+            style={{
+              width: "100%", height: "270px",
+              padding: " 10px  25px 0 25px",
 
-          }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart
-                width={730}
-                height={250}
-                data={
-                  performanceData ? performanceData : []
-                }
-                margin={{ top: 35, right: 30, left: -10, bottom: 0 }}
-                style={{ paddingTop: "5px", borderRadius: "5px" }}
-              >
-                <defs>
-                  <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">
-                    <stop
-                      offset="5%"
-                      stopColor={checked ? "#19AEFF" : "#f86181"}
-                      stopOpacity={0.8}
-                    />
-                    <stop
-                      offset="95%"
-                      stopColor={checked ? "#19AEFF" : "#f86181"}
-                      stopOpacity={0}
-                    />
-                  </linearGradient>
-                </defs>
-                <XAxis dataKey="LABEL" tick={{ fontSize: 10 }} />
-                <YAxis
-                  label={{
-                    value: performanceContainerCollection ? 'Collected' : "Duration(Hours)",
-                    position: "top",
-                    offset: 13,
-                    style: {
-                      transform: "translate(45px, -7px)",
-                    },
-                  }}
-                  tick={{ fontSize: 10 }}
-                />
-                <CartesianGrid strokeDasharray="3 3" />
-                <Tooltip />
-                <Area
-                  type="monotone"
-                  dataKey="VALUE"
-                  stroke={checked ? "#19AEFF" : "#f86181"}
-                  fillOpacity={1}
-                  fill="url(#colorUv)"
-                />
-              </AreaChart>
-            </ResponsiveContainer>
+            }}>
+            {performanceGroupBy === "daily" ?
+
+              <ResponsiveContainer width="100%" height="100%">
+                <ScatterChart
+                  width={730}
+                  height={250}
+                  data={
+                    performanceData ?
+                      performanceData
+                      : []
+                  }
+                  margin={{ top: 35, right: 30, left: -10, bottom: 0 }}
+                  style={{ paddingTop: "5px", borderRadius: "5px" }}
+                >
+                  <defs>
+                    <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">
+                      <stop
+                        offset="5%"
+                        stopColor={checked ? "#19AEFF" : "#f86181"}
+                        stopOpacity={0.8}
+                      />
+                      <stop
+                        offset="95%"
+                        stopColor={checked ? "#19AEFF" : "#f86181"}
+                        stopOpacity={0}
+                      />
+                    </linearGradient>
+                  </defs>
+                  <XAxis
+                    allowDuplicatedCategory={false}
+                    dataKey="LABEL" tick={{ fontSize: 10 }} />
+                  <YAxis
+                    name={'Value'}
+                    dataKey="VALUE"
+                    label={{
+                      value: performanceContainerCollection ? 'Collected' : "Duration(Hours)",
+                      position: "top",
+                      offset: 13,
+                      style: {
+                        transform: "translate(45px, -7px)",
+                      },
+
+                    }}
+                    tick={{ fontSize: 10 }}
+                  />
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <Tooltip content={<CustomTooltip />} />
+                  <Scatter
+                    type="monotone"
+                    dataKey="VALUE"
+                    stroke={checked ? "#19AEFF" : "#f86181"}
+                    fillOpacity={1}
+                    fill="url(#colorUv)"
+                  />
+                </ScatterChart>
+              </ResponsiveContainer>
+              :
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart
+                  width={730}
+                  height={250}
+                  data={
+                    performanceData ?
+
+                      performanceData : []
+                  }
+                  margin={{ top: 35, right: 30, left: -10, bottom: 0 }}
+                  style={{ paddingTop: "5px", borderRadius: "5px" }}
+                >
+                  <defs>
+                    <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">
+                      <stop
+                        offset="5%"
+                        stopColor={checked ? "#19AEFF" : "#f86181"}
+                        stopOpacity={0.8}
+                      />
+                      <stop
+                        offset="95%"
+                        stopColor={checked ? "#19AEFF" : "#f86181"}
+                        stopOpacity={0}
+                      />
+                    </linearGradient>
+                  </defs>
+                  <XAxis dataKey="LABEL" tick={{ fontSize: 10 }} />
+                  <YAxis
+                    label={{
+                      value: performanceContainerCollection ? 'Collected' : "Duration(Hours)",
+                      position: "top",
+                      offset: 13,
+                      style: {
+                        transform: "translate(45px, -7px)",
+                      },
+                    }}
+                    tick={{ fontSize: 10 }}
+                  />
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <Tooltip content={<CustomOtherTooltip />} />
+                  <Area
+                    type="monotone"
+                    dataKey="VALUE"
+                    stroke={checked ? "#19AEFF" : "#f86181"}
+                    fillOpacity={1}
+                    fill="url(#colorUv)"
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            }
           </Box>
           <Box
             sx={{
