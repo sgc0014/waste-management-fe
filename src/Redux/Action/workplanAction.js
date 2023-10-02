@@ -1640,8 +1640,7 @@ export const fetchWorkplanPerformance = (workplan) => async (dispatch, getState)
 
               group_by: performanceGroupBy,
               container_collection: performanceContainerCollection,
-              occurence_from: selectedDate?.dateFrom,
-              occurence_to: selectedDate?.dateTo,
+
 
 
 
