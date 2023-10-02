@@ -289,11 +289,11 @@ export const PerformanceGraph = () => {
     console.log('payload', payload, label)
     if (active && payload && payload.length) {
       return (
-        <div className="custom-tooltip">
-          <p className="label">{`Workplan : ${payload[0].value}`}</p>
-          <p className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[1].value}`}</p>
-          <p className="label">{`WP Instance : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</p>
-        </div>
+        <Box textAlign={'left'}>
+          <Typography fontSize={'small'} className="label">{`Workplan : ${payload[0].value}`}</Typography>
+          <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[1].value}`}</Typography>
+          <Typography fontSize={'small'} className="label">{`WP Instance : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
+        </Box>
       );
     }
 
