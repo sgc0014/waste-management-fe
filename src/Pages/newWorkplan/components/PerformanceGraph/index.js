@@ -289,11 +289,11 @@ export const PerformanceGraph = () => {
     console.log('payload', payload, label)
     if (active && payload && payload.length) {
       return (
-        <div className="custom-tooltip">
-          <p className="label">{`Workplan : ${payload[0].value}`}</p>
-          <p className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[1].value}`}</p>
-          <p className="label">{`WP Instance : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</p>
-        </div>
+        <Box textAlign={'left'}>
+          <Typography fontSize={'small'} className="label">{`Workplan : ${payload[0].value}`}</Typography>
+          <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[1].value}`}</Typography>
+          <Typography fontSize={'small'} className="label">{`WP Instance : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
+        </Box>
       );
     }
 
@@ -1085,7 +1085,33 @@ export const PerformanceGraph = () => {
                   width={730}
                   height={250}
                   data={
-                    performanceData ? performanceData : []
+                    performanceData ? [
+                      {
+                        "LABEL": "מקום 2 ימים ראשון, שלישי וחמישי_deited",
+                        "WORK_PLAN_INSTANCE": 338,
+                        "VALUE": 316
+                      },
+                      {
+                        "LABEL": "מקום 2 ימים ראשון, שלישי וחמישי_deited",
+                        "WORK_PLAN_INSTANCE": 336,
+                        "VALUE": 495
+                      },
+                      {
+                        "LABEL": "מקום 2 ימים ראשון, שלישי וחמישי_deited",
+                        "WORK_PLAN_INSTANCE": 339,
+                        "VALUE": 304
+                      },
+                      {
+                        "LABEL": "מקום 2 ימים ראשון, שלישי וחמישי_deited",
+                        "WORK_PLAN_INSTANCE": 337,
+                        "VALUE": 718
+                      },
+                      {
+                        "LABEL": "מקום 2 ימים ראשון, שלישי וחמישי_deited",
+                        "WORK_PLAN_INSTANCE": 340,
+                        "VALUE": 632858
+                      }
+                    ] : []
                   }
                   margin={{ top: 35, right: 30, left: -10, bottom: 0 }}
                   style={{ paddingTop: "5px", borderRadius: "5px" }}
