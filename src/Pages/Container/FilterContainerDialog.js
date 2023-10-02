@@ -33,6 +33,7 @@ export const FilterContainerDialog = ({
   } = useSelector((state) => state.containerReducer);
 
   const { Region } = useSelector((state) => state.regionReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
 
@@ -115,10 +116,7 @@ export const FilterContainerDialog = ({
             <Col lg={12}>
               <Form.Label>{translate("Site")}</Form.Label>
               <CustomMultiSelect
-                options={allContainerSiteIds?.map((el) => ({
-                  id: el?.id,
-                  name: el?.name,
-                }))}
+                options={Sites}
                 displayValue="name"
                 selectedValues={selectedSiteId}
                 onSelect={(data) => setSelectedSiteId(data)}
