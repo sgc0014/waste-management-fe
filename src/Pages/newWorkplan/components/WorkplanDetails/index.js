@@ -169,7 +169,7 @@ function WorkplanDetails() {
     }
   };
 
-  const { selectedWorkplan, selectedWorkplanCountainers, workplanType } = useSelector((state) => state.workplanReducer);
+  const { selectedWorkplan, selectedWorkplanCountainers, workplanType, searchWorkplanList } = useSelector((state) => state.workplanReducer);
 
   const StyledImg = (url) => {
     return <img src={url} alt="alt text" style={localStorage.getItem('language') === 'he' ? { marginLeft: "7px" } : { marginRight: "7px" }} />;
@@ -240,57 +240,69 @@ function WorkplanDetails() {
 
 
   const generateDoc = async (email) => {
-
     handleExportClose()
-    const link = document.createElement('a');
-    link.target = '_blank';
-    link.download = 'report_' + new Date().getTime();
+
+    if (selectedWorkplan) {
+
+      const link = document.createElement('a');
+      link.target = '_blank';
+      link.download = 'report_' + new Date().getTime();
 
 
-    await axios1
-      .post(
-        `/api/work_plan/export_work_plan/${selectedWorkplan?.id}`,
-        {
-          isHebrew: localStorage.getItem('language') === 'he' ? true : false,
-          email: email,
-          file_format: 'xls',
-          total_containers: selectedWorkplanCountainers.length
-        },
-        { responseType: 'json' }
-      )
-      .then((res) => {
-        setPendingTask(res.data)
+      await axios1
+        .post(
+          `/api/work_plan/export_work_plan/${selectedWorkplan?.id}`,
+          {
+            isHebrew: localStorage.getItem('language') === 'he' ? true : false,
+            email: email,
+            file_format: 'xls',
+            total_containers: selectedWorkplanCountainers.length
+          },
+          { responseType: 'json' }
+        )
+        .then((res) => {
+          setPendingTask(res.data)
 
 
-      }).catch((err) => {
-        console.log(err)
+        }).catch((err) => {
+          console.log(err)
 
-      })
-      ;
+        })
+    } else {
+      toast.error("Please select one workplan.")
+    }
+
+    ;
   };
   const sendDoc = async (email) => {
-
     handleExportClose()
 
+    if (selectedWorkplan) {
 
-    await axios1
-      .post(
-        `/api/work_plan/export_work_plan/${selectedWorkplan?.id}`,
-        {
-          isHebrew: localStorage.getItem('language') === 'he' ? true : false,
-          email: email,
-          file_format: 'xls'
-        },
-        { responseType: 'json' }
-      )
-      .then((res) => {
-        toast.success('Email sent successfully')
 
-      }).catch((err) => {
-        console.log(err)
 
-      })
-      ;
+      await axios1
+        .post(
+          `/api/work_plan/export_work_plan/${selectedWorkplan?.id}`,
+          {
+            isHebrew: localStorage.getItem('language') === 'he' ? true : false,
+            email: email,
+            file_format: 'xls'
+          },
+          { responseType: 'json' }
+        )
+        .then((res) => {
+          toast.success('Email sent successfully')
+
+        }).catch((err) => {
+          console.log(err)
+
+        })
+        ;
+    } else {
+      toast.error("Please select one workplan.")
+
+    }
   };
   return (
     <Card sx={{ height: "100%" }}>
