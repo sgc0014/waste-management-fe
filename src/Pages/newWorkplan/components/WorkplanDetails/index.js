@@ -792,33 +792,7 @@ function WorkplanDetails() {
                   <img src={arrow1Svg} style={localStorage.getItem('language') === 'he' ? { transform: 'rotate(180deg)' } : {}} alt="calendar" />
                 </IconButton>
               </StyledBox1>
-              <StyledBox1
-                sx={{
-                  alignItems: "center",
-                }}
-              >
-                <StyledTypo1>
-                  {StyledImg(clock1Svg)}
-                  {translate("Previously Ended")}
-                </StyledTypo1>{" "}
-                <Typography
-                  sx={{
-                    fontSize: "12px",
-                    color: "primary",
-                    textDecoration: "underline",
-                  }}
-                >
-                  <Link to="#">
-                    {selectedWorkplan
-                      ? moment(selectedWorkplan?.last_schedule_date)
-                        .format("LLLL")
-                      : "-"}
-                  </Link>
-                </Typography>
-                <IconButton>
-                  <img src={arrow1Svg} style={localStorage.getItem('language') === 'he' ? { transform: 'rotate(180deg)' } : {}} alt="calendar" />
-                </IconButton>
-              </StyledBox1>
+
               <StyledBox1
                 sx={{
                   alignItems: "center",
