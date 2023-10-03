@@ -282,6 +282,42 @@ export const PerformanceGraph = () => {
     }
     return Vehicles ?? []
   }
+  const getCitiesList = () => {
+    if (selectedWorkplan) {
+      return selectedWorkplan?.cities ?? []
+    }
+    return Cities ?? []
+  }
+  const getRegionsList = () => {
+    if (selectedWorkplan) {
+      return selectedWorkplan?.regions ?? []
+    }
+    return Region ?? []
+  }
+  const getSitesList = () => {
+    if (selectedWorkplan) {
+      return selectedWorkplan?.sites ?? []
+    }
+    return Sites ?? []
+  }
+  const getZonesList = () => {
+    if (selectedWorkplan) {
+      return selectedWorkplan?.zones ?? []
+    }
+    return Zones ?? []
+  }
+  const getCustomersList = () => {
+    if (selectedWorkplan && selectedWorkplan?.customer) {
+      if (selectedWorkplan?.customer && selectedWorkplan?.customer?.hasOwnProperty('customer_name') && !!selectedWorkplan?.customer?.customer_name.length) {
+        return [selectedWorkplan?.customer] ?? []
+
+      } else {
+        return []
+      }
+    }
+    return ((allCustomer &&
+      allCustomer.results) ? allCustomer.results : []) ?? []
+  }
 
   const CustomTooltip = ({ active, payload, label }) => {
     console.log('payload', payload, label)
@@ -409,7 +445,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Cities")}  ({Cities?.length ?? 0})
+                    {translate("Cities")}  ({getCitiesList()?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("zones")}
@@ -418,7 +454,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Zones")} ({Zones?.length ?? 0})
+                    {translate("Zones")} ({getZonesList()?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("region")}
@@ -427,7 +463,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Region")} ({Region?.length ?? 0})
+                    {translate("Region")} ({getRegionsList()?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("sites")}
@@ -436,11 +472,10 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Sites")} ({Sites?.length ?? 0})
+                    {translate("Sites")} ({getSitesList()?.length ?? 0})
                   </Typography>
 
                 </Box>
-                {console.log('Cities', Cities, selectedCities)}
                 {/* options list  for vehicle and driver */}
                 {performanceBy === "cities" ? (
                   <Box
@@ -455,8 +490,8 @@ export const PerformanceGraph = () => {
                       overflow: "auto",
                     }}
                   >
-                    {Cities &&
-                      Cities.map((driver) => (
+                    {getCitiesList() &&
+                      getCitiesList().map((driver) => (
                         <FormControlLabel
                           control={
                             <Checkbox
@@ -512,8 +547,8 @@ export const PerformanceGraph = () => {
                         overflow: "auto",
                       }}
                     >
-                      {Zones &&
-                        Zones.map((driver) => (
+                      {getZonesList() &&
+                        getZonesList().map((driver) => (
                           <FormControlLabel
                             control={
                               <Checkbox
@@ -565,8 +600,8 @@ export const PerformanceGraph = () => {
                         overflow: "auto",
                       }}
                     >
-                      {Region &&
-                        Region.map((driver) => (
+                      {getRegionsList() &&
+                        getRegionsList().map((driver) => (
                           <FormControlLabel
                             control={
                               <Checkbox
@@ -619,8 +654,8 @@ export const PerformanceGraph = () => {
                           overflow: "auto",
                         }}
                       >
-                        {Sites &&
-                          Sites.map((driver) => (
+                        {getSitesList() &&
+                          getSitesList().map((driver) => (
                             <FormControlLabel
                               control={
                                 <Checkbox
@@ -756,7 +791,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Customers")} ({allCustomer?.results?.length ?? 0})
+                    {translate("Customers")} ({getCustomersList().length ?? 0})
                   </Typography>
                 </Box>
                 {/* options list  for vehicle and driver */}
@@ -877,9 +912,8 @@ export const PerformanceGraph = () => {
                         overflow: "auto",
                       }}
                     >
-                      {allCustomer &&
-                        allCustomer.results &&
-                        allCustomer.results.map((driver) => (
+                      {getCustomersList() &&
+                        getCustomersList().map((driver) => (
                           <FormControlLabel
                             control={
                               <Checkbox
