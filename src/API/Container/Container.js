@@ -17,7 +17,7 @@ export const getAllContainers = async (
 ) => {
   const pageNo = (page - 1) * pageSize;
   let url = `container/allContainers/?page=${pageNo}&page_size=${pageSize}`;
-  if (customerIds) url += `&customer=${customerIds}`;
+  if (customerIds) url += `&customer_id=${customerIds}`;
   if (locationIds) url += `&location=${locationIds}`;
 
   if (siteIds && siteIds?.length > 0) url += `&site_id=${siteIds}`;
@@ -34,7 +34,7 @@ export const getAllContainers = async (
   return response;
 };
 export const getAllContainersCount = async (
-  { site, region, group,container }
+  { site, region, group, container }
 ) => {
   let url = `/container/total_container_count/?`;
 
