@@ -117,7 +117,7 @@ export default function RoutesWrapper() {
 
   useEffect(() => {
     if (
-      router.pathname.includes("/newWorkplan")
+      router.pathname.includes("/newWorkplan") || router.pathname.includes("/previewWorkplan")
     ) {
       if (
         isLoggedIn
