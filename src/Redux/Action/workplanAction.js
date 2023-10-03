@@ -1202,6 +1202,33 @@ export const onSelectCurrentWorkplan =
           try {
             const { data: wasteCategoryResponse } = await axios3.get(`/workplan/workplan_object_waste_category/${workplan?.id}`)
             waste_categories = wasteCategoryResponse
+
+            if (wasteCategoryResponse && !!wasteCategoryResponse.length) {
+              waste_categories = wasteCategoryResponse.map(rule => ({
+                ...rule,
+                containers: !!rule?.containers.length
+                  ? rule?.containers.map((el) => ({ name: el?.name, value: el?.id }))
+                  : [],
+                container_groups: !!rule?.container_groups.length
+                  ? rule?.container_groups.map((el) => ({
+                    name: el?.name,
+                    value: el?.id,
+                  }))
+                  : [],
+                container_regions: !!rule?.container_regions.length
+                  ? rule?.container_regions.map((el) => ({
+                    name: el?.name,
+                    value: el?.id,
+                  }))
+                  : [],
+                container_sites: !!rule?.container_sites.length
+                  ? rule?.container_sites.map((el) => ({
+                    name: el?.name,
+                    value: el?.id,
+                  }))
+                  : [],
+              }))
+            }
           } catch (error) {
             waste_categories = []
           }
