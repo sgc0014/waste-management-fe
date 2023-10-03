@@ -43,7 +43,7 @@ import DeleteZoneTypeModal from './DeleteZoneTypeModal';
 import ViewZoneTypeModal from './ViewZoneType';
 import DeleteAllZoneTypeModal from './DeleteAllZoneTypeModal';
 import FilterZoneTypeModal from './FilterZoneTypeModal';
-import { translate } from './../../helpers/common';
+import { getLanguageBasedAlignmentTable, translate } from './../../helpers/common';
 
 let PageSize = 10;
 
@@ -194,7 +194,7 @@ function Zones() {
     axios
       .delete(
         process.env.REACT_APP_BASE_API_URL +
-          `zone/deleteSingleZoneType/${locationTypedeleteId}`,
+        `zone/deleteSingleZoneType/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -260,7 +260,7 @@ function Zones() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-          `zone/updateSingleZoneType/${editId}/`,
+        `zone/updateSingleZoneType/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
@@ -491,18 +491,18 @@ function Zones() {
                   <Table responsive>
                     <thead>
                       <tr>
-                        <th>
+                        <th style={getLanguageBasedAlignmentTable()}>
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>{translate('Zone_Type_Name')}</th>
-                        <th>{translate('DESCRIPTION')}</th>
-                        <th>{translate('CREATED_BY')}</th>
-                        <th>{translate('CREATED_AT')}</th>
-                        <th>{translate('Action')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Zone_Type_Name')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('DESCRIPTION')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_BY')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_AT')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Action')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -511,7 +511,7 @@ function Zones() {
                           return (
                             <>
                               <tr key={index}>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   {data.disable_action === false && (
                                     <Form.Check
                                       className="table-check-box"
@@ -523,21 +523,21 @@ function Zones() {
                                     />
                                   )}
                                 </td>
-                                <td>{data.name}</td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data.name}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="description-data">
                                     {data.description}
                                   </p>
                                 </td>
-                                <td>{data?.created_by?.username}</td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.username}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="date-data">
                                     {moment(data.updated_at).format(
                                       'DD-MM-YYYY hh:mm:ss'
                                     )}
                                   </p>
                                 </td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <Dropdown className="action-dropdown">
                                     <Dropdown.Toggle
                                       variant=""
@@ -550,46 +550,46 @@ function Zones() {
                                         'view',
                                         'zonetype'
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleLocationEdit(data.id, 'View');
-                                          }}
-                                        >
-                                          {translate('View')}
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              handleLocationEdit(data.id, 'View');
+                                            }}
+                                          >
+                                            {translate('View')}
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         'change',
                                         'zonetype'
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleLocationEdit(data.id, 'Edit');
-                                          }}
-                                        >
-                                          {translate('Edit')}
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              handleLocationEdit(data.id, 'Edit');
+                                            }}
+                                          >
+                                            {translate('Edit')}
+                                          </Dropdown.Item>
+                                        )}
                                       {(roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           'delete',
                                           'location'
                                         )) ||
-                                      (AuthData?.role === 'customer' &&
-                                        AuthData?.user_id ===
+                                        (AuthData?.role === 'customer' &&
+                                          AuthData?.user_id ===
                                           data?.created_by?.id &&
-                                        CheckIsItAccessible(
-                                          'delete',
-                                          'location'
-                                        )) ? (
+                                          CheckIsItAccessible(
+                                            'delete',
+                                            'location'
+                                          )) ? (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {
                                             handleLocationTypeDelete(data.id);
                                           }}
-                                          // onClick={setshowDeleteModal}
+                                        // onClick={setshowDeleteModal}
                                         >
                                           {translate('Delete')}
                                         </Dropdown.Item>
@@ -605,7 +605,7 @@ function Zones() {
                         })
                       ) : (
                         <tr>
-                          <td colSpan="6">
+                          <td style={getLanguageBasedAlignmentTable()} colSpan="6">
                             <div className="no-record-found">
                               <p>{translate('no_record_found')}</p>
                             </div>

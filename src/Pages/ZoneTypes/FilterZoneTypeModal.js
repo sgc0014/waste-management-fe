@@ -2,7 +2,7 @@ import { Button, Row, Col, Form } from "react-bootstrap";
 import { HiFilter } from "react-icons/hi";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "./../../Components/CustomMultiSelect/CustomMultiSelect";
-import { translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
 
 function FilterZoneTypeModal(props) {
   return (
@@ -25,7 +25,7 @@ function FilterZoneTypeModal(props) {
           <div className="filter-body">
             <Row>
               {CheckIsItAccessible("assignCustomer", "customer") && (
-                <Col lg={12}>
+                <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                   <Form.Label>{translate("Customer(s)")}</Form.Label>
                   <CustomMultiSelect
                     options={props.CustomersOptions}
@@ -36,7 +36,7 @@ function FilterZoneTypeModal(props) {
                   />
                 </Col>
               )}
-              <Col lg={12}>
+              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                 <Form.Label>{translate("Created_By")}</Form.Label>
                 <Form.Select
                   aria-label="Default select example"
