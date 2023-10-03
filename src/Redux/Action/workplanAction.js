@@ -692,6 +692,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           cities: finalCityIds,
           sites: finalSiteIds,
           regions: finalRegionIds,
+          customCollectedContainerNumber: workplanState?.stateActiveTasks.includes('collectedContainerNumber'),
+
           thresholds: workplanState?.thresholdList?.map((el) => ({
             id: el?.id && typeof el?.id === "number" ? el?.id : undefined,
             name: el?.name,
@@ -699,6 +701,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             waste_categories: el?.rules?.map((d) => d?.id),
             threshold_value: el?.thresholdValue[1],
             threshold_unit: el?.threshold_type === "FULL" ? "%" : null,
+            customFullness: el?.customFullness
+
           })),
           week_days:
             workplanState?.day_week_month,
@@ -792,12 +796,15 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           sites: finalSiteIds,
           regions: finalRegionIds,
           zones: finalZoneIds,
+          customCollectedContainerNumber: workplanState?.stateActiveTasks.includes('collectedContainerNumber'),
           thresholds: workplanState?.thresholdList?.map((el) => ({
             name: el?.name,
             threshold_type: el?.threshold_type,
             waste_categories: el?.rules?.map((d) => d?.id),
             threshold_value: el?.thresholdValue[1],
             threshold_unit: el?.threshold_type === "FULL" ? "%" : null,
+            customFullness: el?.customFullness
+
           })),
 
           //  managed_route:[1],
@@ -1254,6 +1261,7 @@ export const onSelectCurrentWorkplan =
                 since_last_pickup_repeat_type: el?.since_last_pickup_repeat_type,
                 since_last_pickup_repeat: el?.since_last_pickup_repeat,
                 rules: waste_categories.filter(waste => waste?.thresholds.map(d => d?.id).includes(el?.id) ?? false) ?? [],
+                customFullness: el?.customFullness ?? false
               })),
 
               selectedZone:

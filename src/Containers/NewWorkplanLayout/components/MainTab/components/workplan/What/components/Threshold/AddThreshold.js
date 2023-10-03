@@ -11,6 +11,7 @@ import {
   styled,
   ClickAwayListener,
   InputAdornment,
+  IconButton,
 } from "@mui/material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import React, { useEffect } from "react";
@@ -24,7 +25,7 @@ import mustSvg from "../../../../../../../../../assets/images/mustCollected.svg"
 import offlineSvg from "../../../../../../../../../assets/images/offlineAltSvg.svg";
 import sinceLastPickupSvg from "../../../../../../../../../assets/images/sinceLastPick.svg";
 
-import { Done, Edit, KeyboardArrowDown, Search } from "@mui/icons-material";
+import { Add, Done, Edit, KeyboardArrowDown, Remove, Search } from "@mui/icons-material";
 import successSvg from "../../../../../../../../../assets/images/success.svg";
 import greenSuccessSvg from "../../../../../../../../../assets/images/greenSuccess.svg";
 import errorSvg from "../../../../../../../../../assets/images/error.svg";
@@ -134,6 +135,7 @@ const ThresholdAdd = ({
     since_last_pickup_repeat_type,
     since_last_pickup_repeat,
     rules,
+    customFullness
   } = threshold;
 
   const [active, setActive] = useState("Full");
@@ -183,6 +185,7 @@ const ThresholdAdd = ({
   };
 
   const handleSaveThreshold = () => {
+    console.log("save", selectedRuleList, thAction, thresholdList)
     if (selectedRuleList && selectedRuleList.length > 0) {
 
       if (thAction === "edit") {
@@ -442,11 +445,7 @@ const ThresholdAdd = ({
         </Box>
       </Box>
       <Box p={"20px 0 20px 15px"} sx={{ height: "290px" }}>
-        {console.log(
-          "threshold_type",
-          threshold_type.includes("Must"),
-          threshold_type
-        )}
+
         {threshold_type.includes("PICKUP") ? (
           <>
             <Box mt={"14px"}>
@@ -551,13 +550,52 @@ const ThresholdAdd = ({
               </Typography>
             </Box>
             <Box mt={"21px"}>
-              <Typography
-                fontSize={"13px"}
-                fontWeight={500}
-                sx={{ color: "#181C32" }}
-              >
-                {translate("Set")} {threshold_type} {translate("Range")}  ({` ${thresholdValue[1]} `}%)
-              </Typography>
+              <Box display={"flex"}
+                gap={"20px"}
+                alignItems={"center"}>
+                <Typography
+                  fontSize={"13px"}
+                  fontWeight={500}
+                  sx={{ color: "#181C32" }}
+                >
+                  {translate("Set")} {threshold_type} {translate("Range")}  ({` ${thresholdValue[1]} `}%)
+                </Typography>
+                <Box
+                  justifyContent={"center"}
+                  display={"flex"}
+                  gap={"4px"}
+                  alignItems={"center"}
+                >
+                  <IconButton
+                    disabled={customFullness}
+                    onClick={() => {
+                      handleThresholdChange(true, "customFullness");
+                    }}
+                    sx={{
+                      border: "1px solid #5E5E5E",
+                      width: "32px",
+                      height: "32px",
+                    }}
+                  >
+                    <Add />
+                  </IconButton>
+                  <IconButton
+                    disabled={!customFullness}
+                    onClick={() => {
+                      handleThresholdChange(false, "customFullness");
+
+                    }}
+                    sx={{
+                      border: "1px solid #5E5E5E",
+                      width: "32px",
+                      height: "32px",
+                    }}
+                  >
+                    <Remove />
+                  </IconButton>
+                </Box>
+              </Box>
+
               <Box mt={"22px"}>
                 <CustomSlider
                   currentValue={thresholdValue}
@@ -566,6 +604,7 @@ const ThresholdAdd = ({
                   }
                   customMinValue={50}
                   customMaxValue={100}
+                  active={customFullness}
                 />
               </Box>
             </Box>

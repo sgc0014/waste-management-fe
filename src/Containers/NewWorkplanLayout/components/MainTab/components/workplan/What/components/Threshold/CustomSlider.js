@@ -67,11 +67,12 @@ export default function CustomSlider({
   currentValue = null,
   onValueChange,
   isRange = false,
+  active = true
 }) {
   const finalMin = customMinValue ? customMinValue : 0;
   const finaltMax = customMaxValue ? customMaxValue : 100;
   const [value, setValue] = React.useState([finalMin, finaltMax]);
-console.log('finaltMax',finaltMax)
+  console.log('finaltMax', finaltMax)
   React.useEffect(() => {
     if (currentValue !== null) {
       setValue(currentValue);
@@ -98,7 +99,24 @@ console.log('finaltMax',finaltMax)
 
   console.log("newValue", value[1]);
   return (
-    <Box display={"flex"} gap={"15px"} alignItems={"center"}>
+    <Box display={"flex"} gap={"15px"} alignItems={"center"}
+      sx={{
+        cursor: active ? "pointer" : "not-allowed",
+        pointerEvents: active ? "auto" : "none",
+        position: "relative",
+
+        "&:after": {
+          content: '""',
+          width: active ? "0" : "100%",
+          height: "100%",
+          left: "0",
+          top: "0",
+          backgroundColor: "#FFFFFF",
+          opacity: active ? 0 : 0.7,
+          position: "absolute",
+        },
+      }}
+    >
       {!hideMin && (
         <Box
           width={"55px"}

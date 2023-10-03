@@ -102,6 +102,7 @@ const ThresholdList = ({
       let container_regions_ids = [];
       let container_groups_ids = [];
       thresholdList.map((threshold) => {
+        console.log("threshold", threshold);
         threshold?.rules.map((rule) => {
           if (rule?.containers && !!rule?.containers.length) {
 
@@ -128,7 +129,7 @@ const ThresholdList = ({
 
         });
       });
-      console.log('test', container_sites_ids, container_regions_ids, container_groups_ids, container_ids)
+
       getAllContainersCount(
         {
           site: container_sites_ids.join(','),
@@ -187,37 +188,6 @@ const ThresholdList = ({
 
   };
 
-  const handleCreateThreshold = () => {
-    setMode("Add");
-    setThAction("");
-    //remove any rule(waste category) if already used in any collection reason in same wp
-    let filteredRuleList = allSelectedRuleList
-    if (!!thresholdList.length) {
-      thresholdList.map(threshold => {
-        if (threshold?.rules && !!threshold?.rules.length) {
-          filteredRuleList = filteredRuleList.filter(el => !threshold?.rules.map(d => d?.id).includes(el))
-
-        }
-        return threshold
-      })
-    }
-    console.log("filteredRuleList", filteredRuleList)
-    dispatch(
-      setWorkplanAllFilter({
-        threshold: {
-          name: `Collection Reason ${thresholdList?.length + 1}`, // required
-          threshold_type: "FULL", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
-          thresholdValue: [0, 100],
-          since_last_pickup_repeat_type: "WEEK", // "WEEK"/"MONTH"
-          since_last_pickup_repeat: 1,
-          rules: [],
-          id: new Date().getTime().toString() + " " + "new",
-        },
-        selectedRuleList: filteredRuleList
-      })
-    );
-  }
-
   return (
     <Box className={"test"} sx={{ position: "relative" }}>
       <CustomDialog
@@ -236,7 +206,24 @@ const ThresholdList = ({
           border={"1px solid #DDDDDD"}
           borderRadius={"40px"}
           onClick={() => {
-            handleCreateThreshold()
+            setMode("Add");
+            setThAction("");
+            dispatch(
+              setWorkplanAllFilter({
+                threshold: {
+                  name: `Collection Reason ${thresholdList?.length + 1}`, // required
+                  threshold_type: "FULL", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
+                  thresholdValue: [0, 100],
+                  since_last_pickup_repeat_type: "WEEK", // "WEEK"/"MONTH"
+                  since_last_pickup_repeat: 1,
+                  rules: [],
+                  id: new Date().getTime().toString() + " " + "new",
+                  customFullness: false
+
+                },
+                selectedRuleList: allSelectedRuleList
+              })
+            );
           }}
         >
           <MuiTypography>
