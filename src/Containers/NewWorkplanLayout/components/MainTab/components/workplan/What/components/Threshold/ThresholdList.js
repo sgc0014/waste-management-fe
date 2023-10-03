@@ -212,6 +212,7 @@ const ThresholdList = ({
           since_last_pickup_repeat: 1,
           rules: [],
           id: new Date().getTime().toString() + " " + "new",
+          customFullness: false
         },
         selectedRuleList: filteredRuleList
       })
