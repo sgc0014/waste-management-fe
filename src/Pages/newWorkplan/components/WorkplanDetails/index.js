@@ -256,7 +256,19 @@ function WorkplanDetails() {
             isHebrew: localStorage.getItem('language') === 'he' ? true : false,
             email: email,
             file_format: 'xls',
-            total_containers: selectedWorkplanCountainers.length
+            total_containers: selectedWorkplanCountainers.length,
+            cities: selectedWorkplan?.cities && selectedWorkplan?.cities.map(el => el?.name).join(','),
+            zones: selectedWorkplan?.zones && selectedWorkplan?.zones.map(el => el?.name).join(','),
+            regions: selectedWorkplan?.regions && selectedWorkplan?.regions.map(el => el?.name).join(','),
+            sites: selectedWorkplan?.sites && selectedWorkplan?.sites.map(el => el?.name).join(','),
+            drivers: selectedWorkplan?.assigned_drivers && selectedWorkplan?.assigned_drivers.map(el => el?.name).join(','),
+            license_plates: selectedWorkplan?.assigned_vehicles && selectedWorkplan?.assigned_vehicles.map(el => el?.vehicle_name).join(','),
+            work_plan_name: selectedWorkplan?.name
+
+
+
+
+
           },
           { responseType: 'json' }
         )
@@ -287,7 +299,15 @@ function WorkplanDetails() {
           {
             isHebrew: localStorage.getItem('language') === 'he' ? true : false,
             email: email,
-            file_format: 'xls'
+            file_format: 'xls',
+            total_containers: selectedWorkplanCountainers.length,
+            cities: selectedWorkplan?.cities && selectedWorkplan?.cities.map(el => el?.name).join(','),
+            zones: selectedWorkplan?.zones && selectedWorkplan?.zones.map(el => el?.name).join(','),
+            regions: selectedWorkplan?.regions && selectedWorkplan?.regions.map(el => el?.name).join(','),
+            sites: selectedWorkplan?.sites && selectedWorkplan?.sites.map(el => el?.name).join(','),
+            drivers: selectedWorkplan?.assigned_drivers && selectedWorkplan?.assigned_drivers.map(el => el?.name).join(','),
+            license_plates: selectedWorkplan?.assigned_vehicles && selectedWorkplan?.assigned_vehicles.map(el => el?.vehicle_name).join(','),
+            work_plan_name: selectedWorkplan?.name
           },
           { responseType: 'json' }
         )
