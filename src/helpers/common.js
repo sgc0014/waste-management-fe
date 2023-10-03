@@ -70,3 +70,9 @@ export const dateConversion = (dateStr) => {
   return formattedDate;
 };
 
+
+
+export const getLanguageBasedAlignmentTable = () => {
+  return localStorage.getItem('language') === 'he' ?
+    { textAlign: 'right' } : { textAlign: 'unset' }
+}

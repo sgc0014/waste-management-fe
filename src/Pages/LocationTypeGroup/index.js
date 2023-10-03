@@ -46,7 +46,7 @@ import ViewLocationTypeGroupModal from './ViewLocationTypeGroupModal';
 import AddLocationTypeGroupModal from './AddLocationTypeGroupModal';
 import FilterLocationTypeGroupModel from './FilterLocationTypeGroupModel';
 import AddLocationTypeModal from './../LocationTypes/AddLocationTypeModal';
-import { translate } from '../../helpers/common';
+import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
 let PageSize = 10;
 
 function LocationTypeGroup() {
@@ -413,7 +413,7 @@ function LocationTypeGroup() {
                         type="search"
                         placeholder={translate('Search')}
                         onChange={(e) => handleSearch(e.target.value)}
-                        // onKeyUp={(e) => setSearchFilter(e.target.value)}
+                      // onKeyUp={(e) => setSearchFilter(e.target.value)}
                       />
                     </Form.Group>
                     <div className="filter-box">
@@ -510,7 +510,7 @@ function LocationTypeGroup() {
                   <Table responsive>
                     <thead>
                       <tr>
-                        <th>
+                        <th style={getLanguageBasedAlignmentTable()}>
                           {' '}
                           <Form.Check
                             className="table-check-box"
@@ -520,12 +520,12 @@ function LocationTypeGroup() {
                             }}
                           />
                         </th>
-                        <th>{translate('location_Type_Group_Name')}</th>
-                        <th>{translate('DESCRIPTION')}</th>
-                        <th>{translate('grouped_LOCATION_TYPES')}</th>
-                        <th>{translate('CREATED_BY')}</th>
-                        <th>{translate('CREATED_AT')}</th>
-                        <th>{translate('Actions')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('location_Type_Group_Name')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('DESCRIPTION')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('grouped_LOCATION_TYPES')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_BY')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_AT')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Actions')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -533,7 +533,7 @@ function LocationTypeGroup() {
                         allLocationGroup?.results?.map((data, index) => {
                           return (
                             <tr key={index}>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {data.disable_action === false && (
                                   <Form.Check
                                     className="table-check-box"
@@ -559,13 +559,13 @@ function LocationTypeGroup() {
                                   />
                                 )}
                               </td>
-                              <td>{data.name}</td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data.name}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="description-data">
                                   {data.description}
                                 </p>
                               </td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {data.location.length > 0 ? (
                                   <span className="table-badge">
                                     {data?.location?.map(
@@ -581,15 +581,15 @@ function LocationTypeGroup() {
                                   ''
                                 )}
                               </td>
-                              <td>{data?.created_by?.username}</td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.username}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="date-data">
                                   {moment(data.updated_at).format(
                                     'DD-MM-YYYY hh:mm:ss'
                                   )}
                                 </p>
                               </td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
                                     variant=""
@@ -602,39 +602,39 @@ function LocationTypeGroup() {
                                       'view',
                                       'locationgroup'
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          showViewLocationTypeGroupModel(data)
-                                        }
-                                      >
-                                        {translate('View')}
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            showViewLocationTypeGroupModel(data)
+                                          }
+                                        >
+                                          {translate('View')}
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       'change',
                                       'locationgroup'
                                     ) && (
-                                      <Dropdown.Item
-                                        onClick={() =>
-                                          showEditLocationTypeGroupModel(data)
-                                        }
-                                      >
-                                        {translate('Edit')}
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          onClick={() =>
+                                            showEditLocationTypeGroupModel(data)
+                                          }
+                                        >
+                                          {translate('Edit')}
+                                        </Dropdown.Item>
+                                      )}
                                     {(roles.indexOf(AuthData?.role) !== -1 &&
                                       CheckIsItAccessible(
                                         'delete',
                                         'location'
                                       )) ||
-                                    (AuthData?.role === 'customer' &&
-                                      AuthData?.user_id ===
+                                      (AuthData?.role === 'customer' &&
+                                        AuthData?.user_id ===
                                         data?.created_by?.id &&
-                                      CheckIsItAccessible(
-                                        'delete',
-                                        'location'
-                                      )) ? (
+                                        CheckIsItAccessible(
+                                          'delete',
+                                          'location'
+                                        )) ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() =>

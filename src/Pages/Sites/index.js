@@ -43,7 +43,7 @@ import { getAllCustomerNamesList } from '../../Redux/Action/userAction.js';
 import addIconColor from '../../assets/images/add-iconColor.svg';
 import csvUpload from '../../assets/images/csv-upload.svg';
 import { validateLocationDetails } from '../../helpers/Validation.js';
-import { translate } from '../../helpers/common.js';
+import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common.js';
 import AddLocation from './AddLocation.js';
 import AddLocationTypeModal from './AddLocationModal.js';
 import DeleteAllLocationModal from './DeleteAllLocationModal.js';
@@ -729,24 +729,24 @@ function Location() {
                   <Table responsive>
                     <thead>
                       <tr>
-                        <th>
+                        <th style={getLanguageBasedAlignmentTable()}>
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>{translate('Site_name')}</th>
-                        <th>{translate('TYPE')}</th>
-                        <th>{translate('Linked City')}</th>
-                        <th>{translate('Linked Location')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Site_name')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('TYPE')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Linked City')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Linked Location')}</th>
 
                         {CheckIsItAccessible('menu', 'customer') && (
-                          <th>{translate('customer(s)')}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate('customer(s)')}</th>
                         )}
-                        <th>{translate('DESCRIPTION_(OPTIONAL)')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('DESCRIPTION_(OPTIONAL)')}</th>
                         <th style={{ minWidth: '72px' }}>{translate('CREATED_BY')}</th>
-                        <th>
+                        <th style={getLanguageBasedAlignmentTable()}>
                           <span
                             style={{ display: 'flex', minWidth: '72px' }}
                             className="cursor-pointer"
@@ -763,7 +763,7 @@ function Location() {
                         allSite?.results?.map((data, index) => {
                           return (
                             <tr key={index}>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {(
                                   <Form.Check
                                     className="table-check-box"
@@ -775,16 +775,16 @@ function Location() {
                                   />
                                 )}
                               </td>
-                              <td>{data.name}</td>
-                              <td>{data?.type?.['name']}</td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data.name}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data?.type?.['name']}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="address-data">{data.link_city && data.link_city.map(el => el?.name).join(', ')}</p>
                               </td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="address-data">{data.linked_locations && data.linked_locations.map(el => el?.name).join(', ')}</p>
                               </td>
                               {CheckIsItAccessible('menu', 'customer') && (
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <div className="customer-box">
                                     <span
                                       className="customer-list mb-1"
@@ -824,20 +824,20 @@ function Location() {
                                   </div>
                                 </td>
                               )}
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="description-data">
                                   {data.description}
                                 </p>
                               </td>
-                              <td>{data?.created_by?.username}</td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.username}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="date-data">
                                   {moment(data.updated_at).format(
                                     'DD-MM-YYYY hh:mm:ss'
                                   )}
                                 </p>
                               </td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
                                     variant=""

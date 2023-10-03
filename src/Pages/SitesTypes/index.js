@@ -31,7 +31,7 @@ import {
   getAllCustomerNamesList
 } from '../../Redux/Action/userAction';
 import addIconColor from '../../assets/images/add-iconColor.svg';
-import { translate } from '../../helpers/common';
+import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
 import AddSiteTypeModal from './AddSiteTypeModal';
 import DeleteAllSiteTypeModal from './DeleteAllSiteTypeModal';
 import DeleteSiteTypeModal from './DeleteSiteTypeModal';
@@ -484,18 +484,18 @@ function Zones() {
                   <Table responsive>
                     <thead>
                       <tr>
-                        <th>
+                        <th style={getLanguageBasedAlignmentTable()}>
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>{translate('Site_Type_Name')}</th>
-                        <th>{translate('DESCRIPTION')}</th>
-                        <th>{translate('CREATED_BY')}</th>
-                        <th>{translate('CREATED_AT')}</th>
-                        <th>{translate('Action')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Site_Type_Name')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('DESCRIPTION')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_BY')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_AT')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Action')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -504,7 +504,7 @@ function Zones() {
                           return (
                             <>
                               <tr key={index}>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   {data.disable_action === false && (
                                     <Form.Check
                                       className="table-check-box"
@@ -516,21 +516,21 @@ function Zones() {
                                     />
                                   )}
                                 </td>
-                                <td>{data.name}</td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data.name}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="description-data">
                                     {data.description}
                                   </p>
                                 </td>
-                                <td>{data?.created_by?.username}</td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.username}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="date-data">
                                     {moment(data.updated_at).format(
                                       'DD-MM-YYYY hh:mm:ss'
                                     )}
                                   </p>
                                 </td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <Dropdown className="action-dropdown">
                                     <Dropdown.Toggle
                                       variant=""

@@ -59,7 +59,7 @@ import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSel
 import useDebounce from '../../Components/useDebounce/useDebounce.js';
 import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
 import { setInitialVal } from './../../Redux/Action/locationAction';
-import { translate } from './../../helpers/common';
+import { getLanguageBasedAlignmentTable, translate } from './../../helpers/common';
 import { CSVModule } from '../../Components/CSV/CSVModule';
 import { getLimitedDriver } from '../../Redux/Action/driverAction';
 import { CurrencyInput } from '../../Components/Currency';
@@ -1999,7 +1999,7 @@ function Vehicles() {
                   <Table responsive>
                     <thead>
                       <tr>
-                        <th>
+                        <th style={getLanguageBasedAlignmentTable()}>
                           {' '}
                           <Form.Check
                             className="table-check-box"
@@ -2007,18 +2007,18 @@ function Vehicles() {
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>{translate('Name')}</th>
-                        <th>{translate('Type')}</th>
-                        {/* <th>{translate("Customer")}</th> */}
-                        <th>{translate('Driver')}</th>
-                        {/* <th>{translate("Working_Shift")}</th> */}
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Name')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Type')}</th>
+                        {/* <th style={getLanguageBasedAlignmentTable()}>{translate("Customer")}</th> */}
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Driver')}</th>
+                        {/* <th style={getLanguageBasedAlignmentTable()}>{translate("Working_Shift")}</th> */}
                         {CheckIsItAccessible('assignCustomer', 'customer') && (
-                          <th>{translate('Customer')}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate('Customer')}</th>
                         )}
-                        {/* <th>Driver</th> */}
-                        <th>{translate('CREATED_BY')}</th>
-                        {/* <th>{translate("CREATED_AT")}</th> */}
-                        <th>{translate('Action')}</th>
+                        {/* <th style={getLanguageBasedAlignmentTable()}>Driver</th> */}
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_BY')}</th>
+                        {/* <th style={getLanguageBasedAlignmentTable()}>{translate("CREATED_AT")}</th> */}
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Action')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -2027,7 +2027,7 @@ function Vehicles() {
                           return (
                             <>
                               <tr>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   {data.disable_action === false && (
                                     <Form.Check
                                       className="table-check-box"
@@ -2039,14 +2039,14 @@ function Vehicles() {
                                     />
                                   )}
                                 </td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="name-key">
                                     {data.vehicle_name}
                                   </p>
                                 </td>
-                                <td>{data?.vehicle_type?.name}</td>
-                                {/* <td>{data?.customer && !!data?.customer.length && data?.customer[0]?.customer_name}</td> */}
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data?.vehicle_type?.name}</td>
+                                {/* <td style={getLanguageBasedAlignmentTable()}>{data?.customer && !!data?.customer.length && data?.customer[0]?.customer_name}</td> */}
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   {data?.drivers &&
                                     !!data?.drivers.length &&
                                     data?.drivers
@@ -2057,7 +2057,7 @@ function Vehicles() {
                                       .join(', ')}
                                 </td>
 
-                                {/* <td>
+                                {/* <td style={getLanguageBasedAlignmentTable()}>
                                   {data.schedule &&
                                     Object.entries(data.schedule).length > 0 ? (
                                     <div className="tableBadge">
@@ -2111,7 +2111,7 @@ function Vehicles() {
                                   'assignCustomer',
                                   'customer'
                                 ) && (
-                                    <td>
+                                    <td style={getLanguageBasedAlignmentTable()}>
                                       {data.customer.map((custData) => (
                                         <div className="customer-detail">
                                           <p>{custData?.customer_name}</p>
@@ -2119,15 +2119,15 @@ function Vehicles() {
                                       ))}
                                     </td>
                                   )}
-                                <td>{data?.created_by?.email}</td>
-                                {/* <td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.email}</td>
+                                {/* <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="date-data">
                                     {moment(data.updated_at).format(
                                       "DD-MM-YYYY hh:mm:ss"
                                     )}
                                   </p>
                                 </td> */}
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <Dropdown className="action-dropdown">
                                     <Dropdown.Toggle
                                       variant=""

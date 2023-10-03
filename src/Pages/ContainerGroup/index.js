@@ -61,7 +61,7 @@ import {
   getAllVehicleLimited,
   getAllVehicles,
 } from "../../Redux/Action/fleetAction.js";
-import { translate } from "../../helpers/common.js";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
 // import { getAllContainerGroup } from "../../API/Container/ContainerGroup.js";
 
 const Test = () => {
@@ -496,7 +496,7 @@ const Test = () => {
                     <table className="table">
                       <thead>
                         <tr>
-                          <th>
+                          <th style={getLanguageBasedAlignmentTable()}>
                             <div className="table-check-box">
                               <input
                                 aria-label="option 1"
@@ -506,20 +506,20 @@ const Test = () => {
                               />
                             </div>
                           </th>
-                          <th>{translate("Container Group Name")}</th>
-                          <th>{translate("Description")}</th>
-                          <th>{translate("GROUPED CONTAINERS")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Container Group Name")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Description")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("GROUPED CONTAINERS")}</th>
                           {/* <th className="w-2">{translate("Workplan")}</th> */}
-                          <th>{translate("Created_by")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Created_by")}</th>
 
-                          <th>{translate("Actions")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Actions")}</th>
                         </tr>
                       </thead>
                       <tbody>
                         {allContainerGroup?.map((item) => {
                           return (
                             <tr key={item?.id}>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <div className="table-check-box">
                                   <input
                                     aria-label="option 1"
@@ -532,14 +532,14 @@ const Test = () => {
                                   />
                                 </div>
                               </td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <span className="customer-list mb-1 ">
                                   {item?.name}
                                 </span>
                               </td>
 
-                              <td>{item?.description}</td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>{item?.description}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {item?.containers?.length > 0 && (
                                   <div
                                     className="customer-box"
@@ -560,10 +560,10 @@ const Test = () => {
                                   </div>
                                 )}
                               </td>
-                              {/* <td>{item?.work_plan?.title}</td> */}
-                              <td>{item?.created_by?.username}</td>
+                              {/* <td style={getLanguageBasedAlignmentTable()}>{item?.work_plan?.title}</td> */}
+                              <td style={getLanguageBasedAlignmentTable()}>{item?.created_by?.username}</td>
 
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
                                     variant=""

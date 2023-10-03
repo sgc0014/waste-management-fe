@@ -57,7 +57,7 @@ import {
 } from "../../Redux/Action/types";
 import { Switch } from "@mui/material";
 import Drivers from "../Drivers";
-import { translate } from "@/helpers/common";
+import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common";
 
 let PageSize = 10;
 
@@ -432,7 +432,7 @@ const Users = () => {
                       <Table responsive>
                         <thead>
                           <tr>
-                            <th>
+                            <th style={getLanguageBasedAlignmentTable()}>
                               <Form.Check
                                 className="table-check-box"
                                 aria-label="option 1"
@@ -440,20 +440,20 @@ const Users = () => {
                                 onChange={(e) => handleAllChange(e)}
                               />
                             </th>
-                            <th>{translate("User Name")}</th>
-                            <th> {translate("ROLE")}</th>
-                            <th>{translate("Service Provider")}</th>
-                            <th>{translate("Customer")}</th>
-                            <th>{translate("Created By")}</th>
-                            <th>{translate("LAST LOGIN")}</th>
-                            <th>{translate("Joined date")}</th>
-                            <th>{translate("Actions")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("User Name")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}> {translate("ROLE")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("Service Provider")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("Customer")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("Created By")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("LAST LOGIN")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("Joined date")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("Actions")}</th>
                           </tr>
                         </thead>
                         <tbody>
                           {allCustomerUsers?.results?.map((data, index) => (
                             <tr>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {data.disable_action === false && (
                                   <Form.Check
                                     className="table-check-box"
@@ -465,25 +465,25 @@ const Users = () => {
                                   />
                                 )}
                               </td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {data.first_name} {data.last_name} <br />
                                 {data.username}
                               </td>
-                              <td>{data?.role?.name}</td>
-                              <td>{data?.contract?.contract_name}</td>
-                              <td>{data?.customer?.customer_name}</td>
-                              <td>{data?.created_by?.email}</td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data?.role?.name}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data?.contract?.contract_name}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data?.customer?.customer_name}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.email}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {moment(data.updated_at).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
                               </td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {moment(data.created_at).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
                               </td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <Nav.Link href="/contracts">
                                   {/* <MdOutlineWork /> */}{" "}
                                 </Nav.Link>
