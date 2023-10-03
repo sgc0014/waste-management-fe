@@ -216,7 +216,7 @@ function WorkplanDetails() {
   const handleSendReport = () => {
     if (email && !!email.length) {
       handleExportClose()
-      sendDoc()
+      sendDoc(email)
     } else {
       toast.error('Please enter a valid email.')
     }
@@ -305,7 +305,8 @@ function WorkplanDetails() {
             zones: selectedWorkplan?.zones && selectedWorkplan?.zones.map(el => el?.name).join(','),
             regions: selectedWorkplan?.regions && selectedWorkplan?.regions.map(el => el?.name).join(','),
             sites: selectedWorkplan?.sites && selectedWorkplan?.sites.map(el => el?.name).join(','),
-            drivers: selectedWorkplan?.assigned_drivers && selectedWorkplan?.assigned_drivers.map(el => el?.name).join(','),
+            drivers: selectedWorkplan?.assigned_drivers && selectedWorkplan?.assigned_drivers.map(el =>
+              (`${el?.first_name} ${el?.last_name}`)).join(','),
             license_plates: selectedWorkplan?.assigned_vehicles && selectedWorkplan?.assigned_vehicles.map(el => el?.vehicle_name).join(','),
             work_plan_name: selectedWorkplan?.name
           },
