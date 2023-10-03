@@ -83,10 +83,8 @@ const StyledTypo1 = styled((props) => {
   const { active, ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  display: "flex",
-  alignItems: "center",
-  gap: "5px",
-  fontSize: "10px",
+
+  fontSize: "13px",
 }));
 const StyledTypo = styled((props) => {
   const { active, checked, ...other } = props;
@@ -209,7 +207,7 @@ export const PerformanceGraph = () => {
           color = '#6395F9'
 
         } else if (key.includes("MISSED")) {
-          name = 'MISSED'
+          name = 'Missed'
           color = '#62DAAB'
 
         }
@@ -289,11 +287,14 @@ export const PerformanceGraph = () => {
     console.log('payload', payload, label)
     if (active && payload && payload.length) {
       return (
-        <Box textAlign={'left'}>
-          <Typography fontSize={'small'} className="label">{`Workplan : ${payload[0].value}`}</Typography>
-          <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[1].value}`}</Typography>
-          <Typography fontSize={'small'} className="label">{`WP Instance : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
-        </Box>
+        <Card >
+          <Box p={'10px'} textAlign={'left'}>
+            <Typography fontSize={'small'} className="label">{`Workplan : ${payload[0].value}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[1].value}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`WP Instance : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
+          </Box>
+
+        </Card>
       );
     }
 
@@ -303,10 +304,29 @@ export const PerformanceGraph = () => {
     console.log('payload', payload, label)
     if (active && payload && payload.length) {
       return (
-        <Box textAlign={'left'}>
-          <Typography fontSize={'small'} className="label">{`Label : ${payload[0].payload?.LABEL}`}</Typography>
-          <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[0].payload?.VALUE}`}</Typography>
-        </Box>
+        <Card >
+          <Box p={'10px'} textAlign={'left'}>
+            <Typography fontSize={'small'} className="label">{`Label : ${payload[0].payload?.LABEL}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[0].payload?.VALUE}`}</Typography>
+          </Box>
+
+        </Card>
+      );
+    }
+
+    return null;
+  };
+  const CustomPieTooltip = ({ active, payload, label }) => {
+    console.log('payload', payload, label)
+    if (active && payload && payload.length) {
+      return (
+        <Card textAlign={'left'}>
+          <Box p={'10px'}>
+
+            <Typography fontSize={'small'} className="label">{` ${payload[0].payload?.name} : ${payload[0].payload?.value}%`}</Typography>
+          </Box>
+
+        </Card>
       );
     }
 
@@ -954,7 +974,7 @@ export const PerformanceGraph = () => {
 
 
                 </Pie>
-                <Tooltip />
+                <Tooltip content={<CustomPieTooltip />} />
 
               </PieChart>
             </ResponsiveContainer>
@@ -964,14 +984,19 @@ export const PerformanceGraph = () => {
                 flexDirection: "column",
                 gap: "10px",
                 alignItems: "start",
+                width: '320px'
               }}
             >
               {formattedVehicleData.map(data => (
-                <StyledTypo1 sx={{ textAlign: 'center' }}>
+                <Box display={'flex'} gap={'5px'} alignItems={'center'}>
                   <StyledBox color={data?.fill} />
-                  {data?.value ?? "-"} %{" "}
-                  {translate(data?.name)}
-                </StyledTypo1>
+
+                  <StyledTypo1 sx={{ textAlign: 'center' }}>
+                    {data?.value ?? "-"} %{" "}
+                    {translate(data?.name)}
+                  </StyledTypo1>
+                </Box>
+
               ))}
 
             </Box>
