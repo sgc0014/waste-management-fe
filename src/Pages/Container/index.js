@@ -57,7 +57,7 @@ import {
 } from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
-import { translate } from "../../helpers/common.js";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
 import { FilterContainerDialog } from "./FilterContainerDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { isArray } from "lodash";
@@ -956,7 +956,7 @@ const ContainerList = () => {
                     <table className="table">
                       <thead>
                         <tr>
-                          <th>
+                          <th style={getLanguageBasedAlignmentTable()}>
                             <div className="table-check-box">
                               <input
                                 aria-label="option 1"
@@ -969,7 +969,7 @@ const ContainerList = () => {
                           {headCells
                             .filter((el) => el?.visible)
                             .map((el) => (
-                              <th>{el?.label}</th>
+                              <th style={getLanguageBasedAlignmentTable()}>{el?.label}</th>
                             ))}
                         </tr>
                       </thead>
@@ -977,7 +977,7 @@ const ContainerList = () => {
                         {console.log("allContainers", allContainers)}
                         {allContainers?.map((item, index) => (
                           <tr key={index}>
-                            <td>
+                            <td style={getLanguageBasedAlignmentTable()}>
                               <div className="table-check-box">
                                 {item?.disable_action === false && (
                                   <input
@@ -996,17 +996,17 @@ const ContainerList = () => {
                               .filter((el) => el?.visible)
                               .map((el) =>
                                 el?.id === "region" ? (
-                                  <td>{item?.region ? item?.region.map(e => e?.name).join(',') : '-'}</td>
+                                  <td style={getLanguageBasedAlignmentTable()}>{item?.region ? item?.region.map(e => e?.name).join(',') : '-'}</td>
                                 ) :
                                   el?.id === "site" ? (
-                                    <td>{item?.site ? item?.site.map(e => e?.name).join(',') : '-'}</td>
+                                    <td style={getLanguageBasedAlignmentTable()}>{item?.site ? item?.site.map(e => e?.name).join(',') : '-'}</td>
                                   ) :
                                     el?.id === "location" ? (
-                                      <td>{item?.location?.name}</td>
+                                      <td style={getLanguageBasedAlignmentTable()}>{item?.location?.name}</td>
                                     ) : el?.id === "customer" ? (
-                                      <td>{item?.customer ? item?.customer?.map(el => el?.customer_name).join(', ') : '-'}</td>
+                                      <td style={getLanguageBasedAlignmentTable()}>{item?.customer ? item?.customer?.map(el => el?.customer_name).join(', ') : '-'}</td>
                                     ) : el?.id === "UPDATED_AT" ? (
-                                      <td>
+                                      <td style={getLanguageBasedAlignmentTable()}>
                                         <p style={{ minWidth: '72px' }}>
                                           {moment
                                             .utc(item?.UPDATED_AT)
@@ -1016,7 +1016,7 @@ const ContainerList = () => {
 
                                       </td>
                                     ) : el?.id === "status" ? (
-                                      <td>
+                                      <td style={getLanguageBasedAlignmentTable()}>
                                         <div className="progress">
                                           <div
                                             className={
@@ -1061,7 +1061,7 @@ const ContainerList = () => {
                                         </span>
                                       </td>
                                     ) : el?.id === "LAST_COLLECTION" ? (
-                                      <td>
+                                      <td style={getLanguageBasedAlignmentTable()}>
                                         <div className="tableBadge">
                                           <span
                                             onClick={() => {
@@ -1104,7 +1104,7 @@ const ContainerList = () => {
                               ) : null} */}
                                       </td>
                                     ) : el?.id === "address" ? (
-                                      <td>
+                                      <td style={getLanguageBasedAlignmentTable()}>
                                         <p className="address-data">
                                           {item?.address}
                                         </p>
@@ -1113,13 +1113,13 @@ const ContainerList = () => {
                                         </span>
                                       </td>
                                     ) : el?.id === "container_type" ? (
-                                      <td>{item?.container_type?.name}</td>
+                                      <td style={getLanguageBasedAlignmentTable()}>{item?.container_type?.name}</td>
                                     ) : (
-                                      <td>{item[el?.id]}</td>
+                                      <td style={getLanguageBasedAlignmentTable()}>{item[el?.id]}</td>
                                     )
                               )}
 
-                            <td>
+                            <td style={getLanguageBasedAlignmentTable()}>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
                                   {" "}

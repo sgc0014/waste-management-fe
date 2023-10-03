@@ -83,10 +83,8 @@ const StyledTypo1 = styled((props) => {
   const { active, ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  display: "flex",
-  alignItems: "center",
-  gap: "5px",
-  fontSize: "10px",
+
+  fontSize: "13px",
 }));
 const StyledTypo = styled((props) => {
   const { active, checked, ...other } = props;
@@ -209,7 +207,7 @@ export const PerformanceGraph = () => {
           color = '#6395F9'
 
         } else if (key.includes("MISSED")) {
-          name = 'MISSED'
+          name = 'Missed'
           color = '#62DAAB'
 
         }
@@ -284,16 +282,55 @@ export const PerformanceGraph = () => {
     }
     return Vehicles ?? []
   }
+  const getCitiesList = () => {
+    if (selectedWorkplan) {
+      return selectedWorkplan?.cities ?? []
+    }
+    return Cities ?? []
+  }
+  const getRegionsList = () => {
+    if (selectedWorkplan) {
+      return selectedWorkplan?.regions ?? []
+    }
+    return Region ?? []
+  }
+  const getSitesList = () => {
+    if (selectedWorkplan) {
+      return selectedWorkplan?.sites ?? []
+    }
+    return Sites ?? []
+  }
+  const getZonesList = () => {
+    if (selectedWorkplan) {
+      return selectedWorkplan?.zones ?? []
+    }
+    return Zones ?? []
+  }
+  const getCustomersList = () => {
+    if (selectedWorkplan && selectedWorkplan?.customer) {
+      if (selectedWorkplan?.customer && selectedWorkplan?.customer?.hasOwnProperty('customer_name') && !!selectedWorkplan?.customer?.customer_name.length) {
+        return [selectedWorkplan?.customer] ?? []
+
+      } else {
+        return []
+      }
+    }
+    return ((allCustomer &&
+      allCustomer.results) ? allCustomer.results : []) ?? []
+  }
 
   const CustomTooltip = ({ active, payload, label }) => {
     console.log('payload', payload, label)
     if (active && payload && payload.length) {
       return (
-        <Box textAlign={'left'}>
-          <Typography fontSize={'small'} className="label">{`Workplan : ${payload[0].value}`}</Typography>
-          <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[1].value}`}</Typography>
-          <Typography fontSize={'small'} className="label">{`WP Instance : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
-        </Box>
+        <Card >
+          <Box p={'10px'} textAlign={'left'}>
+            <Typography fontSize={'small'} className="label">{`Workplan : ${payload[0].value}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[1].value}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`WP Instance : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
+          </Box>
+
+        </Card>
       );
     }
 
@@ -303,10 +340,29 @@ export const PerformanceGraph = () => {
     console.log('payload', payload, label)
     if (active && payload && payload.length) {
       return (
-        <Box textAlign={'left'}>
-          <Typography fontSize={'small'} className="label">{`Label : ${payload[0].payload?.LABEL}`}</Typography>
-          <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[0].payload?.VALUE}`}</Typography>
-        </Box>
+        <Card >
+          <Box p={'10px'} textAlign={'left'}>
+            <Typography fontSize={'small'} className="label">{`Label : ${payload[0].payload?.LABEL}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[0].payload?.VALUE}`}</Typography>
+          </Box>
+
+        </Card>
+      );
+    }
+
+    return null;
+  };
+  const CustomPieTooltip = ({ active, payload, label }) => {
+    console.log('payload', payload, label)
+    if (active && payload && payload.length) {
+      return (
+        <Card textAlign={'left'}>
+          <Box p={'10px'}>
+
+            <Typography fontSize={'small'} className="label">{` ${payload[0].payload?.name} : ${payload[0].payload?.value}%`}</Typography>
+          </Box>
+
+        </Card>
       );
     }
 
@@ -389,7 +445,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Cities")}  ({Cities?.length ?? 0})
+                    {translate("Cities")}  ({getCitiesList()?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("zones")}
@@ -398,7 +454,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Zones")} ({Zones?.length ?? 0})
+                    {translate("Zones")} ({getZonesList()?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("region")}
@@ -407,7 +463,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Region")} ({Region?.length ?? 0})
+                    {translate("Region")} ({getRegionsList()?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("sites")}
@@ -416,11 +472,10 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Sites")} ({Sites?.length ?? 0})
+                    {translate("Sites")} ({getSitesList()?.length ?? 0})
                   </Typography>
 
                 </Box>
-                {console.log('Cities', Cities, selectedCities)}
                 {/* options list  for vehicle and driver */}
                 {performanceBy === "cities" ? (
                   <Box
@@ -435,8 +490,8 @@ export const PerformanceGraph = () => {
                       overflow: "auto",
                     }}
                   >
-                    {Cities &&
-                      Cities.map((driver) => (
+                    {getCitiesList() &&
+                      getCitiesList().map((driver) => (
                         <FormControlLabel
                           control={
                             <Checkbox
@@ -492,8 +547,8 @@ export const PerformanceGraph = () => {
                         overflow: "auto",
                       }}
                     >
-                      {Zones &&
-                        Zones.map((driver) => (
+                      {getZonesList() &&
+                        getZonesList().map((driver) => (
                           <FormControlLabel
                             control={
                               <Checkbox
@@ -545,8 +600,8 @@ export const PerformanceGraph = () => {
                         overflow: "auto",
                       }}
                     >
-                      {Region &&
-                        Region.map((driver) => (
+                      {getRegionsList() &&
+                        getRegionsList().map((driver) => (
                           <FormControlLabel
                             control={
                               <Checkbox
@@ -599,8 +654,8 @@ export const PerformanceGraph = () => {
                           overflow: "auto",
                         }}
                       >
-                        {Sites &&
-                          Sites.map((driver) => (
+                        {getSitesList() &&
+                          getSitesList().map((driver) => (
                             <FormControlLabel
                               control={
                                 <Checkbox
@@ -736,7 +791,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Customers")} ({allCustomer?.results?.length ?? 0})
+                    {translate("Customers")} ({getCustomersList().length ?? 0})
                   </Typography>
                 </Box>
                 {/* options list  for vehicle and driver */}
@@ -857,9 +912,8 @@ export const PerformanceGraph = () => {
                         overflow: "auto",
                       }}
                     >
-                      {allCustomer &&
-                        allCustomer.results &&
-                        allCustomer.results.map((driver) => (
+                      {getCustomersList() &&
+                        getCustomersList().map((driver) => (
                           <FormControlLabel
                             control={
                               <Checkbox
@@ -954,7 +1008,7 @@ export const PerformanceGraph = () => {
 
 
                 </Pie>
-                <Tooltip />
+                <Tooltip content={<CustomPieTooltip />} />
 
               </PieChart>
             </ResponsiveContainer>
@@ -964,14 +1018,19 @@ export const PerformanceGraph = () => {
                 flexDirection: "column",
                 gap: "10px",
                 alignItems: "start",
+                width: '320px'
               }}
             >
               {formattedVehicleData.map(data => (
-                <StyledTypo1 sx={{ textAlign: 'center' }}>
+                <Box display={'flex'} gap={'5px'} alignItems={'center'}>
                   <StyledBox color={data?.fill} />
-                  {data?.value ?? "-"} %{" "}
-                  {translate(data?.name)}
-                </StyledTypo1>
+
+                  <StyledTypo1 sx={{ textAlign: 'center' }}>
+                    {data?.value ?? "-"} %{" "}
+                    {translate(data?.name)}
+                  </StyledTypo1>
+                </Box>
+
               ))}
 
             </Box>

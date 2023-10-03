@@ -6,7 +6,7 @@ import {
   TablePagination,
 } from "@mui/material";
 import { uniq } from "lodash";
-import React from "react";
+import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   EnhancedTableHead,
@@ -45,238 +45,243 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const rows = reportsData?.data ?? [];
 
   console.log(" SUMMARY row==>>", reportsData);
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: "PLATE_ID",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate("PLATE_ID"),
-      visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("PLATE_ID")
-          : true) ?? true,
-      sortKey: "PLATE_ID",
-    },
-    {
-      id: "CITY",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("CITY"),
-      visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("CITY")
-          : true) ?? true,
-      sortKey: "CITY",
-    },
-    {
-      id: "EVENT_START",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate("EVENT_START"),
-      visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("EVENT_START")
-          : true) ?? true,
-      sortKey: "EVENT_START",
-    },
-    {
-      id: "TOTAL_LIFTS",
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate("TOTAL_LIFTS"),
-      visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("TOTAL_LIFTS")
-          : true) ?? true,
-      sortKey: "TOTAL_LIFTS",
-    },
-    {
-      id: dashboardType === "input3" ? "TOTAL_BINS" : "TOTAL_BINS",
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: `${dashboardType === "input3"
-        ? translate("Containers")
-        : translate("TOTAL_BINS")
-        }`,
-      visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("TOTAL_BINS")
-          : true) ?? true,
-      sortKey: "TOTAL_BINS",
-    },
-    {
-      id: dashboardType === "input3" ? "SERIAL" : "POSITION_OPEN",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label:
-        dashboardType === "input3"
-          ? translate("Container Serial")
-          : translate("POSITION_OPEN"),
-      visible:
-        dashboardType === "input3"
-          ?
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("SERIAL")
-            : true)
-          :
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("POSITION_OPEN")
-            : true)
-      ,
-      sortKey:
-        dashboardType === "input3" ?
-          "SERIAL"
-          : "POSITION_OPEN"
-      ,
-    },
+  const [headCells, setHeadCells] = React.useState([]);
 
-    {
-      id: "POSITION_CLOSE",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate("POSITION_CLOSE"),
-      visible:
-        dashboardType === "input3"
-          ? false
-          : (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("POSITION_CLOSE")
-            : true) ?? true,
-      sortKey: "POSITION_CLOSE",
-    },
-    {
-      id: "SIZE_240_360",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: "240/360",
-      visible:
-        dashboardType === "input3"
-          ? false
-          : (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("SIZE_240_360")
-            : true) ?? true,
-      sortKey: "SIZE_240_360",
-    },
-    {
-      id: "SIZE_770_1100",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: "770/1100",
-      visible:
-        dashboardType === "input3"
-          ? false
-          : (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("SIZE_770_1100")
-            : true) ?? true,
-      sortKey: "SIZE_770_1100",
-    },
-    {
-      id: "COLOR_GREEN",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate("COLOR_GREEN"),
-      visible:
-        dashboardType === "input3"
-          ? false :
+  useEffect(() => {
+    setHeadCells([
+      {
+        id: "PLATE_ID",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("PLATE_ID"),
+        visible:
           (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("COLOR_GREEN")
+            ? Object.keys(rows[0]).includes("PLATE_ID")
             : true) ?? true,
-      sortKey: "COLOR_GREEN",
-    },
-    {
-      id: "COLOR_BLUE",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate("COLOR_BLUE"),
-      visible:
-        dashboardType === "input3"
-          ? false :
+        sortKey: "PLATE_ID",
+      },
+      {
+        id: "CITY",
+        numeric: false,
+        disablePadding: true,
+        sortable: true,
+        label: translate("CITY"),
+        visible:
           (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("COLOR_BLUE")
+            ? Object.keys(rows[0]).includes("CITY")
             : true) ?? true,
-      sortKey: "COLOR_BLUE",
-    },
-    {
-      id: "COLOR_ORANGE",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate("COLOR_ORANGE"),
-      visible:
-        dashboardType === "input3"
-          ? false :
+        sortKey: "CITY",
+      },
+      {
+        id: "EVENT_START",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("EVENT_START"),
+        visible:
           (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("COLOR_ORANGE")
+            ? Object.keys(rows[0]).includes("EVENT_START")
             : true) ?? true,
-      sortKey: "COLOR_ORANGE",
-    },
-    {
-      id: "COLOR_UNKNOWN",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate("COLOR_UNKNOWN"),
-      visible:
-        dashboardType === "input3"
-          ? false :
+        sortKey: "EVENT_START",
+      },
+      {
+        id: "TOTAL_LIFTS",
+        numeric: true,
+        disablePadding: false,
+        sortable: false,
+        label: translate("TOTAL_LIFTS"),
+        visible:
           (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("COLOR_UNKNOWN")
+            ? Object.keys(rows[0]).includes("TOTAL_LIFTS")
             : true) ?? true,
-      sortKey: "COLOR_UNKNOWN",
-    },
-    {
-      id: "CAPACITY_0",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate("CAPACITY_0"),
-      visible:
-        dashboardType === "input3"
-          ? false
-          : (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("CAPACITY_0")
+        sortKey: "TOTAL_LIFTS",
+      },
+      {
+        id: dashboardType === "input3" ? "TOTAL_BINS" : "TOTAL_BINS",
+        numeric: true,
+        disablePadding: false,
+        sortable: false,
+        label: `${dashboardType === "input3"
+          ? translate("Containers")
+          : translate("TOTAL_BINS")
+          }`,
+        visible:
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("TOTAL_BINS")
             : true) ?? true,
-      sortKey: "CAPACITY_0",
-    },
-    {
-      id: "CAPACITY_50",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate("CAPACITY_50"),
-      visible:
-        dashboardType === "input3"
-          ? false
-          : (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("CAPACITY_50")
-            : true) ?? true,
-      sortKey: "CAPACITY_50",
-    },
-    {
-      id: "CAPACITY_100",
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate("CAPACITY_100"),
-      visible:
-        dashboardType === "input3"
-          ? false
-          : (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("CAPACITY_100")
-            : true) ?? true,
-      sortKey: "CAPACITY_100",
-    },
-  ]);
+        sortKey: "TOTAL_BINS",
+      },
+      {
+        id: dashboardType === "input3" ? "SERIAL" : "POSITION_OPEN",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label:
+          dashboardType === "input3"
+            ? translate("Container Serial")
+            : translate("POSITION_OPEN"),
+        visible:
+          dashboardType === "input3"
+            ?
+            (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("SERIAL")
+              : true)
+            :
+            (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("POSITION_OPEN")
+              : true)
+        ,
+        sortKey:
+          dashboardType === "input3" ?
+            "SERIAL"
+            : "POSITION_OPEN"
+        ,
+      },
+
+      {
+        id: "POSITION_CLOSE",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("POSITION_CLOSE"),
+        visible:
+          dashboardType === "input3"
+            ? false
+            : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("POSITION_CLOSE")
+              : true) ?? true,
+        sortKey: "POSITION_CLOSE",
+      },
+      {
+        id: "SIZE_240_360",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: "240/360",
+        visible:
+          dashboardType === "input3"
+            ? false
+            : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("SIZE_240_360")
+              : true) ?? true,
+        sortKey: "SIZE_240_360",
+      },
+      {
+        id: "SIZE_770_1100",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: "770/1100",
+        visible:
+          dashboardType === "input3"
+            ? false
+            : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("SIZE_770_1100")
+              : true) ?? true,
+        sortKey: "SIZE_770_1100",
+      },
+      {
+        id: "COLOR_GREEN",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("COLOR_GREEN"),
+        visible:
+          dashboardType === "input3"
+            ? false :
+            (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("COLOR_GREEN")
+              : true) ?? true,
+        sortKey: "COLOR_GREEN",
+      },
+      {
+        id: "COLOR_BLUE",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("COLOR_BLUE"),
+        visible:
+          dashboardType === "input3"
+            ? false :
+            (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("COLOR_BLUE")
+              : true) ?? true,
+        sortKey: "COLOR_BLUE",
+      },
+      {
+        id: "COLOR_ORANGE",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("COLOR_ORANGE"),
+        visible:
+          dashboardType === "input3"
+            ? false :
+            (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("COLOR_ORANGE")
+              : true) ?? true,
+        sortKey: "COLOR_ORANGE",
+      },
+      {
+        id: "COLOR_UNKNOWN",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("COLOR_UNKNOWN"),
+        visible:
+          dashboardType === "input3"
+            ? false :
+            (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("COLOR_UNKNOWN")
+              : true) ?? true,
+        sortKey: "COLOR_UNKNOWN",
+      },
+      {
+        id: "CAPACITY_0",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("CAPACITY_0"),
+        visible:
+          dashboardType === "input3"
+            ? false
+            : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("CAPACITY_0")
+              : true) ?? true,
+        sortKey: "CAPACITY_0",
+      },
+      {
+        id: "CAPACITY_50",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("CAPACITY_50"),
+        visible:
+          dashboardType === "input3"
+            ? false
+            : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("CAPACITY_50")
+              : true) ?? true,
+        sortKey: "CAPACITY_50",
+      },
+      {
+        id: "CAPACITY_100",
+        numeric: true,
+        disablePadding: false,
+        sortable: false,
+        label: translate("CAPACITY_100"),
+        visible:
+          dashboardType === "input3"
+            ? false
+            : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("CAPACITY_100")
+              : true) ?? true,
+        sortKey: "CAPACITY_100",
+      },
+    ])
+  }, [reportsData?.data])
+
 
   const authState = useSelector((state) => state.authReducer);
 

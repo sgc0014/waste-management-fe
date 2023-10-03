@@ -53,7 +53,7 @@ import {
 import { AddContainerDialog } from "../Container/AddContainerDialog.js";
 import { FilterContainerTypeDialog } from "./FilterContainerTypeDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
-import { translate } from "../../helpers/common.js";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
 
 const Test = () => {
   const dispatch = useDispatch();
@@ -484,7 +484,7 @@ const Test = () => {
                     <table className="table">
                       <thead>
                         <tr>
-                          <th>
+                          <th style={getLanguageBasedAlignmentTable()}>
                             <div className="table-check-box">
                               <input
                                 aria-label="option 1"
@@ -494,18 +494,18 @@ const Test = () => {
                               />
                             </div>
                           </th>
-                          <th>{translate("Container Type Name")}</th>
-                          <th>{translate("POSITION")}</th>
-                          <th>{translate("VOLUME")}</th>
-                          <th>{translate("Description")}</th>
-                          <th>{translate("Created_by")}</th>
-                          <th>{translate("Actions")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Container Type Name")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("POSITION")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("VOLUME")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Description")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Created_by")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Actions")}</th>
                         </tr>
                       </thead>
                       <tbody>
                         {getAllContainerType?.map((item, index) => (
                           <tr key={index}>
-                            <td>
+                            <td style={getLanguageBasedAlignmentTable()}>
                               <div className="table-check-box">
                                 <input
                                   aria-label="option 1"
@@ -518,15 +518,15 @@ const Test = () => {
                                 />
                               </div>
                             </td>
-                            <td>{item?.name}</td>
-                            <td>{item?.position?.title}</td>
-                            <td>{item?.container_volume} L</td>
-                            <td>
+                            <td style={getLanguageBasedAlignmentTable()}>{item?.name}</td>
+                            <td style={getLanguageBasedAlignmentTable()}>{item?.position?.title}</td>
+                            <td style={getLanguageBasedAlignmentTable()}>{item?.container_volume} L</td>
+                            <td style={getLanguageBasedAlignmentTable()}>
                               {item?.description ? item?.description : "-"}
                             </td>
-                            <td>{item?.created_by?.username}</td>
+                            <td style={getLanguageBasedAlignmentTable()}>{item?.created_by?.username}</td>
 
-                            <td>
+                            <td style={getLanguageBasedAlignmentTable()}>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
                                   {" "}
