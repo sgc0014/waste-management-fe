@@ -389,9 +389,7 @@ function WorkplanDetails() {
                 >
                   {translate("Ended")}
                 </StyledBox>
-                <IconButton>
-                  <img src={downloadSvg} alt="download" />
-                </IconButton>
+
                 <IconButton onClick={handleExportClick}>
                   <img src={downloadSvg} alt="download" />
                 </IconButton>
