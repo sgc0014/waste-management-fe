@@ -326,7 +326,7 @@ export const PerformanceGraph = () => {
         <Card >
           <Box p={'10px'} textAlign={'left'}>
             <Typography fontSize={'small'} className="label">{`Workplan : ${payload[0].value}`}</Typography>
-            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[1].value}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection && !performanceLoading ? 'Collected' : "Duration(Hours)"} : ${payload[1].value}`}</Typography>
             <Typography fontSize={'small'} className="label">{`WP Instance : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
           </Box>
 
@@ -343,7 +343,7 @@ export const PerformanceGraph = () => {
         <Card >
           <Box p={'10px'} textAlign={'left'}>
             <Typography fontSize={'small'} className="label">{`Label : ${payload[0].payload?.LABEL}`}</Typography>
-            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection ? 'Collected' : "Duration(Hours)"} : ${payload[0].payload?.VALUE}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection && !performanceLoading ? 'Collected' : "Duration(Hours)"} : ${payload[0].payload?.VALUE}`}</Typography>
           </Box>
 
         </Card>
@@ -1139,7 +1139,7 @@ export const PerformanceGraph = () => {
             <Typography sx={{ fontSize: "12px" }}>
               <span style={{ color: "#CECCDB" }}>{translate('Total')} :</span>{" "}
               <span>
-                {(performanceData && getSum(performanceData)) ?? "-"} {performanceContainerCollection ? translate("Containers") : translate("Hours")}
+                {(performanceData && getSum(performanceData)) ?? "-"} {performanceContainerCollection && !performanceLoading ? translate("Containers") : translate("Hours")}
               </span>
             </Typography>
           </Box>
@@ -1185,7 +1185,7 @@ export const PerformanceGraph = () => {
                     name={'Value'}
                     dataKey="VALUE"
                     label={{
-                      value: performanceContainerCollection ? 'Collected' : "Duration(Hours)",
+                      value: performanceContainerCollection && !performanceLoading ? 'Collected' : "Duration(Hours)",
                       position: "top",
                       offset: 13,
                       style: {
@@ -1236,7 +1236,7 @@ export const PerformanceGraph = () => {
                   <XAxis dataKey="LABEL" tick={{ fontSize: 10 }} />
                   <YAxis
                     label={{
-                      value: performanceContainerCollection ? 'Collected' : "Duration(Hours)",
+                      value: performanceContainerCollection && !performanceLoading ? 'Collected' : "Duration(Hours)",
                       position: "top",
                       offset: 13,
                       style: {
