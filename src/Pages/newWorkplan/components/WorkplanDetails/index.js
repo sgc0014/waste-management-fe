@@ -389,9 +389,7 @@ function WorkplanDetails() {
                 >
                   {translate("Ended")}
                 </StyledBox>
-                <IconButton>
-                  <img src={downloadSvg} alt="download" />
-                </IconButton>
+
                 <IconButton onClick={handleExportClick}>
                   <img src={downloadSvg} alt="download" />
                 </IconButton>
@@ -833,7 +831,16 @@ function WorkplanDetails() {
                 {translate("Total number of Containers")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-                {(selectedWorkplanCountainers && selectedWorkplanCountainers.length) ??
+                {(selectedWorkplan && selectedWorkplan?.total_planned) ??
+                  "-"}
+              </StyledTypo2>
+            </StyledBox1>
+            <StyledBox1>
+              <StyledTypo1>
+                {translate("Total number of Planned Container")}
+              </StyledTypo1>{" "}
+              <StyledTypo2>
+                {(selectedWorkplanCountainers && selectedWorkplanCountainers?.length) ??
                   "-"}
               </StyledTypo2>
             </StyledBox1>

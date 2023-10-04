@@ -329,7 +329,7 @@ function PreviewWorkplan() {
         })
       );
       dispatch(onSelectCurrentWorkplan({ id: id }, false));
-      dispatch(fetchWorkplanPerformance({ id: id }, false));
+      dispatch(fetchWorkplanPerformance());
 
 
       dispatch(resetWorkplan());

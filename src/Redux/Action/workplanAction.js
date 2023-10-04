@@ -1219,6 +1219,9 @@ export const onSelectCurrentWorkplan =
             );
           }
 
+          dispatch(fetchWorkplanPerformance())
+
+
         } else {
           dispatch(
             setWorkplanAllFilter({
@@ -1628,7 +1631,7 @@ export const onSaveNoteSuccess = (data) => ({
   payload: data,
 });
 
-export const fetchWorkplanPerformance = (workplan) => async (dispatch, getState) => {
+export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
     const {
@@ -1649,8 +1652,8 @@ export const fetchWorkplanPerformance = (workplan) => async (dispatch, getState)
     dispatch(fetchWorkplanPerformanceStart());
 
     const finalWorkplan =
-      workplan ?
-        [workplan?.id]
+      selectedWorkplan ?
+        [selectedWorkplan?.id]
         :
         undefined;
 
