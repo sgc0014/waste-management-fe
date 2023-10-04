@@ -146,6 +146,7 @@ const ThresholdList = ({
             target: {
               ...target,
               collectedContainerNumber: [0, res?.data?.container_count ?? 100],
+              total_planned: res?.data?.container_count ?? 100
             },
           }))
 
@@ -157,6 +158,8 @@ const ThresholdList = ({
               target: {
                 ...target,
                 collectedContainerNumber: [0, 100],
+                total_planned: 100
+
               },
             })
           );
@@ -213,7 +216,7 @@ const ThresholdList = ({
                 threshold: {
                   name: `Collection Reason ${thresholdList?.length + 1}`, // required
                   threshold_type: "FULL", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
-                  thresholdValue: [0, 100],
+                  thresholdValue: [0, 0],
                   since_last_pickup_repeat_type: "WEEK", // "WEEK"/"MONTH"
                   since_last_pickup_repeat: 1,
                   rules: [],
