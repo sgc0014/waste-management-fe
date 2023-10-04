@@ -692,7 +692,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           cities: finalCityIds,
           sites: finalSiteIds,
           regions: finalRegionIds,
-          customCollectedContainerNumber: workplanState?.stateActiveTasks.includes('collectedContainerNumber'),
+          customCollectedContainerNumber: workplanState?.target.stateActiveTasks.includes('collectedContainerNumber'),
 
           thresholds: workplanState?.thresholdList?.map((el) => ({
             id: el?.id && typeof el?.id === "number" ? el?.id : undefined,
@@ -777,7 +777,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         }
       } catch (error) {
         // dispatch(resetWorkplan());
-
+        console.log('error', error)
         dispatch(saveWorkplanSuccess(data, true));
       }
 
@@ -796,7 +796,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           sites: finalSiteIds,
           regions: finalRegionIds,
           zones: finalZoneIds,
-          customCollectedContainerNumber: workplanState?.stateActiveTasks.includes('collectedContainerNumber'),
+          customCollectedContainerNumber: workplanState?.target.stateActiveTasks.includes('collectedContainerNumber'),
           thresholds: workplanState?.thresholdList?.map((el) => ({
             name: el?.name,
             threshold_type: el?.threshold_type,
