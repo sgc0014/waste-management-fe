@@ -11,7 +11,7 @@ import {
   styled,
   TextField,
 } from "@mui/material";
-import React from "react";
+import React, { useEffect } from "react";
 import warnStatus from "../../../../assets/images/warnStatus.svg";
 import successStatus from "../../../../assets/images/successStatus.svg";
 import errorStatus from "../../../../assets/images/errorStatus.svg";
@@ -43,9 +43,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { getWorkplanType } from "@/Helper";
 import moment from "moment";
 import { OutlinedButton } from "@/Components/Buttons";
-import { exportWorkplanSummary } from "@/Redux/Action/workplanAction";
+import { exportWorkplanSummary, setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import { toast } from "react-toastify";
 import axios1, { API } from '../../../../axiosConfig1';
+import axios2 from '../../../../axiosConfig';
 
 
 const StyledTypo = styled((props) => {
@@ -133,6 +134,7 @@ function WorkplanDetails() {
   ]);
   const [isAllSelected, setIsAllSelected] = React.useState(true);
 
+  const [completedDetailsMode, setCompletedDetailsMode] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [email, setEmail] = React.useState(null);
   const [dateAnchorEl, setStartDateEl] = React.useState(null);
@@ -169,13 +171,23 @@ function WorkplanDetails() {
     }
   };
 
-  const { selectedWorkplan, selectedWorkplanCountainers, workplanType, searchWorkplanList } = useSelector((state) => state.workplanReducer);
+  const { selectedWorkplan, selectedWorkplanCountainers, workplanType, completedDetails } = useSelector((state) => state.workplanReducer);
 
   const StyledImg = (url) => {
     return <img src={url} alt="alt text" style={localStorage.getItem('language') === 'he' ? { marginLeft: "7px" } : { marginRight: "7px" }} />;
   };
 
   console.log("selected", selectedOption);
+
+  useEffect(() => {
+    if (completedDetails && completedDetails?.data && !!completedDetails?.data.length) {
+      setCompletedDetailsMode(true)
+    } else {
+      setCompletedDetailsMode(false)
+
+    }
+  }, [completedDetails])
+
 
   const getAssignedTo = (workplan) => {
     if (workplan?.is_active === "driver") {
@@ -325,11 +337,24 @@ function WorkplanDetails() {
 
     }
   };
+  const getEndedDetail = async (email) => {
+
+    if (selectedWorkplan && completedDetails && completedDetails.data && !!completedDetails.data.length) {
+
+      setCompletedDetailsMode(true)
+    } else {
+      toast.error("Please select one workplan.")
+
+    }
+  };
+  const handleShowWorkplanInfo = () => {
+    setCompletedDetailsMode(false)
+  }
   return (
     <Card sx={{ height: "100%" }}>
       <Box p={2}>
         {selectedWorkplan &&
-          getWorkplanType[selectedWorkplan?.status] === "FINISHED" ? (
+          completedDetailsMode ? (
           <Box textAlign={"left"}>
             <Typography fontSize={"18px"}>{translate("Details")}</Typography>
             <Box
@@ -339,10 +364,10 @@ function WorkplanDetails() {
               alignItems={"center"}
               p={"10px 0"}
             >
-              <Typography color={"grey4.main"}>
+              <Typography color={"grey4.main"} sx={{ cursor: 'pointer' }} onClick={handleShowWorkplanInfo}>
                 {translate("Workplan")}
                 <Typography color="success.main" component="span">
-                  3453-454534
+                  {" "} {selectedWorkplan?.name}
                 </Typography>{" "}
               </Typography>
               <Box
@@ -359,7 +384,7 @@ function WorkplanDetails() {
                     color: "success.main",
                   }}
                 >
-                  {translate("Completed")}
+                  {translate("Ended")}
                 </StyledBox>
                 <IconButton>
                   <img src={downloadSvg} alt="download" />
@@ -441,15 +466,22 @@ function WorkplanDetails() {
               </Box>
             </Box>
 
-            {selectedOption.includes("COLLECTED CONTAINERS") && <InfoRow />}
+            {selectedOption.includes("COLLECTED CONTAINERS") && <InfoRow value={completedDetails?.data[0]?.collected_planned_count} target={completedDetails?.target} actual={completedDetails?.data[0]?.total_count} />}
             {selectedOption.includes("MISSED CONTAINERS") && (
-              <InfoRow type="warn" />
+              <InfoRow type="warn"
+                value={completedDetails?.data[0]?.missed_planned_count} target={completedDetails?.target} actual={completedDetails?.data[0]?.total_count}
+              />
             )}
             {selectedOption.includes("SKIPPED CONTAINERS") && (
-              <InfoRow type="error" />
+              <InfoRow type="error"
+                value={completedDetails?.data[0]?.skipped_planned_count} target={completedDetails?.target} actual={completedDetails?.data[0]?.total_count}
+              />
             )}
             {selectedOption.includes("UNPLANNED COLLECTED") && (
-              <InfoRow type="unplanned" />
+              <InfoRow type="unplanned"
+                value={completedDetails?.data[0]?.skipped_planned_count} target={completedDetails?.target} actual={completedDetails?.data[0]?.total_count}
+
+              />
             )}
             {selectedOption.includes("WORKPLAN DURATION") && <InfoRow1 />}
 
@@ -787,6 +819,7 @@ function WorkplanDetails() {
                 sx={{
                   alignItems: "center",
                 }}
+                onClick={getEndedDetail}
               >
                 <StyledTypo1>
                   {StyledImg(clock2Svg)}
@@ -1007,7 +1040,7 @@ const InfoRow1 = ({ type = "success" }) => {
     </>
   );
 };
-const InfoRow = ({ type = "success" }) => {
+const InfoRow = ({ type = "success", value, target, actual }) => {
   return (
     <>
       <Box pt={"15px"}>
@@ -1047,10 +1080,13 @@ const InfoRow = ({ type = "success" }) => {
               ? translate("Planned")
               : type === "warn"
                 ? translate("Missed")
-                : translate("Skipped")}
+                :
+                type === "unplanned" ?
+                  translate("Unplanned")
+                  : translate("Skipped")}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
-            100
+            {value ?? '-'}
           </Typography>
         </Box>
         <Box display={"flex"} flexDirection={"column"}>
@@ -1063,7 +1099,7 @@ const InfoRow = ({ type = "success" }) => {
             {translate("Target")}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
-            80
+            {target ?? '-'}
           </Typography>
         </Box>
 
@@ -1082,7 +1118,7 @@ const InfoRow = ({ type = "success" }) => {
             {translate("Actual")}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
-            100
+            {actual ?? '-'}
           </Typography>
         </Box>
 
@@ -1092,7 +1128,7 @@ const InfoRow = ({ type = "success" }) => {
           </Typography>
           <Box>
             <Typography fontWeight={"600"} fontSize={"14px"}>
-              80
+              { }
             </Typography>
             <Box sx={{ color: "#FFC530" }}>
               <LinearProgress
