@@ -35,6 +35,9 @@ import printLightSvg from "../../../../assets/images/printer.svg";
 import excelDarkSvg from "../../../../assets/images/excelDark.svg";
 import excelLightSvg from "../../../../assets/images/file-excel.svg";
 
+import actSvg from "../../../../assets/images/act.svg";
+import estSvg from "../../../../assets/images/est.svg";
+
 import { ChevronLeft, ChevronRight, FilterAlt } from "@mui/icons-material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { translate } from "@/helpers/common";
@@ -389,78 +392,105 @@ function WorkplanDetails() {
                 <IconButton>
                   <img src={downloadSvg} alt="download" />
                 </IconButton>
-                <IconButton
-                  sx={{
-                    background: (theme) => theme.palette.grey2.main,
-                    width: "34px",
-                    height: "34px",
-                  }}
-                  onClick={handleClick}
-                >
-                  <FilterAlt />
+                <IconButton onClick={handleExportClick}>
+                  <img src={downloadSvg} alt="download" />
                 </IconButton>
+
                 <Popover
                   id={"1"}
-                  open={open}
-                  anchorEl={anchorEl}
-                  onClose={handleClose}
+                  open={exportOpen}
+                  anchorEl={exportEl}
+                  onClose={handleExportClose}
                   anchorOrigin={{
                     vertical: "bottom",
                     horizontal: "left",
                   }}
-                  disableScrollLock={true}
+                  disableScrollLock={false}
                   PaperProps={{
                     sx: {
                       boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
                       borderRadius: "6px",
                       marginTop: "6px",
-                      padding: "24px 2px 2px 19px",
-                      width: "209px",
+                      padding: "1rem",
+                      width: "200px",
                     },
                   }}
                 >
                   <Box display={"flex"} flexDirection={"column"}>
-                    <Box
-                      display={"flex"}
-                      gap={"10px"}
-                      alignItems={"center"}
-                      p={"5px 19px 10px 0"}
-                    >
-                      <Button onClick={handleSelectAll} fullWidth>
-                        <Typography5>
-                          {isAllSelected
-                            ? translate("Select")
-                            : translate("Deselect")}{" "}
-                          {translate("all")}
-                        </Typography5>
-                      </Button>
-                    </Box>
+                    <StyledBox1 onClick={() => {
+                      generateDoc()
+                      setExportType("excel")
+                    }}>
+                      <img
+                        src={
+                          exportType === "excel" ? excelLightSvg : excelDarkSvg
+                        }
+                        alt="excel"
+                      />
+                      <Typography sx={{ fontSize: "9px" }}>
+                        {" "}
+                        {translate("Export as")}{" .xls"}
+                      </Typography>
+                    </StyledBox1>
+                    <StyledBox1 onClick={() => setExportType("print")}>
+                      <img
+                        src={
+                          exportType === "print" ? printLightSvg : printDarkSvg
+                        }
+                        alt="printer"
+                      />
+                      <Typography sx={{ fontSize: "9px" }}>
+                        {" "}
+                        {translate("Print")}
+                      </Typography>
+                    </StyledBox1>
+                    <StyledBox1 onClick={() => setExportType("email")}>
+                      <img
+                        src={
+                          exportType === "email"
+                            ? emailLightSvg
+                            : emailFilledSvg
+                        }
+                        alt="excel"
+                      />
+                      <Typography sx={{ fontSize: "9px" }}>
+                        {" "}
+                        {translate("Email")}
+                      </Typography>
+                    </StyledBox1>
 
-                    {selectOption?.map((option, index) => {
-                      return (
-                        <FormControlLabel
-                          sx={{
-                            flexDirection: "row-reverse",
-                            marginRight: 0,
-                            marginLeft: "0",
-                            justifyContent: "space-between",
-                          }}
-                          control={
-                            <StyledCheckbox
-                              isActive={true}
-                              checked={
-                                selectedOption?.includes(option) ? true : false
-                              }
-                              onClick={handleSelect}
-                              value={option}
-                            />
-                          }
-                          label={
-                            <CheckboxLabel>{translate(option)}</CheckboxLabel>
-                          }
-                        />
-                      );
-                    })}
+                    {exportType === "email" && <>
+                      <TextField
+                        sx={{
+                          maxWidth: "250px",
+                          mr: "10px",
+                          backgroundColor: "#F5F8FA",
+                          height: "44px",
+                          outline: "none",
+                          borderRadius: "6px",
+                          fontSize: "9px",
+                          border: "none !important",
+                          textAlign: "left",
+                          margin: ".4rem 0",
+
+                          "& fieldset": {
+                            borderWidth: 0,
+                          },
+                        }}
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value)
+                        }}
+                        variant="outlined"
+                        placeholder={"Email Here"}
+                        InputProps={{
+                          style: { height: "100%", fontSize: "9px" },
+                        }}
+                      />
+
+                      <OutlinedButton onClick={() => handleSendReport()}>{translate("Send")}</OutlinedButton>
+                    </>}
+
                   </Box>
                 </Popover>
               </Box>
@@ -479,7 +509,7 @@ function WorkplanDetails() {
             )}
             {selectedOption.includes("UNPLANNED COLLECTED") && (
               <InfoRow type="unplanned"
-                value={completedDetails?.data[0]?.skipped_planned_count} target={completedDetails?.target} actual={completedDetails?.data[0]?.total_count}
+                value={completedDetails?.data[0]?.unplanned_count} target={completedDetails?.target} actual={completedDetails?.data[0]?.total_count}
 
               />
             )}
@@ -977,11 +1007,7 @@ const InfoRow1 = ({ type = "success" }) => {
       >
         <img
           src={
-            type === "success"
-              ? successStatus
-              : type === "warn"
-                ? warnStatus
-                : errorStatus
+            estSvg
           }
           alt={"success"}
         />
@@ -998,9 +1024,15 @@ const InfoRow1 = ({ type = "success" }) => {
             |
           </Typography>
         </Box>
+        <img
+          src={
+            actSvg
+          }
+          alt={"success"}
+        />
         <Box display={"flex"} flexDirection={"column"}>
           <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
-            {translate("Planned Collected")}
+            {translate("Actual Time")}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
             80
@@ -1133,9 +1165,10 @@ const InfoRow = ({ type = "success", value, target, actual }) => {
             <Typography fontWeight={"600"} fontSize={"14px"}>
               {calculatePercentage()}
             </Typography>
-            <Box sx={{ color: "#FFC530" }}>
+            <Box sx={{ color: calculatePercentage() <= 20 ? "#d90e0f" : calculatePercentage() >= 80 ? "#59ff56" : "#FFC530" }}>
               <LinearProgress
-                color={"success"}
+                color={"inherit"}
+
                 sx={{ height: "12px", borderRadius: "12px" }}
                 variant="determinate"
                 value={calculatePercentage()}
