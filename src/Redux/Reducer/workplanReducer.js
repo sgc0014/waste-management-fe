@@ -332,7 +332,9 @@ const initialState = {
   selectWorkplanForEditLoading: false,
   FromInteractivePage: false,
   performanceLoading: false,
-  editWorkplanPressed: true
+  editWorkplanPressed: true,
+  total_planned: 100
+
 
 };
 

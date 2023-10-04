@@ -1248,7 +1248,7 @@ export const onSelectCurrentWorkplan =
               selectedCity:
                 (latestWorkplanDetail.cities ? latestWorkplanDetail.cities.map((el) => el?.name) : []) ??
                 [],
-
+              total_planned: latestWorkplanDetail?.total_planned ?? 100,
               thresholdList: latestWorkplanDetail.thresholds?.map((el) => ({
                 id: el?.id,
                 name: el?.name,
