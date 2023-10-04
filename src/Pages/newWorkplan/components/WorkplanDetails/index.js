@@ -1041,6 +1041,9 @@ const InfoRow1 = ({ type = "success" }) => {
   );
 };
 const InfoRow = ({ type = "success", value, target, actual }) => {
+  const calculatePercentage = () => {
+    return Math.ceil((value / target) * 100)
+  }
   return (
     <>
       <Box pt={"15px"}>
@@ -1128,14 +1131,14 @@ const InfoRow = ({ type = "success", value, target, actual }) => {
           </Typography>
           <Box>
             <Typography fontWeight={"600"} fontSize={"14px"}>
-              { }
+              {calculatePercentage()}
             </Typography>
             <Box sx={{ color: "#FFC530" }}>
               <LinearProgress
                 color={"success"}
                 sx={{ height: "12px", borderRadius: "12px" }}
                 variant="determinate"
-                value={100}
+                value={calculatePercentage()}
               />
             </Box>
           </Box>

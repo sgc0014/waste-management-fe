@@ -692,6 +692,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           cities: finalCityIds,
           sites: finalSiteIds,
           regions: finalRegionIds,
+          total_planned: workplanState?.target?.total_planned ?? 100,
+
           custom_collected_container_number: workplanState?.target.stateActiveTasks.includes('collectedContainerNumber'),
 
           thresholds: workplanState?.thresholdList?.map((el) => ({
@@ -796,6 +798,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           sites: finalSiteIds,
           regions: finalRegionIds,
           zones: finalZoneIds,
+          total_planned: workplanState?.target?.total_planned ?? 100,
           custom_collected_container_number: workplanState?.target.stateActiveTasks.includes('collectedContainerNumber'),
           thresholds: workplanState?.thresholdList?.map((el) => ({
             name: el?.name,
@@ -1265,7 +1268,6 @@ export const onSelectCurrentWorkplan =
               selectedCity:
                 (latestWorkplanDetail.cities ? latestWorkplanDetail.cities.map((el) => el?.name) : []) ??
                 [],
-              total_planned: latestWorkplanDetail?.total_planned ?? 100,
               thresholdList: latestWorkplanDetail.thresholds?.map((el) => ({
                 id: el?.id,
                 name: el?.name,
@@ -1307,6 +1309,7 @@ export const onSelectCurrentWorkplan =
                   latestWorkplanDetail.collection_container_number ?? 80,
                 ],
                 workingHours: [0, latestWorkplanDetail.working_hour ?? 18],
+                total_planned: latestWorkplanDetail?.total_planned
               },
               totalContainers: latestWorkplanDetail.total_containers
                 ? latestWorkplanDetail.total_containers

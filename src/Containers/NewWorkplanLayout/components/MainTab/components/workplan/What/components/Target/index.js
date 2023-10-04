@@ -43,6 +43,7 @@ function Target({ setActiveTab }) {
     collectedWeight,
     workingHours,
     stateActiveTasks = [],
+    total_planned
   } = target;
 
   console.log("ut", collectedContainerNumber, collectedContainerPercentage);
@@ -53,7 +54,7 @@ function Target({ setActiveTab }) {
       range: collectedContainerNumber,
       id: "collectedContainerNumber",
       customMinValue: 0,
-      customMaxValue: containersCount,
+      customMaxValue: total_planned,
     },
     // {
     //   name: "Collected Containers (%)",

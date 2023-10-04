@@ -109,7 +109,7 @@ export default function CustomSlider({
           content: '""',
           width: active ? "0" : "100%",
           height: "100%",
-          left: "0",
+          left: "-14px",
           top: "0",
           backgroundColor: "#FFFFFF",
           opacity: active ? 0 : 0.7,
