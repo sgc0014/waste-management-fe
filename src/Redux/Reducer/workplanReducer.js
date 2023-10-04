@@ -333,7 +333,8 @@ const initialState = {
   FromInteractivePage: false,
   performanceLoading: false,
   editWorkplanPressed: true,
-  total_planned: 100
+  total_planned: 100,
+  completedDetails: null
 
 
 };

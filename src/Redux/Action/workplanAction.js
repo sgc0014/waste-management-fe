@@ -692,7 +692,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           cities: finalCityIds,
           sites: finalSiteIds,
           regions: finalRegionIds,
-          customCollectedContainerNumber: workplanState?.target.stateActiveTasks.includes('collectedContainerNumber'),
+          custom_collected_container_number: workplanState?.target.stateActiveTasks.includes('collectedContainerNumber'),
 
           thresholds: workplanState?.thresholdList?.map((el) => ({
             id: el?.id && typeof el?.id === "number" ? el?.id : undefined,
@@ -701,7 +701,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             waste_categories: el?.rules?.map((d) => d?.id),
             threshold_value: el?.thresholdValue[1],
             threshold_unit: el?.threshold_type === "FULL" ? "%" : null,
-            customFullness: el?.customFullness
+            custom_fullness: el?.customFullness
 
           })),
           week_days:
@@ -796,14 +796,14 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           sites: finalSiteIds,
           regions: finalRegionIds,
           zones: finalZoneIds,
-          customCollectedContainerNumber: workplanState?.target.stateActiveTasks.includes('collectedContainerNumber'),
+          custom_collected_container_number: workplanState?.target.stateActiveTasks.includes('collectedContainerNumber'),
           thresholds: workplanState?.thresholdList?.map((el) => ({
             name: el?.name,
             threshold_type: el?.threshold_type,
             waste_categories: el?.rules?.map((d) => d?.id),
             threshold_value: el?.thresholdValue[1],
             threshold_unit: el?.threshold_type === "FULL" ? "%" : null,
-            customFullness: el?.customFullness
+            custom_fullness: el?.customFullness
 
           })),
 
@@ -1160,7 +1160,24 @@ export const onSelectCurrentWorkplan =
           //get container list of workplan
 
           let allContainers = []
+          try {
+            const { data } = await axios3
+              .get(
+                `/workplan/workplan_details/${workplan?.id}/`)
+            dispatch(
+              setWorkplanAllFilter({
+                completedDetails: data?.data && !!data?.data.length ? data : null
+              })
+            );
 
+          } catch (error) {
+            dispatch(
+              setWorkplanAllFilter({
+                completedDetails: null
+              })
+            );
+
+          }
           try {
             const { data } = await axios3.get(`workplan/workplan_status/${workplan?.id}`);
             if (data?.data && data?.data?.containers && !!data?.data?.containers.length) {
@@ -1261,9 +1278,9 @@ export const onSelectCurrentWorkplan =
                 since_last_pickup_repeat_type: el?.since_last_pickup_repeat_type,
                 since_last_pickup_repeat: el?.since_last_pickup_repeat,
                 rules: waste_categories.filter(waste => waste?.thresholds.map(d => d?.id).includes(el?.id) ?? false) ?? [],
-                customFullness: el?.customFullness ?? false
+                custom_fullness: el?.customFullness ?? false
               })),
-
+              custom_collected_container_number: latestWorkplanDetail?.custom_collected_container_number,
               selectedZone:
                 (latestWorkplanDetail.zones ? latestWorkplanDetail.zones?.map((el) => el?.name) : []) ??
                 [],
@@ -1283,7 +1300,7 @@ export const onSelectCurrentWorkplan =
               //     ? latestWorkplanDetail.location.map((el) => el?.name)
               //     : []) ?? [],
               target: {
-                stateActiveTasks: ["collectedContainerNumber"],
+                stateActiveTasks: latestWorkplanDetail?.custom_collected_container_number ? ["collectedContainerNumber"] : [],
 
                 collectedContainerNumber: [
                   0,
@@ -1632,9 +1649,7 @@ export const fetchWorkplanPerformance = (workplan) => async (dispatch, getState)
       workplan ?
         [workplan?.id]
         :
-        !!workplanList.length
-          ? workplanList.map((el) => el?.id).reduce((f, s) => `${f}','${s}`)
-          : undefined;
+        undefined;
 
     const final_driver_ids = !!selectedDriverGraph.length
       ? selectedDriverGraph
