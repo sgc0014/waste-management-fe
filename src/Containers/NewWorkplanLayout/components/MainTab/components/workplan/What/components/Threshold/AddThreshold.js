@@ -570,6 +570,7 @@ const ThresholdAdd = ({
                     disabled={customFullness}
                     onClick={() => {
                       handleThresholdChange(true, "customFullness");
+
                     }}
                     sx={{
                       border: "1px solid #5E5E5E",
@@ -582,8 +583,16 @@ const ThresholdAdd = ({
                   <IconButton
                     disabled={!customFullness}
                     onClick={() => {
-                      handleThresholdChange(false, "customFullness");
 
+                      dispatch(
+                        setWorkplanAllFilter({
+                          threshold: {
+                            ...threshold,
+                            customFullness: false,
+                            thresholdValue: [0, 0]
+                          },
+                        })
+                      );
                     }}
                     sx={{
                       border: "1px solid #5E5E5E",

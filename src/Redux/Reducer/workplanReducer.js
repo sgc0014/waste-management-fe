@@ -295,6 +295,8 @@ const initialState = {
     since_last_pickup_repeat: 1,
     thresholdUnit: "null",
     rules: [],
+    total_planned: 100,
+
   },
   thresholdList: [
     // {
@@ -333,7 +335,6 @@ const initialState = {
   FromInteractivePage: false,
   performanceLoading: false,
   editWorkplanPressed: true,
-  total_planned: 100,
   completedDetails: null
 
 
