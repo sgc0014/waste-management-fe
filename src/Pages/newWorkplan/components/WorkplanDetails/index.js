@@ -183,7 +183,7 @@ function WorkplanDetails() {
   console.log("selected", selectedOption);
 
   useEffect(() => {
-    if (completedDetails && completedDetails?.data && !!completedDetails?.data.length) {
+    if (completedDetails) {
       setCompletedDetailsMode(true)
     } else {
       setCompletedDetailsMode(false)
@@ -346,7 +346,7 @@ function WorkplanDetails() {
 
       setCompletedDetailsMode(true)
     } else {
-      toast.error("Please select one workplan.")
+      toast.error("Workplan no result found.")
 
     }
   };
@@ -494,20 +494,20 @@ function WorkplanDetails() {
               </Box>
             </Box>
 
-            {selectedOption.includes("COLLECTED CONTAINERS") && <InfoRow value={completedDetails?.data[0]?.collected_planned_count} target={completedDetails?.target} actual={completedDetails?.data[0]?.total_count} />}
+            {selectedOption.includes("COLLECTED CONTAINERS") && <InfoRow value={completedDetails?.collected_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count} />}
             {selectedOption.includes("MISSED CONTAINERS") && (
               <InfoRow type="warn"
-                value={completedDetails?.data[0]?.missed_planned_count} target={completedDetails?.target} actual={completedDetails?.data[0]?.total_count}
+                value={completedDetails?.missed_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
               />
             )}
             {selectedOption.includes("SKIPPED CONTAINERS") && (
               <InfoRow type="error"
-                value={completedDetails?.data[0]?.skipped_planned_count} target={completedDetails?.target} actual={completedDetails?.data[0]?.total_count}
+                value={completedDetails?.skipped_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
               />
             )}
             {selectedOption.includes("UNPLANNED COLLECTED") && (
               <InfoRow type="unplanned"
-                value={completedDetails?.data[0]?.unplanned_count} target={completedDetails?.target} actual={completedDetails?.data[0]?.total_count}
+                value={completedDetails?.unplanned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
 
               />
             )}
