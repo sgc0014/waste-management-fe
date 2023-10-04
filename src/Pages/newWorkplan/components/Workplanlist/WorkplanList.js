@@ -206,11 +206,12 @@ function WorkplanList({ handleChange }) {
     } else {
       //select deselect workplan on click
       if (workplan?.id === selectedWorkplan?.id) {
-        dispatch(fetchWorkplanPerformance())
 
         dispatch(
           setWorkplanAllFilter({ selectedWorkplan: null }))
         dispatch(resetWorkplan())
+        dispatch(fetchWorkplanPerformance())
+
       } else {
         dispatch(
           setWorkplanAllFilter({
@@ -218,7 +219,6 @@ function WorkplanList({ handleChange }) {
           })
         );
         dispatch(onSelectCurrentWorkplan(workplan, edit));
-        dispatch(fetchWorkplanPerformance(workplan))
 
 
       }
