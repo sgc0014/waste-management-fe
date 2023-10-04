@@ -146,6 +146,7 @@ const ThresholdList = ({
             target: {
               ...target,
               collectedContainerNumber: [0, res?.data?.container_count ?? 100],
+              total_planned: res?.data?.container_count ?? 100
             },
           }))
 
@@ -157,6 +158,8 @@ const ThresholdList = ({
               target: {
                 ...target,
                 collectedContainerNumber: [0, 100],
+                total_planned: 100
+
               },
             })
           );

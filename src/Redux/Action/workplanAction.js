@@ -1248,7 +1248,7 @@ export const onSelectCurrentWorkplan =
               selectedCity:
                 (latestWorkplanDetail.cities ? latestWorkplanDetail.cities.map((el) => el?.name) : []) ??
                 [],
-
+              total_planned: latestWorkplanDetail?.total_planned ?? 100,
               thresholdList: latestWorkplanDetail.thresholds?.map((el) => ({
                 id: el?.id,
                 name: el?.name,
@@ -1664,6 +1664,7 @@ export const fetchWorkplanPerformance = (workplan) => async (dispatch, getState)
 
     } try {
       if (performanceGroupBy === 'daily') {
+        let finalData = []
         const { data } = await axios.get(
           `/api/work_plan/graph/get_work_plan_performance_daily`,
           {
@@ -1683,9 +1684,17 @@ export const fetchWorkplanPerformance = (workplan) => async (dispatch, getState)
             },
           }
         );
-        dispatch(fetchWorkplanPerformanceSuccess(data));
+        if (!performanceContainerCollection) {
+          finalData =
+            data && !!data.length ? data.map(el => ({ ...el, VALUE: Math.ceil(el?.VALUE / 60) })) : data
+        } else {
+          finalData = data
+        }
+        dispatch(fetchWorkplanPerformanceSuccess(finalData));
 
       } else {
+        let finalData = []
+
         const { data } = await axios.get(
           `/api/work_plan/graph/get_work_plan_performance`,
           {
@@ -1706,7 +1715,13 @@ export const fetchWorkplanPerformance = (workplan) => async (dispatch, getState)
             },
           }
         );
-        dispatch(fetchWorkplanPerformanceSuccess(data));
+        if (!performanceContainerCollection) {
+          finalData =
+            data && !!data.length ? data.map(el => ({ ...el, VALUE: Math.ceil(el?.VALUE / 60) })) : data
+        } else {
+          finalData = data
+        }
+        dispatch(fetchWorkplanPerformanceSuccess(finalData));
       }
 
     } catch (error) {

@@ -783,7 +783,7 @@ function Calendar({
         {!previewMode && <BackButton onClick={() => setActiveTab("where")} />}{" "}
         {!previewMode && (
           <ContainedButton setActiveTab={() => {
-            if ((end_date && !!end_date.length) && (start_date && !!start_date.length)) {
+            if (repeat === 'INSTANT' || ((end_date && !!end_date.length) && (start_date && !!start_date.length))) {
               setActiveTab("what")
               return
             }
