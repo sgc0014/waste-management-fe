@@ -149,7 +149,19 @@ const Header = () => {
     FirstheaderButton = { title: translate("Driver"), url: "/drivers" };
   }
   if (window.location.pathname === "/sitestypes") {
-    placesType = translate("Sites Type");
+    placesType = translate("Site Type List");
+  }
+  if (window.location.pathname === "/sites") {
+    placesType = translate("Site List");
+  }
+  if (window.location.pathname === "/regiontypes") {
+    placesType = translate("Region Type List");
+  }
+  if (window.location.pathname === "/region") {
+    placesType = translate("Region List");
+  }
+  if (window.location.pathname === "/users") {
+    placesType = translate("Users List");
   }
 
   const handleLogout = () => {
@@ -194,7 +206,7 @@ const Header = () => {
             <div>
               <h3>
                 {translate(placesType)}{" "}
-                {window.location.pathname !== "/zonetypes" && window.location.pathname !== "/zones" && window.location.pathname !== "/locationtypes" && window.location.pathname !== "/location" && window.location.pathname !== "/myprofile" && translate("List")}
+                {window.location.pathname !== "/users" && window.location.pathname !== "/region" && window.location.pathname !== "/regiontypes" && window.location.pathname !== "/sites" && window.location.pathname !== "/sitestypes" && window.location.pathname !== "/zonetypes" && window.location.pathname !== "/zones" && window.location.pathname !== "/locationtypes" && window.location.pathname !== "/location" && window.location.pathname !== "/myprofile" && translate("List")}
                 <OverlayTrigger
                   placement="right"
                   delay={{ show: 250, hide: 400 }}
