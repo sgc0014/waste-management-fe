@@ -165,7 +165,7 @@ export const AddZoneModal = (props) => {
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_New_Zone")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Form>
           <Row>
             <Col lg={6}>
@@ -325,7 +325,7 @@ export const AddZoneModal = (props) => {
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer className="modelfooter">
+      <Modal.Footer className="modelfooter" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <div className="model-footer-left"></div>
 
         <div className="model-footer-right">

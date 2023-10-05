@@ -821,10 +821,10 @@ function Drivers(props) {
                       <Modal.Header closeButton>
                         <Modal.Title>{translate('Filter_Options')}</Modal.Title>
                       </Modal.Header>
-                      <Modal.Body>
+                      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
                         <Form>
                           <Row>
-                            <Col lg={12}>
+                            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                               <Form.Group className=" " controlId="">
                                 <Form.Label>
                                   {translate('Location_Type')}
@@ -840,7 +840,7 @@ function Drivers(props) {
                               </Form.Group>
                             </Col>
 
-                            <Col lg={12} className="my-3">
+                            <Col lg={12} style={getLanguageBasedAlignmentTable()} className="my-3">
                               <Form.Label>{translate('Created_By')}</Form.Label>
                               <Form.Select>
                                 <option>{translate('Select')}</option>
@@ -850,7 +850,7 @@ function Drivers(props) {
                           </Row>
                         </Form>
                       </Modal.Body>
-                      <Modal.Footer>
+                      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
                         <div className="model-footer-right">
                           <Button
                             className="btn-null"
@@ -1370,7 +1370,7 @@ function Drivers(props) {
               {viewAction && !editAction ? 'View  Driver' : 'Edit Details'}
             </Modal.Title>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <Form>
               <Row>
                 <Col lg={6}>
@@ -1545,7 +1545,7 @@ function Drivers(props) {
                 </Col>
                 <Row>
                   {(viewAction || editAction) ? (
-                    <Col lg={12}>
+                    <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                       {CheckIsItAccessible('assignCustomer', 'customer') && (
                         <>
                           <Form.Group className="" controlId="">
@@ -1600,7 +1600,7 @@ function Drivers(props) {
               </Row>
             </Form>
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <div className="model-footer-left">
               <Button
                 className="btn-null"
@@ -1712,7 +1712,7 @@ function Drivers(props) {
             <Modal.Header closeButton>
               <Modal.Title>{translate('Change_Password')}</Modal.Title>
             </Modal.Header>
-            <Modal.Body>
+            <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
               <Form.Group as={Col} className="mb-3">
                 <Form.Label>New Password</Form.Label>
                 <Form.Control
@@ -1740,7 +1740,7 @@ function Drivers(props) {
                 />
               </Form.Group>
             </Modal.Body>
-            <Modal.Footer>
+            <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
               <div className="model-footer-left">
                 <Button
                   className="btn-fill"
@@ -1781,10 +1781,10 @@ function Drivers(props) {
           <Modal.Header closeButton>
             <Modal.Title>{translate('Delete_Drivers')}</Modal.Title>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             {translate('Are_you_sure_you_want_to_delete_all_selected_Drivers?')}
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <Button
               variant=""
               className="btn-null"

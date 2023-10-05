@@ -875,7 +875,7 @@ function VehicleGroups() {
                     {translate("Vehicle_Group")}
                   </Modal.Title>
                 </Modal.Header>
-                <Modal.Body>
+                <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
                   <Form>
                     <Row>
                       <Col lg={6}>
@@ -1489,7 +1489,7 @@ function VehicleGroups() {
                   </Form>
                 </Modal.Body>
 
-                <Modal.Footer>
+                <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
                   <div className="model-footer-left">
                     <Button
                       className="btn-null"
@@ -1913,10 +1913,10 @@ function VehicleGroups() {
           <Modal.Header closeButton>
             <Modal.Title>{translate("Delete_Vehicle_Group")}</Modal.Title>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             {translate("Are_you_sure_you_want_to_delete_this_Vehicle_Group_?")}
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <Button
               variant=""
               className="btn-null"
@@ -1939,13 +1939,13 @@ function VehicleGroups() {
             {" "}
             <Modal.Title>{translate("Delete_Vehicle_Groups")}</Modal.Title>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             {" "}
             {translate(
               "Are_you_sure_you_want_to_delete_all_selected_Vehicles?"
             )}
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <Button
               variant=""
               className="btn-null"

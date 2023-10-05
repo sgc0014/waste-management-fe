@@ -12,13 +12,13 @@ export default function DeleteAllContainerModal(props) {
         {" "}
         <Modal.Title>{translate("Delete Container Type")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         {" "}
         {translate(
           "Are_you_sure_you_want_to_delete_all_selected_Containers_Type?"
         )}{" "}
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Button
           variant=""
           className="btn-null"

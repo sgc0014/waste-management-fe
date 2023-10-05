@@ -109,7 +109,7 @@ function EditLocationTypeModal(props) {
       <Modal.Header closeButton>
         <Modal.Title>{translate("Edit_Location_Type")} </Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Form>
           <Row>
             <Col lg={6}>
@@ -127,7 +127,7 @@ function EditLocationTypeModal(props) {
                 />
               </Form.Group>
             </Col>
-           
+
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>{translate("Description")} </Form.Label>
@@ -163,7 +163,7 @@ function EditLocationTypeModal(props) {
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <div className="model-footer-left">
           <Button
             className="btn-null"

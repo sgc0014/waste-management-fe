@@ -28,7 +28,7 @@ export const AddCityModal = ({ visibility, onHide }) => {
       setCustomerOptions(allCustomerNamesList);
     }
   }, [allCustomerNamesList]);
-  
+
   const handleCityName = (event) => {
     const cityVal = event.target.value;
     setCityLocation(cityVal);
@@ -75,7 +75,7 @@ export const AddCityModal = ({ visibility, onHide }) => {
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_New_City")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Col lg={6}>
           <Form.Group className="mb-3" controlId="">
             <Form.Label>

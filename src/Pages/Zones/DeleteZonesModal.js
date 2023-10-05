@@ -16,10 +16,10 @@ export const DeleteZonesModal = ({
         <Modal.Header closeButton>
           <Modal.Title>{translate("Delete_Zone")}</Modal.Title>
         </Modal.Header>
-        <Modal.Body>
+        <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
           {translate("Are_you_sure_you_want_to_delete_this_zone?")}
         </Modal.Body>
-        <Modal.Footer>
+        <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
           <Button
             variant=""
             className="btn-null"

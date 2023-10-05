@@ -106,8 +106,8 @@ export const EditZone = ({
                   {translate("Save_Zone?")}
                 </Modal.Title>
               </Modal.Header>
-              <Modal.Body>{translate("Save_zone_before_leaving?")}</Modal.Body>
-              <Modal.Footer>
+              <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>{translate("Save_zone_before_leaving?")}</Modal.Body>
+              <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
                 <div className="model-footer-left"></div>
                 <div className="model-footer-right">
                   <Button

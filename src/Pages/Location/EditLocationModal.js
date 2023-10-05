@@ -234,7 +234,7 @@ function EditLocationModel(props) {
           {translate("Edit")} {locationDetails.name}
         </Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Form>
           <Row>
             <Col lg={12}>
@@ -435,7 +435,7 @@ function EditLocationModel(props) {
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={props.onCancel}>
             {translate("Cancel")}

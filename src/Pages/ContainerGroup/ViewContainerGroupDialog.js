@@ -25,7 +25,7 @@ export const ViewContainerGroupDialog = (props) => {
               onClick={props?.onHide}
             ></button>
           </div>
-          <div className="modal-body">
+          <div className="modal-body" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <form className="">
               <div className="row">
                 <div className="col-lg-6">
@@ -142,8 +142,8 @@ export const ViewContainerGroupDialog = (props) => {
                       options={[]}
                       displayValue="container_id"
                       selectedValues={props?.singleContainerGroup?.containers}
-                      onSelect={(data) => {}}
-                      onRemove={(data) => {}}
+                      onSelect={(data) => { }}
+                      onRemove={(data) => { }}
                       disable={false}
                     />
                   </Form.Group>
@@ -229,7 +229,7 @@ export const ViewContainerGroupDialog = (props) => {
               </div>
             </form>
           </div>
-          <div className="modal-footer">
+          <div className="modal-footer " dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <div className="model-footer-left">
               <button
                 type="button"
