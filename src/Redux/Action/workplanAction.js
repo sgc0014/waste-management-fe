@@ -1169,7 +1169,7 @@ export const onSelectCurrentWorkplan =
                 `/workplan/workplan_details/${workplan?.id}/`)
             dispatch(
               setWorkplanAllFilter({
-                completedDetails: data?.data && !!data?.data.length ? data : null
+                completedDetails: data && data?.hasOwnProperty('collected_planned_count') ? data : null
               })
             );
 

@@ -73,11 +73,11 @@ export const ViewContainerDialog = (props) => {
               onClick={props?.onHide}
             ></button>
           </div>
-          <div className="modal-body">
+          <div className="modal-body" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <form className="">
               <div className="row">
                 <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3" >
                     <label className="form-label">
                       {translate("Container Name")}
                       <span className="require-star"></span>
@@ -386,37 +386,37 @@ export const ViewContainerDialog = (props) => {
                     </div>
                   </div>
                   <div className="row">
-                  <div className="col-lg-6">
-                    <div className="mb-3">
-                      <label className="form-label">
-                        {translate("Link Region")}
-                      </label>
-                      <input
-                        placeholder=""
-                        type="name"
-                        readonly=""
-                        id=""
-                        className="form-control"
-                        value={!!data?.region.length ? data?.region[0]?.name : ''}
-                      />
+                    <div className="col-lg-6">
+                      <div className="mb-3">
+                        <label className="form-label">
+                          {translate("Link Region")}
+                        </label>
+                        <input
+                          placeholder=""
+                          type="name"
+                          readonly=""
+                          id=""
+                          className="form-control"
+                          value={!!data?.region.length ? data?.region[0]?.name : ''}
+                        />
+                      </div>
                     </div>
-                  </div>
-                  <div className="col-lg-3">
-                    <div className="mb-3">
-                      <label className="form-label">
-                        {translate("Link Site")}
-                      </label>
-                      <input
-                        placeholder=""
-                        type="name"
-                        readonly=""
-                        id=""
-                        className="form-control"
-                        value={!!data?.site.length ? data?.site[0]?.name : ''}
+                    <div className="col-lg-3">
+                      <div className="mb-3">
+                        <label className="form-label">
+                          {translate("Link Site")}
+                        </label>
+                        <input
+                          placeholder=""
+                          type="name"
+                          readonly=""
+                          id=""
+                          className="form-control"
+                          value={!!data?.site.length ? data?.site[0]?.name : ''}
 
-                      />
+                        />
+                      </div>
                     </div>
-                  </div>
                     <div className="col-lg-3">
                       <div className="mb-3">
                         <label className="form-label">
@@ -434,7 +434,7 @@ export const ViewContainerDialog = (props) => {
                       </div>
                     </div>
                   </div>
-        
+
                 </div>
                 {/* <div className="col-lg-6">
                   <div className="mb-3">
@@ -665,7 +665,7 @@ export const ViewContainerDialog = (props) => {
               </div>
             </form>
           </div>
-          <div className="modal-footer">
+          <div className="modal-footer" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <div className="model-footer-left">
               <button
                 type="button"

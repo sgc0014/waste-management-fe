@@ -15,7 +15,7 @@ function AddSiteTypeModal(props) {
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_Site_Type")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Form>
           <Row>
             <Col lg={6}>
@@ -69,7 +69,7 @@ function AddSiteTypeModal(props) {
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={props.handleClose}>
             {translate("Cancel")}

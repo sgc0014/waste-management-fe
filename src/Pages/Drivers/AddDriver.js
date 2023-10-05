@@ -120,7 +120,7 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Customer");
       return requiredCheck;
     }
-    
+
     return false;
   };
 
@@ -188,7 +188,7 @@ export const AddDriver = ({ setShowPopup }) => {
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_New_Driver")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Form>
           <Row>
             <Col lg={6}>
@@ -391,7 +391,7 @@ export const AddDriver = ({ setShowPopup }) => {
                       selectedValues={Customers}
                       onSelect={(data) => setCustomers(data)}
                       onRemove={(data) => setCustomers(data)}
-                      // disable={ActionType=='view'}
+                    // disable={ActionType=='view'}
                     />
                   </Form.Group>
                 </>
@@ -412,7 +412,7 @@ export const AddDriver = ({ setShowPopup }) => {
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <div className="model-footer-left">
           <Button
             className="btn-null"
@@ -444,7 +444,7 @@ export const AddDriver = ({ setShowPopup }) => {
             variant=""
             onClick={() => createDriver("createAndInvite")}
           >
-          {translate("Create & Invite")} 
+            {translate("Create & Invite")}
           </Button>
         </div>
       </Modal.Footer>

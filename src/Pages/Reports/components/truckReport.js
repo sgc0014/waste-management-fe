@@ -31,8 +31,15 @@ import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 
-
-import { FormControlLabel, FormGroup, IconButton, Popover, Tab, Tabs, Typography } from '@mui/material';
+import {
+  FormControlLabel,
+  FormGroup,
+  IconButton,
+  Popover,
+  Tab,
+  Tabs,
+  Typography
+} from '@mui/material';
 import { Stack } from '@mui/system';
 import _, { orderBy, uniq } from 'lodash';
 import LayoutContainer from '../../../Containers/DashboardLayout';
@@ -51,15 +58,13 @@ import SummaryReport from './SummaryReport';
 import MainReport from './MainReport';
 import { setAllFilter } from '@/Redux/Action/filterAction';
 
-
-
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
   return <Checkbox {...other} />;
 })(({ theme, isActive }) => ({
   borderRadius: '4px',
   '&>svg': {
-    color: isActive ? theme.palette.purple : theme.palette.grey.main,
+    color: isActive ? theme.palette.purple : theme.palette.grey.main
   }
 }));
 const Typography5 = styled(Typography, {
@@ -73,7 +78,7 @@ const Typography5 = styled(Typography, {
 const CheckboxLabel = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
-})(({ theme, }) => ({
+})(({ theme }) => ({
   fontWeight: 400,
   fontSize: '14px',
   lineHeight: '19px',
@@ -101,9 +106,7 @@ function TabPanel(props) {
   );
 }
 export default function TruckReport() {
-
   const [tabValue, setTabValue] = React.useState(0);
-
 
   const {
     zones,
@@ -124,12 +127,9 @@ export default function TruckReport() {
     selectLiftStatusOptions
   } = useSelector((state) => state.filterReducer);
 
-
   const authState = useSelector((state) => state.authReducer);
 
   const dispatch = useDispatch();
-
-
 
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
@@ -145,7 +145,6 @@ export default function TruckReport() {
       ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
-
     const finalShowColor = !!selectBinColorOptions.length
       ? selectBinColorOptions.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -159,10 +158,14 @@ export default function TruckReport() {
       ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
       : undefined;
     const finalLiftStatus = !!selectLiftStatusOptions.length
-      ? selectLiftStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+      ? selectLiftStatusOptions.reduce(
+        (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+      )
       : undefined;
     const finalLiftType = !!selectLiftTypeOptions.length
-      ? selectLiftTypeOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+      ? selectLiftTypeOptions.reduce(
+        (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+      )
       : undefined;
     const params = {
       bin_type: 'Waste_Bin_Lift',
@@ -172,7 +175,9 @@ export default function TruckReport() {
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
       blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
-      green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
+      green_count: selectBinColorOptions?.includes('color_green')
+        ? 1
+        : undefined,
       orange_count: selectBinColorOptions?.includes('color_orange')
         ? 1
         : undefined,
@@ -191,7 +196,9 @@ export default function TruckReport() {
       size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
         ? 1
         : undefined,
-      capacity_0: selectedCapacityOptions?.includes('capacity_0') ? 1 : undefined,
+      capacity_0: selectedCapacityOptions?.includes('capacity_0')
+        ? 1
+        : undefined,
       capacity_50: selectedCapacityOptions?.includes('capacity_50')
         ? 1
         : undefined,
@@ -200,26 +207,29 @@ export default function TruckReport() {
         : undefined,
       measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
       show_only_color: finalShowColor ? "'" + finalShowColor + "'" : undefined,
-      show_only_position: finalShowPosition ? "'" + finalShowPosition + "'" : undefined,
+      show_only_position: finalShowPosition
+        ? "'" + finalShowPosition + "'"
+        : undefined,
 
-      show_only_capacity: finalShowCapacity ? "'" + finalShowCapacity + "'" : undefined,
+      show_only_capacity: finalShowCapacity
+        ? "'" + finalShowCapacity + "'"
+        : undefined,
 
       show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
 
       group_by: group_by ? group_by?.value : undefined,
-      selectLiftStatusOptions:
-        !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
-      selectLiftTypeOptions:
-        !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
+      selectLiftStatusOptions: !!selectLiftStatusOptions.length
+        ? selectLiftStatusOptions.join(':')
+        : undefined,
+      selectLiftTypeOptions: !!selectLiftTypeOptions.length
+        ? selectLiftTypeOptions.join(':')
+        : undefined,
       lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
-      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
-
+      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
     };
 
     return params;
-
   };
-
 
   // Avoid a layout jump when reaching the last page with empty rows.
   // const emptyRows = page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
@@ -227,27 +237,32 @@ export default function TruckReport() {
     <LayoutContainer>
       <Box sx={{ width: '100%' }}>
         <Paper sx={{ width: '100%', mb: 2 }}>
-
           <TabPanel value={tabValue} index={0}>
-            <SummaryReport tabValue={tabValue}
-              setTabValue={setTabValue} filterParamsData={filterParamsData} />
+            <SummaryReport
+              tabValue={tabValue}
+              setTabValue={setTabValue}
+              filterParamsData={filterParamsData}
+            />
           </TabPanel>
           <TabPanel value={tabValue} index={1}>
-            <DetailedReport tabValue={tabValue}
-              setTabValue={setTabValue} filterParamsData={filterParamsData} />
+            <DetailedReport
+              tabValue={tabValue}
+              setTabValue={setTabValue}
+              filterParamsData={filterParamsData}
+            />
           </TabPanel>
           <TabPanel value={tabValue} index={2}>
-            <MainReport tabValue={tabValue}
-              setTabValue={setTabValue} filterParamsData={filterParamsData} />
+            <MainReport
+              tabValue={tabValue}
+              setTabValue={setTabValue}
+              filterParamsData={filterParamsData}
+            />
           </TabPanel>
-
-
         </Paper>
       </Box>
     </LayoutContainer>
   );
 }
-
 
 export function EnhancedTableHead(props) {
   const {
@@ -272,46 +287,48 @@ export function EnhancedTableHead(props) {
   return (
     <TableHead>
       <TableRow>
-        {!noCheckbox && <TableCell padding="checkbox">
-          <Checkbox
-            color="primary"
-            indeterminate={numSelected > 0 && numSelected < rowCount}
-            checked={
-              _.difference(reportsData, selected).length === 0
-            }
-            onChange={onSelectAllClick}
-            inputProps={{
-              'aria-label': 'select all desserts'
-            }}
-          />
-        </TableCell>}
-        {headCells.filter(elem => elem?.visible).map((headCell) => (
-          <TableCell
-            key={headCell.id}
-            align={headCell.numeric ? 'right' : 'left'}
-            padding={headCell.disablePadding ? 'none' : 'normal'}
-            sortDirection={orderBy === headCell.id ? order : false}
-          >
-            {headCell.sortable ? (
-              <TableSortLabel
-                active={orderBy === headCell.id}
-                direction={orderBy === headCell.id ? order : 'asc'}
-                onClick={createSortHandler(headCell.sortKey)}
-              >
-                {headCell.label}
-                {orderBy === headCell.id ? (
-                  <Box component="span" sx={visuallyHidden}>
-                    {order === 'desc'
-                      ? 'sorted descending'
-                      : 'sorted ascending'}
-                  </Box>
-                ) : null}
-              </TableSortLabel>
-            ) : (
-              headCell.label
-            )}
+        {!noCheckbox && (
+          <TableCell padding="checkbox">
+            <Checkbox
+              color="primary"
+              indeterminate={numSelected > 0 && numSelected < rowCount}
+              checked={_.difference(reportsData, selected).length === 0}
+              onChange={onSelectAllClick}
+              inputProps={{
+                'aria-label': 'select all desserts'
+              }}
+            />
           </TableCell>
-        ))}
+        )}
+        {headCells
+          .filter((elem) => elem?.visible)
+          .map((headCell) => (
+            <TableCell
+              key={headCell.id}
+              align={headCell.numeric ? 'right' : 'left'}
+              padding={headCell.disablePadding ? 'none' : 'normal'}
+              sortDirection={orderBy === headCell.id ? order : false}
+            >
+              {headCell.sortable ? (
+                <TableSortLabel
+                  active={orderBy === headCell.id}
+                  direction={orderBy === headCell.id ? order : 'asc'}
+                  onClick={createSortHandler(headCell.sortKey)}
+                >
+                  {headCell.label}
+                  {orderBy === headCell.id ? (
+                    <Box component="span" sx={visuallyHidden}>
+                      {order === 'desc'
+                        ? 'sorted descending'
+                        : 'sorted ascending'}
+                    </Box>
+                  ) : null}
+                </TableSortLabel>
+              ) : (
+                headCell.label
+              )}
+            </TableCell>
+          ))}
       </TableRow>
     </TableHead>
   );
@@ -327,7 +344,8 @@ EnhancedTableHead.propTypes = {
 };
 
 export function EnhancedTableToolbar(props) {
-  const { numSelected,
+  const {
+    numSelected,
     headCells,
     setHeadCells,
     selected,
@@ -347,174 +365,157 @@ export function EnhancedTableToolbar(props) {
   const [allEvents2, setAllEvents2] = React.useState(true);
   const [allEvents3, setAllEvents3] = React.useState(true);
   const [detailedReports, setDetailedReports] = React.useState(true);
-  const [pendingTask, setPendingTask] = React.useState(null)
-  const dispatch = useDispatch()
+  const [pendingTask, setPendingTask] = React.useState(null);
+  const dispatch = useDispatch();
 
+  const { group_by, dashboardType, pendingProcess, inputPendingProcess } =
+    useSelector((state) => state.filterReducer);
 
-  const { group_by, dashboardType, pendingProcess, inputPendingProcess } = useSelector(state => state.filterReducer)
-
-  let allEvents = tabValue === 0 ?
-    allEvents1 :
-    tabValue === 1 ? allEvents2
-      : allEvents3
+  let allEvents =
+    tabValue === 0 ? allEvents1 : tabValue === 1 ? allEvents2 : allEvents3;
 
   const generateDoc = async (type) => {
-    console.log('test', selected, dashboardType)
+    console.log('test', selected, dashboardType);
 
-    setLoading(true)
+    setLoading(true);
     const filterQueryParams = props.filterParamsData();
 
     const link = document.createElement('a');
     link.target = '_blank';
     link.download = 'report_' + new Date().getTime();
-    const rowsId = !selected.length && !!rows.length && rows.map(el => altEvent ? el?.LIFT_ID : el?.EVENT_ID)
+    const rowsId =
+      !selected.length &&
+      !!rows.length &&
+      rows.map((el) => (altEvent ? el?.LIFT_ID : el?.EVENT_ID));
 
     const finalEventId = !!selected.length
-      ? selected.reduce(
-        (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
-      )
-      : rowsId && !!rowsId.length ?
-        rowsId.reduce(
-          (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
-        )
-        :
-        undefined;
+      ? selected.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+      : rowsId && !!rowsId.length
+        ? rowsId.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+        : undefined;
 
-    let finalHeaders = []
+    let finalHeaders = [];
     if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
-
-      finalHeaders = ["PLATE_ID", "CITY", ...headers]
+      finalHeaders = ['PLATE_ID', 'CITY', ...headers];
     } else {
-      finalHeaders = ["CITY", "PLATE_ID", ...headers]
-
+      finalHeaders = ['CITY', 'PLATE_ID', ...headers];
     }
-
 
     await axios1
       .post(
-        dashboardType === "input3" ?
-          allEvents ?
-            "/api/input3/summary_report/mass"
-            :
-            "/api/input3/summary_report/download"
-          :
-          allEvents ?
-            '/api/summary_report/download'
-            :
-            '/api/summary_report/page/download'
+        dashboardType === 'input3'
+          ? allEvents
+            ? '/api/input3/summary_report/mass'
+            : '/api/input3/summary_report/download'
+          : allEvents
+            ? '/api/summary_report/download'
+            : '/api/summary_report/page/download',
 
-        ,
         {
           ...filterQueryParams,
-          offset: (allEvents) ? 6000 : rowsPerPage,
+          offset: allEvents ? 6000 : rowsPerPage,
           occurence_from: filterQueryParams?.occurence_from,
           occurence_to: filterQueryParams?.occurence_to,
           file_format: 'xls',
-          page: (allEvents) ? 1 : page,
+          page: allEvents ? 1 : page,
           all_event: allEvents ? true : false,
           order: order,
           sort: orderBy,
           columns_headers: uniq(finalHeaders),
-          isHebrew: localStorage.getItem("language")
-            ? localStorage.getItem("language") === "he"
+          isHebrew: localStorage.getItem('language')
+            ? localStorage.getItem('language') === 'he'
               ? true
               : false
-            : false,
-
+            : false
         },
         { responseType: 'json' }
       )
       .then((res) => {
-        setPendingTask(res.data)
-        setPendingProcess(false)
+        setPendingTask(res.data);
+        setPendingProcess(false);
 
-        setLoading(false)
-
-      }).catch((err) => {
-        console.log(err)
-        setLoading(false)
-
+        setLoading(false);
       })
-      ;
+      .catch((err) => {
+        console.log(err);
+        setLoading(false);
+      });
   };
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [loading, setLoading] = React.useState(false);
 
-
-
   React.useEffect(() => {
     if (pendingTask) {
-      toast.info('Please wait preparing your file.')
+      toast.info('Please wait preparing your file.');
 
       setTimeout(() => {
-        setPendingProcess(dashboardType)
+        setPendingProcess(dashboardType);
 
-        getLinkForPending()
+        getLinkForPending();
       }, 2000);
     }
-  }, [pendingTask])
-  console.log('oending', pendingTask, pendingProcess)
+  }, [pendingTask]);
+  console.log('oending', pendingTask, pendingProcess);
 
   const setPendingProcess = (type) => {
-    if (dashboardType === "input3") {
-      dispatch(setAllFilter({
-        inputPendingProcess: type
-      }))
+    if (dashboardType === 'input3') {
+      dispatch(
+        setAllFilter({
+          inputPendingProcess: type
+        })
+      );
     } else {
-      dispatch(setAllFilter({
-        pendingProcess: type
-      }))
+      dispatch(
+        setAllFilter({
+          pendingProcess: type
+        })
+      );
     }
-
-  }
+  };
   const getLinkForPending = async () => {
     try {
-      setPendingProcess(dashboardType)
-      console.log(' oending running')
+      setPendingProcess(dashboardType);
+      console.log(' oending running');
       if (allEvents) {
-        const status = await axios1
-          .get(allEvents ? `/api/oci/${pendingTask?.task_id}/status` : `/api/${pendingTask?.task_id}/status`)
+        const status = await axios1.get(
+          allEvents
+            ? `/api/oci/${pendingTask?.task_id}/status`
+            : `/api/${pendingTask?.task_id}/status`
+        );
         if (status?.data?.state === 'SUCCESS') {
-          setPendingTask(null)
-          setPendingProcess(false)
+          setPendingTask(null);
+          setPendingProcess(false);
 
           if (allEvents) {
             window.open(API.slice(0, -1) + status?.data?.path, '_blank');
           } else {
-
-            window.open(API.slice(0, -1) + pendingTask?.path, '_blank')
+            window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
           }
+        } else if (
+          status?.data?.state === 'FAILURE' ||
+          status?.data?.state === 'ERROR'
+        ) {
+          setPendingTask(null);
+          setPendingProcess(false);
 
-        }
-        else if (status?.data?.state === 'FAILURE' || status?.data?.state === 'ERROR') {
-          setPendingTask(null)
-          setPendingProcess(false)
-
-          toast.error('Something went wrong.')
-
+          toast.error('Something went wrong.');
         } else {
           setTimeout(() => {
-            getLinkForPending()
+            getLinkForPending();
           }, 5000);
         }
-
       } else {
-        window.open(API.slice(0, -1) + pendingTask?.path, '_blank')
-        setPendingTask(null)
-        setPendingProcess(false)
-
-
-
-
+        window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
+        setPendingTask(null);
+        setPendingProcess(false);
       }
     } catch (error) {
-      setPendingTask(null)
-      setPendingProcess(false)
+      setPendingTask(null);
+      setPendingProcess(false);
 
-      toast.error('Something went wrong.')
+      toast.error('Something went wrong.');
     }
-
-  }
+  };
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -528,23 +529,61 @@ export function EnhancedTableToolbar(props) {
   const id = open ? 'simple-popover' : undefined;
 
   const hideHeader = (selected) => {
-    setHeadCells(headCells.map(head => {
-      return {
-        ...head,
-        visible: head?.id === selected?.id ? !selected?.visible : head?.visible
+    if (tabValue === 1) {
+      //for detailed report in bin if bin_color_0 is hidden or shown ==> bin_capacity_0, bin_position_0 also changed
+      if (
+        (selected?.id?.split('_') &&
+          selected?.id?.split('_')[2]) &&
+        (selected?.id?.split('_')[2] === '0' ||
+          selected?.id?.split('_')[2] === '1' ||
+          selected?.id?.split('_')[2] === '2')
+      ) {
+        setHeadCells(
+          headCells.map((head) => {
+            return {
+              ...head,
+              visible:
+                head?.id === selected?.id ||
+                  selected?.id?.split('_')[2] === head?.id?.split('_')[2]
+                  ? !selected?.visible
+                  : head?.visible
+            };
+          })
+        );
+      } else {
+        setHeadCells(
+          headCells.map((head) => {
+            return {
+              ...head,
+              visible:
+                head?.id === selected?.id ? !selected?.visible : head?.visible
+            };
+          })
+        );
       }
-    }))
-  }
+    } else {
+      setHeadCells(
+        headCells.map((head) => {
+          return {
+            ...head,
+            visible:
+              head?.id === selected?.id ? !selected?.visible : head?.visible
+          };
+        })
+      );
+    }
+  };
   const handleSelect = () => {
-    setHeadCells(headCells.map(head => {
-      return {
-        ...head,
-        visible: !isAllSelected ? false : true
-      }
-    }))
-  }
-  const isAllSelected = headCells?.find(el => !el?.visible)
-
+    setHeadCells(
+      headCells.map((head) => {
+        return {
+          ...head,
+          visible: !isAllSelected ? false : true
+        };
+      })
+    );
+  };
+  const isAllSelected = headCells?.find((el) => !el?.visible);
 
   const handleChange = (event, newValue) => {
     setTabValue(newValue);
@@ -552,14 +591,14 @@ export function EnhancedTableToolbar(props) {
 
   const checkPendingProcess = () => {
     if (dashboardType === 'input3') {
-      return inputPendingProcess
+      return inputPendingProcess;
     }
 
     if (dashboardType === 'truck') {
-      return pendingProcess
+      return pendingProcess;
     }
-    return false
-  }
+    return false;
+  };
   return (
     <Toolbar
       sx={{
@@ -574,16 +613,17 @@ export function EnhancedTableToolbar(props) {
         })
       }}
     >
-
-      <Button sx={{
-        background: (theme) => theme.palette.grey2.main,
-        flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
-      }} startIcon={<FilterAlt />}
+      <Button
+        sx={{
+          background: (theme) => theme.palette.grey2.main,
+          flexDirection:
+            localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+        }}
+        startIcon={<FilterAlt />}
         onClick={handleClick}
       >
-        <Typography fontSize={'small'} textTransform={'capitalize'} >
-
-          {translate("Filter")}
+        <Typography fontSize={'small'} textTransform={'capitalize'}>
+          {translate('Filter')}
         </Typography>
       </Button>
       <Popover
@@ -593,10 +633,9 @@ export function EnhancedTableToolbar(props) {
         onClose={handleClose}
         anchorOrigin={{
           vertical: 'bottom',
-          horizontal: 'left',
+          horizontal: 'left'
         }}
         disableScrollLock={true}
-
         PaperProps={{
           sx: {
             boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
@@ -604,63 +643,84 @@ export function EnhancedTableToolbar(props) {
             marginTop: '6px',
             padding: '24px 2px 2px 19px',
             width: '209px'
-
           }
         }}
       >
         <Box display={'flex'} flexDirection={'column'}>
-          <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'5px 19px 10px 0'}>
-            <Button onClick={handleSelect} fullWidth >
+          <Box
+            display={'flex'}
+            gap={'10px'}
+            alignItems={'center'}
+            p={'5px 19px 10px 0'}
+          >
+            <Button onClick={handleSelect} fullWidth>
               <Typography5>
-
-                {isAllSelected ? `${translate('Select')} ${translate("all")}` : translate('DESELECT_ALL')}
+                {isAllSelected
+                  ? `${translate('Select')} ${translate('all')}`
+                  : translate('DESELECT_ALL')}
               </Typography5>
             </Button>
-
           </Box>
 
-          {headCells?.map(head => (
-            <FormControlLabel sx={{
-              flexDirection: 'row-reverse',
-              marginRight: 0,
-              marginLeft: '0',
-              justifyContent: 'space-between'
-
-            }} control={<StyledCheckbox isActive={head?.visible} checked={head?.visible} onClick={() => hideHeader(head)}
-            />}
-              label={<CheckboxLabel>{head?.label}
-              </CheckboxLabel>
+          {headCells?.map((head) => (
+            <FormControlLabel
+              sx={{
+                flexDirection: 'row-reverse',
+                marginRight: 0,
+                marginLeft: '0',
+                justifyContent: 'space-between'
+              }}
+              control={
+                <StyledCheckbox
+                  isActive={head?.visible}
+                  checked={head?.visible}
+                  onClick={() => hideHeader(head)}
+                />
               }
+              label={<CheckboxLabel>{head?.label}</CheckboxLabel>}
             />
-
           ))}
-
-
-
         </Box>
       </Popover>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={tabValue} onChange={handleChange} aria-label="basic tabs example">
-          <Tab label={
-            <Box display={'flex'} alignItems={'center'} >
-              <StyledCheckbox isActive={true} checked={tabValue === 0} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary_Reports")}</Typography>
-            </Box>
-
-          } />
-          <Tab label={
-            <Box display={'flex'} alignItems={'center'} >
-              <StyledCheckbox isActive={true} checked={tabValue === 1} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main_Reports")}</Typography>
-            </Box>
-
-          } />
-          <Tab label={
-            <Box display={'flex'} alignItems={'center'} >
-              <StyledCheckbox isActive={true} checked={tabValue === 2} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Detailed_Reports")}</Typography>
-            </Box>
-          } />
+        <Tabs
+          value={tabValue}
+          onChange={handleChange}
+          aria-label="basic tabs example"
+        >
+          <Tab
+            label={
+              <Box display={'flex'} alignItems={'center'}>
+                <StyledCheckbox isActive={true} checked={tabValue === 0} />
+                <Typography textTransform={'capitalize'} fontSize={'medium'}>
+                  {' '}
+                  {translate('Summary_Reports')}
+                </Typography>
+              </Box>
+            }
+          />
+          <Tab
+            label={
+              <Box display={'flex'} alignItems={'center'}>
+                <StyledCheckbox isActive={true} checked={tabValue === 1} />
+                <Typography textTransform={'capitalize'} fontSize={'medium'}>
+                  {' '}
+                  {translate('Main_Reports')}
+                </Typography>
+              </Box>
+            }
+          />
+          <Tab
+            label={
+              <Box display={'flex'} alignItems={'center'}>
+                <StyledCheckbox isActive={true} checked={tabValue === 2} />
+                <Typography textTransform={'capitalize'} fontSize={'medium'}>
+                  {' '}
+                  {translate('Detailed_Reports')}
+                </Typography>
+              </Box>
+            }
+          />
         </Tabs>
       </Box>
       {/* <FormGroup>
@@ -673,44 +733,61 @@ export function EnhancedTableToolbar(props) {
         </Stack>
       </FormGroup> */}
       <div style={{ flexGrow: 1 }} />
-      <Box
-        wi dth={'1px'}
-        height={'20px'}
-        bgcolor={'black'}
-        m={'0 8px'}>
-      </Box>
-      {<FormGroup>
-        <Stack direction={localStorage.getItem('language') === 'he' ? "row-reverse" : "row"} spacing={1} alignItems="center">
-          <Typography sx={{
-            marginRight: localStorage.getItem('language') === 'he' ? '8px' : '0'
-          }} fontSize={'small'}> { }</Typography>
+      <Box wi dth={'1px'} height={'20px'} bgcolor={'black'} m={'0 8px'}></Box>
+      {
+        <FormGroup>
+          <Stack
+            direction={
+              localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+            }
+            spacing={1}
+            alignItems="center"
+          >
+            <Typography
+              sx={{
+                marginRight:
+                  localStorage.getItem('language') === 'he' ? '8px' : '0'
+              }}
+              fontSize={'small'}
+            >
+              {' '}
+              { }
+            </Typography>
 
-          <CustomSwitch checked={
-            tabValue === 0 ?
-              allEvents1 :
-              tabValue === 1 ? allEvents2
-                : allEvents3
-          } onChange={() => {
-            // tabValue === 0 ?
-            //   setAllEvents1(!allEvents1)
-            //   :
-            //   tabValue === 1 ?
-            //     setAllEvents2(!allEvents2)
-            //     :
-            //     setAllEvents3(!allEvents3)
+            <CustomSwitch
+              checked={
+                tabValue === 0
+                  ? allEvents1
+                  : tabValue === 1
+                    ? allEvents2
+                    : allEvents3
+              }
+              onChange={() => {
+                // tabValue === 0 ?
+                //   setAllEvents1(!allEvents1)
+                //   :
+                //   tabValue === 1 ?
+                //     setAllEvents2(!allEvents2)
+                //     :
+                //     setAllEvents3(!allEvents3)
+              }}
+              inputProps={{ 'aria-label': 'ant design' }}
+            />
+            <Typography fontSize={'small'}>
+              {' '}
+              {translate('All_events')}
+            </Typography>
+          </Stack>
+        </FormGroup>
+      }
 
-          }} inputProps={{ 'aria-label': 'ant design' }} />
-          <Typography fontSize={'small'}> {translate("All_events")}</Typography>
-
-
-        </Stack>
-      </FormGroup>}
-
-      <Share allEvents={
-        tabValue === 0 ?
-          allEvents1 :
-          tabValue === 1 ? allEvents2
-            : allEvents3} filterParamsData={props.filterParamsData} selected={selected} headCells={headCells}
+      <Share
+        allEvents={
+          tabValue === 0 ? allEvents1 : tabValue === 1 ? allEvents2 : allEvents3
+        }
+        filterParamsData={props.filterParamsData}
+        selected={selected}
+        headCells={headCells}
         rows={rows}
         page={page}
         order={order}
@@ -730,15 +807,19 @@ export function EnhancedTableToolbar(props) {
         Save as PDF
       </Button> */}
 
-      {tabValue === 0 && <Button
-        variant="outlined"
-        sx={{ ml: 2, textDecoration: 'none' }}
-        onClick={() => generateDoc()}
-        disabled={pendingTask || loading || checkPendingProcess()}
-      >
-        {pendingTask || (checkPendingProcess()) ? 'Generating' : translate('Save_as_XLS')}
-      </Button>}
-    </Toolbar >
+      {tabValue === 0 && (
+        <Button
+          variant="outlined"
+          sx={{ ml: 2, textDecoration: 'none' }}
+          onClick={() => generateDoc()}
+          disabled={pendingTask || loading || checkPendingProcess()}
+        >
+          {pendingTask || checkPendingProcess()
+            ? 'Generating'
+            : translate('Save_as_XLS')}
+        </Button>
+      )}
+    </Toolbar>
   );
 }
 
@@ -804,7 +885,15 @@ const ExpandMore = styled((props) => {
 }));
 
 export function TreeTable(props) {
-  const { row, onClick, isItemSelected, labelId, headCells, reportsData, noCheckbox } = props;
+  const {
+    row,
+    onClick,
+    isItemSelected,
+    labelId,
+    headCells,
+    reportsData,
+    noCheckbox
+  } = props;
 
   const [expanded, setExpanded] = React.useState(false);
 
@@ -822,37 +911,34 @@ export function TreeTable(props) {
     setExpanded(!expanded);
   };
   const handleCopy = (row) => {
-    console.log('row', row, row?.EVENT_ID, row['EVENT_ID'])
+    console.log('row', row, row?.EVENT_ID, row['EVENT_ID']);
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(row?.EVENT_ID)
-
+      navigator.clipboard.writeText(row?.EVENT_ID);
     } else {
-      var textArea = document.createElement("textarea");
+      var textArea = document.createElement('textarea');
       textArea.value = row['EVENT_ID'];
-      textArea.style.position = "fixed";  //avoid scrolling to bottom
+      textArea.style.position = 'fixed'; //avoid scrolling to bottom
       document.body.appendChild(textArea);
       textArea.focus();
       textArea.select();
 
       try {
         var successful = document.execCommand('copy');
-        toast.success('Event Id copied.')
-
+        toast.success('Event Id copied.');
       } catch (err) {
-        console.log(err)
+        console.log(err);
       }
 
-      document.body.removeChild(textArea)
+      document.body.removeChild(textArea);
       return;
     }
-
-  }
+  };
 
   const liftScores = {
     BEGIN: 10,
     MIDDLE: 20,
     END: 30
-  }
+  };
   return (
     <>
       <ToastContainer />
@@ -865,7 +951,7 @@ export function TreeTable(props) {
         key={row.name}
         selected={isItemSelected}
       >
-        {!noCheckbox &&
+        {!noCheckbox && (
           <TableCell padding="checkbox">
             <Checkbox
               onClick={(event) => onClick(event, row.EVENT_ID ?? row.LIFT_ID)}
@@ -875,85 +961,87 @@ export function TreeTable(props) {
                 'aria-labelledby': labelId
               }}
             />
-          </TableCell>}
-        {headCells?.filter(el => el?.visible).map(head => (
-          head?.id === 'EVENT_ID' ?
-            <TableCell component="th" id={labelId} scope="row" padding="none">
-              {(
-                <>
-                  <ExpandMore
-                    expand={expanded}
-                    onClick={handleExpandClick}
-                    endIcon={<ExpandMoreIcon />}
-                    aria-expanded={expanded}
-                    aria-label="show more"
-                    disableRipple
-                  >
-                    {row[head?.id] ?? '-'}
-                  </ExpandMore>
-                </>
-              )}
+          </TableCell>
+        )}
+        {headCells
+          ?.filter((el) => el?.visible)
+          .map((head) =>
+            head?.id === 'EVENT_ID' ? (
+              <TableCell component="th" id={labelId} scope="row" padding="none">
+                {
+                  <>
+                    <ExpandMore
+                      expand={expanded}
+                      onClick={handleExpandClick}
+                      endIcon={<ExpandMoreIcon />}
+                      aria-expanded={expanded}
+                      aria-label="show more"
+                      disableRipple
+                    >
+                      {row[head?.id] ?? '-'}
+                    </ExpandMore>
+                  </>
+                }
 
-
-
-              <IconButton onClick={() => handleCopy(row)} >
-                <ContentCopy sx={{ width: '14px', height: '14px' }} />
-              </IconButton>
-
-            </TableCell>
-            :
-            head?.id === 'TOTAL_BINS' ?
+                <IconButton onClick={() => handleCopy(row)}>
+                  <ContentCopy sx={{ width: '14px', height: '14px' }} />
+                </IconButton>
+              </TableCell>
+            ) : head?.id === 'TOTAL_BINS' ? (
               <TableCell align="right">{row['TOTAL_BINS'] ?? '-'}</TableCell>
-              :
-              head?.id === 'actions' ?
-                <TableCell align="right">
-                  <Button
-                    id="demo-customized-button"
-                    aria-controls={open ? 'demo-customized-menu' : undefined}
-                    aria-haspopup="true"
-                    aria-expanded={open ? 'true' : undefined}
-                    variant="contained"
-                    disableElevation
-                    onClick={handleClick}
-                    endIcon={<KeyboardArrowDownIcon />}
-                  >
-                    Options
-                  </Button>
-                  <StyledMenu
-                    id="demo-customized-menu"
-                    MenuListProps={{
-                      'aria-labelledby': 'demo-customized-button'
-                    }}
-                    anchorEl={anchorEl}
-                    open={open}
-                    onClose={handleClose}
-                  >
-                    <MenuItem onClick={handleClose} disableRipple>
-                      <EditIcon />
-                      Edit
-                    </MenuItem>
-                    <MenuItem onClick={handleClose} disableRipple>
-                      <FileCopyIcon />
-                      Duplicate
-                    </MenuItem>
-                    <Divider sx={{ my: 0.5 }} />
-                    <MenuItem onClick={handleClose} disableRipple>
-                      <ArchiveIcon />
-                      Archive
-                    </MenuItem>
-                    <MenuItem onClick={handleClose} disableRipple>
-                      <MoreHorizIcon />
-                      More
-                    </MenuItem>
-                  </StyledMenu>
-                </TableCell>
-                :
-                head?.id.includes('START_TIME') || head?.id.includes('END_TIME') || head?.id.includes('EVENT_START') || head?.id.includes('EVENT_END') ?
-                  <TableCell align="right">{moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}</TableCell>
-
-                  :
-                  <TableCell align="right">{row[head?.id]}</TableCell>
-        ))}
+            ) : head?.id === 'actions' ? (
+              <TableCell align="right">
+                <Button
+                  id="demo-customized-button"
+                  aria-controls={open ? 'demo-customized-menu' : undefined}
+                  aria-haspopup="true"
+                  aria-expanded={open ? 'true' : undefined}
+                  variant="contained"
+                  disableElevation
+                  onClick={handleClick}
+                  endIcon={<KeyboardArrowDownIcon />}
+                >
+                  Options
+                </Button>
+                <StyledMenu
+                  id="demo-customized-menu"
+                  MenuListProps={{
+                    'aria-labelledby': 'demo-customized-button'
+                  }}
+                  anchorEl={anchorEl}
+                  open={open}
+                  onClose={handleClose}
+                >
+                  <MenuItem onClick={handleClose} disableRipple>
+                    <EditIcon />
+                    Edit
+                  </MenuItem>
+                  <MenuItem onClick={handleClose} disableRipple>
+                    <FileCopyIcon />
+                    Duplicate
+                  </MenuItem>
+                  <Divider sx={{ my: 0.5 }} />
+                  <MenuItem onClick={handleClose} disableRipple>
+                    <ArchiveIcon />
+                    Archive
+                  </MenuItem>
+                  <MenuItem onClick={handleClose} disableRipple>
+                    <MoreHorizIcon />
+                    More
+                  </MenuItem>
+                </StyledMenu>
+              </TableCell>
+            ) : head?.id.includes('START_TIME') ||
+              head?.id.includes('END_TIME') ||
+              head?.id.includes('EVENT_START') ||
+              head?.id.includes('EVENT_END') ? (
+              <TableCell align="right">
+                {moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}
+              </TableCell>
+            ) : (
+              <TableCell align="right">{row[head?.id]}</TableCell>
+            )
+          )}
 
         {/* <TableCell component="th" id={labelId} scope="row" padding="none">
           {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
@@ -1021,70 +1109,72 @@ export function TreeTable(props) {
           </StyledMenu>
         </TableCell> */}
       </TableRow>
-      {
-        expanded ? (
-          <TableRow>
-            <TableCell colSpan="8">
-              <Table>
-                <TableHead>
-                  <TableRow>
-                    <TableCell>{translate("Lift Status")}</TableCell>
-                    <TableCell>{translate("Position")}</TableCell>
-                    <TableCell>{translate("Capacity")}</TableCell>
-                    <TableCell>{translate("Color")}</TableCell>
-                    <TableCell>{translate("Size")}</TableCell>
-                    <TableCell>{translate("Category Picture Url")}</TableCell>
-                    <TableCell>{translate("Category Video Url")}</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {
-                    reportsData[row['EVENT_ID']] && reportsData[row['EVENT_ID']].sort((a, b) => {
-                      return liftScores[a['LIFT_STATUS']] > liftScores[b['LIFT_STATUS']] ? 1 : -1;
-                    }).map(event => (
+      {expanded ? (
+        <TableRow>
+          <TableCell colSpan="8">
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell>{translate('Lift Status')}</TableCell>
+                  <TableCell>{translate('Position')}</TableCell>
+                  <TableCell>{translate('Capacity')}</TableCell>
+                  <TableCell>{translate('Color')}</TableCell>
+                  <TableCell>{translate('Size')}</TableCell>
+                  <TableCell>{translate('Category Picture Url')}</TableCell>
+                  <TableCell>{translate('Category Video Url')}</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {reportsData[row['EVENT_ID']] &&
+                  reportsData[row['EVENT_ID']]
+                    .sort((a, b) => {
+                      return liftScores[a['LIFT_STATUS']] >
+                        liftScores[b['LIFT_STATUS']]
+                        ? 1
+                        : -1;
+                    })
+                    .map((event) => (
                       <TableRow>
+                        <TableCell>{event['LIFT_STATUS'] ?? '-'}</TableCell>
+                        <TableCell>{event['BIN_POSITION'] ?? '-'}</TableCell>
+                        <TableCell>{event['BIN_CAPACITY'] ?? '-'}</TableCell>
+                        <TableCell>{event['BIN_COLOR'] ?? '-'}</TableCell>
+                        <TableCell>{event['BIN_SIZE'] ?? '-'}</TableCell>
                         <TableCell>
-                          {event['LIFT_STATUS'] ?? '-'}
+                          {(event['BIN_COLOR_URL'] ||
+                            event['BIN_POSITION_URL'] ||
+                            event['BIN_SIZE_URL'] ||
+                            event['PIC_URL']) && (
+                              <a
+                                href={
+                                  event['BIN_COLOR_URL'] ??
+                                  event['BIN_POSITION_URL'] ??
+                                  event['BIN_SIZE_URL'] ??
+                                  event['PIC_URL']
+                                }
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                <LazyLoadImage
+                                  alt={'img'}
+                                  src={
+                                    event['BIN_COLOR_URL'] ??
+                                    event['BIN_POSITION_URL'] ??
+                                    event['BIN_SIZE_URL'] ??
+                                    event['PIC_URL']
+                                  }
+                                  width={'148px'}
+                                  height={'148px'}
+                                  effect="blur"
+                                />
+                              </a>
+                            )}
                         </TableCell>
-                        <TableCell>
-                          {event['BIN_POSITION'] ?? '-'}
-
-                        </TableCell>
-                        <TableCell>
-                          {event['BIN_CAPACITY'] ?? '-'}
-                        </TableCell>
-                        <TableCell>
-                          {event['BIN_COLOR'] ?? '-'}
-
-                        </TableCell>
-                        <TableCell>
-                          {event['BIN_SIZE'] ?? '-'}
-
-                        </TableCell>
-                        <TableCell>
-                          {(event['BIN_COLOR_URL'] || event['BIN_POSITION_URL'] || event['BIN_SIZE_URL'] || event['PIC_URL']) && <a
-                            href={event['BIN_COLOR_URL'] ?? event['BIN_POSITION_URL'] ?? event['BIN_SIZE_URL'] ?? event['PIC_URL']}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            <LazyLoadImage
-                              alt={'img'}
-                              src={event['BIN_COLOR_URL'] ?? event['BIN_POSITION_URL'] ?? event['BIN_SIZE_URL'] ?? event['PIC_URL']}
-                              width={'148px'}
-                              height={'148px'}
-                              effect="blur"
-                            />
-
-                          </a>}
-                        </TableCell>
-                        <TableCell>
-
-                        </TableCell>
+                        <TableCell></TableCell>
                       </TableRow>
-                    ))
-                  }
+                    ))}
 
-                  {/* {row['PIC_URL'].map((row1) => {
+                {/* {row['PIC_URL'].map((row1) => {
                     if (row1['urls'].length > 0) {
                       return row1['urls'].map((row2) => {
                         return (
@@ -1122,12 +1212,11 @@ export function TreeTable(props) {
                       </TableRow>
                     );
                   })} */}
-                </TableBody>
-              </Table>
-            </TableCell>
-          </TableRow>
-        ) : null
-      }
+              </TableBody>
+            </Table>
+          </TableCell>
+        </TableRow>
+      ) : null}
     </>
   );
 }

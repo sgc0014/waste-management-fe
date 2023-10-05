@@ -73,9 +73,9 @@ export const EditContainerTypeDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ": " +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              "Something went wrong. Please try again!!"
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
           );
           dispatch({
             type: UPDATE_CONATINER_TYPE,
@@ -154,7 +154,7 @@ export const EditContainerTypeDialog = (props) => {
               onClick={props?.onHide}
             ></button>
           </div>
-          <div className="modal-body">
+          <div className="modal-body" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <form className="">
               <div className="row">
                 <div className="row">
@@ -379,7 +379,7 @@ export const EditContainerTypeDialog = (props) => {
               </div>
             </form>
           </div>
-          <div className="modal-footer">
+          <div className="modal-footer" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <div className="model-footer-left">
               <button
                 type="button"

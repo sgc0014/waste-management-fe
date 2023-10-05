@@ -3,39 +3,39 @@ import { Modal, Button } from 'react-bootstrap';
 import { translate } from '../../helpers/common';
 
 function DeleteAllZoneTypeModal(props) {
-    return (
-      <Modal
-        className="delete-location"
-        show={props.ShowMultipleDeleteModal}
-        onHide={props.handleMultipleDeleteModalClose}
-      >
-        <Modal.Header closeButton>
-          <Modal.Title>{translate("Delete_Zone_Type")}</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          {translate(
-            "Are_you_sure_you_want_to_delete_all_selected_Zone_types?"
-          )}
-        </Modal.Body>
-        <Modal.Footer>
-          <Button
-            variant=""
-            className="btn-null"
-            onClick={props.handleMultipleDeleteModalClose}
-          >
-            {translate("Cancel")}
-          </Button>
+  return (
+    <Modal
+      className="delete-location"
+      show={props.ShowMultipleDeleteModal}
+      onHide={props.handleMultipleDeleteModalClose}
+    >
+      <Modal.Header closeButton>
+        <Modal.Title>{translate("Delete_Zone_Type")}</Modal.Title>
+      </Modal.Header>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+        {translate(
+          "Are_you_sure_you_want_to_delete_all_selected_Zone_types?"
+        )}
+      </Modal.Body>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+        <Button
+          variant=""
+          className="btn-null"
+          onClick={props.handleMultipleDeleteModalClose}
+        >
+          {translate("Cancel")}
+        </Button>
 
-          <Button
-            variant=""
-            className="delete"
-            onClick={props.handleMultipleZoneTypeDelete}
-          >
-            {translate("Delete")}
-          </Button>
-        </Modal.Footer>
-      </Modal>
-    );
+        <Button
+          variant=""
+          className="delete"
+          onClick={props.handleMultipleZoneTypeDelete}
+        >
+          {translate("Delete")}
+        </Button>
+      </Modal.Footer>
+    </Modal>
+  );
 }
 
 export default DeleteAllZoneTypeModal;

@@ -292,7 +292,7 @@ export const EditContainerGroupDialog = (props) => {
               onClick={props?.onHide}
             ></button>
           </div>
-          <div className="modal-body">
+          <div className="modal-body" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <form className="">
               <div className="row">
                 <div className="col-lg-6">
@@ -604,7 +604,7 @@ export const EditContainerGroupDialog = (props) => {
               </div>
             </form>
           </div>
-          <div className="modal-footer">
+          <div className="modal-footer" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <div className="model-footer-left">
               <button
                 type="button"

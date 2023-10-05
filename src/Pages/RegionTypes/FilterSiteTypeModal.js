@@ -2,7 +2,7 @@ import { Button, Row, Col, Form } from "react-bootstrap";
 import { HiFilter } from "react-icons/hi";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import { translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
 
 function FilterSiteTypeModal(props) {
   return (
@@ -19,13 +19,13 @@ function FilterSiteTypeModal(props) {
           className="filter-model filter-model-detail"
           show={props.FilterModal}
         >
-          <div className="filter-header">
+          <div className="filter-header" style={getLanguageBasedAlignmentTable()}>
             <h3>{translate("Filter_Options")}</h3>
           </div>
           <div className="filter-body">
             <Row>
               {CheckIsItAccessible("assignCustomer", "customer") && (
-                <Col lg={12}>
+                <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                   <Form.Label>{translate("Customer(s)")}</Form.Label>
                   <CustomMultiSelect
                     options={props.CustomersOptions}
@@ -36,7 +36,7 @@ function FilterSiteTypeModal(props) {
                   />
                 </Col>
               )}
-              <Col lg={12}>
+              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                 <Form.Label>{translate("Created_By")}</Form.Label>
                 <Form.Select
                   aria-label="Default select example"
@@ -52,8 +52,7 @@ function FilterSiteTypeModal(props) {
             </Row>
           </div>
           <div className="filter-footer modal-footer">
-            <div className="model-footer-left"></div>
-            <div className="model-footer-right">
+            <div className="model-footer-left" style={localStorage.getItem('language') === 'he' ? { gap: '10px' } : { width: '100%', justifyContent: 'end', gap: '10px' }}>
               <button
                 type="button"
                 className="btn-null btn"

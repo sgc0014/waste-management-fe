@@ -138,7 +138,7 @@ function AddLocation(props) {
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_Region")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Form>
           <Row>
             <Col lg={12}>
@@ -168,7 +168,7 @@ function AddLocation(props) {
                 />
               </Col>
             )}
-                  <Col lg={12}>
+            <Col lg={12}>
               <Form.Group className=" ">
                 <Form.Label>
                   {" "}
@@ -222,7 +222,7 @@ function AddLocation(props) {
               />
             </Col>
 
-      
+
             <Col lg={12}>
               <Form.Group className="mb-3">
                 <Form.Label>{translate("Description")} </Form.Label>
@@ -241,7 +241,7 @@ function AddLocation(props) {
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={props.onCancel}>
             {translate("Cancel")}

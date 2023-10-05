@@ -2,7 +2,7 @@ import { Col, Form, Row } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { useSelector } from "react-redux";
-import { translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
 
 export const FilterContainerDialog = ({
   onHide,
@@ -39,7 +39,7 @@ export const FilterContainerDialog = ({
 
   return (
     <div className="filter-model filter-model-detail">
-      <div className="filter-header">
+      <div className="filter-header" style={getLanguageBasedAlignmentTable()}>
         <h3>{translate("Filter_Options")}</h3>
       </div>
       <div
@@ -47,7 +47,7 @@ export const FilterContainerDialog = ({
         style={{ maxHeight: "345px", overflow: "scroll" }}
       >
         <Row>
-          <Col lg={12} className="">
+          <Col lg={12} style={getLanguageBasedAlignmentTable()} className="">
             <Form.Label>{translate("Container Type")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
@@ -61,7 +61,7 @@ export const FilterContainerDialog = ({
             </Form.Select>
           </Col>
           {CheckIsItAccessible("assignCustomer", "customer") && (
-            <Col lg={12}>
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
               <Form.Label>{translate("Customer(s)")}</Form.Label>
               <CustomMultiSelect
                 options={AllCustomer?.results}
@@ -74,7 +74,7 @@ export const FilterContainerDialog = ({
             </Col>
           )}
           {
-            <Col lg={12}>
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
               <Form.Label>{translate("City")}</Form.Label>
               <CustomMultiSelect
                 options={Cities}
@@ -87,7 +87,7 @@ export const FilterContainerDialog = ({
             </Col>
           }
           {
-            <Col lg={12}>
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
               <Form.Label>{translate("Zone")}</Form.Label>
               <CustomMultiSelect
                 options={Zones}
@@ -100,7 +100,7 @@ export const FilterContainerDialog = ({
             </Col>
           }
           {
-            <Col lg={12}>
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
               <Form.Label>{translate("Region")}</Form.Label>
               <CustomMultiSelect
                 options={Region}
@@ -113,7 +113,7 @@ export const FilterContainerDialog = ({
             </Col>
           }
           {
-            <Col lg={12}>
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
               <Form.Label>{translate("Site")}</Form.Label>
               <CustomMultiSelect
                 options={Sites}
@@ -124,7 +124,7 @@ export const FilterContainerDialog = ({
               />
             </Col>
           }
-          <Col lg={12} className="">
+          <Col lg={12} style={getLanguageBasedAlignmentTable()} className="">
             <Form.Label>{translate("Created_By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
@@ -140,8 +140,7 @@ export const FilterContainerDialog = ({
         </Row>
       </div>
       <div className="filter-footer modal-footer">
-        <div className="model-footer-left"></div>
-        <div className="model-footer-right">
+        <div className="model-footer-left" style={localStorage.getItem('language') === 'he' ? { gap: '10px' } : { width: '100%', justifyContent: 'end', gap: '10px' }}>
           <button type="button" className="btn-null btn" onClick={onHide}>
             {" "}
             {translate("Cancel")}{" "}

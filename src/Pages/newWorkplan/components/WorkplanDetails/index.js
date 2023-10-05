@@ -342,7 +342,7 @@ function WorkplanDetails() {
   };
   const getEndedDetail = async (email) => {
 
-    if (selectedWorkplan && completedDetails && completedDetails.data && !!completedDetails.data.length) {
+    if (selectedWorkplan && completedDetails && completedDetails && completedDetails?.hasOwnProperty('collected_planned_count')) {
 
       setCompletedDetailsMode(true)
     } else {
