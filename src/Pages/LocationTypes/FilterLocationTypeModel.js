@@ -7,7 +7,7 @@ import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiS
 import { getAllCustomers } from '../../Redux/Action/userAction';
 import { getAllCreatedByLocationTypes } from '../../Redux/Action/locationAction';
 import { CheckIsItAccessible } from './../../Helper';
-import { translate } from '../../helpers/common';
+import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
 
 export default function FilterLocationTypeModel(props) {
   const dispatch = useDispatch();
@@ -35,13 +35,13 @@ export default function FilterLocationTypeModel(props) {
 
   return (
     <div className="filter-model filter-model-detail" show={props.visibility}>
-      <div className="filter-header">
+      <div className="filter-header" style={getLanguageBasedAlignmentTable()}>
         <h3>{translate("Filter_Options")}</h3>
       </div>
       <div className="filter-body">
         <Row>
           {CheckIsItAccessible("assignCustomer", "customer") && (
-            <Col lg={12}>
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
               <Form.Label>{translate("Customer(s)")}</Form.Label>
               <CustomMultiSelect
                 options={customersOptions}
@@ -53,7 +53,7 @@ export default function FilterLocationTypeModel(props) {
             </Col>
           )}
 
-          <Col lg={12}>
+          <Col lg={12} style={getLanguageBasedAlignmentTable()}>
             <Form.Label>{translate("Created_By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
@@ -69,7 +69,7 @@ export default function FilterLocationTypeModel(props) {
             </Form.Select>
           </Col>
 
-          <Col lg={12}>
+          <Col lg={12} style={getLanguageBasedAlignmentTable()}>
             <Form.Label>{translate("Attribute")}</Form.Label>
             <Form.Select
               value={props.selectedAttribute}
@@ -88,8 +88,7 @@ export default function FilterLocationTypeModel(props) {
         </Row>
       </div>
       <div className="filter-footer modal-footer">
-        <div className="model-footer-left"></div>
-        <div className="model-footer-right">
+        <div className="model-footer-left" style={localStorage.getItem('language') === 'he' ? { gap: '10px' } : { width: '100%', justifyContent: 'end', gap: '10px' }}>
           <button
             type="button"
             className="btn-null btn"

@@ -19,7 +19,7 @@ function FilterZoneTypeModal(props) {
           className="filter-model filter-model-detail"
           show={props.FilterModal}
         >
-          <div className="filter-header">
+          <div className="filter-header" style={localStorage.getItem('language') === 'he' ? { textAlign: 'right' } : { textAlign: 'left' }}>
             <h3>{translate("Filter_Options")}</h3>
           </div>
           <div className="filter-body">
@@ -52,8 +52,7 @@ function FilterZoneTypeModal(props) {
             </Row>
           </div>
           <div className="filter-footer modal-footer">
-            <div className="model-footer-left"></div>
-            <div className="model-footer-right">
+            <div className="model-footer-left" style={localStorage.getItem('language') === 'he' ? { gap: '10px' } : { width: '100%', justifyContent: 'end', gap: '10px' }}>
               <button
                 type="button"
                 className="btn-null btn"

@@ -59,7 +59,7 @@ import {
 } from "./../../Redux/Action/locationAction";
 import { setInitialVal } from "./../../Redux/Action/userAction";
 import { GET_SUCCESS_SINGLE_VEHICLE_GROUP } from "../../Redux/Action/types";
-import { translate } from "./../../helpers/common";
+import { getLanguageBasedAlignmentTable, translate } from "./../../helpers/common";
 import { getLimitedDriver } from "../../Redux/Action/driverAction";
 import { AddDriver } from "../Drivers/AddDriver";
 import { CurrencyInput } from "../../Components/Currency";
@@ -1588,7 +1588,7 @@ function VehicleGroups() {
                       </Button>
                       {showFilterModal1 === true ? (
                         <div className="filter-model filter-model-detail">
-                          <div className="filter-header">
+                          <div className="filter-header" style={getLanguageBasedAlignmentTable()}>
                             <h3>{translate("Filter_Options")}</h3>
                           </div>
                           <div className="filter-body filterScroll">
@@ -1597,7 +1597,7 @@ function VehicleGroups() {
                                 "assignCustomer",
                                 "customer"
                               ) && (
-                                  <Col lg={12}>
+                                  <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                     <Form.Label>
                                       {translate("Customer(s)")}
                                     </Form.Label>
@@ -1614,7 +1614,7 @@ function VehicleGroups() {
                                     />
                                   </Col>
                                 )}
-                              <Col lg={12}>
+                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                 <Form.Label>{translate("Cities")}</Form.Label>
                                 <CustomMultiSelect
                                   options={Cities}
@@ -1628,7 +1628,7 @@ function VehicleGroups() {
                                   }
                                 />
                               </Col>
-                              <Col lg={12}>
+                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                 <Form.Label>{translate("Status")}</Form.Label>
                                 <Form.Select
                                   onChange={(e) =>
@@ -1651,7 +1651,7 @@ function VehicleGroups() {
                                   </option>
                                 </Form.Select>
                               </Col>
-                              <Col lg={12}>
+                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                 <Form.Label>
                                   {translate("Created_By")}
                                 </Form.Label>
@@ -1677,8 +1677,7 @@ function VehicleGroups() {
                             </Row>
                           </div>
                           <div className="filter-footer modal-footer">
-                            <div className="model-footer-left"></div>
-                            <div className="model-footer-right">
+                            <div className="model-footer-left" style={localStorage.getItem('language') === 'he' ? { gap: '10px' } : { width: '100%', justifyContent: 'end', gap: '10px' }}>
                               <button
                                 type="button"
                                 className="btn-null btn"

@@ -1,18 +1,18 @@
 import { Col, Form, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { CheckIsItAccessible } from './../../Helper';
-import { translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
 
 export default function FilterLocationModel(props) {
   return (
     <div className="filter-model filter-model-detail">
-      <div className="filter-header">
+      <div className="filter-header" style={getLanguageBasedAlignmentTable()}>
         <h3>{translate("Filter_Options")}</h3>
       </div>
       <div className="filter-body">
         <Row>
           {CheckIsItAccessible("assignCustomer", "customer") && (
-            <Col lg={12}>
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
               <Form.Label>{translate("Customer(s)")}</Form.Label>
               <CustomMultiSelect
                 options={props?.allCustomerNamesList}
@@ -23,7 +23,7 @@ export default function FilterLocationModel(props) {
               />
             </Col>
           )}
-          <Col lg={12}>
+          <Col lg={12} style={getLanguageBasedAlignmentTable()}>
             <Form.Label>{translate("Location_Type")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
@@ -40,7 +40,7 @@ export default function FilterLocationModel(props) {
               })}
             </Form.Select>
           </Col>
-          <Col lg={12}>
+          <Col lg={12} style={getLanguageBasedAlignmentTable()}>
             <Form.Label>{translate("Created_By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
@@ -58,8 +58,7 @@ export default function FilterLocationModel(props) {
         </Row>
       </div>
       <div className="filter-footer modal-footer">
-        <div className="model-footer-left"></div>
-        <div className="model-footer-right">
+        <div className="model-footer-left" style={localStorage.getItem('language') === 'he' ? { gap: '10px' } : { width: '100%', justifyContent: 'end', gap: '10px' }}>
           <button
             type="button"
             className="btn-null btn"
