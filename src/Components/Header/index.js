@@ -85,7 +85,7 @@ const Header = () => {
   }
 
   if (window.location.pathname === "/location") {
-    placesType = translate("Location");
+    placesType = translate("Location List");
     FirstheaderButton = { title: "Location_Types", url: "/locationtypes" };
     SecondheaderButton = {
       title: "Location_Groups",
@@ -194,7 +194,7 @@ const Header = () => {
             <div>
               <h3>
                 {translate(placesType)}{" "}
-                {window.location.pathname != "/myprofile" && translate("List")}
+                {window.location.pathname !== "/location" && window.location.pathname !== "/myprofile" && translate("List")}
                 <OverlayTrigger
                   placement="right"
                   delay={{ show: 250, hide: 400 }}
