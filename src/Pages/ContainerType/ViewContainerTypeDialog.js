@@ -203,31 +203,31 @@ export const ViewContainerTypeDialog = (props) => {
               </div>
             </form>
           </div>
-          <div className="modal-footer" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}></div>
-          <div className="model-footer-left">
-            <button
-              type="button"
-              className="btn-null btn"
-              onClick={props?.onHide}
-            >
-              {translate("Cancel")}
-            </button>
-          </div>
-          <div className="model-footer-right">
-            <button
-              type="button"
-              className="btn-fill btn"
-              onClick={() => {
-                props?.onHide();
-                props?.openEdit();
-              }}
-            >
-              {translate("Edit")}
-            </button>
+          <div className="modal-footer" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+            <div className="model-footer-left">
+              <button
+                type="button"
+                className="btn-null btn"
+                onClick={props?.onHide}
+              >
+                {translate("Cancel")}
+              </button>
+            </div>
+            <div className="model-footer-right">
+              <button
+                type="button"
+                className="btn-fill btn"
+                onClick={() => {
+                  props?.onHide();
+                  props?.openEdit();
+                }}
+              >
+                {translate("Edit")}
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </div>
-    </div >
   );
 };
