@@ -1004,7 +1004,7 @@ const ContainerList = () => {
                                     el?.id === "location" ? (
                                       <td style={getLanguageBasedAlignmentTable()}>{item?.location?.name}</td>
                                     ) : el?.id === "customer" ? (
-                                      <td style={getLanguageBasedAlignmentTable()}>{item?.customer ? item?.customer?.map(el => el?.customer_name).join(', ') : '-'}</td>
+                                      <td style={{ ...getLanguageBasedAlignmentTable(), minWidth: '72px' }}>{item?.customer ? item?.customer?.map(el => el?.customer_name).join(', ') : '-'}</td>
                                     ) : el?.id === "UPDATED_AT" ? (
                                       <td style={getLanguageBasedAlignmentTable()}>
                                         <p style={{ minWidth: '72px' }}>
