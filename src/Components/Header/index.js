@@ -109,7 +109,7 @@ const Header = () => {
     };
   }
   if (window.location.pathname === "/zonetypes") {
-    placesType = translate("Zone_Type");
+    placesType = translate("Zone Type List");
     FirstheaderButton = { title: "Zones", url: "/zones" };
     SecondheaderButton = { title: "Zone_Groups", url: "/zonegroups" };
   }
@@ -194,7 +194,7 @@ const Header = () => {
             <div>
               <h3>
                 {translate(placesType)}{" "}
-                {window.location.pathname !== "/zones" && window.location.pathname !== "/locationtypes" && window.location.pathname !== "/location" && window.location.pathname !== "/myprofile" && translate("List")}
+                {window.location.pathname !== "/zonetypes" && window.location.pathname !== "/zones" && window.location.pathname !== "/locationtypes" && window.location.pathname !== "/location" && window.location.pathname !== "/myprofile" && translate("List")}
                 <OverlayTrigger
                   placement="right"
                   delay={{ show: 250, hide: 400 }}
