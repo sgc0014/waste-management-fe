@@ -235,9 +235,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           dashboardType === "input3"
             ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_POSITION_0")
-              : true) ?? true,
+            : true,
 
         sortKey: "BIN_POSITION_0",
       },
@@ -250,9 +248,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           dashboardType === "input3"
             ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_POSITION_1")
-              : true) ?? true,
+            : true,
 
         sortKey: "BIN_POSITION_1",
       },
@@ -265,56 +261,9 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           dashboardType === "input3"
             ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_POSITION_2")
-              : true) ?? true,
+            : true,
 
         sortKey: "BIN_POSITION_2",
-      },
-      {
-        id: "BIN_POSITION_3",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("BIN_POSITION_3"),
-        visible:
-          dashboardType === "input3"
-            ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_POSITION_3")
-              : true) ?? true,
-
-        sortKey: "BIN_POSITION_3",
-      },
-      {
-        id: "BIN_POSITION_4",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("BIN_POSITION_4"),
-        visible:
-          dashboardType === "input3"
-            ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_POSITION_4")
-              : true) ?? true,
-
-        sortKey: "BIN_POSITION_4",
-      },
-      {
-        id: "BIN_POSITION_5",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("BIN_POSITION_5"),
-        visible:
-          dashboardType === "input3"
-            ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_POSITION_5")
-              : true) ?? true,
-
-        sortKey: "BIN_POSITION_5",
       },
       {
         id: "BIN_COLOR_0",
@@ -325,9 +274,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           dashboardType === "input3"
             ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_COLOR_0")
-              : true) ?? true,
+            : true,
 
         sortKey: "BIN_COLOR_0",
       },
@@ -338,9 +285,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
         label: translate("BIN_COLOR_1"),
         visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("BIN_COLOR_1")
-            : true) ?? true,
+          true,
 
         sortKey: "BIN_COLOR_1",
       },
@@ -353,57 +298,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           dashboardType === "input3"
             ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_COLOR_2")
-              : true) ?? true,
+            : true,
 
         sortKey: "BIN_COLOR_2",
       },
-      {
-        id: "BIN_COLOR_3",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("BIN_COLOR_3"),
-        visible:
-          dashboardType === "input3"
-            ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_COLOR_3")
-              : true) ?? true,
 
-        sortKey: "BIN_COLOR_3",
-      },
-      {
-        id: "BIN_COLOR_4",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("BIN_COLOR_4"),
-        visible:
-          dashboardType === "input3"
-            ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_COLOR_4")
-              : true) ?? true,
-
-        sortKey: "BIN_COLOR_4",
-      },
-      {
-        id: "BIN_COLOR_5",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("BIN_COLOR_5"),
-        visible:
-          dashboardType === "input3"
-            ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_COLOR_5")
-              : true) ?? true,
-
-        sortKey: "BIN_COLOR_5",
-      },
       {
         id: "BIN_CAPACITY_0",
         numeric: true,
@@ -413,9 +312,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           dashboardType === "input3"
             ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_CAPACITY_0")
-              : true) ?? true,
+            : true,
 
         sortKey: "BIN_CAPACITY_0",
       },
@@ -428,9 +325,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           dashboardType === "input3"
             ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_CAPACITY_1")
-              : true) ?? true,
+            : true,
 
         sortKey: "BIN_CAPACITY_1",
       },
@@ -443,57 +338,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           dashboardType === "input3"
             ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_CAPACITY_2")
-              : true) ?? true,
+            : true,
 
         sortKey: "BIN_CAPACITY_2",
       },
-      {
-        id: "BIN_CAPACITY_3",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("BIN_CAPACITY_3"),
-        visible:
-          dashboardType === "input3"
-            ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_CAPACITY_3")
-              : true) ?? true,
 
-        sortKey: "BIN_CAPACITY_3",
-      },
-      {
-        id: "BIN_CAPACITY_4",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("BIN_CAPACITY_4"),
-        visible:
-          dashboardType === "input3"
-            ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_CAPACITY_4")
-              : true) ?? true,
-
-        sortKey: "BIN_CAPACITY_4",
-      },
-      {
-        id: "BIN_CAPACITY_5",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("BIN_CAPACITY_5"),
-        visible:
-          dashboardType === "input3"
-            ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_CAPACITY_5")
-              : true) ?? true,
-
-        sortKey: "BIN_CAPACITY_5",
-      },
       {
         id: "BIN_SIZE_0",
         numeric: true,
@@ -503,9 +352,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           dashboardType === "input3"
             ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_SIZE_0")
-              : true) ?? true,
+            : true,
 
         sortKey: "BIN_SIZE_0",
       },
@@ -518,9 +365,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           dashboardType === "input3"
             ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_SIZE_1")
-              : true) ?? true,
+            : true,
 
         sortKey: "BIN_SIZE_1",
       },
@@ -533,57 +378,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           dashboardType === "input3"
             ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_SIZE_2")
-              : true) ?? true,
+            : true,
 
         sortKey: "BIN_SIZE_2",
       },
-      {
-        id: "BIN_SIZE_3",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("BIN_SIZE_3"),
-        visible:
-          dashboardType === "input3"
-            ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_SIZE_3")
-              : true) ?? true,
 
-        sortKey: "BIN_SIZE_3",
-      },
-      {
-        id: "BIN_SIZE_4",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("BIN_SIZE_4"),
-        visible:
-          dashboardType === "input3"
-            ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_SIZE_4")
-              : true) ?? true,
-
-        sortKey: "BIN_SIZE_4",
-      },
-      {
-        id: "BIN_SIZE_5",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("BIN_SIZE_5"),
-        visible:
-          dashboardType === "input3"
-            ? false
-            : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_SIZE_5")
-              : true) ?? true,
-
-        sortKey: "BIN_SIZE_5",
-      },
     ])
   }, [reportsData?.data])
 
