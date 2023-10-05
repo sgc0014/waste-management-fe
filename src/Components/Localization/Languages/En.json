@@ -1348,5 +1348,8 @@
   "Region Type List": "Region Type List",
   "Region List": "Region List",
   "Linked Site": "Linked Site",
-  "Region_name": "Region_name"
+  "Region_name": "Region_name",
+  "Places Operator": "Places Operator",
+  "Places Admin": "Places Admin",
+  "Places Reporter": "Places Reporter"
 }
