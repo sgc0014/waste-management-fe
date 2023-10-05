@@ -771,8 +771,8 @@ function Location() {
                           <th style={getLanguageBasedAlignmentTable()}>{translate('customer(s)')}</th>
                         )}
                         <th style={getLanguageBasedAlignmentTable()}>{translate('DESCRIPTION_(OPTIONAL)')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_BY')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>
+                        <th style={{ ...getLanguageBasedAlignmentTable(), minWidth: '72px' }}>{translate('CREATED_BY')}</th>
+                        <th style={{ ...getLanguageBasedAlignmentTable(), minWidth: '72px' }}>
                           <span
                             style={{ display: 'flex' }}
                             className="cursor-pointer"

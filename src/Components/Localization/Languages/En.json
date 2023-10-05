@@ -1342,5 +1342,11 @@
   "Location Type List": "Location Type List",
   "Zones List": "Zones List",
   "Zone Type List": "Zone Type List",
-  "Code ID": "Code ID"
+  "Code ID": "Code ID",
+  "Site Type List": "Site Type List",
+  "Site List": "Site List",
+  "Region Type List": "Region Type List",
+  "Region List": "Region List",
+  "Linked Site": "Linked Site",
+  "Region_name": "Region_name"
 }

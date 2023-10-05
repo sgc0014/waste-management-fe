@@ -1431,5 +1431,11 @@
   "Location Type List": "רשימת סוגי מיקומים",
   "Zones List": "רשימת אזורים",
   "Zone Type List": "רשימת סוגי אזורים",
-  "Code ID": "קוד אתר"
+  "Code ID": "קוד אתר",
+  "Site Type List": "רשימת סוגי אתרים",
+  "Site List": "רשימת אתרים",
+  "Region Type List": "רשימת סוגי מרחבים",
+  "Region List": "רשימת מרחבים",
+  "Linked Site": "אתרים מקושרים",
+  "Region_name": "שם המרחב"
 }
