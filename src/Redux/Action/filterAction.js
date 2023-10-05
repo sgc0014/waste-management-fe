@@ -2521,6 +2521,12 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     selectedCity: getDataFromQuery('selectedCity')
       ? getDataFromQuery('selectedCity')
       : [],
+    selectedRegion: getDataFromQuery('selectedRegion')
+      ? getDataFromQuery('selectedRegion')
+      : [],
+    selectedSite: getDataFromQuery('selectedSite')
+      ? getDataFromQuery('selectedSite')
+      : [],
     selectedVechile: getDataFromQuery('selectedVechile')
       ? getDataFromQuery('selectedVechile')
       : [],
