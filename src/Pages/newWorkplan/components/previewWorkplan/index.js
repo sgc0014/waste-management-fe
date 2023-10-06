@@ -332,13 +332,13 @@ function PreviewWorkplan() {
       dispatch(fetchWorkplanPerformance());
 
 
-      dispatch(resetWorkplan());
       dispatch(
         setWorkplanAllFilter({
           previewMode: false,
           editWorkplan: null,
         })
       );
+      dispatch(resetWorkplan());
 
       navigate('/newWorkplan')
 

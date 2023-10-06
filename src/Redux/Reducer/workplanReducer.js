@@ -378,6 +378,7 @@ const workplanReducer = (state = initialState, action) => {
         selectedContainers: initialState?.selectedContainers,
         selectedVehicle: initialState?.selectedVehicle,
         start_date: initialState?.start_date,
+        end_date: initialState?.end_date,
         start_time: initialState?.start_time,
         repeat: initialState?.repeat,
         period: initialState?.period,
