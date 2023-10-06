@@ -238,6 +238,8 @@ const initialState = {
   searchRegion: [],
   searchStatus: [],
   searchCustomer: [],
+  searchVehicle: [],
+  searchDriver: [],
   page: 0,
   searchDateFrom: moment("2023-01-01").startOf("year").format("YYYY-MM-DD"),
   searchDateTo: moment("2023-01-01").endOf("year").format("YYYY-MM-DD"),

@@ -980,6 +980,8 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
       searchCustomer,
       searchSite,
       searchRegion,
+      searchVehicle,
+      searchDriver,
       page,
       searchDateFrom,
       searchDateTo,
@@ -991,6 +993,14 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
     const finalCity =
       searchCity && searchCity.length
         ? searchCity?.map((elem) => elem?.id).join(",")
+        : undefined;
+    const finalVehicle =
+      searchVehicle && searchVehicle.length
+        ? searchVehicle?.map((elem) => elem?.id).join(",")
+        : undefined;
+    const finalDriver =
+      searchDriver && searchDriver.length
+        ? searchDriver?.map((elem) => elem?.id).join(",")
         : undefined;
     const finalZone =
       searchZone && searchZone.length
@@ -1027,6 +1037,8 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
         last_executed_date: searchExecutedDate,
         workplan_name: !!searchWord.length ? searchWord : undefined,
         status: !!searchStatus.length ? searchStatus.map(el => el?.value).join(',') : undefined,
+        assigned_vehicles: finalVehicle,
+        assigned_drivers: finalDriver
       },
     });
     console.log("workplanlist", data);
