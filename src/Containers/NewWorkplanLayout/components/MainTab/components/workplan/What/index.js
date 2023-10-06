@@ -202,6 +202,7 @@ function What({
           width={"775px"}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
           maxHeight={"533px"}
+          dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
         >
           <Box p={"20px"}>
             {enableEdit ? (

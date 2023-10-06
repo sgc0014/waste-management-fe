@@ -68,7 +68,9 @@ const WasteCategory = ({ handleReset, setActiveTab }) => {
               bottom: "5px",
               left: "1rem",
               width: "100%%",
+              flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
             }}
+
           >
             <BackButton onClick={() => setActiveTab("when")} />
             <ContainedButton
