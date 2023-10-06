@@ -40,6 +40,8 @@ import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction";
 import { getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction";
 import { getAllZonesWithLimitedData } from "@/Redux/Action/zoneAction";
 import { getAllCustomers } from "@/Redux/Action/userAction";
+import { getAllVehicleLimited } from "@/Redux/Action/fleetAction";
+import { getLimitedDriver } from "@/Redux/Action/driverAction";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -99,6 +101,8 @@ function WorkpanListHeader({
     searchRegion,
     searchStatus,
     searchCustomer,
+    searchVehicle,
+    searchDriver,
 
     searchExecutedDate,
     workplanType,
@@ -111,6 +115,9 @@ function WorkpanListHeader({
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
 
+  const { Drivers } = useSelector((state) => state.driverReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
+
 
   useEffect(() => {
     if (filterOpen) {
@@ -120,6 +127,8 @@ function WorkpanListHeader({
       dispatch(getAllCitiesWithLimitedData());
       dispatch(getAllZonesWithLimitedData());
       dispatch(getAllCustomers())
+      dispatch(getAllVehicleLimited());
+      dispatch(getLimitedDriver());
 
     }
 
@@ -375,7 +384,52 @@ function WorkpanListHeader({
 
                   />
                 )}
+                <CustomMultiSelect
+                  options={Vehicles}
+                  displayValue="vehicle_name"
+                  placeholder={translate("Vehicles")}
+                  selectedValues={searchVehicle}
+                  onSelect={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchVehicle: data,
+                      })
+                    );
+                  }}
+                  onRemove={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchVehicle: data,
+                      })
+                    );
+                  }}
 
+                  onIt={true}
+
+                />
+                <CustomMultiSelect
+                  options={Drivers}
+                  displayValue="first_name"
+                  placeholder={translate("Drivers")}
+                  selectedValues={searchDriver}
+                  onSelect={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchDriver: data,
+                      })
+                    );
+                  }}
+                  onRemove={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchDriver: data,
+                      })
+                    );
+                  }}
+
+                  onIt={true}
+
+                />
                 <CustomMultiSelect
                   options={Cities}
                   displayValue="name"

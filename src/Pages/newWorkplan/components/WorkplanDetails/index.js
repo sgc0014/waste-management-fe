@@ -183,7 +183,7 @@ function WorkplanDetails() {
   console.log("selected", selectedOption);
 
   useEffect(() => {
-    if (completedDetails) {
+    if (completedDetails && completedDetails?.latest_workplan_instance_date) {
       setCompletedDetailsMode(true)
     } else {
       setCompletedDetailsMode(false)
