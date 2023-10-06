@@ -42,6 +42,7 @@ import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { GET_SUCCESS_ADDED_CUSTOMER } from "../../Redux/Action/types.js";
+import { getLanguageBasedAlignmentTable } from "@/helpers/common.js";
 
 let PageSize = 10;
 function Customertypes() {
@@ -425,12 +426,12 @@ function Customertypes() {
                           className="filter-model filter-model-detail"
                           show={showFilterModal1}
                         >
-                          <div className="filter-header">
+                          <div className="filter-header" style={getLanguageBasedAlignmentTable()}>
                             <h3>Filter Options</h3>
                           </div>
                           <div className="filter-body">
                             <Row>
-                              <Col lg={12}>
+                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
                                   aria-label="Default select example"
@@ -453,8 +454,7 @@ function Customertypes() {
                             </Row>
                           </div>
                           <div className="filter-footer modal-footer">
-                            <div className="model-footer-left"></div>
-                            <div className="model-footer-right">
+                            <div className="model-footer-left" style={localStorage.getItem('language') === 'he' ? { gap: '10px' } : { width: '100%', justifyContent: 'end', gap: '10px' }}>
                               <button
                                 type="button"
                                 className="btn-null btn"
@@ -517,25 +517,25 @@ function Customertypes() {
                   <Table responsive>
                     <thead>
                       <tr>
-                        <th>
+                        <th style={getLanguageBasedAlignmentTable()}>
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>CUSTOMER TYPE Name</th>
-                        <th>DESCRIPTION</th>
-                        <th>CREATED BY</th>
-                        <th>CREATED AT</th>
-                        <th>Actions</th>
+                        <th style={getLanguageBasedAlignmentTable()}>CUSTOMER TYPE Name</th>
+                        <th style={getLanguageBasedAlignmentTable()}>DESCRIPTION</th>
+                        <th style={getLanguageBasedAlignmentTable()}>CREATED BY</th>
+                        <th style={getLanguageBasedAlignmentTable()}>CREATED AT</th>
+                        <th style={getLanguageBasedAlignmentTable()}>Actions</th>
                       </tr>
                     </thead>
                     <tbody>
                       {allCustomerType?.results?.map((data, index) => {
                         return (
                           <tr key={index}>
-                            <td>
+                            <td style={getLanguageBasedAlignmentTable()}>
                               <Form.Check
                                 className="table-check-box"
                                 aria-label="option 1"
@@ -545,21 +545,21 @@ function Customertypes() {
                                 checked={CheckboxList[data.id]}
                               />
                             </td>
-                            <td>{data.name}</td>
-                            <td>
+                            <td style={getLanguageBasedAlignmentTable()}>{data.name}</td>
+                            <td style={getLanguageBasedAlignmentTable()}>
                               <p className="description-data">
                                 {data.description}
                               </p>
                             </td>
-                            <td>{data?.created_by?.email}</td>
-                            <td>
+                            <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.email}</td>
+                            <td style={getLanguageBasedAlignmentTable()}>
                               <p className="date-data">
                                 {moment(data.updated_at).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
                               </p>
                             </td>
-                            <td>
+                            <td style={getLanguageBasedAlignmentTable()}>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
                                   Action

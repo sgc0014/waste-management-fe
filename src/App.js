@@ -30,7 +30,7 @@ function App() {
 
       <Provider store={store}>
         <PersistGate persistor={persistor} loading={<>Loading...</>}>
-          <ThemeProvider theme={appTheme}>
+          <ThemeProvider theme={appTheme} dir={localStorage.getItem("language") === 'he' ? 'rtl' : 'ltr'}>
             <CssBaseline />
             <RoutesWrapper />
           </ThemeProvider>

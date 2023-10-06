@@ -13,10 +13,10 @@ export const DeleteCityModal = ({ visibility, onHide, ActionId }) => {
       <Modal.Header closeButton>
         <Modal.Title>{translate("Delete_City")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         {translate("Are_you_sure_you_want_to_delete_this_City?")}
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Button variant="" className="btn-null" onClick={onHide}>
           {translate("Cancel")}
         </Button>

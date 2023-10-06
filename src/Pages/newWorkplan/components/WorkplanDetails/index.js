@@ -340,18 +340,251 @@ function WorkplanDetails() {
 
     }
   };
-  const getEndedDetail = async (email) => {
 
-    if (selectedWorkplan && completedDetails && completedDetails.data && !!completedDetails.data.length) {
-
+  const getLastResult = async () => {
+    try {
+      const query = {
+        actual_end_time: moment(completedDetails?.latest_workplan_instance_date).format('YYYY-MM-DD'),
+        instance_id: completedDetails?.latest_workplan_instance
+      }
+      const { data } = await axios2
+        .get(
+          `/workplan/workplan_details/${selectedWorkplan?.id}/`, {
+          params: {
+            ...query
+          }
+        })
+      dispatch(
+        setWorkplanAllFilter({
+          completedDetails: data && data?.hasOwnProperty('collected_planned_count') ? data : null
+        })
+      );
       setCompletedDetailsMode(true)
-    } else {
-      toast.error("Workplan no result found.")
+
+
+    } catch (error) {
+      dispatch(
+        setWorkplanAllFilter({
+          completedDetails: null
+        })
+      );
 
     }
-  };
+  }
+  const getPreviousResult = async () => {
+    if (completedDetails?.previous_workplan_instance_date) {
+      try {
+        const query = {
+          actual_end_time: moment(completedDetails?.previous_workplan_instance_date).format('YYYY-MM-DD'),
+          instance_id: completedDetails?.previous_workplan_instance
+        }
+        const { data } = await axios2
+          .get(
+            `/workplan/workplan_details/${selectedWorkplan?.id}/`, {
+            params: {
+              ...query
+            }
+          })
+        dispatch(
+          setWorkplanAllFilter({
+            completedDetails: data && data?.hasOwnProperty('collected_planned_count') ? data : null
+          })
+        );
+        setCompletedDetailsMode(true)
+
+
+      } catch (error) {
+        dispatch(
+          setWorkplanAllFilter({
+            completedDetails: null
+          })
+        );
+        setCompletedDetailsMode(false)
+
+      }
+    }
+
+  }
+
   const handleShowWorkplanInfo = () => {
     setCompletedDetailsMode(false)
+  }
+
+  const DateComponent = () => {
+    return (
+      <Box>
+        <StyledBox1
+          sx={{
+            alignItems: "center",
+          }}
+          onClick={getLastResult}
+          disabled={!completedDetails?.latest_workplan_instance_date}
+
+        >
+          <StyledTypo1>
+            {StyledImg(clock2Svg)}
+            {translate("View Latest Results")}
+          </StyledTypo1>{" "}
+          <Typography
+            sx={{
+              fontSize: "12px",
+              color: "primary",
+              textDecoration: "underline",
+            }}
+          >
+            <Link to="#">
+              {" "}
+              {completedDetails && completedDetails?.latest_workplan_instance_date
+                ?
+                moment(completedDetails?.latest_workplan_instance_date).format(
+                  "LLLL"
+                )
+                : "No result"}
+            </Link>
+          </Typography>
+          <IconButton>
+            <img src={arrow1Svg} style={localStorage.getItem('language') === 'he' ? { transform: 'rotate(180deg)' } : {}} alt="calendar" />
+          </IconButton>
+        </StyledBox1>
+        <StyledBox1
+          sx={{
+            alignItems: "center",
+          }}
+          onClick={getPreviousResult}
+          disabled={!completedDetails?.previous_workplan_instance_date}
+        >
+          <StyledTypo1>
+            {StyledImg(clock2Svg)}
+            {translate("Last Results")}
+          </StyledTypo1>{" "}
+          <Typography
+            sx={{
+              fontSize: "12px",
+              color: "primary",
+              textDecoration: "underline",
+            }}
+          >
+            <Link to="#">
+              {" "}
+              {completedDetails && completedDetails?.previous_workplan_instance_date
+                ?
+                moment(completedDetails?.previous_workplan_instance_date).format(
+                  "LLLL"
+                )
+                : "No result"}
+            </Link>
+          </Typography>
+          <IconButton>
+            <img src={arrow1Svg} style={localStorage.getItem('language') === 'he' ? { transform: 'rotate(180deg)' } : {}} alt="calendar" />
+          </IconButton>
+        </StyledBox1>
+
+        <StyledBox1
+          sx={{
+            alignItems: "center",
+          }}
+        >
+          <StyledTypo1>
+            {StyledImg(calendar2Svg)}
+            {translate("Past Executions")}
+          </StyledTypo1>{" "}
+          <Typography
+            sx={{
+              fontSize: "12px",
+              color: "primary",
+              textDecoration: "underline",
+            }}
+          >
+            <Link to="#" onClick={handleDateOpen}>
+              {" "}
+              {translate("Select Date")}
+            </Link>
+          </Typography>
+          <IconButton>
+            <img src={calendar1Svg} alt="calendar" />
+          </IconButton>
+        </StyledBox1>
+
+        <Popover
+          id={"1"}
+          open={openDate}
+          anchorEl={dateAnchorEl}
+          onClose={handleDateClose}
+          anchorOrigin={{
+            vertical: "bottom",
+            horizontal: "left",
+          }}
+          disableScrollLock={true}
+          PaperProps={{
+            sx: {
+              boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+              borderRadius: "6px",
+              marginTop: "6px",
+              marginRight: "3rem",
+
+              padding: "24px 2px 2px 19px",
+            },
+          }}
+        >
+          <Box sx={{ paddingRight: "2rem" }}>
+            <Typography
+              sx={{
+                fontSize: "22px",
+                lineHeight: "27px",
+                textAlign: "left",
+              }}
+            >
+              {translate("Select Workplan")}
+            </Typography>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "1rem",
+                margin: "2rem 0",
+              }}
+            >
+              <WorkplanType bgcolor="#E7F6FD" color="#0EA5E9">
+                {translate("Active")} (3)
+              </WorkplanType>
+              <WorkplanType bgcolor="#E9F8E6" color="#1CB000">
+                {translate("Completed")} (3)
+              </WorkplanType>
+              <WorkplanType bgcolor="#F5EBFA" color="#9B35CB">
+                {translate("In Progress")} (3)
+              </WorkplanType>
+              <WorkplanType bgcolor="#FFF9EE" color="#FFBC51">
+                {translate("Inactive")} (3)
+              </WorkplanType>
+            </Box>
+            <Box sx={{ padding: "0rem 2rem 2rem 2rem" }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontSize: "24px",
+                    fontWeight: "900",
+                    lineHeight: "29px",
+                  }}
+                >
+                  June 2023
+                </Typography>
+
+                <Box>
+                  <ChevronLeft />
+                  <ChevronRight />
+                </Box>
+              </Box>
+            </Box>
+          </Box>
+        </Popover>
+      </Box>
+    )
   }
   return (
     <Card sx={{ height: "100%" }}>
@@ -493,27 +726,30 @@ function WorkplanDetails() {
                 </Popover>
               </Box>
             </Box>
+            <Box sx={{ maxHeight: '381px', overflow: 'auto' }}>
 
-            {selectedOption.includes("COLLECTED CONTAINERS") && <InfoRow value={completedDetails?.collected_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count} />}
-            {selectedOption.includes("MISSED CONTAINERS") && (
-              <InfoRow type="warn"
-                value={completedDetails?.missed_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
-              />
-            )}
-            {selectedOption.includes("SKIPPED CONTAINERS") && (
-              <InfoRow type="error"
-                value={completedDetails?.skipped_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
-              />
-            )}
-            {selectedOption.includes("UNPLANNED COLLECTED") && (
-              <InfoRow type="unplanned"
-                value={completedDetails?.unplanned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
+              {selectedOption.includes("COLLECTED CONTAINERS") && <InfoRow value={completedDetails?.collected_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count} />}
+              {selectedOption.includes("MISSED CONTAINERS") && (
+                <InfoRow type="warn"
+                  value={completedDetails?.missed_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
+                />
+              )}
+              {selectedOption.includes("SKIPPED CONTAINERS") && (
+                <InfoRow type="error"
+                  value={completedDetails?.skipped_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
+                />
+              )}
+              {selectedOption.includes("UNPLANNED COLLECTED") && (
+                <InfoRow type="unplanned"
+                  value={completedDetails?.unplanned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
 
-              />
-            )}
-            {selectedOption.includes("WORKPLAN DURATION") && <InfoRow1 />}
+                />
+              )}
+              {selectedOption.includes("WORKPLAN DURATION") && <InfoRow1 />}
 
-            <Box></Box>
+              <Box></Box>
+              <DateComponent />
+            </Box>
           </Box>
         ) : (
           <Box textAlign={"left"}>
@@ -851,144 +1087,7 @@ function WorkplanDetails() {
               </StyledTypo2>
             </StyledBox1>
             <Divider />
-            <Box>
-              <StyledBox1
-                sx={{
-                  alignItems: "center",
-                }}
-                onClick={getEndedDetail}
-              >
-                <StyledTypo1>
-                  {StyledImg(clock2Svg)}
-                  {translate("View Latest Results")}
-                </StyledTypo1>{" "}
-                <Typography
-                  sx={{
-                    fontSize: "12px",
-                    color: "primary",
-                    textDecoration: "underline",
-                  }}
-                >
-                  <Link to="#">
-                    {" "}
-                    {selectedWorkplan
-                      ?
-                      moment(selectedWorkplan?.last_executed).format(
-                        "LLLL"
-                      )
-                      : "-"}
-                  </Link>
-                </Typography>
-                <IconButton>
-                  <img src={arrow1Svg} style={localStorage.getItem('language') === 'he' ? { transform: 'rotate(180deg)' } : {}} alt="calendar" />
-                </IconButton>
-              </StyledBox1>
-
-              <StyledBox1
-                sx={{
-                  alignItems: "center",
-                }}
-              >
-                <StyledTypo1>
-                  {StyledImg(calendar2Svg)}
-                  {translate("Past Executions")}
-                </StyledTypo1>{" "}
-                <Typography
-                  sx={{
-                    fontSize: "12px",
-                    color: "primary",
-                    textDecoration: "underline",
-                  }}
-                >
-                  <Link to="#" onClick={handleDateOpen}>
-                    {" "}
-                    {translate("Select Date")}
-                  </Link>
-                </Typography>
-                <IconButton>
-                  <img src={calendar1Svg} alt="calendar" />
-                </IconButton>
-              </StyledBox1>
-
-              <Popover
-                id={"1"}
-                open={openDate}
-                anchorEl={dateAnchorEl}
-                onClose={handleDateClose}
-                anchorOrigin={{
-                  vertical: "bottom",
-                  horizontal: "left",
-                }}
-                disableScrollLock={true}
-                PaperProps={{
-                  sx: {
-                    boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
-                    borderRadius: "6px",
-                    marginTop: "6px",
-                    marginRight: "3rem",
-
-                    padding: "24px 2px 2px 19px",
-                  },
-                }}
-              >
-                <Box sx={{ paddingRight: "2rem" }}>
-                  <Typography
-                    sx={{
-                      fontSize: "22px",
-                      lineHeight: "27px",
-                      textAlign: "left",
-                    }}
-                  >
-                    {translate("Select Workplan")}
-                  </Typography>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "1rem",
-                      margin: "2rem 0",
-                    }}
-                  >
-                    <WorkplanType bgcolor="#E7F6FD" color="#0EA5E9">
-                      {translate("Active")} (3)
-                    </WorkplanType>
-                    <WorkplanType bgcolor="#E9F8E6" color="#1CB000">
-                      {translate("Completed")} (3)
-                    </WorkplanType>
-                    <WorkplanType bgcolor="#F5EBFA" color="#9B35CB">
-                      {translate("In Progress")} (3)
-                    </WorkplanType>
-                    <WorkplanType bgcolor="#FFF9EE" color="#FFBC51">
-                      {translate("Inactive")} (3)
-                    </WorkplanType>
-                  </Box>
-                  <Box sx={{ padding: "0rem 2rem 2rem 2rem" }}>
-                    <Box
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                      }}
-                    >
-                      <Typography
-                        sx={{
-                          fontSize: "24px",
-                          fontWeight: "900",
-                          lineHeight: "29px",
-                        }}
-                      >
-                        June 2023
-                      </Typography>
-
-                      <Box>
-                        <ChevronLeft />
-                        <ChevronRight />
-                      </Box>
-                    </Box>
-                  </Box>
-                </Box>
-              </Popover>
-            </Box>
+            <DateComponent />
           </Box>
         )}
       </Box>
@@ -1081,6 +1180,9 @@ const InfoRow1 = ({ type = "success" }) => {
 };
 const InfoRow = ({ type = "success", value, target, actual }) => {
   const calculatePercentage = () => {
+    if (target === 0) {
+      return 0
+    }
     return Math.ceil((value / target) * 100)
   }
   return (

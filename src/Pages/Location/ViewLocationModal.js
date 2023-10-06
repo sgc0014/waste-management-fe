@@ -86,7 +86,7 @@ function ViewLocationModel(props) {
           {translate("+_Add_to_Group")}
         </Button>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Form>
           <Row>
             {props?.showGroupModal && (
@@ -223,7 +223,7 @@ function ViewLocationModel(props) {
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={props.onCancel}>
             {translate("Cancel")}

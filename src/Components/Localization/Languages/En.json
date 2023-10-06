@@ -1337,5 +1337,19 @@
   "Sites Type List": "Sites Type List",
   "Linked Location": "Linked Location",
   "Linked City": "Linked City",
-  "Site_name": "Site_name"
+  "Site_name": "Site_name",
+  "Location List": "Location List",
+  "Location Type List": "Location Type List",
+  "Zones List": "Zones List",
+  "Zone Type List": "Zone Type List",
+  "Code ID": "Code ID",
+  "Site Type List": "Site Type List",
+  "Site List": "Site List",
+  "Region Type List": "Region Type List",
+  "Region List": "Region List",
+  "Linked Site": "Linked Site",
+  "Region_name": "Region_name",
+  "Places Operator": "Places Operator",
+  "Places Admin": "Places Admin",
+  "Places Reporter": "Places Reporter"
 }

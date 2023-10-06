@@ -1017,7 +1017,7 @@ function Vehicles() {
                     {translate('Vehicle')}
                   </Modal.Title>
                 </Modal.Header>
-                <Modal.Body>
+                <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
                   <Form>
                     <Row>
                       <Col lg={6}>
@@ -1733,7 +1733,7 @@ function Vehicles() {
                     </Row>
                   </Form>
                 </Modal.Body>
-                <Modal.Footer>
+                <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
                   <div className="model-footer-left">
                     <Button
                       className="btn-null"
@@ -1831,7 +1831,7 @@ function Vehicles() {
                       </Button>
                       {showFilterModal1 === true ? (
                         <div className="filter-model filter-model-detail">
-                          <div className="filter-header">
+                          <div className="filter-header" style={getLanguageBasedAlignmentTable()}>
                             <h3>{translate('Filter_Options')}</h3>
                           </div>
                           <div className="filter-body filterScroll">
@@ -1840,7 +1840,7 @@ function Vehicles() {
                                 'assignCustomer',
                                 'customer'
                               ) && (
-                                  <Col lg={12}>
+                                  <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                     <Form.Label>
                                       {translate('Customer(s)')}
                                     </Form.Label>
@@ -1857,7 +1857,7 @@ function Vehicles() {
                                     />
                                   </Col>
                                 )}
-                              <Col lg={12}>
+                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                 <Form.Label>{translate('Cities')}</Form.Label>
                                 <CustomMultiSelect
                                   options={Cities}
@@ -1872,7 +1872,7 @@ function Vehicles() {
                                   onIt={true}
                                 />
                               </Col>
-                              <Col lg={12}>
+                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                 <Form.Label>{translate('Status')}</Form.Label>
                                 <Form.Select
                                   onChange={(e) =>
@@ -1895,7 +1895,7 @@ function Vehicles() {
                                   </option>
                                 </Form.Select>
                               </Col>
-                              <Col lg={12}>
+                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                 <Form.Label>
                                   {translate('Created_By')}
                                 </Form.Label>
@@ -1921,8 +1921,7 @@ function Vehicles() {
                             </Row>
                           </div>
                           <div className="filter-footer modal-footer">
-                            <div className="model-footer-left"></div>
-                            <div className="model-footer-right">
+                            <div className="model-footer-left" style={localStorage.getItem('language') === 'he' ? { gap: '10px' } : { width: '100%', justifyContent: 'end', gap: '10px' }}>
                               <button
                                 type="button"
                                 className="btn-null btn"
@@ -2225,10 +2224,10 @@ function Vehicles() {
             <Modal.Header closeButton>
               <Modal.Title>{translate('Delete_Vehicle')}</Modal.Title>
             </Modal.Header>
-            <Modal.Body>
+            <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
               {translate('Are_you_sure_you_want_to_delete_this_Vehicle?')}
             </Modal.Body>
-            <Modal.Footer>
+            <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
               <Button
                 variant=""
                 className="btn-null"
@@ -2257,13 +2256,13 @@ function Vehicles() {
               {' '}
               <Modal.Title>{translate('Delete_Vehicles')}</Modal.Title>
             </Modal.Header>
-            <Modal.Body>
+            <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
               {' '}
               {translate(
                 'Are_you_sure_you_want_to_delete_all_selected_Vehicles?'
               )}
             </Modal.Body>
-            <Modal.Footer>
+            <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
               <Button
                 variant=""
                 className="btn-null"

@@ -2,36 +2,36 @@ import { Modal, Button } from 'react-bootstrap';
 import { translate } from '../../helpers/common';
 
 function DeleteZoneTypeModal(props) {
-    return (
-      <Modal
-        className="delete-location"
-        show={props.showDeleteModal}
-        onHide={props.handleDeleteModalClose}
-      >
-        <Modal.Header closeButton>
-          <Modal.Title>{translate("Delete_Zone_Type")}</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          {translate("Are_you_sure_you_want_to_delete_this_Zone_Type?")}
-        </Modal.Body>
-        <Modal.Footer>
-          <Button
-            variant=""
-            className="btn-null"
-            onClick={props.handleDeleteModalClose}
-          >
-            {translate("Cancel")}
-          </Button>
-          <Button
-            variant=""
-            className="delete"
-            onClick={props.deleteLocationType}
-          >
-            {translate("Delete")}
-          </Button>
-        </Modal.Footer>
-      </Modal>
-    );
+  return (
+    <Modal
+      className="delete-location"
+      show={props.showDeleteModal}
+      onHide={props.handleDeleteModalClose}
+    >
+      <Modal.Header closeButton>
+        <Modal.Title>{translate("Delete_Zone_Type")}</Modal.Title>
+      </Modal.Header>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+        {translate("Are_you_sure_you_want_to_delete_this_Zone_Type?")}
+      </Modal.Body>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+        <Button
+          variant=""
+          className="btn-null"
+          onClick={props.handleDeleteModalClose}
+        >
+          {translate("Cancel")}
+        </Button>
+        <Button
+          variant=""
+          className="delete"
+          onClick={props.deleteLocationType}
+        >
+          {translate("Delete")}
+        </Button>
+      </Modal.Footer>
+    </Modal>
+  );
 }
 
 export default DeleteZoneTypeModal;

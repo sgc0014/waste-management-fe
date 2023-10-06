@@ -51,7 +51,7 @@ import { useLocation } from 'react-router-dom';
 import LayoutContainer from '../../Containers/LayoutContainer';
 import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
 import useDebounce from '../../Components/useDebounce/useDebounce';
-import { dateConversion, translate } from '../../helpers/common';
+import { dateConversion, getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
 import { CSVModule } from '../../Components/CSV/CSVModule.js';
 import csvUpload from '../../assets/images/csv-upload.svg';
 import { CustomizedButton } from '../../Components';
@@ -706,7 +706,7 @@ function Drivers(props) {
                       </Button>
                       {showFilterModal1 === true ? (
                         <div className="filter-model filter-model-detail">
-                          <div className="filter-header">
+                          <div className="filter-header" style={getLanguageBasedAlignmentTable()}>
                             <h3>{translate('Filter_Options')}</h3>
                           </div>
                           <div className="filter-body filterScroll">
@@ -715,7 +715,7 @@ function Drivers(props) {
                                 'assignCustomer',
                                 'customer'
                               ) && (
-                                  <Col lg={12}>
+                                  <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                     <Form.Label>
                                       {translate('Customer(s)')}
                                     </Form.Label>
@@ -732,7 +732,7 @@ function Drivers(props) {
                                     />
                                   </Col>
                                 )}
-                              <Col lg={12}>
+                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                 <Form.Label>{translate('Vehicle')}</Form.Label>
                                 <CustomMultiSelect
                                   options={VehicleData}
@@ -742,7 +742,7 @@ function Drivers(props) {
                                   onRemove={(data) => setFilterVehicles(data)}
                                 />
                               </Col>
-                              <Col lg={12}>
+                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                 <Form.Label>{translate('Status')}</Form.Label>
                                 <Form.Select
                                   onChange={(e) =>
@@ -762,7 +762,7 @@ function Drivers(props) {
                                   </option>
                                 </Form.Select>
                               </Col>
-                              <Col lg={12}>
+                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                                 <Form.Label>
                                   {translate('Created_By')}
                                 </Form.Label>
@@ -786,8 +786,7 @@ function Drivers(props) {
                             </Row>
                           </div>
                           <div className="filter-footer modal-footer">
-                            <div className="model-footer-left"></div>
-                            <div className="model-footer-right">
+                            <div className="model-footer-left" style={localStorage.getItem('language') === 'he' ? { gap: '10px' } : { width: '100%', justifyContent: 'end', gap: '10px' }}>
                               <button
                                 type="button"
                                 className="btn-null btn"
@@ -822,10 +821,10 @@ function Drivers(props) {
                       <Modal.Header closeButton>
                         <Modal.Title>{translate('Filter_Options')}</Modal.Title>
                       </Modal.Header>
-                      <Modal.Body>
+                      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
                         <Form>
                           <Row>
-                            <Col lg={12}>
+                            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                               <Form.Group className=" " controlId="">
                                 <Form.Label>
                                   {translate('Location_Type')}
@@ -841,7 +840,7 @@ function Drivers(props) {
                               </Form.Group>
                             </Col>
 
-                            <Col lg={12} className="my-3">
+                            <Col lg={12} style={getLanguageBasedAlignmentTable()} className="my-3">
                               <Form.Label>{translate('Created_By')}</Form.Label>
                               <Form.Select>
                                 <option>{translate('Select')}</option>
@@ -851,7 +850,7 @@ function Drivers(props) {
                           </Row>
                         </Form>
                       </Modal.Body>
-                      <Modal.Footer>
+                      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
                         <div className="model-footer-right">
                           <Button
                             className="btn-null"
@@ -1371,7 +1370,7 @@ function Drivers(props) {
               {viewAction && !editAction ? 'View  Driver' : 'Edit Details'}
             </Modal.Title>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <Form>
               <Row>
                 <Col lg={6}>
@@ -1546,7 +1545,7 @@ function Drivers(props) {
                 </Col>
                 <Row>
                   {(viewAction || editAction) ? (
-                    <Col lg={12}>
+                    <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                       {CheckIsItAccessible('assignCustomer', 'customer') && (
                         <>
                           <Form.Group className="" controlId="">
@@ -1601,7 +1600,7 @@ function Drivers(props) {
               </Row>
             </Form>
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <div className="model-footer-left">
               <Button
                 className="btn-null"
@@ -1713,7 +1712,7 @@ function Drivers(props) {
             <Modal.Header closeButton>
               <Modal.Title>{translate('Change_Password')}</Modal.Title>
             </Modal.Header>
-            <Modal.Body>
+            <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
               <Form.Group as={Col} className="mb-3">
                 <Form.Label>New Password</Form.Label>
                 <Form.Control
@@ -1741,7 +1740,7 @@ function Drivers(props) {
                 />
               </Form.Group>
             </Modal.Body>
-            <Modal.Footer>
+            <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
               <div className="model-footer-left">
                 <Button
                   className="btn-fill"
@@ -1782,10 +1781,10 @@ function Drivers(props) {
           <Modal.Header closeButton>
             <Modal.Title>{translate('Delete_Drivers')}</Modal.Title>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             {translate('Are_you_sure_you_want_to_delete_all_selected_Drivers?')}
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <Button
               variant=""
               className="btn-null"
@@ -1804,7 +1803,7 @@ function Drivers(props) {
           </Modal.Footer>
         </Modal>
       </div>
-    </LayoutContainer>
+    </LayoutContainer >
   );
 }
 

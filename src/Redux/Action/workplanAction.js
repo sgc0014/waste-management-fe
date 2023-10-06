@@ -1164,12 +1164,19 @@ export const onSelectCurrentWorkplan =
 
           let allContainers = []
           try {
+            const query = {
+              actual_end_time: moment().format('YYYY-MM-DD')
+            }
             const { data } = await axios3
               .get(
-                `/workplan/workplan_details/${workplan?.id}/`)
+                `/workplan/workplan_details/${workplan?.id}/`, {
+                params: {
+                  ...query
+                }
+              })
             dispatch(
               setWorkplanAllFilter({
-                completedDetails: data?.data && !!data?.data.length ? data : null
+                completedDetails: data && data?.hasOwnProperty('collected_planned_count') ? data : null
               })
             );
 

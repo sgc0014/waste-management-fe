@@ -13,11 +13,11 @@ export default function DeleteAllZoneModal(props) {
         {" "}
         <Modal.Title>{'Delete Zone'}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         {" "}
         {("Are you sure you want to delete this zones?")}
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Button
           variant=""
           className="btn-null"
