@@ -61,6 +61,8 @@ export const BackButton = ({ onClick }) => {
         display: "flex",
         alignItems: "flex-start",
         justifyContent: "flex-start",
+        flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+
       }}
       onClick={onClick}
     >
