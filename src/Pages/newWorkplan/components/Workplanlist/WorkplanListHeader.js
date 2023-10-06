@@ -358,24 +358,59 @@ function WorkpanListHeader({
                   gap: "1rem",
                 }}
               >
-                {CheckIsItAccessible("assignCustomer", "customer") && (
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    marginRight: "1rem",
+                    flexDirection: "column",
+                    gap: "1rem",
+                    maxHeight: '350px',
+                    overflow: 'scroll'
+                  }}
+                >
+                  {CheckIsItAccessible("assignCustomer", "customer") && (
 
+                    <CustomMultiSelect
+                      options={allCustomer?.results}
+                      displayValue="customer_name"
+                      placeholder={translate("Customer")}
+                      selectedValues={searchCustomer}
+                      onSelect={(data) => {
+                        dispatch(
+                          setWorkplanAllFilter({
+                            searchCustomer: data,
+                          })
+                        );
+                      }}
+                      onRemove={(data) => {
+                        dispatch(
+                          setWorkplanAllFilter({
+                            searchCustomer: data,
+                          })
+                        );
+                      }}
+
+                      onIt={true}
+
+                    />
+                  )}
                   <CustomMultiSelect
-                    options={allCustomer?.results}
-                    displayValue="customer_name"
-                    placeholder={translate("Customer")}
-                    selectedValues={searchCustomer}
+                    options={Vehicles}
+                    displayValue="vehicle_name"
+                    placeholder={translate("Vehicles")}
+                    selectedValues={searchVehicle}
                     onSelect={(data) => {
                       dispatch(
                         setWorkplanAllFilter({
-                          searchCustomer: data,
+                          searchVehicle: data,
                         })
                       );
                     }}
                     onRemove={(data) => {
                       dispatch(
                         setWorkplanAllFilter({
-                          searchCustomer: data,
+                          searchVehicle: data,
                         })
                       );
                     }}
@@ -383,215 +418,193 @@ function WorkpanListHeader({
                     onIt={true}
 
                   />
-                )}
-                <CustomMultiSelect
-                  options={Vehicles}
-                  displayValue="vehicle_name"
-                  placeholder={translate("Vehicles")}
-                  selectedValues={searchVehicle}
-                  onSelect={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchVehicle: data,
-                      })
-                    );
-                  }}
-                  onRemove={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchVehicle: data,
-                      })
-                    );
-                  }}
+                  <CustomMultiSelect
+                    options={Drivers}
+                    displayValue="first_name"
+                    placeholder={translate("Drivers")}
+                    selectedValues={searchDriver}
+                    onSelect={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchDriver: data,
+                        })
+                      );
+                    }}
+                    onRemove={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchDriver: data,
+                        })
+                      );
+                    }}
 
-                  onIt={true}
+                    onIt={true}
 
-                />
-                <CustomMultiSelect
-                  options={Drivers}
-                  displayValue="first_name"
-                  placeholder={translate("Drivers")}
-                  selectedValues={searchDriver}
-                  onSelect={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchDriver: data,
-                      })
-                    );
-                  }}
-                  onRemove={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchDriver: data,
-                      })
-                    );
-                  }}
+                  />
+                  <CustomMultiSelect
+                    options={Cities}
+                    displayValue="name"
+                    placeholder={translate("City/Area")}
+                    selectedValues={searchCity}
+                    onSelect={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchCity: data,
+                        })
+                      );
+                    }}
+                    onRemove={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchCity: data,
+                        })
+                      );
+                    }}
 
-                  onIt={true}
+                    onIt={true}
 
-                />
-                <CustomMultiSelect
-                  options={Cities}
-                  displayValue="name"
-                  placeholder={translate("City/Area")}
-                  selectedValues={searchCity}
-                  onSelect={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchCity: data,
-                      })
-                    );
-                  }}
-                  onRemove={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchCity: data,
-                      })
-                    );
-                  }}
+                  />
+                  <CustomMultiSelect
+                    options={Zones}
+                    displayValue="name"
+                    placeholder={translate("Zones")}
+                    selectedValues={searchZone}
+                    onSelect={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchZone: data,
+                        })
+                      );
+                    }}
+                    onRemove={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchZone: data,
+                        })
+                      );
+                    }}
 
-                  onIt={true}
+                    onIt={true}
 
-                />
-                <CustomMultiSelect
-                  options={Zones}
-                  displayValue="name"
-                  placeholder={translate("Zones")}
-                  selectedValues={searchZone}
-                  onSelect={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchZone: data,
-                      })
-                    );
-                  }}
-                  onRemove={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchZone: data,
-                      })
-                    );
-                  }}
+                  />
+                  <CustomMultiSelect
+                    options={Region}
+                    displayValue="name"
+                    placeholder={translate("Region")}
+                    selectedValues={searchRegion}
+                    onSelect={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchRegion: data,
+                        })
+                      );
+                    }}
+                    onRemove={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchRegion: data,
+                        })
+                      );
+                    }}
 
-                  onIt={true}
+                    onIt={true}
 
-                />
-                <CustomMultiSelect
-                  options={Region}
-                  displayValue="name"
-                  placeholder={translate("Region")}
-                  selectedValues={searchRegion}
-                  onSelect={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchRegion: data,
-                      })
-                    );
-                  }}
-                  onRemove={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchRegion: data,
-                      })
-                    );
-                  }}
+                  />
+                  <CustomMultiSelect
+                    options={Sites}
+                    displayValue="name"
+                    placeholder={translate("Site")}
+                    selectedValues={searchSite}
+                    onSelect={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchSite: data,
+                        })
+                      );
+                    }}
+                    onRemove={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchSite: data,
+                        })
+                      );
+                    }}
 
-                  onIt={true}
+                    onIt={true}
 
-                />
-                <CustomMultiSelect
-                  options={Sites}
-                  displayValue="name"
-                  placeholder={translate("Site")}
-                  selectedValues={searchSite}
-                  onSelect={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchSite: data,
-                      })
-                    );
-                  }}
-                  onRemove={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchSite: data,
-                      })
-                    );
-                  }}
+                  />
+                  <CustomMultiSelect
+                    options={workplanType}
+                    displayValue="name"
+                    placeholder={translate("Status")}
+                    selectedValues={searchStatus}
+                    onSelect={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchStatus: data,
+                        })
+                      );
+                    }}
+                    onRemove={(data) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          searchStatus: data,
+                        })
+                      );
+                    }}
 
-                  onIt={true}
+                    onIt={true}
 
-                />
-                <CustomMultiSelect
-                  options={workplanType}
-                  displayValue="name"
-                  placeholder={translate("Status")}
-                  selectedValues={searchStatus}
-                  onSelect={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchStatus: data,
-                      })
-                    );
-                  }}
-                  onRemove={(data) => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        searchStatus: data,
-                      })
-                    );
-                  }}
-
-                  onIt={true}
-
-                />
-                <Box>
+                  />
                   <Box>
-                    <LocalizationProvider dateAdapter={AdapterMoment}>
-                      <Typography fontWeight={400} sx={{ margin: ".5rem 0" }}>
-                        {translate("Last Executed")}
-                      </Typography>
-                      <ClickAwayListener onClickAway={handleClose}>
-                        <DatePicker
-                          ref={anchorRef}
-                          value={searchExecutedDate}
-                          onChange={(newValue) => {
-                            dispatch(
-                              setWorkplanAllFilter({
-                                searchExecutedDate: newValue,
-                              })
-                            );
-                            setIsOpen(false);
-                          }}
-                          PopoverProps={{
-                            onClose: () => {
+                    <Box>
+                      <LocalizationProvider dateAdapter={AdapterMoment}>
+                        <Typography fontWeight={400} sx={{ margin: ".5rem 0" }}>
+                          {translate("Last Executed")}
+                        </Typography>
+                        <ClickAwayListener onClickAway={handleClose}>
+                          <DatePicker
+                            ref={anchorRef}
+                            value={searchExecutedDate}
+                            onChange={(newValue) => {
+                              dispatch(
+                                setWorkplanAllFilter({
+                                  searchExecutedDate: newValue,
+                                })
+                              );
                               setIsOpen(false);
-                            },
-                          }}
-                          onClose={() => {
-                            setIsOpen(true);
-                          }}
-                          open={isOpen}
-                          renderInput={(params) => (
-                            <TextField
-                              onClick={() => {
-                                setIsOpen(true);
-                              }}
-                              {...params}
-                              size="small"
-                              fullWidth
-                              placeholder={translate("Select Date")}
-                            />
-                          )}
-                        />
-                      </ClickAwayListener>
-                    </LocalizationProvider>
+                            }}
+                            PopoverProps={{
+                              onClose: () => {
+                                setIsOpen(false);
+                              },
+                            }}
+                            onClose={() => {
+                              setIsOpen(true);
+                            }}
+                            open={isOpen}
+                            renderInput={(params) => (
+                              <TextField
+                                onClick={() => {
+                                  setIsOpen(true);
+                                }}
+                                {...params}
+                                size="small"
+                                fullWidth
+                                placeholder={translate("Select Date")}
+                              />
+                            )}
+                          />
+                        </ClickAwayListener>
+                      </LocalizationProvider>
+                    </Box>
+
                   </Box>
-                  <Box sx={{ margin: "1rem 0" }}>
-                    <FillButton onClick={handleApply}>
-                      {translate("Apply")}
-                    </FillButton>
-                  </Box>
+                </Box>
+                <Box width={'100%'} sx={{ margin: "1rem 0" }}>
+                  <FillButton style={{ width: '100%' }} onClick={handleApply}>
+                    {translate("Apply")}
+                  </FillButton>
                 </Box>
               </Box>
             </Box>

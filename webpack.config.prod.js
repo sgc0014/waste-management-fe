@@ -18,6 +18,10 @@ module.exports = {
         filename: '[name].[contenthash].js', // Use [contenthash] to make the filename unique
         publicPath: '/',
     },
+    performance: {
+        hints: false
+
+    },
     optimization: {
         minimizer: [
             new TerserPlugin({
