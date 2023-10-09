@@ -346,6 +346,7 @@ export const AddContainerDialog = (props) => {
               type="button"
               className="btn-close"
               aria-label="Close"
+              style={localStorage.getItem('language') === "he" ? { margin: '0' } : {}}
               onClick={props?.onHide}
             ></button>
           </div>
@@ -995,7 +996,10 @@ export const AddContainerDialog = (props) => {
               </div>
             </form>
           </div>
-          <div className="modal-footer">
+          <div className="modal-footer"
+            style={localStorage.getItem('language') === "he" ? { flexDirection: 'row-reverse' } : {}}
+
+          >
             <div className="model-footer-left" >
               <button
                 type="button"
