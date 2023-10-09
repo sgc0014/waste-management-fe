@@ -816,7 +816,6 @@
   "Admin_Dashboard": "לוח המחוונים לניהול",
   "Admin Dashboard": "לוח המחוונים לניהול",
   "Objects": "Objects",
-  "Vehicle_Group_List": "Vehicle Group List",
   "Add_Container_Type": "הוסף סוג כלי אצירה",
   "Container_Type_Name": "Container Type Name",
   "description": "description",
@@ -1441,5 +1440,8 @@
   "Places Service & Support": "שירות ותמיכה אזורי",
   "Places Reporter": "אחראי דוחות אזורי",
   "Administrator": "אדמ",
-  "Customer Operator": "מפעיל"
+  "Customer Operator": "מפעיל",
+  "Vehicle_Group_List":"רשימת קבוצות רכבים",
+  "Vehicles_List":"רשימת רכבים",
+  "Driver_List":"רשימת נהגים"
 }
