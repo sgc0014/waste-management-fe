@@ -22,7 +22,7 @@ import downloadSvg from "../../../../assets/images/download.svg";
 import arrow1Svg from "../../../../assets/images/arrow1.svg";
 import calendar1Svg from "../../../../assets/images/calendar1.svg";
 import calendar2Svg from "../../../../assets/images/calendar2.svg";
-import clock1Svg from "../../../../assets/images/clock1.svg";
+import prevResult from "../../../../assets/images/prevResult.svg";
 import clock2Svg from "../../../../assets/images/clock2.svg";
 import clock3Svg from "../../../../assets/images/clock3.svg";
 import flag1Svg from "../../../../assets/images/flag1.svg";
@@ -192,24 +192,7 @@ function WorkplanDetails() {
   }, [completedDetails])
 
 
-  const getAssignedTo = (workplan) => {
-    if (workplan?.is_active === "driver") {
-      return workplan && workplan.drivers
-        ? workplan.drivers
-          .map((el) => {
-            return `${el?.first_name} ${el?.last_name}`;
-          })
-          .join(", ")
-        : translate("Not Assigned currently");
-    }
-    return workplan && workplan.vehicles
-      ? workplan.vehicles
-        .map((el) => {
-          return `${el?.licence_plate}`;
-        })
-        .join(", ")
-      : translate("Not Assigned currently");
-  };
+
   const [exportEl, setExportEl] = React.useState(null);
   const exportOpen = Boolean(exportEl);
 
@@ -417,45 +400,12 @@ function WorkplanDetails() {
           sx={{
             alignItems: "center",
           }}
-          onClick={getLastResult}
-          disabled={!completedDetails?.latest_workplan_instance_date}
-
-        >
-          <StyledTypo1>
-            {StyledImg(clock2Svg)}
-            {translate("View Latest Results")}
-          </StyledTypo1>{" "}
-          <Typography
-            sx={{
-              fontSize: "12px",
-              color: "primary",
-              textDecoration: "underline",
-            }}
-          >
-            <Link to="#">
-              {" "}
-              {completedDetails && completedDetails?.latest_workplan_instance_date
-                ?
-                moment(completedDetails?.latest_workplan_instance_date).format(
-                  "LLLL"
-                )
-                : "No result"}
-            </Link>
-          </Typography>
-          <IconButton>
-            <img src={arrow1Svg} style={localStorage.getItem('language') === 'he' ? { transform: 'rotate(180deg)' } : {}} alt="calendar" />
-          </IconButton>
-        </StyledBox1>
-        <StyledBox1
-          sx={{
-            alignItems: "center",
-          }}
           onClick={getPreviousResult}
           disabled={!completedDetails?.previous_workplan_instance_date}
         >
           <StyledTypo1>
-            {StyledImg(clock2Svg)}
-            {translate("Last Results")}
+            {StyledImg(prevResult)}
+            {translate("Previous Ended Results")}
           </StyledTypo1>{" "}
           <Typography
             sx={{
@@ -478,15 +428,17 @@ function WorkplanDetails() {
             <img src={arrow1Svg} style={localStorage.getItem('language') === 'he' ? { transform: 'rotate(180deg)' } : {}} alt="calendar" />
           </IconButton>
         </StyledBox1>
-
         <StyledBox1
           sx={{
             alignItems: "center",
           }}
+          onClick={getLastResult}
+          disabled={!completedDetails?.latest_workplan_instance_date}
+
         >
           <StyledTypo1>
-            {StyledImg(calendar2Svg)}
-            {translate("Past Executions")}
+            {StyledImg(clock2Svg)}
+            {translate("Latest Ended Results")}
           </StyledTypo1>{" "}
           <Typography
             sx={{
@@ -495,7 +447,40 @@ function WorkplanDetails() {
               textDecoration: "underline",
             }}
           >
-            <Link to="#" onClick={handleDateOpen}>
+            <Link to="#">
+              {" "}
+              {completedDetails && completedDetails?.latest_workplan_instance_date
+                ?
+                moment(completedDetails?.latest_workplan_instance_date).format(
+                  "LLLL"
+                )
+                : "No result"}
+            </Link>
+          </Typography>
+          <IconButton>
+            <img src={arrow1Svg} style={localStorage.getItem('language') === 'he' ? { transform: 'rotate(180deg)' } : {}} alt="calendar" />
+          </IconButton>
+        </StyledBox1>
+
+
+        <StyledBox1
+          sx={{
+            alignItems: "center",
+          }}
+        >
+          <StyledTypo1>
+            {StyledImg(calendar2Svg)}
+            {translate("Past Ended Results")}
+          </StyledTypo1>{" "}
+          <Typography
+            sx={{
+              fontSize: "12px",
+              color: "primary",
+              textDecoration: "underline",
+            }}
+            onClick={handleDateOpen}
+          >
+            <Link to="#" >
               {" "}
               {translate("Select Date")}
             </Link>
@@ -587,7 +572,7 @@ function WorkplanDetails() {
     )
   }
   return (
-    <Card sx={{ height: "100%" }}>
+    <Card sx={{ height: "100%", position: 'relative' }}>
       <Box p={2}>
         {selectedWorkplan &&
           completedDetailsMode ? (

@@ -1351,5 +1351,7 @@
   "Region_name": "Region_name",
   "Places Operator": "Places Operator",
   "Places Admin": "Places Admin",
-  "Places Reporter": "Places Reporter"
+  "Places Reporter": "Places Reporter",
+  "Vehicles_List":"Vehicles List",
+  "Driver_List":"Driver_List"
 }
