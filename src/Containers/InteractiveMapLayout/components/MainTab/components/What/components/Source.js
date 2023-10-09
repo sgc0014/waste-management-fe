@@ -49,6 +49,8 @@ const SourceComponent = ({
     containerMonitoringOptions,
     containerSiteOptions,
   } = useSelector((state) => state.mapReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+
 
   console.log(
     "ccc",
@@ -159,7 +161,7 @@ const SourceComponent = ({
         handleReset={handleReset}
         title={translate("Container Site")}
         handleSetTab={handleSetTab}
-        data={containerSiteOptions}
+        data={Sites}
         handleAddParentData={() => {
           handleAddParentData("containerSite");
         }}
