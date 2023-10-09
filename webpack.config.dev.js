@@ -14,6 +14,10 @@ module.exports = {
     mode: 'development',
     entry: './src/index.js',
     devtool: 'source-map',
+    performance: {
+        hints: false
+
+    },
     output: {
         path: path.resolve(__dirname, 'dist'),
         filename: 'bundle.js', // Use [contenthash] to make the filename unique

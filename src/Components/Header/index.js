@@ -133,19 +133,19 @@ const Header = () => {
     FirstheaderButton = { title: "Cities", url: "/cities" };
   }
   if (window.location.pathname === "/vehicles") {
-    placesType = translate("Vehicles");
+    placesType = translate("Vehicles_List");
     FirstheaderButton = {
       title: "Vehicles",
       url: "/vehicles",
     };
   }
   if (window.location.pathname === "/vehicleGroups") {
-    placesType = translate("Vehicle_Group");
+    placesType = translate("Vehicle_Group_List");
     FirstheaderButton = { title: "Vehicles", url: "/vehicleGroups" };
   }
 
   if (window.location.pathname === "/drivers") {
-    placesType = translate("Driver");
+    placesType = translate("Driver_List");
     FirstheaderButton = { title: translate("Driver"), url: "/drivers" };
   }
   if (window.location.pathname === "/sitestypes") {
@@ -206,7 +206,7 @@ const Header = () => {
             <div>
               <h3>
                 {translate(placesType)}{" "}
-                {window.location.pathname !== "/users" && window.location.pathname !== "/region" && window.location.pathname !== "/regiontypes" && window.location.pathname !== "/sites" && window.location.pathname !== "/sitestypes" && window.location.pathname !== "/zonetypes" && window.location.pathname !== "/zones" && window.location.pathname !== "/locationtypes" && window.location.pathname !== "/location" && window.location.pathname !== "/myprofile" && translate("List")}
+                
                 <OverlayTrigger
                   placement="right"
                   delay={{ show: 250, hide: 400 }}

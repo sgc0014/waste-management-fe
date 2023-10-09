@@ -406,8 +406,8 @@ const ThresholdAdd = ({
 
               <TypeButton
                 getColor={getColor}
-                first={index === 0}
-                last={thresholdType.length === index + 1}
+                first={localStorage.getItem('language') === 'he' ? !!thresholdType.length - 1 : index === 0}
+                last={localStorage.getItem('language') === 'he' ? index === 0 : thresholdType.length === index + 1}
                 onClick={(e) =>
                   handleThresholdChange(type?.value, "threshold_type")
                 }
@@ -795,7 +795,11 @@ const ThresholdAdd = ({
         justifyContent={"space-between"}
         margin={"1rem 0"}
         bgColor={'#fff'}
-        style={{ background: '#fff' }}
+        style={{
+          background: '#fff',
+          flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+
+        }}
 
         position={"absolute"}
         bottom={"-9px"}

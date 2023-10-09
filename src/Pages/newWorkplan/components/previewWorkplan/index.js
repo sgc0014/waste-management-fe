@@ -332,13 +332,13 @@ function PreviewWorkplan() {
       dispatch(fetchWorkplanPerformance());
 
 
-      dispatch(resetWorkplan());
       dispatch(
         setWorkplanAllFilter({
           previewMode: false,
           editWorkplan: null,
         })
       );
+      dispatch(resetWorkplan());
 
       navigate('/newWorkplan')
 
@@ -444,10 +444,17 @@ function PreviewWorkplan() {
               {console.log("expanded", expanded)}
               <Box sx={{ display: "flex" }}>
                 <StyledTypo
-                  sx={{
-                    borderTopLeftRadius: "30px 30px",
-                    borderBottomLeftRadius: "30px 30px",
-                  }}
+                  sx={
+                    localStorage.getItem('language') === 'he' ?
+                      {
+                        borderTopRightRadius: "30px 30px",
+                        borderBottomRightRadius: "30px 30px",
+                      }
+                      :
+                      {
+                        borderTopLeftRadius: "30px 30px",
+                        borderBottomLeftRadius: "30px 30px",
+                      }}
                   onClick={() => setPanel("panel1")}
                   selected={expanded.includes("panel1") ? true : false}
                 >
@@ -468,10 +475,18 @@ function PreviewWorkplan() {
                   {translate("What")}
                 </StyledTypo>
                 <StyledTypo
-                  sx={{
-                    borderTopRightRadius: "30px 30px",
-                    borderBottomRightRadius: "30px 30px",
-                  }}
+                  sx={
+                    localStorage.getItem('language') === 'he' ?
+
+                      {
+                        borderTopLeftRadius: "30px 30px",
+                        borderBottomLeftRadius: "30px 30px",
+                      }
+                      :
+                      {
+                        borderTopRightRadius: "30px 30px",
+                        borderBottomRightRadius: "30px 30px",
+                      }}
                   onClick={() => setPanel("panel4")}
                   selected={expanded.includes("panel4") ? true : false}
                 >

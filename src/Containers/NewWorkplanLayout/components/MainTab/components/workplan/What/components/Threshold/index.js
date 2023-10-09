@@ -60,6 +60,8 @@ const ThresholdComponent = ({ handleReset, setActiveTab }) => {
             bottom: "2.8rem",
             left: "1rem",
             width: "94%",
+            flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+
           }}
         >
           <BackButton onClick={() => setActiveTab("when")} />
