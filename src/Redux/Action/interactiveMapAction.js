@@ -43,6 +43,7 @@ import {
   SET_FILTER,
   SET_FILTER_CONTROL,
   SET_FILTER_TAB_VALUE,
+  SET_INTERACTIVE_FILTER_CONTROL,
 } from "./types";
 
 import moment from "moment";
@@ -143,7 +144,7 @@ export const setAllFilter = (data) => {
 export const setFilterControl = (data) => {
   return (dispatch, getState) => {
     dispatch({
-      type: SET_FILTER_CONTROL,
+      type: SET_INTERACTIVE_FILTER_CONTROL,
       payload: data,
     });
     const authState = getState().authReducer;
