@@ -169,13 +169,13 @@ export const VehicleCollapse = ({
       sortKey: "CONTAINER_NAME",
     },
     {
-      id: "container_id",
+      id: "CONTAINER_ID",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("CONTAINER_ID"),
       visible: true,
-      sortKey: "container_id",
+      sortKey: "CONTAINER_ID",
     },
     {
       id: "container_type",
