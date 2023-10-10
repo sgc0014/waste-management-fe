@@ -938,6 +938,7 @@ export const deactivateWorkplanSave =
         const { data } = await axios3.post(
           `/workplan/deactivate/`, {
           "work_plan_id": workplan?.id,
+          status_reason: "ENDED"
         }
         );
         dispatch(onSelectCurrentWorkplan(workplan, false))
@@ -1703,79 +1704,45 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
     if (finalWorkplan) {
 
     } try {
-      if (performanceGroupBy === 'daily') {
-        let finalData = []
-        const { data } = await axios.get(
-          `/api/work_plan/graph/get_work_plan_performance_daily`,
-          {
-            params: {
-              work_plan_ids: finalWorkplan
-                ? "'" + finalWorkplan + "'"
-                : undefined,
 
+      let finalData = []
 
-              group_by: performanceGroupBy,
-              container_collection: performanceContainerCollection,
-
+      const { data } = await axios3.get(
+        performanceContainerCollection ? `workplan/workplan_container_performance` : `workplan/workplan_duration_performance`,
+        {
+          params: {
+            group_by: performanceGroupBy === 'daily' ? 'day' : performanceGroupBy,
+            container_collection: performanceContainerCollection,
+            occurence_from: selectedDate?.dateFrom,
+            occurence_to: selectedDate?.dateTo,
 
 
 
 
-            },
-          }
-        );
-        if (!performanceContainerCollection) {
-          finalData =
-            data && !!data.length ? data.map(el => ({ ...el, VALUE: Math.ceil(el?.VALUE / 60) })) : data
-        } else {
-          finalData = data
+          },
         }
-        dispatch(fetchWorkplanPerformanceSuccess(finalData));
-
+      );
+      if (!performanceContainerCollection) {
+        //convert sec to hours
+        finalData =
+          data?.results && !!data?.results.length ? data?.results.map(el => ({ ...el, VALUE: Math.ceil(el?.VALUE / 60) })) : data?.results
       } else {
-        let finalData = []
-
-        const { data } = await axios.get(
-          `/api/work_plan/graph/get_work_plan_performance`,
-          {
-            params: {
-              work_plan_ids: finalWorkplan
-                ? "'" + finalWorkplan + "'"
-                : undefined,
-
-
-              group_by: performanceGroupBy,
-              container_collection: performanceContainerCollection,
-              occurence_from: selectedDate?.dateFrom,
-              occurence_to: selectedDate?.dateTo,
-
-
-
-
-            },
-          }
-        );
-        if (!performanceContainerCollection) {
-          finalData =
-            data && !!data.length ? data.map(el => ({ ...el, VALUE: Math.ceil(el?.VALUE / 60) })) : data
-        } else {
-          finalData = data
-        }
-        dispatch(fetchWorkplanPerformanceSuccess(finalData));
+        finalData = data?.results
       }
+      dispatch(fetchWorkplanPerformanceSuccess(finalData));
+
 
     } catch (error) {
+      console.log("error", error)
       dispatch(fetchWorkplanPerformanceFail(error));
     }
 
     try {
-      const { data: vehicledata } = await axios.get(
-        `/api/work_plan/graph/get_work_plan_vehicle`,
+      const { data: vehicledata } = await axios3.get(
+        `workplan/workplan_vehicle_performance`,
         {
           params: {
-            work_plan_ids: finalWorkplan
-              ? "'" + finalWorkplan + "'"
-              : undefined,
+
             group_by: performanceGroupBy,
             container_collection: performanceContainerCollection,
             occurence_from: selectedDate?.dateFrom,

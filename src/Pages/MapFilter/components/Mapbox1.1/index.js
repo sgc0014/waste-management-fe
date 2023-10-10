@@ -1703,7 +1703,7 @@ export default function Index() {
 
   const handleClickContainer = (cont) => {
     if (cont) {
-      setSelectedContainer(cont?.container_id);
+      setSelectedContainer(cont?.container_id ?? cont?.CONTAINER_ID);
       getContainerDetails(cont)
     } else {
       setSelectedContainer(null)
@@ -1716,7 +1716,7 @@ export default function Index() {
   const getContainerDetails = async (cont) => {
     console.log("cont", cont)
     const { data } = await axios1.post(`/api/container/latest_container_details`, {
-      imei: "'" + cont?.container_id + "'",
+      imei: "'" + (cont?.container_id ?? cont?.CONTAINER_ID) + "'",
     })
     if (data && !!data.length) {
       setContainerAllDetails(data[0])
@@ -2118,16 +2118,25 @@ export default function Index() {
                   }}
                 />
               )}
+              {console.log("workplanRoutePolygon", workplanRoutePolygon, selectedContainer)}
               {activeMapTab === 'workplan' && workplanRoutePolygon.map((marker, i) => (
-                <CustomMarker1
+                <ContainerMarker
                   lat={Number(marker.latitude)}
                   lng={Number(marker.longitude)}
                   num={i + 1}
                   isLast={i + 1 === workplanRoutePolygon.length}
                   data={marker}
-
                   selectedPoint={selectedPoint}
                   setSelectedPoint={setSelectedPoint}
+                  selectedContainer={selectedContainer}
+                  containerAllDetails={containerAllDetails}
+                  workplanList={workplanList}
+                  handleSaveExecuteNow={handleSaveExecuteNow}
+                  handleSaveExecuteNext={handleSaveExecuteNext}
+                  handleClickContainer={handleClickContainer}
+                  visible={(activeMapTab === null ||
+                    activeMapTab === "workplan")}
+
                 />
               ))}
               {
