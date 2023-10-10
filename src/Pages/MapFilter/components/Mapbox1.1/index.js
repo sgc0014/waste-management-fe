@@ -1704,6 +1704,7 @@ export default function Index() {
   };
 
   const handleClickContainer = (cont) => {
+    console.log("cont",cont)
     if (cont) {
       setSelectedContainer(cont?.container_id ?? cont?.CONTAINER_ID ?? cont?.IMEI);
       getContainerDetails(cont)
