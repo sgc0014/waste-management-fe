@@ -576,7 +576,7 @@ const SideBar = () => {
                     {path === "/contracts" ? (
                       <div className="sidebar-view myContracts">
                         {allContracts?.results?.length === 0 && (
-                          <div className="sidebar-view-page-title">
+                          <div className="sidebar-view-page-title" style={getLanguageBasedAlignmentTable()}>
                             <h6>{translate("My Contracts")}</h6>
                           </div>
                         )}
@@ -610,7 +610,7 @@ const SideBar = () => {
                             {allContracts?.results?.length > 0 && (
                               <>
                                 <div className="my-contracts-stiky-inner">
-                                  <div className="sidebar-view-page-title pt-4 mt-0 txt-left">
+                                  <div className="sidebar-view-page-title pt-4 mt-0 txt-left" style={getLanguageBasedAlignmentTable()}>
                                     <h6>{translate("My Contracts")}</h6>
                                   </div>
                                   <div className="table-top-left mt-4 mb-4 justify-content-start">
@@ -1012,7 +1012,7 @@ const SideBar = () => {
                       <div>
                         {path !== "/contracts" && (
                           <div className="sidebar-view">
-                            <div className="sidebar-view-page-title">
+                            <div className="sidebar-view-page-title" style={getLanguageBasedAlignmentTable()}>
                               <h6
                                 style={{
                                   textAlign:

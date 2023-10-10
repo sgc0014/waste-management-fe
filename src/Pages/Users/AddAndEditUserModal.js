@@ -830,6 +830,8 @@ export const AddAndEditUserModal = ({
               <div className="security_options">
                 <div className="table-check-box">
                   <Form.Check
+                    style={{ marginRight: localStorage.getItem('language') === 'he' ? '18px' : '0', }}
+
                     inline
                     label={translate(
                       "User can change password on first time login"
@@ -844,6 +846,8 @@ export const AddAndEditUserModal = ({
               <div className="security_options">
                 <div className="table-check-box">
                   <Form.Check
+                    style={{ marginRight: localStorage.getItem('language') === 'he' ? '18px' : '0', }}
+
                     inline
                     label={translate("Password complexity")}
                     type="checkbox"

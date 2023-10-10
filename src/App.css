@@ -360,6 +360,16 @@
   opacity: 0;
   display: none;
 }
+[dir='rtl'] .contract-detail-mouse-icon {
+  display: flex;
+  gap: 20px;
+  position: absolute;
+  top: 50%;
+  left: -190px;
+  transform: translateY(-50%);
+  opacity: 0;
+  display: none;
+}
 
 .contract-detail-mouse-icon button {
   border: none;
