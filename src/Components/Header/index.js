@@ -16,7 +16,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { translate } from "../../helpers/common";
 
-const Header = () => {
+const Header = ({ userPageStatus }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);
@@ -161,7 +161,7 @@ const Header = () => {
     placesType = translate("Region List");
   }
   if (window.location.pathname === "/users") {
-    placesType = translate("Users List");
+    placesType = userPageStatus === 'users' ? translate("Users List") : translate("Driver_List");
   }
 
   const handleLogout = () => {
@@ -206,7 +206,7 @@ const Header = () => {
             <div>
               <h3>
                 {translate(placesType)}{" "}
-                
+
                 <OverlayTrigger
                   placement="right"
                   delay={{ show: 250, hide: 400 }}

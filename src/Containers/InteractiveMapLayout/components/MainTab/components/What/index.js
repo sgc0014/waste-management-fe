@@ -169,10 +169,6 @@ function What({
                   onClick={() => {
                     handleFilter();
 
-                    dispatch(onFetchContainerStartInteractive());
-
-
-
                   }}
                 >
                   <img src={charger} alt="charger" />

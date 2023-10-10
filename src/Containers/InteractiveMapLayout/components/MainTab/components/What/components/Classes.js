@@ -23,6 +23,7 @@ const ClassesComponent = ({
   setStateSelectedContainerMeasures,
 }) => {
   const filterState = useSelector((state) => state.interactiveMapReducer);
+  const { allContainerType } = useSelector((state) => state.containerReducer);
   const {
     filterControl: { fullness, status, type, size },
 
@@ -82,7 +83,7 @@ const ClassesComponent = ({
 
   const handleRemoveParentData = (option) => {
     dispatch(
-      setFilterControl({
+      setAllFilter({
         [option?.filterName]: false,
       })
     );
@@ -113,7 +114,7 @@ const ClassesComponent = ({
     if (el?.name?.toLowerCase().includes("type")) {
       return {
         ...el,
-        options: typeOptions,
+        options: allContainerType?.results ? allContainerType?.results : [],
         filterName: "type",
         filterValue: type,
         showOnlyName: "selectedTypeOptions",
@@ -144,7 +145,7 @@ const ClassesComponent = ({
         [option?.showOnlyName]: [],
       };
     });
-    
+
     setSelectedMeasure(["Fullness", "Status", "Type", "Size"]);
 
     dispatch(

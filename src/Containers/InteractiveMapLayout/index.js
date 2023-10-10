@@ -26,6 +26,7 @@ import {
 } from "../../Redux/Action/interactiveMapAction";
 import { useLocation } from "react-router-dom";
 import { translate } from "../../helpers/common";
+import { filterDestinationStart } from "@/Redux/Action/mapAction";
 
 const drawerWidth = 100;
 
@@ -182,15 +183,8 @@ const LayoutContainer = ({ children }) => {
       })
     );
 
-    if (router.pathname === "/dashboard") {
-      if (vechiles.length) {
-        dispatch(filterStart());
-      }
-    } else if (router.pathname === "/reports") {
-      if (vechiles.length) {
-        dispatch(filterReport());
-      }
-    }
+    dispatch(filterDestinationStart());
+
     handleClickAway();
   };
 

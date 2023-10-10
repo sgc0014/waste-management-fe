@@ -41,6 +41,8 @@ import {
   SET_FILTER,
   SET_FILTER_CONTROL,
   SET_FILTER_TAB_VALUE,
+  SET_INTERACTIVE_FILTER,
+  SET_INTERACTIVE_FILTER_CONTROL,
 } from "../Action/types.js";
 import { uniq } from "lodash";
 
@@ -562,12 +564,12 @@ const initialState = {
 
 const interactiveMapReducer = (state = initialState, action) => {
   switch (action.type) {
-    case SET_FILTER_CONTROL:
+    case SET_INTERACTIVE_FILTER_CONTROL:
       return {
         ...state,
         filterControl: { ...state.filterControl, ...action.payload },
       };
-    case SET_FILTER:
+    case SET_INTERACTIVE_FILTER:
       return {
         ...state,
         [action?.payload?.name]: action?.payload?.value,

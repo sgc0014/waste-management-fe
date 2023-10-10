@@ -665,7 +665,7 @@ function Drivers(props) {
         <Container fluid>
           <Row>
             <Col lg={12}>
-              <Header />
+              <Header userPageStatus={props.getChangePage} />
             </Col>
           </Row>
 
@@ -808,9 +808,26 @@ function Drivers(props) {
                     </div>
                     {props?.isFromUser && (
                       <>
-                        {translate("Drivers")}
-                        <Switch {...label} onChange={() => props.setChange()} />
-                        {translate("Users List")}
+
+                        {
+                          localStorage.getItem('language') === 'he' ?
+
+                            <>
+                              {translate("Users List")}
+
+                              <Switch {...label} onChange={() => props.setChange()} />
+                              {translate("Drivers")}
+
+                            </>
+                            :
+                            <>
+                              {translate("Drivers")}
+                              <Switch {...label} onChange={() => props.setChange()} />
+                              {translate("Users List")}
+                            </>
+
+                        }
+
                       </>
                     )}
                     <Modal
@@ -870,7 +887,7 @@ function Drivers(props) {
                       </Modal.Footer>
                     </Modal>
                   </div>
-                  <div className="table-top-right">
+                  <div className="table-top-right" style={{ flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row' }}>
                     {buttonVisible ? (
                       <div className="delete-items">
                         <button>
@@ -1168,7 +1185,7 @@ function Drivers(props) {
                   <Table responsive>
                     <thead>
                       <tr>
-                        <th>
+                        <th style={getLanguageBasedAlignmentTable()}>
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
@@ -1177,22 +1194,22 @@ function Drivers(props) {
                         </th>
                         {props?.isFromUser ? (
                           <>
-                            <th>{translate('Driver_Name')}</th>
-                            <th>{translate('Phone')}</th>
-                            <th>{translate('Status')}</th>
-                            <th>{translate('LAST LOGIN')}</th>
-                            <th>{translate('Joined date')}</th>
-                            <th>{translate('Action')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('Driver_Name')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('Phone')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('Status')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('LAST LOGIN')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('Joined date')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('Action')}</th>
                           </>
                         ) : (
                           <>
-                            <th>{translate('Driver_Name')}</th>
-                            <th>{translate('Email')}</th>
-                            <th>{translate('Phone')}</th>
-                            <th>{translate('Work_Status')}</th>
-                            <th>{translate('CREATED_BY')}</th>
-                            <th>{translate('CREATED_AT')}</th>
-                            <th>{translate('Action')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('Driver_Name')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('Email')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('Phone')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('Work_Status')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_BY')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_AT')}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate('Action')}</th>
                           </>
                         )}
                       </tr>
@@ -1202,7 +1219,7 @@ function Drivers(props) {
                         return (
                           <>
                             <tr>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {data.disable_action === false && (
                                   <Form.Check
                                     className="table-check-box"
@@ -1216,14 +1233,14 @@ function Drivers(props) {
                               </td>
                               {props?.isFromUser ? (
                                 <>
-                                  <td>
+                                  <td style={getLanguageBasedAlignmentTable()}>
                                     <p>
                                       {data?.first_name + ' ' + data?.last_name}
                                     </p>
                                     <p>{data?.email}</p>
                                   </td>
-                                  <td>{data?.phone}</td>
-                                  <td>
+                                  <td style={getLanguageBasedAlignmentTable()}>{data?.phone}</td>
+                                  <td style={getLanguageBasedAlignmentTable()}>
                                     <span
                                       className={
                                         data?.is_online
@@ -1234,12 +1251,12 @@ function Drivers(props) {
                                       {data?.is_online ? 'Active' : 'Offline'}
                                     </span>
                                   </td>
-                                  <td>
+                                  <td style={getLanguageBasedAlignmentTable()}>
                                     <p className="date-data">
                                       {data?.dates?.last_login}
                                     </p>
                                   </td>
-                                  <td>
+                                  <td style={getLanguageBasedAlignmentTable()}>
                                     <p className="date-data">
                                       {dateConversion(
                                         moment(data?.dates?.date_joined).format(
@@ -1255,14 +1272,14 @@ function Drivers(props) {
                                 </>
                               ) : (
                                 <>
-                                  <td>
+                                  <td style={getLanguageBasedAlignmentTable()}>
                                     <p className="driver-name">
                                       {data?.first_name}
                                     </p>
                                   </td>
-                                  <td>{data?.email}</td>
-                                  <td>{data?.phone}</td>
-                                  <td>
+                                  <td style={getLanguageBasedAlignmentTable()}>{data?.email}</td>
+                                  <td style={getLanguageBasedAlignmentTable()}>{data?.phone}</td>
+                                  <td style={getLanguageBasedAlignmentTable()}>
                                     <span
                                       className={
                                         data?.work_status === 'Off Work'
@@ -1273,8 +1290,8 @@ function Drivers(props) {
                                       {data?.work_status}
                                     </span>
                                   </td>
-                                  <td>{data?.created_by?.username}</td>
-                                  <td>
+                                  <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.username}</td>
+                                  <td style={getLanguageBasedAlignmentTable()}>
                                     <p className="date-data">
                                       {moment(data.updated_at).format(
                                         'DD-MM-YYYY hh:mm:ss'
@@ -1283,7 +1300,7 @@ function Drivers(props) {
                                   </td>
                                 </>
                               )}
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
                                     variant=""

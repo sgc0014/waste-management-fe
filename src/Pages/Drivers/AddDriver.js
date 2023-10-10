@@ -241,7 +241,9 @@ export const AddDriver = ({ setShowPopup }) => {
                   <input type="radio" name="invite" id="email_primary" />
                   <Form.Label
                     style={{
-                      marginLeft: "10px",
+                      marginLeft: localStorage.getItem('language') === 'he' ? '0' : '10px',
+                      paddingRight: localStorage.getItem('language') === 'he' ? '21px' : '0',
+
                       marginBottom: "0px",
                       fontSize: "12px",
                     }}
@@ -261,8 +263,8 @@ export const AddDriver = ({ setShowPopup }) => {
                   >
                     {" "}
                     {DriverData?.login_type === 1
-                      ? "Make Primary Contact"
-                      : "Primary Contact"}
+                      ? translate("Make Primary Contact")
+                      : translate("Primary Contact")}
                   </Form.Label>
                 </div>
               </Form.Group>
@@ -285,7 +287,9 @@ export const AddDriver = ({ setShowPopup }) => {
                   <input type="radio" name="invite" id="phone_primary" />
                   <Form.Label
                     style={{
-                      marginLeft: "10px",
+                      marginLeft: localStorage.getItem('language') === 'he' ? '0' : '10px',
+                      paddingRight: localStorage.getItem('language') === 'he' ? '21px' : '0',
+
                       marginBottom: "0px",
                       fontSize: "12px",
                     }}
@@ -304,8 +308,8 @@ export const AddDriver = ({ setShowPopup }) => {
                     defaultChecked={DriverData?.login_type === 1}
                   >
                     {DriverData?.login_type === 0
-                      ? "Make Primary Contact"
-                      : "Primary Contact"}
+                      ? translate("Make Primary Contact")
+                      : translate("Primary Contact")}
                   </Form.Label>
                 </div>
               </Form.Group>
