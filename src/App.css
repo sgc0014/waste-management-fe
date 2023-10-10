@@ -637,6 +637,9 @@ a.nav-link.active img {
 .tool-tip-z-index {
   z-index: 9999 !important;
 }
+[dir='rtl'] .modal-header button {
+  margin: 0;
+}
 
 /* sidebar-view */
 .sidebar-view {
