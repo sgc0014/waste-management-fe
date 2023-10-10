@@ -211,7 +211,7 @@ export const PerformanceGraph = () => {
 
       }
       console.log("keyyyy", key)
-      let data = { name: name, value: Math.ceil((vehicleData[key] / vehicleData?.total_count) * 100), fill: color };
+      let data = { name: name, value: vehicleData?.total_count === 0 ? 0 : Math.ceil((vehicleData[key] / vehicleData?.total_count) * 100), fill: color };
       formattedVehicleData.push(data)
       return data
     })

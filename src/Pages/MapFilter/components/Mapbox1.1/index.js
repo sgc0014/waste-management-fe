@@ -231,9 +231,9 @@ const ContainerMarker = (props) => {
       visible={visible}
 
     >
-      {selectedContainer === data?.container_id && (
+      {selectedContainer === data?.CONTAINER_ID && (
         <InfoWindowF
-          visible={selectedContainer === data?.container_id}
+          visible={selectedContainer === data?.CONTAINER_ID}
           onCloseClick={() => {
             handleClickContainer(null);
           }}
@@ -1055,8 +1055,10 @@ export default function Index() {
         containerlist?.map((el) => {
           return {
             ...el,
-            name: el?.container_id,
+            name: el?.IMEI,
             show: true,
+            latitude: el?.LATITUDE,
+            longitude: el?.LONGITUDE
           };
         })
       );
@@ -1703,7 +1705,7 @@ export default function Index() {
 
   const handleClickContainer = (cont) => {
     if (cont) {
-      setSelectedContainer(cont?.container_id ?? cont?.CONTAINER_ID);
+      setSelectedContainer(cont?.container_id ?? cont?.CONTAINER_ID ?? cont?.IMEI);
       getContainerDetails(cont)
     } else {
       setSelectedContainer(null)
@@ -2059,7 +2061,9 @@ export default function Index() {
                     .map((mark) => {
                       return (
                         <ContainerMarker
-                          clusterer={clusterer}
+                          clusterer={(activeMapTab === null ||
+                            activeMapTab === "container" ||
+                            activeMapTab === "mapFilter") && clusterer}
                           lat={mark?.latitude}
                           lng={mark?.longitude}
                           data={mark}
