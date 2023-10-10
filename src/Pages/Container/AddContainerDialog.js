@@ -679,8 +679,8 @@ export const AddContainerDialog = (props) => {
                   <Divider />
                 </div>
                 <div className="col-lg-12">
-                  <div className="working-schedule-text mt-3">
-                    <p>{translate("WORKING_AREA")}</p>
+                  <div className="working-schedule-text mt-3" style={getLanguageBasedAlignmentTable()}>
+                    <label className="form-label">{translate("WORKING_AREA")}</label>
                   </div>
                 </div>
 
@@ -699,7 +699,7 @@ export const AddContainerDialog = (props) => {
                   </div>
                 )}
                 <div className="col-lg-6">
-                  <div className="mb-3 ">
+                  <div className="mb-3 " style={getLanguageBasedAlignmentTable()}>
                     <Form.Label>{translate("City")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
