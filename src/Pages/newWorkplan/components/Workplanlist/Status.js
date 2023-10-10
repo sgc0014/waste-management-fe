@@ -54,7 +54,8 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
   const handleCloseDeactivateModal = (e) => {
     e?.stopPropagation()
 
-    setOpenExecute(false);
+    setOpenDeactivate(false);
+
   };
 
   const handleConfirmExecute = () => {

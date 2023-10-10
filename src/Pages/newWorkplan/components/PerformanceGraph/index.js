@@ -189,35 +189,32 @@ export const PerformanceGraph = () => {
   let formattedVehicleData = []
   const convertedArray =
     vehicleData &&
-    vehicleData.map((obj) => {
-      Object.keys(obj) && !!Object.keys(obj).length && Object.keys(obj).filter(label => !label.includes('TOTAL')).map(key => {
-        let name = ''
-        let color = '#657798'
-        if (key.includes("UNPLANNED")) {
-          name = 'Unplanned Collected'
-          color = '#DDB77F'
+    Object.keys(vehicleData) && !!Object.keys(vehicleData).length && Object.keys(vehicleData).filter(label => !label.includes('total')).map(key => {
+      let name = ''
+      let color = '#657798'
+      if (key.includes("unplanned_count")) {
+        name = 'Unplanned Collected'
+        color = '#DDB77F'
 
-        } else if (key.includes('PLANNED')) {
-          name = 'Planned Collected'
-          color = '#657798'
-        }
+      } else if (key.includes('collected_planned_count')) {
+        name = 'Planned Collected'
+        color = '#657798'
+      }
 
-        else if (key.includes("SKIPPED")) {
-          name = 'Skipped'
-          color = '#6395F9'
+      else if (key.includes("skipped_planned_count")) {
+        name = 'Skipped'
+        color = '#6395F9'
 
-        } else if (key.includes("MISSED")) {
-          name = 'Missed'
-          color = '#62DAAB'
+      } else if (key.includes("missed_planned_count")) {
+        name = 'Missed'
+        color = '#62DAAB'
 
-        }
-        let data = { name: name, value: Math.ceil(obj[key]), fill: color };
-        formattedVehicleData.push(data)
-        return data
-      })
-      return obj
-
-    });
+      }
+      console.log("keyyyy", key)
+      let data = { name: name, value: Math.ceil((vehicleData[key] / vehicleData?.total_count) * 100), fill: color };
+      formattedVehicleData.push(data)
+      return data
+    })
 
   console.log("convertedArray", convertedArray, vehicleData, formattedVehicleData);
 
@@ -990,7 +987,7 @@ export const PerformanceGraph = () => {
               </Typography>
               <Typography sx={{ fontSize: "20px" }}>
                 {" "}
-                {(vehicleData && !!vehicleData.length && vehicleData[0]?.TOTAL_VEHICLES) ?? "-"}
+                {(vehicleData && vehicleData?.total_vehicle) ?? "-"}
               </Typography>
             </Box>
             <ResponsiveContainer height="100%">
