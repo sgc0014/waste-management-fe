@@ -76,7 +76,7 @@ export default function VehicleList({ setZoom }) {
         justifyContent={"flex-start"}
       >
         <FilterCalendar setZoom={setZoom} />
-    
+
       </Box>
 
       <VehicleCollapse
@@ -160,13 +160,13 @@ export const VehicleCollapse = ({
 
   const [headCells, setHeadCells] = React.useState([
     {
-      id: "container_name",
+      id: "CONTAINER_NAME",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("Container Name"),
       visible: true,
-      sortKey: "container_name",
+      sortKey: "CONTAINER_NAME",
     },
     {
       id: "container_id",
@@ -205,22 +205,22 @@ export const VehicleCollapse = ({
       sortKey: "Last_serviced_time",
     },
     {
-      id: "address",
+      id: "ADDRESS",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("ADDRESS"),
       visible: true,
-      sortKey: "address",
+      sortKey: "ADDRESS",
     },
     {
-      id: "sensor_id",
+      id: "SENSOR_ID",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("SENSOR_ID"),
       visible: true,
-      sortKey: "sensor_id",
+      sortKey: "SENSOR_ID",
     },
     {
       id: "sim_id",
@@ -232,13 +232,13 @@ export const VehicleCollapse = ({
       sortKey: "sim_id",
     },
     {
-      id: "site_id",
+      id: "SITE",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate("Site_ID"),
+      label: translate("SITE"),
       visible: true,
-      sortKey: "site_id",
+      sortKey: "SITE",
     },
     // {
     //   id: "location",

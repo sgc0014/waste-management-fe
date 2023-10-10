@@ -892,7 +892,7 @@ export const onFetchContainerStart =
               container_not_collected:
                 searchType && searchType === "notCollected" ? "1" : undefined,
               page: page,
-              limit: searchType === "All" || !pageData ? 999999 : 10,
+              offset: searchType === "All" || !pageData ? 999999 : 10,
               containers_ids: finalContainerIds
                 ? "'" + finalContainerIds + "'"
                 : undefined,
