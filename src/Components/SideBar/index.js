@@ -73,7 +73,7 @@ import RoutePoint from "./components/RoutePoint";
 import { updateDriverContainerStart } from "../../Redux/Action/workplanDriverAction";
 import SelectedRoutePoint from "./components/SelectedRoutePoint";
 import { isEmpty } from "lodash";
-import { translate } from "@/helpers/common.js";
+import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -576,7 +576,7 @@ const SideBar = () => {
                     {path === "/contracts" ? (
                       <div className="sidebar-view myContracts">
                         {allContracts?.results?.length === 0 && (
-                          <div className="sidebar-view-page-title">
+                          <div className="sidebar-view-page-title" style={getLanguageBasedAlignmentTable()}>
                             <h6>{translate("My Contracts")}</h6>
                           </div>
                         )}
@@ -610,7 +610,7 @@ const SideBar = () => {
                             {allContracts?.results?.length > 0 && (
                               <>
                                 <div className="my-contracts-stiky-inner">
-                                  <div className="sidebar-view-page-title pt-4 mt-0 txt-left">
+                                  <div className="sidebar-view-page-title pt-4 mt-0 txt-left" style={getLanguageBasedAlignmentTable()}>
                                     <h6>{translate("My Contracts")}</h6>
                                   </div>
                                   <div className="table-top-left mt-4 mb-4 justify-content-start">
@@ -1012,7 +1012,7 @@ const SideBar = () => {
                       <div>
                         {path !== "/contracts" && (
                           <div className="sidebar-view">
-                            <div className="sidebar-view-page-title">
+                            <div className="sidebar-view-page-title" style={getLanguageBasedAlignmentTable()}>
                               <h6
                                 style={{
                                   textAlign:
@@ -1646,8 +1646,8 @@ const SideBar = () => {
                       (path.indexOf("userdetail") !== -1 &&
                         path !== "/driver-dashboard") ? (
                       <>
-                        <div className="sidebar-view">
-                          <div className="sidebar-view-page-title">
+                        <div className="sidebar-view" style={getLanguageBasedAlignmentTable()} >
+                          <div className="sidebar-view-page-title" style={getLanguageBasedAlignmentTable()}>
                             <h6>{translate("Users Management")}</h6>
                           </div>
                           <div className="sidebar-view-sub-menu">
@@ -1695,7 +1695,7 @@ const SideBar = () => {
                       <>
                         <div
                           className="sidebar-view"
-                          style={{ padding: "9px 15px" }}
+                          style={{ ...getLanguageBasedAlignmentTable(), padding: "9px 15px" }}
                         >
                           <div className="sidebar-view-page-title">
                             <Box
@@ -1767,7 +1767,7 @@ const SideBar = () => {
                     )}
                     {(path === "/myprofile" || path === "/generalSettings") && (
                       <>
-                        <div className="sidebar-view">
+                        <div className="sidebar-view" style={getLanguageBasedAlignmentTable()} >
                           <div className="sidebar-view-page-title">
                             <h6>{translate("User Account")}</h6>
                           </div>
@@ -1811,7 +1811,7 @@ const SideBar = () => {
                     )}
                     {(path === "/admin/setup" || path === "/admin/general") && (
                       <>
-                        <div className="sidebar-view">
+                        <div className="sidebar-view" style={getLanguageBasedAlignmentTable()} >
                           <div className="sidebar-view-page-title">
                             <h6>{translate("Admin Dashboard")}</h6>
                           </div>

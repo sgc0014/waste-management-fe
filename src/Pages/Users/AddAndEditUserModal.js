@@ -543,7 +543,7 @@ export const AddAndEditUserModal = ({
               : translate("Add New User")}
         </Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Form className="model-user-fild">
           <Row>
             <Col lg={6}>
@@ -683,6 +683,9 @@ export const AddAndEditUserModal = ({
                                       onChange={() =>
                                         setRole(data?.roles__priority)
                                       }
+                                      style={{
+                                        marginLeft: localStorage.getItem('language') === 'he' ? '10px' : '0'
+                                      }}
                                     />
                                   </div>
                                   <div className="new-user-role-title">
@@ -827,6 +830,8 @@ export const AddAndEditUserModal = ({
               <div className="security_options">
                 <div className="table-check-box">
                   <Form.Check
+                    style={{ marginRight: localStorage.getItem('language') === 'he' ? '18px' : '0', }}
+
                     inline
                     label={translate(
                       "User can change password on first time login"
@@ -841,6 +846,8 @@ export const AddAndEditUserModal = ({
               <div className="security_options">
                 <div className="table-check-box">
                   <Form.Check
+                    style={{ marginRight: localStorage.getItem('language') === 'he' ? '18px' : '0', }}
+
                     inline
                     label={translate("Password complexity")}
                     type="checkbox"

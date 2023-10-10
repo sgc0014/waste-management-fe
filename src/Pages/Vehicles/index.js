@@ -1942,7 +1942,7 @@ function Vehicles() {
                       ) : null}
                     </div>
                   </div>
-                  <div className="table-top-right">
+                  <div className="table-top-right" style={{ flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row' }}>
                     {buttonVisible ? (
                       <div className="delete-items">
                         <div>

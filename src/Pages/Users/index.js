@@ -334,7 +334,7 @@ const Users = () => {
             <Container fluid>
               <Row>
                 <Col lg={12}>
-                  <Header />
+                  <Header userPageStatus={getChangePage} />
                 </Col>
                 <Col lg={12}>
                   <div className="dashboard-table-box">
@@ -377,15 +377,33 @@ const Users = () => {
                             />
                           ) : null}
                         </div>
-                        {translate("Drivers")}
-                        <Switch
-                          {...label}
-                          defaultChecked
-                          onChange={() => setChange()}
-                        />{" "}
-                        {translate("Users List")}
+                        {
+                          localStorage.getItem('language') === 'he' ?
+                            <>
+                              {translate("Users List")}
+
+                              <Switch
+                                {...label}
+                                defaultChecked
+                                onChange={() => setChange()}
+                              />{" "}
+                              {translate("Drivers")}
+
+                            </>
+                            :
+                            <>
+                              {translate("Drivers")}
+                              <Switch
+                                {...label}
+                                defaultChecked
+                                onChange={() => setChange()}
+                              />{" "}
+                              {translate("Users List")}
+                            </>
+                        }
+
                       </div>
-                      <div className="table-top-right">
+                      <div className="table-top-right" style={{ flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row' }}>
                         {buttonVisible ? (
                           <div className="delete-items">
                             <button>
@@ -584,7 +602,9 @@ const Users = () => {
           </div>
         </LayoutContainer>
       ) : (
-        <Drivers isFromUser setChange={setChange} />
+        <Drivers
+          getChangePage={getChangePage}
+          isFromUser setChange={setChange} />
       )}
     </>
   );

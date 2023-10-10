@@ -1352,6 +1352,11 @@
   "Places Operator": "Places Operator",
   "Places Admin": "Places Admin",
   "Places Reporter": "Places Reporter",
-  "Vehicles_List":"Vehicles List",
-  "Driver_List":"Driver_List"
+  "Vehicles_List": "Vehicles List",
+  "Driver_List": "Driver_List",
+  "Select Number of Regions": "Select Number of Regions",
+  "Select Number of Sites": "Select Number of Sites",
+  "Contract Owner Email": "Contract Owner Email",
+  "Cities and zone coverage": "Cities and zone coverage",
+  "Contract administrator": "Contract administrator"
 }
