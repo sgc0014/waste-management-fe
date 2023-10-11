@@ -938,7 +938,7 @@ export const deactivateWorkplanSave =
         const { data } = await axios3.post(
           `/workplan/deactivate/`, {
           "work_plan_id": workplan?.id,
-          status_reason: "ENDED"
+          status_reason: workplan?.status === 'DEACTIVATED' ? 'ACTIVE' : 'DEACTIVATED'
         }
         );
         dispatch(onSelectCurrentWorkplan(workplan, false))

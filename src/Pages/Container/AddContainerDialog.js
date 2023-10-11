@@ -685,8 +685,8 @@ export const AddContainerDialog = (props) => {
                 </div>
 
                 {CheckIsItAccessible("assignCustomer", "customer") && (
-                  <div className="col-lg-12 mb-3">
-                    <label className="form-label" style={getLanguageBasedAlignmentTable()}>
+                  <div className="col-lg-12 mb-3" style={getLanguageBasedAlignmentTable()}>
+                    <label className="form-label" >
                       {translate("Customer(s)")}
                     </label>
                     <CustomMultiSelect
@@ -997,7 +997,6 @@ export const AddContainerDialog = (props) => {
             </form>
           </div>
           <div className="modal-footer"
-            style={localStorage.getItem('language') === "he" ? { flexDirection: 'row-reverse' } : {}}
 
           >
             <div className="model-footer-left" >

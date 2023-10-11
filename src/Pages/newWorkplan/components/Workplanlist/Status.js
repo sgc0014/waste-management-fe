@@ -106,7 +106,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
           onClose={handleCloseDeactivateModal}
           open={openDeactivate}
           onConfirm={handleConfirmDeactivate}
-          title={"Are you sure you want to deactivate the workplan?"} />
+          title={workplan?.status === 'DEACTIVATED' ? "Are you sure you want to activate the workplan?" : "Are you sure you want to deactivate the workplan?"} />
         {console.log("openDelete", openDelete)}
         <CustomDialog
           onClose={handleCloseDeleteModal}
@@ -241,7 +241,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 src={exec}
                 alt="view" />
               <Typography style={{ color: "#707070" }} fontSize="12px">
-                Deactivate
+                {workplan?.status === 'DEACTIVATED' ? 'Activate' : 'Deactivate'}
               </Typography>
             </Box>}
             {CheckIsItAccessible("delete", "workplan") &&
