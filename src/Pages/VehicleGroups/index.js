@@ -864,6 +864,8 @@ function VehicleGroups() {
                 className="new-wastemgmt-model new-vehicle"
                 show={show}
                 onHide={handleClose}
+                dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
               >
                 <Modal.Header closeButton>
                   <Modal.Title>
@@ -1909,6 +1911,8 @@ function VehicleGroups() {
           className="delete-location"
           show={showDeleteModal}
           onHide={deleteModalHandleClose}
+          dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
         >
           <Modal.Header closeButton>
             <Modal.Title>{translate("Delete_Vehicle_Group")}</Modal.Title>
@@ -1934,6 +1938,8 @@ function VehicleGroups() {
           className="delete-location"
           show={ShowMultipleDeleteModal}
           onHide={handleMultipleDeleteModalClose}
+          dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
         >
           <Modal.Header closeButton>
             {" "}

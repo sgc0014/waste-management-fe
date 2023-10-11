@@ -533,6 +533,7 @@ export const AddAndEditUserModal = ({
       show={visibility}
       className="invite-new-user-model invite-new-user-model-custom"
       onHide={onHide}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
     >
       <Modal.Header closeButton>
         <Modal.Title>

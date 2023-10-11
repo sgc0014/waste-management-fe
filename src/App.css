@@ -633,6 +633,9 @@ a.nav-link.active img {
 .modal {
   z-index: 9998 !important;
 }
+[dir='rtl'] .modal-header .btn-close {
+  margin: 0;
+}
 
 .tool-tip-z-index {
   z-index: 9999 !important;
