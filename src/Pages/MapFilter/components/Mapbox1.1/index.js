@@ -1055,7 +1055,7 @@ export default function Index() {
         containerlist?.map((el) => {
           return {
             ...el,
-            name: el?.IMEI,
+            name: el?.CONTAINER_ID,
             show: true,
             latitude: el?.LATITUDE,
             longitude: el?.LONGITUDE
@@ -1704,7 +1704,7 @@ export default function Index() {
   };
 
   const handleClickContainer = (cont) => {
-    console.log("cont",cont)
+    console.log("cont", cont)
     if (cont) {
       setSelectedContainer(cont?.container_id ?? cont?.CONTAINER_ID ?? cont?.IMEI);
       getContainerDetails(cont)
@@ -2046,44 +2046,46 @@ export default function Index() {
                       />
                     );
                   })}
-              <MarkerClusterer
-                minimumClusterSize={5}
-                gridSize={80}
-                maxZoom={30}
-                zoomOnClick={true}
-              >
-                {/* Child components, such as markers, info windows, etc. */}
-                {(clusterer) =>
+              {(activeMapTab === null ||
+                activeMapTab === "container" ||
+                activeMapTab === "mapFilter") && <MarkerClusterer
+                  minimumClusterSize={5}
+                  gridSize={80}
+                  maxZoom={30}
+                  zoomOnClick={true}
+                >
+                  {/* Child components, such as markers, info windows, etc. */}
+                  {(clusterer) =>
 
-                  containerPins &&
-                  containersList &&
-                  containersList
-                    ?.filter((el) => el?.show)
-                    .map((mark) => {
-                      return (
-                        <ContainerMarker
-                          clusterer={(activeMapTab === null ||
-                            activeMapTab === "container" ||
-                            activeMapTab === "mapFilter") && clusterer}
-                          lat={mark?.latitude}
-                          lng={mark?.longitude}
-                          data={mark}
-                          handleClickContainer={handleClickContainer}
-                          containerAllDetails={containerAllDetails}
-                          selectedContainer={selectedContainer}
-                          workplanList={workplanList}
-                          handleSaveExecuteNow={handleSaveExecuteNow}
-                          handleSaveExecuteNext={handleSaveExecuteNext}
-                          visible={(activeMapTab === null ||
-                            activeMapTab === "container" ||
-                            activeMapTab === "mapFilter")}
+                    containerPins &&
+                    containersList &&
+                    containersList
+                      ?.filter((el) => el?.show)
+                      .map((mark) => {
+                        return (
+                          <ContainerMarker
+                            clusterer={(activeMapTab === null ||
+                              activeMapTab === "container" ||
+                              activeMapTab === "mapFilter") && clusterer}
+                            lat={mark?.latitude}
+                            lng={mark?.longitude}
+                            data={mark}
+                            handleClickContainer={handleClickContainer}
+                            containerAllDetails={containerAllDetails}
+                            selectedContainer={selectedContainer}
+                            workplanList={workplanList}
+                            handleSaveExecuteNow={handleSaveExecuteNow}
+                            handleSaveExecuteNext={handleSaveExecuteNext}
+                            visible={(activeMapTab === null ||
+                              activeMapTab === "container" ||
+                              activeMapTab === "mapFilter")}
 
-                        />
-                      );
-                    })
+                          />
+                        );
+                      })
 
-                }
-              </MarkerClusterer>
+                  }
+                </MarkerClusterer>}
               <MarkerClusterer
                 minimumClusterSize={5}
                 gridSize={80}
