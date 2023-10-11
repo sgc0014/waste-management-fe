@@ -948,6 +948,8 @@ export const deactivateWorkplanSave =
           cb();
         }
       } catch (error) {
+        toast.error('Workplan deactivation failed!')
+
         console.log("error execute", error);
         dispatch(executeWorkplanFail(error));
       }
