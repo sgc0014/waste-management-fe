@@ -709,6 +709,78 @@ function WorkplanDetails() {
 
                   </Box>
                 </Popover>
+                <IconButton
+                  sx={{
+                    background: (theme) => theme.palette.grey2.main,
+                    width: "34px",
+                    height: "34px",
+                  }}
+                  onClick={handleClick}
+                >
+                  <FilterAlt />
+                </IconButton>
+                <Popover
+                  id={"1"}
+                  open={open}
+                  anchorEl={anchorEl}
+                  onClose={handleClose}
+                  anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: "left",
+                  }}
+                  disableScrollLock={true}
+                  PaperProps={{
+                    sx: {
+                      boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                      borderRadius: "6px",
+                      marginTop: "6px",
+                      padding: "24px 2px 2px 19px",
+                      width: "209px",
+                    },
+                  }}
+                >
+                  <Box display={"flex"} flexDirection={"column"}>
+                    <Box
+                      display={"flex"}
+                      gap={"10px"}
+                      alignItems={"center"}
+                      p={"5px 19px 10px 0"}
+                    >
+                      <Button onClick={handleSelectAll} fullWidth>
+                        <Typography5>
+                          {isAllSelected
+                            ? translate("Select")
+                            : translate("Deselect")}{" "}
+                          {translate("all")}
+                        </Typography5>
+                      </Button>
+                    </Box>
+
+                    {selectOption?.map((option, index) => {
+                      return (
+                        <FormControlLabel
+                          sx={{
+                            flexDirection: "row-reverse",
+                            marginRight: 0,
+                            marginLeft: "0",
+                            justifyContent: "space-between",
+                          }}
+                          control={
+                            <StyledCheckbox
+                              isActive={true}
+                              checked={
+                                selectedOption?.includes(option) ? true : false
+                              }
+                              onClick={handleSelect}
+                              value={option}
+                            />
+                          }
+                          label={<CheckboxLabel>{option}</CheckboxLabel>}
+                        />
+                      );
+                    })}
+                  </Box>
+                </Popover>
               </Box>
             </Box>
             <Box sx={{ maxHeight: '381px', overflow: 'auto' }}>
@@ -730,7 +802,7 @@ function WorkplanDetails() {
 
                 />
               )}
-              {selectedOption.includes("WORKPLAN DURATION") && <InfoRow1 />}
+              {selectedOption.includes("WORKPLAN DURATION") && <InfoRow1 completedDetails={completedDetails} />}
 
               <Box></Box>
               <DateComponent />
@@ -877,78 +949,7 @@ function WorkplanDetails() {
 
                   </Box>
                 </Popover>
-                <IconButton
-                  sx={{
-                    background: (theme) => theme.palette.grey2.main,
-                    width: "34px",
-                    height: "34px",
-                  }}
-                  onClick={handleClick}
-                >
-                  <FilterAlt />
-                </IconButton>
-                <Popover
-                  id={"1"}
-                  open={open}
-                  anchorEl={anchorEl}
-                  onClose={handleClose}
-                  anchorOrigin={{
-                    vertical: "bottom",
-                    horizontal: "left",
-                  }}
-                  disableScrollLock={true}
-                  PaperProps={{
-                    sx: {
-                      boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
-                      borderRadius: "6px",
-                      marginTop: "6px",
-                      padding: "24px 2px 2px 19px",
-                      width: "209px",
-                    },
-                  }}
-                >
-                  <Box display={"flex"} flexDirection={"column"}>
-                    <Box
-                      display={"flex"}
-                      gap={"10px"}
-                      alignItems={"center"}
-                      p={"5px 19px 10px 0"}
-                    >
-                      <Button onClick={handleSelectAll} fullWidth>
-                        <Typography5>
-                          {isAllSelected
-                            ? translate("Select")
-                            : translate("Deselect")}{" "}
-                          {translate("all")}
-                        </Typography5>
-                      </Button>
-                    </Box>
 
-                    {selectOption?.map((option, index) => {
-                      return (
-                        <FormControlLabel
-                          sx={{
-                            flexDirection: "row-reverse",
-                            marginRight: 0,
-                            marginLeft: "0",
-                            justifyContent: "space-between",
-                          }}
-                          control={
-                            <StyledCheckbox
-                              isActive={true}
-                              checked={
-                                selectedOption?.includes(option) ? true : false
-                              }
-                              onClick={handleSelect}
-                              value={option}
-                            />
-                          }
-                          label={<CheckboxLabel>{option}</CheckboxLabel>}
-                        />
-                      );
-                    })}
-                  </Box>
-                </Popover>
               </Box>
             </Box>
             <Divider />
@@ -1080,7 +1081,13 @@ function WorkplanDetails() {
   );
 }
 
-const InfoRow1 = ({ type = "success" }) => {
+const InfoRow1 = ({ type = "success", completedDetails }) => {
+  const calculatePercentage = () => {
+    if (completedDetails?.target === 0) {
+      return 0
+    }
+    return Math.ceil((completedDetails?.collected_planned_count / completedDetails?.target) * 100)
+  }
   return (
     <>
       <Box pt={"15px"}>
@@ -1091,17 +1098,13 @@ const InfoRow1 = ({ type = "success" }) => {
         <StyledTypo>{translate("WORKPLAN DURATION")}</StyledTypo>
       </Box>
       <Box
-        gap={"10px"}
+        p={"5px 20px"}
+        gap={"25px"}
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-around"}
       >
-        <img
-          src={
-            estSvg
-          }
-          alt={"success"}
-        />
+
         <Box display={"flex"} flexDirection={"column"}>
           <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
             {translate("Est. Time")}
@@ -1115,49 +1118,61 @@ const InfoRow1 = ({ type = "success" }) => {
             |
           </Typography>
         </Box>
-        <img
-          src={
-            actSvg
-          }
-          alt={"success"}
-        />
+        <Box display={"flex"} flexDirection={"column"}>
+          <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
+            {translate("Planned Collected")}
+          </Typography>
+          <Typography fontWeight={"600"} fontSize={"14px"}>
+            {completedDetails?.target}
+          </Typography>
+        </Box>
+
         <Box display={"flex"} flexDirection={"column"}>
           <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
             {translate("Actual Time")}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
-            80
+
+            {(completedDetails?.duration && Number(completedDetails?.duration) >= 0) ? new Date(Number(completedDetails?.duration) * 1000).toISOString().slice(11, 19) : '-'}
+          </Typography>
+        </Box>
+        <Box display={"flex"} flexDirection={"column"}>
+          <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
+            {translate("Actual Collected")}
+          </Typography>
+          <Typography fontWeight={"600"} fontSize={"14px"}>
+            {completedDetails?.collected_planned_count}
+
           </Typography>
         </Box>
 
-        <img
-          src={
-            type === "success"
-              ? successCircle
-              : type === "warn"
-                ? warningCircle
-                : errorCircle
-          }
-          alt={"success"}
-        />
 
-        <Box display={"flex"} flexDirection={"column"}>
-          <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
-            {translate("Performance")}
-          </Typography>
+
+
+
+      </Box>
+      <Box
+        p={"5px 0px 0 39px "}
+        display={"flex"} flexDirection={"column"} width={'100%'} maxWidth={'254px'}>
+        <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
+          {translate("Performance")}
+        </Typography>
+        <Box>
           <Box>
             <Typography fontWeight={"600"} fontSize={"14px"}>
-              80
+              {calculatePercentage()}
             </Typography>
-            <Box sx={{ flex: "0 0 auto" }}>
+            <Box sx={{ color: "#7239EA" }}>
               <LinearProgress
-                color={"success"}
+                color={"inherit"}
+
                 sx={{ height: "12px", borderRadius: "12px" }}
                 variant="determinate"
-                value={100}
+                value={calculatePercentage()}
               />
             </Box>
           </Box>
+
         </Box>
       </Box>
     </>

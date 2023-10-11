@@ -203,7 +203,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 Edit
               </Typography>
             </Box>}
-            {console.log('testtttt', !workplan?.end_date || moment(workplan?.end_date).isBefore(moment().format('YYYY-MM-DD')))}
+
             {!AuthData?.userDetails?.role.includes('Support') && (!workplan?.end_date || moment(workplan?.end_date).isAfter(moment().format('YYYY-MM-DD'))) && <Box
               sx={{ cursor: "pointer" }}
               onClick={(e) => {
