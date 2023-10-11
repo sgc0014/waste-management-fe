@@ -686,7 +686,7 @@ export const AddContainerDialog = (props) => {
 
                 {CheckIsItAccessible("assignCustomer", "customer") && (
                   <div className="col-lg-12 mb-3">
-                    <label className="form-label">
+                    <label className="form-label" style={getLanguageBasedAlignmentTable()}>
                       {translate("Customer(s)")}
                     </label>
                     <CustomMultiSelect

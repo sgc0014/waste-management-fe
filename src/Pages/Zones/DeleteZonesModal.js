@@ -12,6 +12,8 @@ export const DeleteZonesModal = ({
         className="delete-location"
         show={showDeleteModal}
         onHide={handleDeleteModalClose}
+        dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
       >
         <Modal.Header closeButton>
           <Modal.Title>{translate("Delete_Zone")}</Modal.Title>

@@ -71,7 +71,10 @@ export const AddCityModal = ({ visibility, onHide }) => {
     validateStatus && dispatch(addCity(cityData));
   };
   return (
-    <Modal className="new-wastemgmt-model" show={visibility} onHide={onHide}>
+    <Modal
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
+      className="new-wastemgmt-model" show={visibility} onHide={onHide}>
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_New_City")}</Modal.Title>
       </Modal.Header>

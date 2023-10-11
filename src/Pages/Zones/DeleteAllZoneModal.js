@@ -8,6 +8,8 @@ export default function DeleteAllZoneModal(props) {
       className="delete-location"
       show={props?.ShowMultipleDeleteModal}
       onHide={props?.handleMultipleDeleteModalClose}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
     >
       <Modal.Header closeButton>
         {" "}

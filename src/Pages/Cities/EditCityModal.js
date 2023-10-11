@@ -96,6 +96,8 @@ export const EditCityModal = ({
           className="new-wastemgmt-model"
           show={visibility}
           onHide={onHide}
+          dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
         >
           <Modal.Header closeButton>
             <Modal.Title>{translate("Edit_City")}</Modal.Title>

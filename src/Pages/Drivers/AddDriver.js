@@ -184,6 +184,8 @@ export const AddDriver = ({ setShowPopup }) => {
       onHide={() => {
         setShowPopup(false);
       }}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
     >
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_New_Driver")}</Modal.Title>

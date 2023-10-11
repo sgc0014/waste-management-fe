@@ -1006,6 +1006,8 @@ function Vehicles() {
                 className="new-wastemgmt-model new-vehicle"
                 show={show}
                 onHide={handleClose}
+                dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
               >
                 <Modal.Header closeButton>
                   <Modal.Title>
@@ -2220,6 +2222,8 @@ function Vehicles() {
             className="delete-location"
             show={showDeleteModal}
             onHide={deleteModalHandleClose}
+            dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
           >
             <Modal.Header closeButton>
               <Modal.Title>{translate('Delete_Vehicle')}</Modal.Title>
@@ -2251,6 +2255,8 @@ function Vehicles() {
             className="delete-location"
             show={ShowMultipleDeleteModal}
             onHide={handleMultipleDeleteModalClose}
+            dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
           >
             <Modal.Header closeButton>
               {' '}

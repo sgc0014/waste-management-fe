@@ -8,6 +8,8 @@ function DeleteAllSiteTypeModal(props) {
       className="delete-location"
       show={props.ShowMultipleDeleteModal}
       onHide={props.handleMultipleDeleteModalClose}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
     >
       <Modal.Header closeButton>
         <Modal.Title>{translate("Delete_Site_Type")}</Modal.Title>
