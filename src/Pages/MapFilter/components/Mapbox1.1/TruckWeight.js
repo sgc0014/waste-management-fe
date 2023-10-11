@@ -19,7 +19,7 @@ import TruckDetail from "@/Components/TruckDetail";
 import { onFetchTruckWeighDetailtList, setAllFilter } from "@/Redux/Action/mapAction";
 
 
-function VehicleRoute({ setTruckWeightList, truckWeightList, setZoom }) {
+function VehicleRoute({ truckWeightList, setZoom }) {
   const dispatch = useDispatch();
   const [openDialog, setOpenDialog] = React.useState(false);
   const { selectedTruckWeight } = useSelector((state) => state.mapReducer);

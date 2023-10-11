@@ -732,6 +732,7 @@ export default function Index() {
   const [vechilesList, setVechilesList] = React.useState([]);
   const [truckWeightlist, setTruckWeightList] = React.useState([]);
   const [containersList, setContainersList] = React.useState([]);
+  const [containersMarkerList, setContainersMarkerList] = React.useState([]);
   const [newVechiles, setNewVechiles] = React.useState([]);
   const [gpsIds, setGpsIds] = React.useState([]);
 
@@ -765,7 +766,7 @@ export default function Index() {
     plate_event,
     selectedDate: { dateFrom },
     cityData,
-    container: { containerlist },
+    container: { containerlist, containerMarker },
     searchMode: dataSearchMode,
     searchValue,
     containersData,
@@ -1062,10 +1063,23 @@ export default function Index() {
           };
         })
       );
+      setContainersMarkerList(
+        containerMarker?.map((el) => {
+          return {
+            ...el,
+            name: el?.CONTAINER_ID,
+            show: true,
+            latitude: el?.LATITUDE,
+            longitude: el?.LONGITUDE
+          };
+        })
+      );
     } else {
       setContainersList([]);
+      setContainersMarkerList([]);
     }
   }, [containerlist]);
+  console.log("containerMarker", containersMarkerList)
 
   React.useEffect(() => {
     if (zoom < 10) {
@@ -1849,6 +1863,7 @@ export default function Index() {
         handleResetSearchMode={handleResetSearchMainMode}
         containersList={containersList}
         setContainersList={setContainersList}
+        setContainersMarkerList={setContainersMarkerList}
         setTruckWeightList={setTruckWeightList}
         truckWeightList={truckWeightlist}
         pins={pins}
@@ -2058,8 +2073,8 @@ export default function Index() {
                   {(clusterer) =>
 
                     containerPins &&
-                    containersList &&
-                    containersList
+                    containersMarkerList &&
+                    containersMarkerList
                       ?.filter((el) => el?.show)
                       .map((mark) => {
                         return (

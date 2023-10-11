@@ -63,6 +63,7 @@ function Header({
   handleLocationClick,
   containersList,
   setContainersList,
+  setContainersMarkerList,
   handleResetSearchMode,
   setTruckWeightList,
   truckWeightList,
@@ -77,7 +78,7 @@ function Header({
   setZoom,
 }) {
   const dispatch = useDispatch();
-  const { containers, searchValue, searchMode,loading } = useSelector(
+  const { containers, searchValue, searchMode, loading } = useSelector(
     (state) => state.mapReducer
   );
 
@@ -114,6 +115,7 @@ function Header({
               handleCitySearchClick={handleCitySearchClick}
               containersList={containersList}
               setContainersList={setContainersList}
+              setContainersMarkerList={setContainersMarkerList}
               handleResetSearchMode={handleResetSearchMode}
               newVechiles={newVechiles}
               handleLocationClick={handleLocationClick}
@@ -138,6 +140,7 @@ function Header({
               handleCitySearchClick={handleCitySearchClick}
               containersList={containersList}
               setContainersList={setContainersList}
+              setContainersMarkerList={setContainersMarkerList}
               activeMapTab={activeMapTab}
               setActiveMapTab={setActiveMapTab}
               containerPins={containerPins}
@@ -152,6 +155,7 @@ function Header({
               isLoaded={isLoaded}
               containersList={containersList}
               setContainersList={setContainersList}
+              setContainersMarkerList={setContainersMarkerList}
               activeMapTab={activeMapTab}
               setActiveMapTab={setActiveMapTab}
               setZoom={setZoom}
@@ -268,6 +272,7 @@ export const MapFilter = ({
   handleLocationClick,
   containersList,
   setContainersList,
+  setContainersMarkerList,
   handleResetSearchMode,
   setTruckWeightList,
   truckWeightList,
@@ -708,20 +713,16 @@ export const MapFilter = ({
                     vechilesList={vechilesList}
                     containersList={containersList}
                     setContainersList={setContainersList}
+                    setContainersMarkerList={setContainersMarkerList}
+
                     setZoom={setZoom}
                   />
                 </TabPanel>
                 <TabPanel value={value} index={1}>
                   <VehicleRoute
-                    newVechiles={newVechiles}
-                    setPickDate={setPickDate}
-                    pickDate={pickDate}
-                    setVechilesList={setVechilesList}
                     vechilesList={vechilesList}
                     singleVehicleMode={singleVehicleMode}
                     handleVehicleClick={handleVehicleClick}
-                    containersList={containersList}
-                    setContainersList={setContainersList}
                     pins={pins}
                     setShowPins={setShowPins}
                     route={route}
@@ -733,6 +734,8 @@ export const MapFilter = ({
                   <ContainerRoute
                     containersList={containersList}
                     setContainersList={setContainersList}
+                    setContainersMarkerList={setContainersMarkerList}
+
                     containerPins={containerPins}
                     setShowContainerPins={setShowContainerPins}
                     setZoom={setZoom}
@@ -740,9 +743,6 @@ export const MapFilter = ({
                 </TabPanel>
                 <TabPanel value={value} index={3}>
                   <TruckWeightTab
-                    containersList={containersList}
-                    setContainersList={setContainersList}
-                    setTruckWeightList={setTruckWeightList}
                     truckWeightList={truckWeightList}
                     setZoom={setZoom}
                   />
@@ -865,6 +865,7 @@ export const ContainerFilter = ({
   handleCitySearchClick,
   containersList,
   setContainersList,
+  setContainersMarkerList,
   activeMapTab,
   setActiveMapTab,
   setShowContainerPins,
@@ -1123,6 +1124,7 @@ export const ContainerFilter = ({
                 vechilesList={vechilesList}
                 containersList={containersList}
                 setContainersList={setContainersList}
+                setContainersMarkerList={setContainersMarkerList}
                 setZoom={setZoom}
               />
             </Box>
@@ -1140,6 +1142,7 @@ export const WorkplanFilter = ({
   isLoaded,
   containersList,
   setContainersList,
+  setContainersMarkerList,
   setActiveMapTab,
   activeMapTab,
   setZoom,
@@ -1382,6 +1385,7 @@ export const WorkplanFilter = ({
                 vechilesList={vechilesList}
                 containersList={containersList}
                 setContainersList={setContainersList}
+                setContainersMarkerList={setContainersMarkerList}
                 setZoom={setZoom}
               />
             </Box>
@@ -1427,7 +1431,7 @@ export const TruckWeight = ({
   }, [selectedCity]);
 
   const handleClick = (event) => {
-    
+
     setOpen((prev) => !prev);
     setActiveMapTab(!open ? "truck" : null);
   };
