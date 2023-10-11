@@ -2826,6 +2826,8 @@ function Contracts() {
                                             className="delete-location"
                                             show={showCancelContract}
                                             onHide={handleCloseCancelContract}
+                                            dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
                                           >
                                             <Modal.Header closeButton>
                                               <Modal.Title>

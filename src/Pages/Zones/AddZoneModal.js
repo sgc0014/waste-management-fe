@@ -161,6 +161,8 @@ export const AddZoneModal = (props) => {
       className="new-wastemgmt-model"
       show={props.visibility}
       onHide={props.onHide}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
     >
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_New_Zone")}</Modal.Title>

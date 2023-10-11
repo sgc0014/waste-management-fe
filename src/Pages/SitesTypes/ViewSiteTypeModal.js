@@ -9,6 +9,8 @@ function ViewSiteTypeModal(props) {
       className="new-wastemgmt-model"
       show={props.showEdit}
       onHide={props.handleEditClose}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
     >
       <Modal.Header closeButton>
         {props.viewAction && (

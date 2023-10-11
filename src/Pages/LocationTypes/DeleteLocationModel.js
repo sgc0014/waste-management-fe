@@ -32,6 +32,8 @@ function DeleteLocationTypeModel(props) {
       className="delete-location"
       show={props?.visibility}
       onHide={handleHideViewLocationDetailsModel}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
     >
       <Modal.Header closeButton>
         <Modal.Title>{translate("Delete_Location_Type")}</Modal.Title>
