@@ -11,6 +11,8 @@ function AddZoneTypeModel(props) {
       className="new-wastemgmt-model"
       show={props.show}
       onHide={props.handleClose}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
     >
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_New_Zone_Type")}</Modal.Title>

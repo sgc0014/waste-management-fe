@@ -228,6 +228,8 @@ function EditLocationModel(props) {
       show={props.visibility}
       className="new-wastemgmt-model"
       onHide={props.onHide}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
     >
       <Modal.Header closeButton>
         <Modal.Title>

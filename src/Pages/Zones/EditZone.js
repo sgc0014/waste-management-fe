@@ -100,7 +100,10 @@ export const EditZone = ({
                 )}
               </>
             )}
-            <Modal show={ModelShow} onHide={saveModelHandleClose}>
+            <Modal
+              dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
+              show={ModelShow} onHide={saveModelHandleClose}>
               <Modal.Header closeButton>
                 <Modal.Title className="save-zone">
                   {translate("Save_Zone?")}
