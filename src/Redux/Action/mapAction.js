@@ -855,6 +855,62 @@ export const onFetchContainerStart =
             finalContainerIds,
             containers
           );
+          let containerMarker = null;
+          try {
+            const { data } = await axios1.post(
+              `/api/container/map_list_all_containers`,
+              {
+                city_list:
+                  searchMode === "city"
+                    ? searchValue === null
+                      ? "all"
+                      : "'" + searchValue + "'"
+                    : undefined ?? undefined,
+                site:
+                  searchMode === "site"
+                    ? searchValue === null
+                      ? undefined
+                      : "'" + searchValue + "'"
+                    : undefined ?? undefined,
+                region:
+                  searchMode === "region"
+                    ? searchValue === null
+                      ? undefined
+                      : "'" + searchValue + "'"
+                    : undefined ?? undefined,
+                container_offline:
+                  searchType && searchType.toLowerCase() === "offline"
+                    ? "1"
+                    : undefined,
+                container_online:
+                  searchType && searchType.toLowerCase() === "online"
+                    ? "1"
+                    : undefined,
+                container_collected:
+                  searchType && searchType.toLowerCase() === "collected"
+                    ? "1"
+                    : undefined,
+                container_not_collected:
+                  searchType && searchType === "notCollected" ? "1" : undefined,
+                page: 1,
+                offset: 999999,
+                containers_ids: finalContainerIds
+                  ? "'" + finalContainerIds + "'"
+                  : undefined,
+                occurence_from: dateFrom,
+                occurence_to: dateTo,
+                is_customer_admin: authState?.AuthData?.is_customer_admin,
+                is_customer_user_administrator:
+                  authState?.AuthData?.is_customer_administrator_user,
+                is_customer: authState?.AuthData?.is_customer,
+                user_id: authState?.AuthData?.user_id ?? undefined,
+              }
+            );
+            containerMarker = data
+          } catch (error) {
+            console.log(error)
+          }
+
 
           const { data } = await axios1.post(
             `/api/container/list_all_containers`,
@@ -892,7 +948,7 @@ export const onFetchContainerStart =
               container_not_collected:
                 searchType && searchType === "notCollected" ? "1" : undefined,
               page: page,
-              offset: searchType === "All" || !pageData ? 999999 : 10,
+              offset: 10,
               containers_ids: finalContainerIds
                 ? "'" + finalContainerIds + "'"
                 : undefined,
@@ -906,24 +962,8 @@ export const onFetchContainerStart =
             }
           );
 
-          const finalContainer =
-            data?.data && data?.data.length
-              ? data?.data
-                ?.map((elem) => elem?.container_id)
-                .reduce((f, s) => `${f}','${s}`)
-              : undefined;
 
-          let containerSensorData = [];
-          if (finalContainer) {
-            // const [containerSensorResponse] = await Promise.all([
-            //   axios.post(`/api/container/latest_container_details`, {
-            //     imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-            //   }),
-            // ]);
-            // containerSensorData = containerSensorResponse?.data ?? [];
-          }
-
-          dispatch(fetchContainerSuccess(data, containerSensorData));
+          dispatch(fetchContainerSuccess(data, containerMarker?.data ?? []));
         }
       } catch (error) {
         console.log("error", error);
@@ -938,10 +978,10 @@ export const fetchContainerStart = (value) => {
   };
 };
 
-export const fetchContainerSuccess = (value, containerSensorData) => {
+export const fetchContainerSuccess = (value, containerMarker) => {
   return {
     type: FETCH_CONTAINER_LIST_SUCCESS,
-    payload: { ...value, containerSensorData },
+    payload: { ...value, containerMarker },
   };
 };
 

@@ -12,6 +12,7 @@ import { filterStart, onFetchContainerStart, onFetchVehicleStart, setAllFilter }
 import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
 import containerSvg from '../../../../assets/images/container.svg';
 import onlineContainer from '../../../../assets/images/onlineContainer.svg';
+
 import offlineContainer from '../../../../assets/images/offlineContainer.svg';
 import onlineVehicle from '../../../../assets/images/onlineVehicle.svg';
 import offlineVehicle from '../../../../assets/images/offlineVehicle.svg';
@@ -72,6 +73,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   vechilesList,
   containersList,
   setContainersList,
+  setContainersMarkerList,
   setZoom
 }) {
   console.log("newVechiles", newVechiles)
@@ -118,6 +120,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
       return { ...vechile, show: true }
     })
     setContainersList(updatedList)
+    setContainersMarkerList(updatedList)
 
 
   }
@@ -127,6 +130,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
       return { ...vechile, show: false }
     })
     setContainersList(updatedList)
+    setContainersMarkerList(updatedList)
 
 
   }
@@ -150,6 +154,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
       })
       setContainersList(updatedList)
+      setContainersMarkerList(updatedList)
     }
   }
 
@@ -382,14 +387,14 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
 
           {data && filteredData?.map(data => (
 
-            <VehicleShow listType={listType} dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHide} data={data} showAll={showAll} hideAll={hideAll} />
+            <VehicleShow listType={listType} dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHide} data={data} showAll={showAll} hideAll={hideAll} filterType={filterType} />
           ))}
         </Box>
       </AccordionDetails>
     </Accordion>
   )
 }
-export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleShowHide: handleShowHideAll, listType }) => {
+export const VehicleShow = ({ data, handleShowHide: handleShowHideAll, listType, filterType }) => {
   const name = data?.name ?? ''
   const [show, setShow] = React.useState(true)
 
@@ -409,7 +414,7 @@ export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleSho
 
   const isOnline = listType === 'vehicle' ? (data?.online || data?.status === 'online') : (data?.status === 'online' || data?.is_online);
   const logo = listType === 'vehicle' ? (isOnline ? onlineVehicle : offlineVehicle) :
-    listType === 'container' ? (isOnline ? onlineContainer : offlineContainer) :
+    listType === 'container' ? (filterType === 'Online' ? onlineContainer : data?.CONTAINER_ONLINE === 1 ? onlineContainer : offlineContainer) :
       (isOnline ? onlineLift : offlineLift)
 
 

@@ -14,14 +14,10 @@ import { translate } from '@/helpers/common'
 
 
 
-function VehicleRoute({ newVechiles, setPickDate,
-  pickDate,
-  setVechilesList,
+function VehicleRoute({
   vechilesList,
   singleVehicleMode,
   handleVehicleClick,
-  containersList,
-  setContainersList,
   pins, setShowPins,
   route, setShowRoute,
   setZoom
