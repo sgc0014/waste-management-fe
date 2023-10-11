@@ -827,12 +827,11 @@ export const AddAndEditUserModal = ({
                 <Form.Label>{translate("Security Options")} </Form.Label>
               </Form.Group>
             </Col>
-            <Col lg={12}>
+            <Col lg={12} >
               <div className="security_options">
                 <div className="table-check-box">
                   <Form.Check
                     style={{ marginRight: localStorage.getItem('language') === 'he' ? '18px' : '0', }}
-
                     inline
                     label={translate(
                       "User can change password on first time login"
