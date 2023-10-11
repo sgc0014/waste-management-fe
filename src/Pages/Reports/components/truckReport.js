@@ -169,7 +169,7 @@ export default function TruckReport() {
       : undefined;
     const params = {
       bin_type: 'Waste_Bin_Lift',
-      // zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',

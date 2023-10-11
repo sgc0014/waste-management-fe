@@ -183,7 +183,7 @@ function WorkplanDetails() {
   console.log("selected", selectedOption);
 
   useEffect(() => {
-    if (completedDetails && completedDetails?.latest_workplan_instance_date) {
+    if (completedDetails && completedDetails?.latest_workplan_result_date) {
       setCompletedDetailsMode(true)
     } else {
       setCompletedDetailsMode(false)
@@ -327,8 +327,8 @@ function WorkplanDetails() {
   const getLastResult = async () => {
     try {
       const query = {
-        actual_end_time: moment(completedDetails?.latest_workplan_instance_date).format('YYYY-MM-DD'),
-        instance_id: completedDetails?.latest_workplan_instance
+        actual_end_time: moment(completedDetails?.latest_workplan_result_date).format('YYYY-MM-DD'),
+        result_id: completedDetails?.latest_workplan_result_id
       }
       const { data } = await axios2
         .get(
@@ -355,11 +355,11 @@ function WorkplanDetails() {
     }
   }
   const getPreviousResult = async () => {
-    if (completedDetails?.previous_workplan_instance_date) {
+    if (completedDetails?.previous_workplan_result_date) {
       try {
         const query = {
-          actual_end_time: moment(completedDetails?.previous_workplan_instance_date).format('YYYY-MM-DD'),
-          instance_id: completedDetails?.previous_workplan_instance
+          actual_end_time: moment(completedDetails?.previous_workplan_result_date).format('YYYY-MM-DD'),
+          result_id: completedDetails?.previous_workplan_result_id
         }
         const { data } = await axios2
           .get(
@@ -401,7 +401,7 @@ function WorkplanDetails() {
             alignItems: "center",
           }}
           onClick={getPreviousResult}
-          disabled={!completedDetails?.previous_workplan_instance_date}
+          disabled={!completedDetails?.previous_workplan_result_date}
         >
           <StyledTypo1>
             {StyledImg(prevResult)}
@@ -416,9 +416,9 @@ function WorkplanDetails() {
           >
             <Link to="#">
               {" "}
-              {completedDetails && completedDetails?.previous_workplan_instance_date
+              {completedDetails && completedDetails?.previous_workplan_result_date
                 ?
-                moment(completedDetails?.previous_workplan_instance_date).format(
+                moment(completedDetails?.previous_workplan_result_date).format(
                   "LLLL"
                 )
                 : "No result"}
@@ -433,7 +433,7 @@ function WorkplanDetails() {
             alignItems: "center",
           }}
           onClick={getLastResult}
-          disabled={!completedDetails?.latest_workplan_instance_date}
+          disabled={!completedDetails?.latest_workplan_result_date}
 
         >
           <StyledTypo1>
@@ -449,9 +449,9 @@ function WorkplanDetails() {
           >
             <Link to="#">
               {" "}
-              {completedDetails && completedDetails?.latest_workplan_instance_date
+              {completedDetails && completedDetails?.latest_workplan_result_date
                 ?
-                moment(completedDetails?.latest_workplan_instance_date).format(
+                moment(completedDetails?.latest_workplan_result_date).format(
                   "LLLL"
                 )
                 : "No result"}

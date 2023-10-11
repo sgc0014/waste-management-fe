@@ -658,7 +658,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     : undefined;
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
-    // zone_list: finalZone ? "'" + finalZone + "'" : "all",
+    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
     site: finalSite ? "'" + finalSite + "'" : undefined,
     region: finalRegion ? "'" + finalRegion + "'" : undefined,
