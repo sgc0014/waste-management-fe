@@ -645,6 +645,15 @@ const SideBar = () => {
                                   {FilteredContracts.map((data, index) => {
                                     return (
                                       <div
+                                        onClick={() => {
+                                          dispatch(
+                                            setContractActionType("view")
+                                          );
+                                          dispatch(GetContract(data.id));
+                                          dispatch(ShowCurrentContract(true));
+                                        }}
+                                        role="button"
+
                                         key={index}
                                         className={`${showAddNewContract &&
                                           currentlySelectedContract?.id ===
@@ -655,14 +664,7 @@ const SideBar = () => {
                                       >
                                         <div
                                           className="d-flex"
-                                          role="button"
-                                          onClick={() => {
-                                            dispatch(
-                                              setContractActionType("view")
-                                            );
-                                            dispatch(GetContract(data.id));
-                                            dispatch(ShowCurrentContract(true));
-                                          }}
+
                                         >
                                           <div className="contract-sidebar-icon">
                                             <img src={contractsIcon} alt="" />
