@@ -459,9 +459,9 @@ button.delete_profile_button.btn:hover {
   margin-bottom: 0;
   margin-left: 18px;
 }
-[dir='rtl'] .invite-new-user-model .security_options label {
+[dir='rtl'] .security_options label {
   margin-bottom: 0;
-  margin-right: 18px;
+  margin-right: 29px;
 }
 
 .delete-items {
