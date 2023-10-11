@@ -95,6 +95,7 @@ const initialState = {
   workplanPageData: false,
   containerLoading: false,
   container: {
+    containerMarker: [],
     containerlist: [],
     total: 0,
   },
@@ -305,10 +306,8 @@ const mapReducer = (state = initialState, action) => {
         ...state,
         containerLoading: false,
         container: {
-          containerlist: action.payload.data?.map((elem) => {
-
-            return { ...elem };
-          }),
+          containerMarker: action.payload?.containerMarker,
+          containerlist: action.payload.data,
           total: action.payload.count,
         },
       };

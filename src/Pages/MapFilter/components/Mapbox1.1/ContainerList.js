@@ -151,7 +151,7 @@ export const VehicleCollapse = ({
       setAllFilter({
         searchType: newType,
 
-        containerPageData: newType === "All" ? false : pageData,
+        containerPageData: true,
       })
     );
 
@@ -403,9 +403,9 @@ export const VehicleCollapse = ({
               style={{ marginRight: "7px" }}
               control={
                 <CustomCheckbox
-                  checked={type === "online"}
+                  checked={type === "Online"}
                   onChange={() => {
-                    handleChangeType("online");
+                    handleChangeType("Online");
                   }}
                 />
               }
@@ -427,9 +427,9 @@ export const VehicleCollapse = ({
               control={
                 <CustomCheckbox
                   color={"success"}
-                  checked={type === "offline"}
+                  checked={type === "Offline"}
                   onChange={() => {
-                    handleChangeType("offline");
+                    handleChangeType("Offline");
                   }}
                 />
               }
@@ -501,7 +501,7 @@ export const VehicleCollapse = ({
         pt={"10px"}
       >
         <div />
-        {type !== "All" && (
+        {/* {type !== "All" && (
           <Box
             display={"flex"}
             alignItems={"center"}
@@ -533,7 +533,7 @@ export const VehicleCollapse = ({
               </Stack>
             </FormGroup>
           </Box>
-        )}
+        )} */}
       </Box>
       <div className="filter-box">
         <Button
@@ -602,7 +602,7 @@ export const VehicleCollapse = ({
           ))}
         </Box>
       </Popover>
-      <Box maxHeight={"70vh"} sx={{ overflowX: "auto" }}>
+      <Box maxHeight={"50vh"} sx={{ overflowX: "auto" }}>
         <Table>
           <TableHead>
             <TableRow>
@@ -675,7 +675,7 @@ export const VehicleCollapse = ({
           </TableBody>
         </Table>
       </Box>
-      {pageData && (
+      {(
         <Box
           display={"flex"}
           justifyContent={"center"}

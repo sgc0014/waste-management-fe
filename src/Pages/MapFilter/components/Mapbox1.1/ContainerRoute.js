@@ -30,15 +30,9 @@ import onlineContainer from "../../../../assets/images/onlineContainer.svg";
 import { translate } from "@/helpers/common";
 
 function VehicleRoute({
-  newVechiles,
-  setPickDate,
-  pickDate,
-  setVechilesList,
-  vechilesList,
-  singleVehicleMode,
-  handleVehicleClick,
   containersList,
   setContainersList,
+  setContainersMarkerList,
   containerPins,
   setShowContainerPins,
   setZoom,
@@ -84,6 +78,7 @@ function VehicleRoute({
       return { ...vechile, show: true };
     });
     setContainersList(updatedList);
+    setContainersMarkerList(updatedList);
     setShowAll(true);
   };
 
@@ -92,6 +87,8 @@ function VehicleRoute({
       return { ...vechile, show: false };
     });
     setContainersList(updatedList);
+    setContainersMarkerList(updatedList);
+
     setShowAll(false);
   };
 
@@ -103,6 +100,8 @@ function VehicleRoute({
       return vechile;
     });
     setContainersList(updatedList);
+    setContainersMarkerList(updatedList);
+
   };
   return (
     <Box>
