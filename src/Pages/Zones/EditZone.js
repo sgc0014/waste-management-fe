@@ -6,6 +6,8 @@ import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSel
 import zoneIcon from "../../assets/images/activity_zone.svg";
 import deleteIcon from "../../assets/images/delete.svg";
 import { translate } from "../../helpers/common";
+import { useDispatch, useSelector } from "react-redux";
+import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction";
 
 export const EditZone = ({
   EditZoneName,
@@ -34,7 +36,36 @@ export const EditZone = ({
   editSelectedVehicleGroups,
   seteditSelectedVehicleGroups,
   VehicleGroupOptions,
+  EditCities,
+  setEditCities
 }) => {
+  const dispatch = useDispatch()
+
+  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    setEditCustomers(selectedCustomerList);
+    const customerIds = selectedCustomerList.map(
+      (el) => el?.id
+    );
+
+    if (
+      customerIds.length > 0 &&
+      CheckIsItAccessible("assignCustomer", "customer")
+    ) {
+      dispatch(getAllCitiesByCustomer(customerIds));
+
+
+    }
+  };
+
+
+  const handleAssignCities = (selectedTypeList = []) => {
+    setEditCities(selectedTypeList);
+
+
+  };
+
   return (
     <div className="zone-map">
       <div className="zone-map-top">
@@ -187,12 +218,23 @@ export const EditZone = ({
               options={CustomersOptions}
               displayValue="customer_name"
               selectedValues={EditCustomers}
-              onSelect={setEditCustomers}
-              onRemove={setEditCustomers}
+              onSelect={handleAssignCustomer}
+              onRemove={handleAssignCustomer}
               disable={!MapEditMode}
             />
           </Form.Group>
         )}
+        <Col lg={12} className="my-3">
+          <Form.Label>{translate("Link City")}</Form.Label>
+          <CustomMultiSelect
+            singleSelect
+            options={EditCustomers.length === 0 ? Cities : allCity?.results}
+            displayValue={"name"}
+            selectedValues={EditCities}
+            onSelect={(data) => handleAssignCities(data)}
+            onRemove={(data) => handleAssignCities(data)}
+          />
+        </Col>
         <Col lg={12}>
           <Form.Group
             className="my-3 zone-type-created add-location-field vehicle-label"

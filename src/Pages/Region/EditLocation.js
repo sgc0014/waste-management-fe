@@ -86,6 +86,7 @@ function AddLocation(props) {
       dispatch(getAllCitiesByCustomer(customerIds));
       dispatch(getRegionTypesListByCustomer(customerIds));
 
+
     }
   };
 
