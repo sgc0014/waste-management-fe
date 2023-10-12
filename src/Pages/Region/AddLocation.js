@@ -1,23 +1,18 @@
+import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect.js";
+import "@/Css/LocationTable.css";
 import { CheckIsItAccessible } from "@/Helper.js";
 import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction.js";
-import { getSiteTypesList, getSiteTypesListByCustomer, saveSite } from "@/Redux/Action/siteAction.js";
-import { SUCCESS_ADD_REGION, SUCCESS_ADD_SITE } from "@/Redux/Action/types.js";
+import { getRegionTypesList, getRegionTypesListByCustomer, saveRegion } from "@/Redux/Action/regionAction";
+import { SUCCESS_ADD_REGION } from "@/Redux/Action/types.js";
 import { allZoneByCustomer } from "@/Redux/Action/zoneAction.js";
+import { translate } from "@/helpers/common.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useEffect, useState } from "react";
 import { Button, Col, Form, Modal, Row } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect.js";
-import "@/Css/LocationTable.css";
-import {
-  getLocationTypesList,
-  saveLocation
-} from "@/Redux/Action/locationAction.js";
-import { validateLocationDetails } from "@/helpers/Validation.js";
-import { translate } from "@/helpers/common.js";
-import { getRegionTypesList, getRegionTypesListByCustomer, saveRegion } from "@/Redux/Action/regionAction";
 
 function AddLocation(props) {
   const dispatch = useDispatch();
@@ -100,6 +95,26 @@ function AddLocation(props) {
       exit_point: 1
 
     }
+  };
+  const validateLocationDetails = (locationDetailsProps = {}) => {
+    const { locationName, address, locationType, cities,
+
+    } = locationDetailsProps;
+
+    if (locationName === "") {
+      toast.error("Please enter name");
+      return false;
+    }
+    if (locationType === "") {
+      toast.error("Please select location type");
+      return false;
+    }
+    if (address === "") {
+      toast.error("Please enter address");
+      return false;
+    }
+
+    return true;
   };
   function createLocation() {
     const isValidLocationDetails = validateLocationDetails({ name, locationType, cities });
@@ -203,7 +218,6 @@ function AddLocation(props) {
             </Col>
             <Col lg={12} className="my-3">
               <Form.Label>{translate("Link City")}</Form.Label>
-              <span className="require-star">*</span>
 
               <CustomMultiSelect
                 singleSelect
