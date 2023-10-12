@@ -1209,7 +1209,7 @@ export const onSelectCurrentWorkplan =
                   imei: finalContainer ? "'" + finalContainer + "'" : undefined,
                 }),
               ]);
-              allContainers = containerSensorResponse?.data
+              allContainers = containerSensorResponse?.data ? uniqBy(containerSensorResponse?.data, 'CONTAINER_ID') : []
             }
             const finalWorkplan = latestWorkplanDetail ? latestWorkplanDetail : {
               ...workplan,
