@@ -60,6 +60,13 @@
   color: #f11432;
 }
 
+.new-wastemgmt-model label.form-label.gps span.MuiButtonBase-root {
+  color: #7239ea;
+}
+.new-wastemgmt-model label.form-label.gps span.MuiTypography-root {
+  color: #7239ea;
+}
+
 .new-wastemgmt-model textarea {
   resize: none;
   background-color: #f5f8fa;
