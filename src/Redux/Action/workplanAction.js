@@ -1675,27 +1675,27 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
 
     const final_driver_ids = !!selectedDriverGraph.length
       ? selectedDriverGraph
-        .reduce((f, s) => `${f}','${s}`)
+        .join(',')
       : undefined;
 
     const final_license_plate_ids = !!selectedVehicleGraph.length
-      ? selectedVehicleGraph.reduce((f, s) => `${f}','${s}`)
+      ? selectedVehicleGraph.join(',')
       : undefined;
 
     const finalCustomer = !!selectedCustomerGraph.length
-      ? selectedCustomerGraph.reduce((f, s) => `${f}','${s}`)
+      ? selectedCustomerGraph.join(',')
       : undefined;
     const finalCities = !!selectedCities.length
-      ? selectedCities.reduce((f, s) => `${f}','${s}`)
+      ? selectedCities.join(',')
       : undefined;
     const finalSites = !!selectedSites.length
-      ? selectedSites.reduce((f, s) => `${f}','${s}`)
+      ? selectedSites.join(',')
       : undefined;
     const finalRegions = !!selectedRegions.length
-      ? selectedRegions.reduce((f, s) => `${f}','${s}`)
+      ? selectedRegions.join(',')
       : undefined;
     const finalZones = !!selectedZones.length
-      ? selectedZones.reduce((f, s) => `${f}','${s}`)
+      ? selectedZones.join(',')
       : undefined;
     if (finalWorkplan) {
 
@@ -1744,26 +1744,26 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
             occurence_from: selectedDate?.dateFrom,
             occurence_to: selectedDate?.dateTo,
             zones: finalZones
-              ? "'" + finalZones + "'"
+              ? finalZones
               : undefined,
             sites: finalSites
-              ? "'" + finalSites + "'"
+              ? finalSites
               : undefined,
             cities: finalCities
-              ? "'" + finalCities + "'"
+              ? finalCities
               : undefined,
             region: finalRegions
-              ? "'" + finalRegions + "'"
+              ? finalRegions
               : undefined,
-            driver_names: final_driver_ids
-              ? "'" + final_driver_ids + "'"
+            drivers: final_driver_ids
+              ? final_driver_ids
               : undefined,
-            customer_names:
+            customers:
               finalCustomer
-                ? "'" + finalCustomer + "'"
+                ? finalCustomer
                 : undefined,
-            license_plate_ids: final_license_plate_ids
-              ? "'" + final_license_plate_ids + "'"
+            vehicles: final_license_plate_ids
+              ? final_license_plate_ids
               : undefined,
           },
         }
