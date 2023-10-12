@@ -859,9 +859,9 @@ export const containerFilterQueryParams = (
     window.history.pushState({ path: currentURL }, '', currentURL);
   }
 
-  const finalZone = !!selectedZone.length
+  const finalZone = (!!selectedZone.length && !selectedZone.includes('all'))
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
-    : `'all'`;
+    : undefined;
 
   const finalCity = (!!selectedCity.length && !selectedCity.includes('all'))
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
@@ -968,7 +968,7 @@ export const containerFilterQueryParams = (
 
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
-    // zone_list: finalZone ? "'" + finalZone + "'" : "all",
+    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
     site: finalSite ? "'" + finalSite + "'" : undefined,
     region: finalRegion ? "'" + finalRegion + "'" : undefined,

@@ -43,6 +43,7 @@ import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { CustomizedButton } from "../../Components/index.js";
 import { translate } from "../../helpers/common.js";
 import DeleteAllZoneModal from "./DeleteAllZoneModal.js";
+import { getAllCitiesByCustomer, getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction.js";
 
 const Zones = () => {
   const browserLocation = useLocation();
@@ -92,6 +93,7 @@ const Zones = () => {
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
   const [EditCustomers, setEditCustomers] = useState([]);
+  const [EditCities, setEditCities] = useState([]);
   const [VehicleGroupOptions, setVehicleGroupOptions] = useState([]);
   const [SelectedVehicleGroups, setSelectedVehicleGroups] = useState([]);
   const [editSelectedVehicleGroups, seteditSelectedVehicleGroups] = useState(
@@ -201,6 +203,7 @@ const Zones = () => {
           });
         });
       setEditCustomers(singleZone?.customer);
+      setEditCities(singleZone?.link_city)
       let tempVehicles = [];
       singleZone?.vehicles &&
         singleZone?.vehicles.forEach((customerdata) => {
@@ -292,6 +295,8 @@ const Zones = () => {
       vehicles: tempVehicles,
       ...(tempCustomers && tempCustomers.length && { customer: tempCustomers }),
       vehicle_groups: tempVehicleGroups,
+      link_city: EditCities.map(el => el?.id),
+
     };
     dispatch(updateSingleZone(EditId, usersData));
   };
@@ -409,20 +414,29 @@ const Zones = () => {
       const customerIds = Customers.map((customer) => customer.id);
       dispatch(getAllVehicleByCustomer(customerIds));
       dispatch(getAllVehicleGroupByCustomer(customerIds));
+      dispatch(getAllCitiesByCustomer(customerIds));
+
     }
   }, [Customers]);
+  useEffect(() => {
+    dispatch(getAllCitiesWithLimitedData());
+
+  }, []);
 
   useEffect(() => {
     if (EditCustomers && EditCustomers.length) {
       const customerIds = EditCustomers.map((customer) => customer.id);
       dispatch(getAllVehicleByCustomer(customerIds));
       dispatch(getAllVehicleGroupByCustomer(customerIds));
+      dispatch(getAllCitiesByCustomer(customerIds));
+
     }
   }, [EditCustomers]);
 
   useLayoutEffect(() => {
     if (!(Customers.length || EditCustomers.length)) {
       Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
+
 
       dispatch(getAllVehicleGroups());
     }
@@ -624,6 +638,8 @@ const Zones = () => {
                   CustomersOptions={CustomersOptions}
                   EditCustomers={EditCustomers}
                   setEditCustomers={setEditCustomers}
+                  setEditCities={setEditCities}
+                  EditCities={EditCities}
                   MultipleVehicle={MultipleVehicle}
                   EditSelectedVehicle={EditSelectedVehicle}
                   VehicleGroupOptions={VehicleGroupOptions}

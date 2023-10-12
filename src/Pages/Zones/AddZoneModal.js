@@ -18,6 +18,7 @@ import {
 } from "./../../Redux/Action/fleetAction";
 import { setInitialVal } from "./../../Redux/Action/zoneAction";
 import { translate } from "../../helpers/common";
+import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction";
 
 export const AddZoneModal = (props) => {
   const dispatch = useDispatch();
@@ -26,6 +27,8 @@ export const AddZoneModal = (props) => {
     (state) => state.zoneReducer
   );
   const { allCustomer } = useSelector((state) => state.userReducer);
+  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+
   const { Vehicles, allVehicleGroup } = useSelector(
     (state) => state.fleetReducer
   );
@@ -33,6 +36,8 @@ export const AddZoneModal = (props) => {
   const [zoneName, setZoneName] = useState("");
   const [selectedZoneType, setSelectedZoneType] = useState("");
   const [address, setAddress] = useState("");
+  const [cities, setCities] = useState([]);
+
   const [feature, setFeature] = useState({ lat: -34.397, lng: 150.644 });
   const [markerIcon, setMarkerIcon] = useState("");
   const [polygonFeature, setPolygonFeature] = useState([]);
@@ -152,8 +157,32 @@ export const AddZoneModal = (props) => {
       customer: selectedCustomer?.map((data) => data.id),
       vehicles: selectedVehicles?.map((data) => data.id),
       vehicle_groups: selectedVehicleGroups?.map((data) => data.id),
+      link_city: cities.map(el => el?.id),
+
     };
     validateStatus && dispatch(saveZone(usersData));
+  };
+
+  const handleAssignCities = (selectedTypeList = []) => {
+    setCities(selectedTypeList);
+
+
+  };
+
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    setSelectedCustomer(selectedCustomerList);
+    const customerIds = selectedCustomerList.map(
+      (el) => el?.id
+    );
+
+    if (
+      customerIds.length > 0 &&
+      CheckIsItAccessible("assignCustomer", "customer")
+    ) {
+      dispatch(getAllCitiesByCustomer(customerIds));
+
+
+    }
   };
 
   return (
@@ -287,11 +316,22 @@ export const AddZoneModal = (props) => {
                       options={customersOptions}
                       displayValue="name"
                       selectedValues={selectedCustomer}
-                      onSelect={setSelectedCustomer}
-                      onRemove={setSelectedCustomer}
+                      onSelect={handleAssignCustomer}
+                      onRemove={handleAssignCustomer}
                     />
                   </Form.Group>
                 )}
+                <Col lg={12} className="my-3">
+                  <Form.Label>{translate("Link City")}</Form.Label>
+                  <CustomMultiSelect
+                    singleSelect
+                    options={selectedCustomer.length === 0 ? Cities : allCity?.results}
+                    displayValue={"name"}
+                    selectedValues={cities}
+                    onSelect={(data) => handleAssignCities(data)}
+                    onRemove={(data) => handleAssignCities(data)}
+                  />
+                </Col>
                 <Form.Group
                   className="mb-3 zone-type-created add-location-field"
                   controlId=""
