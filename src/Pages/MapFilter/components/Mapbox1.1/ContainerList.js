@@ -38,23 +38,39 @@ import { StyledCheckbox } from "@/Components/StyledCheckbox";
 
 export default function VehicleList({ setZoom }) {
   const {
-    container: { total, containerlist: containersList },
+    container: { total, containerlist: containersList, },
+    searchContainer: search,
     searchType,
     containerPageData,
   } = useSelector((state) => state.mapReducer);
-
+  console.log('search', search)
   const dispatch = useDispatch();
 
   const [expanded, setExpanded] = React.useState(null);
   const [city, setCity] = React.useState(null);
   const [page, setPage] = React.useState(1);
-  const [search, setSearch] = React.useState("");
 
   const handleFilter = (searchValue) => {
     dispatch(
       onFetchContainerStart(searchValue, page, (page - 1) * 10, searchType)
     );
   };
+
+
+  React.useEffect(() => {
+    const delayDebounceFn = setTimeout(() => {
+      dispatch(
+        onFetchContainerStart(undefined, page, (page - 1) * 10, searchType)
+      );
+      // Send Axios request here
+    }, 1000)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [search])
+
+  const setSearch = (word) => {
+    dispatch(setAllFilter({ searchContainer: word }))
+  }
 
 
 
@@ -133,14 +149,7 @@ export const VehicleCollapse = ({
     dispatch(onFetchContainerStart(city, value, 10, type));
   };
 
-  const filteredData = data.filter((el) =>
-    !!search.length
-      ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-      el?.name?.toLowerCase()?.includes(search?.toLowerCase()) ||
-      el?.container_id?.toLowerCase()?.includes(search?.toLowerCase()) ||
-      el?.sensor_id?.toLowerCase()?.includes(search?.toLowerCase())
-      : true
-  );
+  const filteredData = data
   const handleClickContainer = (data) => {
     setOpenDialog(data);
   };
@@ -630,7 +639,7 @@ export const VehicleCollapse = ({
                         :
                         head?.id === 'Last_serviced_time' ?
                           <TableCell>
-                            {moment(data?.CREATED_AT_DATE).format("LT ddd, MMM DD") ??
+                            {moment(data?.LAST_PICKUP_DATE).format("LT ddd, MMM DD") ??
                               "-"}
                           </TableCell>
                           :
