@@ -155,7 +155,7 @@ export default function ContainerReport() {
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
-      : `'all'`;
+      : undefined;
 
     const finalCity = (!!selectedCity.length && !selectedCity.includes('all'))
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
@@ -253,7 +253,7 @@ export default function ContainerReport() {
         : undefined;
     const params = {
       bin_type: undefined,
-      // zone_list: finalZone ? "'" + finalZone + "'" : "all",
+      zone_list: finalZone ? "'" + finalZone + "'" : dashboardType === 'container' ? undefined : `'all'`,
       city_list: finalCity ? "'" + finalCity + "'" : dashboardType === 'container' ? undefined : `'all'`,
       // city_list: finalType ? "'" + finalType + "'" : "all",
       imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
