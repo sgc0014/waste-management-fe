@@ -15,7 +15,7 @@ import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
 import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
-import { Divider } from "@mui/material";
+import { Box, Checkbox, Divider, FormControlLabel, Typography } from "@mui/material";
 import { allZoneByCustomer, getLinkedZone, getSingleZone } from "./../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../Redux/Action/locationAction";
 import { getAllCitiesByCustomer, getCityDetails, getCityLinked } from "../../Redux/Action/cityAction.js";
@@ -25,6 +25,7 @@ import { allSiteByCustomer, getSiteLinked } from "@/Redux/Action/siteAction";
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
   const [form, setForm] = useState({
+    sensor_GPS: true,
     container_name: "",
     container_id: "",
     sensor_id: "",
@@ -568,9 +569,32 @@ export const AddContainerDialog = (props) => {
 
                 <div className="col-lg-12">
                   <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
-                    <label className="form-label">
-                      {translate("Container_Geolocation")}
-                      <span className="require-star">*</span>
+                    <label className="form-label gps" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <>
+                        {translate("Container_Geolocation")}
+                        <span className="require-star">*</span>
+                      </>
+
+                      <Box>
+                        <FormControlLabel
+                          label={<Typography fontSize={'14px'} fontWeight={'500'}>{translate("Sensor GPS")}</Typography>}
+
+
+                          control={
+                            <Checkbox
+                              color="primary"
+                              size="small"
+                              name="sensor_GPS"
+                              checked={form.sensor_GPS}
+                              onChange={(e) => {
+                                onHandleChange('sensor_GPS', !form.sensor_GPS);
+
+                              }}
+                              inputProps={{ 'aria-label': 'controlled' }}
+                            />
+                          }
+                        />
+                      </Box>
                     </label>
                     <div className="row">
                       <div className="col-lg-6">

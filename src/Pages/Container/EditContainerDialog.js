@@ -24,7 +24,7 @@ import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import DeleteAllContainerModal from "./DeleteAllContainerModal";
 import { CurrencyInput } from "../../Components/Currency";
-import { Divider } from "@mui/material";
+import { Box, Checkbox, Divider, FormControlLabel, Typography } from "@mui/material";
 import { allZoneByCustomer, getLinkedZone, getSingleZone } from "./../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../Redux/Action/locationAction";
 import { getAllCitiesByCustomer, getCityDetails, getCityLinked } from "../../Redux/Action/cityAction.js";
@@ -34,6 +34,7 @@ import { allSiteByCustomer, getSiteLinked } from "@/Redux/Action/siteAction";
 export const EditContainerDialog = (props) => {
   console.log("props==>", props);
   const [form, setForm] = useState({
+    sensor_GPS: props?.singleContainer?.sensor_GPS ?? true,
     container_name: props?.singleContainer?.container_name ?? "",
     container_id: props?.singleContainer?.container_id ?? "",
     sensor_id: props?.singleContainer?.sensor_id ?? "",
@@ -56,8 +57,8 @@ export const EditContainerDialog = (props) => {
     description: props?.singleContainer?.description ?? "",
   });
   const [coords, setCoords] = useState({
-    lat: parseFloat(props?.singleContainer?.latitude),
-    lng: parseFloat(props?.singleContainer?.longitude),
+    lat: props?.singleContainer?.latitude ? parseFloat(props?.singleContainer?.latitude) : '',
+    lng: props?.singleContainer?.latitude ? parseFloat(props?.singleContainer?.longitude) : '',
   });
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [address, setAddress] = useState(form?.address);
@@ -441,7 +442,7 @@ export const EditContainerDialog = (props) => {
                 type="button"
                 className="btn-close"
                 aria-label="Close"
-              style={localStorage.getItem('language') === "he" ? { margin: '0' } : {}}
+                style={localStorage.getItem('language') === "he" ? { margin: '0' } : {}}
 
                 onClick={props?.onHide}
               ></button>
@@ -673,8 +674,28 @@ export const EditContainerDialog = (props) => {
 
                   <div className="col-lg-12">
                     <div className="mb-3">
-                      <label className="form-label">
+                      <label className="form-label gps" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         {translate("Container Geolocation")}
+                        <Box>
+                          <FormControlLabel
+                            label={<Typography fontSize={'14px'} fontWeight={'500'}>{translate("Sensor GPS")}</Typography>}
+
+                            control={
+                              <Checkbox
+                                color="primary"
+                                size="small"
+                                name="sensor_GPS"
+                                checked={form.sensor_GPS}
+                                onChange={(e) => {
+                                  onHandleChange('sensor_GPS', !form.sensor_GPS);
+
+
+                                }}
+                                inputProps={{ 'aria-label': 'controlled' }}
+                              />
+                            }
+                          />
+                        </Box>
                       </label>
                       <div className="row">
                         <div className="col-lg-6">
@@ -1115,7 +1136,7 @@ export const EditContainerDialog = (props) => {
             </div>
             <div className="modal-footer"
               style={localStorage.getItem('language') === "he" ? { flexDirection: 'row-reverse' } : {}}
-            
+
             >
               <div className="model-footer-left">
                 <button

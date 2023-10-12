@@ -12,7 +12,7 @@ import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
-import { Divider } from "@mui/material";
+import { Box, Checkbox, Divider, FormControlLabel, Typography } from "@mui/material";
 import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect";
 export const ViewContainerDialog = (props) => {
   const dispatch = useDispatch();
@@ -259,8 +259,28 @@ export const ViewContainerDialog = (props) => {
 
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label">
+                    <label className="form-label gps" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       {translate("Container Geolocation")}
+                      <Box>
+                        <FormControlLabel
+                          label={<Typography fontSize={'14px'} fontWeight={'500'}>{translate("Sensor GPS")}</Typography>}
+
+                          control={
+                            <Checkbox
+                              color="primary"
+                              size="small"
+                              name="sensor_GPS"
+                              checked={data.sensor_GPS}
+                              readonly=""
+
+                              onChange={(e) => {
+
+                              }}
+                              inputProps={{ 'aria-label': 'controlled' }}
+                            />
+                          }
+                        />
+                      </Box>
                     </label>
                     <div className="row">
                       <div className="col-lg-6">
