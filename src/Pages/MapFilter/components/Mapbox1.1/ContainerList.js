@@ -209,7 +209,7 @@ export const VehicleCollapse = ({
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate("Last serviced time"),
+      label: translate("Last Collected"),
       visible: true,
       sortKey: "Last_serviced_time",
     },
