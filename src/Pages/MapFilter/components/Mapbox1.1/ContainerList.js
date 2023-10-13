@@ -42,6 +42,7 @@ export default function VehicleList({ setZoom }) {
     searchContainer: search,
     searchType,
     containerPageData,
+    containerHeadCells: headCells
   } = useSelector((state) => state.mapReducer);
   console.log('search', search)
   const dispatch = useDispatch();
@@ -49,199 +50,14 @@ export default function VehicleList({ setZoom }) {
   const [expanded, setExpanded] = React.useState(null);
   const [city, setCity] = React.useState(null);
   const [page, setPage] = React.useState(1);
+  const setHeadCells = (newheadCells) => {
+    dispatch(setAllFilter({
+      containerHeadCells: newheadCells
 
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: "CONTAINER_NAME",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("Container Name"),
-      visible: true,
-      sortKey: "CONTAINER_NAME",
-    },
-    {
-      id: "CONTAINER_ID",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("CONTAINER_ID"),
-      visible: true,
-      sortKey: "CONTAINER_ID",
-    },
-    {
-      id: "container_type",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("TYPE"),
-      visible: true,
-      sortKey: "container_type",
-    },
-    {
-      id: "Fulless",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("Fulless"),
-      visible: true,
-      sortKey: "Fulless",
-    },
-    {
-      id: "Last_serviced_time",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("Last Collected"),
-      visible: true,
-      sortKey: "Last_serviced_time",
-    },
-    {
-      id: "ADDRESS",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("ADDRESS"),
-      visible: true,
-      sortKey: "ADDRESS",
-    },
-    {
-      id: "SENSOR_ID",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("SENSOR_ID"),
-      visible: true,
-      sortKey: "SENSOR_ID",
-    },
-    {
-      id: "sim_id",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("Sim_ID"),
-      visible: true,
-      sortKey: "sim_id",
-    },
+    }))
+  }
 
-    {
-      id: "CITY",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("CITY"),
-      visible: true,
-      sortKey: "CITY",
-    },
-    {
-      id: "ZONE",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("ZONE"),
-      visible: true,
-      sortKey: "ZONE",
-    },
-    {
-      id: "REGION",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("REGION"),
-      visible: true,
-      sortKey: "REGION",
-    },
-    {
-      id: "SITE",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("SITE"),
-      visible: true,
-      sortKey: "SITE",
-    },
-    {
-      id: "LOCATION",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("LOCATION"),
-      visible: true,
-      sortKey: "LOCATION",
-    },
-    {
-      id: "DESCRIPTION",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("DESCRIPTION"),
-      visible: true,
-      sortKey: "DESCRIPTION",
-    },
-    // {
-    //   id: "location",
-    //   numeric: false,
-    //   disablePadding: true,
-    //   sortable: true,
-    //   label: translate("Location"),
-    //   visible: true,
-    //   sortKey: "location",
-    // },
-    // {
-    //   id: 'empty_alarm',
-    //   numeric: false,
-    //   disablePadding: true,
-    //   sortable: true,
-    //   label: translate("Empty_alarm"),
-    //   visible: true,
-    //   sortKey: 'empty_alarm'
-    // },
-    // {
-    //   id: 'full_alarm',
-    //   numeric: false,
-    //   disablePadding: true,
-    //   sortable: true,
-    //   label: translate("Full_alarm"),
-    //   visible: true,
-    //   sortKey: 'full_alarm'
-    // },
-    {
-      id: "CUSTOMER_NAME",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("Customer"),
-      visible: true,
-      sortKey: "CUSTOMER_NAME",
-    },
-    // {
-    //   id: "LAST_COLLECTION",
-    //   numeric: false,
-    //   disablePadding: true,
-    //   sortable: true,
-    //   label: translate("LAST_COLLECTION"),
-    //   visible: true,
-    //   sortKey: "LAST_COLLECTION",
-    // },
-    // {
-    //   id: "status",
-    //   numeric: false,
-    //   disablePadding: true,
-    //   sortable: true,
-    //   label: translate("status"),
-    //   visible: true,
-    //   sortKey: "status",
-    // },
-    {
-      id: "UPDATED_AT",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("LAST_UPDATE"),
-      visible: true,
-      sortKey: "UPDATED_AT",
-    },
-  ]);
+
 
   const handleFilter = (searchValue) => {
     dispatch(
@@ -262,7 +78,7 @@ export default function VehicleList({ setZoom }) {
   }, [search])
 
   const setSearch = (word) => {
-    dispatch(setAllFilter({ searchContainer: word, containerHeadCells: headCells.filter(el => el?.visible) }))
+    dispatch(setAllFilter({ searchContainer: word, }))
   }
 
 
@@ -689,7 +505,7 @@ export const VehicleCollapse = ({
                             "-"}
                         </TableCell>
                         :
-                        head?.id === 'Last_serviced_time' ?
+                        head?.id === 'LAST_PICKUP_DATE' ?
                           <TableCell>
                             {moment(data?.LAST_PICKUP_DATE).format("LT ddd, MMM DD") ??
                               "-"}
@@ -701,7 +517,7 @@ export const VehicleCollapse = ({
                                 "-"}
                             </TableCell>
                             :
-                            head?.id === 'Fulless' ?
+                            head?.id === 'ACTUAL_VOLUME' ?
                               <TableCell>
                                 {Math.round(data?.ACTUAL_VOLUME) ?? "-"}%
                               </TableCell>
@@ -709,7 +525,7 @@ export const VehicleCollapse = ({
                               head?.id === 'address' ?
                                 <TableCell>{data?.CONTAINER_ADDRESS ?? "-"}</TableCell>
                                 :
-                                head?.id === 'container_type' ?
+                                head?.id === 'CONTAINER_TYPE' ?
                                   <TableCell>{data?.CONTAINER_TYPE ?? "-"}</TableCell>
                                   :
                                   head?.id === 'container_id' ?
