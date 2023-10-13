@@ -1,6 +1,6 @@
 import { LocalizationProvider, PickersDay, StaticDateRangePicker } from '@/Components/DatePickers';
 import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
-import SingleCalendarRangePicker from '@/Components/SingleCalendarRangePicker';
+import SingleCalendarPicker from '@/Components/SingleCalendarPicker';
 import { filterDestinationStart, setAllFilter } from '@/Redux/Action/mapAction';
 import { CalendarMonth, Close, InsertInvitation } from '@mui/icons-material';
 import { Box, Card, ClickAwayListener, Grow, IconButton, Popper, TextField, Typography, styled } from '@mui/material'
@@ -109,33 +109,18 @@ function FilterCalendar({
   }
   return (
     <Box position={'relative'}>
-      <SingleCalendarRangePicker
-        dateFrom={dateFrom}
-        dateTo={dateTo}
+      <SingleCalendarPicker
+        date={dateTo}
         onChange={(newValue) => {
-          if (newValue[0] && !newValue[1]) {
-            dispatch(
-              setAllFilter({
-                selectedDate: {
-                  name: '2023',
-                  dateFrom: formatCheckInOutDate(newValue[0]),
-                  dateTo: formatCheckInOutDate(newValue[0])
-                }
-              })
-            )
-          } else {
-            dispatch(
-              setAllFilter({
-                selectedDate: {
-                  name: '2023',
-                  dateFrom: formatCheckInOutDate(newValue[0]),
-                  dateTo: formatCheckInOutDate(newValue[1])
-                }
-              })
-            )
-
-
-          }
+          dispatch(
+            setAllFilter({
+              selectedDate: {
+                name: '2023',
+                dateFrom: formatCheckInOutDate(newValue),
+                dateTo: formatCheckInOutDate(newValue)
+              }
+            })
+          )
           dispatch(
             filterDestinationStart()
           )
