@@ -131,17 +131,23 @@ export const getSiteCreatedSuccess = (AddedSite) => {
 };
 
 // delete zone
-export const deleteSingleSite = (id) => (dispatch) =>
+export const deleteSingleSite = (id, cb) => (dispatch) =>
   axios.delete("/site_area/deleteSingleSite/" + id).then((response) => {
     if (response?.status === 204) {
       dispatch({ type: REMOVE_ALL_SITES, payload: id });
+      if (cb) {
+        cb()
+      }
     }
     dispatch(getSitedeletedSuccess(response.status));
   });
-export const deleteSelectedSite = (ids) => (dispatch) =>
+export const deleteSelectedSite = (ids, cb) => (dispatch) =>
   axios.delete("/site_area/deleteSelectedSite/" + ids).then((response) => {
     if (response?.status === 204) {
       dispatch({ type: REMOVE_ALL_SITES, payload: ids });
+      if (cb) {
+        cb()
+      }
     }
     dispatch(getSitedeletedSuccess(response.status));
   });
