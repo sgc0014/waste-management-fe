@@ -1180,7 +1180,7 @@ const InfoRow1 = ({ type = "success", completedDetails }) => {
 };
 const InfoRow = ({ type = "success", value, target, actual }) => {
   const calculatePercentage = () => {
-    if (target === 0) {
+    if (target === 0 || target === null) {
       return 0
     }
     return Math.ceil((value / target) * 100)
