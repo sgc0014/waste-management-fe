@@ -100,6 +100,7 @@ const initialState = {
     total: 0,
   },
   searchContainer: '',
+  containerHeadCells: [],
 
   containerPageData: false,
   vehicleLoading: false,

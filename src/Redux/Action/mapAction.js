@@ -826,7 +826,8 @@ export const onFetchContainerStart =
           searchType,
           containers,
           selectedDate: { dateFrom, dateTo },
-          searchContainer
+          searchContainer,
+          containerHeadCells
         } = getState().mapReducer;
 
         const authState = getState().authReducer;
@@ -854,14 +855,17 @@ export const onFetchContainerStart =
             searchType === "All" || !pageData,
             pageData,
             finalContainerIds,
-            containers
+            containers,
+            containerHeadCells
           );
           let containerMarker = null;
+
           try {
             const { data } = await axios1.post(
               `/api/container/map_list_all_containers`,
               {
                 type_ahead_string: searchContainer ? searchContainer : undefined,
+
                 city_list:
                   searchMode === "city"
                     ? searchValue === null
@@ -918,6 +922,32 @@ export const onFetchContainerStart =
             `/api/container/list_all_containers`,
             {
               type_ahead_string: searchContainer ? searchContainer : undefined,
+              search_keyword: containerHeadCells.length !== 0 ?
+                containerHeadCells.map(el => (el?.id === 'CONTAINER_ID' ? 'IMEI' : el?.id)) :
+                [
+                  "IMEI",
+                  "ADDRESS",
+                  "SENSOR_ID",
+                  "SITE",
+                  "CITY",
+                  "ZONE",
+                  "REGION",
+                  "DESCRIPTION",
+                  "UPDATED_AT",
+                  "LAST_PICKUP_DATE",
+                  "CREATED_AT_DATE",
+                  "CONTAINER_TYPE",
+                  "CONTAINER_NAME",
+                  "DAYS",
+                  "ACTUAL_VOLUME",
+                  "LATITUDE",
+                  "LONGITUDE",
+                  "FULL_ALARM",
+                  "EMPTY_ALARM_THRESHOLD",
+                  "TAG_COLLECTED",
+                  "CONTAINER_ONLINE",
+                  "CONTAINER_OFFLINE",
+                  "IS_COLLECTED"],
               city_list:
                 searchMode === "city"
                   ? searchValue === null
