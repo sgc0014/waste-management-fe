@@ -948,7 +948,7 @@ export const onFetchContainerStart =
             {
               type_ahead_string: searchContainer ? searchContainer : undefined,
               search_keyword: containerHeadCells.filter(el => el?.visible).length !== 0 ?
-                containerHeadCells.filter(el => el?.visible).map(el => (el?.id === 'CONTAINER_ID' ? 'IMEI' : el?.id)) :
+                containerHeadCells.filter(el => el?.visible).map(el => (el?.id === 'CONTAINER_ID' ? 'IMEI' : el?.id === 'CONTAINER_ADDRESS' ? 'CONTAINER_ADDRESS' : el?.id)) :
                 [
                   "IMEI",
                   "ADDRESS",
