@@ -826,6 +826,7 @@ export const onFetchContainerStart =
           searchType,
           containers,
           selectedDate: { dateFrom, dateTo },
+          searchContainer
         } = getState().mapReducer;
 
         const authState = getState().authReducer;
@@ -860,6 +861,7 @@ export const onFetchContainerStart =
             const { data } = await axios1.post(
               `/api/container/map_list_all_containers`,
               {
+                type_ahead_string: searchContainer ? searchContainer : undefined,
                 city_list:
                   searchMode === "city"
                     ? searchValue === null
@@ -915,6 +917,7 @@ export const onFetchContainerStart =
           const { data } = await axios1.post(
             `/api/container/list_all_containers`,
             {
+              type_ahead_string: searchContainer ? searchContainer : undefined,
               city_list:
                 searchMode === "city"
                   ? searchValue === null

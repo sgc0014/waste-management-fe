@@ -1209,7 +1209,7 @@ export const onSelectCurrentWorkplan =
                   imei: finalContainer ? "'" + finalContainer + "'" : undefined,
                 }),
               ]);
-              allContainers = containerSensorResponse?.data
+              allContainers = containerSensorResponse?.data ? uniqBy(containerSensorResponse?.data, 'CONTAINER_ID') : []
             }
             const finalWorkplan = latestWorkplanDetail ? latestWorkplanDetail : {
               ...workplan,
@@ -1669,33 +1669,33 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
 
     const finalWorkplan =
       selectedWorkplan ?
-        [selectedWorkplan?.id]
+        selectedWorkplan?.id
         :
         undefined;
 
     const final_driver_ids = !!selectedDriverGraph.length
       ? selectedDriverGraph
-        .reduce((f, s) => `${f}','${s}`)
+        .join(',')
       : undefined;
 
     const final_license_plate_ids = !!selectedVehicleGraph.length
-      ? selectedVehicleGraph.reduce((f, s) => `${f}','${s}`)
+      ? selectedVehicleGraph.join(',')
       : undefined;
 
     const finalCustomer = !!selectedCustomerGraph.length
-      ? selectedCustomerGraph.reduce((f, s) => `${f}','${s}`)
+      ? selectedCustomerGraph.join(',')
       : undefined;
     const finalCities = !!selectedCities.length
-      ? selectedCities.reduce((f, s) => `${f}','${s}`)
+      ? selectedCities.join(',')
       : undefined;
     const finalSites = !!selectedSites.length
-      ? selectedSites.reduce((f, s) => `${f}','${s}`)
+      ? selectedSites.join(',')
       : undefined;
     const finalRegions = !!selectedRegions.length
-      ? selectedRegions.reduce((f, s) => `${f}','${s}`)
+      ? selectedRegions.join(',')
       : undefined;
     const finalZones = !!selectedZones.length
-      ? selectedZones.reduce((f, s) => `${f}','${s}`)
+      ? selectedZones.join(',')
       : undefined;
     if (finalWorkplan) {
 
@@ -1711,6 +1711,8 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
             container_collection: performanceContainerCollection,
             occurence_from: selectedDate?.dateFrom,
             occurence_to: selectedDate?.dateTo,
+            work_plan_id: finalWorkplan,
+
 
 
 
@@ -1738,32 +1740,32 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
         `workplan/workplan_vehicle_performance`,
         {
           params: {
-
+            work_plan_id: finalWorkplan,
             group_by: performanceGroupBy,
             container_collection: performanceContainerCollection,
             occurence_from: selectedDate?.dateFrom,
             occurence_to: selectedDate?.dateTo,
             zones: finalZones
-              ? "'" + finalZones + "'"
+              ? finalZones
               : undefined,
             sites: finalSites
-              ? "'" + finalSites + "'"
+              ? finalSites
               : undefined,
             cities: finalCities
-              ? "'" + finalCities + "'"
+              ? finalCities
               : undefined,
             region: finalRegions
-              ? "'" + finalRegions + "'"
+              ? finalRegions
               : undefined,
-            driver_names: final_driver_ids
-              ? "'" + final_driver_ids + "'"
+            drivers: final_driver_ids
+              ? final_driver_ids
               : undefined,
-            customer_names:
+            customers:
               finalCustomer
-                ? "'" + finalCustomer + "'"
+                ? finalCustomer
                 : undefined,
-            license_plate_ids: final_license_plate_ids
-              ? "'" + final_license_plate_ids + "'"
+            vehicles: final_license_plate_ids
+              ? final_license_plate_ids
               : undefined,
           },
         }

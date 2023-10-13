@@ -492,14 +492,14 @@ export const PerformanceGraph = () => {
                         <FormControlLabel
                           control={
                             <Checkbox
-                              checked={selectedCities.includes(driver?.name)}
+                              checked={selectedCities.includes(driver?.id)}
                               onChange={(e, checked) => {
                                 if (checked) {
                                   dispatch(
                                     setWorkplanAllFilter({
                                       selectedCities: [
                                         ...selectedCities,
-                                        driver?.name,
+                                        driver?.id,
                                       ],
                                     })
                                   );
@@ -508,7 +508,7 @@ export const PerformanceGraph = () => {
                                     setWorkplanAllFilter({
                                       selectedCities:
                                         selectedCities.filter(
-                                          (el) => el !== driver?.name
+                                          (el) => el !== driver?.id
                                         ),
                                     })
                                   );
@@ -549,14 +549,14 @@ export const PerformanceGraph = () => {
                           <FormControlLabel
                             control={
                               <Checkbox
-                                checked={selectedZones.includes(driver?.name)}
+                                checked={selectedZones.includes(driver?.id)}
                                 onChange={(e, checked) => {
                                   if (checked) {
                                     dispatch(
                                       setWorkplanAllFilter({
                                         selectedZones: [
                                           ...selectedZones,
-                                          driver?.name,
+                                          driver?.id,
                                         ],
                                       })
                                     );
@@ -565,7 +565,7 @@ export const PerformanceGraph = () => {
                                       setWorkplanAllFilter({
                                         selectedZones:
                                           selectedZones.filter(
-                                            (el) => el !== driver?.name
+                                            (el) => el !== driver?.id
                                           ),
                                       })
                                     );
@@ -602,14 +602,14 @@ export const PerformanceGraph = () => {
                           <FormControlLabel
                             control={
                               <Checkbox
-                                checked={selectedRegions.includes(driver?.name)}
+                                checked={selectedRegions.includes(driver?.id)}
                                 onChange={(e, checked) => {
                                   if (checked) {
                                     dispatch(
                                       setWorkplanAllFilter({
                                         selectedRegions: [
                                           ...selectedRegions,
-                                          driver?.name,
+                                          driver?.id,
                                         ],
                                       })
                                     );
@@ -618,7 +618,7 @@ export const PerformanceGraph = () => {
                                       setWorkplanAllFilter({
                                         selectedRegions:
                                           selectedRegions.filter(
-                                            (el) => el !== driver?.name
+                                            (el) => el !== driver?.id
                                           ),
                                       })
                                     );
@@ -656,14 +656,14 @@ export const PerformanceGraph = () => {
                             <FormControlLabel
                               control={
                                 <Checkbox
-                                  checked={selectedSites.includes(driver?.name)}
+                                  checked={selectedSites.includes(driver?.id)}
                                   onChange={(e, checked) => {
                                     if (checked) {
                                       dispatch(
                                         setWorkplanAllFilter({
                                           selectedSites: [
                                             ...selectedSites,
-                                            driver?.name,
+                                            driver?.id,
                                           ],
                                         })
                                       );
@@ -672,7 +672,7 @@ export const PerformanceGraph = () => {
                                         setWorkplanAllFilter({
                                           selectedSites:
                                             selectedSites.filter(
-                                              (el) => el !== driver?.name
+                                              (el) => el !== driver?.id
                                             ),
                                         })
                                       );
@@ -809,14 +809,14 @@ export const PerformanceGraph = () => {
                         <FormControlLabel
                           control={
                             <Checkbox
-                              checked={selectedVehicleGraph.includes(driver?.vehicle_name)}
+                              checked={selectedVehicleGraph.includes(driver?.id)}
                               onChange={(e, checked) => {
                                 if (checked) {
                                   dispatch(
                                     setWorkplanAllFilter({
                                       selectedVehicleGraph: [
                                         ...selectedVehicleGraph,
-                                        driver?.vehicle_name,
+                                        driver?.id,
                                       ],
                                     })
                                   );
@@ -825,7 +825,7 @@ export const PerformanceGraph = () => {
                                     setWorkplanAllFilter({
                                       selectedVehicleGraph:
                                         selectedVehicleGraph.filter(
-                                          (el) => el !== driver?.vehicle_name
+                                          (el) => el !== driver?.id
                                         ),
                                     })
                                   );
@@ -914,14 +914,14 @@ export const PerformanceGraph = () => {
                           <FormControlLabel
                             control={
                               <Checkbox
-                                checked={selectedCustomerGraph.includes(driver?.customer_name)}
+                                checked={selectedCustomerGraph.includes(driver?.id)}
                                 onChange={(e, checked) => {
                                   if (checked) {
                                     dispatch(
                                       setWorkplanAllFilter({
                                         selectedCustomerGraph: [
                                           ...selectedCustomerGraph,
-                                          driver?.customer_name,
+                                          driver?.id,
                                         ],
                                       })
                                     );
@@ -930,7 +930,7 @@ export const PerformanceGraph = () => {
                                       setWorkplanAllFilter({
                                         selectedCustomerGraph:
                                           selectedCustomerGraph.filter(
-                                            (el) => el?.customer_name !== driver?.customer_name
+                                            (el) => el?.id !== driver?.id
                                           ),
                                       })
                                     );

@@ -99,6 +99,8 @@ const initialState = {
     containerlist: [],
     total: 0,
   },
+  searchContainer: '',
+
   containerPageData: false,
   vehicleLoading: false,
   vehicle: {
