@@ -1669,7 +1669,7 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
 
     const finalWorkplan =
       selectedWorkplan ?
-        [selectedWorkplan?.id]
+        selectedWorkplan?.id
         :
         undefined;
 
@@ -1711,6 +1711,8 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
             container_collection: performanceContainerCollection,
             occurence_from: selectedDate?.dateFrom,
             occurence_to: selectedDate?.dateTo,
+            work_plan_id: finalWorkplan,
+
 
 
 
@@ -1738,7 +1740,7 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
         `workplan/workplan_vehicle_performance`,
         {
           params: {
-
+            work_plan_id: finalWorkplan,
             group_by: performanceGroupBy,
             container_collection: performanceContainerCollection,
             occurence_from: selectedDate?.dateFrom,
