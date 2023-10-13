@@ -168,7 +168,18 @@ function Location() {
   };
 
   const onDeleteLocationModalDelete = () => {
-    dispatch(deleteSingleSite(locationDetailsForDelete?.id));
+    dispatch(deleteSingleSite(locationDetailsForDelete?.id, () => {
+      toast.success(translate('Site_deleted_successfully'));
+      dispatch(getSiteList(1, PageSize, '', '', {
+        city: selectedFilterCity.map(el => el?.id),
+        location: selectedFilterLocation.map(el => el?.id),
+        customer_id: CustomersFilter.map((data) => data?.id)
+
+      }));
+      handleMultipleDeleteModalClose();
+      clearAllCheckbox();
+      dispatch(setInitialVal());
+    }));
     setVisibilityDeleteLocationModel(false);
   };
 
@@ -475,12 +486,7 @@ function Location() {
 
   const handleMultipleLocationDelete = () => {
     const Ids = SelectedLocation.join(',');
-    dispatch(deleteSelectedSite(Ids));
-    setSelectedLocation([]);
-  };
-
-  useEffect(() => {
-    if (SuccessDeleteSite === 204) {
+    dispatch(deleteSelectedSite(Ids, () => {
       toast.success(translate('Site_deleted_successfully'));
       dispatch(getSiteList(1, PageSize, '', '', {
         city: selectedFilterCity.map(el => el?.id),
@@ -491,8 +497,24 @@ function Location() {
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
       dispatch(setInitialVal());
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [SuccessDeleteSite]);
+    }));
+    setSelectedLocation([]);
+  };
+
+  // useEffect(() => {
+  //   if (SuccessDeleteSite === 204) {
+  //     toast.success(translate('Site_deleted_successfully'));
+  //     dispatch(getSiteList(1, PageSize, '', '', {
+  //       city: selectedFilterCity.map(el => el?.id),
+  //       location: selectedFilterLocation.map(el => el?.id),
+  //       customer_id: CustomersFilter.map((data) => data?.id)
+
+  //     }));
+  //     handleMultipleDeleteModalClose();
+  //     clearAllCheckbox();
+  //     dispatch(setInitialVal());
+  //   } // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [SuccessDeleteSite]);
 
   const handlePageChange = (page) => {
     if (page !== currentPage) {

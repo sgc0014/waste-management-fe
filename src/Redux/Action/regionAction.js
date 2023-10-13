@@ -123,17 +123,23 @@ export const getSiteCreatedSuccess = (AddedSite) => {
 };
 
 // delete zone
-export const deleteSingleRegion = (id) => (dispatch) =>
+export const deleteSingleRegion = (id, cb) => (dispatch) =>
   axios.delete("/region/deleteSingleRegion/" + id).then((response) => {
     if (response?.status === 204) {
       dispatch({ type: REMOVE_ALL_REGION, payload: id });
+      if (cb) {
+        cb()
+      }
     }
     dispatch(getSitedeletedSuccess(response.status));
   });
-export const deleteSelectedRegion = (ids) => (dispatch) =>
+export const deleteSelectedRegion = (ids, cb) => (dispatch) =>
   axios.delete("/region/deleteSelectedRegion/" + ids).then((response) => {
     if (response?.status === 204) {
       dispatch({ type: REMOVE_ALL_REGION, payload: ids });
+      if (cb) {
+        cb()
+      }
     }
     dispatch(getSitedeletedSuccess(response.status));
   });
@@ -184,10 +190,13 @@ export const getUpdateSingleSiteResponse = (updateSingleZone) => {
 };
 
 // delete all zone types
-export const deleteSelectedRegionType = (id) => (dispatch) =>
+export const deleteSelectedRegionType = (id, cb) => (dispatch) =>
   axios
     .delete(`region/deleteSelectedRegionType/${id}/`)
-    .then((response) => dispatch(getDeleteRegionTypeResponse(response.status)));
+    .then((response) => {
+      dispatch(getDeleteRegionTypeResponse(response.status)
+      )
+    });
 
 export const getDeleteRegionTypeResponse = (updateSingleZone) => {
   return { type: SUCCESS_DELETE_SELECTED_REGION_TYPE, payload: updateSingleZone };

@@ -170,7 +170,23 @@ function Location() {
   };
 
   const onDeleteLocationModalDelete = () => {
-    dispatch(deleteSingleRegion(locationDetailsForDelete?.id));
+    dispatch(deleteSingleRegion(locationDetailsForDelete?.id,
+      () => {
+        const customerIds = CustomersFilter.map((data) => data.id);
+        dispatch(getRegionList(1, PageSize, '', '', {
+          siteIds: selectedFilterSites.map(el => el?.id),
+          city: selectedFilterCity.map(el => el?.id),
+          location: selectedFilterLocation.map(el => el?.id),
+          customer_id: customerIds
+
+        }))
+        dispatch(setInitialVal());
+        clearAllCheckbox();
+        handleMultipleDeleteModalClose()
+
+        toast.success(translate('Region Successfully Deleted'));
+      }
+    ));
     setVisibilityDeleteLocationModel(false);
   };
 
@@ -416,22 +432,7 @@ function Location() {
     }));
   };
 
-  useEffect(() => {
-    if (deleteLocationById === 204) {
-      const customerIds = CustomersFilter.map((data) => data.id);
 
-      dispatch(getRegionList(1, PageSize, '', '', {
-        siteIds: selectedFilterSites.map(el => el?.id),
-        city: selectedFilterCity.map(el => el?.id),
-        location: selectedFilterLocation.map(el => el?.id),
-        customer_id: customerIds
-
-      }));
-      // dispatch(setInitialVal());
-      clearAllCheckbox();
-      toast.success(translate('Site Successfully Deleted'));
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deleteLocationById]);
 
   /* start checkbox */
   const handleAllChange = (e) => {
@@ -488,15 +489,9 @@ function Location() {
 
   const handleMultipleLocationDelete = () => {
     const Ids = SelectedLocation.join(',');
-    dispatch(deleteSelectedRegion(Ids));
-    setSelectedLocation([]);
-  };
-
-  useEffect(() => {
-    if (SuccessDeleteRegion === 204) {
+    dispatch(deleteSelectedRegion(Ids, () => {
       const customerIds = CustomersFilter.map((data) => data.id);
 
-      toast.success(translate('Region_deleted_successfully'));
       dispatch(getRegionList(1, PageSize, '', '', {
         siteIds: selectedFilterSites.map(el => el?.id),
         city: selectedFilterCity.map(el => el?.id),
@@ -504,11 +499,31 @@ function Location() {
         customer_id: customerIds
 
       }));
-      handleMultipleDeleteModalClose();
-      clearAllCheckbox();
+      handleMultipleDeleteModalClose()
       dispatch(setInitialVal());
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [SuccessDeleteRegion]);
+      clearAllCheckbox();
+      toast.success(translate('Region Successfully Deleted'));
+    }));
+    setSelectedLocation([]);
+  };
+
+  // useEffect(() => {
+  //   if (SuccessDeleteRegion === 204) {
+  //     const customerIds = CustomersFilter.map((data) => data.id);
+
+  //     toast.success(translate('Region_deleted_successfully'));
+  //     dispatch(getRegionList(1, PageSize, '', '', {
+  //       siteIds: selectedFilterSites.map(el => el?.id),
+  //       city: selectedFilterCity.map(el => el?.id),
+  //       location: selectedFilterLocation.map(el => el?.id),
+  //       customer_id: customerIds
+
+  //     }));
+  //     handleMultipleDeleteModalClose();
+  //     clearAllCheckbox();
+  //     dispatch(setInitialVal());
+  //   } // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [SuccessDeleteRegion]);
 
   const handlePageChange = (page) => {
     if (page !== currentPage) {
