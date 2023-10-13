@@ -75,7 +75,7 @@ const initialState = {
   },
   selectedDate: {
     name: "2023",
-    dateFrom: moment().subtract(1, "days").format("YYYY-MM-DD"),
+    dateFrom: moment().format("YYYY-MM-DD"),
     dateTo: moment().format("YYYY-MM-DD"),
   },
   selectedContainerGroup: [],
