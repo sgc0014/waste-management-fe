@@ -50,123 +50,6 @@ export default function VehicleList({ setZoom }) {
   const [city, setCity] = React.useState(null);
   const [page, setPage] = React.useState(1);
 
-  const handleFilter = (searchValue) => {
-    dispatch(
-      onFetchContainerStart(searchValue, page, (page - 1) * 10, searchType)
-    );
-  };
-
-
-  React.useEffect(() => {
-    const delayDebounceFn = setTimeout(() => {
-      dispatch(
-        onFetchContainerStart(undefined, page, (page - 1) * 10, searchType)
-      );
-      // Send Axios request here
-    }, 1000)
-
-    return () => clearTimeout(delayDebounceFn)
-  }, [search])
-
-  const setSearch = (word) => {
-    dispatch(setAllFilter({ searchContainer: word }))
-  }
-
-
-
-
-  return (
-    <div>
-      <Box p={"10px"} mb={"10px"}>
-        <Typography fontSize={"14px"}>
-          {translate("Containers List")} {`(${total})`}
-        </Typography>
-      </Box>
-      <Divider />
-
-      <FilterHeader setZoom={setZoom} handleFilter={handleFilter} />
-      <Box
-        p={"18px 0"}
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"flex-start"}
-      >
-        <FilterCalendar setZoom={setZoom} />
-
-      </Box>
-
-      <VehicleCollapse
-        pageData={containerPageData}
-        page={page}
-        setPage={setPage}
-        city={city}
-        data={containersList}
-        total={total}
-        type={searchType}
-        search={search}
-        setSearch={setSearch}
-      />
-    </div>
-  );
-}
-
-const Typography5 = styled(Typography, {
-  shouldForwardProp: (prop) => prop !== "active",
-})(({ theme, active }) => ({
-  fontSize: "12px",
-  fontWeight: 400,
-  lineHeight: "21.45px",
-  color: "#B5B5C3",
-}));
-const CheckboxLabel = styled((props) => {
-  const { ...other } = props;
-  return <Typography {...other} />;
-})(({ theme }) => ({
-  fontWeight: 400,
-  fontSize: "14px",
-  lineHeight: "19px",
-  color: "#7E8299",
-  textTransform: "uppercase",
-}));
-
-export const VehicleCollapse = ({
-  data,
-  city,
-  page,
-  total,
-  type,
-  setType,
-  search,
-  setSearch,
-  pageData,
-}) => {
-  const dispatch = useDispatch();
-  const [openDialog, setOpenDialog] = React.useState(false);
-  const [pageEvents, setPageEvents] = React.useState(false);
-
-  const handlePagination = (e, value) => {
-    console.log("value", value);
-    dispatch(onFetchContainerStart(city, value, 10, type));
-  };
-
-  const filteredData = data
-  const handleClickContainer = (data) => {
-    setOpenDialog(data);
-  };
-
-  const handleChangeType = (newType) => {
-    console.log("newType", newType);
-    dispatch(
-      setAllFilter({
-        searchType: newType,
-
-        containerPageData: true,
-      })
-    );
-
-    dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType));
-  };
-
   const [headCells, setHeadCells] = React.useState([
     {
       id: "CONTAINER_NAME",
@@ -278,6 +161,15 @@ export const VehicleCollapse = ({
       sortKey: "SITE",
     },
     {
+      id: "LOCATION",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("LOCATION"),
+      visible: true,
+      sortKey: "LOCATION",
+    },
+    {
       id: "DESCRIPTION",
       numeric: false,
       disablePadding: true,
@@ -314,13 +206,13 @@ export const VehicleCollapse = ({
     //   sortKey: 'full_alarm'
     // },
     {
-      id: "customer",
+      id: "CUSTOMER_NAME",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("Customer"),
       visible: true,
-      sortKey: "customer",
+      sortKey: "CUSTOMER_NAME",
     },
     // {
     //   id: "LAST_COLLECTION",
@@ -350,6 +242,129 @@ export const VehicleCollapse = ({
       sortKey: "UPDATED_AT",
     },
   ]);
+
+  const handleFilter = (searchValue) => {
+    dispatch(
+      onFetchContainerStart(searchValue, page, (page - 1) * 10, searchType)
+    );
+  };
+
+
+  React.useEffect(() => {
+    const delayDebounceFn = setTimeout(() => {
+      dispatch(
+        onFetchContainerStart(undefined, page, (page - 1) * 10, searchType)
+      );
+      // Send Axios request here
+    }, 1000)
+
+    return () => clearTimeout(delayDebounceFn)
+  }, [search])
+
+  const setSearch = (word) => {
+    dispatch(setAllFilter({ searchContainer: word, containerHeadCells: headCells.filter(el => el?.visible) }))
+  }
+
+
+
+
+  return (
+    <div>
+      <Box p={"10px"} mb={"10px"}>
+        <Typography fontSize={"14px"}>
+          {translate("Containers List")} {`(${total})`}
+        </Typography>
+      </Box>
+      <Divider />
+
+      <FilterHeader setZoom={setZoom} handleFilter={handleFilter} />
+      <Box
+        p={"18px 0"}
+        display={"flex"}
+        alignItems={"center"}
+        justifyContent={"flex-start"}
+      >
+        <FilterCalendar setZoom={setZoom} />
+
+      </Box>
+
+      <VehicleCollapse
+        pageData={containerPageData}
+        page={page}
+        setPage={setPage}
+        city={city}
+        data={containersList}
+        total={total}
+        type={searchType}
+        search={search}
+        setSearch={setSearch}
+        headCells={headCells}
+        setHeadCells={setHeadCells}
+      />
+    </div>
+  );
+}
+
+const Typography5 = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== "active",
+})(({ theme, active }) => ({
+  fontSize: "12px",
+  fontWeight: 400,
+  lineHeight: "21.45px",
+  color: "#B5B5C3",
+}));
+const CheckboxLabel = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: "14px",
+  lineHeight: "19px",
+  color: "#7E8299",
+  textTransform: "uppercase",
+}));
+
+export const VehicleCollapse = ({
+  data,
+  city,
+  page,
+  total,
+  type,
+  setType,
+  search,
+  setSearch,
+  pageData,
+  headCells,
+  setHeadCells,
+}) => {
+  const dispatch = useDispatch();
+  const [openDialog, setOpenDialog] = React.useState(false);
+  const [pageEvents, setPageEvents] = React.useState(false);
+
+  const handlePagination = (e, value) => {
+    console.log("value", value);
+    dispatch(onFetchContainerStart(city, value, 10, type));
+  };
+
+  const filteredData = data
+  const handleClickContainer = (data) => {
+    setOpenDialog(data);
+  };
+
+  const handleChangeType = (newType) => {
+    console.log("newType", newType);
+    dispatch(
+      setAllFilter({
+        searchType: newType,
+
+        containerPageData: true,
+      })
+    );
+
+    dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType));
+  };
+
+
 
   const handleSelect = () => {
     setHeadCells(
@@ -680,40 +695,46 @@ export const VehicleCollapse = ({
                               "-"}
                           </TableCell>
                           :
-                          head?.id === 'Fulless' ?
+                          head?.id === 'CUSTOMER_NAME' ?
                             <TableCell>
-                              {Math.round(data?.ACTUAL_VOLUME) ?? "-"}%
+                              {data?.CUSTOMER_NAME ??
+                                "-"}
                             </TableCell>
                             :
-                            head?.id === 'address' ?
-                              <TableCell>{data?.CONTAINER_ADDRESS ?? "-"}</TableCell>
+                            head?.id === 'Fulless' ?
+                              <TableCell>
+                                {Math.round(data?.ACTUAL_VOLUME) ?? "-"}%
+                              </TableCell>
                               :
-                              head?.id === 'container_type' ?
-                                <TableCell>{data?.CONTAINER_TYPE ?? "-"}</TableCell>
+                              head?.id === 'address' ?
+                                <TableCell>{data?.CONTAINER_ADDRESS ?? "-"}</TableCell>
                                 :
-                                head?.id === 'container_id' ?
-                                  <TableCell key={data?.container_id}>
-                                    <Box display={"flex"} alignItems={"center"} gap={"10px"}>
-                                      <img
-                                        src={
-                                          data?.is_online ? onlineContainer : offlineContainer
-                                        }
-                                        alt="logo-img"
-                                      />
-                                      <Typography fontSize={"small"}>
-                                        {data[head?.id] ?? ""}
-                                      </Typography>
-                                    </Box>
-                                  </TableCell>
+                                head?.id === 'container_type' ?
+                                  <TableCell>{data?.CONTAINER_TYPE ?? "-"}</TableCell>
                                   :
-                                  <TableCell >
-                                    <Box display={"flex"} alignItems={"center"} gap={"10px"}>
-                                      {console.log("data", data, data[head?.id], data)}
-                                      <Typography fontSize={"small"}>
-                                        {data[head?.id] ?? "-"}
-                                      </Typography>
-                                    </Box>
-                                  </TableCell>
+                                  head?.id === 'container_id' ?
+                                    <TableCell key={data?.container_id}>
+                                      <Box display={"flex"} alignItems={"center"} gap={"10px"}>
+                                        <img
+                                          src={
+                                            data?.is_online ? onlineContainer : offlineContainer
+                                          }
+                                          alt="logo-img"
+                                        />
+                                        <Typography fontSize={"small"}>
+                                          {data[head?.id] ?? ""}
+                                        </Typography>
+                                      </Box>
+                                    </TableCell>
+                                    :
+                                    <TableCell >
+                                      <Box display={"flex"} alignItems={"center"} gap={"10px"}>
+                                        {console.log("data", data, data[head?.id], data)}
+                                        <Typography fontSize={"small"}>
+                                          {data[head?.id] ?? "-"}
+                                        </Typography>
+                                      </Box>
+                                    </TableCell>
                     ))}
 
                 </TableRow>
