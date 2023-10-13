@@ -877,7 +877,7 @@ export const PerformanceGraph = () => {
                                     setWorkplanAllFilter({
                                       selectedDriverGraph:
                                         selectedDriverGraph.filter(
-                                          (el) => el?.id !== driver?.id
+                                          (el) => el !== driver?.id
                                         ),
                                     })
                                   );
@@ -930,7 +930,7 @@ export const PerformanceGraph = () => {
                                       setWorkplanAllFilter({
                                         selectedCustomerGraph:
                                           selectedCustomerGraph.filter(
-                                            (el) => el?.id !== driver?.id
+                                            (el) => el !== driver?.id
                                           ),
                                       })
                                     );
