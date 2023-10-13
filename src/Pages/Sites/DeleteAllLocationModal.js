@@ -12,11 +12,11 @@ export default function DeleteAllLocationModel(props) {
     >
       <Modal.Header closeButton>
         {" "}
-        <Modal.Title>{translate("Delete_Location")}</Modal.Title>
+        <Modal.Title>{translate("Delete_Site")}</Modal.Title>
       </Modal.Header>
       <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         {" "}
-        {translate("Are_you_sure_you_want_to_delete_all_selected_Location?")}
+        {translate("Are_you_sure_you_want_to_delete_all_selected_Site?")}
       </Modal.Body>
       <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Button

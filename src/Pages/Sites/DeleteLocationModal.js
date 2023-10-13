@@ -12,7 +12,7 @@ function DeleteLocationModel(props) {
 
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Delete_Location")}</Modal.Title>{" "}
+        <Modal.Title>{translate("Delete_Site")}</Modal.Title>{" "}
       </Modal.Header>
       <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <h6>{translate("Are_you_sure_you_want_to_delete_this_Site?")}</h6>{" "}
