@@ -192,28 +192,36 @@ export const PerformanceGraph = () => {
     Object.keys(vehicleData) && !!Object.keys(vehicleData).length && Object.keys(vehicleData).filter(label => !label.includes('total')).map(key => {
       let name = ''
       let color = '#657798'
+      let data = null
       if (key.includes("unplanned_count")) {
         name = 'Unplanned Collected'
         color = '#DDB77F'
+        data = { name: name, value: vehicleData?.total_count === 0 ? 0 : Math.ceil((vehicleData[key] / vehicleData?.total_count) * 100), fill: color };
+        formattedVehicleData.push(data)
 
       } else if (key.includes('collected_planned_count')) {
         name = 'Planned Collected'
         color = '#657798'
+        data = { name: name, value: vehicleData?.total_count === 0 ? 0 : Math.ceil((vehicleData[key] / vehicleData?.total_count) * 100), fill: color };
+        formattedVehicleData.push(data)
       }
 
       else if (key.includes("skipped_planned_count")) {
         name = 'Skipped'
         color = '#6395F9'
+        data = { name: name, value: vehicleData?.total_count === 0 ? 0 : Math.ceil((vehicleData[key] / vehicleData?.total_count) * 100), fill: color };
+        formattedVehicleData.push(data)
 
       } else if (key.includes("missed_planned_count")) {
         name = 'Missed'
         color = '#62DAAB'
+        data = { name: name, value: vehicleData?.total_count === 0 ? 0 : Math.ceil((vehicleData[key] / vehicleData?.total_count) * 100), fill: color };
+        formattedVehicleData.push(data)
 
       }
       console.log("keyyyy", key)
-      let data = { name: name, value: vehicleData?.total_count === 0 ? 0 : Math.ceil((vehicleData[key] / vehicleData?.total_count) * 100), fill: color };
-      formattedVehicleData.push(data)
-      return data
+
+      return key
     })
 
   console.log("convertedArray", convertedArray, vehicleData, formattedVehicleData);
