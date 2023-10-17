@@ -135,6 +135,7 @@ const initialState = {
   ],
   capacityData: [],
   sizeData: [],
+  zonePloygons: [],
 
   selectedMeasures: [
     // 'Home_Waste_Bin_Position',
