@@ -941,6 +941,58 @@ export const onFetchContainerStart =
           } catch (error) {
             console.log(error)
           }
+          try {
+            const { data: containerLiftResponse } = await axios1.post(
+              `/api/container/list_all_containers`,
+              {
+                type_ahead_string: searchContainer ? searchContainer : undefined,
+                city_list:
+                  searchMode === "city"
+                    ? searchValue === null
+                      ? "all"
+                      : "'" + searchValue + "'"
+                    : undefined ?? undefined,
+                site:
+                  searchMode === "site"
+                    ? searchValue === null
+                      ? undefined
+                      : "'" + searchValue + "'"
+                    : undefined ?? undefined,
+                region:
+                  searchMode === "region"
+                    ? searchValue === null
+                      ? undefined
+                      : "'" + searchValue + "'"
+                    : undefined ?? undefined,
+                container_offline:
+                  searchType && searchType.toLowerCase() === "offline"
+                    ? "1"
+                    : undefined,
+                container_online:
+                  searchType && searchType.toLowerCase() === "online"
+                    ? "1"
+                    : undefined,
+                container_collected: "1",
+                page: 1,
+                offset: 999999,
+                containers_ids: finalContainerIds
+                  ? "'" + finalContainerIds + "'"
+                  : undefined,
+                occurence_from: dateFrom,
+                occurence_to: dateTo,
+                is_customer_admin: authState?.AuthData?.is_customer_admin,
+                is_customer_user_administrator:
+                  authState?.AuthData?.is_customer_administrator_user,
+                is_customer: authState?.AuthData?.is_customer,
+                user_id: authState?.AuthData?.user_id ?? undefined,
+              }
+            );
+            dispatch(setAllFilter({
+              containerLifts: containerLiftResponse?.data ?? []
+            }))
+          } catch (error) {
+            console.log(error)
+          }
 
 
           const { data } = await axios1.post(
