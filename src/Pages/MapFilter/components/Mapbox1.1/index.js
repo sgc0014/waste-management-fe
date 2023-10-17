@@ -732,6 +732,7 @@ export default function Index() {
   const [vechilesList, setVechilesList] = React.useState([]);
   const [truckWeightlist, setTruckWeightList] = React.useState([]);
   const [containersList, setContainersList] = React.useState([]);
+  const [containersLiftsList, setContainersLiftsList] = React.useState([]);
   const [containersMarkerList, setContainersMarkerList] = React.useState([]);
   const [newVechiles, setNewVechiles] = React.useState([]);
   const [gpsIds, setGpsIds] = React.useState([]);
@@ -767,6 +768,7 @@ export default function Index() {
     selectedDate: { dateFrom },
     cityData,
     container: { containerlist, containerMarker },
+    containerLifts,
     searchMode: dataSearchMode,
     searchValue,
     containersData,
@@ -1050,6 +1052,27 @@ export default function Index() {
   }, [searchPolygon]);
 
   console.log("coordArr", polygons, polygonObj);
+
+  React.useEffect(() => {
+    if (containerLifts) {
+      setContainersLiftsList(
+        containerLifts?.map((el) => {
+          return {
+            ...el,
+            name: el?.CONTAINER_ID,
+            show: true,
+            latitude: el?.LATITUDE,
+            longitude: el?.LONGITUDE
+          };
+        })
+      );
+    } else {
+      setContainersLiftsList([])
+
+    }
+
+  }, [containerLifts])
+
   React.useEffect(() => {
     if (containerlist) {
       setContainersList(
@@ -1742,7 +1765,6 @@ export default function Index() {
       setContainerAllDetails(cont)
     }
   }
-  console.log('setContainerAllDetails', containerAllDetails)
 
   const handleClickTruckWeight = (id) => {
     setSelectedTruckWeight(id);
@@ -1833,6 +1855,8 @@ export default function Index() {
       <Header
         activeMapTab={activeMapTab}
         setActiveMapTab={setActiveMapTab}
+        setContainersLiftsList={setContainersLiftsList}
+        containersLiftsList={containersLiftsList}
         selectedCity={selectedCity}
         selectedDate={selectedDate}
         selectedMeasures={selectedMeasures}
@@ -1863,6 +1887,7 @@ export default function Index() {
         handleResetSearchMode={handleResetSearchMainMode}
         containersList={containersList}
         setContainersList={setContainersList}
+        containersMarkerList={containersMarkerList}
         setContainersMarkerList={setContainersMarkerList}
         setTruckWeightList={setTruckWeightList}
         truckWeightList={truckWeightlist}

@@ -269,8 +269,8 @@ export const ViewContainerDialog = (props) => {
                             <Checkbox
                               color="primary"
                               size="small"
-                              name="sensor_GPS"
-                              checked={data.sensor_GPS}
+                              name="sensor_gps"
+                              checked={data.sensor_gps}
                               readonly=""
 
                               onChange={(e) => {

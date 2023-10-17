@@ -91,6 +91,7 @@ function AddLocation(props) {
       type: locationType,
       customer: customerIds,
       link_city: cities,
+      link_zone: zones,
       entrance_point: 1,
       exit_point: 1
 
@@ -127,6 +128,7 @@ function AddLocation(props) {
         locationType,
         customerIds,
         cities: cities.map(el => el?.id),
+        zones: zones.map(el => el?.id),
         entrance_point: 1,
         exit_point: 1
 
@@ -228,7 +230,7 @@ function AddLocation(props) {
                 onRemove={(data) => handleAssignCities(data)}
               />
             </Col>
-            {/* <Col lg={12} className="my-3">
+            <Col lg={12} className="my-3">
               <Form.Label>{translate("Link Zone")}</Form.Label>
               <CustomMultiSelect
                 singleSelect
@@ -238,7 +240,7 @@ function AddLocation(props) {
                 onSelect={(data) => handleAssignZones(data)}
                 onRemove={(data) => handleAssignZones(data)}
               />
-            </Col> */}
+            </Col>
 
 
             <Col lg={12}>

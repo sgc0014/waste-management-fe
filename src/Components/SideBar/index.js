@@ -498,7 +498,11 @@ const SideBar = () => {
                           </OverlayTrigger> */}
                           {CheckIsItAccessible("view", "workplan") ? (
                             <OverlayTrigger
-                              placement="right"
+                              placement={
+                                localStorage.getItem("language") === "he"
+                                  ? "left"
+                                  : "right"
+                              }
                               delay={{ show: 250, hide: 400 }}
                               overlay={WorkplanTooltip}
                             >
@@ -523,7 +527,11 @@ const SideBar = () => {
                           )
                             : ""}
                           <OverlayTrigger
-                            placement="right"
+                            placement={
+                              localStorage.getItem("language") === "he"
+                                ? "left"
+                                : "right"
+                            }
                             delay={{ show: 250, hide: 400 }}
                             overlay={InteractiveMapTooltip}
                           >
