@@ -100,6 +100,7 @@ const initialState = {
     containerlist: [],
     total: 0,
   },
+  containerLifts: [],
   searchContainer: '',
   containerHeadCells: [
     {

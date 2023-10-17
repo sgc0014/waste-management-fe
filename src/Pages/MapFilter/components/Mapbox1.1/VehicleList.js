@@ -74,7 +74,9 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   containersList,
   setContainersList,
   setContainersMarkerList,
-  setZoom
+  setZoom,
+  setContainersLiftsList,
+  containersLiftsList,
 }) {
   console.log("newVechiles", newVechiles)
   const { selectedVechile, vechiles, plate_event, searchValue, searchType } = useSelector((state) => state.mapReducer);
@@ -116,21 +118,40 @@ export default function VehicleList({ newVechiles, setNewVechiles,
     setVechilesList(updatedList)
   }
   const handleShowAllContainer = (showAll) => {
-    const updatedList = containersList.map(vechile => {
+    const updatedList = containersLiftsList.map(vechile => {
       return { ...vechile, show: true }
     })
-    setContainersList(updatedList)
-    setContainersMarkerList(updatedList)
+    const updatedList1 = containersList.map(vechile => {
+      if (containersLiftsList.find(el => el?.CONTAINER_ID === vechile?.CONTAINER_ID)) {
+        return { ...vechile, show: true }
+
+      }
+      return { ...vechile }
+
+    })
+    setContainersList(updatedList1)
+    setContainersMarkerList(updatedList1)
+    setContainersLiftsList(updatedList)
 
 
   }
 
   const handleHideAllContainer = (e) => {
-    const updatedList = containersList.map(vechile => {
+    const updatedList = containersLiftsList.map(vechile => {
       return { ...vechile, show: false }
     })
-    setContainersList(updatedList)
-    setContainersMarkerList(updatedList)
+    const updatedList1 = containersList.map(vechile => {
+      if (containersLiftsList.find(el => el?.CONTAINER_ID === vechile?.CONTAINER_ID)) {
+        return { ...vechile, show: false }
+
+      }
+      return { ...vechile }
+
+    })
+    setContainersList(updatedList1)
+    setContainersMarkerList(updatedList1)
+    setContainersLiftsList(updatedList)
+
 
 
   }
@@ -145,7 +166,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
       })
       setVechilesList(updatedList)
     } else {
-      const updatedList = containersList.map(vechile => {
+      const updatedList = containersLiftsList.map(vechile => {
         if (vechile?.name === name) {
 
           return { ...vechile, show: !vechile.show }
@@ -153,8 +174,19 @@ export default function VehicleList({ newVechiles, setNewVechiles,
         return vechile
 
       })
-      setContainersList(updatedList)
-      setContainersMarkerList(updatedList)
+      const updatedList1 = containersList.map(vechile => {
+        if (containersLiftsList.find(el => el?.CONTAINER_ID === vechile?.CONTAINER_ID)) {
+          return { ...vechile, show: !vechile.show }
+
+
+        }
+        return { ...vechile }
+
+      })
+      setContainersList(updatedList1)
+      setContainersMarkerList(updatedList1)
+      setContainersLiftsList(updatedList)
+
     }
   }
 
@@ -233,7 +265,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
       <VehicleCollapse noFilter={true} listType={'lift'} handleChangeType={handleChangeVehicleType} name={'Vehicle Lift'} data={vechilesList} onShowAll={handleShowAll} onHideAll={handleHideAll} expandedValue={'panel2'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHide} selectedVechile={selectedVechile} Icon={<LocationOn />} />
 
-      <VehicleCollapse filterType={searchType} listType={'container'} handleChangeType={handleChangeContainerType} name={'Containers Lift'} data={containersList} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
+      <VehicleCollapse filterType={searchType} listType={'container'} handleChangeType={handleChangeContainerType} name={'Containers Lift'} data={containersLiftsList} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
         (show, name) => handleShowHide(show, name, 'container')}
 
         selectedVechile={selectedVechile} Icon={

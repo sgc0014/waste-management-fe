@@ -102,7 +102,28 @@ function SummaryCityReport({
       sortKey: 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE'
     },
 
+    {
+      id: 'TOTAL_CONTAINERS',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('TOTAL_CONTAINERS'),
+      visible: true,
+      sortKey: 'TOTAL_CONTAINERS'
 
+
+    },
+    {
+      id: 'TOTAL_PLANNED_COLLECTED',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('TOTAL_PLANNED_COLLECTED'),
+      visible: true,
+      sortKey: 'TOTAL_PLANNED_COLLECTED'
+
+
+    },
 
     {
       id: 'TOTAL_OVERALL_COLLECTED',
