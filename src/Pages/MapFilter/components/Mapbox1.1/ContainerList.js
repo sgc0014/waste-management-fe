@@ -164,6 +164,9 @@ export const VehicleCollapse = ({
 
   const filteredData = data
   const handleClickContainer = (data) => {
+    dispatch(setAllFilter({
+      graphData: []
+    }))
     setOpenDialog(data);
   };
 
