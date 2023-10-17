@@ -78,6 +78,8 @@ function Header({
   setZoom,
   setContainersLiftsList,
   containersLiftsList,
+  containersMarkerList,
+
 }) {
   const dispatch = useDispatch();
   const { containers, searchValue, searchMode, loading } = useSelector(
@@ -134,6 +136,8 @@ function Header({
               setZoom={setZoom}
               setContainersLiftsList={setContainersLiftsList}
               containersLiftsList={containersLiftsList}
+              containersMarkerList={containersMarkerList}
+
             />
             <ContainerFilter
               newVechiles={newVechiles}
@@ -291,6 +295,7 @@ export const MapFilter = ({
   setZoom,
   setContainersLiftsList,
   containersLiftsList,
+  containersMarkerList
 }) => {
   const dispatch = useDispatch();
   const { selectedCity, cityData, vechiles, zonesData, locationsData } =
@@ -723,6 +728,8 @@ export const MapFilter = ({
                     setContainersLiftsList={setContainersLiftsList}
                     containersLiftsList={containersLiftsList}
                     setZoom={setZoom}
+                    containersMarkerList={containersMarkerList}
+
                   />
                 </TabPanel>
                 <TabPanel value={value} index={1}>

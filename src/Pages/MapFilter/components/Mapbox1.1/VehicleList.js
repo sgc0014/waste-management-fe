@@ -77,6 +77,8 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   setZoom,
   setContainersLiftsList,
   containersLiftsList,
+  containersMarkerList
+
 }) {
   console.log("newVechiles", newVechiles)
   const { selectedVechile, vechiles, plate_event, searchValue, searchType } = useSelector((state) => state.mapReducer);
@@ -121,7 +123,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
     const updatedList = containersLiftsList.map(vechile => {
       return { ...vechile, show: true }
     })
-    const updatedList1 = containersList.map(vechile => {
+    const updatedList1 = containersMarkerList.map(vechile => {
       if (containersLiftsList.find(el => el?.CONTAINER_ID === vechile?.CONTAINER_ID)) {
         return { ...vechile, show: true }
 
@@ -140,7 +142,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
     const updatedList = containersLiftsList.map(vechile => {
       return { ...vechile, show: false }
     })
-    const updatedList1 = containersList.map(vechile => {
+    const updatedList1 = containersMarkerList.map(vechile => {
       if (containersLiftsList.find(el => el?.CONTAINER_ID === vechile?.CONTAINER_ID)) {
         return { ...vechile, show: false }
 
@@ -174,8 +176,8 @@ export default function VehicleList({ newVechiles, setNewVechiles,
         return vechile
 
       })
-      const updatedList1 = containersList.map(vechile => {
-        if (containersLiftsList.find(el => el?.CONTAINER_ID === vechile?.CONTAINER_ID)) {
+      const updatedList1 = containersMarkerList.map(vechile => {
+        if (containersLiftsList.find(el => el?.CONTAINER_ID === vechile?.CONTAINER_ID) && vechile?.name === name) {
           return { ...vechile, show: !vechile.show }
 
 

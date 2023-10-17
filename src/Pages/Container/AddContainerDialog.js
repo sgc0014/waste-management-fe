@@ -25,7 +25,7 @@ import { allSiteByCustomer, getSiteLinked } from "@/Redux/Action/siteAction";
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
   const [form, setForm] = useState({
-    sensor_GPS: true,
+    sensor_gps: true,
     container_name: "",
     container_id: "",
     sensor_id: "",
@@ -584,10 +584,10 @@ export const AddContainerDialog = (props) => {
                             <Checkbox
                               color="primary"
                               size="small"
-                              name="sensor_GPS"
-                              checked={form.sensor_GPS}
+                              name="sensor_gps"
+                              checked={form.sensor_gps}
                               onChange={(e) => {
-                                onHandleChange('sensor_GPS', !form.sensor_GPS);
+                                onHandleChange('sensor_gps', !form.sensor_gps);
 
                               }}
                               inputProps={{ 'aria-label': 'controlled' }}

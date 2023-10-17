@@ -1765,7 +1765,6 @@ export default function Index() {
       setContainerAllDetails(cont)
     }
   }
-  console.log('setContainerAllDetails', containerAllDetails)
 
   const handleClickTruckWeight = (id) => {
     setSelectedTruckWeight(id);
@@ -1888,6 +1887,7 @@ export default function Index() {
         handleResetSearchMode={handleResetSearchMainMode}
         containersList={containersList}
         setContainersList={setContainersList}
+        containersMarkerList={containersMarkerList}
         setContainersMarkerList={setContainersMarkerList}
         setTruckWeightList={setTruckWeightList}
         truckWeightList={truckWeightlist}

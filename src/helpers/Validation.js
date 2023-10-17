@@ -246,7 +246,7 @@ export const validateContainerDetails = (containerProps) => {
     // waste_fraction,
     address,
     cities, zones, region, site, locations,
-    sensor_GPS
+    sensor_gps
     // collection_day,
   } = containerProps;
 
@@ -305,7 +305,7 @@ export const validateContainerDetails = (containerProps) => {
   //   toast.error("Please select any one from city or zone");
   //   return false;
   // }
-  if (!sensor_GPS) {
+  if (!sensor_gps) {
     if (!latitude) {
       toast.error("Please enter Latitude");
       return false;
