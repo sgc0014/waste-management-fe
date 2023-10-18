@@ -179,6 +179,8 @@ function AddLocation(props) {
       cities,
       zones,
       region,
+      entrance_point,
+      exit_point
     });
 
     if (isValidLocationDetails) {
