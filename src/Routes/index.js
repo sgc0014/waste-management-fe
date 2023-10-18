@@ -90,6 +90,7 @@ const Profile = React.lazy(() => import('../Pages/Users/profile'));
 const UserDetails = React.lazy(() => import('../Pages/Users/userdetails'));
 const VehicleGroups = React.lazy(() => import('../Pages/VehicleGroups'));
 const Vehicles = React.lazy(() => import('../Pages/Vehicles'));
+const VehiclesTypes = React.lazy(() => import('../Pages/VehicleTypes'));
 const Workplan = React.lazy(() => import('../Pages/Workplan'));
 const ZoneGroups = React.lazy(() => import('../Pages/ZoneGroups'));
 const ZoneTypes = React.lazy(() => import('../Pages/ZoneTypes'));
@@ -180,6 +181,7 @@ export default function RoutesWrapper() {
           <Route path="/customers" element={<Customers />} />
           <Route path="/customertypes" element={<Customertypes />} />
           <Route path="/vehicles" element={<Vehicles />} />
+          <Route path="/vehiclesTypes" element={<VehiclesTypes />} />
           <Route path="/vehicleGroups" element={<VehicleGroups />} />
           <Route path="/contracts" element={<Contracts />} />
           <Route path="/bins" element={<Bins />} />

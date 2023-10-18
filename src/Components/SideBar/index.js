@@ -1417,6 +1417,21 @@ const SideBar = () => {
                                           ) : (
                                             ""
                                           )}
+                                          <Nav.Link
+                                            onClick={() =>
+                                              navigate("/vehiclesTypes")
+                                            }
+                                            className={
+                                              path === "/vehiclesTypes"
+                                                ? "active"
+                                                : ""
+                                            }
+                                          >
+                                            <li
+                                            >
+                                              {translate("Vehicles Types")}{" "}
+                                            </li>
+                                          </Nav.Link>
                                           {CheckIsItAccessible(
                                             "view",
                                             "vehiclegroup"
