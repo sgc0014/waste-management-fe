@@ -132,7 +132,7 @@ function AddLocation(props) {
   };
 
   const generateSiteDetailsJson = (locationDetailsProps = {}) => {
-    const { name, description, locationType, customerIds, cities, zones } = locationDetailsProps;
+    const { name, description, locationType, customerIds, cities, zones, entrance_point, exit_point } = locationDetailsProps;
 
     return {
       name: name,
