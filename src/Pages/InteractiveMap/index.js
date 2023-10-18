@@ -35,18 +35,17 @@ function Dashboard() {
     dispatch(getAllRegionWithLimitedData());
     dispatch(getAllCitiesWithLimitedData());
     dispatch(getAllZonesWithLimitedData());
-    dispatch(getAllZonesWithLimitedData());
     getContainerTypeLimited()
-        .then((response) => {
-          dispatch({
-            type: ALL_CONTAINER_TYPE,
-            payload: response?.data,
-          });
-        })
-        .catch((error) => {
+      .then((response) => {
+        dispatch({
+          type: ALL_CONTAINER_TYPE,
+          payload: response?.data,
         });
+      })
+      .catch((error) => {
+      });
   }, [])
-  
+
 
 
   return (

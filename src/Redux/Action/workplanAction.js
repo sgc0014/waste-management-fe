@@ -1165,7 +1165,6 @@ export const onSelectCurrentWorkplan =
   (workplan, edit = false) =>
     async (dispatch, getState) => {
       const { searchWorkplanList, ruleList } = getState().workplanReducer
-
       try {
         const { data: latestWorkplanDetail } = await axios3.get(`/workplan/work_plan/${workplan?.id}`)
 
@@ -1420,6 +1419,7 @@ export const onSelectCurrentWorkplan =
           })
         );
       }
+      dispatch(fetchWorkplanActualRoute())
 
 
     };

@@ -69,6 +69,7 @@ const initialState = {
   loading: false,
   mapLoading: false,
   vssLoading: false,
+  graphData: [],
   group_by: { name: "Vehicle", value: "plate" },
   selectedRange: {
     name: "Last Year",
@@ -316,6 +317,7 @@ const initialState = {
   truckWeightPageData: false,
   truckWeightLoading: false,
   searchPolygon: null,
+  zonePolygons: null,
   selectedTruckWeight: null,
   selectedTruckWeightDetail: null,
 };
@@ -541,6 +543,7 @@ const mapReducer = (state = initialState, action) => {
       return {
         ...state,
         error: action.payload,
+        graphData: []
       };
     case GET_DATA_FROM_CLICKED_CONTAINER:
       return {

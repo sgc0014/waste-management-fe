@@ -70,10 +70,11 @@ function SimpleDialog(props) {
       dispatch(getGraphDetails(id, period));
     }
 
-  }, [containerData?.container_id, period]);
+  }, [containerData, period]);
 
   useEffect(() => {
     getContainerDetails(containerData)
+    setPeriod("week")
   }, [containerData])
 
   const getContainerDetails = async (cont) => {
