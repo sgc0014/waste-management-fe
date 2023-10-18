@@ -127,7 +127,7 @@ export const validateLocationDetails = (locationDetailsProps = {}) => {
   return true;
 };
 export const validateSiteDetails = (locationDetailsProps = {}) => {
-  const { name, locationType, cities, zones, region } = locationDetailsProps;
+  const { name, locationType, cities, zones, region, entrance_point, exit_point } = locationDetailsProps;
 
   if (name === "") {
     toast.error("Please enter name");
@@ -137,8 +137,14 @@ export const validateSiteDetails = (locationDetailsProps = {}) => {
     toast.error("Please select site type");
     return false;
   }
+
   if (cities.length === 0 && zones.length === 0 && region.length === 0) {
     toast.error("Please select atleast one city or zone or region");
+    return false;
+  }
+
+  if (entrance_point.length === 0 || exit_point.length === 0) {
+    toast.error("Please select entrance and exit point.");
     return false;
   }
 

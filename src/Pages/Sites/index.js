@@ -29,6 +29,7 @@ import {
   deleteLocationByModelId,
   deleteSelectedLocations,
   getAllCreatedByLocation,
+  getAllLocationWithLimitedData,
   getLocationDetail,
   getLocationGroupsList,
   getLocationTypesList,
@@ -556,6 +557,7 @@ function Location() {
     dispatch(getAllCitiesWithLimitedData());
     dispatch(getAllZonesWithLimitedData());
     dispatch(getAllRegionWithLimitedData());
+    dispatch(getAllLocationWithLimitedData())
   }, []);
 
   useEffect(() => {
