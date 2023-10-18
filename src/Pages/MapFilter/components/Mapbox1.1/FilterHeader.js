@@ -104,9 +104,9 @@ function FilterHeader({ handleFilter,
         >
           <MenuItem value={'country'}> <Typography fontSize={'small'}>{translate('Country')}</Typography></MenuItem>
           <MenuItem value={'city'}> <Typography fontSize={'small'}>{translate('City')}</Typography></MenuItem>
-          <MenuItem value={'site'}> <Typography fontSize={'small'}>{translate('Site')}</Typography></MenuItem>
-          <MenuItem value={'region'}> <Typography fontSize={'small'}>{translate('Region')}</Typography></MenuItem>
           <MenuItem value={'zone'}> <Typography fontSize={'small'}>{translate('Zone')}</Typography></MenuItem>
+          <MenuItem value={'region'}> <Typography fontSize={'small'}>{translate('Region')}</Typography></MenuItem>
+          <MenuItem value={'site'}> <Typography fontSize={'small'}>{translate('Site')}</Typography></MenuItem>
           {/* <MenuItem value={'location'}> <Typography fontSize={'small'}>{translate('Location')}</Typography></MenuItem> */}
         </Select>
 
