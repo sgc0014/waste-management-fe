@@ -422,7 +422,6 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
           cid: authState?.AuthData?.user_id ?? undefined,
           city: filterState?.searchMode === 'city' || filterState?.searchMode === 'country' ? cityQuery : undefined,
           site: filterState?.searchMode === 'site' ? "'" + filterState.searchValue + "'" : undefined,
-          zone: filterState?.searchMode === 'zone' ? "'" + filterState.searchValue + "'" : undefined,
           region: filterState?.searchMode === 'region' ? "'" + filterState.searchValue + "'" : undefined,
           lat: !cityQuery ? address?.lat : undefined,
           lng: !cityQuery ? address?.lng : undefined,
@@ -481,7 +480,6 @@ export const filterDestinationStart =
     const authState = getState().authReducer;
     const { allSite } = getState().siteReducer;
     const { allRegion } = getState().regionReducer;
-    const { Zones } = getState().zoneReducer;
 
     const id =
       filterState.searchMode === "country"
@@ -491,7 +489,7 @@ export const filterDestinationStart =
             (el) => el?.name === filterState?.searchValue
           )?.id
           : filterState.searchMode === "zone"
-            ? Zones && Zones.find(
+            ? filterState?.zonesData.find(
               (el) => el?.name === filterState?.searchValue
             )?.id
             : filterState.searchMode === "site"
@@ -638,11 +636,9 @@ export const onFetchWorkplanStart =
           containers,
           selectedDate: { dateFrom, dateTo },
           cityData,
-          zonesData
         } = getState().mapReducer;
         const { allSite } = getState().siteReducer;
         const { allRegion } = getState().regionReducer;
-        const { Zones } = getState().zoneReducer;
 
         const authState = getState().authReducer;
         dispatch(fetchWorkplanListStart());
@@ -661,16 +657,10 @@ export const onFetchWorkplanStart =
         //     },
         //   }
         // );
+
         const finalCity =
           cityData && cityData.length && city
             ? cityData
-              ?.filter((elem) => elem?.name === city)
-              .map((el) => el?.id)
-              .join(",")
-            : undefined;
-        const finalZone =
-          Zones && Zones.length && city
-            ? Zones
               ?.filter((elem) => elem?.name === city)
               .map((el) => el?.id)
               .join(",")
@@ -689,15 +679,12 @@ export const onFetchWorkplanStart =
               .map((el) => el?.id)
               .join(",")
             : undefined;
-        console.log('city', city, 'zonesData', zonesData, 'finalZone', finalZone)
-
         const { data } = await axios3.get(`/workplan/interactive_map`, {
           params: {
             page_size: 10 ?? 0,
             cities: finalCity && !!finalCity.length ? finalCity : undefined,
             sites: finalSite && !!finalSite.length ? finalSite : undefined,
             regions: finalRegion && !!finalRegion.length ? finalRegion : undefined,
-            zones: finalZone && !!finalZone.length ? finalZone : undefined,
             page: page - 1 ?? 0,
             occurence_from: dateFrom,
             occurence_to: dateTo,
@@ -922,12 +909,6 @@ export const onFetchContainerStart =
                       ? undefined
                       : "'" + searchValue + "'"
                     : undefined ?? undefined,
-                zone:
-                  searchMode === "zone"
-                    ? searchValue === null
-                      ? undefined
-                      : "'" + searchValue + "'"
-                    : undefined ?? undefined,
                 container_offline:
                   searchType && searchType.toLowerCase() === "offline"
                     ? "1"
@@ -979,12 +960,6 @@ export const onFetchContainerStart =
                     : undefined ?? undefined,
                 region:
                   searchMode === "region"
-                    ? searchValue === null
-                      ? undefined
-                      : "'" + searchValue + "'"
-                    : undefined ?? undefined,
-                zone:
-                  searchMode === "zone"
                     ? searchValue === null
                       ? undefined
                       : "'" + searchValue + "'"

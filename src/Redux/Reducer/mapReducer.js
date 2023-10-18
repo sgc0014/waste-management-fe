@@ -317,7 +317,6 @@ const initialState = {
   truckWeightPageData: false,
   truckWeightLoading: false,
   searchPolygon: null,
-  zonePolygons: null,
   selectedTruckWeight: null,
   selectedTruckWeightDetail: null,
 };
