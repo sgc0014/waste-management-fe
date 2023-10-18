@@ -22,7 +22,7 @@ function FilterHeader({ handleFilter,
   setZoom,
 }) {
   const dispatch = useDispatch();
-  const { destinations, zones, locations, searchMode, searchValue, cityData, zonesData } =
+  const { destinations, zones, locations, searchMode, searchValue, cityData } =
     useSelector((state) => state.mapReducer);
   const [currentSearch, setCurrentSearch] = React.useState(null);
 
@@ -40,8 +40,7 @@ function FilterHeader({ handleFilter,
       //get searchValue id for django api
       console.log('searchValue==>', value)
       const cityPolygon = cityData?.find(el => el?.name === value)
-      const zonePolygons = zonesData?.find(el => el?.name === value)?.polygons?.polygon_latlng[0] ?? null
-      dispatch(setAllFilter({ searchValue: value, searchPolygon: cityPolygon ?? null, zonePolygons }))
+      dispatch(setAllFilter({ searchValue: value, searchPolygon: cityPolygon ?? null }))
 
     } else {
 
@@ -104,10 +103,10 @@ function FilterHeader({ handleFilter,
         >
           <MenuItem value={'country'}> <Typography fontSize={'small'}>{translate('Country')}</Typography></MenuItem>
           <MenuItem value={'city'}> <Typography fontSize={'small'}>{translate('City')}</Typography></MenuItem>
-          <MenuItem value={'zone'}> <Typography fontSize={'small'}>{translate('Zone')}</Typography></MenuItem>
-          <MenuItem value={'region'}> <Typography fontSize={'small'}>{translate('Region')}</Typography></MenuItem>
           <MenuItem value={'site'}> <Typography fontSize={'small'}>{translate('Site')}</Typography></MenuItem>
-          {/* <MenuItem value={'location'}> <Typography fontSize={'small'}>{translate('Location')}</Typography></MenuItem> */}
+          <MenuItem value={'region'}> <Typography fontSize={'small'}>{translate('Region')}</Typography></MenuItem>
+          {/* <MenuItem value={'zone'}> <Typography fontSize={'small'}>{translate('Zone')}</Typography></MenuItem>
+          <MenuItem value={'location'}> <Typography fontSize={'small'}>{translate('Location')}</Typography></MenuItem> */}
         </Select>
 
         <Autocomplete
