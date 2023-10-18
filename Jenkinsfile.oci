@@ -164,9 +164,9 @@ pipeline {
                           '''
                       }
                       retry(2) {
-                          timeout(time: 25, unit: 'MINUTES') {
+                          timeout(time: 2, unit: 'MINUTES') {
                             sh label: "Wait for sync to finish", script: '''
-                            argocd --plaintext app wait ${APP_PRE_QA} --health --timeout 30
+                            argocd --plaintext app wait ${APP_PRE_QA} --health
                             '''
                           }
                       }
