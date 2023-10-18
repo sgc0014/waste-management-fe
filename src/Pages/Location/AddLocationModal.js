@@ -22,7 +22,7 @@ import "../../Css/LocationTable.css";
 import { useDispatch, useSelector } from "react-redux";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import { validateLocationDetails } from "../../helpers/Validation.js";
-import { translate } from "../../helpers/common.js";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
 
 
 function AddLocationModel(props) {
@@ -34,6 +34,8 @@ function AddLocationModel(props) {
   const [locationName, setLocationName] = useState("");
   const [locationType, setLocationType] = useState("");
   const [description, setDescription] = useState("");
+  const [latitude, setLatitude] = useState("");
+  const [longitude, setLongitude] = useState("");
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
   const [coords, setCoords] = useState({});
@@ -101,6 +103,34 @@ function AddLocationModel(props) {
       resetForm()
     }
   }
+
+  const getAddressFromLatLng = (latitude, longitude) => {
+    var geocoder = new window.google.maps.Geocoder();
+    var latlng = new window.google.maps.LatLng(latitude, longitude);
+    geocoder.geocode({ latLng: latlng }, function (results, status) {
+      if (status === window.google.maps.GeocoderStatus.OK) {
+        if (results[0]) {
+          var formattedAddress = results[0].formatted_address;
+          setAddress(formattedAddress);
+          setAddress(address)
+        } else {
+          console.log("No results found");
+        }
+      } else {
+        console.log("Geocoder failed due to: " + status);
+      }
+    });
+  };
+  useEffect(() => {
+    if (latitude && longitude) {
+      getAddressFromLatLng(latitude, longitude);
+      setCoords({
+        lat: parseFloat(latitude),
+        lng: parseFloat(longitude),
+      });
+
+    }
+  }, [latitude, longitude]);
 
   return (
     <Modal
@@ -187,6 +217,55 @@ function AddLocationModel(props) {
                 </FloatingLabel>
               </Form.Group>
             </Col>
+            <Form.Label>
+              {translate("GeoLocation")} <span className="require-star">*</span>
+            </Form.Label>
+            <Col lg={6}>
+
+
+              <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                <input
+                  placeholder={translate("Container Lat")}
+                  name="latitude"
+                  type="name"
+                  id=""
+                  className="form-control"
+                  value={latitude}
+                  onChange={(e) => {
+                    setLatitude(e.target.value)
+                    if (
+                      e.target.value === "" &&
+                      longitude === ""
+                    ) {
+                    }
+                  }}
+                />
+              </div>
+            </Col>
+            <Col lg={6}>
+
+              <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                <input
+                  placeholder={translate("Container Lng")}
+                  name="longitude"
+                  type="name"
+                  id=""
+                  className="form-control"
+                  value={longitude}
+                  onChange={(e) => {
+                    setLongitude(e.target.value)
+
+                    if (
+                      e.target.value === "" &&
+                      longitude === ""
+                    ) {
+                      // setLocationBy("");
+                    }
+                  }}
+                />
+              </div>
+            </Col>
+
             <Col lg={12}>
               <div className="address-field">
                 <Form.Label>

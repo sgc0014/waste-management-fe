@@ -18,7 +18,7 @@ import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 import { CheckIsItAccessible } from "../../Helper";
 import { getLocationTypesListByCustomer } from "../../Redux/Action/locationAction";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
-import { translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
 import { allRegionByCustomer } from "@/Redux/Action/regionAction";
 import { allZoneByCustomer } from "@/Redux/Action/zoneAction";
 import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction";
@@ -52,6 +52,35 @@ function EditLocationModel(props) {
   const [region, setRegion] = useState([]);
   const [site, setSite] = useState([]);
 
+  const [latitude, setLatitude] = useState("");
+  const [longitude, setLongitude] = useState("");
+
+  const getAddressFromLatLng = (latitude, longitude) => {
+    var geocoder = new window.google.maps.Geocoder();
+    var latlng = new window.google.maps.LatLng(latitude, longitude);
+    geocoder.geocode({ latLng: latlng }, function (results, status) {
+      if (status === window.google.maps.GeocoderStatus.OK) {
+        if (results[0]) {
+          var formattedAddress = results[0].formatted_address;
+          setAddress(formattedAddress);
+        } else {
+          console.log("No results found");
+        }
+      } else {
+        console.log("Geocoder failed due to: " + status);
+      }
+    });
+  };
+  useEffect(() => {
+    if (latitude && longitude) {
+      getAddressFromLatLng(latitude, longitude);
+      setCoords({
+        lat: parseFloat(latitude),
+        lng: parseFloat(longitude),
+      });
+
+    }
+  }, [latitude, longitude]);
 
   useEffect(() => {
     if (customerIds?.length)
@@ -82,6 +111,8 @@ function EditLocationModel(props) {
       lat: locationDetails?.latitude,
       lng: locationDetails?.longitude,
     });
+    setLatitude(locationDetails?.latitude)
+    setLongitude(locationDetails?.longitude)
     setCustomerGroups(
       customer_ids?.map((customerId) => {
         let result = allCustomerNamesList?.find(
@@ -168,7 +199,8 @@ function EditLocationModel(props) {
       region,
       zones,
       city,
-
+      latitude,
+      longitude
     } = locationDetailsProps;
 
     if (locationName === "") {
@@ -179,7 +211,20 @@ function EditLocationModel(props) {
       toast.error("Please select location type");
       return false;
     }
+    if (!latitude) {
+      toast.error("Please enter Latitude");
+      return false;
+    }
+    if (!longitude) {
+      toast.error("Please enter Longitude");
+      return false;
+    }
     if (address === "") {
+      toast.error("Please enter address");
+      return false;
+    }
+
+    if (latitude === "") {
       toast.error("Please enter address");
       return false;
     }
@@ -200,7 +245,9 @@ function EditLocationModel(props) {
       site: site.map((el) => el?.id),
       region: region.map((el) => el?.id),
       zones: zones.map((el) => el?.id),
-      city: cities.map((el) => el?.id)
+      city: cities.map((el) => el?.id),
+      latitude,
+      longitude
     });
 
     if (isValidLocationDetails) {
@@ -373,6 +420,54 @@ function EditLocationModel(props) {
                   />
                 </FloatingLabel>
               </Form.Group>
+            </Col>
+            <Form.Label>
+              {translate("GeoLocation")} <span className="require-star">*</span>
+            </Form.Label>
+            <Col lg={6}>
+
+
+              <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                <input
+                  placeholder={translate("Container Lat")}
+                  name="latitude"
+                  type="name"
+                  id=""
+                  className="form-control"
+                  value={latitude}
+                  onChange={(e) => {
+                    setLatitude(e.target.value)
+                    if (
+                      e.target.value === "" &&
+                      longitude === ""
+                    ) {
+                    }
+                  }}
+                />
+              </div>
+            </Col>
+            <Col lg={6}>
+
+              <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                <input
+                  placeholder={translate("Container Lng")}
+                  name="longitude"
+                  type="name"
+                  id=""
+                  className="form-control"
+                  value={longitude}
+                  onChange={(e) => {
+                    setLongitude(e.target.value)
+
+                    if (
+                      e.target.value === "" &&
+                      longitude === ""
+                    ) {
+                      // setLocationBy("");
+                    }
+                  }}
+                />
+              </div>
             </Col>
             <Col lg={12}>
               <div className="add-location mb-4">
