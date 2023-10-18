@@ -2,6 +2,7 @@ import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect.
 import "@/Css/LocationTable.css";
 import { CheckIsItAccessible } from "@/Helper.js";
 import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction.js";
+import { getLocationByCustomer } from "@/Redux/Action/locationAction";
 import { allRegionByCustomer, getRegionList } from "@/Redux/Action/regionAction";
 import { getSiteTypesList, getSiteTypesListByCustomer, saveSite } from "@/Redux/Action/siteAction.js";
 import { SUCCESS_ADD_SITE } from "@/Redux/Action/types.js";
@@ -24,6 +25,7 @@ function AddLocation(props) {
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
+  const { Locations, allLocationByCustomer } = useSelector((state) => state.locationReducer);
   console.log('Cities, allCity', Cities, allCity, allRegion)
   console.log('Zones, allZone', Zones, allZone, allRegion, Region)
 
@@ -34,6 +36,8 @@ function AddLocation(props) {
   const [cities, setCities] = useState([]);
   const [zones, setZones] = useState([]);
   const [region, setRegion] = useState([]);
+  const [entrance_point, setEntrance_point] = useState([]);
+  const [exit_point, setExit_point] = useState([]);
 
   const resetForm = () => {
     setName("");
@@ -72,6 +76,7 @@ function AddLocation(props) {
       // dispatch(allRegionByCustomer(customerIds));
       dispatch(getAllCitiesByCustomer(customerIds));
       dispatch(allRegionByCustomer(customerIds));
+      dispatch(getLocationByCustomer(customerIds));
 
     }
   };
@@ -99,6 +104,18 @@ function AddLocation(props) {
     );
   };
 
+  const handleAssignEntrancePoint = (selectedZoneList = []) => {
+    setEntrance_point(selectedZoneList);
+
+
+  };
+
+  const handleAssignExitPoint = (selectedZoneList = []) => {
+    setExit_point(selectedZoneList);
+
+
+  };
+
   const generateSiteDetailsJson = (locationDetailsProps = {}) => {
     const { name, description, locationType, customerIds, cities, zones, region } = locationDetailsProps;
 
@@ -109,12 +126,12 @@ function AddLocation(props) {
       customer: customerIds,
       link_city: cities, link_zone: zones,
       link_region: region,
-      entrance_point: 1,
-      exit_point: 1
+      entrance_point: entrance_point[0]?.id ?? 1,
+      exit_point: exit_point[0]?.id
     }
   };
   function createLocation() {
-    const isValidLocationDetails = validateSiteDetails({ name, locationType, cities, zones, region });
+    const isValidLocationDetails = validateSiteDetails({ name, locationType, cities, zones, region, entrance_point, exit_point });
 
     if (isValidLocationDetails) {
       let customerIds = customerGroups.map((data) => data.id);
@@ -126,8 +143,8 @@ function AddLocation(props) {
         cities: cities.map(el => el?.id),
         zones: zones.map(el => el?.id),
         region: region.map(el => el?.id),
-        entrance_point: null,
-        exit_point: null
+        entrance_point: entrance_point,
+        exit_point: exit_point
 
 
       });
@@ -247,6 +264,32 @@ function AddLocation(props) {
                 selectedValues={region}
                 onSelect={(data) => handleAssignRegion(data)}
                 onRemove={(data) => handleAssignRegion(data)}
+              />
+            </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Entrance Point")}
+                <span className="require-star">*</span>
+              </Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length !== 0 ? allLocationByCustomer : Locations}
+                displayValue={"name"}
+                selectedValues={entrance_point}
+                onSelect={(data) => handleAssignEntrancePoint(data)}
+                onRemove={(data) => handleAssignEntrancePoint(data)}
+              />
+            </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Exit Point")}
+                <span className="require-star">*</span>
+              </Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length !== 0 ? allLocationByCustomer : Locations}
+                displayValue={"name"}
+                selectedValues={exit_point}
+                onSelect={(data) => handleAssignExitPoint(data)}
+                onRemove={(data) => handleAssignExitPoint(data)}
               />
             </Col>
 

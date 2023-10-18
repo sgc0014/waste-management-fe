@@ -2,6 +2,7 @@ import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect.
 import "@/Css/LocationTable.css";
 import { CheckIsItAccessible } from "@/Helper.js";
 import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction.js";
+import { getLocationByCustomer } from "@/Redux/Action/locationAction";
 import { getRegionTypesList, getRegionTypesListByCustomer, updateSingleRegion } from "@/Redux/Action/regionAction";
 import { getSiteTypesListByCustomer } from "@/Redux/Action/siteAction.js";
 import { SUCCESS_ADD_REGION } from "@/Redux/Action/types.js";
@@ -23,7 +24,9 @@ function AddLocation(props) {
   const { allRegionType, SuccessAddRegion, getAllRegionTypeResponse } = useSelector((state) => state.regionReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
-  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+  const { Cities, allCity } = useSelector((state) => state.cityReducer)
+  const { Locations, allLocationByCustomer } = useSelector((state) => state.locationReducer);
+
   console.log('Cities, allCity', Cities, allCity)
   console.log('Zones, allZone', Zones, allZone)
 
@@ -33,6 +36,9 @@ function AddLocation(props) {
   const [customerGroups, setCustomerGroups] = useState([]);
   const [cities, setCities] = useState([]);
   const [zones, setZones] = useState([]);
+  const [entrance_point, setEntrance_point] = useState([]);
+  const [exit_point, setExit_point] = useState([]);
+
   const resetForm = () => {
     setName("");
     setLocationType("");
@@ -48,6 +54,8 @@ function AddLocation(props) {
     setDescription(regionDetails?.description);
     setCities(regionDetails?.link_city ?? [])
     setZones(regionDetails?.link_zone ?? [])
+    setExit_point([regionDetails?.exit_point] ?? []);
+    setEntrance_point([regionDetails?.entrance_point] ?? []);
     const customerIds = regionDetails?.customer && regionDetails?.customer.map(el => el?.id)
     if (customerIds && !!customerIds.length) {
       dispatch(getSiteTypesListByCustomer(customerIds));
@@ -55,6 +63,8 @@ function AddLocation(props) {
       // dispatch(allRegionByCustomer(customerIds));
       dispatch(getAllCitiesByCustomer(customerIds));
       dispatch(getRegionTypesListByCustomer(customerIds));
+      dispatch(getLocationByCustomer(customerIds));
+
     }
 
 
@@ -86,6 +96,8 @@ function AddLocation(props) {
       // dispatch(allRegionByCustomer(customerIds));
       dispatch(getAllCitiesByCustomer(customerIds));
       dispatch(getRegionTypesListByCustomer(customerIds));
+      dispatch(getLocationByCustomer(customerIds));
+
 
 
     }
@@ -106,6 +118,19 @@ function AddLocation(props) {
     );
   };
 
+
+  const handleAssignEntrancePoint = (selectedZoneList = []) => {
+    setEntrance_point(selectedZoneList);
+
+
+  };
+
+  const handleAssignExitPoint = (selectedZoneList = []) => {
+    setExit_point(selectedZoneList);
+
+
+  };
+
   const generateSiteDetailsJson = (locationDetailsProps = {}) => {
     const { name, description, locationType, customerIds, cities, zones } = locationDetailsProps;
 
@@ -115,7 +140,10 @@ function AddLocation(props) {
       type: locationType,
       customer: customerIds,
       link_city: cities,
-      link_zone: zones
+      link_zone: zones,
+      entrance_point: entrance_point[0]?.id ?? 1,
+      exit_point: exit_point[0]?.id
+
 
     }
   };
@@ -136,6 +164,10 @@ function AddLocation(props) {
       toast.error("Please enter address");
       return false;
     }
+    if (entrance_point.length === 0 || exit_point.length === 0) {
+      toast.error("Please select entrance and exit point.");
+      return false;
+    }
 
     return true;
   };
@@ -151,8 +183,8 @@ function AddLocation(props) {
         customerIds,
         cities: cities.map(el => el?.id),
         zones: zones.map(el => el?.id),
-        entrance_point: 1,
-        exit_point: 1
+        entrance_point: entrance_point,
+        exit_point: exit_point
 
       });
       dispatch(
@@ -225,7 +257,32 @@ function AddLocation(props) {
                 onRemove={(data) => handleAssignZones(data)}
               />
             </Col>
-
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Entrance Point")}
+                <span className="require-star">*</span>
+              </Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length !== 0 ? allLocationByCustomer : Locations}
+                displayValue={"name"}
+                selectedValues={entrance_point}
+                onSelect={(data) => handleAssignEntrancePoint(data)}
+                onRemove={(data) => handleAssignEntrancePoint(data)}
+              />
+            </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Exit Point")}
+                <span className="require-star">*</span>
+              </Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length !== 0 ? allLocationByCustomer : Locations}
+                displayValue={"name"}
+                selectedValues={exit_point}
+                onSelect={(data) => handleAssignExitPoint(data)}
+                onRemove={(data) => handleAssignExitPoint(data)}
+              />
+            </Col>
             <Col lg={12}>
               <Form.Group className=" ">
                 <Form.Label>
