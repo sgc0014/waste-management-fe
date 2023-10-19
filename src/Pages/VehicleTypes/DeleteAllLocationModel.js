@@ -12,7 +12,7 @@ function DeleteAllLocationTypeModel(props) {
 
   const dispatch = useDispatch();
 
-  const { deletedSelectedVehicles } = useSelector((state) => state.locationReducer);
+  const { deletedSelectedVehicles } = useSelector((state) => state.fleetTypeReducer);
 
   useEffect(() => {
     if (deletedSelectedVehicles?.status === 204) {
