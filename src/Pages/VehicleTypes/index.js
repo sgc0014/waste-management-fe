@@ -1,43 +1,40 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  Col,
-  Row,
-  Form,
-  Container,
   Button,
+  Col,
+  Container,
+  Dropdown,
+  Form,
   Nav,
-  Table,
-  Dropdown
+  Row,
+  Table
 } from 'react-bootstrap';
-import moment from 'moment';
-import { AddLocation, AddGroup, AddType } from '../../Components';
 import { BiSearch } from 'react-icons/bi';
 import { HiFilter } from 'react-icons/hi';
-import addIconColor from '../../assets/images/add-iconColor.svg';
+import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { AddGroup, AddLocation, CustomizedButton } from '../../Components';
+import Header from '../../Components/Header';
+import useDebounce from '../../Components/useDebounce/useDebounce.js';
+import LayoutContainer from '../../Containers/LayoutContainer';
+import '../../Css/LocationTypes.css';
 import CustomPagination from '../../CustomPagination';
-import { CustomizedButton } from '../../Components';
 import { CheckIsItAccessible } from '../../Helper.js';
 import {
-  getLocationTypesList,
+  getAllVehicleManufacturer,
+  getAllVehicleTypes,
   setInitialVal
-} from '../../Redux/Action/locationAction.js';
-import { useDispatch, useSelector } from 'react-redux';
-import Header from '../../Components/Header';
-import '../../Css/LocationTypes.css';
-import { useLocation } from 'react-router-dom';
-import LayoutContainer from '../../Containers/LayoutContainer';
-import useDebounce from '../../Components/useDebounce/useDebounce.js';
+} from '../../Redux/Action/fleetTypeAction';
+import addIconColor from '../../assets/images/add-iconColor.svg';
+import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
 import AddLocationTypeModal from './AddLocationTypeModal';
-import EditLocationTypeModal from './EditLocationTypeModal';
-import ViewLocationTypeModel from './ViewLocationTypeModel';
 import DeleteAllLocationTypeModel from './DeleteAllLocationModel';
 import DeleteLocationTypeModel from './DeleteLocationModel';
+import EditLocationTypeModal from './EditLocationTypeModal';
 import FilterLocationTypeModel from './FilterLocationTypeModel';
-import { getAllCustomerNamesList } from '../../Redux/Action/userAction';
-import { isEmpty } from 'lodash';
-import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
+import ViewLocationTypeModel from './ViewLocationTypeModel';
+import moment from 'moment';
 
 let PageSize = 10;
 function LocationTypes() {
@@ -45,6 +42,8 @@ function LocationTypes() {
 
   const { allLocationType, successAddLocationType, successAddLocation } =
     useSelector((state) => state.locationReducer);
+  const { allVehicleType } =
+    useSelector((state) => state.fleetTypeReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
 
   const { total = 0, page = 1 } = allLocationType;
@@ -120,6 +119,10 @@ function LocationTypes() {
   }, [selectAllLocationType]);
 
   useEffect(() => {
+    dispatch(getAllVehicleManufacturer())
+  }, [])
+
+  useEffect(() => {
     let count = 0;
     for (const key in selectedLocationTypeList) {
       const element = selectedLocationTypeList[key];
@@ -145,7 +148,7 @@ function LocationTypes() {
   }, [selectedLocationTypeCount]);
 
   useEffect(() => {
-    dispatch(getLocationTypesList(1, PageSize, queryString, debouncedSearch));
+    dispatch(getAllVehicleTypes(1, PageSize, queryString, debouncedSearch));
     setSelectedLocationTypeList({});
   }, [debouncedSearch]);
 
@@ -170,7 +173,7 @@ function LocationTypes() {
     }
 
     setQueryString(queryString);
-    dispatch(getLocationTypesList(1, PageSize, queryString, searchString));
+    dispatch(getAllVehicleTypes(1, PageSize, queryString, searchString));
     setVisibilityFilterModel(false);
     setSelectedLocationTypeList({});
   };
@@ -189,7 +192,7 @@ function LocationTypes() {
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      dispatch(getLocationTypesList(page, PageSize, queryString, searchString));
+      dispatch(getAllVehicleTypes(page, PageSize, queryString, searchString));
       setSelectedLocationTypeList({});
     }
   };
@@ -226,7 +229,7 @@ function LocationTypes() {
                     setVisibilityAddLocationTypeModal(false);
                     setAddLocationTypeModelBase('');
                     setCurrentPage(1);
-                    dispatch(getLocationTypesList(1, PageSize));
+                    dispatch(getAllVehicleTypes(1, PageSize));
                     setSelectedLocationTypeList({});
                   }}
                 />
@@ -253,7 +256,7 @@ function LocationTypes() {
                     setEditLocationTypeModelBase('');
                   }}
                   onSave={() => {
-                    dispatch(getLocationTypesList(1, PageSize));
+                    dispatch(getAllVehicleTypes(1, PageSize));
                     setVisibilityEditLocationTypeModal(false);
                     setSelectedLocationTypeList({});
                     // dispatch(setInitialVal());
@@ -394,54 +397,58 @@ function LocationTypes() {
                             }
                           />
                         </th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('Location_Type_Name')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('Attribute(opt.)')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('DESCRIPTION')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_BY')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_AT')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Vehicle_Type_Name')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Disposal Type')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Truck Min weight')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Truck Max weight')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Last Update')}</th>
                         <th style={getLanguageBasedAlignmentTable()}>{translate('Actions')}</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {/* {allLocationType?.results?.length > 0 ? (
-                        allLocationType?.results?.map((data, index) => {
+                      {allVehicleType?.results && allVehicleType?.results.length > 0 ? (
+                        allVehicleType?.results.map((data, index) => {
                           return (
                             <>
                               <tr key={data.id}>
                                 <td style={getLanguageBasedAlignmentTable()}>
-                                  {data.disable_action === false && (
-                                    <Form.Check
-                                      className="table-check-box"
-                                      aria-label="option 1"
-                                      onChange={(e) => {
-                                        if (e.target.checked) {
-                                          setSelectedLocationTypeCount(
-                                            selectedLocationTypeCount + 1
-                                          );
-                                        } else {
-                                          setSelectedLocationTypeCount(
-                                            selectedLocationTypeCount - 1
-                                          );
-                                        }
-                                        setSelectedLocationTypeList({
-                                          ...selectedLocationTypeList,
-                                          [data.id]: e.target.checked
-                                        });
-                                      }}
-                                      checked={
-                                        selectedLocationTypeList[data.id]
+                                  {/* {data.disable_action === false && ( */}
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                    onChange={(e) => {
+                                      if (e.target.checked) {
+                                        setSelectedLocationTypeCount(
+                                          selectedLocationTypeCount + 1
+                                        );
+                                      } else {
+                                        setSelectedLocationTypeCount(
+                                          selectedLocationTypeCount - 1
+                                        );
                                       }
-                                    />
-                                  )}
+                                      setSelectedLocationTypeList({
+                                        ...selectedLocationTypeList,
+                                        [data.id]: e.target.checked
+                                      });
+                                    }}
+                                    checked={
+                                      selectedLocationTypeList[data.id]
+                                    }
+                                  />
+                                  {/* )} */}
                                 </td>
                                 <td style={getLanguageBasedAlignmentTable()}>{data.name}</td>
-                                <td style={getLanguageBasedAlignmentTable()}>{data.attribute}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data.disposal_type}</td>
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="description-data">
-                                    {data.description}
+                                    {data.truck_min_weight}
                                   </p>
                                 </td>
-                                <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.username}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>
+                                  <p className="description-data">
+                                    {data.truck_max_weight}
+                                  </p>
+                                </td>
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="date-data">
                                     {moment(data.updated_at).format(
@@ -458,38 +465,30 @@ function LocationTypes() {
                                       {translate('Action')}
                                     </Dropdown.Toggle>
                                     <Dropdown.Menu>
-                                      {CheckIsItAccessible(
-                                        'view',
-                                        'locationtype'
-                                      ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              setVisibilityViewLocationTypeModal(
-                                                true
-                                              );
-                                              setLocationTypeDetailsForView(data);
-                                            }}
-                                          >
-                                            {translate('View')}
-                                          </Dropdown.Item>
-                                        )}
-                                      {CheckIsItAccessible(
-                                        'change',
-                                        'locationtype'
-                                      ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              setLocationTypeDetailsForEdit(data);
-                                              setVisibilityEditLocationTypeModal(
-                                                true
-                                              );
-                                            }}
-                                          >
-                                            {translate('Edit')}
-                                          </Dropdown.Item>
-                                        )}
+
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          setVisibilityViewLocationTypeModal(
+                                            true
+                                          );
+                                          setLocationTypeDetailsForView(data);
+                                        }}
+                                      >
+                                        {translate('View')}
+                                      </Dropdown.Item>
+
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          setLocationTypeDetailsForEdit(data);
+                                          setVisibilityEditLocationTypeModal(
+                                            true
+                                          );
+                                        }}
+                                      >
+                                        {translate('Edit')}
+                                      </Dropdown.Item>
                                       {(roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           'delete',
@@ -533,7 +532,7 @@ function LocationTypes() {
                             </div>
                           </td>
                         </tr>
-                      )} */}
+                      )}
                     </tbody>
                   </Table>
                   <Row>
@@ -645,7 +644,7 @@ function LocationTypes() {
             }}
             onDelete={() => {
               setVisibilityDeleteLocationTypeModal(false);
-              dispatch(getLocationTypesList(1, PageSize));
+              dispatch(getAllVehicleTypes(1, PageSize));
               setSelectedLocationTypeList({});
               dispatch(setInitialVal());
               setSelectAllLocationType(false);
@@ -661,7 +660,7 @@ function LocationTypes() {
             onCancel={() => setVisibilityDeleteAllLocationTypeModal(false)}
             onDelete={() => {
               setVisibilityDeleteAllLocationTypeModal(false);
-              dispatch(getLocationTypesList(1, PageSize));
+              dispatch(getAllVehicleTypes(1, PageSize));
               setSelectedLocationTypeList({});
               setSelectAllLocationType(false);
               setVisibilityDeleteButton(false);

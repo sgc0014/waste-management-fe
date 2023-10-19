@@ -13,6 +13,7 @@ import { CheckIsItAccessible } from '../../Helper';
 import { validateLocationTypeDetails } from '../../helpers/Validation';
 
 import { updateSingleLocationTypeDetails } from '../../Redux/Action/locationAction';
+import { updateVehicleType } from '../../Redux/Action/fleetTypeAction';
 import { getAllCustomerNamesList, getAllCustomers } from '../../Redux/Action/userAction';
 import { EDIT_LOCATION_TYPE_REQUEST } from '../../Redux/Action/types';
 import { translate } from '../../helpers/common';
@@ -23,77 +24,108 @@ function EditLocationTypeModal(props) {
   const { locationTypeDetails } = props;
 
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
+
   const { successUpdateLocationType } = useSelector((state) => state.locationReducer);
+
+  const { addNewVehicleTypeSucess, allVehicleManufacturer } = useSelector((state) => state.fleetTypeReducer);
+
 
   const [customersOptions, setCustomersOptions] = useState([]);
 
-  const [locationTypeName, setLocationTypeName] = useState("");
-  const [locationDescription, setLocationDescription] = useState("");
-  const [locationTypeAttribute, setLocationTypeAttribute] = useState([]);
+
   const [customerGroups, setCustomerGroups] = useState([]);
-  const [createdBy, setCreatedBy] = useState("");
+  const [manufacturer, setManufacturer] = useState([]);
+
   const [vehicleTypeName, setVehicleTypeName] = useState("");
   const [disposalType, setDisposalType] = useState("");
   const [truckMinWeight, setTruckMinWeight] = useState("");
   const [truckMaxWeight, setTruckMaxWeight] = useState("");
+  const [description, setDescription] = useState("");
+
 
 
   useEffect(() => {
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
   }, []);
 
-  // useEffect(() => {
-  //     setCustomersOptions(allCustomer?.results?.map((data) => ({
-  //         id: data.id,
-  //         name: data.customer_name,
-  //     })));
-  // }, [allCustomer]);
+  useEffect(() => {
+    setCustomersOptions(allCustomerNamesList?.map((data) => ({
+      id: data.id,
+      name: data.customer_name,
+    })));
+  }, [allCustomerNamesList]);
 
   useEffect(() => {
-    setLocationTypeName(locationTypeDetails?.name);
-    setLocationDescription(locationTypeDetails?.description);
-    setLocationTypeAttribute(locationTypeDetails?.attribute || "");
-    setCustomerGroups(locationTypeDetails?.customer);
-    setCreatedBy(`${locationTypeDetails?.created_by?.username} ${moment(locationTypeDetails?.createdAt).format("DD-MM-YYYY")}`);
+    setVehicleTypeName(locationTypeDetails?.name);
+    setDisposalType(locationTypeDetails?.disposal_type || "");
+    setCustomerGroups(
+      locationTypeDetails?.customer?.map((data) => ({
+        id: data.id,
+        name: data.customer_name,
+      })));
+    setTruckMinWeight(locationTypeDetails?.truck_min_weight)
+    setTruckMaxWeight(locationTypeDetails?.truck_max_weight)
+    if (locationTypeDetails?.vehicle_manufacturer) {
+      setManufacturer([locationTypeDetails?.vehicle_manufacturer])
+    }
+
   }, [locationTypeDetails]);
 
   useEffect(() => {
     if (successUpdateLocationType) {
-      toast.success("Location_Type_Updated_Successfully.");
-      dispatch({ type: EDIT_LOCATION_TYPE_REQUEST, payload: false });
+      toast.success("Vehicle_Type_Updated_Successfully.");
       props.onSave()
     }
   }, [successUpdateLocationType]);
 
-  function generateLocationTypeDetailsJson(locationTypeDetailsProps = {}) {
-    const {
-      locationTypeName,
-      locationDescription,
-      customerIds,
-    } = locationTypeDetailsProps;
+  const validateLocationTypeDetails = (locationTypeDetailsProps = {}) => {
+    const { vehicleTypeName, manufacturer, truckMinWeight, truckMaxWeight } = locationTypeDetailsProps;
 
-    return {
-      name: locationTypeName,
-      description: locationDescription,
-      customer: customerIds,
+    if (vehicleTypeName === "") {
+      toast.error("Please Enter Name.");
+      return false;
+    }
+    if (disposalType === "") {
+      toast.error("Please Disposal Type Name.");
+      return false;
+    }
+    if (manufacturer.length === 0) {
+      toast.error("Please add manufacturer.");
+      return false;
+
+    }
+    if (truckMinWeight.length === 0) {
+      toast.error("Please add Truck Min Weight.");
+      return false;
+
+    }
+    if (truckMaxWeight.length === 0) {
+      toast.error("Please add Truck Max Weight.");
+      return false;
+
     }
 
-  }
+
+    return true;
+  };
 
 
   function handleSaveLocationTypeDetails() {
-    const isValidLocationTypeDetails = validateLocationTypeDetails({ locationTypeName, locationTypeAttribute });
+    const isValidLocationTypeDetails = validateLocationTypeDetails({ vehicleTypeName, disposalType, manufacturer, truckMinWeight, truckMaxWeight });
 
-    const customerIds = customerGroups?.map((customerGroup) => customerGroup?.id);
-    const locationTypeDetailsJson = generateLocationTypeDetailsJson({
-      locationTypeName,
-      locationTypeAttribute,
-      locationDescription,
-      customerIds
-    });
+    const customerIds = customerGroups.length ? customerGroups?.map((customerGroup) => customerGroup?.id) : [];
+    const locationTypesDetailsJson = {
+      name: vehicleTypeName,
+      customer: customerIds,
+      disposal_type: disposalType,
+      truck_min_weight: truckMinWeight,
+      truck_max_weight: truckMaxWeight,
+      vehicle_manufacturer: manufacturer.length ? manufacturer[0]?.id : []
+
+    };
 
     if (isValidLocationTypeDetails) {
-      dispatch(updateSingleLocationTypeDetails(locationTypeDetails?.id, locationTypeDetailsJson));
+      dispatch(updateVehicleType(locationTypesDetailsJson, locationTypeDetails?.id));
     }
   }
 
@@ -114,7 +146,7 @@ function EditLocationTypeModal(props) {
 
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Edit_Location_Type")} </Modal.Title>
+        <Modal.Title>{translate("Edit_Vehicle_Type")} </Modal.Title>
       </Modal.Header>
       <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Form>
@@ -130,7 +162,8 @@ function EditLocationTypeModal(props) {
                   name="nameLocationType"
                   placeholder="Name_Here"
                   value={vehicleTypeName}
-                  readOnly
+                  onChange={(e) => setVehicleTypeName(e.target.value)}
+
                 />
               </Form.Group>
             </Col>
@@ -146,7 +179,8 @@ function EditLocationTypeModal(props) {
                   name="nameLocationType"
                   placeholder="Name_Here"
                   value={disposalType}
-                  readOnly
+                  onChange={(e) => setDisposalType(e.target.value)}
+
                 />
               </Form.Group>
             </Col>
@@ -162,7 +196,8 @@ function EditLocationTypeModal(props) {
                   name="nameLocationType"
                   placeholder="Name_Here"
                   value={truckMinWeight}
-                  readOnly
+                  onChange={(e) => setTruckMinWeight(e.target.value)}
+
                 />
               </Form.Group>
             </Col>
@@ -177,14 +212,49 @@ function EditLocationTypeModal(props) {
                   name="nameLocationType"
                   placeholder="Name_Here"
                   value={truckMaxWeight}
-                  readOnly
+                  onChange={(e) => setTruckMaxWeight(e.target.value)}
+
                 />
               </Form.Group>
             </Col>
-            <Col lg={6}>
+            {CheckIsItAccessible("assignCustomer", "customer") && (
+              <Col lg={12} className="my-3">
+                <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                <CustomMultiSelect
+                  options={customersOptions}
+                  displayValue="name"
+                  selectedValues={customerGroups}
+                  onSelect={(data) => setCustomerGroups(data)}
+                  onRemove={(data) => setCustomerGroups(data)}
+                />
+              </Col>
+            )}
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Vehicle Manufacturer")}</Form.Label>
+              <CustomMultiSelect
+                options={allVehicleManufacturer?.results ?? []}
+                displayValue="title"
+                selectedValues={manufacturer}
+                onSelect={(data) => setManufacturer(data)}
+                onRemove={(data) => setManufacturer(data)}
+              />
+            </Col>
+            <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>{translate("Created_by")}</Form.Label>
-                <Form.Control type="text" value={createdBy} disabled />
+                <Form.Label>{translate("Description")} </Form.Label>
+                <FloatingLabel controlId="floatingTextarea2">
+                  <Form.Control
+                    as="textarea"
+                    placeholder="Short_Description_Here_(50_words)"
+                    style={{ height: "100px" }}
+                    value={description}
+
+                    onChange={(e) =>
+                      setDescription(e.target.value)
+
+                    }
+                  />
+                </FloatingLabel>
               </Form.Group>
             </Col>
           </Row>
