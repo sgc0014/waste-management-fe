@@ -919,47 +919,71 @@ function Dashboard() {
           }}
         >
           <MapBox />
-          {dashboardType === "truck" ? (
-            <Grid
-              container
-              spacing={2}
-              sx={{
-                padding: "2rem 0",
-              }}
-            >
-              {/* Total Lifts */}
-              {totalLifts && (
-                <Grid item xs={6} md={2}>
-                  <CardOverview
-                    title={translate("Total Lifts")}
-                    total={
-                      _.chain(liftData)
-                        .filter((item) => !_.isNil(item["VALUE"]))
-                        .map((item) => item["VALUE"])
-                        .sum()
-                        .value() ?? 0
-                    }
-                    filter={selectedFilterRange}
-                    chartConfig={liftSource.chart}
-                    data={liftSource.data}
-                    options={liftData?.map((el) => ({
-                      name: el["LABEL"],
-                    }))}
-                    name={name}
-                    handleFilter={handleFilter}
-                    filterTitle={translate("Select Vehicle")}
-                    currentFilterStateData={selectedVechile}
-                    average={liftSource?.average}
-                    current={liftSource?.current}
-                  />
-                </Grid>
-              )}
+          {
+            dashboardType === "weightDisposal" ? (
+              <Grid
+                container
+                spacing={2}
+                sx={{
+                  padding: "2rem 0",
+                }}
+              >
+                {/* Total Lifts */}
+                <Grid item xs={6} md={3}>
+                  {
+                    group_by?.name === 'selectedVechile' ?
 
-              {/* Total Bins */}
-              {totalBins && (
-                <Grid item xs={6} md={2}>
+                      <CardOverview
+                        title={translate("Vehicle")}
+                        total={
+                          _.chain(liftData)
+                            .filter((item) => !_.isNil(item["VALUE"]))
+                            .map((item) => item["VALUE"])
+                            .sum()
+                            .value() ?? 0
+                        }
+                        filter={selectedFilterRange}
+                        chartConfig={liftSource.chart}
+                        data={liftSource.data}
+                        options={liftData?.map((el) => ({
+                          name: el["LABEL"],
+                        }))}
+                        name={name}
+                        handleFilter={handleFilter}
+                        filterTitle={translate("Select Vehicle")}
+                        currentFilterStateData={selectedVechile}
+                        average={liftSource?.average}
+                        current={liftSource?.current}
+                      />
+                      :
+                      <CardOverview
+                        title={translate("Places")}
+                        total={
+                          _.chain(liftData)
+                            .filter((item) => !_.isNil(item["VALUE"]))
+                            .map((item) => item["VALUE"])
+                            .sum()
+                            .value() ?? 0
+                        }
+                        filter={selectedFilterRange}
+                        chartConfig={liftSource.chart}
+                        data={liftSource.data}
+                        options={liftData?.map((el) => ({
+                          name: el["LABEL"],
+                        }))}
+                        name={name}
+                        handleFilter={handleFilter}
+                        filterTitle={translate("Select Vehicle")}
+                        currentFilterStateData={selectedVechile}
+                        average={liftSource?.average}
+                        current={liftSource?.current}
+                      />}
+                </Grid>
+
+                {/* Total Bins */}
+                <Grid item xs={6} md={3}>
                   <CardOverview
-                    title={translate("Total Bin")}
+                    title={translate("Entrance Weight")}
                     total={
                       _.chain(binData)
                         .filter((item) => !_.isNil(item["VALUE"]))
@@ -981,12 +1005,35 @@ function Dashboard() {
                     current={binSource?.current}
                   />
                 </Grid>
-              )}
-              {/* Bin Position */}
-              {binPosition && (
-                <Grid item xs={6} md={2}>
+                {/* Bin Position */}
+                {(
+                  <Grid item xs={6} md={3}>
+                    <CardOverview
+                      title={translate("Exit Weight")}
+                      filter={selectedFilterRange}
+                      data={positionSource?.data}
+                      chartConfig={positionSource.chart}
+                      name={"selectBinPositionOptions"}
+                      options={binPositionOptions}
+                      total={
+                        _.chain(positionData)
+                          .filter((item) => !_.isNil(item["value"]))
+                          .map((item) => item["value"])
+                          .sum()
+                          .value() ?? 0
+                      }
+                      handleFilter={handleFilter}
+                      filterTitle={translate("Select Position")}
+                      currentFilterStateData={selectBinPositionOptions}
+                      type={"multilevel"}
+                      average={positionSource?.average}
+                      current={positionSource?.current}
+                    />
+                  </Grid>
+                )}
+                <Grid item xs={6} md={3}>
                   <CardOverview
-                    title={translate("Bin Position")}
+                    title={translate("Total Net Weight")}
                     filter={selectedFilterRange}
                     data={positionSource?.data}
                     chartConfig={positionSource.chart}
@@ -1007,244 +1054,452 @@ function Dashboard() {
                     current={positionSource?.current}
                   />
                 </Grid>
-              )}
-              {/* Bin Size */}
-              {binSize && (
-                <Grid item xs={6} md={2}>
-                  <CardOverview
-                    title={translate("Bin Size")}
-                    total={
-                      _.chain(sizeData)
-                        .filter((item) => !_.isNil(item["value"]))
-                        .map((item) => item["value"])
-                        .sum()
-                        .value() ?? 0
-                    }
-                    filter={selectedFilterRange}
-                    data={sizeSource?.data}
-                    options={binSizeOptions}
-                    chartConfig={sizeSource.chart}
-                    name={"selectBinSizeOptions"}
-                    handleFilter={handleFilter}
-                    filterTitle={translate("Select Size")}
-                    currentFilterStateData={selectBinSizeOptions}
-                    type={"multilevel"}
-                    average={sizeSource?.average}
-                    current={sizeSource?.current}
-                  />
-                </Grid>
-              )}
-              {/* Bin Color */}
-              {binColor && (
-                <Grid item xs={6} md={2}>
-                  <CardOverview
-                    title={translate("Bin Color")}
-                    total={
-                      _.chain(colorData)
-                        .filter((item) => !_.isNil(item["value"]))
-                        .map((item) => item["value"])
-                        .sum()
-                        .value() ?? 0
-                    }
-                    filter={selectedFilterRange}
-                    data={colorSource?.data}
-                    options={binColorOptions}
-                    chartConfig={colorSource.chart}
-                    name={"selectBinColorOptions"}
-                    handleFilter={handleFilter}
-                    filterTitle={translate("Select Color")}
-                    currentFilterStateData={selectBinColorOptions}
-                    type={"multilevel"}
-                    average={colorSource?.average}
-                    current={colorSource?.current}
-                  />
-                </Grid>
-              )}
-              {/* Bin Capacity */}
-              {binCapacity && (
-                <Grid item xs={6} md={2}>
-                  <CardOverview
-                    title={translate("Bin Capacity")}
-                    filter={selectedFilterRange}
-                    data={capacitySource?.data}
-                    options={capacityOptions}
-                    chartConfig={capacitySource?.chart}
-                    name={"selectedCapacityOptions"}
-                    handleFilter={handleFilter}
-                    total={
-                      _.chain(capacityData)
-                        .filter((item) => !_.isNil(item["value"]))
-                        .map((item) => item["value"])
-                        .sum()
-                        .value() ?? 0
-                    }
-                    filterTitle={translate("Select Capacity")}
-                    currentFilterStateData={selectedCapacityOptions}
-                    type={"multilevel"}
-                    average={capacitySource?.average}
-                    current={capacitySource?.current}
-                  />
-                </Grid>
-              )}
-            </Grid>
-          ) : dashboardType === "input3" ? (
-            <Grid
-              container
-              spacing={2}
-              sx={{
-                padding: "2rem 0",
-              }}
-            >
-              {/* Total Lifts */}
-              {totalLifts && (
-                <Grid item xs={6} md={3}>
-                  <CardOverview
-                    title={translate("Total Lifts")}
-                    total={
-                      _.chain(liftData)
-                        .filter((item) => !_.isNil(item["VALUE"]))
-                        .map((item) => item["VALUE"])
-                        .sum()
-                        .value() ?? 0
-                    }
-                    filter={selectedFilterRange}
-                    chartConfig={liftSource.chart}
-                    data={liftSource.data}
-                    options={liftData?.map((el) => ({
-                      name: el["LABEL"],
-                    }))}
-                    name={name}
-                    handleFilter={handleFilter}
-                    filterTitle={translate("Select Vehicle")}
-                    currentFilterStateData={selectedVechile}
-                    average={liftSource?.average}
-                    current={liftSource?.current}
-                  />
-                </Grid>
-              )}
 
-              {/* Total Bins */}
-              {totalBins && (
-                <Grid item xs={6} md={3}>
-                  <CardOverview
-                    title={translate("Total Containers")}
-                    total={
-                      _.chain(binData)
-                        .filter((item) => !_.isNil(item["VALUE"]))
-                        .map((item) => item["VALUE"])
-                        .sum()
-                        .value() ?? 0
-                    }
-                    filter={selectedFilterRange}
-                    chartConfig={binSource.chart}
-                    data={binSource?.data}
-                    options={liftData?.map((el) => ({
-                      name: el["LABEL"],
-                    }))}
-                    name={name}
-                    handleFilter={handleFilter}
-                    filterTitle={translate("Select Vehicle")}
-                    currentFilterStateData={selectedVechile}
-                    average={binSource?.average}
-                    current={binSource?.current}
-                  />
-                </Grid>
-              )}
-              {/* Serial lifts */}
-              {totalSerial && (
-                <Grid item xs={6} md={3}>
-                  <CardOverview
-                    title={translate("Serial Distribution")}
-                    total={
-                      _.chain(serialData)
-                        .filter((item) => !_.isNil(item["VALUE"]))
-                        .map((item) => item["VALUE"])
-                        .sum()
-                        .value() ?? 0
-                    }
-                    filter={selectedFilterRange}
-                    chartConfig={serialSource.chart}
-                    data={serialSource.data}
-                    options={serialData?.map((el) => ({
-                      name: el["LABEL"],
-                    }))}
-                    name={"selectSerial"}
-                    handleFilter={handleFilter}
-                    filterTitle={translate("Select Serial")}
-                    currentFilterStateData={[]}
-                    average={serialSource?.average}
-                    current={serialSource?.current}
-                  />
-                </Grid>
-              )}
 
-              {/* Bin Color */}
-              {binColor && (
-                <Grid item xs={6} md={3}>
-                  <CardOverview
-                    title={translate("Containers Color")}
-                    total={
-                      _.chain(colorData)
-                        .filter((item) => !_.isNil(item["value"]))
-                        .map((item) => item["value"])
-                        .sum()
-                        .value() ?? 0
-                    }
-                    filter={selectedFilterRange}
-                    data={colorSource?.data}
-                    options={binColorOptions}
-                    chartConfig={colorSource.chart}
-                    name={"selectBinColorOptions"}
-                    handleFilter={handleFilter}
-                    filterTitle={translate("Select Color")}
-                    currentFilterStateData={selectBinColorOptions}
-                    type={"multilevel"}
-                    average={colorSource?.average}
-                    current={colorSource?.current}
-                  />
+              </Grid>
+            )
+              :
+              dashboardType === "truck" ? (
+                <Grid
+                  container
+                  spacing={2}
+                  sx={{
+                    padding: "2rem 0",
+                  }}
+                >
+                  {/* Total Lifts */}
+                  {totalLifts && (
+                    <Grid item xs={6} md={2}>
+                      <CardOverview
+                        title={translate("Total Lifts")}
+                        total={
+                          _.chain(liftData)
+                            .filter((item) => !_.isNil(item["VALUE"]))
+                            .map((item) => item["VALUE"])
+                            .sum()
+                            .value() ?? 0
+                        }
+                        filter={selectedFilterRange}
+                        chartConfig={liftSource.chart}
+                        data={liftSource.data}
+                        options={liftData?.map((el) => ({
+                          name: el["LABEL"],
+                        }))}
+                        name={name}
+                        handleFilter={handleFilter}
+                        filterTitle={translate("Select Vehicle")}
+                        currentFilterStateData={selectedVechile}
+                        average={liftSource?.average}
+                        current={liftSource?.current}
+                      />
+                    </Grid>
+                  )}
+
+                  {/* Total Bins */}
+                  {totalBins && (
+                    <Grid item xs={6} md={2}>
+                      <CardOverview
+                        title={translate("Total Bin")}
+                        total={
+                          _.chain(binData)
+                            .filter((item) => !_.isNil(item["VALUE"]))
+                            .map((item) => item["VALUE"])
+                            .sum()
+                            .value() ?? 0
+                        }
+                        filter={selectedFilterRange}
+                        chartConfig={binSource.chart}
+                        data={binSource?.data}
+                        options={liftData?.map((el) => ({
+                          name: el["LABEL"],
+                        }))}
+                        name={name}
+                        handleFilter={handleFilter}
+                        filterTitle={translate("Select Vehicle")}
+                        currentFilterStateData={selectedVechile}
+                        average={binSource?.average}
+                        current={binSource?.current}
+                      />
+                    </Grid>
+                  )}
+                  {/* Bin Position */}
+                  {binPosition && (
+                    <Grid item xs={6} md={2}>
+                      <CardOverview
+                        title={translate("Bin Position")}
+                        filter={selectedFilterRange}
+                        data={positionSource?.data}
+                        chartConfig={positionSource.chart}
+                        name={"selectBinPositionOptions"}
+                        options={binPositionOptions}
+                        total={
+                          _.chain(positionData)
+                            .filter((item) => !_.isNil(item["value"]))
+                            .map((item) => item["value"])
+                            .sum()
+                            .value() ?? 0
+                        }
+                        handleFilter={handleFilter}
+                        filterTitle={translate("Select Position")}
+                        currentFilterStateData={selectBinPositionOptions}
+                        type={"multilevel"}
+                        average={positionSource?.average}
+                        current={positionSource?.current}
+                      />
+                    </Grid>
+                  )}
+                  {/* Bin Size */}
+                  {binSize && (
+                    <Grid item xs={6} md={2}>
+                      <CardOverview
+                        title={translate("Bin Size")}
+                        total={
+                          _.chain(sizeData)
+                            .filter((item) => !_.isNil(item["value"]))
+                            .map((item) => item["value"])
+                            .sum()
+                            .value() ?? 0
+                        }
+                        filter={selectedFilterRange}
+                        data={sizeSource?.data}
+                        options={binSizeOptions}
+                        chartConfig={sizeSource.chart}
+                        name={"selectBinSizeOptions"}
+                        handleFilter={handleFilter}
+                        filterTitle={translate("Select Size")}
+                        currentFilterStateData={selectBinSizeOptions}
+                        type={"multilevel"}
+                        average={sizeSource?.average}
+                        current={sizeSource?.current}
+                      />
+                    </Grid>
+                  )}
+                  {/* Bin Color */}
+                  {binColor && (
+                    <Grid item xs={6} md={2}>
+                      <CardOverview
+                        title={translate("Bin Color")}
+                        total={
+                          _.chain(colorData)
+                            .filter((item) => !_.isNil(item["value"]))
+                            .map((item) => item["value"])
+                            .sum()
+                            .value() ?? 0
+                        }
+                        filter={selectedFilterRange}
+                        data={colorSource?.data}
+                        options={binColorOptions}
+                        chartConfig={colorSource.chart}
+                        name={"selectBinColorOptions"}
+                        handleFilter={handleFilter}
+                        filterTitle={translate("Select Color")}
+                        currentFilterStateData={selectBinColorOptions}
+                        type={"multilevel"}
+                        average={colorSource?.average}
+                        current={colorSource?.current}
+                      />
+                    </Grid>
+                  )}
+                  {/* Bin Capacity */}
+                  {binCapacity && (
+                    <Grid item xs={6} md={2}>
+                      <CardOverview
+                        title={translate("Bin Capacity")}
+                        filter={selectedFilterRange}
+                        data={capacitySource?.data}
+                        options={capacityOptions}
+                        chartConfig={capacitySource?.chart}
+                        name={"selectedCapacityOptions"}
+                        handleFilter={handleFilter}
+                        total={
+                          _.chain(capacityData)
+                            .filter((item) => !_.isNil(item["value"]))
+                            .map((item) => item["value"])
+                            .sum()
+                            .value() ?? 0
+                        }
+                        filterTitle={translate("Select Capacity")}
+                        currentFilterStateData={selectedCapacityOptions}
+                        type={"multilevel"}
+                        average={capacitySource?.average}
+                        current={capacitySource?.current}
+                      />
+                    </Grid>
+                  )}
                 </Grid>
-              )}
-            </Grid>
-          ) : (
-            <Grid
-              container
-              spacing={2}
-              sx={{
-                padding: "2rem 0",
-              }}
-              s            >
-              {/* Total Lifts */}
-              {totalResponse && (
-                <Grid item xs={6} md={2}>
-                  <CardOverview
-                    title={translate("Total Container")}
-                    total={
-                      totalContainersCount
-                    }
-                    filter={null}
-                    chartConfig={totalSource.chart}
-                    data={totalSource.data}
-                    options={totalResponse?.map((el) => ({
-                      name: el["LABEL"],
-                    }))}
-                    name={name}
-                    handleFilter={handleFilter}
-                    filterTitle={translate("Select Vehicle")}
-                    currentFilterStateData={selectedVechile}
-                    average={totalSource?.average}
-                    current={totalSource?.current}
-                    filterType={'totalContainer'}
+              ) : dashboardType === "input3" ? (
+                <Grid
+                  container
+                  spacing={2}
+                  sx={{
+                    padding: "2rem 0",
+                  }}
+                >
+                  {/* Total Lifts */}
+                  {totalLifts && (
+                    <Grid item xs={6} md={3}>
+                      <CardOverview
+                        title={translate("Total Lifts")}
+                        total={
+                          _.chain(liftData)
+                            .filter((item) => !_.isNil(item["VALUE"]))
+                            .map((item) => item["VALUE"])
+                            .sum()
+                            .value() ?? 0
+                        }
+                        filter={selectedFilterRange}
+                        chartConfig={liftSource.chart}
+                        data={liftSource.data}
+                        options={liftData?.map((el) => ({
+                          name: el["LABEL"],
+                        }))}
+                        name={name}
+                        handleFilter={handleFilter}
+                        filterTitle={translate("Select Vehicle")}
+                        currentFilterStateData={selectedVechile}
+                        average={liftSource?.average}
+                        current={liftSource?.current}
+                      />
+                    </Grid>
+                  )}
 
-                  />
+                  {/* Total Bins */}
+                  {totalBins && (
+                    <Grid item xs={6} md={3}>
+                      <CardOverview
+                        title={translate("Total Containers")}
+                        total={
+                          _.chain(binData)
+                            .filter((item) => !_.isNil(item["VALUE"]))
+                            .map((item) => item["VALUE"])
+                            .sum()
+                            .value() ?? 0
+                        }
+                        filter={selectedFilterRange}
+                        chartConfig={binSource.chart}
+                        data={binSource?.data}
+                        options={liftData?.map((el) => ({
+                          name: el["LABEL"],
+                        }))}
+                        name={name}
+                        handleFilter={handleFilter}
+                        filterTitle={translate("Select Vehicle")}
+                        currentFilterStateData={selectedVechile}
+                        average={binSource?.average}
+                        current={binSource?.current}
+                      />
+                    </Grid>
+                  )}
+                  {/* Serial lifts */}
+                  {totalSerial && (
+                    <Grid item xs={6} md={3}>
+                      <CardOverview
+                        title={translate("Serial Distribution")}
+                        total={
+                          _.chain(serialData)
+                            .filter((item) => !_.isNil(item["VALUE"]))
+                            .map((item) => item["VALUE"])
+                            .sum()
+                            .value() ?? 0
+                        }
+                        filter={selectedFilterRange}
+                        chartConfig={serialSource.chart}
+                        data={serialSource.data}
+                        options={serialData?.map((el) => ({
+                          name: el["LABEL"],
+                        }))}
+                        name={"selectSerial"}
+                        handleFilter={handleFilter}
+                        filterTitle={translate("Select Serial")}
+                        currentFilterStateData={[]}
+                        average={serialSource?.average}
+                        current={serialSource?.current}
+                      />
+                    </Grid>
+                  )}
 
+                  {/* Bin Color */}
+                  {binColor && (
+                    <Grid item xs={6} md={3}>
+                      <CardOverview
+                        title={translate("Containers Color")}
+                        total={
+                          _.chain(colorData)
+                            .filter((item) => !_.isNil(item["value"]))
+                            .map((item) => item["value"])
+                            .sum()
+                            .value() ?? 0
+                        }
+                        filter={selectedFilterRange}
+                        data={colorSource?.data}
+                        options={binColorOptions}
+                        chartConfig={colorSource.chart}
+                        name={"selectBinColorOptions"}
+                        handleFilter={handleFilter}
+                        filterTitle={translate("Select Color")}
+                        currentFilterStateData={selectBinColorOptions}
+                        type={"multilevel"}
+                        average={colorSource?.average}
+                        current={colorSource?.current}
+                      />
+                    </Grid>
+                  )}
                 </Grid>
-              )}
-              <Grid item xs={6} md={2}>
+              ) : (
+                <Grid
+                  container
+                  spacing={2}
+                  sx={{
+                    padding: "2rem 0",
+                  }}
+                  s            >
+                  {/* Total Lifts */}
+                  {totalResponse && (
+                    <Grid item xs={6} md={2}>
+                      <CardOverview
+                        title={translate("Total Container")}
+                        total={
+                          totalContainersCount
+                        }
+                        filter={null}
+                        chartConfig={totalSource.chart}
+                        data={totalSource.data}
+                        options={totalResponse?.map((el) => ({
+                          name: el["LABEL"],
+                        }))}
+                        name={name}
+                        handleFilter={handleFilter}
+                        filterTitle={translate("Select Vehicle")}
+                        currentFilterStateData={selectedVechile}
+                        average={totalSource?.average}
+                        current={totalSource?.current}
+                        filterType={'totalContainer'}
 
-                <CardOverview
-                  title={translate("Total Collected")}
-                  total={
-                    _.chain(collectedResponse)
+                      />
+
+                    </Grid>
+                  )}
+                  <Grid item xs={6} md={2}>
+
+                    <CardOverview
+                      title={translate("Total Collected")}
+                      total={
+                        _.chain(collectedResponse)
+                          .filter(
+                            (item) =>
+                              !_.isNil(
+                                item["VALUE"]
+                              )
+                          )
+                          .map((item) => item["VALUE"])
+                          .sum()
+                          .value() ?? 0
+                      }
+                      filter={null}
+                      chartConfig={collectedSource.chart}
+                      data={collectedSource.data}
+                      options={[]}
+                      name={name}
+                      handleFilter={handleFilter}
+                      filterTitle={translate("Select Type")}
+                      currentFilterStateData={selectedVechile}
+                      average={collectedSource?.average}
+                      current={collectedSource?.current}
+                      filterType={'collected'}
+                    />
+                  </Grid>
+                  <Grid item xs={6} md={2}>
+                    <CardOverview
+                      title={translate("Total Not Collected")}
+                      total={
+                        _.chain(notCollectedResponse)
+                          .filter(
+                            (item) =>
+                              !_.isNil(
+                                item["VALUE"] && item["LABEL"] === "COLLECTED"
+                              )
+                          )
+                          .map((item) => item["VALUE"])
+                          .sum()
+                          .value() ?? 0
+                      }
+                      chartConfig={notCollectedSource.chart}
+                      data={notCollectedSource.data}
+                      options={[]}
+                      name={name}
+                      handleFilter={handleFilter}
+                      filterTitle={translate("Select Type")}
+                      currentFilterStateData={selectedVechile}
+                      average={notCollectedSource?.average}
+                      current={notCollectedSource?.current}
+                      filterType={'collected'}
+
+
+                    />
+                  </Grid>
+                  <Grid item xs={6} md={2}>
+
+                    <CardOverview
+                      title={translate("Collected planned")}
+                      total={
+                        _.chain(plannedResponse)
+                          .filter(
+                            (item) =>
+                              !_.isNil(
+                                item["VALUE"]
+                              )
+                          )
+                          .map((item) => item["VALUE"])
+                          .sum()
+                          .value() ?? 0
+                      }
+                      chartConfig={plannedSource.chart}
+                      data={plannedSource.data}
+                      options={[]}
+                      name={name}
+                      filter={null}
+                      handleFilter={handleFilter}
+                      filterTitle={translate("Select Type")}
+                      currentFilterStateData={selectedVechile}
+                      average={plannedSource?.average}
+                      current={plannedSource?.current}
+                      filterType={'planned'}
+
+                    />
+                  </Grid>
+                  <Grid item xs={6} md={2}>
+                    <CardOverview
+                      title={translate("Collected Unplanned")}
+                      total={
+                        _.chain(unPlannedResponse)
+                          .filter(
+                            (item) =>
+                              !_.isNil(
+                                item["VALUE"] && item["LABEL"] === "COLLECTED"
+                              )
+                          )
+                          .map((item) => item["VALUE"])
+                          .sum()
+                          .value() ?? 0
+                      }
+                      chartConfig={unPlannedSource.chart}
+                      data={unPlannedSource.data}
+                      options={[]}
+                      name={name}
+                      handleFilter={handleFilter}
+                      filterTitle={translate("Select Type")}
+                      currentFilterStateData={selectedVechile}
+                      average={unPlannedSource?.average}
+                      current={unPlannedSource?.current}
+                      filterType={'collected'}
+
+
+
+
+                    />
+                  </Grid>
+                  <Grid item xs={6} md={2}>
+                    {console.log('summm', _.chain(weightResponse)
                       .filter(
                         (item) =>
                           !_.isNil(
@@ -1253,154 +1508,39 @@ function Dashboard() {
                       )
                       .map((item) => item["VALUE"])
                       .sum()
-                      .value() ?? 0
-                  }
-                  filter={null}
-                  chartConfig={collectedSource.chart}
-                  data={collectedSource.data}
-                  options={[]}
-                  name={name}
-                  handleFilter={handleFilter}
-                  filterTitle={translate("Select Type")}
-                  currentFilterStateData={selectedVechile}
-                  average={collectedSource?.average}
-                  current={collectedSource?.current}
-                  filterType={'collected'}
-                />
-              </Grid>
-              <Grid item xs={6} md={2}>
-                <CardOverview
-                  title={translate("Total Not Collected")}
-                  total={
-                    _.chain(notCollectedResponse)
-                      .filter(
-                        (item) =>
-                          !_.isNil(
-                            item["VALUE"] && item["LABEL"] === "COLLECTED"
+                      .value())}
+                    <CardOverview
+                      title={translate("Weight Collected") + " (KG)"}
+                      total={
+                        Math.ceil(_.chain(weightResponse)
+                          .filter(
+                            (item) =>
+                              !_.isNil(
+                                item["VALUE"]
+                              )
                           )
-                      )
-                      .map((item) => item["VALUE"])
-                      .sum()
-                      .value() ?? 0
-                  }
-                  chartConfig={notCollectedSource.chart}
-                  data={notCollectedSource.data}
-                  options={[]}
-                  name={name}
-                  handleFilter={handleFilter}
-                  filterTitle={translate("Select Type")}
-                  currentFilterStateData={selectedVechile}
-                  average={notCollectedSource?.average}
-                  current={notCollectedSource?.current}
-                  filterType={'collected'}
-
-
-                />
-              </Grid>
-              <Grid item xs={6} md={2}>
-
-                <CardOverview
-                  title={translate("Collected planned")}
-                  total={
-                    _.chain(plannedResponse)
-                      .filter(
-                        (item) =>
-                          !_.isNil(
-                            item["VALUE"]
-                          )
-                      )
-                      .map((item) => item["VALUE"])
-                      .sum()
-                      .value() ?? 0
-                  }
-                  chartConfig={plannedSource.chart}
-                  data={plannedSource.data}
-                  options={[]}
-                  name={name}
-                  filter={null}
-                  handleFilter={handleFilter}
-                  filterTitle={translate("Select Type")}
-                  currentFilterStateData={selectedVechile}
-                  average={plannedSource?.average}
-                  current={plannedSource?.current}
-                  filterType={'planned'}
-
-                />
-              </Grid>
-              <Grid item xs={6} md={2}>
-                <CardOverview
-                  title={translate("Collected Unplanned")}
-                  total={
-                    _.chain(unPlannedResponse)
-                      .filter(
-                        (item) =>
-                          !_.isNil(
-                            item["VALUE"] && item["LABEL"] === "COLLECTED"
-                          )
-                      )
-                      .map((item) => item["VALUE"])
-                      .sum()
-                      .value() ?? 0
-                  }
-                  chartConfig={unPlannedSource.chart}
-                  data={unPlannedSource.data}
-                  options={[]}
-                  name={name}
-                  handleFilter={handleFilter}
-                  filterTitle={translate("Select Type")}
-                  currentFilterStateData={selectedVechile}
-                  average={unPlannedSource?.average}
-                  current={unPlannedSource?.current}
-                  filterType={'collected'}
+                          .map((item) => item["VALUE"])
+                          .sum()
+                          .value()) ?? 0
+                      }
+                      chartConfig={weightSource.chart}
+                      data={weightSource.data}
+                      options={[]}
+                      name={name}
+                      handleFilter={handleFilter}
+                      filterTitle={translate("Select Type")}
+                      currentFilterStateData={selectedVechile}
+                      average={weightSource?.average}
+                      current={weightSource?.current}
+                      filterType={'collected'}
 
 
 
+                    />
+                  </Grid>
 
-                />
-              </Grid>
-              <Grid item xs={6} md={2}>
-                {console.log('summm', _.chain(weightResponse)
-                  .filter(
-                    (item) =>
-                      !_.isNil(
-                        item["VALUE"]
-                      )
-                  )
-                  .map((item) => item["VALUE"])
-                  .sum()
-                  .value())}
-                <CardOverview
-                  title={translate("Weight Collected") + " (KG)"}
-                  total={
-                    Math.ceil(_.chain(weightResponse)
-                      .filter(
-                        (item) =>
-                          !_.isNil(
-                            item["VALUE"]
-                          )
-                      )
-                      .map((item) => item["VALUE"])
-                      .sum()
-                      .value()) ?? 0
-                  }
-                  chartConfig={weightSource.chart}
-                  data={weightSource.data}
-                  options={[]}
-                  name={name}
-                  handleFilter={handleFilter}
-                  filterTitle={translate("Select Type")}
-                  currentFilterStateData={selectedVechile}
-                  average={weightSource?.average}
-                  current={weightSource?.current}
-                  filterType={'collected'}
-
-
-
-                />
-              </Grid>
-
-            </Grid>
-          )}
+                </Grid>
+              )}
           {dashboardType === "truck" ? (
             <Grid
               container
@@ -1476,41 +1616,45 @@ function Dashboard() {
               )}
             </Grid>
           ) : (
-            <Grid
-              container
-              spacing={2}
-              sx={{
-                padding: "2rem 0",
-              }}
-            >
+            dashboardType === "weightDisposal" ?
+              <></>
+              :
 
-              {average && (
-                <Grid item xs={6} md={4}>
-                  <ContainerAverageCollectedChart
+              <Grid
+                container
+                spacing={2}
+                sx={{
+                  padding: "2rem 0",
+                }}
+              >
 
-                    name={name}
-                  />
-                </Grid>
-              )}
-              {/* Total Vehicle */}
-              {driverPerformance && (
-                <Grid item xs={6} md={4}>
-                  <ContainerDriverCollectedChart
+                {average && (
+                  <Grid item xs={6} md={4}>
+                    <ContainerAverageCollectedChart
 
-                    name={name}
-                  />
-                </Grid>
-              )}
-              {/* Vehicle Performance */}
-              {vechilePerformance && (
-                <Grid item xs={6} md={4}>
-                  <ContainerVehicleCollectedChart
+                      name={name}
+                    />
+                  </Grid>
+                )}
+                {/* Total Vehicle */}
+                {driverPerformance && (
+                  <Grid item xs={6} md={4}>
+                    <ContainerDriverCollectedChart
 
-                    name={name}
-                  />
-                </Grid>
-              )}
-            </Grid>
+                      name={name}
+                    />
+                  </Grid>
+                )}
+                {/* Vehicle Performance */}
+                {vechilePerformance && (
+                  <Grid item xs={6} md={4}>
+                    <ContainerVehicleCollectedChart
+
+                      name={name}
+                    />
+                  </Grid>
+                )}
+              </Grid>
           )}
         </Box>
       </LayoutContainer>
