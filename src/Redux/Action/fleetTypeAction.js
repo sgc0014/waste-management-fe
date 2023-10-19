@@ -35,7 +35,9 @@ import {
   GET_ALL_VEHICLES_TYPES,
   ADD_NEW_VEHICLE_TYPE_SUCCESS,
   DELETE_MULTIPLE_VEHICLES_TYPE,
-  GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE
+  GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE,
+  GET_ALL_VEHICLE_MANUFACTURER,
+  DELETE_SINGLE_VEHICLES_TYPE
 } from "./types.js";
 
 // Get all vehicles
@@ -184,10 +186,10 @@ const updateVehicleError = (error) => ({
   updateVehicleError: error,
 });
 
-export const updateVehicle = (data, id) => (dispatch) => {
+export const updateVehicleType = (data, id) => (dispatch) => {
   dispatch(updateVehicleRequest());
   axios
-    .put(`/fleet/updateSingleVehicleType/${id}`, data)
+    .put(`/fleet/updateSingleVehicleType/${id}/`, data)
     .then((response) => {
       if (response.status === 200) {
         let updatedData = data;
@@ -206,11 +208,18 @@ export const getSingleVehicletYPEUpdateResponse = (SingleVehicle) => {
 // Get all vehicle types
 export const getAllVehicleTypes = () => (dispatch) =>
   axios
-    .get("/fleet/VehicleTypes/")
+    .get("/fleet/allVehicleTypes/")
     .then((response) => dispatch(getAllVehicleTypesResponse(response.data)));
+export const getAllVehicleManufacturer = () => (dispatch) =>
+  axios
+    .get("/fleet/allVehicleManufacturer")
+    .then((response) => dispatch(getAllVehicleManufacturerResponse(response.data)));
 
 export const getAllVehicleTypesResponse = (allVehicles) => {
   return { type: GET_ALL_VEHICLE_TYPES, payload: allVehicles };
+};
+export const getAllVehicleManufacturerResponse = (allVehicles) => {
+  return { type: GET_ALL_VEHICLE_MANUFACTURER, payload: allVehicles };
 };
 
 // Add vehcile
@@ -248,11 +257,11 @@ export const deleteSingleVehicleType = (id) => (dispatch) =>
     if (response?.status === 204) {
       dispatch({ type: REMOVE_ALL_VEHICLE_TYPE, payload: id });
     }
-    dispatch(deletedSingleVehicle(response));
+    dispatch(deletedSingleVehicleTypeSuccess(response));
   });
 
-export const deletedSingleVehicle = (deletedVehicle) => {
-  return { type: DELETE_SINGLE_VEHICLES, payload: deletedVehicle };
+export const deletedSingleVehicleTypeSuccess = (deletedVehicle) => {
+  return { type: DELETE_SINGLE_VEHICLES_TYPE, payload: deletedVehicle };
 };
 
 // DELETE MULTIPLE VEHICLES

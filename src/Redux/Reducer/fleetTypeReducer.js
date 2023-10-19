@@ -4,7 +4,7 @@ import {
   GET_ALL_VEHICLE_GROUPS,
   GET_SINGLE_VEHICLE,
   GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE,
-  DELETE_SINGLE_VEHICLES,
+  DELETE_SINGLE_VEHICLES_TYPE,
   DELETE_MULTIPLE_VEHICLES_TYPE,
   GET_ADDED_VEHICLE_GROUP_SUCCESS,
   GET_SINGLE_VEHICLE_GROUP,
@@ -29,19 +29,20 @@ import {
   UPDATE_ALL_VEHICLE_TYPE,
   REMOVE_ALL_VEHICLE_TYPE,
   SET_DRIVER_PASSWORD,
-  GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS
+  GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
+  GET_ALL_VEHICLE_MANUFACTURER
 } from '../Action/types.js';
 
 const initialState = {
   allVehicleType: {},
   Vehicles: [],
   allVehicleByCustomer: [],
-  allVehicleType: {},
   successAddedVehicle: {},
+  addNewVehicleTypeSucess: {},
   allVehicleGroup: {},
   singleVehicle: {},
   successUpdatedVehicle: {},
-  deletedSingleVehicle: {},
+  deletedSingleVehicleType: {},
   deletedSelectedVehicles: {},
   successAddedVehicleGroup: {},
   singleVehicleGroup: {},
@@ -50,7 +51,8 @@ const initialState = {
   deletedSelectedVehicleGroup: {},
   vehicleSchedule: [],
   getVehicleListRequestFail: false,
-  DriverPassword: {}
+  DriverPassword: {},
+  allVehicleManufacturer: []
 };
 
 const fleetReducer = (state = initialState, action) => {
@@ -108,7 +110,7 @@ const fleetReducer = (state = initialState, action) => {
         loading: false,
         addNewVehicleLoading: false,
         addNewVehicleError: null,
-        addNewVehicleSucess: action.addNewVehicleSucess,
+        addNewVehicleTypeSucess: action.addNewVehicleTypeSucess,
         currentAction: action.type
       };
     }
@@ -149,10 +151,10 @@ const fleetReducer = (state = initialState, action) => {
         currentAction: action.type
       };
 
-    case DELETE_SINGLE_VEHICLES:
+    case DELETE_SINGLE_VEHICLES_TYPE:
       return {
         ...state,
-        deletedSingleVehicle: action.payload,
+        deletedSingleVehicleType: action.payload,
         currentAction: action.type
       };
 
@@ -219,6 +221,11 @@ const fleetReducer = (state = initialState, action) => {
         createdByOfVehiclesList: action.createdByOfVehiclesList
       };
 
+    case GET_ALL_VEHICLE_MANUFACTURER:
+      return {
+        ...state,
+        allVehicleManufacturer: action.payload
+      }
     case GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_START:
       return {
         ...state,

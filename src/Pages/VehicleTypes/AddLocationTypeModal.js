@@ -8,7 +8,7 @@ import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSel
 
 import { CheckIsItAccessible } from '../../Helper';
 
-import { saveLocationType } from "../../Redux/Action/locationAction";
+import { AddVehicleType } from "../../Redux/Action/fleetTypeAction";
 import { getAllCustomers } from "../../Redux/Action/userAction";
 import { validateLocationTypeDetails } from '../../helpers/Validation';
 import { toast } from 'react-toastify';
@@ -21,17 +21,17 @@ function AddLocationTypeModal(props) {
   const dispatch = useDispatch();
 
   const { allCustomer } = useSelector((state) => state.userReducer);
-  const { successAddLocationType } = useSelector((state) => state.locationReducer);
+  const { addNewVehicleTypeSucess, allVehicleManufacturer } = useSelector((state) => state.fleetTypeReducer);
 
-  const [locationTypeName, setLocationTypeName] = useState("");
-  const [locationDescription, setLocationDescription] = useState("");
-  const [locationTypeAttribute, setLocationTypeAttribute] = useState([]);
+
   const [customerGroups, setCustomerGroups] = useState([]);
+  const [manufacturer, setManufacturer] = useState([]);
   const [customersOptions, setCustomersOptions] = useState([]);
   const [vehicleTypeName, setVehicleTypeName] = useState("");
   const [disposalType, setDisposalType] = useState("");
   const [truckMinWeight, setTruckMinWeight] = useState("");
   const [truckMaxWeight, setTruckMaxWeight] = useState("");
+  const [description, setDescription] = useState("");
 
   useEffect(() => {
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
@@ -45,43 +45,78 @@ function AddLocationTypeModal(props) {
   }, [allCustomer]);
 
   function resetForm() {
-    setLocationTypeName("");
-    setLocationDescription("");
-    setLocationTypeAttribute([]);
+    setVehicleTypeName("");
+    setDisposalType("")
+    setTruckMinWeight("");
+    setTruckMaxWeight("");
     setCustomerGroups([]);
   }
+  const validateLocationTypeDetails = (locationTypeDetailsProps = {}) => {
+    const { vehicleTypeName, manufacturer, truckMinWeight, truckMaxWeight } = locationTypeDetailsProps;
 
+    if (vehicleTypeName === "") {
+      toast.error("Please Enter Name.");
+      return false;
+    }
+    if (disposalType === "") {
+      toast.error("Please Disposal Type Name.");
+      return false;
+    }
+    if (manufacturer.length === 0) {
+      toast.error("Please add manufacturer.");
+      return false;
+
+    }
+    if (truckMinWeight.length === 0) {
+      toast.error("Please add Truck Min Weight.");
+      return false;
+
+    }
+    if (truckMaxWeight.length === 0) {
+      toast.error("Please add Truck Max Weight.");
+      return false;
+
+    }
+
+
+    return true;
+  };
   function createLocationTypes() {
-    const isValidLocationTypeDetails = validateLocationTypeDetails({ locationTypeName, locationTypeAttribute });
+    const isValidLocationTypeDetails = validateLocationTypeDetails({ vehicleTypeName, disposalType, manufacturer, truckMinWeight, truckMaxWeight });
+
     if (isValidLocationTypeDetails) {
       const customerIds = customerGroups.map((data) => data.id);
 
       const locationTypesDetailsJson = {
-        name: locationTypeName,
-        description: locationDescription,
+        name: vehicleTypeName,
         customer: customerIds,
+        disposal_type: disposalType,
+        truck_min_weight: truckMinWeight,
+        truck_max_weight: truckMaxWeight,
+        vehicle_manufacturer: manufacturer.length ? manufacturer[0]?.id : []
+
       };
 
-      dispatch(saveLocationType(locationTypesDetailsJson));
+      dispatch(AddVehicleType(locationTypesDetailsJson));
     }
   }
 
   useEffect(() => {
-    if (successAddLocationType.status === 201) {
-      toast.success("Location Type Added Successfully.");
+    if (addNewVehicleTypeSucess.status === 201) {
+      toast.success("Vehicle Type Added Successfully.");
       (actionSaveButtonType == "SAVE") && props.onSave();
       resetForm();
       dispatch(setInitialVal());
 
-    } else if (successAddLocationType.status === 400) {
-      toast.error(successAddLocationType?.data?.detail);
+    } else if (addNewVehicleTypeSucess.status === 400) {
+      toast.error(addNewVehicleTypeSucess?.data?.detail);
       dispatch(setInitialVal());
-    } else if (successAddLocationType.status === 500) {
+    } else if (addNewVehicleTypeSucess.status === 500) {
       toast.error("Something went wrong!!");
       dispatch(setInitialVal());
     }
     actionSaveButtonType = "";
-  }, [successAddLocationType]);
+  }, [addNewVehicleTypeSucess]);
 
   return (
     <Modal
@@ -108,7 +143,8 @@ function AddLocationTypeModal(props) {
                   name="nameLocationType"
                   placeholder="Name_Here"
                   value={vehicleTypeName}
-                  readOnly
+                  onChange={(e) => setVehicleTypeName(e.target.value)}
+
                 />
               </Form.Group>
             </Col>
@@ -124,7 +160,8 @@ function AddLocationTypeModal(props) {
                   name="nameLocationType"
                   placeholder="Name_Here"
                   value={disposalType}
-                  readOnly
+                  onChange={(e) => setDisposalType(e.target.value)}
+
                 />
               </Form.Group>
             </Col>
@@ -140,7 +177,8 @@ function AddLocationTypeModal(props) {
                   name="nameLocationType"
                   placeholder="Name_Here"
                   value={truckMinWeight}
-                  readOnly
+                  onChange={(e) => setTruckMinWeight(e.target.value)}
+
                 />
               </Form.Group>
             </Col>
@@ -155,7 +193,8 @@ function AddLocationTypeModal(props) {
                   name="nameLocationType"
                   placeholder="Name_Here"
                   value={truckMaxWeight}
-                  readOnly
+                  onChange={(e) => setTruckMaxWeight(e.target.value)}
+
                 />
               </Form.Group>
             </Col>
@@ -171,6 +210,34 @@ function AddLocationTypeModal(props) {
                 />
               </Col>
             )}
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Vehicle Manufacturer")}</Form.Label>
+              <CustomMultiSelect
+                options={allVehicleManufacturer?.results ?? []}
+                displayValue="title"
+                selectedValues={manufacturer}
+                onSelect={(data) => setManufacturer(data)}
+                onRemove={(data) => setManufacturer(data)}
+              />
+            </Col>
+            <Col lg={12}>
+              <Form.Group className="mb-3" controlId="">
+                <Form.Label>{translate("Description")} </Form.Label>
+                <FloatingLabel controlId="floatingTextarea2">
+                  <Form.Control
+                    as="textarea"
+                    placeholder="Short_Description_Here_(50_words)"
+                    style={{ height: "100px" }}
+                    value={description}
+
+                    onChange={(e) =>
+                      setDescription(e.target.value)
+
+                    }
+                  />
+                </FloatingLabel>
+              </Form.Group>
+            </Col>
           </Row>
         </Form>
       </Modal.Body>

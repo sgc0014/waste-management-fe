@@ -2,10 +2,10 @@
 import { Modal, Button } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { deleteLocationType } from '../../Redux/Action/locationAction';
+import { deleteSelectedVehiclesType, deleteSingleVehicleType } from '../../Redux/Action/fleetTypeAction';
 import { toast } from 'react-toastify';
 import { useEffect } from 'react';
-import { DELETE_LOCATION_TYPE } from '../../Redux/Action/types';
+import { DELETE_LOCATION_TYPE, DELETE_SINGLE_VEHICLES_TYPE } from '../../Redux/Action/types';
 import { translate } from '../../helpers/common';
 
 function DeleteLocationTypeModel(props) {
@@ -13,19 +13,19 @@ function DeleteLocationTypeModel(props) {
 
   const dispatch = useDispatch();
 
-  const { suceessDeleteLocationType } = useSelector((state) => state.locationReducer);
+  const { deletedSingleVehicleType } = useSelector((state) => state.fleetTypeReducer);
 
   useEffect(() => {
-    if (suceessDeleteLocationType === 204) {
-      toast.success("Location_Type_Deleted_Successfully.");
-      dispatch({ type: DELETE_LOCATION_TYPE, payload: false })
+    if (deletedSingleVehicleType?.status === 204) {
+      toast.success("Vehicle_Type_Deleted_Successfully.");
+      dispatch({ type: DELETE_SINGLE_VEHICLES_TYPE, payload: false })
       props.onDelete();
     }
-  }, [suceessDeleteLocationType]);
+  }, [deletedSingleVehicleType]);
 
   function handleHideViewLocationDetailsModel() { props.onHide() }
   function handleCancelLocationTypeDetailsView() { props.onCancel() }
-  function handleDeleteLocationTypeDetails() { dispatch(deleteLocationType(locationTypeDetails?.id)); }
+  function handleDeleteLocationTypeDetails() { dispatch(deleteSingleVehicleType(locationTypeDetails?.id)); }
 
   return (
     <Modal
@@ -36,10 +36,10 @@ function DeleteLocationTypeModel(props) {
 
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Delete_Location_Type")}</Modal.Title>
+        <Modal.Title>{translate("Delete_Vehicle_Type")}</Modal.Title>
       </Modal.Header>
       <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
-        {translate("Are_you_sure_you_want_to_delete_this_location_type?")}
+        {translate("Are_you_sure_you_want_to_delete_this_Vehicle_type?")}
       </Modal.Body>
       <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Button

@@ -9,23 +9,40 @@ import { translate } from '../../helpers/common';
 
 function ViewLocationTypeModel(props) {
   const { locationTypeDetails } = props;
+  const { addNewVehicleTypeSucess, allVehicleManufacturer } = useSelector((state) => state.fleetTypeReducer);
+
+
+  const [locationDescription, setLocationDescription] = useState("");
+  const [locationTypeAttribute, setLocationTypeAttribute] = useState([]);
+  const [customerGroups, setCustomerGroups] = useState([]);
 
   const [vehicleTypeName, setVehicleTypeName] = useState("");
   const [disposalType, setDisposalType] = useState("");
   const [truckMinWeight, setTruckMinWeight] = useState("");
   const [truckMaxWeight, setTruckMaxWeight] = useState("");
-  const [locationDescription, setLocationDescription] = useState("");
-  const [locationTypeAttribute, setLocationTypeAttribute] = useState([]);
-  const [customerGroups, setCustomerGroups] = useState([]);
-  const [createdBy, setCreatedBy] = useState("");
+  const [manufacturer, setManufacturer] = useState([]);
+  const [description, setDescription] = useState("");
+
+
+
+
 
 
   useEffect(() => {
     setVehicleTypeName(locationTypeDetails?.name);
-    setLocationDescription(locationTypeDetails?.description);
-    setLocationTypeAttribute(locationTypeDetails?.attribute || "");
-    setCustomerGroups(locationTypeDetails?.customer);
-    setCreatedBy(`${locationTypeDetails?.created_by?.username} ${moment(locationTypeDetails?.createdAt).format("DD-MM-YYYY")}`);
+    setDisposalType(locationTypeDetails?.disposal_type || "");
+    setCustomerGroups(
+      locationTypeDetails?.customer?.map((data) => ({
+        id: data.id,
+        name: data.customer_name,
+      })));
+    setTruckMinWeight(locationTypeDetails?.truck_min_weight)
+    setTruckMaxWeight(locationTypeDetails?.truck_max_weight)
+    if (locationTypeDetails?.vehicle_manufacturer) {
+      setManufacturer([locationTypeDetails?.vehicle_manufacturer])
+    }
+
+
   }, [locationTypeDetails]);
 
   function handleHideViewLocationDetailsModel() { props.onHide() }
@@ -118,7 +135,35 @@ function ViewLocationTypeModel(props) {
                 />
               </Col>
             )}
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Vehicle Manufacturer")}</Form.Label>
+              <CustomMultiSelect
+                options={allVehicleManufacturer?.results ?? []}
 
+                displayValue="title"
+                selectedValues={manufacturer}
+                onSelect={(data) => setManufacturer(data)}
+                onRemove={(data) => setManufacturer(data)}
+              />
+            </Col>
+            <Col lg={12}>
+              <Form.Group className="mb-3" controlId="">
+                <Form.Label>{translate("Description")} </Form.Label>
+                <FloatingLabel controlId="floatingTextarea2">
+                  <Form.Control
+                    as="textarea"
+                    placeholder="Short_Description_Here_(50_words)"
+                    style={{ height: "100px" }}
+                    value={description}
+
+                    onChange={(e) =>
+                      setDescription(e.target.value)
+
+                    }
+                  />
+                </FloatingLabel>
+              </Form.Group>
+            </Col>
           </Row>
         </Form>
       </Modal.Body>
