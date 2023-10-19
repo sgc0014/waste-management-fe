@@ -88,6 +88,13 @@ const initialState = {
 
 
   ],
+  truckWeightFilterBy: [
+    { name: ('Vehicle'), value: 'plate_id' },
+    { name: ('City'), value: 'city' },
+    { name: 'Zone', value: 'zone' },
+    { name: ('Region'), value: 'region' },
+    { name: ('Site'), value: 'site' },
+  ],
   group_by: { name: 'City', value: 'city' },
 
 
@@ -128,7 +135,40 @@ const initialState = {
     },
 
   ],
+  truckWeightMeasureOptions: [
 
+    {
+      name: 'Vehicle Type',
+      value: 'vehicleType'
+    },
+    {
+      name: 'Weight Type',
+      value: 'weightType'
+    },
+    // {
+    //   name: 'Location Type',
+    //   value: 'locationType'
+    // },
+
+
+  ],
+  vehicleTypeWeightOptions: [
+    {
+      name: 'Net',
+      value: 'Net'
+    },
+    {
+      name: 'Gross',
+      value: 'Gross'
+    },
+  ],
+  locationTypeOptions: [
+
+  ],
+  selectedVehicleType: [],
+  selectedVehicleWeight: [],
+  selectedLocationType: [],
+  vehicleTypeOptions: [],
   positionData: [
 
   ],

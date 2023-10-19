@@ -68,7 +68,12 @@ const ClassesComponent = ({
     containerCollectedOptions,
     serialsList,
     containerFullness,
-    containerFullnessOptions
+    containerFullnessOptions,
+    selectedVehicleType,
+    truckWeightMeasureOptions,
+    vehicleTypeOptions,
+    vehicleTypeWeightOptions,
+    selectedVehicleWeight
   } = filterState;
 
   const location = useLocation();
@@ -232,6 +237,28 @@ const ClassesComponent = ({
     }
     return el
   });
+  const newOptions3 = truckWeightMeasureOptions?.map((el) => {
+
+    if (el?.value === "vehicleType") {
+      return {
+        ...el,
+        options: vehicleTypeOptions,
+        filterName: "vehicleType",
+        filterValue: selectedVehicleType,
+        showOnlyName: "selectedVehicleType",
+      };
+    }
+    if (el?.value === "weightType") {
+      return {
+        ...el,
+        options: vehicleTypeWeightOptions,
+        filterName: "weightType",
+        filterValue: selectedVehicleWeight,
+        showOnlyName: "selectedVehicleWeight",
+      };
+    }
+  });
+  console.log('newOptions3', newOptions3)
 
 
   const handleReset = () => {
@@ -438,38 +465,71 @@ const ClassesComponent = ({
             singleSelect={true}
           />
         </Box>
-      ) : (
-        <Box display={"flex"} flexDirection={"column"}>
+      ) :
+        stateDashboardType === 'weightDisposal' ?
+          <Box display={"flex"} flexDirection={"column"}>
 
-          {newOptions1.map((option, index) => (
-            <CollapseList
-              key={index}
-              displaySelectedValue
-              selectedData={filterState[option?.showOnlyName]}
-              handleAddData={(data) =>
-                handleAddVechile(
-                  data,
-                  option?.showOnlyName,
-                  option?.singleSelect ?? false
-                )
-              }
-              handleRemoveData={(data) =>
-                handleRemoveVechile(data, option?.showOnlyName)
-              }
-              enableTab={enableTab}
-              handleReset={handleReset}
-              title={option?.name}
-              handleSetTab={handleSetTab}
-              data={option?.options}
-              activeTab={option?.name}
-              handleAddParentData={() => handleAddParentData(option)}
-              handleRemoveParentData={() => handleRemoveParentData(option)}
-              parentSelected={checkifAlreadyExists(option?.value)}
-              showSelected={true}
-            />
-          ))}
-        </Box>
-      )}
+            {newOptions3.map((option, index) => (
+              <CollapseList
+                key={index}
+                displaySelectedValue
+                selectedData={filterState[option?.showOnlyName]}
+                handleAddData={(data) =>
+                  handleAddVechile(
+                    data,
+                    option?.showOnlyName,
+                    option?.singleSelect ?? false
+                  )
+                }
+                handleRemoveData={(data) =>
+                  handleRemoveVechile(data, option?.showOnlyName)
+                }
+                enableTab={enableTab}
+                handleReset={handleReset}
+                title={option?.name}
+                handleSetTab={handleSetTab}
+                data={option?.options}
+                activeTab={option?.name}
+                handleAddParentData={() => handleAddParentData(option)}
+                handleRemoveParentData={() => handleRemoveParentData(option)}
+                parentSelected={checkifAlreadyExists(option?.value)}
+                showSelected={true}
+              />
+            ))}
+          </Box>
+          :
+          (
+            <Box display={"flex"} flexDirection={"column"}>
+
+              {newOptions1.map((option, index) => (
+                <CollapseList
+                  key={index}
+                  displaySelectedValue
+                  selectedData={filterState[option?.showOnlyName]}
+                  handleAddData={(data) =>
+                    handleAddVechile(
+                      data,
+                      option?.showOnlyName,
+                      option?.singleSelect ?? false
+                    )
+                  }
+                  handleRemoveData={(data) =>
+                    handleRemoveVechile(data, option?.showOnlyName)
+                  }
+                  enableTab={enableTab}
+                  handleReset={handleReset}
+                  title={option?.name}
+                  handleSetTab={handleSetTab}
+                  data={option?.options}
+                  activeTab={option?.name}
+                  handleAddParentData={() => handleAddParentData(option)}
+                  handleRemoveParentData={() => handleRemoveParentData(option)}
+                  parentSelected={checkifAlreadyExists(option?.value)}
+                  showSelected={true}
+                />
+              ))}
+            </Box>
+          )}
       <ResetButton handleReset={handleReset} />
     </Box>
   );

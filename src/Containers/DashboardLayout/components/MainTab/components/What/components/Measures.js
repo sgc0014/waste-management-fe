@@ -39,6 +39,7 @@ const MeasuresComponent = ({
     driverOptions,
     selectedVechile,
     selectedDriverClass,
+    truckWeightFilterBy
   } = useSelector((state) => state.filterReducer);
 
   const dispatch = useDispatch();
@@ -76,7 +77,9 @@ const MeasuresComponent = ({
       ? filterBy
       : stateDashboardType === "input3"
         ? input3FilterBy
-        : containerFilterBy;
+        : stateDashboardType === "weightDisposal"
+          ? truckWeightFilterBy
+          : containerFilterBy;
 
   const handleAddVechile = (option, showOnlyName, single = false) => {
     if (!single) {

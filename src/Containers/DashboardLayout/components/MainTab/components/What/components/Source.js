@@ -108,6 +108,7 @@ const SourceComponent = ({
         parentSelected={stateDashboardType === "truck"}
         activeTab={"vehicle"}
       />
+
       <CollapseList
         selectedData={selectedVechile}
         handleAddData={(data) => handleAddVechile(data, "vehicle")}
@@ -156,32 +157,20 @@ const SourceComponent = ({
       />{" "}
       <CollapseList
         selectedData={selectedVechile}
-        handleAddData={handleAddVechile}
-        handleRemoveData={handleRemoveVechile}
+        handleAddData={(data) => handleAddVechile(data, "vehicle")}
+        handleRemoveData={(data) => handleRemoveVechile(data, "vehicle")}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={"Street Litter Containers"}
+        title={"Truck Weight"}
         handleSetTab={handleSetTab}
         data={vechiles}
-        handleAddParentData={() => {}}
-        handleRemoveParentData={() => {}}
-        parentSelected={false}
-        activeTab={"litter"}
+        handleAddParentData={() => {
+          handleAddParentData("weightDisposal");
+        }}
+        parentSelected={stateDashboardType === "weightDisposal"}
+        activeTab={"weightDisposal"}
       />
-      <CollapseList
-        selectedData={selectedVechile}
-        handleAddData={handleAddVechile}
-        handleRemoveData={handleRemoveVechile}
-        enableTab={enableTab}
-        handleReset={handleReset}
-        title={"Street Cleaners"}
-        handleSetTab={handleSetTab}
-        data={vechiles}
-        handleAddParentData={() => {}}
-        handleRemoveParentData={() => {}}
-        parentSelected={false}
-        activeTab={"cleaners"}
-      />
+
       <ResetButton handleReset={handleReset} />
     </Box>
   );

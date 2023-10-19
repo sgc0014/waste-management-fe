@@ -93,7 +93,8 @@ function AddLocationTypeModal(props) {
         disposal_type: disposalType,
         truck_min_weight: truckMinWeight,
         truck_max_weight: truckMaxWeight,
-        vehicle_manufacturer: manufacturer.length ? manufacturer[0]?.id : []
+        vehicle_manufacturer: manufacturer.length ? manufacturer[0]?.id : [],
+        description: description
 
       };
 
