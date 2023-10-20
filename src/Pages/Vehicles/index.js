@@ -22,7 +22,6 @@ import { MdChevronLeft } from 'react-icons/md';
 import ImportCSV from '../../assets/images/Import-CSV.svg';
 import {
   getAllVehicles,
-  getAllVehicleTypes,
   AddVehicle,
   updateVehicle,
   deleteSingleVehicle,
@@ -73,6 +72,7 @@ import {
   allSiteByCustomer,
   getAllSitesWithLimitedData
 } from '@/Redux/Action/siteAction';
+import { getAllVehicleTypes } from '@/Redux/Action/fleetTypeAction';
 
 let PageSize = 10;
 
@@ -83,6 +83,8 @@ function Vehicles() {
   const browserLocation = useLocation();
   const { allObject } = useSelector((state) => state.objectReducer);
   const { showLoader } = useSelector((state) => state.contractReducer);
+  const { allVehicleType } =
+    useSelector((state) => state.fleetTypeReducer);
   const isLoading = false;
   const [show, setShow] = useState(false);
   const { Locations, allLocationType, allLocationByCustomer } = useSelector(
@@ -96,7 +98,6 @@ function Vehicles() {
   const { Drivers } = useSelector((state) => state.driverReducer);
   const {
     allVehicle,
-    allVehicleType,
     // singleVehicle,
     deletedSingleVehicle,
     deletedSelectedVehicles,
@@ -391,12 +392,12 @@ function Vehicles() {
       link_object: tempObject,
       link_site: tempLinkSite,
       link_region: tempLinkRegion,
-
       drivers: tempDriver,
       hourly_cost: hourlyCost,
       currency: currency,
       gps_id: gps_id
     };
+    console.log('vehicleData', vehicleData, VehicleType)
     if (validateStatus) {
       dispatch(AddVehicle(vehicleData));
       SetCurrentPageVehicles(1);
@@ -1049,8 +1050,8 @@ function Vehicles() {
                             disabled={ActionType === 'view'}
                           >
                             <option>{translate('Select_Type')}</option>
-                            {allVehicleType.length > 0 &&
-                              allVehicleType?.map((cityData) => {
+                            {allVehicleType?.results && allVehicleType?.results.length > 0 &&
+                              allVehicleType?.results?.map((cityData) => {
                                 return (
                                   <>
                                     <option value={cityData.id}>
