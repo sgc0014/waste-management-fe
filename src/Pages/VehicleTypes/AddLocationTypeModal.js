@@ -252,7 +252,7 @@ function AddLocationTypeModal(props) {
           </Button>
         </div>
         <div className="model-footer-right">
-          <Button
+          {/* <Button
             className="btn-outline"
             variant=""
             onClick={() => {
@@ -261,7 +261,7 @@ function AddLocationTypeModal(props) {
             }}
           >
             {translate("Save_&_Add_Another")}
-          </Button>
+          </Button> */}
           <Button
             className="btn-fill"
             variant=""

@@ -44,11 +44,11 @@ function DeleteAllLocationTypeModel(props) {
 
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Delete_Vehicle_Type")}</Modal.Title>
+        <Modal.Title>{translate("Delete Vehicle Type")}</Modal.Title>
       </Modal.Header>
       <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         {translate(
-          "Are_you_sure_you_want_to_delete_all_selected_Vehicle_types?"
+          "Are you sure you want to delete this Vehicle types?"
         )}
       </Modal.Body>
       <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
