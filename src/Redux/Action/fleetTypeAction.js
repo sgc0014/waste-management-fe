@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import axios from "../../axiosConfig.js";
 import {
   GET_ALL_VEHICLES,
@@ -132,7 +133,11 @@ export const updateSingleVehicleGroup = (data, id) => (dispatch) =>
     .put(`/fleet/updateSingleVehicleGroup/${id}`, data)
     .then((response) =>
       dispatch(getSingleUpdatedVehicleResponse(response.status))
-    );
+    ).catch((e) => {
+      toast.error(e?.response?.data?.detail ?? 'Something went wrong.')
+
+      dispatch(addNewVehicleError(e.response))
+    });
 
 export const getSingleUpdatedVehicleResponse = (SingleVehicleGroup) => {
   return {
@@ -246,9 +251,17 @@ export const AddVehicleType = (data) => (dispatch) => {
       if (response.status === 201 || response.status === 200) {
         dispatch({ type: ADD_ALL_VEHICLE_TYPE, payload: response });
         dispatch(addNewVehicleTypeSucess(response));
-      } else dispatch(addNewVehicleError(response));
+      } else {
+        dispatch(addNewVehicleError(response))
+        toast.error('Something went wrong.')
+      };
     })
-    .catch((e) => dispatch(addNewVehicleError(e.response)));
+    .catch((e) => {
+      toast.error(e?.response?.data?.detail ?? 'Something went wrong.')
+
+
+      dispatch(addNewVehicleError(e.response))
+    });
 };
 
 //delete single vehicle

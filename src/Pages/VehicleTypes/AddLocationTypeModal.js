@@ -14,6 +14,7 @@ import { validateLocationTypeDetails } from '../../helpers/Validation';
 import { toast } from 'react-toastify';
 import { setInitialVal } from '../../Redux/Action/locationAction';
 import { translate } from '../../helpers/common';
+import { ADD_NEW_VEHICLE_TYPE_SUCCESS } from '@/Redux/Action/types';
 
 let actionSaveButtonType = "";
 
@@ -105,6 +106,8 @@ function AddLocationTypeModal(props) {
   useEffect(() => {
     if (addNewVehicleTypeSucess.status === 201) {
       toast.success("Vehicle Type Added Successfully.");
+      dispatch({ type: ADD_NEW_VEHICLE_TYPE_SUCCESS, addNewVehicleTypeSucess: {} });
+
       (actionSaveButtonType == "SAVE") && props.onSave();
       resetForm();
       dispatch(setInitialVal());
