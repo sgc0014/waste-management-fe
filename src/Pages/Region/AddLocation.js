@@ -312,7 +312,7 @@ function AddLocation(props) {
               </Form.Group>
             </Col>
 
-            <Col lg={12}>
+            {/* <Col lg={12}>
               <Form.Group className="mb-3">
                 <Form.Label>{translate("Description")} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
@@ -325,7 +325,7 @@ function AddLocation(props) {
                   />
                 </FloatingLabel>
               </Form.Group>
-            </Col>
+            </Col> */}
 
           </Row>
         </Form>

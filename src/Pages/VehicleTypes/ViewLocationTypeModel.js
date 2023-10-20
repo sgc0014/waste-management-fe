@@ -31,6 +31,7 @@ function ViewLocationTypeModel(props) {
   useEffect(() => {
     setVehicleTypeName(locationTypeDetails?.name);
     setDisposalType(locationTypeDetails?.disposal_type || "");
+
     setCustomerGroups(
       locationTypeDetails?.customer?.map((data) => ({
         id: data.id,
@@ -129,7 +130,7 @@ function ViewLocationTypeModel(props) {
               <Col lg={12} className="my-3">
                 <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                 <CustomMultiSelect
-                  displayValue="customer_name"
+                  displayValue="name"
                   selectedValues={customerGroups}
                   disabled
                 />
