@@ -1185,12 +1185,25 @@ export const filterStart = () => async (dispatch, getState) => {
           ? _.filter(filterState?.cityData, (el) =>
             filterState?.selectedCity.includes(el?.name)
           )
-          : [];
+          :
+          [];
+
+      const filteredZone = filterState?.selectedZone && !!filterState?.selectedZone.length && filterState?.zonesData.length
+        ? _.filter(filterState?.zonesData, (el) =>
+          filterState?.selectedZone.includes(el?.name)
+        )
+        : []
       const cityPolygon = !!filteredCity.length
         ? filteredCity.map((data) => data?.city_coordinates)
         : [];
-
+      const zonePolygon = !!filteredZone.length
+        ? filteredZone.map((data) => data?.polygons?.polygon_latlng[0] ?? [])
+        : [];
+      console.log('cityPolygon', cityPolygon, filteredCity, 'zonePolygon', zonePolygon, filteredZone)
       dispatch(fetchCity(cityPolygon));
+      dispatch(setAllFilter({
+        zonePloygons: zonePolygon
+      }))
 
       dispatch(
         fetchBinDataCountSuccess({

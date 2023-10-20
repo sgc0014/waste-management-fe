@@ -73,11 +73,11 @@ function FilterHeader({ handleFilter,
 
 
   useEffect(() => {
-    if(!allSite?.results || allSite?.results.length === 0){
+    if (!allSite?.results || allSite?.results.length === 0) {
       dispatch(getSiteList());
 
     }
-    if(!allRegion?.results || allRegion?.results.length === 0){
+    if (!allRegion?.results || allRegion?.results.length === 0) {
       dispatch(getRegionList());
 
 

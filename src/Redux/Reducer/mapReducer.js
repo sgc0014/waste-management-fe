@@ -69,6 +69,7 @@ const initialState = {
   loading: false,
   mapLoading: false,
   vssLoading: false,
+  graphData: [],
   group_by: { name: "Vehicle", value: "plate" },
   selectedRange: {
     name: "Last Year",
@@ -541,6 +542,7 @@ const mapReducer = (state = initialState, action) => {
       return {
         ...state,
         error: action.payload,
+        graphData: []
       };
     case GET_DATA_FROM_CLICKED_CONTAINER:
       return {

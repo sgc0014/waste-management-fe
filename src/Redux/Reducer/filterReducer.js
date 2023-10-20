@@ -71,6 +71,7 @@ const initialState = {
   ],
   containerFilterBy: [
     { name: ('City'), value: 'city' },
+    { name: 'Zone', value: 'zone' },
     { name: ('Vehicle'), value: 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE' },
     { name: ('Driver'), value: 'SENSOR_OR_WORK_PLAN_DRIVER_NAME' },
     { name: ('Region'), value: 'region' },
@@ -80,11 +81,19 @@ const initialState = {
   ],
   input3FilterBy: [
     { name: ('City'), value: 'city' },
+    { name: 'Zone', value: 'zone' },
     { name: ('Vehicle'), value: 'plate_id' },
     { name: ('Region'), value: 'region' },
     { name: ('Site'), value: 'site' },
 
 
+  ],
+  truckWeightFilterBy: [
+    { name: ('Vehicle'), value: 'plate_id' },
+    { name: ('City'), value: 'city' },
+    { name: 'Zone', value: 'zone' },
+    { name: ('Region'), value: 'region' },
+    { name: ('Site'), value: 'site' },
   ],
   group_by: { name: 'City', value: 'city' },
 
@@ -126,7 +135,40 @@ const initialState = {
     },
 
   ],
+  truckWeightMeasureOptions: [
 
+    {
+      name: 'Vehicle Type',
+      value: 'vehicleType'
+    },
+    {
+      name: 'Weight Type',
+      value: 'weightType'
+    },
+    // {
+    //   name: 'Location Type',
+    //   value: 'locationType'
+    // },
+
+
+  ],
+  vehicleTypeWeightOptions: [
+    {
+      name: 'Net',
+      value: 'Net'
+    },
+    {
+      name: 'Gross',
+      value: 'Gross'
+    },
+  ],
+  locationTypeOptions: [
+
+  ],
+  selectedVehicleType: [],
+  selectedVehicleWeight: [],
+  selectedLocationType: [],
+  vehicleTypeOptions: [],
   positionData: [
 
   ],
@@ -135,6 +177,7 @@ const initialState = {
   ],
   capacityData: [],
   sizeData: [],
+  zonePloygons: [],
 
   selectedMeasures: [
     // 'Home_Waste_Bin_Position',

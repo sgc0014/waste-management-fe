@@ -29,6 +29,7 @@ import { useLocation } from "react-router-dom";
 import { translate } from "../../helpers/common";
 import { getAllSitesWithLimitedData, getSiteList } from "@/Redux/Action/siteAction";
 import { getAllRegionWithLimitedData, getRegionList } from "@/Redux/Action/regionAction";
+import { getAllVehicleTypes } from "@/Redux/Action/fleetTypeAction";
 
 const drawerWidth = 100;
 
@@ -156,6 +157,9 @@ const LayoutContainer = ({ children }) => {
   const { loading: mapLoading, vssLoading } = useSelector(
     (state) => state.mapReducer
   );
+  const { allVehicleType } = useSelector(
+    (state) => state.fleetTypeReducer
+  );
 
   const handleFilter = () => {
     dispatch(
@@ -190,10 +194,20 @@ const LayoutContainer = ({ children }) => {
     handleClickAway();
   };
 
+  useEffect(() => {
+    //format vehicle type reponse to corrrect option
+    if (allVehicleType) {
+      dispatch(setAllFilter({
+        vehicleTypeOptions: allVehicleType?.results && allVehicleType?.results.length ? allVehicleType?.results.map(el => ({ name: el?.name, value: el?.name })) : []
+      }))
+    }
+  }, [allVehicleType])
+
 
   useEffect(() => {
     dispatch(getAllSitesWithLimitedData());
     dispatch(getAllRegionWithLimitedData());
+    dispatch(getAllVehicleTypes())
     // dispatch(getAllCities());
     // dispatch(getAllZones());
   }, []);

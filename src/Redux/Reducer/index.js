@@ -18,6 +18,7 @@ import workplanDriverReducer from "./workplanDriverReducer";
 import containerReducer from "./ContainerReducer.js";
 import interactiveMapReducer from "./interactiveMapReducer.js";
 import newWorkplanReducer from "./newWorkplanReducer.js";
+import fleetTypeReducer from "./fleetTypeReducer.js";
 import storage from "redux-persist/lib/storage";
 import { persistReducer } from "redux-persist";
 import { LOGOUT } from "../Action/types.js";
@@ -48,6 +49,7 @@ const reducers = combineReducers({
   newWorkplanReducer,
   siteReducer,
   regionReducer,
+  fleetTypeReducer
 });
 
 const rootReducer = (state, action) => {

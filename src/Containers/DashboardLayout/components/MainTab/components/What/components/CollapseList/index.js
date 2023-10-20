@@ -116,16 +116,16 @@ const CollapseList = ({
               <Typography3
                 sx={{ fontWeight: 400, textTransform: "capitalize" }}
               >
-                {translate(title) ?? translate("Truck Disposals")}
+                {title ? translate(title) ?? translate("Truck Disposals") : ''}
               </Typography3>
             </Button>
             <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
-              ({selectedData.length}){translate("Selected")}
+              ({selectedData ? selectedData.length : ''}){translate("Selected")}
             </Typography1>
             {handleSelectAll && (
               <Button onClick={() => handleSelectAll()}>
                 <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
-                  {selectedData.length === data.length
+                  {selectedData && selectedData.length === data.length
                     ? translate("DeSelect All")
                     : translate("Select All")}
                 </Typography1>
@@ -284,7 +284,7 @@ const CollapseList = ({
                 active={parentSelected}
                 sx={{ textTransform: "capitalize" }}
               >
-                {translate(title)}
+                {title ? translate(title) : ''}
                 <Typography1
                   component={"span"}
                   sx={{ fontWeight: 400 }}

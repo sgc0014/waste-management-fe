@@ -1165,7 +1165,6 @@ export const onSelectCurrentWorkplan =
   (workplan, edit = false) =>
     async (dispatch, getState) => {
       const { searchWorkplanList, ruleList } = getState().workplanReducer
-
       try {
         const { data: latestWorkplanDetail } = await axios3.get(`/workplan/work_plan/${workplan?.id}`)
 
@@ -1179,10 +1178,19 @@ export const onSelectCurrentWorkplan =
 
           let allContainers = []
           try {
-
+            const query = {
+              date: moment().format('YYYY-MM-DD'),
+              workplan_id: workplan?.id
+            }
             const { data } = await axios3
               .get(
-                `/workplan/workplan_details/${workplan?.id}/`)
+                `/workplan/workplan_details/${workplan?.id}/`, {
+                params: {
+                  ...query
+                }
+
+              },
+              )
             dispatch(
               setWorkplanAllFilter({
                 completedDetails: data && data?.hasOwnProperty('collected_planned_count') ? data : null
@@ -1420,6 +1428,7 @@ export const onSelectCurrentWorkplan =
           })
         );
       }
+      dispatch(fetchWorkplanActualRoute())
 
 
     };
