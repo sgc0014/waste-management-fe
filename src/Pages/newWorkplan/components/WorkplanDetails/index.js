@@ -327,9 +327,10 @@ function WorkplanDetails() {
   const getLastResult = async () => {
     try {
       const query = {
-        actual_end_time: moment(completedDetails?.latest_workplan_result_date).format('YYYY-MM-DD'),
-        result_id: completedDetails?.latest_workplan_result_id
+        date: moment(completedDetails?.latest_workplan_result_date).format('YYYY-MM-DD'),
+        workplan_id: completedDetails?.selectedWorkplan?.id
       }
+
       const { data } = await axios2
         .get(
           `/workplan/workplan_details/${selectedWorkplan?.id}/`, {
