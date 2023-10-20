@@ -211,10 +211,17 @@ export const getSingleVehicletYPEUpdateResponse = (SingleVehicle) => {
 };
 
 // Get all vehicle types
-export const getAllVehicleTypes = () => (dispatch) =>
+export const getAllVehicleTypes = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
+  const pageNo = (page - 1) * page_size;
+  let baseurl =
+    `/fleet/allVehicleTypes/?` +
+    queryString +
+    (searchString ? `&q=${searchString}` : ``) +
+    (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
   axios
-    .get("/fleet/allVehicleTypes/")
+    .get(baseurl)
     .then((response) => dispatch(getAllVehicleTypesResponse(response.data)));
+}
 export const getAllVehicleManufacturer = () => (dispatch) =>
   axios
     .get("/fleet/allVehicleManufacturer")
