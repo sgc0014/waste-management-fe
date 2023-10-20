@@ -41,7 +41,7 @@ const initialState = {
   addNewVehicleTypeSucess: {},
   allVehicleGroup: {},
   singleVehicle: {},
-  successUpdatedVehicle: {},
+  successUpdatedVehicleType: {},
   deletedSingleVehicleType: {},
   deletedSelectedVehicles: {},
   successAddedVehicleGroup: {},
@@ -147,7 +147,7 @@ const fleetReducer = (state = initialState, action) => {
         ...state,
         updatingVehicle: false,
         updateVehicleError: null,
-        successUpdatedVehicle: action.payload,
+        successUpdatedVehicleType: action.payload,
         currentAction: action.type
       };
 

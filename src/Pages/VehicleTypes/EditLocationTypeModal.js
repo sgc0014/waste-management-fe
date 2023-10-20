@@ -15,7 +15,7 @@ import { validateLocationTypeDetails } from '../../helpers/Validation';
 import { updateSingleLocationTypeDetails } from '../../Redux/Action/locationAction';
 import { updateVehicleType } from '../../Redux/Action/fleetTypeAction';
 import { getAllCustomerNamesList, getAllCustomers } from '../../Redux/Action/userAction';
-import { EDIT_LOCATION_TYPE_REQUEST } from '../../Redux/Action/types';
+import { EDIT_LOCATION_TYPE_REQUEST, GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE } from '../../Redux/Action/types';
 import { translate } from '../../helpers/common';
 
 function EditLocationTypeModal(props) {
@@ -25,7 +25,7 @@ function EditLocationTypeModal(props) {
 
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
 
-  const { successUpdateLocationType } = useSelector((state) => state.locationReducer);
+  const { successUpdatedVehicleType } = useSelector((state) => state.fleetTypeReducer);
 
   const { addNewVehicleTypeSucess, allVehicleManufacturer } = useSelector((state) => state.fleetTypeReducer);
 
@@ -73,11 +73,13 @@ function EditLocationTypeModal(props) {
   }, [locationTypeDetails]);
 
   useEffect(() => {
-    if (successUpdateLocationType) {
+    if (successUpdatedVehicleType && successUpdatedVehicleType === 200) {
       toast.success("Vehicle_Type_Updated_Successfully.");
+      dispatch({ type: GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE, payload: {} });
+
       props.onSave()
     }
-  }, [successUpdateLocationType]);
+  }, [successUpdatedVehicleType]);
 
   const validateLocationTypeDetails = (locationTypeDetailsProps = {}) => {
     const { vehicleTypeName, manufacturer, truckMinWeight, truckMaxWeight } = locationTypeDetailsProps;
