@@ -50,6 +50,7 @@ import { exportWorkplanSummary, setWorkplanAllFilter } from "@/Redux/Action/work
 import { toast } from "react-toastify";
 import axios1, { API } from '../../../../axiosConfig1';
 import axios2 from '../../../../axiosConfig';
+import PastCalendar from "./PastCalendar";
 
 
 const StyledTypo = styled((props) => {
@@ -140,8 +141,6 @@ function WorkplanDetails() {
   const [completedDetailsMode, setCompletedDetailsMode] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [email, setEmail] = React.useState(null);
-  const [dateAnchorEl, setStartDateEl] = React.useState(null);
-  const openDate = Boolean(dateAnchorEl);
   const open = Boolean(anchorEl);
 
   const handleClick = (event) => {
@@ -151,12 +150,7 @@ function WorkplanDetails() {
     setAnchorEl(null);
   };
 
-  const handleDateOpen = (event) => {
-    setStartDateEl(event.currentTarget);
-  };
-  const handleDateClose = () => {
-    setStartDateEl(null);
-  };
+
   const handleSelect = (e) => {
     if (e.target.checked) {
       setSelectedOption([...selectedOption, e.target.value]);
@@ -174,7 +168,7 @@ function WorkplanDetails() {
     }
   };
 
-  const { selectedWorkplan, selectedWorkplanCountainers, workplanType, completedDetails } = useSelector((state) => state.workplanReducer);
+  const { selectedWorkplan, selectedWorkplanCountainers, workplanType, completedDetails, currentWpReportDate } = useSelector((state) => state.workplanReducer);
 
   const StyledImg = (url) => {
     return <img src={url} alt="alt text" style={localStorage.getItem('language') === 'he' ? { marginLeft: "7px" } : { marginRight: "7px" }} />;
@@ -261,8 +255,8 @@ function WorkplanDetails() {
             sites: selectedWorkplan?.sites && selectedWorkplan?.sites.map(el => el?.name).join(','),
             drivers: selectedWorkplan?.assigned_drivers && selectedWorkplan?.assigned_drivers.map(el => (`${el?.first_name} ${el?.last_name}`)).join(','),
             license_plates: selectedWorkplan?.assigned_vehicles && selectedWorkplan?.assigned_vehicles.map(el => el?.vehicle_name).join(','),
-            work_plan_name: selectedWorkplan?.name
-
+            work_plan_name: selectedWorkplan?.name,
+            date: currentWpReportDate
 
 
 
@@ -326,21 +320,27 @@ function WorkplanDetails() {
 
   const getLastResult = async () => {
     try {
+
       const query = {
         date: moment(completedDetails?.latest_workplan_result_date).format('YYYY-MM-DD'),
-        workplan_id: completedDetails?.selectedWorkplan?.id
+
+        workplan_id: selectedWorkplan?.id,
+
+        status: 'ENDED'
       }
 
       const { data } = await axios2
         .get(
-          `/workplan/workplan_details/${selectedWorkplan?.id}/`, {
+          `/workplan/workplan_details/`, {
           params: {
             ...query
           }
         })
       dispatch(
         setWorkplanAllFilter({
-          completedDetails: data && data?.hasOwnProperty('collected_planned_count') ? data : null
+          completedDetails: data && data?.result.hasOwnProperty('collected_planned_count') ? data?.result : null,
+          currentWpReportDate: moment(completedDetails?.latest_workplan_result_date).format('YYYY-MM-DD'),
+
         })
       );
       setCompletedDetailsMode(true)
@@ -358,20 +358,25 @@ function WorkplanDetails() {
   const getPreviousResult = async () => {
     if (completedDetails?.previous_workplan_result_date) {
       try {
+
         const query = {
-          actual_end_time: moment(completedDetails?.previous_workplan_result_date).format('YYYY-MM-DD'),
-          result_id: completedDetails?.previous_workplan_result_id
+          date: moment(completedDetails?.previous_workplan_result_date).format('YYYY-MM-DD'),
+
+          workplan_id: selectedWorkplan?.id,
+
+          status: 'ENDED'
         }
         const { data } = await axios2
           .get(
-            `/workplan/workplan_details/${selectedWorkplan?.id}/`, {
+            `/workplan/workplan_details/`, {
             params: {
               ...query
             }
           })
         dispatch(
           setWorkplanAllFilter({
-            completedDetails: data && data?.hasOwnProperty('collected_planned_count') ? data : null
+            completedDetails: data && data?.result?.hasOwnProperty('collected_planned_count') ? data?.result : null,
+            currentWpReportDate: moment(completedDetails?.previous_workplan_result_date).format('YYYY-MM-DD')
           })
         );
         setCompletedDetailsMode(true)
@@ -464,55 +469,11 @@ function WorkplanDetails() {
         </StyledBox1>
 
 
-        <StyledBox1
-          sx={{
-            alignItems: "center",
-          }}
-        >
-          <StyledTypo1>
-            {StyledImg(calendar2Svg)}
-            {translate("Past Ended Results")}
-          </StyledTypo1>{" "}
-          <Typography
-            sx={{
-              fontSize: "12px",
-              color: "primary",
-              textDecoration: "underline",
-            }}
-            onClick={handleDateOpen}
-          >
-            <Link to="#" >
-              {" "}
-              {translate("Select Date")}
-            </Link>
-          </Typography>
-          <IconButton>
-            <img src={calendar1Svg} alt="calendar" />
-          </IconButton>
-        </StyledBox1>
 
-        <Popover
-          id={"1"}
-          open={openDate}
-          anchorEl={dateAnchorEl}
-          onClose={handleDateClose}
-          anchorOrigin={{
-            vertical: "bottom",
-            horizontal: "left",
-          }}
-          disableScrollLock={true}
-          PaperProps={{
-            sx: {
-              boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
-              borderRadius: "6px",
-              marginTop: "6px",
-              marginRight: "3rem",
 
-              padding: "24px 2px 2px 19px",
-            },
-          }}
-        >
-          <Box sx={{ paddingRight: "2rem" }}>
+        <PastCalendar />
+
+        {/* <Box sx={{ paddingRight: "2rem" }}>
             <Typography
               sx={{
                 fontSize: "22px",
@@ -567,8 +528,7 @@ function WorkplanDetails() {
                 </Box>
               </Box>
             </Box>
-          </Box>
-        </Popover>
+          </Box> */}
       </Box>
     )
   }
