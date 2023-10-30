@@ -150,6 +150,7 @@ const initialState = {
     type: "am",
   },
   repeat: "DAY",
+  currentWpReportDate: moment().format('YYYY-MM-DD'),
   period: 1,
   day_week_month: [],
   containers_quote: 0,
