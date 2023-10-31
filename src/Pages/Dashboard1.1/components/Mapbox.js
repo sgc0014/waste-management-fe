@@ -1211,42 +1211,46 @@ export default function MapBox() {
                     }
                   </MarkerClusterer>
                   :
-                  <MarkerClusterer
-                    minimumClusterSize={50}
-                    gridSize={80}
-                    maxZoom={30}
-                    zoomOnClick={true}
+                  dashboardType === 'weightDisposal'
+                    ?
+                    <></>
+                    :
+                    <MarkerClusterer
+                      minimumClusterSize={50}
+                      gridSize={80}
+                      maxZoom={30}
+                      zoomOnClick={true}
 
-                  >
+                    >
 
-                    {/* Child components, such as markers, info windows, etc. */}
-                    {
-                      (clusterer) =>
+                      {/* Child components, such as markers, info windows, etc. */}
+                      {
+                        (clusterer) =>
 
-                        allMarkers &&
-                        allMarkers?.map((mark) => {
-                          return (
+                          allMarkers &&
+                          allMarkers?.map((mark) => {
+                            return (
 
-                            <CustomMarker
-                              clusterer={clusterer}
-                              key={mark['EVENT_ID'] ?? mark['ID']}
-                              lat={mark?.lat}
-                              lng={mark?.lng}
-                              onClick={onClickMarker}
-                              id={mark['EVENT_ID'] ?? mark['ID']}
-                              // data={
-                              //   formatPopupData(markerDetails.find(el => el['EVENT_ID'] === mark['EVENT_ID'])
-                              //   )
+                              <CustomMarker
+                                clusterer={clusterer}
+                                key={mark['EVENT_ID'] ?? mark['ID']}
+                                lat={mark?.lat}
+                                lng={mark?.lng}
+                                onClick={onClickMarker}
+                                id={mark['EVENT_ID'] ?? mark['ID']}
+                                // data={
+                                //   formatPopupData(markerDetails.find(el => el['EVENT_ID'] === mark['EVENT_ID'])
+                                //   )
 
-                              // }
-                              selectedMarker={selectedMarker}
-                              setSelectedMarker={setSelectedMarker}
-                              mark={mark}
-                            />
-                          );
-                        })
-                    }
-                  </MarkerClusterer>
+                                // }
+                                selectedMarker={selectedMarker}
+                                setSelectedMarker={setSelectedMarker}
+                                mark={mark}
+                              />
+                            );
+                          })
+                      }
+                    </MarkerClusterer>
 
 
 

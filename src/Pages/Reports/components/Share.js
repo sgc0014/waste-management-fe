@@ -357,6 +357,41 @@ export default function Share({
           handleClose();
         });
     }
+    else if (dashboardType === "weightDisposal") {
+      axios1
+        .post(
+          reportType === "detailed"
+            ? allEvents && allowAll
+              ? "/api/truck_weight/detail_report/download"
+              : "/api/truck_weight/detail_report/download"
+            : reportType === "summary"
+              ? allEvents && allowAll
+                ? "/api/mass/summary_report"
+                : "/api/export_summary_report"
+              : "/api/detail_report",
+          {
+            ...finalQuery,
+            all_event: (allEvents && allowAll) ? true : false
+
+          }
+        )
+        .then((res) => {
+          if (
+            (reportType === "detailed" || reportType === "summary") &&
+            allEvents &&
+            allowAll &&
+            type === "csv"
+          ) {
+            toast.success(
+              "File being generated. You will receive an email soon."
+            );
+          } else {
+            toast.success("Email sent successfully");
+          }
+
+          handleClose();
+        });
+    }
     else {
       axios1
         .post(
