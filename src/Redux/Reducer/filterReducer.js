@@ -32,6 +32,7 @@ import {
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
+  FILTER_WEIGHT_REPORT_SUCCESS,
   REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
@@ -517,6 +518,14 @@ const initialState = {
   driverAverageBeforeCollected: [],
   driverAverageAfterCollected: [],
   allSelectedRuleList: [],
+  weightReport: {
+    detailed: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10
+    },
+  },
   containerReport: {
     detailed: {
       count: 0,
@@ -620,6 +629,15 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         containerReport: {
           ...state.containerReport,
+          ...action.payload
+        },
+        loading: false
+      };
+    case FILTER_WEIGHT_REPORT_SUCCESS:
+      return {
+        ...state,
+        weightReport: {
+          ...state.weightReport,
           ...action.payload
         },
         loading: false

@@ -33,6 +33,7 @@ import {
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
+  FILTER_WEIGHT_REPORT_SUCCESS,
   REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
@@ -2338,6 +2339,51 @@ export const filterReport =
               })
             );
           }
+        } else if (dashboardType === 'weightDisposal') {
+          let detailedResponse = {};
+
+          let detailed = {
+            count: 0,
+            data: [],
+            page: 1,
+            limit: 10
+          };
+          console.log("weightDisposal", type)
+          if (type === 'All' || type === 'detailed') {
+            try {
+              const queryParams1 = filterWeightQueryParams(authState, filterState)
+              detailedResponse = await axios.post(`api/truck_weight/detail_report`, {
+                ...queryParams1,
+                page: page ?? reportsData.page,
+                offset: offset ?? reportsData.limit,
+                order,
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined,
+
+              });
+
+              detailed = {
+                count: detailedResponse.data.count,
+                data: detailedResponse.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order,
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined
+              };
+
+              dispatch(
+                filterWeightReportSuccess({
+                  detailed
+                })
+              );
+            } catch (error) {
+              console.log('error==>', error);
+            }
+
+          }
+
+
         } else {
           const containerQuery = containerFilterQueryParams(authState, filterState, false, getState);
 
@@ -2532,6 +2578,9 @@ export const filterReportSuccess = (updatedDriver) => {
 };
 export const filterContainerReportSuccess = (updatedDriver) => {
   return { type: FILTER_CONTAINER_REPORT_SUCCESS, payload: updatedDriver };
+};
+export const filterWeightReportSuccess = (updatedDriver) => {
+  return { type: FILTER_WEIGHT_REPORT_SUCCESS, payload: updatedDriver };
 };
 
 export const filterReportFail = (updatedDriver) => {
