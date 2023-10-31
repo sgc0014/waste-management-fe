@@ -166,7 +166,7 @@ const initialState = {
 
   ],
   selectedVehicleType: [],
-  selectedVehicleWeight: [],
+  selectedVehicleWeight: ['Net'],
   selectedLocationType: [],
   vehicleTypeOptions: [],
   positionData: [
