@@ -2364,7 +2364,7 @@ export const filterReport =
 
               detailed = {
                 count: detailedResponse.data.count,
-                data: detailedResponse.data,
+                data: detailedResponse.data.data,
                 page: page ?? reportsData.page,
                 limit: offset ?? reportsData.limit,
                 order,
