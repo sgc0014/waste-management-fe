@@ -462,7 +462,14 @@ function Dashboard() {
     plannedResponse,
     unPlannedResponse,
     weightResponse,
-    totalContainersCount
+    totalContainersCount,
+    entranceNetWeight,
+    entranceGrossWeight,
+    exitGrossWeight,
+    exitNetWeight,
+    netWeight,
+    placesWeight
+    , selectedVehicleWeight
   } = useSelector((state) => state.filterReducer);
   const colors = [
     "rgba(248, 189, 25, 0.6)",
@@ -470,6 +477,110 @@ function Dashboard() {
     "#ffcccc",
     "#ccff66",
   ];
+  const placesSource = {
+    chart: {
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
+    },
+    data:
+      placesWeight &&
+      placesWeight.map((el) => {
+        return { ...el, color: "#49ccff" };
+      }),
+    average: null,
+    current: null,
+  };
+  const entranceNetWeightSource = {
+    chart: {
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
+    },
+    data:
+      entranceNetWeight &&
+      entranceNetWeight.map((el) => {
+        return { ...el, color: "#f8bd19" };
+      }),
+    average: null,
+    current: null,
+  };
+  const entranceGrossWeightSource = {
+    chart: {
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
+    },
+    data: selectedVehicleWeight && selectedVehicleWeight.includes('Gross') ?
+      entranceGrossWeight &&
+      entranceGrossWeight.map((el) => {
+        return { ...el, color: "#f8bd19" };
+      })
+      :
+      entranceGrossWeight &&
+      entranceGrossWeight.map((el) => {
+        return { ...el, color: "#f8bd19" };
+      })
+    ,
+    average: null,
+    current: null,
+  };
+
+  const exitNetWeightSource = {
+    chart: {
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
+    },
+    data:
+      selectedVehicleWeight && selectedVehicleWeight.includes('Gross') ?
+        exitGrossWeight &&
+        exitGrossWeight.map((el) => {
+          return { ...el, color: "#f8bd19" };
+        })
+        :
+        exitNetWeight &&
+        exitNetWeight.map((el) => {
+          return { ...el, color: "#f8bd19" };
+        }),
+
+    average: null,
+    current: null,
+  };
+  const netWeightSource = {
+    chart: {
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
+    },
+    data:
+      netWeight &&
+      netWeight.map((el) => {
+        return { ...el, color: "#f8bd19" };
+      }),
+    average: null,
+    current: null,
+  };
   const liftSource = {
     chart: {
       showLabels: "0",
@@ -930,54 +1041,30 @@ function Dashboard() {
               >
                 {/* Total Lifts */}
                 <Grid item xs={6} md={3}>
-                  {
-                    group_by?.name === 'selectedVechile' ?
+                  <CardOverview
+                    title={translate("Places")}
+                    total={
+                      _.chain(placesWeight)
+                        .filter((item) => !_.isNil(item["VALUE"]))
+                        .map((item) => item["VALUE"])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    chartConfig={placesSource.chart}
+                    data={placesSource.data}
+                    options={placesWeight?.map((el) => ({
+                      name: el["LABEL"],
+                    }))}
+                    name={name}
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Vehicle")}
+                    currentFilterStateData={selectedVechile}
+                    average={placesSource?.average}
+                    current={placesSource?.current}
+                    filterType={'weight'}
 
-                      <CardOverview
-                        title={translate("Vehicle")}
-                        total={
-                          _.chain(liftData)
-                            .filter((item) => !_.isNil(item["VALUE"]))
-                            .map((item) => item["VALUE"])
-                            .sum()
-                            .value() ?? 0
-                        }
-                        filter={selectedFilterRange}
-                        chartConfig={liftSource.chart}
-                        data={liftSource.data}
-                        options={liftData?.map((el) => ({
-                          name: el["LABEL"],
-                        }))}
-                        name={name}
-                        handleFilter={handleFilter}
-                        filterTitle={translate("Select Vehicle")}
-                        currentFilterStateData={selectedVechile}
-                        average={liftSource?.average}
-                        current={liftSource?.current}
-                      />
-                      :
-                      <CardOverview
-                        title={translate("Places")}
-                        total={
-                          _.chain(liftData)
-                            .filter((item) => !_.isNil(item["VALUE"]))
-                            .map((item) => item["VALUE"])
-                            .sum()
-                            .value() ?? 0
-                        }
-                        filter={selectedFilterRange}
-                        chartConfig={liftSource.chart}
-                        data={liftSource.data}
-                        options={liftData?.map((el) => ({
-                          name: el["LABEL"],
-                        }))}
-                        name={name}
-                        handleFilter={handleFilter}
-                        filterTitle={translate("Select Vehicle")}
-                        currentFilterStateData={selectedVechile}
-                        average={liftSource?.average}
-                        current={liftSource?.current}
-                      />}
+                  />
                 </Grid>
 
                 {/* Total Bins */}
@@ -985,15 +1072,15 @@ function Dashboard() {
                   <CardOverview
                     title={translate("Entrance Weight")}
                     total={
-                      _.chain(binData)
+                      _.chain(selectedVehicleWeight && selectedVehicleWeight.includes('Gross') ? entranceGrossWeight : entranceNetWeight)
                         .filter((item) => !_.isNil(item["VALUE"]))
                         .map((item) => item["VALUE"])
                         .sum()
                         .value() ?? 0
                     }
                     filter={selectedFilterRange}
-                    chartConfig={binSource.chart}
-                    data={binSource?.data}
+                    chartConfig={entranceGrossWeightSource.chart}
+                    data={entranceGrossWeightSource?.data}
                     options={liftData?.map((el) => ({
                       name: el["LABEL"],
                     }))}
@@ -1001,8 +1088,10 @@ function Dashboard() {
                     handleFilter={handleFilter}
                     filterTitle={translate("Select Vehicle")}
                     currentFilterStateData={selectedVechile}
-                    average={binSource?.average}
-                    current={binSource?.current}
+                    average={entranceGrossWeightSource?.average}
+                    current={entranceGrossWeightSource?.current}
+                    filterType={'weight'}
+
                   />
                 </Grid>
                 {/* Bin Position */}
@@ -1011,23 +1100,25 @@ function Dashboard() {
                     <CardOverview
                       title={translate("Exit Weight")}
                       filter={selectedFilterRange}
-                      data={positionSource?.data}
-                      chartConfig={positionSource.chart}
-                      name={"selectBinPositionOptions"}
+                      data={exitNetWeightSource?.data}
+                      chartConfig={exitNetWeightSource.chart}
+                      name={name}
+
                       options={binPositionOptions}
                       total={
-                        _.chain(positionData)
-                          .filter((item) => !_.isNil(item["value"]))
-                          .map((item) => item["value"])
+                        _.chain(selectedVehicleWeight && selectedVehicleWeight.includes('Gross') ? exitGrossWeight : exitNetWeight)
+                          .filter((item) => !_.isNil(item["VALUE"]))
+                          .map((item) => item["VALUE"])
                           .sum()
                           .value() ?? 0
                       }
                       handleFilter={handleFilter}
                       filterTitle={translate("Select Position")}
                       currentFilterStateData={selectBinPositionOptions}
-                      type={"multilevel"}
-                      average={positionSource?.average}
-                      current={positionSource?.current}
+                      average={exitNetWeightSource?.average}
+                      current={exitNetWeightSource?.current}
+                      filterType={'weight'}
+
                     />
                   </Grid>
                 )}
@@ -1035,23 +1126,25 @@ function Dashboard() {
                   <CardOverview
                     title={translate("Total Net Weight")}
                     filter={selectedFilterRange}
-                    data={positionSource?.data}
-                    chartConfig={positionSource.chart}
-                    name={"selectBinPositionOptions"}
+                    data={netWeightSource?.data}
+                    chartConfig={netWeightSource.chart}
+                    name={name}
+
                     options={binPositionOptions}
                     total={
-                      _.chain(positionData)
-                        .filter((item) => !_.isNil(item["value"]))
-                        .map((item) => item["value"])
+                      _.chain(netWeight)
+                        .filter((item) => !_.isNil(item["VALUE"]))
+                        .map((item) => item["VALUE"])
                         .sum()
                         .value() ?? 0
                     }
                     handleFilter={handleFilter}
                     filterTitle={translate("Select Position")}
                     currentFilterStateData={selectBinPositionOptions}
-                    type={"multilevel"}
-                    average={positionSource?.average}
-                    current={positionSource?.current}
+                    average={netWeightSource?.average}
+                    current={netWeightSource?.current}
+                    filterType={'weight'}
+
                   />
                 </Grid>
 

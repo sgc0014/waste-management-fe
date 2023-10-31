@@ -17,7 +17,7 @@ import styles from "../../../../layout.module.css";
 import ClassesComponent from "./components/Classes";
 import MeasuresComponent from "./components/Measures";
 import PowerComponent from "./components/Power";
-import SourceComponent from "./components/Source";
+import SourceComponent from "./components/SourcesList";
 import Wrapper from "../Wrapper";
 import { translate } from "../../../../../../helpers/common";
 import { useLocation } from "react-router-dom";

@@ -1444,3 +1444,31 @@ img.open-arrow {
 .cursor-pointer {
   cursor: pointer;
 }
+#my-calendar {
+  width: 492px; /* Set your desired width here */
+}
+
+.fc-prev-button.fc-button.fc-button-primary {
+  background: transparent;
+  border: none;
+  color: black;
+}
+.fc-next-button.fc-button.fc-button-primary {
+  background: transparent;
+  border: none;
+  color: black;
+}
+.fc-today-button.fc-button.fc-button-primary {
+  display: none;
+}
+.fc-col-header-cell-cushion {
+  color: black;
+  text-decoration: none;
+  font-weight: 600;
+}
+.fc-daygrid-day-number {
+  color: black;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 13px;
+}

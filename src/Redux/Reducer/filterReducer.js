@@ -32,6 +32,7 @@ import {
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
+  FILTER_WEIGHT_REPORT_SUCCESS,
   REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
@@ -89,7 +90,6 @@ const initialState = {
 
   ],
   truckWeightFilterBy: [
-    { name: ('Vehicle'), value: 'plate_id' },
     { name: ('City'), value: 'city' },
     { name: 'Zone', value: 'zone' },
     { name: ('Region'), value: 'region' },
@@ -166,7 +166,7 @@ const initialState = {
 
   ],
   selectedVehicleType: [],
-  selectedVehicleWeight: [],
+  selectedVehicleWeight: ['Net'],
   selectedLocationType: [],
   vehicleTypeOptions: [],
   positionData: [
@@ -230,6 +230,12 @@ const initialState = {
   driverOptions: [],
   selectedVehicleClass: [],
   selectedDriverClass: [],
+  entranceNetWeight: [],
+  entranceGrossWeight: [],
+  exitGrossWeight: [],
+  exitNetWeight: [],
+  netWeight: [],
+  placesWeight: [],
   capacityOptions: [
     {
       name: 'capacity_0',
@@ -512,6 +518,14 @@ const initialState = {
   driverAverageBeforeCollected: [],
   driverAverageAfterCollected: [],
   allSelectedRuleList: [],
+  weightReport: {
+    detailed: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10
+    },
+  },
   containerReport: {
     detailed: {
       count: 0,
@@ -615,6 +629,15 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         containerReport: {
           ...state.containerReport,
+          ...action.payload
+        },
+        loading: false
+      };
+    case FILTER_WEIGHT_REPORT_SUCCESS:
+      return {
+        ...state,
+        weightReport: {
+          ...state.weightReport,
           ...action.payload
         },
         loading: false
