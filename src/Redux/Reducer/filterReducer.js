@@ -89,7 +89,6 @@ const initialState = {
 
   ],
   truckWeightFilterBy: [
-    { name: ('Vehicle'), value: 'plate_id' },
     { name: ('City'), value: 'city' },
     { name: 'Zone', value: 'zone' },
     { name: ('Region'), value: 'region' },

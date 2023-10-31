@@ -1043,6 +1043,7 @@ function Dashboard() {
                 <Grid item xs={6} md={3}>
                   <CardOverview
                     title={translate("Places")}
+                    hideTotal
                     total={
                       _.chain(placesWeight)
                         .filter((item) => !_.isNil(item["VALUE"]))
@@ -1062,6 +1063,8 @@ function Dashboard() {
                     currentFilterStateData={selectedVechile}
                     average={placesSource?.average}
                     current={placesSource?.current}
+                    filterType={'weight'}
+
                   />
                 </Grid>
 
@@ -1088,6 +1091,8 @@ function Dashboard() {
                     currentFilterStateData={selectedVechile}
                     average={entranceGrossWeightSource?.average}
                     current={entranceGrossWeightSource?.current}
+                    filterType={'weight'}
+
                   />
                 </Grid>
                 {/* Bin Position */}
@@ -1098,12 +1103,13 @@ function Dashboard() {
                       filter={selectedFilterRange}
                       data={exitNetWeightSource?.data}
                       chartConfig={exitNetWeightSource.chart}
-                      name={"selectBinPositionOptions"}
+                      name={name}
+
                       options={binPositionOptions}
                       total={
                         _.chain(selectedVehicleWeight && selectedVehicleWeight.includes('Gross') ? exitGrossWeight : exitNetWeight)
-                          .filter((item) => !_.isNil(item["value"]))
-                          .map((item) => item["value"])
+                          .filter((item) => !_.isNil(item["VALUE"]))
+                          .map((item) => item["VALUE"])
                           .sum()
                           .value() ?? 0
                       }
@@ -1112,6 +1118,8 @@ function Dashboard() {
                       currentFilterStateData={selectBinPositionOptions}
                       average={exitNetWeightSource?.average}
                       current={exitNetWeightSource?.current}
+                      filterType={'weight'}
+
                     />
                   </Grid>
                 )}
@@ -1121,12 +1129,13 @@ function Dashboard() {
                     filter={selectedFilterRange}
                     data={netWeightSource?.data}
                     chartConfig={netWeightSource.chart}
-                    name={"selectBinPositionOptions"}
+                    name={name}
+
                     options={binPositionOptions}
                     total={
                       _.chain(netWeight)
-                        .filter((item) => !_.isNil(item["value"]))
-                        .map((item) => item["value"])
+                        .filter((item) => !_.isNil(item["VALUE"]))
+                        .map((item) => item["VALUE"])
                         .sum()
                         .value() ?? 0
                     }
@@ -1135,6 +1144,8 @@ function Dashboard() {
                     currentFilterStateData={selectBinPositionOptions}
                     average={netWeightSource?.average}
                     current={netWeightSource?.current}
+                    filterType={'weight'}
+
                   />
                 </Grid>
 
