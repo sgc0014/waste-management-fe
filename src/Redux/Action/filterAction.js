@@ -859,11 +859,11 @@ export const containerFilterQueryParams = (
     window.history.pushState({ path: currentURL }, '', currentURL);
   }
 
-  const finalZone = (!!selectedZone.length && !selectedZone.includes('all'))
+  const finalZone = (!!selectedZone.length && !selectedZone.includes('all') && !selectedZone.includes("'all'"))
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
-  const finalCity = (!!selectedCity.length && !selectedCity.includes('all'))
+  const finalCity = (!!selectedCity.length && !selectedCity.includes('all') && !selectedCity.includes("'all'"))
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalRegion = (!!selectedRegion.length)
@@ -872,11 +872,9 @@ export const containerFilterQueryParams = (
   const finalSite = (!!selectedSite.length)
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
     : undefined;
-  const finalType = !!selectedType.length
-    ? selectedType.reduce((f, s) => `${f}','${s}`)
-    : `'all'`;
 
-  const finalVechile = (!!selectedVechile.length && !selectedVechile.includes('all'))
+
+  const finalVechile = (!!selectedVechile.length && !selectedVechile.includes('all') && !selectedVechile.includes("'all'"))
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalDriverClass = !!selectedDriverClass.length
