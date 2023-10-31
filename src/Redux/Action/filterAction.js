@@ -1827,32 +1827,32 @@ export const filterStart = () => async (dispatch, getState) => {
         ;
       if (truckResponse?.data && !!truckResponse?.data?.length) {
         entranceNetWeight = truckResponse?.data?.map(el => ({
-          LABEL: el?.SITE,
+          LABEL: el?.SITE ?? el?.CITY ?? el?.ZONE ?? el?.REGION,
           VALUE: el?.ENTRANCE_NET_WEIGHT
         }))
 
         entranceGrossWeight = truckResponse?.data?.map(el => ({
-          LABEL: el?.SITE,
+          LABEL: el?.SITE ?? el?.CITY ?? el?.ZONE ?? el?.REGION,
           VALUE: el?.ENTRANCE_GROSS_WEIGHT
         }))
 
         exitNetWeight = truckResponse?.data?.map(el => ({
-          LABEL: el?.SITE,
+          LABEL: el?.SITE ?? el?.CITY ?? el?.ZONE ?? el?.REGION,
           VALUE: el?.EXIT_NET_WEIGHT
         }))
 
         exitGrossWeight = truckResponse?.data?.map(el => ({
-          LABEL: el?.SITE,
+          LABEL: el?.SITE ?? el?.CITY ?? el?.ZONE ?? el?.REGION,
           VALUE: el?.EXIT_GROSS_WEIGHT
         }))
 
         placesWeight = truckResponse?.data?.map(el => ({
-          LABEL: el?.SITE,
+          LABEL: el?.SITE ?? el?.CITY ?? el?.ZONE ?? el?.REGION,
           VALUE: 1
         }))
 
         netWeight = truckResponse?.data?.map(el => ({
-          LABEL: el?.SITE,
+          LABEL: el?.SITE ?? el?.CITY ?? el?.ZONE ?? el?.REGION,
           VALUE: el?.NET_WEIGHT
         }))
 
