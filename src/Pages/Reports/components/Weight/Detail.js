@@ -254,6 +254,7 @@ function Detail({
         altEvent={true}
         headers={headCells.filter(head => head?.visible).map(el => el?.id)}
       />
+      {console.log('headCells', headCells, headCells.filter(head => head?.visible).map(el => el?.id))}
       <TableContainer>
         <Table
           sx={{ minWidth: 500 }}

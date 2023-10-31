@@ -749,6 +749,8 @@ export function EnhancedTableToolbar(props) {
         type={tabValue === 0 ? 'detailed' : 'detailed'}
         altEvent={altEvent}
         headers={headers}
+
+
         allowAll={true}
       />
       {tabValue === 0 && (
