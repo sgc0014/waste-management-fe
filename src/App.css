@@ -1464,8 +1464,11 @@ img.open-arrow {
 .fc-col-header-cell-cushion {
   color: black;
   text-decoration: none;
+  font-weight: 600;
 }
 .fc-daygrid-day-number {
   color: black;
   text-decoration: none;
+  font-weight: 400;
+  font-size: 13px;
 }
