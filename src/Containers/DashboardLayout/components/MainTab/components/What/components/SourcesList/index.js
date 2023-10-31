@@ -479,7 +479,7 @@ function Rule({ handleReset,
             handleReset={handleReset}
             title={"Vehicle List"}
             handleSetTab={handleSetTab}
-            data={inputVechiles}
+            data={vechiles}
             handleAddParentData={() => {
               handleSetTab("weight",);
             }}
@@ -506,7 +506,7 @@ function Rule({ handleReset,
             handleReset={handleReset}
             title={"Vehicle List"}
             handleSetTab={handleSetTab}
-            data={inputVechiles}
+            data={vechiles}
             handleAddParentData={() => {
               handleSetTab("weight",);
             }}
