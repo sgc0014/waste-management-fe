@@ -246,6 +246,7 @@ const ClassesComponent = ({
         filterName: "vehicleType",
         filterValue: selectedVehicleType,
         showOnlyName: "selectedVehicleType",
+        singleSelect: false
       };
     }
     if (el?.value === "weightType") {
@@ -255,6 +256,7 @@ const ClassesComponent = ({
         filterName: "weightType",
         filterValue: selectedVehicleWeight,
         showOnlyName: "selectedVehicleWeight",
+        singleSelect: true
       };
     }
   });
@@ -494,6 +496,7 @@ const ClassesComponent = ({
                 handleRemoveParentData={() => handleRemoveParentData(option)}
                 parentSelected={checkifAlreadyExists(option?.value)}
                 showSelected={true}
+                singleSelect={option?.singleSelect}
               />
             ))}
           </Box>

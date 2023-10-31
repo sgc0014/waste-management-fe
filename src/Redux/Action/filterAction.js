@@ -1415,7 +1415,7 @@ export const filterStart = () => async (dispatch, getState) => {
           }
         })
       );
-    } else {
+    } else if (dashboardType === 'container') {
       console.log('filterState', filterState);
 
       const containerQuery = containerFilterQueryParams(authState, filterState, false, getState);
@@ -1591,6 +1591,65 @@ export const filterStart = () => async (dispatch, getState) => {
           totalContainersCount: totalContainerCountResponse?.data && !!totalContainerCountResponse?.data.length ? totalContainerCountResponse?.data[0]?.COUNT : 0
         })
       );
+    } else {
+      const [
+        truckResponse,
+
+      ] = await Promise.all([
+        axios.post(`api/truck_weight/truck_weight_places`, {
+          ...queryParams,
+          cid: authState?.AuthData?.user_id ?? undefined
+        }),
+      ])
+      let entranceNetWeight = [],
+        entranceGrossWeight = [],
+        exitGrossWeight = [],
+        exitNetWeight = [],
+        netWeight = [],
+        placesWeight = []
+        ;
+      if (truckResponse?.data && !!truckResponse?.data?.length) {
+        entranceNetWeight = truckResponse?.data?.map(el => ({
+          LABEL: el?.SITE,
+          VALUE: el?.ENTRANCE_NET_WEIGHT
+        }))
+
+        entranceGrossWeight = truckResponse?.data?.map(el => ({
+          LABEL: el?.SITE,
+          VALUE: el?.ENTRANCE_GROSS_WEIGHT
+        }))
+
+        exitNetWeight = truckResponse?.data?.map(el => ({
+          LABEL: el?.SITE,
+          VALUE: el?.EXIT_NET_WEIGHT
+        }))
+
+        exitGrossWeight = truckResponse?.data?.map(el => ({
+          LABEL: el?.SITE,
+          VALUE: el?.EXIT_GROSS_WEIGHT
+        }))
+
+        placesWeight = truckResponse?.data?.map(el => ({
+          LABEL: el?.SITE,
+          VALUE: 1
+        }))
+
+        netWeight = truckResponse?.data?.map(el => ({
+          LABEL: el?.SITE,
+          VALUE: el?.NET_WEIGHT
+        }))
+
+
+      }
+      dispatch(
+        fetchBinDataCountSuccess({
+          entranceNetWeight,
+          entranceGrossWeight,
+          exitGrossWeight,
+          exitNetWeight,
+          netWeight,
+          placesWeight
+        }))
     }
   } catch (error) {
     console.log('error', error);
