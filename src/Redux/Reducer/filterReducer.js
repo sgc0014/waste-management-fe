@@ -230,6 +230,12 @@ const initialState = {
   driverOptions: [],
   selectedVehicleClass: [],
   selectedDriverClass: [],
+  entranceNetWeight: [],
+  entranceGrossWeight: [],
+  exitGrossWeight: [],
+  exitNetWeight: [],
+  netWeight: [],
+  placesWeight: [],
   capacityOptions: [
     {
       name: 'capacity_0',

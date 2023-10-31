@@ -131,8 +131,8 @@ export default function App() {
         <Typography
           sx={{
             fontSize: "12px",
-            color: "primary",
             textDecoration: "underline",
+            color: '#0d6efd'
           }}
         >
           {" "}
@@ -158,6 +158,9 @@ export default function App() {
         <div className="App"
           style={{ padding: '16px', width: '524px', }}
         >
+          <Box textAlign={'left'} pb={'25px'}>
+            <Typography >Select Workplan</Typography>
+          </Box>
           <FullCalendar
             defaultView="dayGridMonth"
             header={{
