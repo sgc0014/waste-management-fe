@@ -2030,7 +2030,7 @@ export const fetchAverageFilterDataSuccess = (updatedDriver) => {
 };
 
 export const filterReport =
-  (page = 1, offset = 10, order = 'desc', sort = 'EVENT_START', type = 'All') =>
+  (page = 1, offset = 10, order = 'desc', sort = 'EXIT_TIMESTAMP', type = 'All') =>
     async (dispatch, getState) => {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;

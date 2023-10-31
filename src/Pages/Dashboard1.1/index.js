@@ -1043,7 +1043,6 @@ function Dashboard() {
                 <Grid item xs={6} md={3}>
                   <CardOverview
                     title={translate("Places")}
-                    hideTotal
                     total={
                       _.chain(placesWeight)
                         .filter((item) => !_.isNil(item["VALUE"]))

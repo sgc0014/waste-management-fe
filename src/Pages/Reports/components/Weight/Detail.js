@@ -11,7 +11,7 @@ function Detail({
   tabValue,
   setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
+  const [orderBy, setOrderBy] = React.useState('EXIT_TIMESTAMP');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
