@@ -30,8 +30,9 @@ import { translate } from "../../helpers/common";
 import { getAllSitesWithLimitedData, getSiteList } from "@/Redux/Action/siteAction";
 import { getAllRegionWithLimitedData, getRegionList } from "@/Redux/Action/regionAction";
 import { getAllVehicleTypes } from "@/Redux/Action/fleetTypeAction";
-import { GET_ALL_CONTAINER_SUCCESS } from "@/Redux/Action/types";
-import { getAllContainers } from "@/API/Container/Container";
+import { GET_ALL_CONTAINER_LIMITED_SUCCESS, GET_ALL_CONTAINER_SUCCESS } from "@/Redux/Action/types";
+import { getAllContainers, getAllContainersLimited } from "@/API/Container/Container";
+import { getAllLocationWithLimitedData } from "@/Redux/Action/locationAction";
 
 const drawerWidth = 100;
 
@@ -208,22 +209,27 @@ const LayoutContainer = ({ children }) => {
 
 
   useEffect(() => {
-
     dispatch(getAllSitesWithLimitedData());
     dispatch(getAllRegionWithLimitedData());
     dispatch(getAllVehicleTypes())
 
-    getAllContainers(
-      1,
-      99999999999).then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
-        });
-      })
-
-
   }, []);
+
+  useEffect(() => {
+    if (expand) {
+      dispatch(getAllLocationWithLimitedData())
+      getAllContainersLimited(
+        1,
+        99999999999).then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+
+    }
+
+  }, [expand]);
 
   return (
     <Box>

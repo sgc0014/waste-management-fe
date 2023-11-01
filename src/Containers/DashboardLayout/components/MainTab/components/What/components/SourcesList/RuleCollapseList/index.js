@@ -169,12 +169,10 @@ const CollapseList = ({
                 final?.includes(vechile?.value) ||
                 final?.includes(vechile?.name) ||
                 final?.includes(vechile) ||
-                final?.includes(vechile?.id)
-              final?.includes(vechile?.container_id)
+                final?.includes(vechile?.id) ||
+                final?.includes(vechile?.container_id)
                 ;
-              {
-                console.log("selected===>", selected, vechile, final);
-              }
+
 
               const label = vechile?.name ?? vechile;
               return (

@@ -137,7 +137,9 @@ export default function ContainerReport() {
     serials,
     serialsList,
     selectedSite,
-    selectedRegion
+    selectedRegion,
+    selectedEntrancePoint,
+    selectedExitPoint
   } = useSelector((state) => state.filterReducer);
   console.log("selectedDate", selectedDate)
   const { allSite } = useSelector((state) => state.siteReducer);
@@ -160,6 +162,8 @@ export default function ContainerReport() {
       selectSerial: !!selectSerial.length ? selectSerial.join(':') : undefined,
       selectedSite: !!selectedSite.length ? selectedSite.join(':') : undefined,
       selectedRegion: !!selectedRegion.length ? selectedRegion.join(':') : undefined,
+      selectedEntrancePoint: !!selectedEntrancePoint.length ? selectedEntrancePoint.join(':') : undefined,
+      selectedExitPoint: !!selectedExitPoint.length ? selectedExitPoint.join(':') : undefined,
       selectedVechile: !!selectedVechile.length
         ? selectedVechile.join(':')
         : undefined,
@@ -267,12 +271,21 @@ export default function ContainerReport() {
     const finalRegion = (!!selectedRegion.length)
       ? selectedRegion.reduce((f, s) => `${f}','${s}`)
       : undefined;
+
+    const finalEntrance = (!!selectedEntrancePoint.length)
+      ? selectedExitPoint.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalExit = (!!selectedExitPoint.length)
+      ? selectedExitPoint.reduce((f, s) => `${f}','${s}`)
+      : undefined;
     const params = {
       bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
       zones: finalZone ? "'" + finalZone + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
       sites: finalSite ? "'" + finalSite + "'" : undefined,
       regions: finalRegion ? "'" + finalRegion + "'" : undefined,
+      entrance_locations: finalEntrance ? "'" + finalEntrance + "'" : undefined,
+      exit_locations: finalExit ? "'" + finalExit + "'" : undefined,
       serial: finalSerial && dashboardType === 'input3' ? "'" + finalSerial + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
