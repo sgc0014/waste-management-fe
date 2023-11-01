@@ -569,6 +569,8 @@ const initialState = {
   pendingProcess: false,
   inputPendingProcess: false,
   containerPendingProcess: false,
+  selectedEntrancePoint: [],
+  selectedExitPoint: [],
 
 };
 

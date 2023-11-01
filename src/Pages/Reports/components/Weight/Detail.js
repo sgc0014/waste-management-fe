@@ -1,7 +1,7 @@
 import { Headset } from '@mui/icons-material';
 import { Table, TableBody, TableContainer, TablePagination } from '@mui/material';
 import { uniq } from 'lodash';
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '.';
 import { translate } from '../../../../helpers/common';
@@ -25,157 +25,309 @@ function Detail({
     weightReport: {
       detailed: reportsData
     },
+    group_by
 
   } = useSelector((state) => state.filterReducer);
 
   const rows = reportsData?.data ?? [];
 
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: 'SITE',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('SITE'),
-      visible: true,
-      sortKey: 'SITE'
+  const [headCells, setHeadCells] = React.useState(
+    [
+      {
+        id: group_by?.value.toUpperCase(),
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate(group_by?.value.toUpperCase()),
+        visible: true,
+        sortKey: group_by?.value.toUpperCase()
 
 
-    },
-    {
-      id: 'SITE_ENTRANCE',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('SITE_ENTRANCE'),
-      visible: true,
-      sortKey: 'SITE_ENTRANCE'
+      },
+      {
+        id: 'SITE_ENTRANCE',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('SITE_ENTRANCE'),
+        visible: true,
+        sortKey: 'SITE_ENTRANCE'
 
-    },
-    {
-      id: 'SITE_EXIT',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('SITE_EXIT'),
-      visible: true,
-      sortKey: 'SITE_EXIT'
-    },
-    {
-      id: 'ENTER_GPS',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('ENTER_GPS'),
-      visible: true,
-      sortKey: 'ENTER_GPS'
-
-
-    },
-    {
-      id: 'EXIT_GPS',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EXIT_GPS'),
-      visible: true,
-      sortKey: 'EXIT_GPS'
+      },
+      {
+        id: 'SITE_EXIT',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('SITE_EXIT'),
+        visible: true,
+        sortKey: 'SITE_EXIT'
+      },
+      {
+        id: 'ENTER_GPS',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('ENTER_GPS'),
+        visible: true,
+        sortKey: 'ENTER_GPS'
 
 
-    },
-    // {
-    //   id: 'CODE_ID',
-    //   numeric: false,
-    //   disablePadding: false,
-    //   sortable: true,
-    //   label: translate('CODE_ID'),
-    //   visible: true,
-    //   sortKey: 'CODE_ID'
-    // },
-    {
-      id: 'ENTER_TIMESTAMP',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('ENTER_TIMESTAMP'),
-      visible: true,
-      sortKey: 'ENTER_TIMESTAMP'
-    },
-
-    {
-      id: 'EXIT_TIMESTAMP',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EXIT_TIMESTAMP'),
-      visible: true,
-      sortKey: 'EXIT_TIMESTAMP'
+      },
+      {
+        id: 'EXIT_GPS',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('EXIT_GPS'),
+        visible: true,
+        sortKey: 'EXIT_GPS'
 
 
-    },
-    {
-      id: 'ENTRANCE_NET_WEIGHT',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('ENTRANCE_NET_WEIGHT'),
-      visible: true,
-      sortKey: 'ENTRANCE_NET_WEIGHT'
+      },
+      // {
+      //   id: 'CODE_ID',
+      //   numeric: false,
+      //   disablePadding: false,
+      //   sortable: true,
+      //   label: translate('CODE_ID'),
+      //   visible: true,
+      //   sortKey: 'CODE_ID'
+      // },
+      {
+        id: 'ENTER_TIMESTAMP',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('ENTER_TIMESTAMP'),
+        visible: true,
+        sortKey: 'ENTER_TIMESTAMP'
+      },
+
+      {
+        id: 'EXIT_TIMESTAMP',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('EXIT_TIMESTAMP'),
+        visible: true,
+        sortKey: 'EXIT_TIMESTAMP'
 
 
-    },
-
-    {
-      id: 'EXIT_NET_WEIGHT',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EXIT_NET_WEIGHT'),
-      visible: true,
-      sortKey: 'EXIT_NET_WEIGHT'
-
-
-    },
-
-    {
-      id: 'ENTRANCE_GROSS_WEIGHT',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('ENTRANCE_GROSS_WEIGHT'),
-      visible: true,
-      sortKey: 'ENTRANCE_GROSS_WEIGHT'
+      },
+      {
+        id: 'ENTRANCE_NET_WEIGHT',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('ENTRANCE_NET_WEIGHT'),
+        visible: true,
+        sortKey: 'ENTRANCE_NET_WEIGHT'
 
 
-    },
+      },
 
-    {
-      id: 'EXIT_GROSS_WEIGHT',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EXIT_GROSS_WEIGHT'),
-      visible: true,
-      sortKey: 'EXIT_GROSS_WEIGHT'
-
-
-    },
-    {
-      id: 'AVERAGE_SITE_DISTANCE_VALUE',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('AVERAGE_SITE_DISTANCE_VALUE'),
-      visible: true,
-      sortKey: 'AVERAGE_SITE_DISTANCE_VALUE'
+      {
+        id: 'EXIT_NET_WEIGHT',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('EXIT_NET_WEIGHT'),
+        visible: true,
+        sortKey: 'EXIT_NET_WEIGHT'
 
 
-    },
+      },
+
+      {
+        id: 'ENTRANCE_GROSS_WEIGHT',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('ENTRANCE_GROSS_WEIGHT'),
+        visible: true,
+        sortKey: 'ENTRANCE_GROSS_WEIGHT'
+
+
+      },
+
+      {
+        id: 'EXIT_GROSS_WEIGHT',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('EXIT_GROSS_WEIGHT'),
+        visible: true,
+        sortKey: 'EXIT_GROSS_WEIGHT'
+
+
+      },
+      {
+        id: 'AVERAGE_SITE_DISTANCE_VALUE',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('AVERAGE_SITE_DISTANCE_VALUE'),
+        visible: true,
+        sortKey: 'AVERAGE_SITE_DISTANCE_VALUE'
+
+
+      },
 
 
 
-  ]
+    ]
   )
+
+  useEffect(() => {
+    setHeadCells([
+      {
+        id: group_by?.value.toUpperCase(),
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate(group_by?.value.toUpperCase()),
+        visible: true,
+        sortKey: group_by?.value.toUpperCase()
+
+
+      },
+      {
+        id: 'SITE_ENTRANCE',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('SITE_ENTRANCE'),
+        visible: true,
+        sortKey: 'SITE_ENTRANCE'
+
+      },
+      {
+        id: 'SITE_EXIT',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('SITE_EXIT'),
+        visible: true,
+        sortKey: 'SITE_EXIT'
+      },
+      {
+        id: 'ENTER_GPS',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('ENTER_GPS'),
+        visible: true,
+        sortKey: 'ENTER_GPS'
+
+
+      },
+      {
+        id: 'EXIT_GPS',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('EXIT_GPS'),
+        visible: true,
+        sortKey: 'EXIT_GPS'
+
+
+      },
+      // {
+      //   id: 'CODE_ID',
+      //   numeric: false,
+      //   disablePadding: false,
+      //   sortable: true,
+      //   label: translate('CODE_ID'),
+      //   visible: true,
+      //   sortKey: 'CODE_ID'
+      // },
+      {
+        id: 'ENTER_TIMESTAMP',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('ENTER_TIMESTAMP'),
+        visible: true,
+        sortKey: 'ENTER_TIMESTAMP'
+      },
+
+      {
+        id: 'EXIT_TIMESTAMP',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('EXIT_TIMESTAMP'),
+        visible: true,
+        sortKey: 'EXIT_TIMESTAMP'
+
+
+      },
+      {
+        id: 'ENTRANCE_NET_WEIGHT',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('ENTRANCE_NET_WEIGHT'),
+        visible: true,
+        sortKey: 'ENTRANCE_NET_WEIGHT'
+
+
+      },
+
+      {
+        id: 'EXIT_NET_WEIGHT',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('EXIT_NET_WEIGHT'),
+        visible: true,
+        sortKey: 'EXIT_NET_WEIGHT'
+
+
+      },
+
+      {
+        id: 'ENTRANCE_GROSS_WEIGHT',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('ENTRANCE_GROSS_WEIGHT'),
+        visible: true,
+        sortKey: 'ENTRANCE_GROSS_WEIGHT'
+
+
+      },
+
+      {
+        id: 'EXIT_GROSS_WEIGHT',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('EXIT_GROSS_WEIGHT'),
+        visible: true,
+        sortKey: 'EXIT_GROSS_WEIGHT'
+
+
+      },
+      {
+        id: 'AVERAGE_SITE_DISTANCE_VALUE',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('AVERAGE_SITE_DISTANCE_VALUE'),
+        visible: true,
+        sortKey: 'AVERAGE_SITE_DISTANCE_VALUE'
+
+
+      },
+
+
+
+    ])
+
+  }, [group_by])
+
 
   const dispatch = useDispatch();
 
@@ -254,6 +406,7 @@ function Detail({
         altEvent={true}
         headers={headCells.filter(head => head?.visible).map(el => el?.id)}
       />
+      {console.log('headCells', headCells, headCells.filter(head => head?.visible).map(el => el?.id))}
       <TableContainer>
         <Table
           sx={{ minWidth: 500 }}

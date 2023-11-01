@@ -25,14 +25,16 @@ import {
   GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
   ALL_CONTAINER_SITE_IDS,
   ALL_CONTAINER_LOCATION,
-  GET_ALL_CONTAINER_COUNT_SUCCESS
+  GET_ALL_CONTAINER_COUNT_SUCCESS,
+  GET_ALL_CONTAINER_LIMITED_SUCCESS
 } from '../Action/types';
 
 const initialState = {
-  
+
   getAllContainerType: [],
   getAllContainerTypePosition: [],
   allContainers: [],
+  allContainersLimited: [],
   allContainerByCustomer: [],
   allWasteFractions: [],
   allOperationalStatus: [],
@@ -47,9 +49,9 @@ const initialState = {
   allContainerGroup: [],
   allContainerGroupUser: [],
   allContainersLimited: [],
-  allContainerLocations:[],
-  allContainerSiteIds:[],
-  totalCount:0
+  allContainerLocations: [],
+  allContainerSiteIds: [],
+  totalCount: 0
 };
 
 const containerReducer = (state = initialState, action) => {
@@ -117,6 +119,11 @@ const containerReducer = (state = initialState, action) => {
       return {
         ...state,
         allContainers: action.payload
+      };
+    case GET_ALL_CONTAINER_LIMITED_SUCCESS:
+      return {
+        ...state,
+        allContainersLimited: action.payload
       };
     case GET_ALL_CONTAINER_COUNT_SUCCESS:
       return {

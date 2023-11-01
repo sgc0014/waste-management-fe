@@ -33,6 +33,38 @@ export const getAllContainers = async (
   );
   return response;
 };
+export const getAllContainersLimited = async (
+  page,
+  pageSize,
+  customerIds,
+  selectedContainerType,
+  createdBy,
+  search,
+  locationIds,
+  siteIds,
+  region,
+  city,
+  zone,
+
+) => {
+  const pageNo = (page - 1) * pageSize;
+  let url = `container/allContainersLimited/?page=${pageNo}&page_size=${pageSize}`;
+  if (customerIds) url += `&customer_id=${customerIds}`;
+  if (locationIds) url += `&location=${locationIds}`;
+
+  if (siteIds && siteIds?.length > 0) url += `&site_id=${siteIds}`;
+  if (city && city?.length > 0) url += `&city_id=${city}`;
+  if (zone && zone?.length > 0) url += `&zone_id=${zone}`;
+  if (region && region?.length > 0) url += `&region_id=${region}`;
+
+  if (selectedContainerType) url += `&container_type_id=${selectedContainerType}`;
+  if (createdBy) url += `&created_by=${createdBy}`;
+  if (search) url += `&search=${search}`;
+  const response = await axios.get(
+    page && pageSize ? url : `container/allContainers/`
+  );
+  return response;
+};
 export const getAllContainersCount = async (
   { site, region, group, container }
 ) => {
