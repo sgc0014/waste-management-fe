@@ -1179,7 +1179,7 @@ export const onSelectCurrentWorkplan =
           let allContainers = []
           try {
             const query = {
-              date: moment().format('YYYY-MM-DD'),
+              date: moment(workplan?.last_executed).format('YYYY-MM-DD'),
               workplan_id: workplan?.id,
               status: 'ENDED',
 
@@ -1196,7 +1196,7 @@ export const onSelectCurrentWorkplan =
             dispatch(
               setWorkplanAllFilter({
                 completedDetails: data && data?.result?.hasOwnProperty('collected_planned_count') ? data.result : null,
-                currentWpReportDate: moment().format('YYYY-MM-DD'),
+                currentWpReportDate: moment(workplan?.last_executed).format('YYYY-MM-DD'),
 
               })
             );

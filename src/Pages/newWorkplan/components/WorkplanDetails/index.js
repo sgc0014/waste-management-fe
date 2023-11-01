@@ -434,7 +434,7 @@ function WorkplanDetails() {
             <img src={arrow1Svg} style={localStorage.getItem('language') === 'he' ? { transform: 'rotate(180deg)' } : {}} alt="calendar" />
           </IconButton>
         </StyledBox1>
-        <StyledBox1
+        {currentWpReportDate !== moment(completedDetails?.latest_workplan_result_date).format('YYYY-MM-DD') && <StyledBox1
           sx={{
             alignItems: "center",
           }}
@@ -466,7 +466,7 @@ function WorkplanDetails() {
           <IconButton>
             <img src={arrow1Svg} style={localStorage.getItem('language') === 'he' ? { transform: 'rotate(180deg)' } : {}} alt="calendar" />
           </IconButton>
-        </StyledBox1>
+        </StyledBox1>}
 
 
 
