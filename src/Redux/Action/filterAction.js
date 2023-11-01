@@ -876,7 +876,7 @@ export const filterWeightQueryParams = (authState, filterState, noQuery = false)
     ? selectedRegion.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalEntrance = (!!selectedEntrancePoint.length)
-    ? selectedExitPoint.reduce((f, s) => `${f}','${s}`)
+    ? selectedEntrancePoint.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalExit = (!!selectedExitPoint.length)
     ? selectedExitPoint.reduce((f, s) => `${f}','${s}`)
