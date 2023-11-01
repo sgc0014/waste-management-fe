@@ -14,6 +14,7 @@ import {
   setAllFilter,
 } from "../../../../../../../Redux/Action/filterAction";
 import { useLocation } from "react-router-dom";
+import NestedCollapseList from "./NestedCollapseList";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -82,12 +83,7 @@ const ClassesComponent = ({
 
   const dispatch = useDispatch();
   const checkifAlreadyExists = (value) => {
-    console.log(
-      "tempcheck",
-      value,
-      stateSelectedMeasure,
-      stateSelectedContainerMeasures
-    );
+
     return stateDashboardType === "truck"
       ? stateSelectedMeasure.includes(value)
       : stateSelectedContainerMeasures.includes(value);
@@ -295,6 +291,15 @@ const ClassesComponent = ({
     );
   };
   console.log("stateDashboardType==>", stateDashboardType);
+
+  const locationType = [
+    {
+      title: 'Location Type',
+      name: 'Location Type',
+      value: 'Location Type',
+
+    }
+  ]
   return (
     <Box>
       {stateDashboardType === "truck" ? (
@@ -499,6 +504,16 @@ const ClassesComponent = ({
                 singleSelect={option?.singleSelect}
               />
             ))}
+            {locationType.map(type => (
+              <NestedCollapseList
+                enableTab={enableTab}
+                handleReset={handleReset}
+                title={type?.name}
+                handleSetTab={handleSetTab}
+                activeTab={type?.name}
+              />
+            ))}
+
           </Box>
           :
           (

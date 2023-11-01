@@ -41,7 +41,7 @@ function Rule({ handleReset,
     inputVechiles
   } = useSelector((state) => state.filterReducer);
 
-  const { allContainers } = useSelector((state) => state.containerReducer);
+  const { allContainersLimited } = useSelector((state) => state.containerReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
 
@@ -338,8 +338,8 @@ function Rule({ handleReset,
             title={"Containers"}
             handleSetTab={handleSetTab}
             data={
-              !!allContainers.length
-                ? allContainers.map((el) => ({
+              !!allContainersLimited.length
+                ? allContainersLimited.map((el) => ({
                   name: el?.container_name,
                   value: el?.id,
                   container_id: el?.container_id
