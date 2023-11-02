@@ -139,6 +139,9 @@ function WorkplanDetails() {
   const [isAllSelected, setIsAllSelected] = React.useState(true);
 
   const [completedDetailsMode, setCompletedDetailsMode] = React.useState(false);
+
+
+
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [email, setEmail] = React.useState(null);
   const open = Boolean(anchorEl);
@@ -168,7 +171,7 @@ function WorkplanDetails() {
     }
   };
 
-  const { selectedWorkplan, selectedWorkplanCountainers, workplanType, completedDetails, currentWpReportDate } = useSelector((state) => state.workplanReducer);
+  const { activeWorkplanResult, selectedWorkplan, selectedWorkplanCountainers, workplanType, completedDetails, currentWpReportDate } = useSelector((state) => state.workplanReducer);
 
   const StyledImg = (url) => {
     return <img src={url} alt="alt text" style={localStorage.getItem('language') === 'he' ? { marginLeft: "7px" } : { marginRight: "7px" }} />;
@@ -324,7 +327,7 @@ function WorkplanDetails() {
       const query = {
         date: moment(completedDetails?.latest_workplan_result_date).format('YYYY-MM-DD'),
 
-        workplan_id: selectedWorkplan?.id,
+        workplan_id: selectedWorkplan?.id ?? activeWorkplanResult?.id,
 
         status: 'ENDED'
       }
@@ -362,7 +365,7 @@ function WorkplanDetails() {
         const query = {
           date: moment(completedDetails?.previous_workplan_result_date).format('YYYY-MM-DD'),
 
-          workplan_id: selectedWorkplan?.id,
+          workplan_id: selectedWorkplan?.id ?? activeWorkplanResult?.id,
 
           status: 'ENDED'
         }
@@ -535,508 +538,508 @@ function WorkplanDetails() {
   return (
     <Card sx={{ height: "100%", position: 'relative' }}>
       <Box p={2}>
-        {selectedWorkplan &&
+        {
           completedDetailsMode ? (
-          <Box textAlign={"left"}>
-            <Typography fontSize={"18px"}>{translate("Details")}</Typography>
-            <Box
-              width={"100%"}
-              display={"flex"}
-              justifyContent={"space-between"}
-              alignItems={"center"}
-              p={"10px 0"}
-            >
-              <Typography color={"grey4.main"} sx={{ cursor: 'pointer' }} onClick={handleShowWorkplanInfo}>
-                {translate("Workplan")}
-                <Typography color="success.main" component="span">
-                  {" "} {selectedWorkplan?.name}
-                </Typography>{" "}
-              </Typography>
+            <Box textAlign={"left"}>
+              <Typography fontSize={"18px"}>{translate("Details")}</Typography>
               <Box
+                width={"100%"}
                 display={"flex"}
-                gap={"10px"}
                 justifyContent={"space-between"}
                 alignItems={"center"}
                 p={"10px 0"}
               >
-                <StyledBox
-                  sx={{
-                    border: (theme) =>
-                      `1px solid ${theme.palette.success.main}`,
-                    color: "success.main",
-                  }}
+                <Typography color={"grey4.main"} sx={{ cursor: 'pointer' }} onClick={handleShowWorkplanInfo}>
+                  {translate("Workplan")}
+                  <Typography color="success.main" component="span">
+                    {" "} {selectedWorkplan?.name ?? activeWorkplanResult?.name}
+                  </Typography>{" "}
+                </Typography>
+                <Box
+                  display={"flex"}
+                  gap={"10px"}
+                  justifyContent={"space-between"}
+                  alignItems={"center"}
+                  p={"10px 0"}
                 >
-                  {translate("Ended")}
-                </StyledBox>
+                  <StyledBox
+                    sx={{
+                      border: (theme) =>
+                        `1px solid ${theme.palette.success.main}`,
+                      color: "success.main",
+                    }}
+                  >
+                    {translate("Ended")}
+                  </StyledBox>
 
-                <IconButton onClick={handleExportClick}>
-                  <img src={downloadSvg} alt="download" />
-                </IconButton>
+                  <IconButton onClick={handleExportClick}>
+                    <img src={downloadSvg} alt="download" />
+                  </IconButton>
 
-                <Popover
-                  id={"1"}
-                  open={exportOpen}
-                  anchorEl={exportEl}
-                  onClose={handleExportClose}
-                  anchorOrigin={{
-                    vertical: "bottom",
-                    horizontal: "left",
-                  }}
-                  disableScrollLock={false}
-                  PaperProps={{
-                    sx: {
-                      boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
-                      borderRadius: "6px",
-                      marginTop: "6px",
-                      padding: "1rem",
-                      width: "200px",
-                    },
-                  }}
-                >
-                  <Box display={"flex"} flexDirection={"column"}>
-                    <StyledBox1 onClick={() => {
-                      generateDoc()
-                      setExportType("excel")
-                    }}>
-                      <img
-                        src={
-                          exportType === "excel" ? excelLightSvg : excelDarkSvg
-                        }
-                        alt="excel"
-                      />
-                      <Typography sx={{ fontSize: "9px" }}>
-                        {" "}
-                        {translate("Export as")}{" .xls"}
-                      </Typography>
-                    </StyledBox1>
-                    <StyledBox1 onClick={() => setExportType("print")}>
-                      <img
-                        src={
-                          exportType === "print" ? printLightSvg : printDarkSvg
-                        }
-                        alt="printer"
-                      />
-                      <Typography sx={{ fontSize: "9px" }}>
-                        {" "}
-                        {translate("Print")}
-                      </Typography>
-                    </StyledBox1>
-                    <StyledBox1 onClick={() => setExportType("email")}>
-                      <img
-                        src={
-                          exportType === "email"
-                            ? emailLightSvg
-                            : emailFilledSvg
-                        }
-                        alt="excel"
-                      />
-                      <Typography sx={{ fontSize: "9px" }}>
-                        {" "}
-                        {translate("Email")}
-                      </Typography>
-                    </StyledBox1>
-
-                    {exportType === "email" && <>
-                      <TextField
-                        sx={{
-                          maxWidth: "250px",
-                          mr: "10px",
-                          backgroundColor: "#F5F8FA",
-                          height: "44px",
-                          outline: "none",
-                          borderRadius: "6px",
-                          fontSize: "9px",
-                          border: "none !important",
-                          textAlign: "left",
-                          margin: ".4rem 0",
-
-                          "& fieldset": {
-                            borderWidth: 0,
-                          },
-                        }}
-                        value={email}
-                        onChange={(e) => {
-                          setEmail(e.target.value)
-                        }}
-                        variant="outlined"
-                        placeholder={"Email Here"}
-                        InputProps={{
-                          style: { height: "100%", fontSize: "9px" },
-                        }}
-                      />
-
-                      <OutlinedButton onClick={() => handleSendReport()}>{translate("Send")}</OutlinedButton>
-                    </>}
-
-                  </Box>
-                </Popover>
-                <IconButton
-                  sx={{
-                    background: (theme) => theme.palette.grey2.main,
-                    width: "34px",
-                    height: "34px",
-                  }}
-                  onClick={handleClick}
-                >
-                  <FilterAlt />
-                </IconButton>
-                <Popover
-                  id={"1"}
-                  open={open}
-                  anchorEl={anchorEl}
-                  onClose={handleClose}
-                  anchorOrigin={{
-                    vertical: "bottom",
-                    horizontal: "left",
-                  }}
-                  disableScrollLock={true}
-                  PaperProps={{
-                    sx: {
-                      boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
-                      borderRadius: "6px",
-                      marginTop: "6px",
-                      padding: "24px 2px 2px 19px",
-                      width: "209px",
-                    },
-                  }}
-                >
-                  <Box display={"flex"} flexDirection={"column"}>
-                    <Box
-                      display={"flex"}
-                      gap={"10px"}
-                      alignItems={"center"}
-                      p={"5px 19px 10px 0"}
-                    >
-                      <Button onClick={handleSelectAll} fullWidth>
-                        <Typography5>
-                          {isAllSelected
-                            ? translate("Select")
-                            : translate("Deselect")}{" "}
-                          {translate("all")}
-                        </Typography5>
-                      </Button>
-                    </Box>
-
-                    {selectOption?.map((option, index) => {
-                      return (
-                        <FormControlLabel
-                          sx={{
-                            flexDirection: "row-reverse",
-                            marginRight: 0,
-                            marginLeft: "0",
-                            justifyContent: "space-between",
-                          }}
-                          control={
-                            <StyledCheckbox
-                              isActive={true}
-                              checked={
-                                selectedOption?.includes(option) ? true : false
-                              }
-                              onClick={handleSelect}
-                              value={option}
-                            />
+                  <Popover
+                    id={"1"}
+                    open={exportOpen}
+                    anchorEl={exportEl}
+                    onClose={handleExportClose}
+                    anchorOrigin={{
+                      vertical: "bottom",
+                      horizontal: "left",
+                    }}
+                    disableScrollLock={false}
+                    PaperProps={{
+                      sx: {
+                        boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                        borderRadius: "6px",
+                        marginTop: "6px",
+                        padding: "1rem",
+                        width: "200px",
+                      },
+                    }}
+                  >
+                    <Box display={"flex"} flexDirection={"column"}>
+                      <StyledBox1 onClick={() => {
+                        generateDoc()
+                        setExportType("excel")
+                      }}>
+                        <img
+                          src={
+                            exportType === "excel" ? excelLightSvg : excelDarkSvg
                           }
-                          label={<CheckboxLabel>{option}</CheckboxLabel>}
+                          alt="excel"
                         />
-                      );
-                    })}
-                  </Box>
-                </Popover>
+                        <Typography sx={{ fontSize: "9px" }}>
+                          {" "}
+                          {translate("Export as")}{" .xls"}
+                        </Typography>
+                      </StyledBox1>
+                      <StyledBox1 onClick={() => setExportType("print")}>
+                        <img
+                          src={
+                            exportType === "print" ? printLightSvg : printDarkSvg
+                          }
+                          alt="printer"
+                        />
+                        <Typography sx={{ fontSize: "9px" }}>
+                          {" "}
+                          {translate("Print")}
+                        </Typography>
+                      </StyledBox1>
+                      <StyledBox1 onClick={() => setExportType("email")}>
+                        <img
+                          src={
+                            exportType === "email"
+                              ? emailLightSvg
+                              : emailFilledSvg
+                          }
+                          alt="excel"
+                        />
+                        <Typography sx={{ fontSize: "9px" }}>
+                          {" "}
+                          {translate("Email")}
+                        </Typography>
+                      </StyledBox1>
+
+                      {exportType === "email" && <>
+                        <TextField
+                          sx={{
+                            maxWidth: "250px",
+                            mr: "10px",
+                            backgroundColor: "#F5F8FA",
+                            height: "44px",
+                            outline: "none",
+                            borderRadius: "6px",
+                            fontSize: "9px",
+                            border: "none !important",
+                            textAlign: "left",
+                            margin: ".4rem 0",
+
+                            "& fieldset": {
+                              borderWidth: 0,
+                            },
+                          }}
+                          value={email}
+                          onChange={(e) => {
+                            setEmail(e.target.value)
+                          }}
+                          variant="outlined"
+                          placeholder={"Email Here"}
+                          InputProps={{
+                            style: { height: "100%", fontSize: "9px" },
+                          }}
+                        />
+
+                        <OutlinedButton onClick={() => handleSendReport()}>{translate("Send")}</OutlinedButton>
+                      </>}
+
+                    </Box>
+                  </Popover>
+                  <IconButton
+                    sx={{
+                      background: (theme) => theme.palette.grey2.main,
+                      width: "34px",
+                      height: "34px",
+                    }}
+                    onClick={handleClick}
+                  >
+                    <FilterAlt />
+                  </IconButton>
+                  <Popover
+                    id={"1"}
+                    open={open}
+                    anchorEl={anchorEl}
+                    onClose={handleClose}
+                    anchorOrigin={{
+                      vertical: "bottom",
+                      horizontal: "left",
+                    }}
+                    disableScrollLock={true}
+                    PaperProps={{
+                      sx: {
+                        boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                        borderRadius: "6px",
+                        marginTop: "6px",
+                        padding: "24px 2px 2px 19px",
+                        width: "209px",
+                      },
+                    }}
+                  >
+                    <Box display={"flex"} flexDirection={"column"}>
+                      <Box
+                        display={"flex"}
+                        gap={"10px"}
+                        alignItems={"center"}
+                        p={"5px 19px 10px 0"}
+                      >
+                        <Button onClick={handleSelectAll} fullWidth>
+                          <Typography5>
+                            {isAllSelected
+                              ? translate("Select")
+                              : translate("Deselect")}{" "}
+                            {translate("all")}
+                          </Typography5>
+                        </Button>
+                      </Box>
+
+                      {selectOption?.map((option, index) => {
+                        return (
+                          <FormControlLabel
+                            sx={{
+                              flexDirection: "row-reverse",
+                              marginRight: 0,
+                              marginLeft: "0",
+                              justifyContent: "space-between",
+                            }}
+                            control={
+                              <StyledCheckbox
+                                isActive={true}
+                                checked={
+                                  selectedOption?.includes(option) ? true : false
+                                }
+                                onClick={handleSelect}
+                                value={option}
+                              />
+                            }
+                            label={<CheckboxLabel>{option}</CheckboxLabel>}
+                          />
+                        );
+                      })}
+                    </Box>
+                  </Popover>
+                </Box>
+              </Box>
+              <Box sx={{ maxHeight: '381px', overflow: 'auto' }}>
+
+                {selectedOption.includes("COLLECTED CONTAINERS") && <InfoRow value={completedDetails?.collected_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count} />}
+                {selectedOption.includes("MISSED CONTAINERS") && (
+                  <InfoRow type="warn"
+                    value={completedDetails?.missed_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
+                  />
+                )}
+                {selectedOption.includes("SKIPPED CONTAINERS") && (
+                  <InfoRow type="error"
+                    value={completedDetails?.skipped_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
+                  />
+                )}
+                {selectedOption.includes("UNPLANNED COLLECTED") && (
+                  <InfoRow type="unplanned"
+                    value={completedDetails?.unplanned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
+
+                  />
+                )}
+                {selectedOption.includes("WORKPLAN DURATION") && <InfoRow1 completedDetails={completedDetails} />}
+
+                <Box></Box>
+                <DateComponent />
               </Box>
             </Box>
-            <Box sx={{ maxHeight: '381px', overflow: 'auto' }}>
+          ) : (
+            <Box textAlign={"left"}>
+              <Typography fontSize={"18px"}>{translate("Details")}</Typography>
+              <Box
+                width={"100%"}
+                display={"flex"}
+                justifyContent={"space-between"}
+                alignItems={"center"}
+                p={"10px 0"}
+              >
+                <Typography fontSize={"14px"} color={"grey4.main"}>
+                  {translate("Workplan")}
+                  <Typography color="blue1.main" component="span">
+                    {" "}
+                    {selectedWorkplan?.name ?? "-"}
+                  </Typography>{" "}
+                </Typography>
+                <Box
+                  display={"flex"}
+                  gap={"10px"}
+                  justifyContent={"space-between"}
+                  alignItems={"center"}
+                  p={"10px 0"}
+                >
 
-              {selectedOption.includes("COLLECTED CONTAINERS") && <InfoRow value={completedDetails?.collected_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count} />}
-              {selectedOption.includes("MISSED CONTAINERS") && (
-                <InfoRow type="warn"
-                  value={completedDetails?.missed_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
-                />
-              )}
-              {selectedOption.includes("SKIPPED CONTAINERS") && (
-                <InfoRow type="error"
-                  value={completedDetails?.skipped_planned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
-                />
-              )}
-              {selectedOption.includes("UNPLANNED COLLECTED") && (
-                <InfoRow type="unplanned"
-                  value={completedDetails?.unplanned_count} target={completedDetails?.target} actual={completedDetails?.total_count}
+                  {selectedWorkplan && <Box
+                    p={'5px'}
+                    borderRadius={"20px"}
+                    sx={{
+                      border: (theme) => `1px solid ${workplanType.find(el => el?.value === selectedWorkplan?.status)?.color ?? theme.palette.success.main}`,
+                      borderRadius: "6px",
+                      color: (theme) => `${workplanType.find(el => el?.value === selectedWorkplan?.status)?.color ?? theme.palette.success.main}`,
+                      textAlign: "center",
+                      fontSize: "12px",
 
-                />
-              )}
-              {selectedOption.includes("WORKPLAN DURATION") && <InfoRow1 completedDetails={completedDetails} />}
+                    }}
+                    width={"87px"}
+                  >
+                    {selectedWorkplan?.status ?? "INACTIVE"}
+                  </Box>}
+                  <IconButton onClick={handleExportClick}>
+                    <img src={downloadSvg} alt="download" />
+                  </IconButton>
 
-              <Box></Box>
+                  <Popover
+                    id={"1"}
+                    open={exportOpen}
+                    anchorEl={exportEl}
+                    onClose={handleExportClose}
+                    anchorOrigin={{
+                      vertical: "bottom",
+                      horizontal: "left",
+                    }}
+                    disableScrollLock={false}
+                    PaperProps={{
+                      sx: {
+                        boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                        borderRadius: "6px",
+                        marginTop: "6px",
+                        padding: "1rem",
+                        width: "200px",
+                      },
+                    }}
+                  >
+                    <Box display={"flex"} flexDirection={"column"}>
+                      <StyledBox1 onClick={() => {
+                        generateDoc()
+                        setExportType("excel")
+                      }}>
+                        <img
+                          src={
+                            exportType === "excel" ? excelLightSvg : excelDarkSvg
+                          }
+                          alt="excel"
+                        />
+                        <Typography sx={{ fontSize: "9px" }}>
+                          {" "}
+                          {translate("Export as")}{" .xls"}
+                        </Typography>
+                      </StyledBox1>
+                      <StyledBox1 onClick={() => setExportType("print")}>
+                        <img
+                          src={
+                            exportType === "print" ? printLightSvg : printDarkSvg
+                          }
+                          alt="printer"
+                        />
+                        <Typography sx={{ fontSize: "9px" }}>
+                          {" "}
+                          {translate("Print")}
+                        </Typography>
+                      </StyledBox1>
+                      <StyledBox1 onClick={() => setExportType("email")}>
+                        <img
+                          src={
+                            exportType === "email"
+                              ? emailLightSvg
+                              : emailFilledSvg
+                          }
+                          alt="excel"
+                        />
+                        <Typography sx={{ fontSize: "9px" }}>
+                          {" "}
+                          {translate("Email")}
+                        </Typography>
+                      </StyledBox1>
+
+                      {exportType === "email" && <>
+                        <TextField
+                          sx={{
+                            maxWidth: "250px",
+                            mr: "10px",
+                            backgroundColor: "#F5F8FA",
+                            height: "44px",
+                            outline: "none",
+                            borderRadius: "6px",
+                            fontSize: "9px",
+                            border: "none !important",
+                            textAlign: "left",
+                            margin: ".4rem 0",
+
+                            "& fieldset": {
+                              borderWidth: 0,
+                            },
+                          }}
+                          value={email}
+                          onChange={(e) => {
+                            setEmail(e.target.value)
+                          }}
+                          variant="outlined"
+                          placeholder={"Email Here"}
+                          InputProps={{
+                            style: { height: "100%", fontSize: "9px" },
+                          }}
+                        />
+
+                        <OutlinedButton onClick={() => handleSendReport()}>{translate("Send")}</OutlinedButton>
+                      </>}
+
+                    </Box>
+                  </Popover>
+
+                </Box>
+              </Box>
+              <Divider />
+
+              <StyledBox1>
+                <StyledTypo1>
+                  {StyledImg(clock3Svg)}
+                  {translate("Schedule Info")}
+                </StyledTypo1>{" "}
+                <StyledTypo2>
+                  {console.log("selectedWorkplan", selectedWorkplan)}
+                  {selectedWorkplan && selectedWorkplan?.day_week_month
+                    ?
+                    selectedWorkplan?.day_week_month === 'DAY'
+                      ?
+
+                      ('Daily' + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type)
+                      :
+                      selectedWorkplan?.day_week_month === 'WEEK' ?
+                        'Weekly' + " " + (selectedWorkplan?.week_days && !!selectedWorkplan?.week_days.length ? selectedWorkplan?.week_days.join(', ') + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type : ' ')
+                        :
+                        selectedWorkplan?.day_week_month === 'INSTANT' ?
+                          'Instant'
+                          :
+                          ''
+                    : '-'
+
+                  }
+                </StyledTypo2>
+              </StyledBox1>
+              <StyledBox1>
+                <StyledTypo1>
+                  {StyledImg(person1Svg)}
+                  {translate("Assigned to")}
+                </StyledTypo1>{" "}
+                <StyledTypo2>
+                  {selectedWorkplan
+                    ? selectedWorkplan?.assigned_drivers
+                      ?.map((el) => `${el?.first_name} ${el?.last_name}`)
+                      .join(", ")
+                    : "-"}
+                </StyledTypo2>
+              </StyledBox1>
+              <StyledBox1>
+                <StyledTypo1>
+                  {StyledImg(person1Svg)}
+                  {translate("Assigned Vehicle")}
+                </StyledTypo1>{" "}
+                <StyledTypo2>
+                  {selectedWorkplan
+                    ? selectedWorkplan?.assigned_vehicles
+                      ?.map((el) => `${el?.vehicle_name} `)
+                      .join(", ")
+                    : "-"}
+                </StyledTypo2>
+              </StyledBox1>
+              <StyledBox1>
+                <StyledTypo1>
+                  {StyledImg(location1Svg)}
+                  {translate("Cities")}
+                </StyledTypo1>{" "}
+                <StyledTypo2>
+                  {selectedWorkplan?.cities?.map((el) => el?.name)?.join(",") ??
+                    "-"}
+                </StyledTypo2>
+              </StyledBox1>
+              <StyledBox1>
+                <StyledTypo1>
+                  {StyledImg(flag1Svg)}
+                  {translate("Zones")}
+                </StyledTypo1>{" "}
+                <StyledTypo2>
+                  {selectedWorkplan?.zones?.map((el) => el?.name)?.join(",") ??
+                    "-"}
+                </StyledTypo2>
+              </StyledBox1>
+              <StyledBox1>
+                <StyledTypo1>
+                  {StyledImg(flag1Svg)}
+                  {translate("Sites")}
+                </StyledTypo1>{" "}
+                <StyledTypo2>
+                  {selectedWorkplan?.sites?.map((el) => el?.name)?.join(",") ??
+                    "-"}
+                </StyledTypo2>
+              </StyledBox1>
+              <StyledBox1>
+                <StyledTypo1>
+                  {StyledImg(flag1Svg)}
+                  {translate("Region")}
+                </StyledTypo1>{" "}
+                <StyledTypo2>
+                  {selectedWorkplan?.regions?.map((el) => el?.name)?.join(",") ??
+                    "-"}
+                </StyledTypo2>
+              </StyledBox1>
+
+              <Divider />
+              <StyledBox1>
+                <StyledTypo1>
+                  {translate("Total number of Containers")}
+                </StyledTypo1>{" "}
+                <StyledTypo2>
+                  {(selectedWorkplan && selectedWorkplan?.total_planned) ??
+                    "-"}
+                </StyledTypo2>
+              </StyledBox1>
+              <StyledBox1>
+                <StyledTypo1>
+                  {translate("Total number of Planned Container")}
+                </StyledTypo1>{" "}
+                <StyledTypo2>
+                  {(selectedWorkplanCountainers && selectedWorkplanCountainers?.length) ??
+                    "-"}
+                </StyledTypo2>
+              </StyledBox1>
+              <StyledBox1>
+                <StyledTypo1>{translate("Target")}</StyledTypo1>{" "}
+                <StyledTypo2>
+                  {selectedWorkplan?.collection_container_number ?? "-"}
+                </StyledTypo2>
+              </StyledBox1>
+              <Divider />
               <DateComponent />
             </Box>
-          </Box>
-        ) : (
-          <Box textAlign={"left"}>
-            <Typography fontSize={"18px"}>{translate("Details")}</Typography>
-            <Box
-              width={"100%"}
-              display={"flex"}
-              justifyContent={"space-between"}
-              alignItems={"center"}
-              p={"10px 0"}
-            >
-              <Typography fontSize={"14px"} color={"grey4.main"}>
-                {translate("Workplan")}
-                <Typography color="blue1.main" component="span">
-                  {" "}
-                  {selectedWorkplan?.name ?? "-"}
-                </Typography>{" "}
-              </Typography>
-              <Box
-                display={"flex"}
-                gap={"10px"}
-                justifyContent={"space-between"}
-                alignItems={"center"}
-                p={"10px 0"}
-              >
-
-                {selectedWorkplan && <Box
-                  p={'5px'}
-                  borderRadius={"20px"}
-                  sx={{
-                    border: (theme) => `1px solid ${workplanType.find(el => el?.value === selectedWorkplan?.status)?.color ?? theme.palette.success.main}`,
-                    borderRadius: "6px",
-                    color: (theme) => `${workplanType.find(el => el?.value === selectedWorkplan?.status)?.color ?? theme.palette.success.main}`,
-                    textAlign: "center",
-                    fontSize: "12px",
-
-                  }}
-                  width={"87px"}
-                >
-                  {selectedWorkplan?.status ?? "INACTIVE"}
-                </Box>}
-                <IconButton onClick={handleExportClick}>
-                  <img src={downloadSvg} alt="download" />
-                </IconButton>
-
-                <Popover
-                  id={"1"}
-                  open={exportOpen}
-                  anchorEl={exportEl}
-                  onClose={handleExportClose}
-                  anchorOrigin={{
-                    vertical: "bottom",
-                    horizontal: "left",
-                  }}
-                  disableScrollLock={false}
-                  PaperProps={{
-                    sx: {
-                      boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
-                      borderRadius: "6px",
-                      marginTop: "6px",
-                      padding: "1rem",
-                      width: "200px",
-                    },
-                  }}
-                >
-                  <Box display={"flex"} flexDirection={"column"}>
-                    <StyledBox1 onClick={() => {
-                      generateDoc()
-                      setExportType("excel")
-                    }}>
-                      <img
-                        src={
-                          exportType === "excel" ? excelLightSvg : excelDarkSvg
-                        }
-                        alt="excel"
-                      />
-                      <Typography sx={{ fontSize: "9px" }}>
-                        {" "}
-                        {translate("Export as")}{" .xls"}
-                      </Typography>
-                    </StyledBox1>
-                    <StyledBox1 onClick={() => setExportType("print")}>
-                      <img
-                        src={
-                          exportType === "print" ? printLightSvg : printDarkSvg
-                        }
-                        alt="printer"
-                      />
-                      <Typography sx={{ fontSize: "9px" }}>
-                        {" "}
-                        {translate("Print")}
-                      </Typography>
-                    </StyledBox1>
-                    <StyledBox1 onClick={() => setExportType("email")}>
-                      <img
-                        src={
-                          exportType === "email"
-                            ? emailLightSvg
-                            : emailFilledSvg
-                        }
-                        alt="excel"
-                      />
-                      <Typography sx={{ fontSize: "9px" }}>
-                        {" "}
-                        {translate("Email")}
-                      </Typography>
-                    </StyledBox1>
-
-                    {exportType === "email" && <>
-                      <TextField
-                        sx={{
-                          maxWidth: "250px",
-                          mr: "10px",
-                          backgroundColor: "#F5F8FA",
-                          height: "44px",
-                          outline: "none",
-                          borderRadius: "6px",
-                          fontSize: "9px",
-                          border: "none !important",
-                          textAlign: "left",
-                          margin: ".4rem 0",
-
-                          "& fieldset": {
-                            borderWidth: 0,
-                          },
-                        }}
-                        value={email}
-                        onChange={(e) => {
-                          setEmail(e.target.value)
-                        }}
-                        variant="outlined"
-                        placeholder={"Email Here"}
-                        InputProps={{
-                          style: { height: "100%", fontSize: "9px" },
-                        }}
-                      />
-
-                      <OutlinedButton onClick={() => handleSendReport()}>{translate("Send")}</OutlinedButton>
-                    </>}
-
-                  </Box>
-                </Popover>
-
-              </Box>
-            </Box>
-            <Divider />
-
-            <StyledBox1>
-              <StyledTypo1>
-                {StyledImg(clock3Svg)}
-                {translate("Schedule Info")}
-              </StyledTypo1>{" "}
-              <StyledTypo2>
-                {console.log("selectedWorkplan", selectedWorkplan)}
-                {selectedWorkplan && selectedWorkplan?.day_week_month
-                  ?
-                  selectedWorkplan?.day_week_month === 'DAY'
-                    ?
-
-                    ('Daily' + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type)
-                    :
-                    selectedWorkplan?.day_week_month === 'WEEK' ?
-                      'Weekly' + " " + (selectedWorkplan?.week_days && !!selectedWorkplan?.week_days.length ? selectedWorkplan?.week_days.join(', ') + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type : ' ')
-                      :
-                      selectedWorkplan?.day_week_month === 'INSTANT' ?
-                        'Instant'
-                        :
-                        ''
-                  : '-'
-
-                }
-              </StyledTypo2>
-            </StyledBox1>
-            <StyledBox1>
-              <StyledTypo1>
-                {StyledImg(person1Svg)}
-                {translate("Assigned to")}
-              </StyledTypo1>{" "}
-              <StyledTypo2>
-                {selectedWorkplan
-                  ? selectedWorkplan?.assigned_drivers
-                    ?.map((el) => `${el?.first_name} ${el?.last_name}`)
-                    .join(", ")
-                  : "-"}
-              </StyledTypo2>
-            </StyledBox1>
-            <StyledBox1>
-              <StyledTypo1>
-                {StyledImg(person1Svg)}
-                {translate("Assigned Vehicle")}
-              </StyledTypo1>{" "}
-              <StyledTypo2>
-                {selectedWorkplan
-                  ? selectedWorkplan?.assigned_vehicles
-                    ?.map((el) => `${el?.vehicle_name} `)
-                    .join(", ")
-                  : "-"}
-              </StyledTypo2>
-            </StyledBox1>
-            <StyledBox1>
-              <StyledTypo1>
-                {StyledImg(location1Svg)}
-                {translate("Cities")}
-              </StyledTypo1>{" "}
-              <StyledTypo2>
-                {selectedWorkplan?.cities?.map((el) => el?.name)?.join(",") ??
-                  "-"}
-              </StyledTypo2>
-            </StyledBox1>
-            <StyledBox1>
-              <StyledTypo1>
-                {StyledImg(flag1Svg)}
-                {translate("Zones")}
-              </StyledTypo1>{" "}
-              <StyledTypo2>
-                {selectedWorkplan?.zones?.map((el) => el?.name)?.join(",") ??
-                  "-"}
-              </StyledTypo2>
-            </StyledBox1>
-            <StyledBox1>
-              <StyledTypo1>
-                {StyledImg(flag1Svg)}
-                {translate("Sites")}
-              </StyledTypo1>{" "}
-              <StyledTypo2>
-                {selectedWorkplan?.sites?.map((el) => el?.name)?.join(",") ??
-                  "-"}
-              </StyledTypo2>
-            </StyledBox1>
-            <StyledBox1>
-              <StyledTypo1>
-                {StyledImg(flag1Svg)}
-                {translate("Region")}
-              </StyledTypo1>{" "}
-              <StyledTypo2>
-                {selectedWorkplan?.regions?.map((el) => el?.name)?.join(",") ??
-                  "-"}
-              </StyledTypo2>
-            </StyledBox1>
-
-            <Divider />
-            <StyledBox1>
-              <StyledTypo1>
-                {translate("Total number of Containers")}
-              </StyledTypo1>{" "}
-              <StyledTypo2>
-                {(selectedWorkplan && selectedWorkplan?.total_planned) ??
-                  "-"}
-              </StyledTypo2>
-            </StyledBox1>
-            <StyledBox1>
-              <StyledTypo1>
-                {translate("Total number of Planned Container")}
-              </StyledTypo1>{" "}
-              <StyledTypo2>
-                {(selectedWorkplanCountainers && selectedWorkplanCountainers?.length) ??
-                  "-"}
-              </StyledTypo2>
-            </StyledBox1>
-            <StyledBox1>
-              <StyledTypo1>{translate("Target")}</StyledTypo1>{" "}
-              <StyledTypo2>
-                {selectedWorkplan?.collection_container_number ?? "-"}
-              </StyledTypo2>
-            </StyledBox1>
-            <Divider />
-            <DateComponent />
-          </Box>
-        )}
+          )}
       </Box>
     </Card>
   );
