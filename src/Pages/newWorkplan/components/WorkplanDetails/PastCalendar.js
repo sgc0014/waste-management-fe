@@ -70,6 +70,7 @@ export default function App() {
   const [selectedWorkplanInCalendar, setSelectedWorkplanInCalendar] = React.useState(null);
   const [workplanEvents, setWorkplanEvents] = React.useState([]);
   const [allEvents, setAllEvents] = React.useState([]);
+  const [activeDay, setActiveDay] = React.useState(moment().format('YYYY-MM-DD'));
   const [dates, setDates] = React.useState([moment().startOf('months').format('YYYY-MM-DD'), moment().endOf('months').format('YYYY-MM-DD')]);
 
   console.log('workplanEvents', workplanEvents)
@@ -99,8 +100,22 @@ export default function App() {
         },
         )
       if (data?.result && !!data?.result.length) {
-        setWorkplanEvents(data?.result.slice(0, 1).map((el, i) => ({ workplanId: selectedWorkplan?.id, id: i + 1, title: `${selectedWorkplan?.name} ${i + 1}`, start: moment(el?.date).format('YYYY-MM-DD') })))
-        setAllEvents(data?.result.map((el, i) => ({ workplanId: selectedWorkplan?.id, id: i + 1, title: `${selectedWorkplan?.name} ${i + 1}`, start: moment(el?.date).format('YYYY-MM-DD') })))
+        setWorkplanEvents(data?.result.map((el, i) => ({
+          workplanId: selectedWorkplan?.id,
+          id: i + 1,
+          title: `${selectedWorkplan?.name} ${i + 1}`,
+          extendedProps: {
+            date: moment(el?.date).format('YYYY-MM-DD')
+          },
+          start: moment(el?.date).format('YYYY-MM-DD')
+        })))
+
+        setAllEvents(data?.result.map((el, i) => ({
+          workplanId: selectedWorkplan?.id,
+          id: i + 1,
+          title: `${selectedWorkplan?.name} ${i + 1}`,
+          start: moment(el?.date).format('YYYY-MM-DD')
+        })))
 
       }
     } catch (error) {
@@ -248,9 +263,11 @@ export default function App() {
             }}
             plugins={[dayGridPlugin]}
             events={workplanEvents}
+            dayMaxEventRows={1}
             eventDidMount={eventRender}
             eventClick={(arg) => {
               console.log('event arg', arg)
+              setActiveDay(arg?.event?.extendedProps?.date)
               setPopoverAnchor(arg.el);
               setPopoverContent(true);
             }}
@@ -268,7 +285,7 @@ export default function App() {
             onClose={() => setPopoverContent(null)}
           >
             <Box width={'215px'} p={'10px 15px'}>
-              {allEvents.map(wp => (
+              {workplanEvents && workplanEvents.filter(el => el?.start === activeDay).map(wp => (
                 <Box pb={'10px'}>
 
                   <FormControlLabel
