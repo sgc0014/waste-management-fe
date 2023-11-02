@@ -110,14 +110,15 @@ function Main({
 
 
       },
+
       {
-        id: 'ACTUAL_WEIGHT',
+        id: 'TOTAL_NET_COLLECTED',
         numeric: false,
         disablePadding: false,
         sortable: true,
-        label: translate('ACTUAL_WEIGHT'),
+        label: translate('TOTAL_NET_COLLECTED'),
         visible: true,
-        sortKey: 'ACTUAL_WEIGHT'
+        sortKey: 'TOTAL_NET_COLLECTED'
 
 
       },
@@ -209,13 +210,13 @@ function Main({
 
         },
         {
-          id: 'ACTUAL_WEIGHT',
+          id: 'TOTAL_NET_COLLECTED',
           numeric: false,
           disablePadding: false,
           sortable: true,
-          label: translate('ACTUAL_WEIGHT'),
+          label: translate('TOTAL_NET_COLLECTED'),
           visible: true,
-          sortKey: 'ACTUAL_WEIGHT'
+          sortKey: 'TOTAL_NET_COLLECTED'
 
 
         },
