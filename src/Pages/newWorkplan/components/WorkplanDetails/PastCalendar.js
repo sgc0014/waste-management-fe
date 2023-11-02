@@ -1,26 +1,20 @@
 import React, { useEffect } from "react";
 
-import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
+import FullCalendar from "@fullcalendar/react";
 
 import calendar1Svg from "../../../../assets/images/calendar1.svg";
 import calendar2Svg from "../../../../assets/images/calendar2.svg";
-//import timeGridPlugin from "@fullcalendar/timegrid";
 
-// import "@fullcalendar/core/main.css";
-// import "@fullcalendar/daygrid/main.css";
-// import "@fullcalendar/timegrid/main.css";
 
-import { events } from "./event-utils";
-import { Box, Button, FormControlLabel, IconButton, Popover, Typography, styled } from "@mui/material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { translate } from "@/helpers/common";
+import { Box, Button, FormControlLabel, IconButton, Popover, Typography, styled } from "@mui/material";
 
-import { Link } from "react-router-dom";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import axios1 from "@/axiosConfig3";
 import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
-import axios1 from "@/axiosConfig3";
-import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 
 const StyledBox1 = styled((props) => {
   const { ...other } = props;
@@ -166,7 +160,8 @@ export default function App() {
 
           setWorkplanEventsToShowOnCalendar(wpEvnts && !!wpEvnts.length ? wpEvnts.filter(condition) : [])
 
-          setWorkplanEvents()
+          setWorkplanEvents(wpEvnts && !!wpEvnts.length ? wpEvnts : [])
+
         }
 
 
