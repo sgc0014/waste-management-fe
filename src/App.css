@@ -1444,9 +1444,6 @@ img.open-arrow {
 .cursor-pointer {
   cursor: pointer;
 }
-#my-calendar {
-  width: 492px; /* Set your desired width here */
-}
 
 .fc-prev-button.fc-button.fc-button-primary {
   background: transparent;

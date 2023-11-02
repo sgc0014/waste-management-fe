@@ -339,7 +339,8 @@ const initialState = {
   performanceLoading: false,
   editWorkplanPressed: true,
   completedDetails: null
-
+  ,
+  activeWorkplanResult: null
 
 };
 
