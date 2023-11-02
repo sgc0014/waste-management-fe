@@ -43,7 +43,7 @@ import { translate } from '../../../../helpers/common';
 import Share from '../Share';
 import Detail from './Detail';
 import Summary from './Summary';
-import Main from './main';
+import Main from './Main';
 
 
 
