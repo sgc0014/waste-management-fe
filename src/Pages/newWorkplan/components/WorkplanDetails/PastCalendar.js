@@ -61,15 +61,17 @@ export default function App() {
   const [dateAnchorEl, setStartDateEl] = React.useState(null);
   const openDate = Boolean(dateAnchorEl);
 
-  const { selectedWorkplan, } = useSelector((state) => state.workplanReducer);
+  const { selectedWorkplan, activeWorkplanResult } = useSelector((state) => state.workplanReducer);
 
 
 
+  const [activeWorkplan, setActiveWorkplan] = React.useState(null);
   const [popoverContent, setPopoverContent] = React.useState(null);
   const [popoverAnchor, setPopoverAnchor] = React.useState(null);
   const [selectedWorkplanInCalendar, setSelectedWorkplanInCalendar] = React.useState(null);
   const [workplanEvents, setWorkplanEvents] = React.useState([]);
-  const [allEvents, setAllEvents] = React.useState([]);
+  //although there maybe multiple event in day but in calendar only display one event and rest display on click in event
+  const [workplanEventsToShowOnCalendar, setWorkplanEventsToShowOnCalendar] = React.useState([]);
   const [activeDay, setActiveDay] = React.useState(moment().format('YYYY-MM-DD'));
   const [dates, setDates] = React.useState([moment().startOf('months').format('YYYY-MM-DD'), moment().endOf('months').format('YYYY-MM-DD')]);
 
@@ -100,26 +102,81 @@ export default function App() {
         },
         )
       if (data?.result && !!data?.result.length) {
-        setWorkplanEvents(data?.result.map((el, i) => ({
-          workplanId: selectedWorkplan?.id,
-          id: i + 1,
-          title: `${selectedWorkplan?.name} ${i + 1}`,
-          extendedProps: {
-            date: moment(el?.date).format('YYYY-MM-DD')
-          },
-          start: moment(el?.date).format('YYYY-MM-DD')
-        })))
 
-        setAllEvents(data?.result.map((el, i) => ({
-          workplanId: selectedWorkplan?.id,
-          id: i + 1,
-          title: `${selectedWorkplan?.name} ${i + 1}`,
-          start: moment(el?.date).format('YYYY-MM-DD')
-        })))
+        if (!selectedWorkplan) {
+          let wpEvnts = []
 
+          const formattedEvnts = data?.result.filter(d => d?.work_plan_result && !!d?.work_plan_result.length).map((el) => {
+            el?.work_plan_result.map((result, i) => {
+              wpEvnts = [...wpEvnts,
+              {
+                workplanId: el?.workplan_id,
+                id: result?.workplan_instance_id,
+                title: `${el?.workplan_name} ${i + 1}`,
+                start: moment(result?.date).format('YYYY-MM-DD'),
+                extendedProps: {
+                  date: moment(result?.date).format('YYYY-MM-DD'),
+                  workplanId: el?.workplan_id,
+                  workplanName: el?.workplan_name
+
+                },
+              }
+              ]
+              return result
+            })
+            return wpEvnts
+          })
+          console.log('wpEvnts', wpEvnts)
+
+          const condition = (item) => {
+            if (!uniqueIds.has(item.start)) {
+              uniqueIds.add(item.start);
+              return true;
+            }
+            return false;
+          };
+          const uniqueIds = new Set();
+
+          setWorkplanEvents(wpEvnts && !!wpEvnts.length ? wpEvnts : [])
+          setWorkplanEventsToShowOnCalendar(wpEvnts && !!wpEvnts.length ? wpEvnts.filter(condition) : [])
+
+        } else {
+
+          let wpEvnts = []
+          wpEvnts = data?.result.map((el, i) => ({
+            workplanId: selectedWorkplan?.id,
+            id: i + 1,
+            title: `${selectedWorkplan?.name} ${i + 1}`,
+            extendedProps: {
+              date: moment(el?.date).format('YYYY-MM-DD'),
+              workplanId: selectedWorkplan?.id,
+              workplanName: selectedWorkplan?.name
+
+            },
+            start: moment(el?.date).format('YYYY-MM-DD')
+          }))
+          const condition = (item) => {
+            if (!uniqueIds.has(item.start)) {
+              uniqueIds.add(item.start);
+              return true;
+            }
+            return false;
+          };
+          const uniqueIds = new Set();
+
+          setWorkplanEventsToShowOnCalendar(wpEvnts && !!wpEvnts.length ? wpEvnts.filter(condition) : [])
+
+          setWorkplanEvents()
+        }
+
+
+      } else {
+        setWorkplanEvents([])
+        setWorkplanEventsToShowOnCalendar([])
       }
     } catch (error) {
-
+      setWorkplanEvents([])
+      setWorkplanEventsToShowOnCalendar([])
     }
 
   }
@@ -128,7 +185,7 @@ export default function App() {
     try {
       const query = {
         date: moment(selectedWorkplanInCalendar?.start).format('YYYY-MM-DD'),
-        workplan_id: selectedWorkplan?.id,
+        workplan_id: activeWorkplan?.id,
         status: 'ENDED',
 
       }
@@ -145,9 +202,15 @@ export default function App() {
         setWorkplanAllFilter({
           completedDetails: data && data?.result?.hasOwnProperty('collected_planned_count') ? data.result : null,
           currentWpReportDate: moment(selectedWorkplanInCalendar?.start).format('YYYY-MM-DD'),
-
+          activeWorkplanResult: {
+            id: activeWorkplan?.id,
+            name: activeWorkplan?.name,
+          }
         })
       );
+      dispatch(setWorkplanAllFilter({
+
+      }))
 
     } catch (error) {
       dispatch(
@@ -183,16 +246,7 @@ export default function App() {
     // info.el.addEventListener('click', () => handleEventClick(info.event));
   };
 
-  const test = [
-    {
-      name: 'Wp 1',
-      id: 1
-    },
-    {
-      name: 'Wp 2',
-      id: 2
-    }
-  ]
+
 
   const handleDateOpen = (event) => {
     console.log('event', event)
@@ -262,19 +316,25 @@ export default function App() {
               right: "dayGridMonth"
             }}
             plugins={[dayGridPlugin]}
-            events={workplanEvents}
-            dayMaxEventRows={1}
+            events={workplanEventsToShowOnCalendar}
             eventDidMount={eventRender}
             eventClick={(arg) => {
               console.log('event arg', arg)
               setActiveDay(arg?.event?.extendedProps?.date)
+
+
+              setActiveWorkplan({
+                id: arg?.event?.extendedProps?.workplanId,
+                name: arg?.event?.extendedProps?.workplanName,
+
+              })
               setPopoverAnchor(arg.el);
               setPopoverContent(true);
             }}
             id="my-calendar"
             datesSet={(arg) => {
-
-              setDates([moment(arg.view.currentStart).format('YYYY-MM-DD'), moment(arg.view.currentEnd).format('YYYY-MM-DD')])
+              const endDate1 = moment().isBefore(moment(arg.view.currentEnd).format('YYYY-MM-DD')) ? moment().format('YYYY-MM-DD') : moment(arg.view.currentEnd).format('YYYY-MM-DD')
+              setDates([moment(arg.view.currentStart).format('YYYY-MM-DD'), endDate1])
 
             }}
 
@@ -285,29 +345,32 @@ export default function App() {
             onClose={() => setPopoverContent(null)}
           >
             <Box width={'215px'} p={'10px 15px'}>
-              {workplanEvents && workplanEvents.filter(el => el?.start === activeDay).map(wp => (
-                <Box pb={'10px'}>
+              <Box maxHeight={'200px'} overflow={'auto'}>
 
-                  <FormControlLabel
-                    sx={{
-                      flexDirection: "row-reverse",
-                      marginRight: 0,
-                      marginLeft: "0",
-                      justifyContent: "space-between",
-                    }}
-                    control={
-                      <StyledCheckbox
-                        isActive={selectedWorkplanInCalendar?.id === wp?.id}
-                        checked={selectedWorkplanInCalendar?.id === wp?.id}
-                        onClick={() => selectDeselectWorkplan(wp)}
-                      />
-                    }
-                    label={<CheckboxLabel>{wp?.title}</CheckboxLabel>}
-                  />
-                </Box>
-              ))}
+                {workplanEvents && workplanEvents.filter(el => el?.start === activeDay).map(wp => (
+                  <Box pb={'10px'}>
 
-              <Box>
+                    <FormControlLabel
+                      sx={{
+                        flexDirection: "row-reverse",
+                        marginRight: 0,
+                        marginLeft: "0",
+                        justifyContent: "space-between",
+                      }}
+                      control={
+                        <StyledCheckbox
+                          isActive={selectedWorkplanInCalendar?.id === wp?.id}
+                          checked={selectedWorkplanInCalendar?.id === wp?.id}
+                          onClick={() => selectDeselectWorkplan(wp)}
+                        />
+                      }
+                      label={<CheckboxLabel>{wp?.title}</CheckboxLabel>}
+                    />
+                  </Box>
+                ))}
+              </Box>
+
+              <Box pt={'20px'}>
                 <Button disabled={!selectedWorkplanInCalendar} variant="contained" color="primary" onClick={handleShow} fullWidth>
                   Show
                 </Button>
