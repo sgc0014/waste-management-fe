@@ -1401,7 +1401,7 @@ export const filterStart = () => async (dispatch, getState) => {
       const finalData = santizeMapData(mapResponse?.data);
 
       dispatch(
-        fetchMapCluster(finalData.filter((el) => el?.LABEL !== 'unknown'))
+        fetchMapCluster(finalData)
       );
 
       // filterState?.destinations
@@ -2360,6 +2360,20 @@ export const filterReport =
             page: 1,
             limit: 10
           };
+
+          let main = {
+            count: 0,
+            data: [],
+            page: 1,
+            limit: 10
+          };
+
+          let summary = {
+            count: 0,
+            data: [],
+            page: 1,
+            limit: 10
+          };
           console.log("weightDisposal", type)
           if (type === 'All' || type === 'detailed') {
             try {
@@ -2395,7 +2409,74 @@ export const filterReport =
             }
 
           }
+          if (type === 'All' || type === 'main') {
+            try {
+              const queryParams1 = filterWeightQueryParams(authState, filterState)
+              detailedResponse = await axios.post(`api/truck_weight/main_report`, {
+                ...queryParams1,
+                page: page ?? reportsData.page,
+                offset: offset ?? reportsData.limit,
+                order,
+                sort: sort === 'EVENT_START' ? 'EXIT_TIMESTAMP' : sort,
+                cid: authState?.AuthData?.user_id ?? undefined,
 
+              });
+
+              main = {
+                count: detailedResponse.data.count,
+                data: detailedResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order,
+                sort: sort === 'EVENT_START' ? 'EXIT_TIMESTAMP' : sort,
+
+                cid: authState?.AuthData?.user_id ?? undefined
+              };
+
+              dispatch(
+                filterWeightReportSuccess({
+                  main
+                })
+              );
+            } catch (error) {
+              console.log('error==>', error);
+            }
+
+          }
+          if (type === 'All' || type === 'summary') {
+            try {
+              const queryParams1 = filterWeightQueryParams(authState, filterState)
+              detailedResponse = await axios.post(`api/truck_weight/summary_report`, {
+                ...queryParams1,
+                page: page ?? reportsData.page,
+                offset: offset ?? reportsData.limit,
+                order,
+                sort: sort === 'EVENT_START' ? 'EXIT_TIMESTAMP' : sort,
+                cid: authState?.AuthData?.user_id ?? undefined,
+
+              });
+
+              summary = {
+                count: detailedResponse.data.count,
+                data: detailedResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order,
+                sort: sort === 'EVENT_START' ? 'EXIT_TIMESTAMP' : sort,
+
+                cid: authState?.AuthData?.user_id ?? undefined
+              };
+
+              dispatch(
+                filterWeightReportSuccess({
+                  summary
+                })
+              );
+            } catch (error) {
+              console.log('error==>', error);
+            }
+
+          }
 
         } else {
           const containerQuery = containerFilterQueryParams(authState, filterState, false, getState);

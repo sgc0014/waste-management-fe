@@ -42,6 +42,8 @@ import moment from 'moment';
 import { translate } from '../../../../helpers/common';
 import Share from '../Share';
 import Detail from './Detail';
+import Summary from './Summary';
+import Main from './Main';
 
 
 
@@ -345,6 +347,20 @@ export default function ContainerReport() {
       <Box sx={{ width: '100%' }}>
         <Paper sx={{ width: '100%', mb: 2 }}>
           <TabPanel value={tabValue} index={0}>
+            <Summary
+              tabValue={tabValue}
+              setTabValue={setTabValue} filterParamsData={filterWeightQueryParams}
+            />
+
+          </TabPanel>
+          <TabPanel value={tabValue} index={1}>
+            <Main
+              tabValue={tabValue}
+              setTabValue={setTabValue} filterParamsData={filterWeightQueryParams}
+            />
+
+          </TabPanel>
+          <TabPanel value={tabValue} index={2}>
             <Detail
               tabValue={tabValue}
               setTabValue={setTabValue} filterParamsData={filterWeightQueryParams}
@@ -599,8 +615,8 @@ export function EnhancedTableToolbar(props) {
     axios1
       .post(
         allEvents
-          ? "/api/truck_weight/detail_report/download"
-          : "/api/truck_weight/detail_report/download",
+          ? "/api/truck_weight/summary_report/download"
+          : "/api/truck_weight/summary_report/download",
         {
           ...finalQuery,
           all_event: (allEvents) ? true : false
@@ -691,16 +707,31 @@ export function EnhancedTableToolbar(props) {
         </Box>
       </Popover>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        {/* <Tabs value={tabValue} onChange={handleChange} aria-label="basic tabs example">
+        <Tabs value={tabValue} onChange={handleChange} aria-label="basic tabs example">
           <Tab sx={{ padding: '12px 4px' }} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 0} />
-              <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Summary collection")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Summary Report")}</Typography>
             </Box>
 
           } />
-        
-        </Tabs> */}
+
+          <Tab sx={{ padding: '12px 4px' }} label={
+            <Box display={'flex'} alignItems={'center'} >
+              <StyledCheckbox isActive={true} checked={tabValue === 1} />
+              <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Main Report")}</Typography>
+            </Box>
+
+          } />
+          <Tab sx={{ padding: '12px 4px' }} label={
+            <Box display={'flex'} alignItems={'center'} >
+              <StyledCheckbox isActive={true} checked={tabValue === 2} />
+              <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Detailed Report")}</Typography>
+            </Box>
+
+          } />
+
+        </Tabs>
       </Box>
       {/* <FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
@@ -759,7 +790,7 @@ export function EnhancedTableToolbar(props) {
         sort={orderBy}
         rowsPerPage={rowsPerPage}
         detailedReports={detailedReports}
-        type={tabValue === 0 ? 'detailed' : 'detailed'}
+        type={tabValue === 0 ? 'summary' : tabValue === 1 ? 'main' : 'detailed'}
         altEvent={altEvent}
         headers={headers}
 

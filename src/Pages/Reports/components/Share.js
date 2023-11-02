@@ -217,7 +217,7 @@ export default function Share({
       //   "CAPACITY_50",
       //   "CAPACITY_100",
       // ]
-      if (dashboardType !== 'container') {
+      if (dashboardType !== 'container' && dashboardType !== 'weightDisposal') {
 
         if (group_by?.name?.toLowerCase()?.includes("vehicle")) {
           finalHeaders = ["PLATE_ID", "CITY", ...headers];
@@ -230,7 +230,7 @@ export default function Share({
       console.log("headers", headers);
       finalHeaders = [
         ...headers.map((el) => {
-          if (dashboardType !== 'container') {
+          if (dashboardType !== 'container' && dashboardType !== 'weightDisposal') {
 
             if (el?.includes("EVENT_ID")) {
               return "LIFT_ID";
@@ -366,9 +366,14 @@ export default function Share({
               : "/api/truck_weight/detail_report/download"
             : reportType === "summary"
               ? allEvents && allowAll
-                ? "/api/mass/summary_report"
-                : "/api/export_summary_report"
-              : "/api/detail_report",
+                ? "/api/truck_weight/summary_report/download"
+                : "/api/truck_weight/summary_report/download"
+              : reportType === "main"
+                ? allEvents && allowAll
+                  ? "/api/truck_weight/main_report/download"
+                  : "/api/truck_weight/main_report/download"
+
+                : "/api/detail_report",
           {
             ...finalQuery,
             all_event: (allEvents && allowAll) ? true : false

@@ -163,6 +163,17 @@ function Detail({
 
       },
       {
+        id: 'ACTUAL_WEIGHT',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('ACTUAL_WEIGHT'),
+        visible: true,
+        sortKey: 'ACTUAL_WEIGHT'
+
+
+      },
+      {
         id: 'AVERAGE_SITE_DISTANCE_VALUE',
         numeric: false,
         disablePadding: false,
@@ -307,6 +318,17 @@ function Detail({
         label: translate('EXIT_GROSS_WEIGHT'),
         visible: true,
         sortKey: 'EXIT_GROSS_WEIGHT'
+
+
+      },
+      {
+        id: 'ACTUAL_WEIGHT',
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate('ACTUAL_WEIGHT'),
+        visible: true,
+        sortKey: 'ACTUAL_WEIGHT'
 
 
       },
