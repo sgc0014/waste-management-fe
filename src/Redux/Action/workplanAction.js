@@ -1162,7 +1162,7 @@ export const onSelectWorkplan =
   };
 
 export const onSelectCurrentWorkplan =
-  (workplan, edit = false) =>
+  (workplan, edit = false, noResult = false) =>
     async (dispatch, getState) => {
       const { searchWorkplanList, ruleList } = getState().workplanReducer
       try {
@@ -1177,38 +1177,41 @@ export const onSelectCurrentWorkplan =
           //get container list of workplan
 
           let allContainers = []
-          try {
-            const query = {
-              date: moment(workplan?.last_executed).format('YYYY-MM-DD'),
-              workplan_id: workplan?.id,
-              status: 'ENDED',
+          if (!noResult) {
+            try {
+              const query = {
+                date: moment(workplan?.last_executed).format('YYYY-MM-DD'),
+                workplan_id: workplan?.id,
+                status: 'ENDED',
+
+              }
+              const { data } = await axios3
+                .get(
+                  `/workplan/workplan_details/`, {
+                  params: {
+                    ...query
+                  }
+
+                },
+                )
+              dispatch(
+                setWorkplanAllFilter({
+                  completedDetails: data && data?.result?.hasOwnProperty('collected_planned_count') ? data.result : null,
+                  currentWpReportDate: moment(workplan?.last_executed).format('YYYY-MM-DD'),
+
+                })
+              );
+
+            } catch (error) {
+              dispatch(
+                setWorkplanAllFilter({
+                  completedDetails: null
+                })
+              );
 
             }
-            const { data } = await axios3
-              .get(
-                `/workplan/workplan_details/`, {
-                params: {
-                  ...query
-                }
-
-              },
-              )
-            dispatch(
-              setWorkplanAllFilter({
-                completedDetails: data && data?.result?.hasOwnProperty('collected_planned_count') ? data.result : null,
-                currentWpReportDate: moment(workplan?.last_executed).format('YYYY-MM-DD'),
-
-              })
-            );
-
-          } catch (error) {
-            dispatch(
-              setWorkplanAllFilter({
-                completedDetails: null
-              })
-            );
-
           }
+
           try {
             const { data } = await axios3.get(`workplan/workplan_status/${workplan?.id}`);
             if (data?.data && data?.data?.containers && !!data?.data?.containers.length) {
@@ -1223,9 +1226,7 @@ export const onSelectCurrentWorkplan =
               ]);
               allContainers = containerSensorResponse?.data ? uniqBy(containerSensorResponse?.data, 'CONTAINER_ID') : []
             }
-            const finalWorkplan = latestWorkplanDetail ? latestWorkplanDetail : {
-              ...workplan,
-            }
+
             dispatch(
               setWorkplanAllFilter({
                 selectedWorkplan: latestWorkplanDetail,
