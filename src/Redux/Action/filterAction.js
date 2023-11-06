@@ -903,16 +903,6 @@ export const filterWeightQueryParams = (
   const finalShowPosition = !!selectBinPositionOptions.length
     ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
-  const finalLiftStatus = !!selectLiftStatusOptions.length
-    ? selectLiftStatusOptions.reduce(
-        (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
-      )
-    : undefined;
-  const finalLiftType = !!selectLiftTypeOptions.length
-    ? selectLiftTypeOptions.reduce(
-        (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
-      )
-    : undefined;
 
   const finalSite = !!selectedSite.length
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
@@ -927,7 +917,6 @@ export const filterWeightQueryParams = (
     ? selectedExitPoint.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const params = {
-    bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zones: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
     sites: finalSite ? "'" + finalSite + "'" : undefined,
@@ -980,9 +969,7 @@ export const filterWeightQueryParams = (
 
     show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
 
-    group_by: group_by ? group_by?.value : undefined,
-    lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
-    lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
+    group_by: group_by ? group_by?.value : undefined
   };
 
   return params;
@@ -2018,6 +2005,7 @@ export const filterStart = () => async (dispatch, getState) => {
           VALUE: el?.NET_WEIGHT
         }));
       }
+      dispatch(onFetchTruckWeightMarker());
       dispatch(
         fetchBinDataCountSuccess({
           entranceNetWeight,
@@ -3253,7 +3241,7 @@ export const fetchWasteBinMore = () => async (dispatch, getState) => {
   }
 };
 
-export const onFetchTruckWeight =
+export const onFetchTruckWeightMarker =
   (city = undefined, page = 0, page_size = 10, type, search = '') =>
   async (dispatch, getState) => {
     try {
@@ -3270,22 +3258,40 @@ export const onFetchTruckWeight =
       dispatch(fetchTruckWeightStart());
       console.log('type', type, type === 'All' || !pageData, pageData);
 
-      let weightSensorData = [];
-      let weightSensorList = [];
-      const [weightSensorDataResponse] = await Promise.all([
-        axios.get(`/api/truck_weight/list_truck_weight_data`, {
+      let entranceData = [];
+      let exitData = [];
+      const [EntranceDataResponse] = await Promise.all([
+        axios.get(`/api/truck_weight/truck_weight_map_listing_entrance`, {
           params: {
-            ...queryParams1,
-            page: 0,
-            page_size,
-            search
+            ...queryParams1
+          }
+        })
+      ]);
+      const [exitDataResponse] = await Promise.all([
+        axios.get(`/api/truck_weight/truck_weight_map_listing_exit`, {
+          params: {
+            ...queryParams1
           }
         })
       ]);
 
-      weightSensorData = weightSensorDataResponse?.data ?? [];
+      entranceData = EntranceDataResponse?.data ?? [];
+      exitData = exitDataResponse?.data ?? [];
 
-      dispatch(fetchTruckWeightSuccess(weightSensorData));
+      dispatch(
+        fetchTruckWeightSuccess({
+          entranceData: entranceData.map((el) => ({
+            ...el,
+            lat: el?.LAT,
+            lng: el?.LNG
+          })),
+          exitData: exitData.map((el) => ({
+            ...el,
+            lat: el?.LAT,
+            lng: el?.LNG
+          }))
+        })
+      );
     } catch (error) {
       console.log('error', error);
       fetchTruckWeightFail(error);
@@ -3299,7 +3305,7 @@ export const fetchTruckWeightFail = (data) => ({
   type: FETCH_TRUCK_WEIGHT_LIST_DASHBOARD_FAIL,
   payload: data
 });
-export const fetchTruckWeightSuccess = (data, weightSensorList) => ({
+export const fetchTruckWeightSuccess = (data) => ({
   type: FETCH_TRUCK_WEIGHT_LIST_DASHBOARD_SUCCESS,
-  payload: { data, weightSensorList }
+  payload: data
 });
