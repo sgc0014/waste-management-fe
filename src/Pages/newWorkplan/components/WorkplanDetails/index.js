@@ -370,6 +370,11 @@ function WorkplanDetails() {
             data && data?.result.hasOwnProperty('collected_planned_count')
               ? data?.result
               : null,
+          activeWorkplanResult: {
+            id: activeWorkplanResult?.id,
+            name: activeWorkplanResult?.name,
+            ...data?.result
+          },
           currentWpReportDate: moment(
             completedDetails?.latest_workplan_result_date
           ).format('YYYY-MM-DD')
@@ -407,6 +412,11 @@ function WorkplanDetails() {
               data && data?.result?.hasOwnProperty('collected_planned_count')
                 ? data?.result
                 : null,
+            activeWorkplanResult: {
+              id: activeWorkplanResult?.id,
+              name: activeWorkplanResult?.name,
+              ...data?.result
+            },
             currentWpReportDate: moment(
               completedDetails?.previous_workplan_result_date
             ).format('YYYY-MM-DD')
@@ -580,6 +590,7 @@ function WorkplanDetails() {
   };
 
   const WPInfo = ({ workplan }) => {
+    console.log('workplan', workplan);
     return (
       <>
         {(!workplan || (workplan && workplan?.day_week_month)) && (
@@ -919,7 +930,7 @@ function WorkplanDetails() {
             </Box>
             <Box sx={{ maxHeight: '423px', overflow: 'auto' }}>
               <Divider />
-              <WPInfo workplan={activeWorkplanResult} />
+              <WPInfo workplan={selectedWorkplan ?? activeWorkplanResult} />
 
               <Box>
                 {selectedOption.includes('COLLECTED CONTAINERS') && (
@@ -976,7 +987,7 @@ function WorkplanDetails() {
                 {translate('Workplan')}
                 <Typography color="blue1.main" component="span">
                   {' '}
-                  {selectedWorkplan?.name ?? '-'}
+                  {selectedWorkplan?.name ?? activeWorkplanResult?.name ?? '-'}
                 </Typography>{' '}
               </Typography>
               <Box
@@ -1122,7 +1133,7 @@ function WorkplanDetails() {
               </Box>
             </Box>
             <Divider />
-            <WPInfo workplan={selectedWorkplan} />
+            <WPInfo workplan={selectedWorkplan ?? activeWorkplanResult} />
             <Divider />
             <StyledBox1>
               <StyledTypo1>
