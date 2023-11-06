@@ -259,29 +259,6 @@ function WorkplanDetails() {
             isHebrew: localStorage.getItem('language') === 'he' ? true : false,
             email: email,
             file_format: 'xls',
-            total_containers: selectedWorkplanCountainers.length,
-            cities:
-              workplan?.cities &&
-              workplan?.cities.map((el) => el?.name).join(','),
-            zones:
-              workplan?.zones &&
-              workplan?.zones.map((el) => el?.name).join(','),
-            regions:
-              workplan?.regions &&
-              workplan?.regions.map((el) => el?.name).join(','),
-            sites:
-              workplan?.sites &&
-              workplan?.sites.map((el) => el?.name).join(','),
-            drivers:
-              workplan?.assigned_drivers &&
-              workplan?.assigned_drivers
-                .map((el) => `${el?.first_name} ${el?.last_name}`)
-                .join(','),
-            license_plates:
-              workplan?.assigned_vehicles &&
-              workplan?.assigned_vehicles
-                .map((el) => el?.vehicle_name)
-                .join(','),
             work_plan_name: workplan?.name,
             date: currentWpReportDate
           },

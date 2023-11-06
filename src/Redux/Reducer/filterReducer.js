@@ -23,6 +23,8 @@ import {
   FETCH_MARKER_FAIL,
   FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
+  FETCH_TRUCK_WEIGHT_LIST_DASHBOARD_FAIL,
+  FETCH_TRUCK_WEIGHT_LIST_DASHBOARD_SUCCESS,
   FETCH_VSS_DATA_START,
   FETCH_VSS_DATA_SUCCESS,
   FETCH_ZONE_POLYGON,
@@ -56,8 +58,7 @@ const initialState = {
   cityPolygon: null,
   zonePolygon: null,
   userFilterData: null,
-  locationsData: []
-  ,
+  locationsData: [],
   locations: [],
   cityData: [],
   zonesData: [],
@@ -67,41 +68,34 @@ const initialState = {
     { name: 'City', value: 'city' },
     { name: 'Vehicle', value: 'plate' },
     { name: 'Zone', value: 'zone' },
-    { name: ('Region'), value: 'region' },
-    { name: ('Site'), value: 'site' },
+    { name: 'Region', value: 'region' },
+    { name: 'Site', value: 'site' }
   ],
   containerFilterBy: [
-    { name: ('City'), value: 'city' },
+    { name: 'City', value: 'city' },
     { name: 'Zone', value: 'zone' },
-    { name: ('Vehicle'), value: 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE' },
-    { name: ('Driver'), value: 'SENSOR_OR_WORK_PLAN_DRIVER_NAME' },
-    { name: ('Region'), value: 'region' },
-    { name: ('Site'), value: 'site' },
-
-
+    { name: 'Vehicle', value: 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE' },
+    { name: 'Driver', value: 'SENSOR_OR_WORK_PLAN_DRIVER_NAME' },
+    { name: 'Region', value: 'region' },
+    { name: 'Site', value: 'site' }
   ],
   input3FilterBy: [
-    { name: ('City'), value: 'city' },
+    { name: 'City', value: 'city' },
     { name: 'Zone', value: 'zone' },
-    { name: ('Vehicle'), value: 'plate_id' },
-    { name: ('Region'), value: 'region' },
-    { name: ('Site'), value: 'site' },
-
-
+    { name: 'Vehicle', value: 'plate_id' },
+    { name: 'Region', value: 'region' },
+    { name: 'Site', value: 'site' }
   ],
   truckWeightFilterBy: [
-    { name: ('City'), value: 'city' },
+    { name: 'City', value: 'city' },
     { name: 'Zone', value: 'zone' },
-    { name: ('Region'), value: 'region' },
-    { name: ('Site'), value: 'site' },
+    { name: 'Region', value: 'region' },
+    { name: 'Site', value: 'site' }
   ],
   group_by: { name: 'City', value: 'city' },
 
-
   liftData: [],
-  binData: [
-
-  ],
+  binData: [],
   serialData: [],
   measureOptions: [
     {
@@ -122,8 +116,6 @@ const initialState = {
     }
   ],
   containerMeasureOptions: [
-
-
     {
       name: 'Fullness',
       value: 'containerFullness'
@@ -132,11 +124,9 @@ const initialState = {
     {
       name: 'Type',
       value: 'containerType'
-    },
-
+    }
   ],
   truckWeightMeasureOptions: [
-
     {
       name: 'Vehicle Type',
       value: 'vehicleType'
@@ -144,13 +134,11 @@ const initialState = {
     {
       name: 'Weight Type',
       value: 'weightType'
-    },
+    }
     // {
     //   name: 'Location Type',
     //   value: 'locationType'
     // },
-
-
   ],
   vehicleTypeWeightOptions: [
     {
@@ -160,21 +148,15 @@ const initialState = {
     {
       name: 'Gross',
       value: 'Gross'
-    },
+    }
   ],
-  locationTypeOptions: [
-
-  ],
+  locationTypeOptions: [],
   selectedVehicleType: [],
   selectedVehicleWeight: ['Net'],
   selectedLocationType: [],
   vehicleTypeOptions: [],
-  positionData: [
-
-  ],
-  colorData: [
-
-  ],
+  positionData: [],
+  colorData: [],
   capacityData: [],
   sizeData: [],
   zonePloygons: [],
@@ -185,9 +167,7 @@ const initialState = {
     // 'Home_Waste_Bin_Color',
     // 'Home_Waste_Bin_Size'
   ],
-  selectedContainerMeasures: [
-
-  ],
+  selectedContainerMeasures: [],
 
   selectedCity: [],
 
@@ -208,11 +188,17 @@ const initialState = {
   },
   selectedDate: {
     name: 'Exact Dates',
-    dateFrom: moment().subtract(7, "days").format('YYYY-MM-DD'),
+    dateFrom: moment().subtract(7, 'days').format('YYYY-MM-DD'),
     dateTo: moment().format('YYYY-MM-DD')
   },
-  defaultDateFrom: moment().subtract(1, 'year').startOf('year').format('YYYY-MM-DD'),
-  defaultDateTo: moment().subtract(1, 'year').endOf('year').format('YYYY-MM-DD'),
+  defaultDateFrom: moment()
+    .subtract(1, 'year')
+    .startOf('year')
+    .format('YYYY-MM-DD'),
+  defaultDateTo: moment()
+    .subtract(1, 'year')
+    .endOf('year')
+    .format('YYYY-MM-DD'),
   isFlexible: false,
   isDynamicDate: true,
   selectedCapacityOptions: [],
@@ -304,8 +290,6 @@ const initialState = {
     }
   ],
 
-
-
   liftTypeOptions: [
     {
       name: 'Qualified Lift',
@@ -329,8 +313,7 @@ const initialState = {
     vechileBin: [],
     vechileLift: [],
     vechileWorkingDays: [],
-    vechileWorkingHours: [],
-
+    vechileWorkingHours: []
   },
 
   reportsData: {
@@ -367,7 +350,7 @@ const initialState = {
     totalVechile: true,
     vechilePerformance: true,
     driverPerformance: true,
-    totalSerial: true,
+    totalSerial: true
   },
   favorite: null,
   filterTabValue: 0,
@@ -412,7 +395,6 @@ const initialState = {
       name: 'fixed',
       value: 'PICKUP_FIXED'
     }
-
   ],
   containerCapacityOptions: [
     {
@@ -444,12 +426,10 @@ const initialState = {
     {
       name: 'FULL',
       value: 'FULL'
-    },
-
+    }
   ],
   containerFullness: [],
   containerWeightOptions: [
-
     {
       name: '1000',
       value: '1000'
@@ -461,13 +441,9 @@ const initialState = {
     {
       name: '3000',
       value: '3000'
-    },
-
+    }
   ],
-  containerTypeOptions: [
-
-
-  ],
+  containerTypeOptions: [],
   containerStatusOptions: [
     {
       name: 'container_online',
@@ -476,8 +452,7 @@ const initialState = {
     {
       name: 'container_offline',
       value: 'container_offline'
-    },
-
+    }
   ],
   containerCollectedOptions: [
     {
@@ -487,7 +462,7 @@ const initialState = {
     {
       name: 'not_collected',
       value: 'not_collected'
-    },
+    }
   ],
   containers: [],
   containersData: [],
@@ -536,7 +511,7 @@ const initialState = {
       data: [],
       page: 1,
       limit: 10
-    },
+    }
   },
   containerReport: {
     detailed: {
@@ -583,38 +558,35 @@ const initialState = {
   containerPendingProcess: false,
   selectedEntrancePoint: [],
   selectedExitPoint: [],
-
+  truckWeightEntranceMarker: [],
+  truckWeightExitMarker: []
 };
 
 const filterReducer = (state = initialState, action) => {
   switch (action.type) {
-
     case SET_FILTER_CONTROL:
       return {
         ...state,
-        filterControl: { ...state.filterControl, ...action.payload },
-
+        filterControl: { ...state.filterControl, ...action.payload }
       };
     case SET_FILTER:
       return {
         ...state,
         [action?.payload?.name]: action?.payload?.value,
-        loading: false,
-
+        loading: false
       };
     case SET_ALL_FILTER:
       return {
         ...state,
-        ...action.payload,
-      }
+        ...action.payload
+      };
 
     case FETCH_AVERAGE_FILTER_DATA:
       return {
         ...state,
         ...action.payload,
         loading: false
-      }
-
+      };
 
     case FETCH_BIN_DATA_COUNT:
       return {
@@ -673,7 +645,7 @@ const filterReducer = (state = initialState, action) => {
         },
         selectedDate: {
           name: 'Exact Dates',
-          dateFrom: moment().subtract(7, "days").format('YYYY-MM-DD'),
+          dateFrom: moment().subtract(7, 'days').format('YYYY-MM-DD'),
           dateTo: moment().format('YYYY-MM-DD')
         },
         selectedCapacityOptions: initialState.selectedCapacityOptions,
@@ -691,32 +663,32 @@ const filterReducer = (state = initialState, action) => {
         selectedContainers: initialState.selectedContainers,
         selectContainerStatusOptions: initialState.selectContainerStatusOptions,
         selectContainerTypeOptions: initialState.selectContainerTypeOptions,
-        selectedContainerCapacityOptions: initialState.selectedContainerCapacityOptions,
+        selectedContainerCapacityOptions:
+          initialState.selectedContainerCapacityOptions,
         selectBinWeightOptions: initialState.selectBinWeightOptions,
         selectContainerWeightOptions: initialState.selectContainerWeightOptions,
         selectedType: initialState.selectedType,
         selectedDriverClass: initialState.selectedDriverClass,
-        selectedContainerFullnessOptions: initialState.selectedContainerFullnessOptions,
-        selectPickup: initialState.selectPickup,
-      }
+        selectedContainerFullnessOptions:
+          initialState.selectedContainerFullnessOptions,
+        selectPickup: initialState.selectPickup
+      };
     case REMOVE_FILTER_DATA:
       return {
         ...initialState
-
-      }
+      };
 
     case FETCH_MARKER_START:
       return {
         ...state,
         mapLoading: true
-      }
+      };
     case FETCH_MARKER:
       return {
         ...state,
         stateMarkers: uniq([...action.payload]),
         loading: false,
         mapLoading: false
-
       };
     case FETCH_MARKER_FAIL:
       return {
@@ -724,8 +696,7 @@ const filterReducer = (state = initialState, action) => {
         loading: false,
         mapLoading: false,
         error: action.payload
-
-      }
+      };
     case FETCH_MARKER_CLUSTER:
       return {
         ...state,
@@ -741,9 +712,7 @@ const filterReducer = (state = initialState, action) => {
       };
     case FETCH_DEFAULT_DATA_START:
       return {
-        ...state,
-
-
+        ...state
       };
     case FETCH_VSS_DATA_START:
     case FETCH_AVERAGE_FILTER_DATA_START:
@@ -759,7 +728,7 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         loading: false,
         reportsData: initialState.reportsData,
-        defaultLoading: false,
+        defaultLoading: false
       };
 
     case FETCH_VSS_DATA_SUCCESS:
@@ -768,7 +737,7 @@ const filterReducer = (state = initialState, action) => {
     case FILTER_REPORT_FAIL:
       return {
         ...state,
-        loading: false,
+        loading: false
       };
 
     case FETCH_ZONE_POLYGON:
@@ -786,21 +755,20 @@ const filterReducer = (state = initialState, action) => {
     case FAVORITE_DASHBOARD_DELETE_START:
     case FETCH_FAVORITE_DASHBOARD_START:
     case FAVORITE_DASHBOARD_START:
-
       return {
         ...state,
         favoriteLoading: true
-      }
+      };
 
     case FAVORITE_DASHBOARD_SUCCESS:
-      let finalFavoriteList = state.favoriteList
+      let finalFavoriteList = state.favoriteList;
       if (action.payload?.edit) {
-        finalFavoriteList = finalFavoriteList.map(elem => {
+        finalFavoriteList = finalFavoriteList.map((elem) => {
           if (elem?.id === action?.payload?.data?.id) {
-            return action?.payload?.data
+            return action?.payload?.data;
           }
-          return elem
-        })
+          return elem;
+        });
       } else {
         finalFavoriteList = [...state.favoriteList, action.payload];
       }
@@ -808,10 +776,12 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         favoriteLoading: false,
         favoriteList: finalFavoriteList,
-        favorite: !action.payload?.edit ? action.payload[0] : action.payload.data,
-        filterTabValue: !action.payload?.edit ? finalFavoriteList.length : state.filterTabValue
-
-
+        favorite: !action.payload?.edit
+          ? action.payload[0]
+          : action.payload.data,
+        filterTabValue: !action.payload?.edit
+          ? finalFavoriteList.length
+          : state.filterTabValue
       };
     case FAVORITE_DASHBOARD_DELETE_FAIL:
     case FETCH_FAVORITE_DASHBOARD_FAIL:
@@ -829,34 +799,48 @@ const filterReducer = (state = initialState, action) => {
         favoriteLoading: false
       };
 
-
-
     case FAVORITE_DASHBOARD_DELETE_SUCCESS:
       return {
         ...state,
         favoriteLoading: false,
-        favoriteList: state.favoriteList.filter((elem) => elem?.id !== action.payload),
-        favorite: action.payload === state.favorite?.id ? null : state?.favorite,
+        favoriteList: state.favoriteList.filter(
+          (elem) => elem?.id !== action.payload
+        ),
+        favorite:
+          action.payload === state.favorite?.id ? null : state?.favorite,
         filterTabValue: 0
-
       };
     case SELECT_FAVORITE_START:
       return {
         ...state,
-        favoriteLoading: true,
-      }
+        favoriteLoading: true
+      };
     case SELECT_FAVORITE:
       return {
         ...state,
-        favorite: state.favoriteList.find((elem) => elem?.id === action.payload),
-        favoriteLoading: false,
-
-      }
+        favorite: state.favoriteList.find(
+          (elem) => elem?.id === action.payload
+        ),
+        favoriteLoading: false
+      };
     case SET_FILTER_TAB_VALUE:
       return {
         ...state,
         filterTabValue: action.payload
-      }
+      };
+
+    case FETCH_TRUCK_WEIGHT_LIST_DASHBOARD_SUCCESS:
+      return {
+        ...state,
+        truckWeightEntranceMarker: action.payload.entranceData,
+        truckWeightExitMarker: action.payload.exitData
+      };
+    case FETCH_TRUCK_WEIGHT_LIST_DASHBOARD_FAIL:
+      return {
+        ...state,
+        truckWeightEntranceMarker: [],
+        truckWeightExitMarker: []
+      };
 
     default:
       return state;
