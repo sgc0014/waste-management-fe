@@ -95,6 +95,7 @@ export default function App() {
       getWpEvents();
     }
   }, [openDate, dates]);
+
   const getWpEvents = async () => {
     try {
       const query = {
@@ -200,10 +201,7 @@ export default function App() {
           ...query
         }
       });
-      //get workplan detai;
-      const { data: latestWorkplanDetail } = await axios1.get(
-        `/workplan/work_plan/${activeWorkplan?.id}`
-      );
+
       let allContainers = [];
 
       //get total container count
@@ -246,7 +244,7 @@ export default function App() {
           activeWorkplanResult: {
             id: activeWorkplan?.id,
             name: activeWorkplan?.name,
-            ...latestWorkplanDetail
+            ...data?.result
           },
           selectedWorkplanCountainers: allContainers
         })
