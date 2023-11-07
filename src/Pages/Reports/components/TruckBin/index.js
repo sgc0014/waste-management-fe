@@ -787,7 +787,6 @@ export function EnhancedTableToolbar(props) {
         }
         filterParamsData={props.filterParamsData}
         selected={selected}
-        headCells={headCells}
         rows={rows}
         page={page}
         order={order}
@@ -963,10 +962,17 @@ export function TreeTable(props) {
             />
           </TableCell>
         )}
+
         {headCells
           ?.filter((el) => el?.visible)
           .map((head) =>
-            head?.id === 'EVENT_ID' ? (
+            head.nestedLayout && !!head.nestedLayout.length ? (
+              head.nestedLayout
+                ?.filter((el) => el?.visible)
+                .map((nestedHead) => (
+                  <TableCell align="center">{row[nestedHead?.id]}</TableCell>
+                ))
+            ) : head?.id === 'EVENT_ID' ? (
               <TableCell component="th" id={labelId} scope="row" padding="none">
                 {
                   <>

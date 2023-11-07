@@ -2257,31 +2257,13 @@ export const filterReport =
 
         if (type === 'All' || type === 'summary') {
           try {
-            summaryResponse = await axios.post(`api/summary_report`, {
+            summaryResponse = await axios.post(`api/summary_report_v2`, {
               ...queryParams,
               page: page ?? reportsData.page,
               offset: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                'CITY',
-                'PLATE_ID',
-                'EVENT_START',
-                'TOTAL_LIFTS',
-                'TOTAL_BINS',
-                'POSITION_OPEN',
-                'POSITION_CLOSE',
-                'SIZE_240_360',
-                'SIZE_770_1100',
-                'COLOR_GREEN',
-                'COLOR_BLUE',
-                'COLOR_ORANGE',
-                'COLOR_UNKNOWN',
-                'CAPACITY_0',
-                'CAPACITY_50',
-                'CAPACITY_100'
-              ]
+              cid: authState?.AuthData?.user_id ?? undefined
             });
             summary = {
               count: summaryResponse.data.count,

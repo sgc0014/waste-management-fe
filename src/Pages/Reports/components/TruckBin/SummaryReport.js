@@ -1,16 +1,43 @@
 import {
   Box,
+  Button,
+  Checkbox,
+  Divider,
+  IconButton,
+  Menu,
+  MenuItem,
   Table,
   TableBody,
+  TableCell,
   TableContainer,
-  TablePagination
+  TableHead,
+  TablePagination,
+  TableRow,
+  TableSortLabel,
+  alpha,
+  styled
 } from '@mui/material';
-import { uniq } from 'lodash';
+import PropTypes from 'prop-types';
+import _, { uniq } from 'lodash';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from './index';
+import { EnhancedTableToolbar, TreeTable } from './index';
 import { translate } from '@/helpers/common';
 import { filterReport } from '@/Redux/Action/filterAction';
+import { visuallyHidden } from '@mui/utils';
+
+import {
+  Archive,
+  ContentCopy,
+  Edit,
+  FileCopy,
+  KeyboardArrowDown,
+  MoreHoriz
+} from '@mui/icons-material';
+import moment from 'moment';
+import { LazyLoadImage } from 'react-lazy-load-image-component';
+import { toast } from 'react-toastify';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState('desc');
@@ -55,7 +82,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
           (rows && !!rows.length
             ? Object.keys(rows[0]).includes('PLATE_ID')
             : true) ?? true,
-        sortKey: 'PLATE_ID'
+        sortKey: 'PLATE_ID',
+        nestedLayout: []
       },
       {
         id: 'CITY',
@@ -67,7 +95,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
           (rows && !!rows.length
             ? Object.keys(rows[0]).includes('CITY')
             : true) ?? true,
-        sortKey: 'CITY'
+        sortKey: 'CITY',
+        nestedLayout: []
       },
       {
         id: 'EVENT_START',
@@ -79,50 +108,32 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
           (rows && !!rows.length
             ? Object.keys(rows[0]).includes('EVENT_START')
             : true) ?? true,
-        sortKey: 'EVENT_START'
+        sortKey: 'EVENT_START',
+        nestedLayout: []
       },
-      {
-        id: 'TOTAL_LIFTS',
-        numeric: true,
-        disablePadding: false,
-        sortable: false,
-        label: translate('TOTAL_LIFTS'),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('TOTAL_LIFTS')
-            : true) ?? true,
-        sortKey: 'TOTAL_LIFTS'
-      },
-      {
-        id: 'TOTAL_BINS',
-        numeric: true,
-        disablePadding: false,
-        sortable: false,
-        label: `${translate('TOTAL_BINS')}`,
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('TOTAL_BINS')
-            : true) ?? true,
-        sortKey: 'TOTAL_BINS'
-      },
+
       {
         id: 'POSITION_OPEN',
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label:
-          dashboardType === 'input3'
-            ? translate('Container Serial')
-            : translate('POSITION_OPEN'),
-        visible:
-          dashboardType === 'input3'
-            ? rows && !!rows.length
-              ? Object.keys(rows[0]).includes('SERIAL')
-              : true
-            : rows && !!rows.length
-            ? Object.keys(rows[0]).includes('POSITION_OPEN')
-            : true,
-        sortKey: 'POSITION_OPEN'
+        label: translate('POSITION_OPEN'),
+        visible: true,
+        sortKey: 'POSITION_OPEN',
+        nestedLayout: [
+          {
+            id: 'OPEN_240_360',
+            sortKey: 'OPEN_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'OPEN_770_1100',
+            sortKey: 'OPEN_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
       },
 
       {
@@ -131,51 +142,46 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate('POSITION_CLOSE'),
-        visible:
-          dashboardType === 'input3'
-            ? false
-            : (rows && !!rows.length
-                ? Object.keys(rows[0]).includes('POSITION_CLOSE')
-                : true) ?? true,
-        sortKey: 'POSITION_CLOSE'
+        visible: true,
+        sortKey: 'POSITION_CLOSE',
+        nestedLayout: [
+          {
+            id: 'CLOSE_240_360',
+            sortKey: 'CLOSE_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'CLOSE_770_1100',
+            sortKey: 'CLOSE_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
       },
-      {
-        id: 'SIZE_240_360',
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: '240/360',
-        visible:
-          dashboardType === 'input3'
-            ? false
-            : (rows && !!rows.length
-                ? Object.keys(rows[0]).includes('SIZE_240_360')
-                : true) ?? true,
-        sortKey: 'SIZE_240_360'
-      },
-      {
-        id: 'SIZE_770_1100',
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: '770/1100',
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('SIZE_770_1100')
-            : true) ?? true,
-        sortKey: 'SIZE_770_1100'
-      },
+
       {
         id: 'COLOR_GREEN',
         numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate('COLOR_GREEN'),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('COLOR_GREEN')
-            : true) ?? true,
-        sortKey: 'COLOR_GREEN'
+        visible: true,
+        sortKey: 'COLOR_GREEN',
+        nestedLayout: [
+          {
+            id: 'COLOR_GREEN_240_360',
+            sortKey: 'COLOR_GREEN_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'COLOR_GREEN_770_1100',
+            sortKey: 'COLOR_GREEN_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
       },
       {
         id: 'COLOR_BLUE',
@@ -183,11 +189,22 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate('COLOR_BLUE'),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('COLOR_BLUE')
-            : true) ?? true,
-        sortKey: 'COLOR_BLUE'
+        visible: true,
+        sortKey: 'COLOR_BLUE',
+        nestedLayout: [
+          {
+            id: 'COLOR_BLUE_240_360',
+            sortKey: 'COLOR_BLUE_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'COLOR_BLUE_770_1100',
+            sortKey: 'COLOR_BLUE_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
       },
       {
         id: 'COLOR_ORANGE',
@@ -195,11 +212,22 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate('COLOR_ORANGE'),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('COLOR_ORANGE')
-            : true) ?? true,
-        sortKey: 'COLOR_ORANGE'
+        visible: true,
+        sortKey: 'COLOR_ORANGE',
+        nestedLayout: [
+          {
+            id: 'COLOR_ORANGE_240_360',
+            sortKey: 'COLOR_ORANGE_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'COLOR_ORANGE_770_1100',
+            sortKey: 'COLOR_ORANGE_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
       },
       {
         id: 'COLOR_UNKNOWN',
@@ -207,11 +235,22 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate('COLOR_UNKNOWN'),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('COLOR_UNKNOWN')
-            : true) ?? true,
-        sortKey: 'COLOR_UNKNOWN'
+        visible: true,
+        sortKey: 'COLOR_UNKNOWN',
+        nestedLayout: [
+          {
+            id: 'COLOR_UNKNOWN_240_360',
+            sortKey: 'COLOR_UNKNOWN_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'COLOR_UNKNOWN_770_1100',
+            sortKey: 'COLOR_UNKNOWN_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
       },
       {
         id: 'CAPACITY_0',
@@ -219,11 +258,22 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate('CAPACITY_0'),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('CAPACITY_0')
-            : true) ?? true,
-        sortKey: 'CAPACITY_0'
+        visible: true,
+        sortKey: 'CAPACITY_0',
+        nestedLayout: [
+          {
+            id: 'CAPACITY_0_240_360',
+            sortKey: 'CAPACITY_0_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'CAPACITY_0_770_1100',
+            sortKey: 'CAPACITY_0_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
       },
       {
         id: 'CAPACITY_50',
@@ -231,11 +281,22 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate('CAPACITY_50'),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('CAPACITY_50')
-            : true) ?? true,
-        sortKey: 'CAPACITY_50'
+        visible: true,
+        sortKey: 'CAPACITY_50',
+        nestedLayout: [
+          {
+            id: 'CAPACITY_50_240_360',
+            sortKey: 'CAPACITY_50_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'CAPACITY_50_770_1100',
+            sortKey: 'CAPACITY_50_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
       },
       {
         id: 'CAPACITY_100',
@@ -243,11 +304,22 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate('CAPACITY_100'),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('CAPACITY_100')
-            : true) ?? true,
-        sortKey: 'CAPACITY_100'
+        visible: true,
+        sortKey: 'CAPACITY_100',
+        nestedLayout: [
+          {
+            id: 'CAPACITY_100_240_360',
+            sortKey: 'CAPACITY_100_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'CAPACITY_100_770_1100',
+            sortKey: 'CAPACITY_100_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
       }
     ]);
   }, [reportsData?.data]);
@@ -326,10 +398,18 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         rowsPerPage={rowsPerPage}
         tabValue={tabValue}
         setTabValue={setTabValue}
-        headers={headCells.filter((head) => head?.visible).map((el) => el?.id)}
+        headers={headCells
+          .filter((head) => head?.visible)
+          .map((el) =>
+            el?.nestedLayout && !!el?.nestedLayout.length
+              ? el?.nestedLayout.map((d) => d?.id)
+              : el?.id
+          )
+          .flat()}
         hidePageEvents={true}
         allowAll={true}
       />
+
       <TableContainer>
         <Table
           sx={{ minWidth: 500 }}
@@ -385,3 +465,189 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
 }
 
 export default SummaryReport;
+
+const StyledMenu = styled((props) => (
+  <Menu
+    elevation={0}
+    anchorOrigin={{
+      vertical: 'bottom',
+      horizontal: 'right'
+    }}
+    transformOrigin={{
+      vertical: 'top',
+      horizontal: 'right'
+    }}
+    {...props}
+  />
+))(({ theme }) => ({
+  '& .MuiPaper-root': {
+    borderRadius: 6,
+    marginTop: theme.spacing(1),
+    minWidth: 180,
+    color:
+      theme.palette.mode === 'light'
+        ? 'rgb(55, 65, 81)'
+        : theme.palette.grey[300],
+    boxShadow:
+      'rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px',
+    '& .MuiMenu-list': {
+      padding: '4px 0'
+    },
+    '& .MuiMenuItem-root': {
+      '& .MuiSvgIcon-root': {
+        fontSize: 18,
+        color: theme.palette.text.secondary,
+        marginRight: theme.spacing(1.5)
+      },
+      '&:active': {
+        backgroundColor: alpha(
+          theme.palette.primary.main,
+          theme.palette.action.selectedOpacity
+        )
+      }
+    }
+  }
+}));
+const ExpandMore = styled((props) => {
+  const { expand, ...other } = props;
+  return <Button {...other} />;
+})(({ theme, expand }) => ({
+  textTransform: 'none',
+  '& .MuiButton-endIcon': {
+    transform: !expand ? 'rotate(0deg)' : 'rotate(180deg)',
+    marginLeft: 'auto',
+    transition: theme.transitions.create('transform', {
+      duration: theme.transitions.duration.shortest
+    })
+  }
+}));
+
+function EnhancedTableHead(props) {
+  const {
+    onSelectAllClick,
+    order,
+    orderBy,
+    numSelected,
+    rowCount,
+    onRequestSort,
+    headCells,
+    setHeadCells,
+    page,
+    reportsData,
+    selected,
+    noCheckbox
+  } = props;
+
+  const createSortHandler = (property) => (event) => {
+    onRequestSort(event, property);
+  };
+
+  return (
+    <TableHead>
+      <TableRow>
+        {!noCheckbox && (
+          <TableCell padding="checkbox">
+            <Checkbox
+              color="primary"
+              indeterminate={numSelected > 0 && numSelected < rowCount}
+              checked={_.difference(reportsData, selected).length === 0}
+              onChange={onSelectAllClick}
+              inputProps={{
+                'aria-label': 'select all desserts'
+              }}
+            />
+          </TableCell>
+        )}
+        {headCells
+          .filter((elem) => elem?.visible)
+          .map((headCell) => (
+            <TableCell
+              key={headCell.id}
+              align={
+                headCell.nestedLayout && !!headCell.nestedLayout.length
+                  ? 'center'
+                  : headCell.numeric
+                  ? 'right'
+                  : 'left'
+              }
+              padding={headCell.disablePadding ? 'none' : 'normal'}
+              sortDirection={orderBy === headCell.id ? order : false}
+              colSpan={
+                !!headCell.nestedLayout.length
+                  ? headCell.nestedLayout.length
+                  : 1
+              }
+            >
+              {headCell.sortable ? (
+                <TableSortLabel
+                  active={orderBy === headCell.id}
+                  direction={orderBy === headCell.id ? order : 'asc'}
+                  onClick={createSortHandler(headCell.sortKey)}
+                >
+                  {headCell.label}
+                  {orderBy === headCell.id ? (
+                    <Box component="span" sx={visuallyHidden}>
+                      {order === 'desc'
+                        ? 'sorted descending'
+                        : 'sorted ascending'}
+                    </Box>
+                  ) : null}
+                </TableSortLabel>
+              ) : (
+                headCell.label
+              )}
+            </TableCell>
+          ))}
+      </TableRow>
+      <TableRow>
+        {!noCheckbox && <TableCell padding="checkbox"></TableCell>}
+        {headCells
+          .filter((elem) => elem?.visible)
+          .map((headCell) =>
+            headCell.nestedLayout && !!headCell.nestedLayout.length ? (
+              headCell.nestedLayout
+                .filter((elem) => elem.visible)
+                .map((data) => (
+                  <TableCell
+                    key={data.id}
+                    align="center"
+                    padding={headCell.disablePadding ? 'none' : 'normal'}
+                    sortDirection={orderBy === headCell.id ? order : false}
+                  >
+                    {data.sortable ? (
+                      <TableSortLabel
+                        active={orderBy === data.id}
+                        direction={orderBy === data.id ? order : 'asc'}
+                        onClick={createSortHandler(data.sortKey)}
+                      >
+                        {data.label}
+                        {orderBy === data.id ? (
+                          <Box component="span" sx={visuallyHidden}>
+                            {order === 'desc'
+                              ? 'sorted descending'
+                              : 'sorted ascending'}
+                          </Box>
+                        ) : null}
+                      </TableSortLabel>
+                    ) : (
+                      data.label
+                    )}
+                  </TableCell>
+                ))
+            ) : (
+              <TableCell></TableCell>
+            )
+          )}
+      </TableRow>
+    </TableHead>
+  );
+}
+
+EnhancedTableHead.propTypes = {
+  numSelected: PropTypes.number.isRequired,
+  onRequestSort: PropTypes.func.isRequired,
+  onSelectAllClick: PropTypes.func.isRequired,
+  order: PropTypes.oneOf(['asc', 'desc']).isRequired,
+  orderBy: PropTypes.string.isRequired,
+  rowCount: PropTypes.number.isRequired
+};
