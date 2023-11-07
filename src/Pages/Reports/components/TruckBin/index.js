@@ -225,7 +225,11 @@ export default function TruckReport() {
         ? selectLiftTypeOptions.join(':')
         : undefined,
       lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
-      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
+      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
+      position: selectBinPositionOptions.map((el) => el?.toUpperCase()),
+      color: selectBinColorOptions.map((el) => el?.toUpperCase()),
+      size: selectBinSizeOptions.map((el) => el?.toUpperCase()),
+      capacity: selectedCapacityOptions.map((el) => el?.toUpperCase())
     };
 
     return params;
@@ -478,28 +482,7 @@ export function EnhancedTableToolbar(props) {
 
         {
           ...filterQueryParams,
-          position:
-            dashboardType === 'truck'
-              ? headCells
-                  .filter(
-                    (head) => head?.visible && head.id.includes('POSITION')
-                  )
-                  .map((e) => e?.id)
-              : undefined,
-          color:
-            dashboardType === 'truck'
-              ? headCells
-                  .filter((head) => head?.visible && head.id.includes('COLOR'))
-                  .map((e) => e?.id)
-              : undefined,
-          capacity:
-            dashboardType === 'truck'
-              ? headCells
-                  .filter(
-                    (head) => head?.visible && head.id.includes('CAPACITY')
-                  )
-                  .map((e) => e?.id)
-              : undefined,
+
           offset: allEvents ? 6000 : rowsPerPage,
           occurence_from: filterQueryParams?.occurence_from,
           occurence_to: filterQueryParams?.occurence_to,

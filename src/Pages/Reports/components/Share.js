@@ -356,34 +356,7 @@ export default function Share({
             : '/api/detail_report',
           {
             ...finalQuery,
-            all_event: allEvents && allowAll ? true : false,
-            position:
-              dashboardType === 'truck'
-                ? headCells &&
-                  headCells
-                    .filter(
-                      (head) => head?.visible && head.id.includes('POSITION')
-                    )
-                    .map((e) => e?.id)
-                : undefined,
-            color:
-              dashboardType === 'truck'
-                ? headCells &&
-                  headCells
-                    .filter(
-                      (head) => head?.visible && head.id.includes('COLOR')
-                    )
-                    .map((e) => e?.id)
-                : undefined,
-            capacity:
-              dashboardType === 'truck'
-                ? headCells &&
-                  headCells
-                    .filter(
-                      (head) => head?.visible && head.id.includes('CAPACITY')
-                    )
-                    .map((e) => e?.id)
-                : undefined
+            all_event: allEvents && allowAll ? true : false
           }
         )
         .then((res) => {
