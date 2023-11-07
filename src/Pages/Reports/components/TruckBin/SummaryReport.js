@@ -21,7 +21,7 @@ import PropTypes from 'prop-types';
 import _, { uniq } from 'lodash';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { EnhancedTableToolbar, TreeTable } from './index';
+import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from './index';
 import { translate } from '@/helpers/common';
 import { filterReport } from '@/Redux/Action/filterAction';
 import { visuallyHidden } from '@mui/utils';
@@ -87,8 +87,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: 'CITY',
-        numeric: false,
-        disablePadding: true,
+        numeric: true,
+        disablePadding: false,
         sortable: true,
         label: translate('CITY'),
         visible:
@@ -431,6 +431,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
             setHeadCells={setHeadCells}
             page={page}
             noCheckbox={true}
+            nestedFlow={true}
           />
           {console.log('rows', rows)}
           <TableBody>
@@ -508,146 +509,3 @@ const StyledMenu = styled((props) => (
     }
   }
 }));
-const ExpandMore = styled((props) => {
-  const { expand, ...other } = props;
-  return <Button {...other} />;
-})(({ theme, expand }) => ({
-  textTransform: 'none',
-  '& .MuiButton-endIcon': {
-    transform: !expand ? 'rotate(0deg)' : 'rotate(180deg)',
-    marginLeft: 'auto',
-    transition: theme.transitions.create('transform', {
-      duration: theme.transitions.duration.shortest
-    })
-  }
-}));
-
-function EnhancedTableHead(props) {
-  const {
-    onSelectAllClick,
-    order,
-    orderBy,
-    numSelected,
-    rowCount,
-    onRequestSort,
-    headCells,
-    setHeadCells,
-    page,
-    reportsData,
-    selected,
-    noCheckbox
-  } = props;
-
-  const createSortHandler = (property) => (event) => {
-    onRequestSort(event, property);
-  };
-
-  return (
-    <TableHead>
-      <TableRow>
-        {!noCheckbox && (
-          <TableCell padding="checkbox">
-            <Checkbox
-              color="primary"
-              indeterminate={numSelected > 0 && numSelected < rowCount}
-              checked={_.difference(reportsData, selected).length === 0}
-              onChange={onSelectAllClick}
-              inputProps={{
-                'aria-label': 'select all desserts'
-              }}
-            />
-          </TableCell>
-        )}
-        {headCells
-          .filter((elem) => elem?.visible)
-          .map((headCell) => (
-            <TableCell
-              key={headCell.id}
-              align={
-                headCell.nestedLayout && !!headCell.nestedLayout.length
-                  ? 'center'
-                  : headCell.numeric
-                  ? 'right'
-                  : 'left'
-              }
-              padding={headCell.disablePadding ? 'none' : 'normal'}
-              sortDirection={orderBy === headCell.id ? order : false}
-              colSpan={
-                !!headCell.nestedLayout.length
-                  ? headCell.nestedLayout.length
-                  : 1
-              }
-            >
-              {headCell.sortable ? (
-                <TableSortLabel
-                  active={orderBy === headCell.id}
-                  direction={orderBy === headCell.id ? order : 'asc'}
-                  onClick={createSortHandler(headCell.sortKey)}
-                >
-                  {headCell.label}
-                  {orderBy === headCell.id ? (
-                    <Box component="span" sx={visuallyHidden}>
-                      {order === 'desc'
-                        ? 'sorted descending'
-                        : 'sorted ascending'}
-                    </Box>
-                  ) : null}
-                </TableSortLabel>
-              ) : (
-                headCell.label
-              )}
-            </TableCell>
-          ))}
-      </TableRow>
-      <TableRow>
-        {!noCheckbox && <TableCell padding="checkbox"></TableCell>}
-        {headCells
-          .filter((elem) => elem?.visible)
-          .map((headCell) =>
-            headCell.nestedLayout && !!headCell.nestedLayout.length ? (
-              headCell.nestedLayout
-                .filter((elem) => elem.visible)
-                .map((data) => (
-                  <TableCell
-                    key={data.id}
-                    align="center"
-                    padding={headCell.disablePadding ? 'none' : 'normal'}
-                    sortDirection={orderBy === headCell.id ? order : false}
-                  >
-                    {data.sortable ? (
-                      <TableSortLabel
-                        active={orderBy === data.id}
-                        direction={orderBy === data.id ? order : 'asc'}
-                        onClick={createSortHandler(data.sortKey)}
-                      >
-                        {data.label}
-                        {orderBy === data.id ? (
-                          <Box component="span" sx={visuallyHidden}>
-                            {order === 'desc'
-                              ? 'sorted descending'
-                              : 'sorted ascending'}
-                          </Box>
-                        ) : null}
-                      </TableSortLabel>
-                    ) : (
-                      data.label
-                    )}
-                  </TableCell>
-                ))
-            ) : (
-              <TableCell></TableCell>
-            )
-          )}
-      </TableRow>
-    </TableHead>
-  );
-}
-
-EnhancedTableHead.propTypes = {
-  numSelected: PropTypes.number.isRequired,
-  onRequestSort: PropTypes.func.isRequired,
-  onSelectAllClick: PropTypes.func.isRequired,
-  order: PropTypes.oneOf(['asc', 'desc']).isRequired,
-  orderBy: PropTypes.string.isRequired,
-  rowCount: PropTypes.number.isRequired
-};

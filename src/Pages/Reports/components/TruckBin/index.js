@@ -277,7 +277,8 @@ export function EnhancedTableHead(props) {
     page,
     reportsData,
     selected,
-    noCheckbox
+    noCheckbox,
+    nestedFlow = false
   } = props;
 
   const createSortHandler = (property) => (event) => {
@@ -305,9 +306,26 @@ export function EnhancedTableHead(props) {
           .map((headCell) => (
             <TableCell
               key={headCell.id}
-              align={headCell.numeric ? 'right' : 'left'}
+              align={
+                headCell.nestedLayout && !!headCell.nestedLayout.length
+                  ? 'center'
+                  : headCell.numeric
+                  ? 'right'
+                  : 'left'
+              }
               padding={headCell.disablePadding ? 'none' : 'normal'}
               sortDirection={orderBy === headCell.id ? order : false}
+              colSpan={
+                headCell.nestedLayout && !!headCell.nestedLayout.length
+                  ? headCell.nestedLayout.length
+                  : 1
+              }
+              sx={{
+                borderLeft:
+                  headCell.nestedLayout && !!headCell.nestedLayout.length
+                    ? '1px solid rgba(224, 224, 224, 1)'
+                    : 'none'
+              }}
             >
               {headCell.sortable ? (
                 <TableSortLabel
@@ -330,6 +348,53 @@ export function EnhancedTableHead(props) {
             </TableCell>
           ))}
       </TableRow>
+
+      {nestedFlow && (
+        <TableRow>
+          {!noCheckbox && <TableCell padding="checkbox"></TableCell>}
+          {headCells
+            .filter((elem) => elem?.visible)
+            .map((headCell) =>
+              headCell.nestedLayout && !!headCell.nestedLayout.length ? (
+                headCell.nestedLayout
+                  .filter((elem) => elem.visible)
+                  .map((data, i) => (
+                    <TableCell
+                      key={data.id}
+                      align="center"
+                      padding={headCell.disablePadding ? 'none' : 'normal'}
+                      sortDirection={orderBy === headCell.id ? order : false}
+                      sx={{
+                        borderLeft:
+                          i === 0 ? '1px solid rgba(224, 224, 224, 1)' : 'none'
+                      }}
+                    >
+                      {data.sortable ? (
+                        <TableSortLabel
+                          active={orderBy === data.id}
+                          direction={orderBy === data.id ? order : 'asc'}
+                          onClick={createSortHandler(data.sortKey)}
+                        >
+                          {data.label}
+                          {orderBy === data.id ? (
+                            <Box component="span" sx={visuallyHidden}>
+                              {order === 'desc'
+                                ? 'sorted descending'
+                                : 'sorted ascending'}
+                            </Box>
+                          ) : null}
+                        </TableSortLabel>
+                      ) : (
+                        data.label
+                      )}
+                    </TableCell>
+                  ))
+              ) : (
+                <TableCell></TableCell>
+              )
+            )}
+        </TableRow>
+      )}
     </TableHead>
   );
 }
@@ -408,11 +473,33 @@ export function EnhancedTableToolbar(props) {
             ? '/api/input3/summary_report/mass'
             : '/api/input3/summary_report/download'
           : allEvents
-          ? '/api/summary_report/download'
-          : '/api/summary_report/page/download',
+          ? '/api/summary_report_v2/download'
+          : '/api/summary_report_v2/page/download',
 
         {
           ...filterQueryParams,
+          position:
+            dashboardType === 'truck'
+              ? headCells
+                  .filter(
+                    (head) => head?.visible && head.id.includes('POSITION')
+                  )
+                  .map((e) => e?.id)
+              : undefined,
+          color:
+            dashboardType === 'truck'
+              ? headCells
+                  .filter((head) => head?.visible && head.id.includes('COLOR'))
+                  .map((e) => e?.id)
+              : undefined,
+          capacity:
+            dashboardType === 'truck'
+              ? headCells
+                  .filter(
+                    (head) => head?.visible && head.id.includes('CAPACITY')
+                  )
+                  .map((e) => e?.id)
+              : undefined,
           offset: allEvents ? 6000 : rowsPerPage,
           occurence_from: filterQueryParams?.occurence_from,
           occurence_to: filterQueryParams?.occurence_to,
@@ -797,6 +884,7 @@ export function EnhancedTableToolbar(props) {
         altEvent={altEvent}
         headers={headers}
         allowAll={allowAll}
+        headCells={headCells}
       />
 
       {/* <Button variant="outlined" sx={{ ml: 2 }}
@@ -969,8 +1057,16 @@ export function TreeTable(props) {
             head.nestedLayout && !!head.nestedLayout.length ? (
               head.nestedLayout
                 ?.filter((el) => el?.visible)
-                .map((nestedHead) => (
-                  <TableCell align="center">{row[nestedHead?.id]}</TableCell>
+                .map((nestedHead, i) => (
+                  <TableCell
+                    sx={{
+                      borderLeft:
+                        i === 0 ? '1px solid rgba(224, 224, 224, 1)' : 'none'
+                    }}
+                    align="center"
+                  >
+                    {row[nestedHead?.id]}
+                  </TableCell>
                 ))
             ) : head?.id === 'EVENT_ID' ? (
               <TableCell component="th" id={labelId} scope="row" padding="none">
