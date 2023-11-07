@@ -1121,7 +1121,7 @@ export function TreeTable(props) {
               head?.id.includes('EVENT_START') ||
               head?.id.includes('EVENT_END') ? (
               <TableCell align="right">
-                {moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}
+                {moment(row[head?.id]).format('YYYY-MM-DD')}
               </TableCell>
             ) : (
               <TableCell align="right">{row[head?.id]}</TableCell>
