@@ -57,6 +57,7 @@ import DetailedReport from './DetailedReport';
 import SummaryReport from './SummaryReport';
 import MainReport from './MainReport';
 import { setAllFilter } from '@/Redux/Action/filterAction';
+import JsFileDownloader from 'js-file-downloader';
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -159,13 +160,13 @@ export default function TruckReport() {
       : undefined;
     const finalLiftStatus = !!selectLiftStatusOptions.length
       ? selectLiftStatusOptions.reduce(
-        (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
-      )
+          (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+        )
       : undefined;
     const finalLiftType = !!selectLiftTypeOptions.length
       ? selectLiftTypeOptions.reduce(
-        (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
-      )
+          (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+        )
       : undefined;
     const params = {
       bin_type: 'Waste_Bin_Lift',
@@ -391,8 +392,8 @@ export function EnhancedTableToolbar(props) {
     const finalEventId = !!selected.length
       ? selected.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
       : rowsId && !!rowsId.length
-        ? rowsId.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
-        : undefined;
+      ? rowsId.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+      : undefined;
 
     let finalHeaders = [];
     if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
@@ -408,8 +409,8 @@ export function EnhancedTableToolbar(props) {
             ? '/api/input3/summary_report/mass'
             : '/api/input3/summary_report/download'
           : allEvents
-            ? '/api/summary_report/download'
-            : '/api/summary_report/page/download',
+          ? '/api/summary_report/download'
+          : '/api/summary_report/page/download',
 
         {
           ...filterQueryParams,
@@ -487,9 +488,13 @@ export function EnhancedTableToolbar(props) {
           setPendingProcess(false);
 
           if (allEvents) {
-            window.open(API.slice(0, -1) + status?.data?.path, '_blank');
+            new JsFileDownloader({
+              url: API.slice(0, -1) + status?.data?.path
+            });
           } else {
-            window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
+            new JsFileDownloader({
+              url: API.slice(0, -1) + pendingTask?.path
+            });
           }
         } else if (
           status?.data?.state === 'FAILURE' ||
@@ -532,8 +537,8 @@ export function EnhancedTableToolbar(props) {
     if (tabValue === 1) {
       //for detailed report in bin if bin_color_0 is hidden or shown ==> bin_capacity_0, bin_position_0 also changed
       if (
-        (selected?.id?.split('_') &&
-          selected?.id?.split('_')[2]) &&
+        selected?.id?.split('_') &&
+        selected?.id?.split('_')[2] &&
         (selected?.id?.split('_')[2] === '0' ||
           selected?.id?.split('_')[2] === '1' ||
           selected?.id?.split('_')[2] === '2')
@@ -544,7 +549,7 @@ export function EnhancedTableToolbar(props) {
               ...head,
               visible:
                 head?.id === selected?.id ||
-                  selected?.id?.split('_')[2] === head?.id?.split('_')[2]
+                selected?.id?.split('_')[2] === head?.id?.split('_')[2]
                   ? !selected?.visible
                   : head?.visible
             };
@@ -751,7 +756,7 @@ export function EnhancedTableToolbar(props) {
               fontSize={'small'}
             >
               {' '}
-              { }
+              {}
             </Typography>
 
             <CustomSwitch
@@ -759,8 +764,8 @@ export function EnhancedTableToolbar(props) {
                 tabValue === 0
                   ? allEvents1
                   : tabValue === 1
-                    ? allEvents2
-                    : allEvents3
+                  ? allEvents2
+                  : allEvents3
               }
               onChange={() => {
                 // tabValue === 0 ?
@@ -1145,30 +1150,30 @@ export function TreeTable(props) {
                             event['BIN_POSITION_URL'] ||
                             event['BIN_SIZE_URL'] ||
                             event['PIC_URL']) && (
-                              <a
-                                href={
+                            <a
+                              href={
+                                event['BIN_COLOR_URL'] ??
+                                event['BIN_POSITION_URL'] ??
+                                event['BIN_SIZE_URL'] ??
+                                event['PIC_URL']
+                              }
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <LazyLoadImage
+                                alt={'img'}
+                                src={
                                   event['BIN_COLOR_URL'] ??
                                   event['BIN_POSITION_URL'] ??
                                   event['BIN_SIZE_URL'] ??
                                   event['PIC_URL']
                                 }
-                                target="_blank"
-                                rel="noreferrer"
-                              >
-                                <LazyLoadImage
-                                  alt={'img'}
-                                  src={
-                                    event['BIN_COLOR_URL'] ??
-                                    event['BIN_POSITION_URL'] ??
-                                    event['BIN_SIZE_URL'] ??
-                                    event['PIC_URL']
-                                  }
-                                  width={'148px'}
-                                  height={'148px'}
-                                  effect="blur"
-                                />
-                              </a>
-                            )}
+                                width={'148px'}
+                                height={'148px'}
+                                effect="blur"
+                              />
+                            </a>
+                          )}
                         </TableCell>
                         <TableCell></TableCell>
                       </TableRow>

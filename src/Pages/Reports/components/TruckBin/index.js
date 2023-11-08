@@ -57,6 +57,7 @@ import SummaryReport from './SummaryReport';
 import MainReport from './MainReport';
 import { setAllFilter } from '@/Redux/Action/filterAction';
 import { translate } from '@/helpers/common';
+import JsFileDownloader from 'js-file-downloader';
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -124,7 +125,9 @@ export default function TruckReport() {
     selectBinPositionOptions,
     group_by,
     selectLiftTypeOptions,
-    selectLiftStatusOptions
+    selectLiftStatusOptions,
+    selectedSite,
+    selectedRegion
   } = useSelector((state) => state.filterReducer);
 
   const authState = useSelector((state) => state.authReducer);
@@ -137,6 +140,13 @@ export default function TruckReport() {
       : undefined;
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
+    const finalSite = !!selectedSite.length
+      ? selectedSite.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalRegion = !!selectedRegion.length
+      ? selectedRegion.reduce((f, s) => `${f}','${s}`)
       : undefined;
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
@@ -171,6 +181,8 @@ export default function TruckReport() {
       bin_type: 'Waste_Bin_Lift',
       zone_list: finalZone ? "'" + finalZone + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
+      site: finalSite ? "'" + finalSite + "'" : undefined,
+      region: finalRegion ? "'" + finalRegion + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
@@ -370,6 +382,8 @@ export function EnhancedTableHead(props) {
                       sortDirection={orderBy === headCell.id ? order : false}
                       sx={{
                         borderLeft:
+                          i === 0 ? '1px solid rgba(224, 224, 224, 1)' : 'none',
+                        borderRight:
                           i === 0 ? '1px solid rgba(224, 224, 224, 1)' : 'none'
                       }}
                     >
@@ -496,7 +510,10 @@ export function EnhancedTableToolbar(props) {
             ? localStorage.getItem('language') === 'he'
               ? true
               : false
-            : false
+            : false,
+          zones: filterQueryParams?.zone_list,
+          regions: filterQueryParams?.region,
+          sites: filterQueryParams?.site
         },
         { responseType: 'json' }
       )
@@ -557,9 +574,13 @@ export function EnhancedTableToolbar(props) {
           setPendingProcess(false);
 
           if (allEvents) {
-            window.open(API.slice(0, -1) + status?.data?.path, '_blank');
+            new JsFileDownloader({
+              url: API.slice(0, -1) + status?.data?.path
+            });
           } else {
-            window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
+            new JsFileDownloader({
+              url: API.slice(0, -1) + pendingTask?.path
+            });
           }
         } else if (
           status?.data?.state === 'FAILURE' ||
@@ -1044,6 +1065,8 @@ export function TreeTable(props) {
                   <TableCell
                     sx={{
                       borderLeft:
+                        i === 0 ? '1px solid rgba(224, 224, 224, 1)' : 'none',
+                      borderRight:
                         i === 0 ? '1px solid rgba(224, 224, 224, 1)' : 'none'
                     }}
                     align="center"

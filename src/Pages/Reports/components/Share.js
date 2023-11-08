@@ -356,7 +356,10 @@ export default function Share({
             : '/api/detail_report',
           {
             ...finalQuery,
-            all_event: allEvents && allowAll ? true : false
+            all_event: allEvents && allowAll ? true : false,
+            zones: reportType === 'summary' ? finalQuery?.zone_list : undefined,
+            regions: reportType === 'summary' ? finalQuery?.region : undefined,
+            sites: reportType === 'summary' ? finalQuery?.site : undefined
           }
         )
         .then((res) => {
