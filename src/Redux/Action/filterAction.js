@@ -2236,7 +2236,8 @@ export const filterReport =
               capacity: selectedCapacityOptions.map((el) => el?.toUpperCase()),
               zones: queryParams?.zone_list,
               regions: queryParams?.region,
-              sites: queryParams?.site
+              sites: queryParams?.site,
+              plate_ids: queryParams?.plate_id_list
             });
             summary = {
               count: summaryResponse.data.count,

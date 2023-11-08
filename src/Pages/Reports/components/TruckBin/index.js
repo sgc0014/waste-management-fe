@@ -354,7 +354,13 @@ export function EnhancedTableHead(props) {
                 <TableSortLabel
                   active={orderBy === headCell.id}
                   direction={orderBy === headCell.id ? order : 'asc'}
-                  onClick={createSortHandler(headCell.sortKey)}
+                  onClick={createSortHandler(
+                    headCell?.nestedLayout
+                      ? headCell?.nestedLayout
+                          .map((el) => el?.sortKey)
+                          .join(',')
+                      : headCell.sortKey
+                  )}
                 >
                   {headCell.label}
                   {orderBy === headCell.id ? (
@@ -520,7 +526,8 @@ export function EnhancedTableToolbar(props) {
             : false,
           zones: filterQueryParams?.zone_list,
           regions: filterQueryParams?.region,
-          sites: filterQueryParams?.site
+          sites: filterQueryParams?.site,
+          plate_ids: filterQueryParams?.plate_id_list
         },
         { responseType: 'json' }
       )
