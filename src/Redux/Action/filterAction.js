@@ -2186,7 +2186,15 @@ export const filterReport =
 
     dispatch(filterReportStart());
 
-    const { reportsData, dashboardType, containerReport } = filterState;
+    const {
+      reportsData,
+      dashboardType,
+      containerReport,
+      selectBinPositionOptions,
+      selectBinColorOptions,
+      selectBinSizeOptions,
+      selectedCapacityOptions
+    } = filterState;
 
     try {
       const queryParams = filterQueryParams(authState, filterState);
@@ -2212,6 +2220,43 @@ export const filterReport =
           page: 1,
           limit: 10
         };
+
+        if (type === 'All' || type === 'summary') {
+          try {
+            summaryResponse = await axios.post(`api/summary_report_v2`, {
+              ...queryParams,
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined,
+              position: selectBinPositionOptions.map((el) => el?.toUpperCase()),
+              color: selectBinColorOptions.map((el) => el?.toUpperCase()),
+              size: selectBinSizeOptions.map((el) => el?.toUpperCase()),
+              capacity: selectedCapacityOptions.map((el) => el?.toUpperCase()),
+              zones: queryParams?.zone_list,
+              regions: queryParams?.region,
+              sites: queryParams?.site
+            });
+            summary = {
+              count: summaryResponse.data.count,
+              data: summaryResponse.data.data,
+              page: page ?? reportsData.page,
+              limit: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined
+            };
+            dispatch(
+              filterReportSuccess({
+                summary
+              })
+            );
+          } catch (error) {
+            console.log(error);
+            dispatch(filterReportFail());
+          }
+        }
         if (type === 'All' || type === 'detailed') {
           try {
             detailedResponse = await axios.post(`api/details_report`, {
@@ -2251,54 +2296,6 @@ export const filterReport =
               })
             );
           } catch {
-            dispatch(filterReportFail());
-          }
-        }
-
-        if (type === 'All' || type === 'summary') {
-          try {
-            summaryResponse = await axios.post(`api/summary_report`, {
-              ...queryParams,
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                'CITY',
-                'PLATE_ID',
-                'EVENT_START',
-                'TOTAL_LIFTS',
-                'TOTAL_BINS',
-                'POSITION_OPEN',
-                'POSITION_CLOSE',
-                'SIZE_240_360',
-                'SIZE_770_1100',
-                'COLOR_GREEN',
-                'COLOR_BLUE',
-                'COLOR_ORANGE',
-                'COLOR_UNKNOWN',
-                'CAPACITY_0',
-                'CAPACITY_50',
-                'CAPACITY_100'
-              ]
-            });
-            summary = {
-              count: summaryResponse.data.count,
-              data: summaryResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined
-            };
-            dispatch(
-              filterReportSuccess({
-                summary
-              })
-            );
-          } catch (error) {
-            console.log(error);
             dispatch(filterReportFail());
           }
         }
