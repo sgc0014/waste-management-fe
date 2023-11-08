@@ -359,7 +359,8 @@ export default function Share({
             all_event: allEvents && allowAll ? true : false,
             zones: reportType === 'summary' ? finalQuery?.zone_list : undefined,
             regions: reportType === 'summary' ? finalQuery?.region : undefined,
-            sites: reportType === 'summary' ? finalQuery?.site : undefined
+            sites: reportType === 'summary' ? finalQuery?.site : undefined,
+            plate_ids: filterQueryParams?.plate_id_list
           }
         )
         .then((res) => {
