@@ -125,7 +125,9 @@ export default function TruckReport() {
     selectBinPositionOptions,
     group_by,
     selectLiftTypeOptions,
-    selectLiftStatusOptions
+    selectLiftStatusOptions,
+    selectedSite,
+    selectedRegion
   } = useSelector((state) => state.filterReducer);
 
   const authState = useSelector((state) => state.authReducer);
@@ -138,6 +140,13 @@ export default function TruckReport() {
       : undefined;
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
+    const finalSite = !!selectedSite.length
+      ? selectedSite.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalRegion = !!selectedRegion.length
+      ? selectedRegion.reduce((f, s) => `${f}','${s}`)
       : undefined;
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
@@ -172,6 +181,8 @@ export default function TruckReport() {
       bin_type: 'Waste_Bin_Lift',
       zone_list: finalZone ? "'" + finalZone + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
+      site: finalSite ? "'" + finalSite + "'" : undefined,
+      region: finalRegion ? "'" + finalRegion + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
@@ -499,7 +510,10 @@ export function EnhancedTableToolbar(props) {
             ? localStorage.getItem('language') === 'he'
               ? true
               : false
-            : false
+            : false,
+          zones: filterQueryParams?.zone_list,
+          regions: filterQueryParams?.region,
+          sites: filterQueryParams?.site
         },
         { responseType: 'json' }
       )

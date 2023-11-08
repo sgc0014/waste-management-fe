@@ -2233,7 +2233,10 @@ export const filterReport =
               position: selectBinPositionOptions.map((el) => el?.toUpperCase()),
               color: selectBinColorOptions.map((el) => el?.toUpperCase()),
               size: selectBinSizeOptions.map((el) => el?.toUpperCase()),
-              capacity: selectedCapacityOptions.map((el) => el?.toUpperCase())
+              capacity: selectedCapacityOptions.map((el) => el?.toUpperCase()),
+              zones: queryParams?.zone_list,
+              regions: queryParams?.region,
+              sites: queryParams?.site
             });
             summary = {
               count: summaryResponse.data.count,
