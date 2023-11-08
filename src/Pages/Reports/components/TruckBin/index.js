@@ -371,6 +371,8 @@ export function EnhancedTableHead(props) {
                       sortDirection={orderBy === headCell.id ? order : false}
                       sx={{
                         borderLeft:
+                          i === 0 ? '1px solid rgba(224, 224, 224, 1)' : 'none',
+                        borderRight:
                           i === 0 ? '1px solid rgba(224, 224, 224, 1)' : 'none'
                       }}
                     >
@@ -1049,6 +1051,8 @@ export function TreeTable(props) {
                   <TableCell
                     sx={{
                       borderLeft:
+                        i === 0 ? '1px solid rgba(224, 224, 224, 1)' : 'none',
+                      borderRight:
                         i === 0 ? '1px solid rgba(224, 224, 224, 1)' : 'none'
                     }}
                     align="center"
