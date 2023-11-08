@@ -25,6 +25,7 @@ import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
+import showingIcon from '@/assets/images/showing.svg';
 
 import {
   FormControlLabel,
@@ -624,11 +625,11 @@ export function EnhancedTableToolbar(props) {
     >
       <Button
         sx={{ background: (theme) => theme.palette.grey2.main }}
-        startIcon={<FilterAlt />}
+        startIcon={<img alt="showing" src={showingIcon} />}
         onClick={handleClick}
       >
         <Typography fontSize={'small'} textTransform={'capitalize'}>
-          {translate('Filter')}
+          {translate('Showing')}
         </Typography>
       </Button>
       <Popover

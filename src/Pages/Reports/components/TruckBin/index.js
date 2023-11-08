@@ -30,12 +30,17 @@ import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
+import showingIcon from '@/assets/images/showing.svg';
 
 import {
+  FormControl,
   FormControlLabel,
   FormGroup,
+  FormLabel,
   IconButton,
+  OutlinedInput,
   Popover,
+  Select,
   Tab,
   Tabs,
   Typography
@@ -58,6 +63,8 @@ import MainReport from './MainReport';
 import { setAllFilter } from '@/Redux/Action/filterAction';
 import { translate } from '@/helpers/common';
 import JsFileDownloader from 'js-file-downloader';
+import { MenuProps } from '@/Helper';
+import ReportFilter from './ReportFilter';
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -690,6 +697,7 @@ export function EnhancedTableToolbar(props) {
     }
     return false;
   };
+
   return (
     <Toolbar
       sx={{
@@ -710,11 +718,11 @@ export function EnhancedTableToolbar(props) {
           flexDirection:
             localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
         }}
-        startIcon={<FilterAlt />}
+        startIcon={<img alt="showing" src={showingIcon} />}
         onClick={handleClick}
       >
         <Typography fontSize={'small'} textTransform={'capitalize'}>
-          {translate('Filter')}
+          {translate('Showing')}
         </Typography>
       </Button>
       <Popover
@@ -773,6 +781,8 @@ export function EnhancedTableToolbar(props) {
           ))}
         </Box>
       </Popover>
+      <ReportFilter />
+
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs
           value={tabValue}
