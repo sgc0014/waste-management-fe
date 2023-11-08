@@ -57,6 +57,7 @@ import SummaryReport from './SummaryReport';
 import MainReport from './MainReport';
 import { setAllFilter } from '@/Redux/Action/filterAction';
 import { translate } from '@/helpers/common';
+import JsFileDownloader from 'js-file-downloader';
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -557,9 +558,13 @@ export function EnhancedTableToolbar(props) {
           setPendingProcess(false);
 
           if (allEvents) {
-            window.open(API.slice(0, -1) + status?.data?.path, '_blank');
+            new JsFileDownloader({
+              url: API.slice(0, -1) + status?.data?.path
+            });
           } else {
-            window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
+            new JsFileDownloader({
+              url: API.slice(0, -1) + pendingTask?.path
+            });
           }
         } else if (
           status?.data?.state === 'FAILURE' ||
