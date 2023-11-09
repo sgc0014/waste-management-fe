@@ -9,9 +9,12 @@ import {
   Popover,
   Typography,
   styled,
-  TextField
+  TextField,
+  Collapse,
+  List,
+  ListItemText
 } from '@mui/material';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import warnStatus from '../../../../assets/images/warnStatus.svg';
 import successStatus from '../../../../assets/images/successStatus.svg';
 import errorStatus from '../../../../assets/images/errorStatus.svg';
@@ -54,6 +57,7 @@ import { toast } from 'react-toastify';
 import axios1, { API } from '../../../../axiosConfig1';
 import axios2 from '../../../../axiosConfig';
 import PastCalendar from './PastCalendar';
+import DownloadReport from './DownloadReport';
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -145,7 +149,6 @@ function WorkplanDetails() {
   const [completedDetailsMode, setCompletedDetailsMode] = React.useState(false);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
-  const [email, setEmail] = React.useState(null);
   const open = Boolean(anchorEl);
 
   const handleClick = (event) => {
@@ -205,134 +208,9 @@ function WorkplanDetails() {
     }
   }, [completedDetails]);
 
-  const [exportEl, setExportEl] = React.useState(null);
-  const exportOpen = Boolean(exportEl);
-
-  const handleExportClick = (e) => {
-    setExportEl(e.currentTarget);
-  };
-  const handleExportClose = () => {
-    setExportEl(null);
-  };
-
-  const [exportType, setExportType] = React.useState('email');
-  const [pendingTask, setPendingTask] = React.useState(null);
-
   const dispatch = useDispatch();
 
   console.log('selectedworkplan', selectedWorkplan);
-
-  const handleSendReport = () => {
-    if (email && !!email.length) {
-      handleExportClose();
-      sendDoc(email, selectedWorkplan ?? activeWorkplanResult);
-    } else {
-      toast.error('Please enter a valid email.');
-    }
-  };
-
-  React.useEffect(() => {
-    if (pendingTask) {
-      toast.info('Please wait preparing your file.');
-
-      getLinkForPending();
-    }
-  }, [pendingTask]);
-
-  const getLinkForPending = async () => {
-    setPendingTask(null);
-    window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
-  };
-
-  const generateDoc = async (workplan) => {
-    handleExportClose();
-
-    if (selectedWorkplan || activeWorkplanResult) {
-      const link = document.createElement('a');
-      link.target = '_blank';
-      link.download = 'report_' + new Date().getTime();
-
-      await axios1
-        .post(
-          `/api/work_plan/export_work_plan/${workplan?.id}`,
-          {
-            isHebrew: localStorage.getItem('language') === 'he' ? true : false,
-            email: email,
-            file_format: 'xls',
-            drivers:
-              workplan?.assigned_drivers &&
-              workplan?.assigned_drivers
-                .map((el) => `${el?.first_name} ${el?.last_name}`)
-                .join(','),
-            license_plates:
-              workplan?.assigned_vehicles &&
-              workplan?.assigned_vehicles
-                .map((el) => el?.vehicle_name)
-                .join(','),
-            work_plan_name: workplan?.name,
-            date: currentWpReportDate
-          },
-          { responseType: 'json' }
-        )
-        .then((res) => {
-          setPendingTask(res.data);
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    } else {
-      toast.error('Please select one workplan.');
-    }
-  };
-  const sendDoc = async (email, workplan) => {
-    handleExportClose();
-
-    if (selectedWorkplan || activeWorkplanResult) {
-      await axios1
-        .post(
-          `/api/work_plan/export_work_plan/${workplan?.id}`,
-          {
-            isHebrew: localStorage.getItem('language') === 'he' ? true : false,
-            email: email,
-            file_format: 'xls',
-            total_containers: selectedWorkplanCountainers.length,
-            cities:
-              workplan?.cities &&
-              workplan?.cities.map((el) => el?.name).join(','),
-            zones:
-              workplan?.zones &&
-              workplan?.zones.map((el) => el?.name).join(','),
-            regions:
-              workplan?.regions &&
-              workplan?.regions.map((el) => el?.name).join(','),
-            sites:
-              workplan?.sites &&
-              workplan?.sites.map((el) => el?.name).join(','),
-            drivers:
-              workplan?.assigned_drivers &&
-              workplan?.assigned_drivers
-                .map((el) => `${el?.first_name} ${el?.last_name}`)
-                .join(','),
-            license_plates:
-              workplan?.assigned_vehicles &&
-              workplan?.assigned_vehicles
-                .map((el) => el?.vehicle_name)
-                .join(','),
-            work_plan_name: workplan?.name,
-            date: currentWpReportDate
-          },
-          { responseType: 'json' }
-        )
-        .then((res) => {
-          toast.success('Email sent successfully');
-        })
-        .catch((err) => {
-          console.log(err);
-        });
-    } else {
-      toast.error('Please select one workplan.');
-    }
-  };
 
   const getLastResult = async () => {
     try {
@@ -693,6 +571,7 @@ function WorkplanDetails() {
       </>
     );
   };
+
   return (
     <Card sx={{ height: '100%', position: 'relative' }}>
       <Box p={2}>
@@ -734,113 +613,7 @@ function WorkplanDetails() {
                   {translate('Ended')}
                 </StyledBox>
 
-                <IconButton onClick={handleExportClick}>
-                  <img src={downloadSvg} alt="download" />
-                </IconButton>
-
-                <Popover
-                  id={'1'}
-                  open={exportOpen}
-                  anchorEl={exportEl}
-                  onClose={handleExportClose}
-                  anchorOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'left'
-                  }}
-                  disableScrollLock={false}
-                  PaperProps={{
-                    sx: {
-                      boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
-                      borderRadius: '6px',
-                      marginTop: '6px',
-                      padding: '1rem',
-                      width: '200px'
-                    }
-                  }}
-                >
-                  <Box display={'flex'} flexDirection={'column'}>
-                    <StyledBox1
-                      onClick={() => {
-                        generateDoc(selectedWorkplan ?? activeWorkplanResult);
-                        setExportType('excel');
-                      }}
-                    >
-                      <img
-                        src={
-                          exportType === 'excel' ? excelLightSvg : excelDarkSvg
-                        }
-                        alt="excel"
-                      />
-                      <Typography sx={{ fontSize: '9px' }}>
-                        {' '}
-                        {translate('Export as')}
-                        {' .xls'}
-                      </Typography>
-                    </StyledBox1>
-                    <StyledBox1 onClick={() => setExportType('print')}>
-                      <img
-                        src={
-                          exportType === 'print' ? printLightSvg : printDarkSvg
-                        }
-                        alt="printer"
-                      />
-                      <Typography sx={{ fontSize: '9px' }}>
-                        {' '}
-                        {translate('Print')}
-                      </Typography>
-                    </StyledBox1>
-                    <StyledBox1 onClick={() => setExportType('email')}>
-                      <img
-                        src={
-                          exportType === 'email'
-                            ? emailLightSvg
-                            : emailFilledSvg
-                        }
-                        alt="excel"
-                      />
-                      <Typography sx={{ fontSize: '9px' }}>
-                        {' '}
-                        {translate('Email')}
-                      </Typography>
-                    </StyledBox1>
-
-                    {exportType === 'email' && (
-                      <>
-                        <TextField
-                          sx={{
-                            maxWidth: '250px',
-                            mr: '10px',
-                            backgroundColor: '#F5F8FA',
-                            height: '44px',
-                            outline: 'none',
-                            borderRadius: '6px',
-                            fontSize: '9px',
-                            border: 'none !important',
-                            textAlign: 'left',
-                            margin: '.4rem 0',
-
-                            '& fieldset': {
-                              borderWidth: 0
-                            }
-                          }}
-                          value={email}
-                          onChange={(e) => {
-                            setEmail(e.target.value);
-                          }}
-                          variant="outlined"
-                          placeholder={'Email Here'}
-                          InputProps={{
-                            style: { height: '100%', fontSize: '9px' }
-                          }}
-                        />
-
-                        <OutlinedButton onClick={() => handleSendReport()}>
-                          {translate('Send')}
-                        </OutlinedButton>
-                      </>
-                    )}
-                  </Box>
-                </Popover>
+                <DownloadReport />
                 <IconButton
                   sx={{
                     background: (theme) => theme.palette.grey2.main,
@@ -1010,113 +783,7 @@ function WorkplanDetails() {
                     {selectedWorkplan?.status ?? 'INACTIVE'}
                   </Box>
                 )}
-                <IconButton onClick={handleExportClick}>
-                  <img src={downloadSvg} alt="download" />
-                </IconButton>
-
-                <Popover
-                  id={'1'}
-                  open={exportOpen}
-                  anchorEl={exportEl}
-                  onClose={handleExportClose}
-                  anchorOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'left'
-                  }}
-                  disableScrollLock={false}
-                  PaperProps={{
-                    sx: {
-                      boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
-                      borderRadius: '6px',
-                      marginTop: '6px',
-                      padding: '1rem',
-                      width: '200px'
-                    }
-                  }}
-                >
-                  <Box display={'flex'} flexDirection={'column'}>
-                    <StyledBox1
-                      onClick={() => {
-                        generateDoc(selectedWorkplan ?? activeWorkplanResult);
-                        setExportType('excel');
-                      }}
-                    >
-                      <img
-                        src={
-                          exportType === 'excel' ? excelLightSvg : excelDarkSvg
-                        }
-                        alt="excel"
-                      />
-                      <Typography sx={{ fontSize: '9px' }}>
-                        {' '}
-                        {translate('Export as')}
-                        {' .xls'}
-                      </Typography>
-                    </StyledBox1>
-                    <StyledBox1 onClick={() => setExportType('print')}>
-                      <img
-                        src={
-                          exportType === 'print' ? printLightSvg : printDarkSvg
-                        }
-                        alt="printer"
-                      />
-                      <Typography sx={{ fontSize: '9px' }}>
-                        {' '}
-                        {translate('Print')}
-                      </Typography>
-                    </StyledBox1>
-                    <StyledBox1 onClick={() => setExportType('email')}>
-                      <img
-                        src={
-                          exportType === 'email'
-                            ? emailLightSvg
-                            : emailFilledSvg
-                        }
-                        alt="excel"
-                      />
-                      <Typography sx={{ fontSize: '9px' }}>
-                        {' '}
-                        {translate('Email')}
-                      </Typography>
-                    </StyledBox1>
-
-                    {exportType === 'email' && (
-                      <>
-                        <TextField
-                          sx={{
-                            maxWidth: '250px',
-                            mr: '10px',
-                            backgroundColor: '#F5F8FA',
-                            height: '44px',
-                            outline: 'none',
-                            borderRadius: '6px',
-                            fontSize: '9px',
-                            border: 'none !important',
-                            textAlign: 'left',
-                            margin: '.4rem 0',
-
-                            '& fieldset': {
-                              borderWidth: 0
-                            }
-                          }}
-                          value={email}
-                          onChange={(e) => {
-                            setEmail(e.target.value);
-                          }}
-                          variant="outlined"
-                          placeholder={'Email Here'}
-                          InputProps={{
-                            style: { height: '100%', fontSize: '9px' }
-                          }}
-                        />
-
-                        <OutlinedButton onClick={() => handleSendReport()}>
-                          {translate('Send')}
-                        </OutlinedButton>
-                      </>
-                    )}
-                  </Box>
-                </Popover>
+                <DownloadReport />
               </Box>
             </Box>
             <Divider />
