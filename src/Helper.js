@@ -164,18 +164,21 @@ export const arraysAreEqual = (arr1, arr2) => {
 };
 
 export function downloadFile(url) {
-  fetch(url)
-    .then((response) => response.blob())
-    .then((blob) => {
-      var a = document.createElement('a');
-      var url = window.URL.createObjectURL(blob);
-      a.href = url;
-      document.body.appendChild(a);
-      a.style.display = 'none';
-      a.click();
-      window.URL.revokeObjectURL(url);
-    })
-    .catch((error) => {
-      console.error('Error downloading the file:', error);
-    });
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.style.display = 'none';
+
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
 }
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+export const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250
+    }
+  }
+};

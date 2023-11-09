@@ -113,6 +113,52 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       },
 
       {
+        id: 'TOTAL_LIFTS',
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate('TOTAL_LIFTS'),
+        visible: true,
+        sortKey: 'TOTAL_LIFTS',
+        nestedLayout: [
+          {
+            id: 'TOTAL_LIFTS_240_360',
+            sortKey: 'TOTAL_LIFTS_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'TOTAL_LIFTS_770_1100',
+            sortKey: 'TOTAL_LIFTS_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
+      },
+      {
+        id: 'TOTAL_BINS',
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate('TOTAL_BINS'),
+        visible: true,
+        sortKey: 'TOTAL_BINS',
+        nestedLayout: [
+          {
+            id: 'TOTAL_BINS_240_360',
+            sortKey: 'TOTAL_BINS_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'TOTAL_BINS_770_1100',
+            sortKey: 'TOTAL_BINS_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
+      },
+      {
         id: 'POSITION_OPEN',
         numeric: true,
         disablePadding: false,
