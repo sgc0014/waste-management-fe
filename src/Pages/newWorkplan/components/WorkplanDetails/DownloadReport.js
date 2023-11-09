@@ -21,10 +21,16 @@ import printLightSvg from '../../../../assets/images/printer.svg';
 import { OutlinedButton } from '@/Components/Buttons';
 import { translate } from '@/helpers/common';
 import { useSelector } from 'react-redux';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import axios1, { API } from '../../../../axiosConfig1';
 import { DateRange, KeyboardArrowRight } from '@mui/icons-material';
+import {
+  LocalizationProvider,
+  PickersDay,
+  StaticDateRangePicker
+} from '@/Components/DatePickers';
+import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -277,33 +283,7 @@ function DownloadReport() {
                     </Typography>
                   </Button>
                 </li>
-                <li
-                  onClick={() => {
-                    generateDoc(selectedWorkplan ?? activeWorkplanResult);
-                    setExportType('excel');
-                  }}
-                >
-                  <Button sx={{ color: (theme) => theme.palette.grey12.main }}>
-                    <DateRange
-                      style={{
-                        width: '14px',
-                        height: '14px',
-                        marginRight: '9px'
-                      }}
-                      fontSize="small"
-                    />
-                    <Typography
-                      sx={{
-                        fontSize: '10px',
-                        textTransform: 'capitalize',
-                        color: (theme) => theme.palette.primary.main,
-                        textDecoration: 'underline'
-                      }}
-                    >
-                      Select Date Range
-                    </Typography>
-                  </Button>
-                </li>
+                <InnerPopover />
               </List>
             </Collapse>
           </Box>
@@ -365,6 +345,81 @@ function DownloadReport() {
             </>
           )}
         </Box>
+      </Popover>
+    </div>
+  );
+}
+
+function InnerPopover() {
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [date, setDate] = useState([null, null]);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const renderWeekPickerDay = (day, DateRangeDayProps) => {
+    return <PickersDay {...DateRangeDayProps} />;
+  };
+
+  return (
+    <div>
+      <li onClick={handleClick}>
+        <Button sx={{ color: (theme) => theme.palette.grey12.main }}>
+          <DateRange
+            style={{
+              width: '14px',
+              height: '14px',
+              marginRight: '9px'
+            }}
+            fontSize="small"
+          />
+          <Typography
+            sx={{
+              fontSize: '10px',
+              textTransform: 'capitalize',
+              color: (theme) => theme.palette.primary.main,
+              textDecoration: 'underline'
+            }}
+          >
+            Select Date Range
+          </Typography>
+        </Button>
+      </li>
+
+      <Popover
+        id="inner-popover"
+        open={Boolean(anchorEl)}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+      >
+        <LocalizationProvider dateAdapter={AdapterMoment}>
+          <StaticDateRangePicker
+            disableFuture
+            displayStaticWrapperAs="desktop"
+            value={date}
+            calendars={1}
+            renderDay={renderWeekPickerDay}
+            onChange={(newValue) => {
+              if (newValue[0] && !newValue[1]) {
+                setDate([newValue[0], newValue[0]]);
+              } else {
+                setDate(newValue);
+              }
+            }}
+            renderInput={(startProps, endProps) => (
+              <Fragment>
+                <TextField {...startProps} />
+                <Box sx={{ mx: 2 }}> to </Box>
+                <TextField {...endProps} />
+              </Fragment>
+            )}
+          />
+        </LocalizationProvider>
       </Popover>
     </div>
   );
