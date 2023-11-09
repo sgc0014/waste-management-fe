@@ -589,7 +589,11 @@ export function EnhancedTableToolbar(props) {
 
           if (allEvents) {
             new JsFileDownloader({
-              url: API.slice(0, -1) + status?.data?.path
+              url:
+                API.slice(0, -1) +
+                `/api/download?file_name=${
+                  status?.data?.path.split('/static/')[1]
+                }&file_path=${status?.data?.path.slice(1)}`
             });
           } else {
             new JsFileDownloader({
