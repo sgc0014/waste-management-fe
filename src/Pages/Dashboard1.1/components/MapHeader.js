@@ -81,6 +81,8 @@ export default function MapHeader() {
     selectContainerTypeOptions,
     selectedContainerFullnessOptions,
     selectedVehicleType,
+    vechiles,
+    inputVechiles,
     filterControl: {
       average,
       totalVechile,
@@ -173,8 +175,20 @@ export default function MapHeader() {
 
       <WhatPopover
         title={'Vehicles'}
-        subtitle={selectedVechile.length}
-        value={selectedVechile}
+        subtitle={
+          !!selectedVechile.length
+            ? selectedVechile.length
+            : dashboardType === 'input3'
+            ? inputVechiles
+            : vechiles.length
+        }
+        value={
+          !!selectedVechile.length
+            ? selectedVechile
+            : dashboardType === 'input3'
+            ? inputVechiles
+            : vechiles
+        }
       />
 
       {/* Vehicle Performance */}
