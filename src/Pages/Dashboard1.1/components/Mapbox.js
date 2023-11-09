@@ -13,6 +13,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import {
   Autocomplete,
+  Chip,
   ClickAwayListener,
   Divider,
   FormControl,
@@ -20,7 +21,8 @@ import {
   MenuItem,
   OutlinedInput,
   Select,
-  TextField
+  TextField,
+  Tooltip
 } from '@mui/material';
 import {
   GoogleMap,
@@ -47,6 +49,7 @@ import './custom.css';
 import { CircularProgress, IconButton, Popper } from '@mui/material';
 import PlacesWithStandaloneSearchBox from './searchBox';
 import { translate } from '../../../helpers/common';
+import MapHeader from './MapHeader';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -77,6 +80,13 @@ const Content = styled((props) => {
 })(({ theme }) => ({
   fontSize: '12px',
   lineHeight: '19px'
+}));
+const StyledChip = styled((props) => {
+  const { ...other } = props;
+  return <Chip {...other} />;
+})(({ theme }) => ({
+  background: '#A1A5B7',
+  color: '#fff'
 }));
 
 const CustomMarker = (props) => {
@@ -1352,93 +1362,7 @@ export default function MapBox() {
 
   return (
     <Card>
-      <Grid
-        container
-        spacing={2}
-        sx={{
-          padding: '1rem 0'
-        }}
-        justifyContent={'center'}
-      >
-        {/* Average */}
-        <Grid item xs={6} md={1}>
-          <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
-            {translate('Showing')} :
-          </Typography>
-        </Grid>
-        {/* Total Vehicle */}
-        <Grid item xs={6} md={3}>
-          <Typography variant="body2" color="text.secondary">
-            {translate('City')} :{selectedCity?.join(', ')}
-          </Typography>
-        </Grid>
-        {/* Vehicle Performance */}
-        <Grid item xs={6} md={3}>
-          <Typography variant="body2" color="text.secondary">
-            {translate('Zones')} :{selectedZone?.join(', ')}
-          </Typography>
-        </Grid>
-        <Grid item xs={6} md={3}>
-          <Typography variant="body2" color="text.secondary">
-            {translate('Regions')} :{selectedRegion?.join(', ')}
-          </Typography>
-        </Grid>
-        <Grid item xs={6} md={2}>
-          <Typography variant="body2" color="text.secondary">
-            {translate('Sites')} :{selectedSite?.join(', ')}
-          </Typography>
-        </Grid>
-        <Grid item xs={6} md={3}>
-          <Typography variant="body2" color="text.secondary">
-            {translate('Vehicles')} :{selectedVechile?.join(', ')}
-          </Typography>
-        </Grid>
-        <Grid item xs={6} md={3}>
-          {selectedDate?.dateFrom && selectedDate?.dateTo && (
-            <Typography variant="body2" color="text.secondary">
-              {translate('Date')} :
-              {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
-              {moment(selectedDate?.dateTo).format('D MMM YYYY')}
-            </Typography>
-          )}
-        </Grid>
-        {console.log(translate('Measure'))}
-        <Grid item xs={6} md={3}>
-          <Typography variant="body2" color="text.secondary">
-            {translate('Measure')}:
-            {dashboardType === 'truck'
-              ? selectedMeasures &&
-                selectedMeasures
-                  .map((el) =>
-                    el.includes('Position')
-                      ? translate('Position')
-                      : el.includes('Capacity')
-                      ? translate('Capacity')
-                      : el.includes('Color')
-                      ? translate('Color')
-                      : translate('Size')
-                  )
-                  .join(', ')
-              : selectedContainerMeasures &&
-                selectedContainerMeasures
-                  .map((el) =>
-                    el.includes('Weight')
-                      ? 'Weight'
-                      : el.includes('Fullness')
-                      ? 'fullness'
-                      : el.includes('Capacity')
-                      ? 'Capacity'
-                      : el.includes('Type')
-                      ? 'Type'
-                      : 'Status'
-                  )
-                  .join(', ')}
-          </Typography>
-        </Grid>
-        <Grid item xs={6} md={1}>
-          {/* <MapFilter showPolygon={showPolygon} setShowPolygon={setShowPolygon} map={map} setZoom={setZoom} /> */}
-        </Grid>
-      </Grid>
+      <MapHeader />
 
       {isLoaded ? (
         <GoogleMap
