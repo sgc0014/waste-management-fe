@@ -61,16 +61,9 @@ function ReportFilter() {
   const [selectedCity, setSelectedCity] = React.useState([]);
   const [selectedZone, setSelectedZone] = React.useState([]);
   const [selectedVechile, setSelectedVechile] = React.useState([]);
-  const [selectedDriver, setSelectedDriver] = React.useState([]);
   const [selectedSite, setSelectedSite] = React.useState([]);
   const [selectedRegion, setSelectedRegion] = React.useState([]);
-  const [selectedType, setSelectedType] = React.useState([]);
-  const [selectedPosition, setSelectedPosition] = React.useState([]);
   const [selectedCapacity, setSelectedCapacity] = React.useState([]);
-  const [selectedColor, setSelectedColor] = React.useState([]);
-  const [selectedStatus, setSelectedStatus] = React.useState([]);
-  const [selectedSize, setSelectedSize] = React.useState([]);
-  const [selectedLiftType, setSelectedLiftType] = React.useState([]);
   const [selectedSerial, setSelectedSerial] = React.useState([]);
   const [selectedContainerFullness, setSelectedContainerFullness] =
     React.useState([]);
@@ -108,12 +101,20 @@ function ReportFilter() {
   }, [storeSelectedVechile]);
 
   React.useEffect(() => {
-    setSelectedType(selectContainerTypeOptions);
+    setSelectedContainerType(
+      containerTypeOptions.filter((el) =>
+        selectContainerTypeOptions.includes(el?.name)
+      ) ?? []
+    );
   }, [selectContainerTypeOptions]);
 
   React.useEffect(() => {
-    setSelectedDriver(selectedDriverClass);
-  }, [selectedDriverClass]);
+    setSelectedContainerFullness(
+      containerFullnessOptions.filter((el) =>
+        selectedContainerFullnessOptions.includes(el?.name)
+      ) ?? []
+    );
+  }, [selectedContainerFullnessOptions]);
 
   const handleChange = (value, name) => {
     console.log('cardEvent', value);
@@ -130,35 +131,11 @@ function ReportFilter() {
     if (name === 'selectRegion') {
       setSelectedRegion(typeof value === 'string' ? value.split(',') : value);
     }
-    if (name === 'selectType') {
-      setSelectedType(typeof value === 'string' ? value.split(',') : value);
-    }
+
     if (name === 'selectVechile') {
       setSelectedVechile(typeof value === 'string' ? value.split(',') : value);
     }
 
-    if (name === 'selectDriver') {
-      setSelectedDriver(typeof value === 'string' ? value.split(',') : value);
-    }
-
-    if (name === 'selectPosition') {
-      setSelectedPosition(value);
-    }
-    if (name === 'selectCapacity') {
-      setSelectedCapacity(value);
-    }
-    if (name === 'selectColor') {
-      setSelectedColor(value);
-    }
-    if (name === 'selectStatus') {
-      setSelectedStatus(value);
-    }
-    if (name === 'selectSize') {
-      setSelectedSize(value);
-    }
-    if (name === 'selectLiftType') {
-      setSelectedLiftType(value);
-    }
     if (name === 'selectSerial') {
       setSelectedSerial(value);
     }
@@ -184,26 +161,7 @@ function ReportFilter() {
           selectedCapacity && !!selectedCapacity.length
             ? selectedCapacity.map((e) => e?.value)
             : selectedCapacity,
-        selectBinPositionOptions:
-          selectedPosition && !!selectedPosition.length
-            ? selectedPosition.map((e) => e?.value)
-            : selectedPosition,
-        selectBinColorOptions:
-          selectedColor && !!selectedColor.length
-            ? selectedColor.map((e) => e?.value)
-            : selectedColor,
-        selectBinSizeOptions:
-          selectedSize && !!selectedSize.length
-            ? selectedSize.map((e) => e?.value)
-            : selectedSize,
-        selectLiftStatusOptions:
-          selectedStatus && !!selectedStatus.length
-            ? selectedStatus.map((e) => e?.value)
-            : selectedStatus,
-        selectLiftTypeOptions:
-          selectedLiftType && !!selectedLiftType.length
-            ? selectedLiftType.map((e) => e?.value)
-            : selectedLiftType,
+
         selectedContainerFullnessOptions:
           selectedContainerFullness && !!selectedContainerFullness.length
             ? selectedContainerFullness.map((e) => e?.value)
@@ -221,16 +179,9 @@ function ReportFilter() {
     setSelectedCity([]);
     setSelectedZone([]);
     setSelectedVechile([]);
-    setSelectedDriver([]);
     setSelectedSite([]);
     setSelectedRegion([]);
-    setSelectedType([]);
     setSelectedCapacity([]);
-    setSelectedColor([]);
-    setSelectedLiftType([]);
-    setSelectedSize([]);
-    setSelectedStatus([]);
-    setSelectedPosition([]);
     setSelectedSerial([]);
     setSelectedContainerFullness([]);
     setSelectedContainerType([]);

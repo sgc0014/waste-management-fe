@@ -53,7 +53,11 @@ function ReportFilter() {
     containerTypeOptions,
     containerFullnessOptions,
     vehicleTypeOptions,
-    vehicleTypeWeightOptions
+    vehicleTypeWeightOptions,
+    selectedVehicleType: storeSelectedVehicleType,
+    selectedVehicleWeight: storeSelectedVehicleWeight,
+    selectedEntrancePoint: storeSelectedEntrancePoint,
+    selectedExitPoint: storeSelectedExitPoint
   } = useSelector((state) => state.filterReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
@@ -126,6 +130,35 @@ function ReportFilter() {
   React.useEffect(() => {
     setSelectedDriver(selectedDriverClass);
   }, [selectedDriverClass]);
+
+  React.useEffect(() => {
+    setSelectedVehicleType(
+      vehicleTypeOptions.filter((el) =>
+        storeSelectedVehicleType.includes(el?.name)
+      ) ?? []
+    );
+  }, [storeSelectedVehicleType]);
+  React.useEffect(() => {
+    setSelectedVehicleWeight(
+      vehicleTypeWeightOptions.filter((el) =>
+        storeSelectedVehicleWeight.includes(el?.name)
+      ) ?? []
+    );
+  }, [storeSelectedVehicleWeight]);
+  React.useEffect(() => {
+    setSelectedEntrancePoint(
+      Locations.filter((el) =>
+        storeSelectedEntrancePoint.includes(el?.name)
+      ).map((d) => ({ ...d, name: d?.name, value: d?.name })) ?? []
+    );
+  }, [storeSelectedEntrancePoint]);
+  React.useEffect(() => {
+    setSelectedExitPoint(
+      Locations.filter((el) => storeSelectedExitPoint.includes(el?.name)).map(
+        (d) => ({ ...d, name: d?.name, value: d?.name })
+      ) ?? []
+    );
+  }, [storeSelectedExitPoint]);
 
   const handleChange = (value, name) => {
     console.log('cardEvent', value);
