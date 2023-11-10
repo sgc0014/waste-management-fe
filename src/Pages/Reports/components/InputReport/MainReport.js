@@ -2,118 +2,106 @@ import {
   Table,
   TableBody,
   TableContainer,
-  TablePagination,
-} from "@mui/material";
-import { isEmpty, uniq } from "lodash";
-import React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import {
-  EnhancedTableHead,
-  EnhancedTableToolbar,
-  TreeTable,
-} from "./truckReport";
-import { translate } from "../../../helpers/common";
-import { filterReport } from "../../../Redux/Action/filterAction";
+  TablePagination
+} from '@mui/material';
+import { isEmpty, uniq } from 'lodash';
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { filterReport } from '../../../../Redux/Action/filterAction';
+import { translate } from '../../../../helpers/common';
+import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '.';
 
 function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const {
     reportsData: { main: reportsData },
-    dashboardType,
+    dashboardType
   } = useSelector((state) => state.filterReducer);
-  const [order, setOrder] = React.useState("desc");
-  const [orderBy, setOrderBy] = React.useState("EVENT_START");
+  const [order, setOrder] = React.useState('desc');
+  const [orderBy, setOrderBy] = React.useState('EVENT_START');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
   const [headCells, setHeadCells] = React.useState([
     {
-      id:
-        dashboardType === "input3"
-          ?
-          "LIFT_ID" :
-          "EVENT_ID",
+      id: dashboardType === 'input3' ? 'LIFT_ID' : 'EVENT_ID',
       numeric: false,
       disablePadding: true,
       sortable: true,
       label:
-        dashboardType === "input3"
-          ?
-          translate("LIFT_ID") :
-          translate("EVENT_ID"),
+        dashboardType === 'input3'
+          ? translate('LIFT_ID')
+          : translate('EVENT_ID'),
       visible: true,
-      sortKey: "LIFT_ID",
+      sortKey: 'LIFT_ID'
     },
     {
-      id: "PLATE_ID",
+      id: 'PLATE_ID',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate("LICENSE_PLATE_ID"),
+      label: translate('LICENSE_PLATE_ID'),
       visible: true,
-      sortKey: "LICENSE_PLATE_ID",
+      sortKey: 'LICENSE_PLATE_ID'
     },
     {
-      id: "SERIAL",
+      id: 'SERIAL',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate("CONTAINER_SERIAL"),
-      visible:
-        dashboardType === "input3"
-          ? true : false
-      ,
-      sortKey: "SERIAL",
+      label: translate('CONTAINER_SERIAL'),
+      visible: dashboardType === 'input3' ? true : false,
+      sortKey: 'SERIAL'
     },
     {
-      id: "START_TIME",
+      id: 'START_TIME',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate("EVENT_START"),
+      label: translate('EVENT_START'),
       visible: true,
-      sortKey: "EVENT_START",
+      sortKey: 'EVENT_START'
     },
     {
-      id: "END_TIME",
+      id: 'END_TIME',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate("EVENT_END"),
+      label: translate('EVENT_END'),
       visible: true,
-      sortKey: "EVENT_END",
+      sortKey: 'EVENT_END'
     },
     {
-      id: "CITY",
+      id: 'CITY',
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate("City"),
+      label: translate('City'),
       visible: true,
-      sortKey: "CITY",
+      sortKey: 'CITY'
     },
     {
-      id: "ZONE",
+      id: 'ZONE',
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate("ZONE"),
+      label: translate('ZONE'),
       visible: true,
-      sortKey: "ZONE",
+      sortKey: 'ZONE'
     },
 
     {
-      id: dashboardType === "input3" ? "TOTAL_BINS" : "TOTAL_BINS",
+      id: dashboardType === 'input3' ? 'TOTAL_BINS' : 'TOTAL_BINS',
       numeric: true,
       disablePadding: false,
       sortable: false,
       label:
-        dashboardType === "input3"
-          ? translate("Containers")
-          : translate("TOTAL_BINS"),
+        dashboardType === 'input3'
+          ? translate('Containers')
+          : translate('TOTAL_BINS'),
       visible: true,
-      sortKey: "TOTAL_BINS",
-    },
+      sortKey: 'TOTAL_BINS'
+    }
     // {
     //   id: 'actions',
     //   numeric: true,
@@ -125,40 +113,36 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     // }
   ]);
 
-
   const keyValues = !isEmpty(reportsData?.data)
     ? Object.keys(reportsData?.data) ?? []
     : [];
   const rows =
     dashboardType === 'input3'
-      ?
-      reportsData?.data
-      :
-      (keyValues.length > 0
-        ? keyValues.map((key) => reportsData?.data[key][0]) ?? []
-        : []);
+      ? reportsData?.data
+      : keyValues.length > 0
+      ? keyValues.map((key) => reportsData?.data[key][0]) ?? []
+      : [];
 
-  console.log("MAIN REPORTS ROW==>>", reportsData);
-
+  console.log('MAIN REPORTS ROW==>>', reportsData);
 
   const authState = useSelector((state) => state.authReducer);
 
   const dispatch = useDispatch();
 
   const handleRequestSort = async (event, property) => {
-    const isAsc = orderBy === property && order === "asc";
-    setOrder(isAsc ? "desc" : "asc");
+    const isAsc = orderBy === property && order === 'asc';
+    setOrder(isAsc ? 'desc' : 'asc');
     setOrderBy(property);
     setPage(1);
 
     dispatch(
-      filterReport(1, rowsPerPage, isAsc ? "desc" : "asc", property, "main")
+      filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'main')
     );
   };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n["EVENT_ID"]);
+      const newSelected = rows.map((n) => n['EVENT_ID']);
 
       setSelected(uniq([...selected, ...newSelected]));
       return;
@@ -188,14 +172,14 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, "main"));
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'main'));
   };
 
   const handleChangeRowsPerPage = (event) => {
     const newRowsPerPage = parseInt(event.target.value, 10);
     setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy, "main"));
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'main'));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
@@ -222,13 +206,15 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
-          size={"medium"}
+          size={'medium'}
           key={rows.length}
         >
           <EnhancedTableHead
             numSelected={selected.length}
             selected={selected}
-            reportsData={rows && !!rows.length ? rows?.map((el) => el?.EVENT_ID) : []}
+            reportsData={
+              rows && !!rows.length ? rows?.map((el) => el?.EVENT_ID) : []
+            }
             order={order}
             orderBy={orderBy}
             onSelectAllClick={handleSelectAllClick}
@@ -243,10 +229,16 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
             {rows.map((row, index) => {
               return (
                 <TreeTable
-                  key={dashboardType === 'input3' ? row["LIFT_ID"] : row["EVENT_ID"]}
+                  key={
+                    dashboardType === 'input3'
+                      ? row['LIFT_ID']
+                      : row['EVENT_ID']
+                  }
                   row={row}
                   onClick={handleClick}
-                  isItemSelected={isSelected(dashboardType === 'input3' ? row["LIFT_ID"] : row["LIFT_ID"])}
+                  isItemSelected={isSelected(
+                    dashboardType === 'input3' ? row['LIFT_ID'] : row['LIFT_ID']
+                  )}
                   labelId={`enhanced-table-checkbox-${index}`}
                   headCells={headCells}
                   reportsData={reportsData?.data}

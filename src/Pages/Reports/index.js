@@ -2,7 +2,7 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import ContainerReport from './components/Container/containerReport';
 import TruckReport from './components/TruckBin';
-import Input3Report from './components/input3Report';
+import Input3Report from './components/InputReport/';
 import Weight from './components/Weight';
 
 function Report() {

@@ -43,22 +43,23 @@ import {
 } from '@mui/material';
 import { Stack } from '@mui/system';
 import _, { orderBy, uniq } from 'lodash';
-import LayoutContainer from '../../../Containers/DashboardLayout';
+import LayoutContainer from '../../../../Containers/DashboardLayout';
 
-import axios1, { API } from '../../../axiosConfig1';
-import CustomSwitch from './CustomSwitch';
-import Share from './Share';
+import axios1, { API } from '../../../../axiosConfig1';
+import CustomSwitch from '../CustomSwitch';
+import Share from '../Share';
 import { CheckBox, ContentCopy, FilterAlt } from '@mui/icons-material';
 import { ToastContainer, toast } from 'react-toastify';
 
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import moment from 'moment';
-import { translate } from './../../../helpers/common';
+import { translate } from '../../../../helpers/common';
 import DetailedReport from './DetailedReport';
 import SummaryReport from './SummaryReport';
 import MainReport from './MainReport';
 import { setAllFilter } from '@/Redux/Action/filterAction';
 import JsFileDownloader from 'js-file-downloader';
+import ReportFilter from './ReportFilter';
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -107,7 +108,7 @@ function TabPanel(props) {
     </div>
   );
 }
-export default function TruckReport() {
+export default function Input3Report() {
   const [tabValue, setTabValue] = React.useState(0);
 
   const {
@@ -126,7 +127,11 @@ export default function TruckReport() {
     selectBinPositionOptions,
     group_by,
     selectLiftTypeOptions,
-    selectLiftStatusOptions
+    selectLiftStatusOptions,
+    serialsList,
+    selectSerial,
+    inputVechiles,
+    dashboardType
   } = useSelector((state) => state.filterReducer);
 
   const authState = useSelector((state) => state.authReducer);
@@ -134,6 +139,11 @@ export default function TruckReport() {
   const dispatch = useDispatch();
 
   const filterParamsData = () => {
+    const finalSerial = !!selectSerial.length
+      ? selectSerial.reduce((f, s) => `${f}','${s}`)
+      : !!serialsList.length
+      ? serialsList.reduce((f, s) => `${f}','${s}`)
+      : undefined;
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -143,6 +153,7 @@ export default function TruckReport() {
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
+
     const finalMeasure = !!selectedMeasures.length
       ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -171,7 +182,9 @@ export default function TruckReport() {
       : undefined;
     const params = {
       bin_type: 'Waste_Bin_Lift',
-      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+      serial: finalSerial ? "'" + finalSerial + "'" : undefined,
+
+      // zone_list: finalZone ? "'" + finalZone + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
@@ -343,494 +356,6 @@ EnhancedTableHead.propTypes = {
   order: PropTypes.oneOf(['asc', 'desc']).isRequired,
   orderBy: PropTypes.string.isRequired,
   rowCount: PropTypes.number.isRequired
-};
-
-export function EnhancedTableToolbar(props) {
-  const {
-    numSelected,
-    headCells,
-    setHeadCells,
-    selected,
-    rows,
-    page,
-    order,
-    orderBy,
-    rowsPerPage,
-    tabValue,
-    setTabValue,
-    altEvent,
-    headers = [],
-    hidePageEvents = false,
-    allowAll = false
-  } = props;
-  const [allEvents1, setAllEvents1] = React.useState(true);
-  const [allEvents2, setAllEvents2] = React.useState(true);
-  const [allEvents3, setAllEvents3] = React.useState(true);
-  const [detailedReports, setDetailedReports] = React.useState(true);
-  const [pendingTask, setPendingTask] = React.useState(null);
-  const dispatch = useDispatch();
-
-  const { group_by, dashboardType, pendingProcess, inputPendingProcess } =
-    useSelector((state) => state.filterReducer);
-
-  let allEvents =
-    tabValue === 0 ? allEvents1 : tabValue === 1 ? allEvents2 : allEvents3;
-
-  const generateDoc = async (type) => {
-    console.log('test', selected, dashboardType);
-
-    setLoading(true);
-    const filterQueryParams = props.filterParamsData();
-
-    const link = document.createElement('a');
-    link.target = '_blank';
-    link.download = 'report_' + new Date().getTime();
-    const rowsId =
-      !selected.length &&
-      !!rows.length &&
-      rows.map((el) => (altEvent ? el?.LIFT_ID : el?.EVENT_ID));
-
-    const finalEventId = !!selected.length
-      ? selected.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
-      : rowsId && !!rowsId.length
-      ? rowsId.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
-      : undefined;
-
-    let finalHeaders = [];
-    if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
-      finalHeaders = ['PLATE_ID', 'CITY', ...headers];
-    } else {
-      finalHeaders = ['CITY', 'PLATE_ID', ...headers];
-    }
-
-    await axios1
-      .post(
-        dashboardType === 'input3'
-          ? allEvents
-            ? '/api/input3/summary_report/mass'
-            : '/api/input3/summary_report/download'
-          : allEvents
-          ? '/api/summary_report/download'
-          : '/api/summary_report/page/download',
-
-        {
-          ...filterQueryParams,
-          offset: allEvents ? 6000 : rowsPerPage,
-          occurence_from: filterQueryParams?.occurence_from,
-          occurence_to: filterQueryParams?.occurence_to,
-          file_format: 'xls',
-          page: allEvents ? 1 : page,
-          all_event: allEvents ? true : false,
-          order: order,
-          sort: orderBy,
-          columns_headers: uniq(finalHeaders),
-          isHebrew: localStorage.getItem('language')
-            ? localStorage.getItem('language') === 'he'
-              ? true
-              : false
-            : false
-        },
-        { responseType: 'json' }
-      )
-      .then((res) => {
-        setPendingTask(res.data);
-        setPendingProcess(false);
-
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.log(err);
-        setLoading(false);
-      });
-  };
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const [loading, setLoading] = React.useState(false);
-
-  React.useEffect(() => {
-    if (pendingTask) {
-      toast.info('Please wait preparing your file.');
-
-      setTimeout(() => {
-        setPendingProcess(dashboardType);
-
-        getLinkForPending();
-      }, 2000);
-    }
-  }, [pendingTask]);
-  console.log('oending', pendingTask, pendingProcess);
-
-  const setPendingProcess = (type) => {
-    if (dashboardType === 'input3') {
-      dispatch(
-        setAllFilter({
-          inputPendingProcess: type
-        })
-      );
-    } else {
-      dispatch(
-        setAllFilter({
-          pendingProcess: type
-        })
-      );
-    }
-  };
-  const getLinkForPending = async () => {
-    try {
-      setPendingProcess(dashboardType);
-      console.log(' oending running');
-      if (allEvents) {
-        const status = await axios1.get(
-          allEvents
-            ? `/api/oci/${pendingTask?.task_id}/status`
-            : `/api/${pendingTask?.task_id}/status`
-        );
-        if (status?.data?.state === 'SUCCESS') {
-          setPendingTask(null);
-          setPendingProcess(false);
-
-          if (allEvents) {
-            new JsFileDownloader({
-              url: API.slice(0, -1) + status?.data?.path
-            });
-          } else {
-            new JsFileDownloader({
-              url: API.slice(0, -1) + pendingTask?.path
-            });
-          }
-        } else if (
-          status?.data?.state === 'FAILURE' ||
-          status?.data?.state === 'ERROR'
-        ) {
-          setPendingTask(null);
-          setPendingProcess(false);
-
-          toast.error('Something went wrong.');
-        } else {
-          setTimeout(() => {
-            getLinkForPending();
-          }, 5000);
-        }
-      } else {
-        window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
-        setPendingTask(null);
-        setPendingProcess(false);
-      }
-    } catch (error) {
-      setPendingTask(null);
-      setPendingProcess(false);
-
-      toast.error('Something went wrong.');
-    }
-  };
-
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
-  const open = Boolean(anchorEl);
-  const id = open ? 'simple-popover' : undefined;
-
-  const hideHeader = (selected) => {
-    if (tabValue === 1) {
-      //for detailed report in bin if bin_color_0 is hidden or shown ==> bin_capacity_0, bin_position_0 also changed
-      if (
-        selected?.id?.split('_') &&
-        selected?.id?.split('_')[2] &&
-        (selected?.id?.split('_')[2] === '0' ||
-          selected?.id?.split('_')[2] === '1' ||
-          selected?.id?.split('_')[2] === '2')
-      ) {
-        setHeadCells(
-          headCells.map((head) => {
-            return {
-              ...head,
-              visible:
-                head?.id === selected?.id ||
-                selected?.id?.split('_')[2] === head?.id?.split('_')[2]
-                  ? !selected?.visible
-                  : head?.visible
-            };
-          })
-        );
-      } else {
-        setHeadCells(
-          headCells.map((head) => {
-            return {
-              ...head,
-              visible:
-                head?.id === selected?.id ? !selected?.visible : head?.visible
-            };
-          })
-        );
-      }
-    } else {
-      setHeadCells(
-        headCells.map((head) => {
-          return {
-            ...head,
-            visible:
-              head?.id === selected?.id ? !selected?.visible : head?.visible
-          };
-        })
-      );
-    }
-  };
-  const handleSelect = () => {
-    setHeadCells(
-      headCells.map((head) => {
-        return {
-          ...head,
-          visible: !isAllSelected ? false : true
-        };
-      })
-    );
-  };
-  const isAllSelected = headCells?.find((el) => !el?.visible);
-
-  const handleChange = (event, newValue) => {
-    setTabValue(newValue);
-  };
-
-  const checkPendingProcess = () => {
-    if (dashboardType === 'input3') {
-      return inputPendingProcess;
-    }
-
-    if (dashboardType === 'truck') {
-      return pendingProcess;
-    }
-    return false;
-  };
-  return (
-    <Toolbar
-      sx={{
-        pl: { sm: 2 },
-        pr: { xs: 1, sm: 1 },
-        ...(numSelected > 0 && {
-          bgcolor: (theme) =>
-            alpha(
-              theme.palette.primary.main,
-              theme.palette.action.activatedOpacity
-            )
-        })
-      }}
-    >
-      <Button
-        sx={{
-          background: (theme) => theme.palette.grey2.main,
-          flexDirection:
-            localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
-        }}
-        startIcon={<img alt="showing" src={showingIcon} />}
-        onClick={handleClick}
-      >
-        <Typography fontSize={'small'} textTransform={'capitalize'}>
-          {translate('Showing')}
-        </Typography>
-      </Button>
-      <Popover
-        id={id}
-        open={open}
-        anchorEl={anchorEl}
-        onClose={handleClose}
-        anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'left'
-        }}
-        disableScrollLock={true}
-        PaperProps={{
-          sx: {
-            boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
-            borderRadius: '6px',
-            marginTop: '6px',
-            padding: '24px 2px 2px 19px',
-            width: '209px'
-          }
-        }}
-      >
-        <Box display={'flex'} flexDirection={'column'}>
-          <Box
-            display={'flex'}
-            gap={'10px'}
-            alignItems={'center'}
-            p={'5px 19px 10px 0'}
-          >
-            <Button onClick={handleSelect} fullWidth>
-              <Typography5>
-                {isAllSelected
-                  ? `${translate('Select')} ${translate('all')}`
-                  : translate('DESELECT_ALL')}
-              </Typography5>
-            </Button>
-          </Box>
-
-          {headCells?.map((head) => (
-            <FormControlLabel
-              sx={{
-                flexDirection: 'row-reverse',
-                marginRight: 0,
-                marginLeft: '0',
-                justifyContent: 'space-between'
-              }}
-              control={
-                <StyledCheckbox
-                  isActive={head?.visible}
-                  checked={head?.visible}
-                  onClick={() => hideHeader(head)}
-                />
-              }
-              label={<CheckboxLabel>{head?.label}</CheckboxLabel>}
-            />
-          ))}
-        </Box>
-      </Popover>
-      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs
-          value={tabValue}
-          onChange={handleChange}
-          aria-label="basic tabs example"
-        >
-          <Tab
-            label={
-              <Box display={'flex'} alignItems={'center'}>
-                <StyledCheckbox isActive={true} checked={tabValue === 0} />
-                <Typography textTransform={'capitalize'} fontSize={'medium'}>
-                  {' '}
-                  {translate('Summary_Reports')}
-                </Typography>
-              </Box>
-            }
-          />
-          <Tab
-            label={
-              <Box display={'flex'} alignItems={'center'}>
-                <StyledCheckbox isActive={true} checked={tabValue === 1} />
-                <Typography textTransform={'capitalize'} fontSize={'medium'}>
-                  {' '}
-                  {translate('Main_Reports')}
-                </Typography>
-              </Box>
-            }
-          />
-          <Tab
-            label={
-              <Box display={'flex'} alignItems={'center'}>
-                <StyledCheckbox isActive={true} checked={tabValue === 2} />
-                <Typography textTransform={'capitalize'} fontSize={'medium'}>
-                  {' '}
-                  {translate('Detailed_Reports')}
-                </Typography>
-              </Box>
-            }
-          />
-        </Tabs>
-      </Box>
-      {/* <FormGroup>
-        <Stack direction="row" spacing={1} alignItems="center">
-
-          <CustomSwitch checked={detailedReports} onChange={() => {
-            setDetailedReports(!detailedReports)
-          }} inputProps={{ 'aria-label': 'ant design' }} />
-
-        </Stack>
-      </FormGroup> */}
-      <div style={{ flexGrow: 1 }} />
-      <Box wi dth={'1px'} height={'20px'} bgcolor={'black'} m={'0 8px'}></Box>
-      {
-        <FormGroup>
-          <Stack
-            direction={
-              localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
-            }
-            spacing={1}
-            alignItems="center"
-          >
-            <Typography
-              sx={{
-                marginRight:
-                  localStorage.getItem('language') === 'he' ? '8px' : '0'
-              }}
-              fontSize={'small'}
-            >
-              {' '}
-              {}
-            </Typography>
-
-            <CustomSwitch
-              checked={
-                tabValue === 0
-                  ? allEvents1
-                  : tabValue === 1
-                  ? allEvents2
-                  : allEvents3
-              }
-              onChange={() => {
-                // tabValue === 0 ?
-                //   setAllEvents1(!allEvents1)
-                //   :
-                //   tabValue === 1 ?
-                //     setAllEvents2(!allEvents2)
-                //     :
-                //     setAllEvents3(!allEvents3)
-              }}
-              inputProps={{ 'aria-label': 'ant design' }}
-            />
-            <Typography fontSize={'small'}>
-              {' '}
-              {translate('All_events')}
-            </Typography>
-          </Stack>
-        </FormGroup>
-      }
-
-      <Share
-        allEvents={
-          tabValue === 0 ? allEvents1 : tabValue === 1 ? allEvents2 : allEvents3
-        }
-        filterParamsData={props.filterParamsData}
-        selected={selected}
-        headCells={headCells}
-        rows={rows}
-        page={page}
-        order={order}
-        sort={orderBy}
-        rowsPerPage={rowsPerPage}
-        detailedReports={detailedReports}
-        type={tabValue === 0 ? 'summary' : tabValue === 1 ? 'detailed' : 'main'}
-        altEvent={altEvent}
-        headers={headers}
-        allowAll={allowAll}
-      />
-
-      {/* <Button variant="outlined" sx={{ ml: 2 }}
-        onClick={() => generateDoc('pdf')}
-        disabled={loading}
-      >
-        Save as PDF
-      </Button> */}
-
-      {tabValue === 0 && (
-        <Button
-          variant="outlined"
-          sx={{ ml: 2, textDecoration: 'none' }}
-          onClick={() => generateDoc()}
-          disabled={pendingTask || loading || checkPendingProcess()}
-        >
-          {pendingTask || checkPendingProcess()
-            ? 'Generating'
-            : translate('Save_as_XLS')}
-        </Button>
-      )}
-    </Toolbar>
-  );
-}
-
-EnhancedTableToolbar.propTypes = {
-  numSelected: PropTypes.number.isRequired
 };
 
 const StyledMenu = styled((props) => (
@@ -1226,3 +751,491 @@ export function TreeTable(props) {
     </>
   );
 }
+export function EnhancedTableToolbar(props) {
+  const {
+    numSelected,
+    headCells,
+    setHeadCells,
+    selected,
+    rows,
+    page,
+    order,
+    orderBy,
+    rowsPerPage,
+    tabValue,
+    setTabValue,
+    altEvent,
+    headers = [],
+    hidePageEvents = false,
+    allowAll = false
+  } = props;
+  const [allEvents1, setAllEvents1] = React.useState(true);
+  const [allEvents2, setAllEvents2] = React.useState(true);
+  const [allEvents3, setAllEvents3] = React.useState(true);
+  const [detailedReports, setDetailedReports] = React.useState(true);
+  const [pendingTask, setPendingTask] = React.useState(null);
+  const dispatch = useDispatch();
+
+  const { group_by, dashboardType, pendingProcess, inputPendingProcess } =
+    useSelector((state) => state.filterReducer);
+
+  let allEvents =
+    tabValue === 0 ? allEvents1 : tabValue === 1 ? allEvents2 : allEvents3;
+
+  const generateDoc = async (type) => {
+    console.log('test', selected, dashboardType);
+
+    setLoading(true);
+    const filterQueryParams = props.filterParamsData();
+
+    const link = document.createElement('a');
+    link.target = '_blank';
+    link.download = 'report_' + new Date().getTime();
+    const rowsId =
+      !selected.length &&
+      !!rows.length &&
+      rows.map((el) => (altEvent ? el?.LIFT_ID : el?.EVENT_ID));
+
+    const finalEventId = !!selected.length
+      ? selected.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+      : rowsId && !!rowsId.length
+      ? rowsId.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+      : undefined;
+
+    let finalHeaders = [];
+    if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
+      finalHeaders = ['PLATE_ID', 'CITY', ...headers];
+    } else {
+      finalHeaders = ['CITY', 'PLATE_ID', ...headers];
+    }
+
+    await axios1
+      .post(
+        dashboardType === 'input3'
+          ? allEvents
+            ? '/api/input3/summary_report/mass'
+            : '/api/input3/summary_report/download'
+          : allEvents
+          ? '/api/summary_report/download'
+          : '/api/summary_report/page/download',
+
+        {
+          ...filterQueryParams,
+          offset: allEvents ? 6000 : rowsPerPage,
+          occurence_from: filterQueryParams?.occurence_from,
+          occurence_to: filterQueryParams?.occurence_to,
+          file_format: 'xls',
+          page: allEvents ? 1 : page,
+          all_event: allEvents ? true : false,
+          order: order,
+          sort: orderBy,
+          columns_headers: uniq(finalHeaders),
+          isHebrew: localStorage.getItem('language')
+            ? localStorage.getItem('language') === 'he'
+              ? true
+              : false
+            : false
+        },
+        { responseType: 'json' }
+      )
+      .then((res) => {
+        setPendingTask(res.data);
+        setPendingProcess(false);
+
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        setLoading(false);
+      });
+  };
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [loading, setLoading] = React.useState(false);
+
+  React.useEffect(() => {
+    if (pendingTask) {
+      toast.info('Please wait preparing your file.');
+
+      setTimeout(() => {
+        setPendingProcess(dashboardType);
+
+        getLinkForPending();
+      }, 2000);
+    }
+  }, [pendingTask]);
+  console.log('oending', pendingTask, pendingProcess);
+
+  const setPendingProcess = (type) => {
+    if (dashboardType === 'input3') {
+      dispatch(
+        setAllFilter({
+          inputPendingProcess: type
+        })
+      );
+    } else {
+      dispatch(
+        setAllFilter({
+          pendingProcess: type
+        })
+      );
+    }
+  };
+  const getLinkForPending = async () => {
+    try {
+      setPendingProcess(dashboardType);
+      console.log(' oending running');
+      if (allEvents) {
+        const status = await axios1.get(
+          allEvents
+            ? `/api/oci/${pendingTask?.task_id}/status`
+            : `/api/${pendingTask?.task_id}/status`
+        );
+        if (status?.data?.state === 'SUCCESS') {
+          setPendingTask(null);
+          setPendingProcess(false);
+
+          if (allEvents) {
+            new JsFileDownloader({
+              url: API.slice(0, -1) + status?.data?.path
+            });
+          } else {
+            new JsFileDownloader({
+              url: API.slice(0, -1) + pendingTask?.path
+            });
+          }
+        } else if (
+          status?.data?.state === 'FAILURE' ||
+          status?.data?.state === 'ERROR'
+        ) {
+          setPendingTask(null);
+          setPendingProcess(false);
+
+          toast.error('Something went wrong.');
+        } else {
+          setTimeout(() => {
+            getLinkForPending();
+          }, 5000);
+        }
+      } else {
+        window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
+        setPendingTask(null);
+        setPendingProcess(false);
+      }
+    } catch (error) {
+      setPendingTask(null);
+      setPendingProcess(false);
+
+      toast.error('Something went wrong.');
+    }
+  };
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? 'simple-popover' : undefined;
+
+  const hideHeader = (selected) => {
+    if (tabValue === 1) {
+      //for detailed report in bin if bin_color_0 is hidden or shown ==> bin_capacity_0, bin_position_0 also changed
+      if (
+        selected?.id?.split('_') &&
+        selected?.id?.split('_')[2] &&
+        (selected?.id?.split('_')[2] === '0' ||
+          selected?.id?.split('_')[2] === '1' ||
+          selected?.id?.split('_')[2] === '2')
+      ) {
+        setHeadCells(
+          headCells.map((head) => {
+            return {
+              ...head,
+              visible:
+                head?.id === selected?.id ||
+                selected?.id?.split('_')[2] === head?.id?.split('_')[2]
+                  ? !selected?.visible
+                  : head?.visible
+            };
+          })
+        );
+      } else {
+        setHeadCells(
+          headCells.map((head) => {
+            return {
+              ...head,
+              visible:
+                head?.id === selected?.id ? !selected?.visible : head?.visible
+            };
+          })
+        );
+      }
+    } else {
+      setHeadCells(
+        headCells.map((head) => {
+          return {
+            ...head,
+            visible:
+              head?.id === selected?.id ? !selected?.visible : head?.visible
+          };
+        })
+      );
+    }
+  };
+  const handleSelect = () => {
+    setHeadCells(
+      headCells.map((head) => {
+        return {
+          ...head,
+          visible: !isAllSelected ? false : true
+        };
+      })
+    );
+  };
+  const isAllSelected = headCells?.find((el) => !el?.visible);
+
+  const handleChange = (event, newValue) => {
+    setTabValue(newValue);
+  };
+
+  const checkPendingProcess = () => {
+    if (dashboardType === 'input3') {
+      return inputPendingProcess;
+    }
+
+    if (dashboardType === 'truck') {
+      return pendingProcess;
+    }
+    return false;
+  };
+  return (
+    <Toolbar
+      sx={{
+        pl: { sm: 2 },
+        pr: { xs: 1, sm: 1 },
+        ...(numSelected > 0 && {
+          bgcolor: (theme) =>
+            alpha(
+              theme.palette.primary.main,
+              theme.palette.action.activatedOpacity
+            )
+        })
+      }}
+    >
+      <Button
+        sx={{
+          background: (theme) => theme.palette.grey2.main,
+          flexDirection:
+            localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+        }}
+        startIcon={<img alt="showing" src={showingIcon} />}
+        onClick={handleClick}
+      >
+        <Typography fontSize={'small'} textTransform={'capitalize'}>
+          {translate('Showing')}
+        </Typography>
+      </Button>
+      <Popover
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'left'
+        }}
+        disableScrollLock={true}
+        PaperProps={{
+          sx: {
+            boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
+            borderRadius: '6px',
+            marginTop: '6px',
+            padding: '24px 2px 2px 19px',
+            width: '209px'
+          }
+        }}
+      >
+        <Box display={'flex'} flexDirection={'column'}>
+          <Box
+            display={'flex'}
+            gap={'10px'}
+            alignItems={'center'}
+            p={'5px 19px 10px 0'}
+          >
+            <Button onClick={handleSelect} fullWidth>
+              <Typography5>
+                {isAllSelected
+                  ? `${translate('Select')} ${translate('all')}`
+                  : translate('DESELECT_ALL')}
+              </Typography5>
+            </Button>
+          </Box>
+
+          {headCells?.map((head) => (
+            <FormControlLabel
+              sx={{
+                flexDirection: 'row-reverse',
+                marginRight: 0,
+                marginLeft: '0',
+                justifyContent: 'space-between'
+              }}
+              control={
+                <StyledCheckbox
+                  isActive={head?.visible}
+                  checked={head?.visible}
+                  onClick={() => hideHeader(head)}
+                />
+              }
+              label={<CheckboxLabel>{head?.label}</CheckboxLabel>}
+            />
+          ))}
+        </Box>
+      </Popover>
+      <ReportFilter />
+      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+        <Tabs
+          value={tabValue}
+          onChange={handleChange}
+          aria-label="basic tabs example"
+        >
+          <Tab
+            label={
+              <Box display={'flex'} alignItems={'center'}>
+                <StyledCheckbox isActive={true} checked={tabValue === 0} />
+                <Typography textTransform={'capitalize'} fontSize={'medium'}>
+                  {' '}
+                  {translate('Summary_Reports')}
+                </Typography>
+              </Box>
+            }
+          />
+          <Tab
+            label={
+              <Box display={'flex'} alignItems={'center'}>
+                <StyledCheckbox isActive={true} checked={tabValue === 1} />
+                <Typography textTransform={'capitalize'} fontSize={'medium'}>
+                  {' '}
+                  {translate('Main_Reports')}
+                </Typography>
+              </Box>
+            }
+          />
+          <Tab
+            label={
+              <Box display={'flex'} alignItems={'center'}>
+                <StyledCheckbox isActive={true} checked={tabValue === 2} />
+                <Typography textTransform={'capitalize'} fontSize={'medium'}>
+                  {' '}
+                  {translate('Detailed_Reports')}
+                </Typography>
+              </Box>
+            }
+          />
+        </Tabs>
+      </Box>
+      {/* <FormGroup>
+        <Stack direction="row" spacing={1} alignItems="center">
+
+          <CustomSwitch checked={detailedReports} onChange={() => {
+            setDetailedReports(!detailedReports)
+          }} inputProps={{ 'aria-label': 'ant design' }} />
+
+        </Stack>
+      </FormGroup> */}
+      <div style={{ flexGrow: 1 }} />
+      <Box wi dth={'1px'} height={'20px'} bgcolor={'black'} m={'0 8px'}></Box>
+      {
+        <FormGroup>
+          <Stack
+            direction={
+              localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+            }
+            spacing={1}
+            alignItems="center"
+          >
+            <Typography
+              sx={{
+                marginRight:
+                  localStorage.getItem('language') === 'he' ? '8px' : '0'
+              }}
+              fontSize={'small'}
+            >
+              {' '}
+              {}
+            </Typography>
+
+            <CustomSwitch
+              checked={
+                tabValue === 0
+                  ? allEvents1
+                  : tabValue === 1
+                  ? allEvents2
+                  : allEvents3
+              }
+              onChange={() => {
+                // tabValue === 0 ?
+                //   setAllEvents1(!allEvents1)
+                //   :
+                //   tabValue === 1 ?
+                //     setAllEvents2(!allEvents2)
+                //     :
+                //     setAllEvents3(!allEvents3)
+              }}
+              inputProps={{ 'aria-label': 'ant design' }}
+            />
+            <Typography fontSize={'small'}>
+              {' '}
+              {translate('All_events')}
+            </Typography>
+          </Stack>
+        </FormGroup>
+      }
+
+      <Share
+        allEvents={
+          tabValue === 0 ? allEvents1 : tabValue === 1 ? allEvents2 : allEvents3
+        }
+        filterParamsData={props.filterParamsData}
+        selected={selected}
+        headCells={headCells}
+        rows={rows}
+        page={page}
+        order={order}
+        sort={orderBy}
+        rowsPerPage={rowsPerPage}
+        detailedReports={detailedReports}
+        type={tabValue === 0 ? 'summary' : tabValue === 1 ? 'detailed' : 'main'}
+        altEvent={altEvent}
+        headers={headers}
+        allowAll={allowAll}
+      />
+
+      {/* <Button variant="outlined" sx={{ ml: 2 }}
+        onClick={() => generateDoc('pdf')}
+        disabled={loading}
+      >
+        Save as PDF
+      </Button> */}
+
+      {tabValue === 0 && (
+        <Button
+          variant="outlined"
+          sx={{ ml: 2, textDecoration: 'none' }}
+          onClick={() => generateDoc()}
+          disabled={pendingTask || loading || checkPendingProcess()}
+        >
+          {pendingTask || checkPendingProcess()
+            ? 'Generating'
+            : translate('Save_as_XLS')}
+        </Button>
+      )}
+    </Toolbar>
+  );
+}
+
+EnhancedTableToolbar.propTypes = {
+  numSelected: PropTypes.number.isRequired
+};
