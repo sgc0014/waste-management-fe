@@ -8,13 +8,9 @@ import {
 import { uniq } from 'lodash';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-  EnhancedTableHead,
-  EnhancedTableToolbar,
-  TreeTable
-} from './truckReport';
-import { translate } from '../../../../helpers/common';
 import { filterReport } from '../../../../Redux/Action/filterAction';
+import { translate } from '../../../../helpers/common';
+import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '.';
 
 function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState('desc');

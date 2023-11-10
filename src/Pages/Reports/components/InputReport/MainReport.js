@@ -7,13 +7,9 @@ import {
 import { isEmpty, uniq } from 'lodash';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-  EnhancedTableHead,
-  EnhancedTableToolbar,
-  TreeTable
-} from './truckReport';
-import { translate } from '../../../../helpers/common';
 import { filterReport } from '../../../../Redux/Action/filterAction';
+import { translate } from '../../../../helpers/common';
+import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '.';
 
 function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const {
