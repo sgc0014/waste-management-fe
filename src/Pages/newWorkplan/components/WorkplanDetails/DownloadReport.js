@@ -31,6 +31,7 @@ import {
   StaticDateRangePicker
 } from '@/Components/DatePickers';
 import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
+import moment from 'moment';
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -130,7 +131,7 @@ function DownloadReport() {
       toast.error('Please enter a valid email.');
     }
   };
-  const generateDoc = async (workplan) => {
+  const generateDoc = async (workplan, dateRange) => {
     handleExportClose();
 
     if (selectedWorkplan || activeWorkplanResult) {
@@ -156,7 +157,9 @@ function DownloadReport() {
                 .map((el) => el?.vehicle_name)
                 .join(','),
             work_plan_name: workplan?.name,
-            date: currentWpReportDate
+            date: !dateRange ? currentWpReportDate : undefined,
+            from_date: dateRange?.from_date ?? undefined,
+            to_date: dateRange?.to_date ?? undefined
           },
           { responseType: 'json' }
         )
@@ -183,18 +186,6 @@ function DownloadReport() {
             email: email,
             file_format: 'xls',
             total_containers: selectedWorkplanCountainers.length,
-            cities:
-              workplan?.cities &&
-              workplan?.cities.map((el) => el?.name).join(','),
-            zones:
-              workplan?.zones &&
-              workplan?.zones.map((el) => el?.name).join(','),
-            regions:
-              workplan?.regions &&
-              workplan?.regions.map((el) => el?.name).join(','),
-            sites:
-              workplan?.sites &&
-              workplan?.sites.map((el) => el?.name).join(','),
             drivers:
               workplan?.assigned_drivers &&
               workplan?.assigned_drivers
@@ -283,7 +274,15 @@ function DownloadReport() {
                     </Typography>
                   </Button>
                 </li>
-                <InnerPopover />
+                <InnerPopover
+                  onClick={(dateRange) => {
+                    generateDoc(
+                      selectedWorkplan ?? activeWorkplanResult,
+                      dateRange
+                    );
+                    setExportType('excel');
+                  }}
+                />
               </List>
             </Collapse>
           </Box>
@@ -350,12 +349,19 @@ function DownloadReport() {
   );
 }
 
-function InnerPopover() {
+function InnerPopover({ onClick }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const [date, setDate] = useState([null, null]);
+  const { activeWorkplanResult, selectedWorkplan } = useSelector(
+    (state) => state.workplanReducer
+  );
 
   const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
+    if (selectedWorkplan || activeWorkplanResult) {
+      setAnchorEl(event.currentTarget);
+    } else {
+      toast.error('Please select one workplan.');
+    }
   };
 
   const handleClose = () => {
@@ -403,6 +409,8 @@ function InnerPopover() {
             displayStaticWrapperAs="desktop"
             value={date}
             calendars={1}
+            sx={{ minHeight: '200px' }}
+            slotProps={{ textField: { size: 'small' } }}
             renderDay={renderWeekPickerDay}
             onChange={(newValue) => {
               if (newValue[0] && !newValue[1]) {
@@ -420,6 +428,28 @@ function InnerPopover() {
             )}
           />
         </LocalizationProvider>
+        <Box padding={'3px 1px 7px 30px'}>
+          <Button
+            color="primary"
+            variant={'outlined'}
+            onClick={() => {
+              if (selectedWorkplan || activeWorkplanResult) {
+                if (date[0] && date[1]) {
+                  onClick({
+                    from_date: moment(date[0]).format('YYYY-MM-DD'),
+                    to_date: moment(date[1]).format('YYYY-MM-DD')
+                  });
+                } else {
+                  toast.error('Please select two dates.');
+                }
+              } else {
+                toast.error('Please select one workplan.');
+              }
+            }}
+          >
+            Export
+          </Button>
+        </Box>
       </Popover>
     </div>
   );
