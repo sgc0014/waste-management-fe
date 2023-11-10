@@ -54,6 +54,7 @@ import SummaryWorkplanReport from './ContainerSummaryWorkplanReport';
 import Share from '../Share';
 import { setAllFilter } from '@/Redux/Action/filterAction';
 import JsFileDownloader from 'js-file-downloader';
+import ReportFilter from './ReportFilter';
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -686,6 +687,7 @@ export function EnhancedTableToolbar(props) {
           ))}
         </Box>
       </Popover>
+      <ReportFilter />
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs
           value={tabValue}

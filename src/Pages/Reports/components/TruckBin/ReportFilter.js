@@ -46,7 +46,13 @@ function ReportFilter() {
     binSizeOptions,
     liftStatusOptions,
     liftTypeOptions,
-    capacityOptions
+    capacityOptions,
+    selectBinPositionOptions,
+    selectBinColorOptions,
+    selectBinSizeOptions,
+    selectLiftStatusOptions,
+    selectLiftTypeOptions,
+    selectedCapacityOptions
   } = useSelector((state) => state.filterReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
@@ -100,12 +106,58 @@ function ReportFilter() {
   }, [storeSelectedVechile]);
 
   React.useEffect(() => {
-    setSelectedType(selectContainerTypeOptions);
+    setSelectedType(selectContainerTypeOptions ?? []);
   }, [selectContainerTypeOptions]);
 
   React.useEffect(() => {
-    setSelectedDriver(selectedDriverClass);
+    setSelectedDriver(selectedDriverClass ?? []);
   }, [selectedDriverClass]);
+
+  React.useEffect(() => {
+    setSelectedPosition(
+      binPositionOptions.filter((el) =>
+        selectBinPositionOptions.includes(el?.name)
+      ) ?? []
+    );
+  }, [selectBinPositionOptions]);
+  React.useEffect(() => {
+    setSelectedCapacity(
+      capacityOptions.filter((el) =>
+        selectedCapacityOptions.includes(el?.name)
+      ) ?? []
+    );
+  }, [selectedCapacityOptions]);
+
+  React.useEffect(() => {
+    setSelectedColor(
+      binColorOptions.filter((el) =>
+        selectBinColorOptions.includes(el?.name)
+      ) ?? []
+    );
+  }, [selectBinColorOptions]);
+
+  React.useEffect(() => {
+    setSelectedSize(
+      binSizeOptions.filter((el) => selectBinSizeOptions.includes(el?.name)) ??
+        []
+    );
+  }, [selectBinSizeOptions]);
+
+  React.useEffect(() => {
+    setSelectedStatus(
+      liftStatusOptions.filter((el) =>
+        selectLiftStatusOptions.includes(el?.name)
+      ) ?? []
+    );
+  }, [selectLiftStatusOptions]);
+
+  React.useEffect(() => {
+    setSelectedLiftType(
+      liftTypeOptions.filter((el) =>
+        selectLiftTypeOptions.includes(el?.name)
+      ) ?? []
+    );
+  }, [selectLiftTypeOptions]);
 
   const handleChange = (value, name) => {
     console.log('cardEvent', value);
@@ -447,11 +499,11 @@ function ReportFilter() {
             <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
               <FormLabel>{translate('Lift Type')}</FormLabel>
               <Autocomplete
-                multiple
+                single
                 displayEmpty
                 name="selectLiftType"
-                value={selectedLiftType}
-                onChange={(e, value) => handleChange(value, 'selectLiftType')}
+                value={selectedLiftType[0]}
+                onChange={(e, value) => handleChange([value], 'selectLiftType')}
                 renderInput={(params) => (
                   <TextField
                     {...params}
