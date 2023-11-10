@@ -4,58 +4,26 @@ import PropTypes from 'prop-types';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 // import Container from '@mui/material/Container';
-import ArchiveIcon from '@mui/icons-material/Archive';
-import EditIcon from '@mui/icons-material/Edit';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import FileCopyIcon from '@mui/icons-material/FileCopy';
-import FilterListIcon from '@mui/icons-material/FilterList';
-import ImageIcon from '@mui/icons-material/Image';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
-import Divider from '@mui/material/Divider';
 import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
 import Paper from '@mui/material/Paper';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
-import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
-import Toolbar from '@mui/material/Toolbar';
-import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 import {
-  FormControlLabel,
-  FormGroup,
-  IconButton,
-  Popover,
-  Tab,
-  Tabs,
   Typography
 } from '@mui/material';
-import { Stack } from '@mui/system';
-import _, { orderBy, uniq } from 'lodash';
-import LayoutContainer from '../../../Containers/DashboardLayout';
+import _ from 'lodash';
+import LayoutContainer from '../../../../Containers/DashboardLayout';
 
-import axios1, { API } from '../../../axiosConfig1';
-import CustomSwitch from './CustomSwitch';
-import Share from './Share';
-import { CheckBox, ContentCopy, FilterAlt } from '@mui/icons-material';
-import { ToastContainer, toast } from 'react-toastify';
 
-import { CopyToClipboard } from 'react-copy-to-clipboard';
-import moment from 'moment';
-import { translate } from './../../../helpers/common';
 import DetailedReport from './DetailedReport';
-import SummaryReport from './SummaryReport';
 import MainReport from './MainReport';
+import SummaryReport from './SummaryReport';
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;

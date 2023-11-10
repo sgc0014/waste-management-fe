@@ -43,17 +43,17 @@ import {
 } from '@mui/material';
 import { Stack } from '@mui/system';
 import _, { orderBy, uniq } from 'lodash';
-import LayoutContainer from '../../../Containers/DashboardLayout';
+import LayoutContainer from '../../../../Containers/DashboardLayout';
 
-import axios1, { API } from '../../../axiosConfig1';
-import CustomSwitch from './CustomSwitch';
-import Share from './Share';
+import axios1, { API } from '../../../../axiosConfig1';
+import CustomSwitch from '../CustomSwitch';
+import Share from '../Share';
 import { CheckBox, ContentCopy, FilterAlt } from '@mui/icons-material';
 import { ToastContainer, toast } from 'react-toastify';
 
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import moment from 'moment';
-import { translate } from './../../../helpers/common';
+import { translate } from '../../../../helpers/common';
 import DetailedReport from './DetailedReport';
 import SummaryReport from './SummaryReport';
 import MainReport from './MainReport';
