@@ -47,7 +47,11 @@ function ReportFilter() {
     liftStatusOptions,
     liftTypeOptions,
     capacityOptions,
-    serialsList
+    serialsList,
+    selectBinColorOptions,
+    selectLiftStatusOptions,
+    selectLiftTypeOptions,
+    selectSerial
   } = useSelector((state) => state.filterReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
@@ -84,6 +88,9 @@ function ReportFilter() {
   React.useEffect(() => {
     setSelectedCity(storeSelectedCity ?? []);
   }, [storeSelectedCity]);
+  React.useEffect(() => {
+    setSelectedSerial(selectSerial ?? []);
+  }, [selectSerial]);
 
   React.useEffect(() => {
     setSelectedZone(storeSelectedZone ?? []);
@@ -105,6 +112,28 @@ function ReportFilter() {
     setSelectedType(selectContainerTypeOptions);
   }, [selectContainerTypeOptions]);
 
+  React.useEffect(() => {
+    setSelectedColor(
+      binColorOptions.filter((el) =>
+        selectBinColorOptions.includes(el?.name)
+      ) ?? []
+    );
+  }, [selectBinColorOptions]);
+  React.useEffect(() => {
+    setSelectedStatus(
+      liftStatusOptions.filter((el) =>
+        selectLiftStatusOptions.includes(el?.name)
+      ) ?? []
+    );
+  }, [selectLiftStatusOptions]);
+
+  React.useEffect(() => {
+    setSelectedLiftType(
+      liftTypeOptions.filter((el) =>
+        selectLiftTypeOptions.includes(el?.name)
+      ) ?? []
+    );
+  }, [selectLiftTypeOptions]);
   React.useEffect(() => {
     setSelectedDriver(selectedDriverClass);
   }, [selectedDriverClass]);
