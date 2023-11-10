@@ -46,7 +46,8 @@ function ReportFilter() {
     binSizeOptions,
     liftStatusOptions,
     liftTypeOptions,
-    capacityOptions
+    capacityOptions,
+    serialsList
   } = useSelector((state) => state.filterReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
@@ -67,6 +68,7 @@ function ReportFilter() {
   const [selectedStatus, setSelectedStatus] = React.useState([]);
   const [selectedSize, setSelectedSize] = React.useState([]);
   const [selectedLiftType, setSelectedLiftType] = React.useState([]);
+  const [selectedSerial, setSelectedSerial] = React.useState([]);
 
   const handleClickFilter = (event) => {
     setAnchorEl1(event.currentTarget);
@@ -151,6 +153,9 @@ function ReportFilter() {
     if (name === 'selectLiftType') {
       setSelectedLiftType(value);
     }
+    if (name === 'selectSerial') {
+      setSelectedSerial(value);
+    }
   };
 
   const handleSave = () => {
@@ -158,6 +163,7 @@ function ReportFilter() {
     dispatch(
       setAllFilter({
         selectedCity,
+        selectSerial: selectedSerial,
         selectedZone,
         selectedSite,
         selectedVechile,
@@ -205,6 +211,7 @@ function ReportFilter() {
     setSelectedSize([]);
     setSelectedStatus([]);
     setSelectedPosition([]);
+    setSelectedSerial([]);
   };
 
   return (
@@ -280,13 +287,13 @@ function ReportFilter() {
               />
             </FormControl>
             <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-              <FormLabel>{translate('Position')}</FormLabel>
+              <FormLabel>{translate('Serial')}</FormLabel>
               <Autocomplete
                 multiple
                 displayEmpty
-                name="selectPosition"
-                value={selectedPosition}
-                onChange={(e, value) => handleChange(value, 'selectPosition')}
+                name="selectSerial"
+                value={serialsList}
+                onChange={(e, value) => handleChange(value, 'selectSerial')}
                 renderInput={(params) => (
                   <TextField
                     {...params}
@@ -301,74 +308,8 @@ function ReportFilter() {
                     }}
                   />
                 )}
-                getOptionLabel={(option) => option.value}
-                options={binPositionOptions}
-                renderValue={(selected) => {
-                  if (selected.length === 0) {
-                    return <em>{translate('Placeholder')}</em>;
-                  }
-
-                  return selected.join(', ');
-                }}
-              />
-            </FormControl>
-            <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-              <FormLabel>{translate('Size')}</FormLabel>
-              <Autocomplete
-                multiple
-                displayEmpty
-                name="selectSize"
-                value={selectedSize}
-                onChange={(e, value) => handleChange(value, 'selectSize')}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    placeholder="Search"
-                    variant="outlined"
-                    sx={{
-                      '& .MuiOutlinedInput-root': {
-                        '& fieldset': {
-                          borderColor: 'transparent'
-                        }
-                      }
-                    }}
-                  />
-                )}
-                getOptionLabel={(option) => option.value}
-                options={binSizeOptions}
-                renderValue={(selected) => {
-                  if (selected.length === 0) {
-                    return <em>{translate('Placeholder')}</em>;
-                  }
-
-                  return selected.join(', ');
-                }}
-              />
-            </FormControl>
-            <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-              <FormLabel>{translate('Capacity')}</FormLabel>
-              <Autocomplete
-                multiple
-                displayEmpty
-                name="selectCapacity"
-                value={selectedCapacity}
-                onChange={(e, value) => handleChange(value, 'selectCapacity')}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
-                    placeholder="Search"
-                    variant="outlined"
-                    sx={{
-                      '& .MuiOutlinedInput-root': {
-                        '& fieldset': {
-                          borderColor: 'transparent'
-                        }
-                      }
-                    }}
-                  />
-                )}
-                getOptionLabel={(option) => option.value}
-                options={capacityOptions}
+                getOptionLabel={(option) => option}
+                options={vechiles}
                 renderValue={(selected) => {
                   if (selected.length === 0) {
                     return <em>{translate('Placeholder')}</em>;
