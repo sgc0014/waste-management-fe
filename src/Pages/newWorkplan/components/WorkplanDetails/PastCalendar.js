@@ -88,8 +88,6 @@ export default function App() {
     moment().endOf('months').format('YYYY-MM-DD')
   ]);
 
-  console.log('workplanEvents', workplanEvents);
-
   useEffect(() => {
     if (openDate) {
       getWpEvents();
@@ -192,7 +190,7 @@ export default function App() {
     try {
       const query = {
         date: moment(selectedWorkplanInCalendar?.start).format('YYYY-MM-DD'),
-        workplan_id: activeWorkplan?.id,
+        workplan_id: selectedWorkplanInCalendar?.workplanId,
         status: 'ENDED'
       };
       //get workplan result
@@ -207,7 +205,7 @@ export default function App() {
       //get total container count
       try {
         const { data: WpStatus } = await axios1.get(
-          `workplan/workplan_status/${activeWorkplan?.id}`
+          `workplan/workplan_status/${selectedWorkplanInCalendar?.workplanId}`
         );
         if (
           WpStatus.data &&
@@ -242,8 +240,8 @@ export default function App() {
             'YYYY-MM-DD'
           ),
           activeWorkplanResult: {
-            id: activeWorkplan?.id,
-            name: activeWorkplan?.name,
+            id: selectedWorkplanInCalendar?.workplanId,
+            name: selectedWorkplanInCalendar?.extendedProps?.workplanName,
             ...data?.result
           },
           selectedWorkplanCountainers: allContainers
