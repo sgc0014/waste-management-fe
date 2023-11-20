@@ -58,6 +58,7 @@ import axios1, { API } from '../../../../axiosConfig1';
 import axios2 from '../../../../axiosConfig';
 import PastCalendar from './PastCalendar';
 import DownloadReport from './DownloadReport';
+import { isArray } from 'lodash';
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -494,6 +495,7 @@ function WorkplanDetails() {
             </StyledTypo2>
           </StyledBox1>
         )}
+        {console.log('workplan==>', workplan)}
         {(!workplan || (workplan && workplan?.assigned_drivers)) && (
           <StyledBox1>
             <StyledTypo1>
@@ -503,8 +505,12 @@ function WorkplanDetails() {
             <StyledTypo2>
               {workplan
                 ? workplan?.assigned_drivers
-                    ?.map((el) => `${el?.first_name} ${el?.last_name}`)
-                    .join(', ')
+                  ? isArray(workplan?.assigned_drivers)
+                    ? workplan?.assigned_drivers
+                        ?.map((el) => `${el?.first_name} ${el?.last_name}`)
+                        .join(', ')
+                    : workplan?.assigned_drivers
+                  : '-'
                 : '-'}
             </StyledTypo2>
           </StyledBox1>
@@ -518,8 +524,12 @@ function WorkplanDetails() {
             <StyledTypo2>
               {workplan
                 ? workplan?.assigned_vehicles
-                    ?.map((el) => `${el?.vehicle_name} `)
-                    .join(', ')
+                  ? isArray(workplan?.assigned_vehicles)
+                    ? workplan?.assigned_vehicles
+                        ?.map((el) => `${el?.vehicle_name} `)
+                        .join(', ')
+                    : workplan?.assigned_vehicles
+                  : '-'
                 : '-'}
             </StyledTypo2>
           </StyledBox1>
