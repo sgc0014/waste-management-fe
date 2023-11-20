@@ -146,17 +146,6 @@ function DownloadReport() {
             isHebrew: localStorage.getItem('language') === 'he' ? true : false,
             email: email,
             file_format: 'xls',
-            drivers:
-              workplan?.assigned_drivers &&
-              workplan?.assigned_drivers
-                .map((el) => `${el?.first_name} ${el?.last_name}`)
-                .join(','),
-            license_plates:
-              workplan?.assigned_vehicles &&
-              workplan?.assigned_vehicles
-                .map((el) => el?.vehicle_name)
-                .join(','),
-            work_plan_name: workplan?.name,
             date: !dateRange ? currentWpReportDate : undefined,
             from_date: dateRange?.from_date ?? undefined,
             to_date: dateRange?.to_date ?? undefined
@@ -186,17 +175,6 @@ function DownloadReport() {
             email: email,
             file_format: 'xls',
             total_containers: selectedWorkplanCountainers.length,
-            drivers:
-              workplan?.assigned_drivers &&
-              workplan?.assigned_drivers
-                .map((el) => `${el?.first_name} ${el?.last_name}`)
-                .join(','),
-            license_plates:
-              workplan?.assigned_vehicles &&
-              workplan?.assigned_vehicles
-                .map((el) => el?.vehicle_name)
-                .join(','),
-            work_plan_name: workplan?.name,
             date: currentWpReportDate
           },
           { responseType: 'json' }
