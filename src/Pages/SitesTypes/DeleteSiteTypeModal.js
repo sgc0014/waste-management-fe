@@ -7,29 +7,32 @@ function DeleteSiteTypeModal(props) {
       className="delete-location"
       show={props.showDeleteModal}
       onHide={props.handleDeleteModalClose}
-      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
-
+      dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Delete_Site_Type")}</Modal.Title>
+        <Modal.Title>{translate('Delete_Site_Type')}</Modal.Title>
       </Modal.Header>
-      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
-        {translate("Are_you_sure_you_want_to_delete_this_Site_Type?")}
+      <Modal.Body
+        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      >
+        {translate('Are_you_sure_you_want_to_delete_this_Site_Types?')}
       </Modal.Body>
-      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+      <Modal.Footer
+        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      >
         <Button
           variant=""
           className="btn-null"
           onClick={props.handleDeleteModalClose}
         >
-          {translate("Cancel")}
+          {translate('Cancel')}
         </Button>
         <Button
           variant=""
           className="delete"
           onClick={props.deleteLocationType}
         >
-          {translate("Delete")}
+          {translate('Delete')}
         </Button>
       </Modal.Footer>
     </Modal>
