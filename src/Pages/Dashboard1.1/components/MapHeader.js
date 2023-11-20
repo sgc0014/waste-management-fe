@@ -179,7 +179,7 @@ export default function MapHeader() {
           !!selectedVechile.length
             ? selectedVechile.length
             : dashboardType === 'input3'
-            ? inputVechiles
+            ? inputVechiles.length
             : vechiles.length
         }
         value={
