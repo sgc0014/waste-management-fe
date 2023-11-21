@@ -1,4 +1,4 @@
-import { translate } from "@/helpers/common";
+import { translate } from '@/helpers/common';
 import {
   Box,
   Divider,
@@ -8,22 +8,23 @@ import {
   TableHead,
   TableRow,
   Typography
-} from "@mui/material";
-import React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import offlineDump from "../../../../assets/images/offlineDump.svg";
-import onlineDump from "../../../../assets/images/onlineDump.svg";
-import FilterCalendar from "./FilterCalendar";
-import FilterHeader from "./FilterHeader";
-import TruckDetail from "@/Components/TruckDetail";
-import { onFetchTruckWeighDetailtList, setAllFilter } from "@/Redux/Action/mapAction";
-
+} from '@mui/material';
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import offlineDump from '../../../../assets/images/offlineDump.svg';
+import onlineDump from '../../../../assets/images/onlineDump.svg';
+import FilterCalendar from './FilterCalendar';
+import FilterHeader from './FilterHeader';
+import TruckDetail from '@/Components/TruckDetail';
+import {
+  onFetchTruckWeighDetailtList,
+  setAllFilter
+} from '@/Redux/Action/mapAction';
 
 function VehicleRoute({ truckWeightList, setZoom }) {
   const dispatch = useDispatch();
   const [openDialog, setOpenDialog] = React.useState(false);
   const { selectedTruckWeight } = useSelector((state) => state.mapReducer);
-
 
   const isOnline = (data) => !!data?.latitude;
 
@@ -32,7 +33,7 @@ function VehicleRoute({ truckWeightList, setZoom }) {
 
     dispatch(
       setAllFilter({
-        selectedTruckWeight: data,
+        selectedTruckWeight: data
       })
     );
     dispatch(onFetchTruckWeighDetailtList());
@@ -41,36 +42,34 @@ function VehicleRoute({ truckWeightList, setZoom }) {
   const {
     selectedVechile,
     vechiles,
-    selectedDate: { dateFrom },
+    selectedDate: { dateFrom }
   } = useSelector((state) => state.mapReducer);
 
   return (
     <Box>
-      <Box p={"15px"}>
+      <Box p={'15px'}>
         <TruckDetail
           openDialog={openDialog}
           setOpenDialog={setOpenDialog}
           noBtn={true}
         />
 
-        <Typography fontSize={"13px"}>{translate("Truck Weight")}</Typography>
-        <Box display={"flex"} alignItems={"center"}></Box>
+        <Box display={'flex'} alignItems={'center'}></Box>
         <FilterHeader setZoom={setZoom} />
 
         <Box
-          p={"18px 0"}
-          display={"flex"}
-          alignItems={"center"}
-          justifyContent={"flex-start"}
+          p={'18px 0'}
+          display={'flex'}
+          alignItems={'center'}
+          justifyContent={'flex-start'}
         >
           <Box
-            p={"18px 0"}
-            display={"flex"}
-            alignItems={"center"}
-            justifyContent={"flex-start"}
+            p={'18px 0'}
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'flex-start'}
           >
             <FilterCalendar setZoom={setZoom} />
-
           </Box>
           {/* <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} checked={checked2}
@@ -89,29 +88,29 @@ function VehicleRoute({ truckWeightList, setZoom }) {
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell sortDirection={"asc"}>
-                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                  {translate("Truck Weight ID")}
+              <TableCell sortDirection={'asc'}>
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }}>
+                  {translate('Truck Weight ID')}
                 </Typography>
               </TableCell>
               <TableCell align="left">
-                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                  {translate("Name")}{" "}
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }}>
+                  {translate('Name')}{' '}
                 </Typography>
               </TableCell>
               <TableCell align="left">
-                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                  {translate("Net")}
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }}>
+                  {translate('Net')}
                 </Typography>
               </TableCell>
               <TableCell align="left">
-                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                  {translate("Gross")}
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }}>
+                  {translate('Gross')}
                 </Typography>
               </TableCell>
               <TableCell align="left">
-                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                  {translate("Update time")}
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }}>
+                  {translate('Update time')}
                 </Typography>
               </TableCell>
             </TableRow>
@@ -121,22 +120,22 @@ function VehicleRoute({ truckWeightList, setZoom }) {
               truckWeightList.map((data) => (
                 <TableRow hover onClick={() => handleClickWorkplan(data)}>
                   <TableCell key={data?.SENSOR_WEIGHT_ID}>
-                    <Box display={"flex"} alignItems={"center"} gap={"10px"}>
+                    <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                       <img
                         src={isOnline(data) ? onlineDump : offlineDump}
                         alt="logo-img"
                       />
                       <Typography
-                        sx={{ opacity: false ? 1 : "0.4", fontSize: "10px" }}
+                        sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }}
                       >
-                        {data?.SENSOR_WEIGHT_ID ?? "-"}
+                        {data?.SENSOR_WEIGHT_ID ?? '-'}
                       </Typography>
                     </Box>
                   </TableCell>
-                  <TableCell>{data?.NAME ?? ""}</TableCell>
-                  <TableCell>{data?.WEIGHT_DATA_NET ?? ""}</TableCell>
-                  <TableCell>{data?.WEIGHT_DATA_GROSS ?? ""}</TableCell>
-                  <TableCell>{data?.TRUCK_UPDATE_TIME ?? "-"}</TableCell>
+                  <TableCell>{data?.NAME ?? ''}</TableCell>
+                  <TableCell>{data?.WEIGHT_DATA_NET ?? ''}</TableCell>
+                  <TableCell>{data?.WEIGHT_DATA_GROSS ?? ''}</TableCell>
+                  <TableCell>{data?.TRUCK_UPDATE_TIME ?? '-'}</TableCell>
                 </TableRow>
               ))}
           </TableBody>
