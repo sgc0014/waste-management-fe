@@ -15,7 +15,8 @@ import {
   TextField,
   InputAdornment,
   ListItemButton,
-  ListItemIcon
+  ListItemIcon,
+  Collapse
 } from '@mui/material';
 import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
@@ -90,7 +91,6 @@ function Header({
   setShowRoute,
   containerPins,
   setShowContainerPins,
-  activeMapTab,
   setActiveMapTab,
   setZoom,
   setContainersLiftsList,
@@ -98,123 +98,127 @@ function Header({
   containersMarkerList
 }) {
   const dispatch = useDispatch();
-  const { containers, searchValue, searchMode, loading } = useSelector(
+  const { containers, searchValue, searchMode, activeMapTab } = useSelector(
     (state) => state.mapReducer
   );
 
   return (
-    <Grid
-      container
-      spacing={2}
-      sx={{
-        padding: '1rem 0'
-      }}
-    >
-      <Grid item xs={12}>
-        <Box
-          display={'flex'}
-          ml={'30px'}
-          flexDirection={'column'}
-          justifyContent={'start'}
-          alignItems={'start'}
+    <Box>
+      <Box display={'flex'} gap={'85px'}>
+        <MapFilter
+          setPickDate={setPickDate}
+          pickDate={pickDate}
+          setNewVechiles={setNewVechiles}
+          setVechilesList={setVechilesList}
+          vechilesList={vechilesList}
+          singleVehicleMode={singleVehicleMode}
+          handleVehicleClick={handleVehicleClick}
+          isLoaded={isLoaded}
+          handleCitySearchClick={handleCitySearchClick}
+          containersList={containersList}
+          setContainersList={setContainersList}
+          setContainersMarkerList={setContainersMarkerList}
+          handleResetSearchMode={handleResetSearchMode}
+          newVechiles={newVechiles}
+          handleLocationClick={handleLocationClick}
+          setTruckWeightList={setTruckWeightList}
+          truckWeightList={truckWeightList}
+          pins={pins}
+          setShowPins={setShowPins}
+          route={route}
+          setShowRoute={setShowRoute}
+          containerPins={containerPins}
+          setShowContainerPins={setShowContainerPins}
+          activeMapTab={activeMapTab}
+          setActiveMapTab={setActiveMapTab}
+          setZoom={setZoom}
+          setContainersLiftsList={setContainersLiftsList}
+          containersLiftsList={containersLiftsList}
+          containersMarkerList={containersMarkerList}
+        />
+        <ContainerFilter
+          newVechiles={newVechiles}
+          setNewVechiles={setNewVechiles}
+          setVechilesList={setVechilesList}
+          vechilesList={vechilesList}
+          isLoaded={isLoaded}
+          handleCitySearchClick={handleCitySearchClick}
+          containersList={containersList}
+          setContainersList={setContainersList}
+          setContainersMarkerList={setContainersMarkerList}
+          activeMapTab={activeMapTab}
+          setActiveMapTab={setActiveMapTab}
+          containerPins={containerPins}
+          setShowContainerPins={setShowContainerPins}
+          setZoom={setZoom}
+          setContainersLiftsList={setContainersLiftsList}
+          containersLiftsList={containersLiftsList}
+        />
+        <WorkplanFilter
+          newVechiles={newVechiles}
+          setNewVechiles={setNewVechiles}
+          setVechilesList={setVechilesList}
+          vechilesList={vechilesList}
+          isLoaded={isLoaded}
+          containersList={containersList}
+          setContainersList={setContainersList}
+          setContainersMarkerList={setContainersMarkerList}
+          activeMapTab={activeMapTab}
+          setActiveMapTab={setActiveMapTab}
+          setZoom={setZoom}
+        />
+        <TruckWeight
+          setTruckWeightList={setTruckWeightList}
+          truckWeightList={truckWeightList}
+          isLoaded={isLoaded}
+          activeMapTab={activeMapTab}
+          setActiveMapTab={setActiveMapTab}
+          setZoom={setZoom}
+        />
+      </Box>
+      <Collapse in={activeMapTab}>
+        <Grid
+          container
+          spacing={2}
+          sx={{
+            padding: '1rem 0'
+          }}
         >
-          <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
-            {translate('What')}
-          </Typography>
-          <Box display={'flex'} gap={'85px'}>
-            <MapFilter
-              setPickDate={setPickDate}
-              pickDate={pickDate}
-              setNewVechiles={setNewVechiles}
-              setVechilesList={setVechilesList}
-              vechilesList={vechilesList}
-              singleVehicleMode={singleVehicleMode}
-              handleVehicleClick={handleVehicleClick}
-              isLoaded={isLoaded}
-              handleCitySearchClick={handleCitySearchClick}
-              containersList={containersList}
-              setContainersList={setContainersList}
-              setContainersMarkerList={setContainersMarkerList}
-              handleResetSearchMode={handleResetSearchMode}
-              newVechiles={newVechiles}
-              handleLocationClick={handleLocationClick}
-              setTruckWeightList={setTruckWeightList}
-              truckWeightList={truckWeightList}
-              pins={pins}
-              setShowPins={setShowPins}
-              route={route}
-              setShowRoute={setShowRoute}
-              containerPins={containerPins}
-              setShowContainerPins={setShowContainerPins}
-              activeMapTab={activeMapTab}
-              setActiveMapTab={setActiveMapTab}
-              setZoom={setZoom}
-              setContainersLiftsList={setContainersLiftsList}
-              containersLiftsList={containersLiftsList}
-              containersMarkerList={containersMarkerList}
-            />
-            <ContainerFilter
-              newVechiles={newVechiles}
-              setNewVechiles={setNewVechiles}
-              setVechilesList={setVechilesList}
-              vechilesList={vechilesList}
-              isLoaded={isLoaded}
-              handleCitySearchClick={handleCitySearchClick}
-              containersList={containersList}
-              setContainersList={setContainersList}
-              setContainersMarkerList={setContainersMarkerList}
-              activeMapTab={activeMapTab}
-              setActiveMapTab={setActiveMapTab}
-              containerPins={containerPins}
-              setShowContainerPins={setShowContainerPins}
-              setZoom={setZoom}
-              setContainersLiftsList={setContainersLiftsList}
-              containersLiftsList={containersLiftsList}
-            />
-            <WorkplanFilter
-              newVechiles={newVechiles}
-              setNewVechiles={setNewVechiles}
-              setVechilesList={setVechilesList}
-              vechilesList={vechilesList}
-              isLoaded={isLoaded}
-              containersList={containersList}
-              setContainersList={setContainersList}
-              setContainersMarkerList={setContainersMarkerList}
-              activeMapTab={activeMapTab}
-              setActiveMapTab={setActiveMapTab}
-              setZoom={setZoom}
-            />
-            <TruckWeight
-              setTruckWeightList={setTruckWeightList}
-              truckWeightList={truckWeightList}
-              isLoaded={isLoaded}
-              activeMapTab={activeMapTab}
-              setActiveMapTab={setActiveMapTab}
-              setZoom={setZoom}
-            />
-          </Box>
-        </Box>
-      </Grid>
-      <Grid item xs={2}>
-        <Box ml={'31px'}>
-          <WhatPopover
-            title={'Vehicles'}
-            subtitle={
-              !!vechilesList.length
-                ? vechilesList.map((el) => el?.PLATE_ID).length
-                : []
-            }
-            value={
-              !!vechilesList.length
-                ? vechilesList.map((el) => el?.PLATE_ID)
-                : []
-            }
-            handleVehicleClick={handleVehicleClick}
-            singleVehicleMode={singleVehicleMode}
-          />
-        </Box>
-      </Grid>
-    </Grid>
+          <Grid item xs={12}>
+            <Box
+              display={'flex'}
+              ml={'30px'}
+              flexDirection={'column'}
+              justifyContent={'start'}
+              alignItems={'start'}
+            >
+              <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                {translate('What')}
+              </Typography>
+            </Box>
+          </Grid>
+          <Grid item xs={2}>
+            <Box ml={'31px'}>
+              <WhatPopover
+                title={'Vehicles'}
+                subtitle={
+                  !!vechilesList.length
+                    ? vechilesList.map((el) => el?.PLATE_ID).length
+                    : []
+                }
+                value={
+                  !!vechilesList.length
+                    ? vechilesList.map((el) => el?.PLATE_ID)
+                    : []
+                }
+                handleVehicleClick={handleVehicleClick}
+                singleVehicleMode={singleVehicleMode}
+              />
+            </Box>
+          </Grid>
+        </Grid>
+      </Collapse>
+    </Box>
   );
 }
 export const WhatPopover = ({

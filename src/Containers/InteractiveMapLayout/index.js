@@ -78,10 +78,10 @@ const LayoutContainer = ({ children }) => {
   );
 
   const onSetTab = (value) => {
-    setActiveTab(value);
+    setActiveTab((prev) => (prev === value ? null : value));
     dispatch(
       setAllFilter({
-        activeMapTab: value
+        activeMapTab: activeTab === value ? null : value
       })
     );
   };
