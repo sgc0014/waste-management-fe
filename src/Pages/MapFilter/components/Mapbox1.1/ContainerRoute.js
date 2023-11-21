@@ -106,9 +106,7 @@ function VehicleRoute({
   return (
     <Box>
       <Box p={"15px"}>
-        <Typography fontSize={"13px"}>
-          {translate("Container Route")}
-        </Typography>
+        
         <Box display={"flex"} alignItems={"center"}></Box>
         <FilterHeader setZoom={setZoom} />
 
