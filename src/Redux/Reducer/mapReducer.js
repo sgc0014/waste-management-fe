@@ -319,7 +319,8 @@ const initialState = {
   searchPolygon: null,
   selectedTruckWeight: null,
   selectedTruckWeightDetail: null,
-  activeMapTab: null
+  activeMapTab: null,
+  lastOpenActiveMapTab: 'mapFilter'
 };
 
 const mapReducer = (state = initialState, action) => {

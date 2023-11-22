@@ -79,7 +79,8 @@ const LayoutContainer = ({ children }) => {
   const onSetTab = (value) => {
     dispatch(
       setAllFilter({
-        activeMapTab: activeMapTab === value ? null : value
+        activeMapTab: activeMapTab === value ? null : value,
+        lastOpenActiveMapTab: value
       })
     );
   };
