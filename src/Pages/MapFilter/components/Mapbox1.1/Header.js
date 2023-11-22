@@ -50,7 +50,15 @@ import TruckWeightTab from './TruckWeight';
 import TruckWeightList from './TruckWeightList';
 import VehicleRoute from './VehicleRoute';
 import WorkplanList from './WorkplanList';
-import { setAllFilter } from '@/Redux/Action/mapAction';
+import {
+  onFetchTruckWeighDetailtList,
+  onFetchWorkplanStart,
+  setAllFilter
+} from '@/Redux/Action/mapAction';
+import {
+  onSelectCurrentWorkplan,
+  setWorkplanAllFilter
+} from '@/Redux/Action/workplanAction';
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -100,10 +108,24 @@ function Header({
   containersMarkerList
 }) {
   const dispatch = useDispatch();
-  const { containers, searchValue, searchMode, activeMapTab } = useSelector(
-    (state) => state.mapReducer
-  );
+  const {
+    activeMapTab,
+    lastOpenActiveMapTab,
+    workplan: { workplanlist: workplanList, total },
+    workplanSearchType,
+    workplanSearchValue,
+    selectedTruckWeight
+  } = useSelector((state) => state.mapReducer);
 
+  const { selectedWorkplan, ruleList } = useSelector(
+    (state) => state.workplanReducer
+  );
+  const workplanType = [
+    { value: 'ACTIVE', label: translate('Active'), color: '#41C76D' }, //workplan executed
+    { value: 'IN_PROGRESS', label: translate('In Progress'), color: '#3292EB' }, //workplan currently in_progress
+    { value: 'DEACTIVATED', label: translate('Deactivated'), color: '#EF0C1A' }, //workplan ended
+    { value: 'ENDED', label: translate('Ended'), color: '#7239EA' } //workplan not scheduled for today or not executed
+  ];
   return (
     <Box>
       <Box display={'flex'} gap={'85px'}>
@@ -178,48 +200,250 @@ function Header({
           setZoom={setZoom}
         />
       </Box>
-      <Collapse in={activeMapTab}>
-        <Grid
-          container
-          spacing={2}
-          sx={{
-            padding: '1rem 0'
-          }}
-        >
-          <Grid item xs={12}>
-            <Box
-              display={'flex'}
-              ml={'30px'}
-              flexDirection={'column'}
-              justifyContent={'start'}
-              alignItems={'start'}
-            >
-              <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
-                {translate('What')}
-              </Typography>
-            </Box>
-          </Grid>
-          <Grid item xs={2}>
-            <Box ml={'31px'}>
-              <WhatPopover
-                title={'Vehicles'}
-                subtitle={
-                  !!vechilesList.length
-                    ? vechilesList.map((el) => el?.PLATE_ID).length
-                    : []
-                }
-                value={
-                  !!vechilesList.length
-                    ? vechilesList.map((el) => el?.PLATE_ID)
-                    : []
-                }
-                handleVehicleClick={handleVehicleClick}
-                singleVehicleMode={singleVehicleMode}
-              />
-            </Box>
-          </Grid>
+      <Grid
+        container
+        spacing={2}
+        sx={{
+          padding: '1rem 0'
+        }}
+      >
+        <Grid item xs={12}>
+          <Box
+            display={'flex'}
+            ml={'30px'}
+            flexDirection={'column'}
+            justifyContent={'start'}
+            alignItems={'start'}
+          >
+            <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+              {lastOpenActiveMapTab === 'mapFilter'
+                ? 'Map Filter'
+                : lastOpenActiveMapTab === 'container'
+                ? 'Containers'
+                : lastOpenActiveMapTab === 'workplan'
+                ? 'Workplan'
+                : lastOpenActiveMapTab === 'truck'
+                ? 'Truck Weight'
+                : 'Map Filter'}
+            </Typography>
+          </Box>
         </Grid>
-      </Collapse>
+        {console.log('containersList', containersList)}
+        <Grid item xs={12}>
+          {lastOpenActiveMapTab === 'container' ? (
+            <Box>
+              <Box
+                ml={'31px'}
+                display={'flex'}
+                alignItems={'center'}
+                gap={'5px'}
+              >
+                <WhatPopover
+                  title={'Collected Containers'}
+                  subtitle={
+                    !!containersLiftsList.length
+                      ? containersLiftsList.map((el) => el?.CONTAINER_ID).length
+                      : []
+                  }
+                  value={
+                    !!containersLiftsList.length
+                      ? containersLiftsList.map((el) => el?.CONTAINER_ID)
+                      : []
+                  }
+                  onClick={(v) => {}}
+                  selected={null}
+                />
+                <WhatPopover
+                  title={'Containers Route'}
+                  subtitle={
+                    !!containersList.length
+                      ? containersList.map((el) => el?.CONTAINER_ID).length
+                      : []
+                  }
+                  value={
+                    !!containersList.length
+                      ? containersList.map((el) => el?.CONTAINER_ID)
+                      : []
+                  }
+                  onClick={(v) => {}}
+                  selected={null}
+                />
+              </Box>
+            </Box>
+          ) : lastOpenActiveMapTab === 'workplan' ? (
+            <Box>
+              <Box
+                ml={'31px'}
+                display={'flex'}
+                alignItems={'center'}
+                gap={'5px'}
+              >
+                <WhatPopover
+                  title={'Workplan List'}
+                  subtitle={
+                    !!workplanList.length
+                      ? workplanList.map((el) => el?.name).length
+                      : []
+                  }
+                  value={
+                    !!workplanList.length
+                      ? workplanList.map((el) => el?.name)
+                      : []
+                  }
+                  handleSearch={(search) => {
+                    dispatch(setAllFilter({ workplanSearchValue: search }));
+
+                    dispatch(onFetchWorkplanStart(undefined, 1, 10));
+                  }}
+                  onClick={(v) => {
+                    const selected =
+                      workplanList && workplanList.find((d) => d?.name === v);
+                    if (selected && selectedWorkplan?.id === selected?.id) {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          selectedWorkplan: null,
+                          selectedWorkplanCountainers: []
+                        })
+                      );
+                    } else {
+                      if (selected) {
+                        dispatch(onSelectCurrentWorkplan(selected, false));
+                      }
+                    }
+                  }}
+                  selected={selectedWorkplan?.name ?? null}
+                />
+                <WhatPopover
+                  title={'Workplan Status'}
+                  subtitle={
+                    !!workplanType.length
+                      ? workplanType.map((el) => el?.value).length
+                      : []
+                  }
+                  value={
+                    !!workplanType.length
+                      ? workplanType.map((el) => el?.value)
+                      : []
+                  }
+                  onClick={(v) => {
+                    dispatch(onFetchWorkplanStart(undefined, 1, 10, v));
+                    dispatch(
+                      setAllFilter({
+                        workplanSearchType:
+                          v && v !== workplanSearchType ? v : 'All'
+                      })
+                    );
+                  }}
+                  selected={workplanSearchType}
+                />
+              </Box>
+            </Box>
+          ) : lastOpenActiveMapTab === 'truck' ? (
+            <Box>
+              <Box
+                ml={'31px'}
+                display={'flex'}
+                alignItems={'center'}
+                gap={'5px'}
+              >
+                <WhatPopover
+                  title={'Truck Weight List'}
+                  subtitle={
+                    !!truckWeightList.length
+                      ? truckWeightList.map((el) => el?.SENSOR_WEIGHT_ID).length
+                      : []
+                  }
+                  value={
+                    !!truckWeightList.length
+                      ? truckWeightList.map((el) => el?.SENSOR_WEIGHT_ID)
+                      : []
+                  }
+                  onClick={(v) => {
+                    const selected =
+                      truckWeightList &&
+                      truckWeightList?.find((el) => el?.SENSOR_WEIGHT_ID);
+                    if (
+                      selected &&
+                      selectedTruckWeight?.SENSOR_WEIGHT_ID !== v
+                    ) {
+                      dispatch(
+                        setAllFilter({
+                          selectedTruckWeight: selected
+                        })
+                      );
+                      dispatch(onFetchTruckWeighDetailtList());
+                    } else {
+                      dispatch(
+                        setAllFilter({
+                          selectedTruckWeight: null
+                        })
+                      );
+                    }
+                  }}
+                  selected={selectedTruckWeight?.SENSOR_WEIGHT_ID}
+                />
+              </Box>
+            </Box>
+          ) : (
+            <Box>
+              <Box
+                ml={'31px'}
+                display={'flex'}
+                alignItems={'center'}
+                gap={'5px'}
+              >
+                <WhatPopover
+                  title={'Vehicle List'}
+                  subtitle={
+                    !!newVechiles.length
+                      ? newVechiles.map((el) => el?.name).length
+                      : []
+                  }
+                  value={
+                    !!newVechiles.length
+                      ? newVechiles.map((el) => el?.name)
+                      : []
+                  }
+                  onClick={(v) => {}}
+                  selected={null}
+                />
+                <WhatPopover
+                  title={'Vehicle Lift'}
+                  subtitle={
+                    !!vechilesList.length
+                      ? vechilesList.map((el) => el?.PLATE_ID).length
+                      : []
+                  }
+                  value={
+                    !!vechilesList.length
+                      ? vechilesList.map((el) => el?.PLATE_ID)
+                      : []
+                  }
+                  onClick={(v) => {
+                    handleVehicleClick(singleVehicleMode === v ? null : v);
+                  }}
+                  selected={singleVehicleMode}
+                />
+                <WhatPopover
+                  title={'Container lift'}
+                  subtitle={
+                    !!containersLiftsList.length
+                      ? containersLiftsList.map((el) => el?.CONTAINER_ID).length
+                      : []
+                  }
+                  value={
+                    !!containersLiftsList.length
+                      ? containersLiftsList.map((el) => el?.CONTAINER_ID)
+                      : []
+                  }
+                  onClick={(v) => {}}
+                  selected={null}
+                />
+              </Box>
+            </Box>
+          )}
+        </Grid>
+      </Grid>
     </Box>
   );
 }
@@ -228,8 +452,9 @@ export const WhatPopover = ({
   value,
   subtitle,
   showSubtitle = false,
-  handleVehicleClick,
-  singleVehicleMode
+  onClick,
+  selected,
+  handleSearch
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [searchValue, setSearchValue] = useState('');
@@ -245,7 +470,7 @@ export const WhatPopover = ({
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
   const selectVehicle = (value) => {
-    handleVehicleClick(singleVehicleMode === value ? null : value);
+    onClick(value);
   };
   return (
     <Box display="flex" alignItems={'center'} gap={'2px'} flexDirection={'row'}>
@@ -307,7 +532,12 @@ export const WhatPopover = ({
           <TextField
             value={searchValue}
             autoComplete="off"
-            onChange={(e) => setSearchValue(e.target.value)}
+            onChange={(e) => {
+              setSearchValue(e.target.value);
+              if (handleSearch) {
+                handleSearch(e.target.value);
+              }
+            }}
             variant="outlined"
             placeholder={translate('Search')}
             InputProps={{
@@ -318,7 +548,8 @@ export const WhatPopover = ({
               ),
               style: {
                 height: '35px',
-                borderRadius: '7px'
+                borderRadius: '7px',
+                marginTop: '10px'
               },
               autoComplete: 'off'
             }}
@@ -343,14 +574,14 @@ export const WhatPopover = ({
                         padding: '2px 0',
                         cursor: 'pointer',
                         color: (theme) =>
-                          singleVehicleMode === d
+                          selected === d
                             ? theme.palette.success.main
                             : theme.palette.text.primary
                       }}
                     >
                       {d}
                     </ListItemText>
-                    {singleVehicleMode === d && (
+                    {selected === d && (
                       <ListItemIcon>
                         <Check color={'success'} />
                       </ListItemIcon>
