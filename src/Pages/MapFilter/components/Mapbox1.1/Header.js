@@ -16,7 +16,8 @@ import {
   InputAdornment,
   ListItemButton,
   ListItemIcon,
-  Collapse
+  Collapse,
+  ClickAwayListener
 } from '@mui/material';
 import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
@@ -49,6 +50,7 @@ import TruckWeightTab from './TruckWeight';
 import TruckWeightList from './TruckWeightList';
 import VehicleRoute from './VehicleRoute';
 import WorkplanList from './WorkplanList';
+import { setAllFilter } from '@/Redux/Action/mapAction';
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -450,12 +452,22 @@ export const MapFilter = ({
   };
 
   const handleCloseFilter = (event) => {
-    console.log('event', event);
-    if (event && event?.target?.localName === 'body') {
+    if (
+      event &&
+      (event?.target?.localName === 'body' ||
+        event.target.id === 'mapTab' ||
+        event?.target?.parentNode?.id === 'mapTab' ||
+        event?.target?.parentNode?.parentNode?.id === 'mapTab')
+    ) {
       return;
     }
     setOpen(null);
     setValue(0);
+    dispatch(
+      setAllFilter({
+        activeMapTab: null
+      })
+    );
   };
 
   const [value, setValue] = useState(0);
@@ -628,41 +640,42 @@ export const MapFilter = ({
   };
 
   return (
-    <Drawer
-      anchor={'right'}
-      open={activeMapTab === 'mapFilter'}
-      onClose={() => handleCloseFilter()}
-      onOpen={() => handleClick()}
-      ModalProps={{
-        slots: { backdrop: 'div' },
-        slotProps: {
-          root: {
-            //override the fixed position + the size of backdrop
-            style: {
-              position: 'absolute',
-              top: 'unset',
-              bottom: 'unset',
-              left: 'unset',
-              right: 'unset'
+    <ClickAwayListener onClickAway={handleCloseFilter}>
+      <Drawer
+        anchor={'right'}
+        open={activeMapTab === 'mapFilter'}
+        onClose={() => handleCloseFilter()}
+        onOpen={() => handleClick()}
+        ModalProps={{
+          slots: { backdrop: 'div' },
+          slotProps: {
+            root: {
+              //override the fixed position + the size of backdrop
+              style: {
+                position: 'absolute',
+                top: 'unset',
+                bottom: 'unset',
+                left: 'unset',
+                right: 'unset'
+              }
             }
           }
-        }
-      }}
-    >
-      <Box width={'465px'} p={2}>
-        <Box
-          display={'flex'}
-          alignItems={'center'}
-          justifyContent={'space-between'}
-        >
-          <Typography>{translate('Filter Map')}</Typography>
-          <IconButton onClick={handleCloseFilter}>
-            <Close fontSize="small" sx={{ fill: '#000' }} />
-          </IconButton>
-        </Box>
+        }}
+      >
+        <Box width={'465px'} p={2}>
+          <Box
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'space-between'}
+          >
+            <Typography>{translate('Filter Map')}</Typography>
+            <IconButton onClick={handleCloseFilter}>
+              <Close fontSize="small" sx={{ fill: '#000' }} />
+            </IconButton>
+          </Box>
 
-        {/* Map Search Section Start */}
-        {/* <Box>
+          {/* Map Search Section Start */}
+          {/* <Box>
               <Box display={"flex"} alignItems={"center"}>
                 <TextField
                   id="input-with-icon-textfield"
@@ -754,72 +767,73 @@ export const MapFilter = ({
                 </>
               )}
             </Box>  */}
-        {/* Map Search Section End */}
+          {/* Map Search Section End */}
 
-        <Divider />
-        {mapSearch.length === 0 && (
-          <Box>
-            <Tabs
-              indicatorColor="white"
-              value={value}
-              onChange={handleChangeTab}
-              aria-label="basic tabs example"
-            >
-              <StyledTab
-                label={
-                  <Typography textTransform={'capitalize'} fontSize={'13px'}>
-                    {translate('Map Elements')}
-                  </Typography>
-                }
-              />
-              <StyledTab
-                label={
-                  <Typography textTransform={'capitalize'} fontSize={'13px'}>
-                    {translate('Vehicle Route')}
-                  </Typography>
-                }
-              />
-            </Tabs>
-            <Divider />
+          <Divider />
+          {mapSearch.length === 0 && (
+            <Box>
+              <Tabs
+                indicatorColor="white"
+                value={value}
+                onChange={handleChangeTab}
+                aria-label="basic tabs example"
+              >
+                <StyledTab
+                  label={
+                    <Typography textTransform={'capitalize'} fontSize={'13px'}>
+                      {translate('Map Elements')}
+                    </Typography>
+                  }
+                />
+                <StyledTab
+                  label={
+                    <Typography textTransform={'capitalize'} fontSize={'13px'}>
+                      {translate('Vehicle Route')}
+                    </Typography>
+                  }
+                />
+              </Tabs>
+              <Divider />
 
-            <TabPanel value={value} index={0}>
-              <VehicleList
-                newVechiles={newVechiles}
-                setNewVechiles={setNewVechiles}
-                setVechilesList={setVechilesList}
-                vechilesList={vechilesList}
-                containersList={containersList}
-                setContainersList={setContainersList}
-                setContainersMarkerList={setContainersMarkerList}
-                setContainersLiftsList={setContainersLiftsList}
-                containersLiftsList={containersLiftsList}
-                setZoom={setZoom}
-                containersMarkerList={containersMarkerList}
-              />
-            </TabPanel>
-            <TabPanel value={value} index={1}>
-              <VehicleRoute
-                vechilesList={vechilesList}
-                singleVehicleMode={singleVehicleMode}
-                handleVehicleClick={handleVehicleClick}
-                pins={pins}
-                setShowPins={setShowPins}
-                route={route}
-                setShowRoute={setShowRoute}
-                setZoom={setZoom}
-              />
-            </TabPanel>
+              <TabPanel value={value} index={0}>
+                <VehicleList
+                  newVechiles={newVechiles}
+                  setNewVechiles={setNewVechiles}
+                  setVechilesList={setVechilesList}
+                  vechilesList={vechilesList}
+                  containersList={containersList}
+                  setContainersList={setContainersList}
+                  setContainersMarkerList={setContainersMarkerList}
+                  setContainersLiftsList={setContainersLiftsList}
+                  containersLiftsList={containersLiftsList}
+                  setZoom={setZoom}
+                  containersMarkerList={containersMarkerList}
+                />
+              </TabPanel>
+              <TabPanel value={value} index={1}>
+                <VehicleRoute
+                  vechilesList={vechilesList}
+                  singleVehicleMode={singleVehicleMode}
+                  handleVehicleClick={handleVehicleClick}
+                  pins={pins}
+                  setShowPins={setShowPins}
+                  route={route}
+                  setShowRoute={setShowRoute}
+                  setZoom={setZoom}
+                />
+              </TabPanel>
 
-            <TabPanel value={value} index={3}>
-              <TruckWeightTab
-                truckWeightList={truckWeightList}
-                setZoom={setZoom}
-              />
-            </TabPanel>
-          </Box>
-        )}
-      </Box>
-    </Drawer>
+              <TabPanel value={value} index={3}>
+                <TruckWeightTab
+                  truckWeightList={truckWeightList}
+                  setZoom={setZoom}
+                />
+              </TabPanel>
+            </Box>
+          )}
+        </Box>
+      </Drawer>
+    </ClickAwayListener>
   );
 };
 
@@ -985,11 +999,22 @@ export const ContainerFilter = ({
   const handleCloseFilter = (event) => {
     console.log('event', event);
 
-    if (event && event?.target?.localName === 'body') {
+    if (
+      event &&
+      (event?.target?.localName === 'body' ||
+        event.target.id === 'mapTab' ||
+        event?.target?.parentNode?.id === 'mapTab' ||
+        event?.target?.parentNode?.parentNode?.id === 'mapTab')
+    ) {
       return;
     }
 
     setOpen(null);
+    dispatch(
+      setAllFilter({
+        activeMapTab: null
+      })
+    );
   };
 
   const [value, setValue] = useState(0);
@@ -1114,98 +1139,105 @@ export const ContainerFilter = ({
   };
 
   return (
-    <Drawer
-      anchor={'right'}
-      open={open}
-      onClose={() => handleCloseFilter()}
-      onOpen={() => handleClick()}
-      ModalProps={{
-        slots: { backdrop: 'div' },
-        slotProps: {
-          root: {
-            //override the fixed position + the size of backdrop
-            style: {
-              position: 'absolute',
-              top: 'unset',
-              bottom: 'unset',
-              left: 'unset',
-              right: 'unset'
+    <ClickAwayListener onClickAway={handleCloseFilter}>
+      <Drawer
+        anchor={'right'}
+        open={activeMapTab === 'container'}
+        onClose={() => handleCloseFilter()}
+        onOpen={() => handleClick()}
+        ModalProps={{
+          slots: { backdrop: 'div' },
+          slotProps: {
+            root: {
+              //override the fixed position + the size of backdrop
+              style: {
+                position: 'absolute',
+                top: 'unset',
+                bottom: 'unset',
+                left: 'unset',
+                right: 'unset'
+              }
             }
           }
-        }
-      }}
-    >
-      <Box width={'585px'} p={2}>
-        <Box
-          display={'flex'}
-          alignItems={'center'}
-          justifyContent={'space-between'}
-        >
-          <Box display={'flex'} alignItems={'center'} gap={'10px'} p={'10px 0'}>
-            <img src={containerFilter} alt={'map'} />
+        }}
+      >
+        <Box width={'585px'} p={2}>
+          <Box
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'space-between'}
+          >
+            <Box
+              display={'flex'}
+              alignItems={'center'}
+              gap={'10px'}
+              p={'10px 0'}
+            >
+              <img src={containerFilter} alt={'map'} />
 
-            <Typography fontSize={'19px'} fontWeight={500}>
-              {translate('Containers')}
-            </Typography>
+              <Typography fontSize={'19px'} fontWeight={500}>
+                {translate('Containers')}
+              </Typography>
+            </Box>
+            <IconButton onClick={handleCloseFilter}>
+              <Close fontSize="small" sx={{ fill: '#000' }} />
+            </IconButton>
           </Box>
-          <IconButton onClick={handleCloseFilter}>
-            <Close fontSize="small" sx={{ fill: '#000' }} />
-          </IconButton>
-        </Box>
-        <Divider />
+          <Divider />
 
-        <Tabs
-          indicatorColor="white"
-          value={value}
-          onChange={handleChangeTab}
-          aria-label="basic tabs example"
-        >
-          {' '}
-          <StyledTab
-            label={
-              <Typography textTransform={'capitalize'} fontSize={'13px'}>
-                {translate('Container List')}
-              </Typography>
-            }
-          />
-          <StyledTab
-            label={
-              <Typography textTransform={'capitalize'} fontSize={'13px'}>
-                {translate('Container Route')}
-              </Typography>
-            }
-          />
-        </Tabs>
-        <Divider />
+          <Tabs
+            indicatorColor="white"
+            value={value}
+            onChange={handleChangeTab}
+            aria-label="basic tabs example"
+          >
+            {' '}
+            <StyledTab
+              label={
+                <Typography textTransform={'capitalize'} fontSize={'13px'}>
+                  {translate('Container List')}
+                </Typography>
+              }
+            />
+            <StyledTab
+              label={
+                <Typography textTransform={'capitalize'} fontSize={'13px'}>
+                  {translate('Container Route')}
+                </Typography>
+              }
+            />
+          </Tabs>
+          <Divider />
 
-        <Box>
-          <TabPanel value={value} index={0}>
-            <ContainerList
-              newVechiles={newVechiles}
-              setNewVechiles={setNewVechiles}
-              setVechilesList={setVechilesList}
-              vechilesList={vechilesList}
-              containersList={containersList}
-              setContainersList={setContainersList}
-              setContainersMarkerList={setContainersMarkerList}
-              setZoom={setZoom}
-            />
-          </TabPanel>
-          <TabPanel value={value} index={1}>
-            <ContainerRoute
-              containersList={containersList}
-              setContainersList={setContainersList}
-              setContainersMarkerList={setContainersMarkerList}
-              setShowContainerPins={setShowContainerPins}
-              setZoom={setZoom}
-              containerPins={containerPins}
-              setContainersLiftsList={setContainersLiftsList}
-              containersLiftsList={containersLiftsList}
-            />
-          </TabPanel>
+          <Box>
+            <TabPanel value={value} index={0}>
+              <ContainerList
+                newVechiles={newVechiles}
+                setNewVechiles={setNewVechiles}
+                setVechilesList={setVechilesList}
+                vechilesList={vechilesList}
+                containersList={containersList}
+                setContainersList={setContainersList}
+                setContainersMarkerList={setContainersMarkerList}
+                setZoom={setZoom}
+              />
+            </TabPanel>
+            <TabPanel value={value} index={1}>
+              <ContainerRoute
+                containersList={containersList}
+                setContainersList={setContainersList}
+                setContainersMarkerList={setContainersMarkerList}
+                setShowContainerPins={setShowContainerPins}
+                setZoom={setZoom}
+                containerPins={containerPins}
+                setContainersLiftsList={setContainersLiftsList}
+                containersLiftsList={containersLiftsList}
+              />
+            </TabPanel>
+          </Box>
         </Box>
-      </Box>
-    </Drawer>
+      </Drawer>
+    </ClickAwayListener>
   );
 };
 export const WorkplanFilter = ({
@@ -1253,10 +1285,21 @@ export const WorkplanFilter = ({
   };
 
   const handleCloseFilter = (event) => {
-    if (event && event?.target?.localName === 'body') {
+    if (
+      event &&
+      (event?.target?.localName === 'body' ||
+        event.target.id === 'mapTab' ||
+        event?.target?.parentNode?.id === 'mapTab' ||
+        event?.target?.parentNode?.parentNode?.id === 'mapTab')
+    ) {
       return;
     }
     setOpen(null);
+    dispatch(
+      setAllFilter({
+        activeMapTab: null
+      })
+    );
   };
 
   const [value, setValue] = useState(0);
@@ -1380,60 +1423,62 @@ export const WorkplanFilter = ({
   }, [value, mapSearch, fetch]);
 
   return (
-    <Drawer
-      anchor={'right'}
-      open={open}
-      onClose={() => handleCloseFilter()}
-      onOpen={() => handleClick()}
-      ModalProps={{
-        slots: { backdrop: 'div' },
-        slotProps: {
-          root: {
-            //override the fixed position + the size of backdrop
-            style: {
-              position: 'absolute',
-              top: 'unset',
-              bottom: 'unset',
-              left: 'unset',
-              right: 'unset'
+    <ClickAwayListener onClickAway={handleCloseFilter}>
+      <Drawer
+        anchor={'right'}
+        open={activeMapTab === 'workplan'}
+        onClose={() => handleCloseFilter()}
+        onOpen={() => handleClick()}
+        ModalProps={{
+          slots: { backdrop: 'div' },
+          slotProps: {
+            root: {
+              //override the fixed position + the size of backdrop
+              style: {
+                position: 'absolute',
+                top: 'unset',
+                bottom: 'unset',
+                left: 'unset',
+                right: 'unset'
+              }
             }
           }
-        }
-      }}
-    >
-      <Box width={'585px'} p={2}>
-        <Box
-          display={'flex'}
-          alignItems={'center'}
-          justifyContent={'space-between'}
-        >
-          <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-            <img src={workplanFilter} alt={'map'} />
+        }}
+      >
+        <Box width={'585px'} p={2}>
+          <Box
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'space-between'}
+          >
+            <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+              <img src={workplanFilter} alt={'map'} />
 
-            <Typography fontSize={'19px'} fontWeight={500}>
-              {translate('Workplan List')}
-            </Typography>
+              <Typography fontSize={'19px'} fontWeight={500}>
+                {translate('Workplan List')}
+              </Typography>
+            </Box>
+            <IconButton onClick={handleCloseFilter}>
+              <Close fontSize="small" sx={{ fill: '#000' }} />
+            </IconButton>
           </Box>
-          <IconButton onClick={handleCloseFilter}>
-            <Close fontSize="small" sx={{ fill: '#000' }} />
-          </IconButton>
-        </Box>
 
-        <Divider />
-        <Box>
-          <WorkplanList
-            newVechiles={newVechiles}
-            setNewVechiles={setNewVechiles}
-            setVechilesList={setVechilesList}
-            vechilesList={vechilesList}
-            containersList={containersList}
-            setContainersList={setContainersList}
-            setContainersMarkerList={setContainersMarkerList}
-            setZoom={setZoom}
-          />
+          <Divider />
+          <Box>
+            <WorkplanList
+              newVechiles={newVechiles}
+              setNewVechiles={setNewVechiles}
+              setVechilesList={setVechilesList}
+              vechilesList={vechilesList}
+              containersList={containersList}
+              setContainersList={setContainersList}
+              setContainersMarkerList={setContainersMarkerList}
+              setZoom={setZoom}
+            />
+          </Box>
         </Box>
-      </Box>
-    </Drawer>
+      </Drawer>
+    </ClickAwayListener>
   );
 };
 export const TruckWeight = ({
@@ -1475,10 +1520,21 @@ export const TruckWeight = ({
   };
 
   const handleCloseFilter = (event) => {
-    if (event && event?.target?.localName === 'body') {
+    if (
+      event &&
+      (event?.target?.localName === 'body' ||
+        event.target.id === 'mapTab' ||
+        event?.target?.parentNode?.id === 'mapTab' ||
+        event?.target?.parentNode?.parentNode?.id === 'mapTab')
+    ) {
       return;
     }
     setOpen(null);
+    dispatch(
+      setAllFilter({
+        activeMapTab: null
+      })
+    );
   };
 
   const [value, setValue] = useState(0);
@@ -1606,89 +1662,67 @@ export const TruckWeight = ({
   }, [value, mapSearch, fetch]);
 
   return (
-    <Drawer
-      anchor={'right'}
-      open={open}
-      onClose={() => handleCloseFilter()}
-      onOpen={() => handleClick()}
-      ModalProps={{
-        slots: { backdrop: 'div' },
-        slotProps: {
-          root: {
-            //override the fixed position + the size of backdrop
-            style: {
-              position: 'absolute',
-              top: 'unset',
-              bottom: 'unset',
-              left: 'unset',
-              right: 'unset'
+    <ClickAwayListener onClickAway={handleCloseFilter}>
+      <Drawer
+        anchor={'right'}
+        open={activeMapTab === 'truck'}
+        onClose={() => handleCloseFilter()}
+        onOpen={() => handleClick()}
+        ModalProps={{
+          slots: { backdrop: 'div' },
+          slotProps: {
+            root: {
+              //override the fixed position + the size of backdrop
+              style: {
+                position: 'absolute',
+                top: 'unset',
+                bottom: 'unset',
+                left: 'unset',
+                right: 'unset'
+              }
             }
           }
-        }
-      }}
-    >
-      <Box width={'585px'} p={2}>
-        <Box
-          display={'flex'}
-          alignItems={'center'}
-          justifyContent={'space-between'}
-        >
-          <Box display={'flex'} alignItems={'center'} gap={'10px'} p={'10px 0'}>
-            <img src={dumpTruck} alt={'map'} />
+        }}
+      >
+        <Box width={'585px'} p={2}>
+          <Box
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'space-between'}
+          >
+            <Box
+              display={'flex'}
+              alignItems={'center'}
+              gap={'10px'}
+              p={'10px 0'}
+            >
+              <img src={dumpTruck} alt={'map'} />
 
-            <Typography fontSize={'19px'} fontWeight={500}>
-              {' '}
-              {translate('Truck Weight')}
-            </Typography>
-          </Box>
-          <IconButton onClick={handleCloseFilter}>
-            <Close fontSize="small" sx={{ fill: '#000' }} />
-          </IconButton>
-        </Box>
-
-        <Divider />
-        <Tabs
-          indicatorColor="white"
-          value={value}
-          onChange={handleChangeTab}
-          aria-label="basic tabs example"
-        >
-          {' '}
-          <StyledTab
-            label={
-              <Typography textTransform={'capitalize'} fontSize={'13px'}>
-                {translate('Truck Weight List')}
-              </Typography>
-            }
-          />
-          <StyledTab
-            label={
-              <Typography textTransform={'capitalize'} fontSize={'13px'}>
+              <Typography fontSize={'19px'} fontWeight={500}>
+                {' '}
                 {translate('Truck Weight')}
               </Typography>
-            }
-          />
-        </Tabs>
-        <Divider />
+            </Box>
+            <IconButton onClick={handleCloseFilter}>
+              <Close fontSize="small" sx={{ fill: '#000' }} />
+            </IconButton>
+          </Box>
 
-        <Box>
-          <TabPanel value={value} index={0}>
+          <Divider />
+
+          <Divider />
+
+          <Box>
             <TruckWeightList
               setTruckWeightList={setTruckWeightList}
               truckWeightList={truckWeightList}
               isLoaded={isLoaded}
               setZoom={setZoom}
             />
-          </TabPanel>
-          <TabPanel value={value} index={1}>
-            <TruckWeightTab
-              truckWeightList={truckWeightList}
-              setZoom={setZoom}
-            />
-          </TabPanel>
+          </Box>
         </Box>
-      </Box>
-    </Drawer>
+      </Drawer>
+    </ClickAwayListener>
   );
 };
 

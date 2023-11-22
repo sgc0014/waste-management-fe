@@ -61,6 +61,7 @@ function FilterMap({ toggleExpand, expand, activeTab, setActiveTab }) {
             position={'relative'}
             sx={{}}
             className={styles.box}
+            id={'mapTab'}
           >
             {Icon()}
             <Typography color="black">{translate('Filter Map')}</Typography>
@@ -74,6 +75,7 @@ function FilterMap({ toggleExpand, expand, activeTab, setActiveTab }) {
             className={clsx(styles.normalBox1, {
               [styles.active]: activeTab === 'mapFilter'
             })}
+            id={'mapTab'}
           >
             {Icon()}
 
