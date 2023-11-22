@@ -85,6 +85,7 @@ function Container({ toggleExpand, expand, activeTab, setActiveTab }) {
             position={'relative'}
             sx={{}}
             className={styles.box}
+            id={'mapTab'}
           >
             {Icon()}
             <Typography color="black">{translate('Container')}</Typography>
@@ -98,6 +99,7 @@ function Container({ toggleExpand, expand, activeTab, setActiveTab }) {
             className={clsx(styles.normalBox1, {
               [styles.active]: activeTab === 'container'
             })}
+            id={'mapTab'}
           >
             {Icon()}
 

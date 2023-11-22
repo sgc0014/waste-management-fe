@@ -97,6 +97,7 @@ function Workplan({ toggleExpand, expand, activeTab, setActiveTab }) {
             position={'relative'}
             sx={{}}
             className={styles.box}
+            id={'mapTab'}
           >
             {Icon()}
             <Typography color="black">{translate('Workplan')}</Typography>
@@ -110,6 +111,7 @@ function Workplan({ toggleExpand, expand, activeTab, setActiveTab }) {
             className={clsx(styles.normalBox1, {
               [styles.active]: activeTab === 'workplan'
             })}
+            id={'mapTab'}
           >
             {Icon()}
 

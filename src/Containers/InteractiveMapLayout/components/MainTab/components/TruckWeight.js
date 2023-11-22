@@ -70,6 +70,7 @@ function TruckWeight({ toggleExpand, expand, activeTab, setActiveTab }) {
             position={'relative'}
             sx={{}}
             className={styles.box}
+            id={'mapTab'}
           >
             {Icon()}
             <Typography color="black">{translate('Truck Weight')}</Typography>
@@ -83,6 +84,7 @@ function TruckWeight({ toggleExpand, expand, activeTab, setActiveTab }) {
             className={clsx(styles.normalBox1, {
               [styles.active]: activeTab === 'truck'
             })}
+            id={'mapTab'}
           >
             {Icon()}
 
