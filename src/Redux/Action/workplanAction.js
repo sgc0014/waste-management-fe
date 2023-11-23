@@ -257,6 +257,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
               name: el?.name,
               value: el?.id
             }))
+          : [],
+        larger_container_vehicles: !!data?.larger_container_vehicles.length
+          ? data?.larger_container_vehicles.map((el) => el?.id)
+          : [],
+        regular_bin_vehicles: !!data?.regular_bin_vehicles.length
+          ? data?.regular_bin_vehicles.map((el) => el?.id)
           : []
       }));
     }
@@ -1306,6 +1312,13 @@ export const onSelectCurrentWorkplan =
                     name: el?.name,
                     value: el?.id
                   }))
+                : [],
+              larger_container_vehicles: !!rule?.larger_container_vehicles
+                .length
+                ? rule?.larger_container_vehicles.map((el) => el?.id)
+                : [],
+              regular_bin_vehicles: !!rule?.regular_bin_vehicles.length
+                ? rule?.regular_bin_vehicles.map((el) => el?.id)
                 : []
             }));
           }
@@ -2083,10 +2096,16 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
       containerOptions,
       thresholdList
     } = getState().workplanReducer;
-    console.log('payloaddd', containerOptions, containers, newRule);
+    console.log(
+      'payloaddd',
+      containerOptions,
+      containers,
+      newRule,
+      regular_bin_vehicles,
+      larger_container_vehicles
+    );
     const authState = getState().authReducer;
     const userDetails = authState?.AuthData?.userDetails;
-
     if (!type && id) {
       if (
         (containers && !!containers.length) ||
@@ -2129,13 +2148,13 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
             regular_bin_vehicles:
               regular_bin_vehicles && !!regular_bin_vehicles.length
                 ? regular_bin_vehicles?.map((el) =>
-                    typeof el === 'object' ? el.value : el
+                    typeof el === 'object' ? el.value ?? el?.id : el
                   )
                 : [],
             larger_container_vehicles:
               larger_container_vehicles && !!larger_container_vehicles.length
                 ? larger_container_vehicles?.map((el) =>
-                    typeof el === 'object' ? el.value : el
+                    typeof el === 'object' ? el.value ?? el?.id : el
                   )
                 : []
           }
@@ -2253,6 +2272,12 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
                 name: el?.name,
                 value: el?.id
               }))
+            : [],
+          larger_container_vehicles: !!data?.larger_container_vehicles.length
+            ? data?.larger_container_vehicles.map((el) => el?.id)
+            : [],
+          regular_bin_vehicles: !!data?.regular_bin_vehicles.length
+            ? data?.regular_bin_vehicles.map((el) => el?.id)
             : []
         };
         dispatch(saveWorkplanRuleSuccess(formattedValue));
