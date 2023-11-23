@@ -16,6 +16,9 @@ import dustbinRoundedSvg from '../../../../../../../../../../assets/images/dusbi
 import closedSvg from '../../../../../../../../../../assets/images/closeRed.svg';
 import tickRoundedSvg from '../../../../../../../../../../assets/images/tickRed.svg';
 import {
+  ArrowForward,
+  Check,
+  CheckCircle,
   Close,
   KeyboardArrowLeft,
   KeyboardArrowRight,
@@ -612,10 +615,10 @@ const ParentCard = ({ setCurrentTab, title, active, currentTab }) => {
   return (
     <Box
       display={'flex'}
-      alignItems={'center'}
+      alignItems={'end'}
       justifyContent={'center'}
-      width={'157px'}
-      height={'157px'}
+      width={'147px'}
+      height={'147px'}
       bgcolor={'#EEEEEE'}
       p={'9px'}
       onClick={() =>
@@ -633,15 +636,22 @@ const ParentCard = ({ setCurrentTab, title, active, currentTab }) => {
       }}
     >
       <Close style={{ position: 'absolute', top: '5px', right: '6px' }} />
-      <Typography
-        sx={{
-          color: (theme) =>
-            active === currentTab ? theme.palette.success.main : 'black'
-        }}
-        fontWeight={600}
-      >
-        {title}
-      </Typography>
+      <Box display={'flex'} alignItems={'end'} gap={'10px'}>
+        <Typography
+          sx={{
+            color: (theme) =>
+              active === currentTab ? theme.palette.success.main : 'black'
+          }}
+          fontWeight={600}
+        >
+          {title}
+        </Typography>
+        {active === currentTab ? (
+          <CheckCircle color="success" />
+        ) : (
+          <ArrowForward />
+        )}
+      </Box>
     </Box>
   );
 };
@@ -652,7 +662,7 @@ export const SliderComp = ({
   enableTab,
   activeTab,
   title,
-  selectedData,
+  selectedData = [],
   handleSetTab,
   data,
   handleAddParentData,
@@ -676,7 +686,9 @@ export const SliderComp = ({
       );
 
       // Custom sort function
-      const final = selectedData.map((el) => el?.value);
+      const final = selectedData
+        ? selectedData.map((el) => el?.value ?? el ?? el?.id)
+        : [];
       function customSort(a, b) {
         const isSelectedA =
           final?.includes(a?.value) ||
@@ -752,10 +764,13 @@ export const SliderComp = ({
         maxWidth={'97%'}
         overflow="auto"
         margin={'7px auto'}
+        paddingBottom={'21px'}
       >
         {filtered &&
           filtered.map((d) => {
-            const final = selectedData.map((el) => el?.value);
+            const final = selectedData
+              ? selectedData.map((el) => el?.value ?? el ?? el?.id)
+              : [];
             const selected =
               final?.includes(d?.value) ||
               final?.includes(d?.name) ||
