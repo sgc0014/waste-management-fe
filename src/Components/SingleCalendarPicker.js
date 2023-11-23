@@ -2,13 +2,17 @@ import {
   DatePicker,
   LocalizationProvider,
   DateRangePickerDay as PickersDay,
-
-  StaticDateRangePicker,
-} from "@/Components/DatePickers";
+  StaticDateRangePicker
+} from '@/Components/DatePickers';
 import { StaticDatePicker } from '@mui/x-date-pickers/StaticDatePicker';
-import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
-import { setAllFilter } from "@/Redux/Action/mapAction";
-import { CalendarMonth, CalendarToday, Close, InsertInvitation } from "@mui/icons-material";
+import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
+import { setAllFilter } from '@/Redux/Action/mapAction';
+import {
+  CalendarMonth,
+  CalendarToday,
+  Close,
+  InsertInvitation
+} from '@mui/icons-material';
 import {
   Box,
   Card,
@@ -18,13 +22,13 @@ import {
   Popper,
   TextField,
   Typography,
-  styled,
-} from "@mui/material";
-import moment from "moment";
-import React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { translate } from "@/helpers/common";
-import { useLocation } from "react-router-dom";
+  styled
+} from '@mui/material';
+import moment from 'moment';
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { translate } from '@/helpers/common';
+import { useLocation } from 'react-router-dom';
 
 const CustomTextField = styled((props) => (
   <TextField
@@ -32,64 +36,98 @@ const CustomTextField = styled((props) => (
     elevation={0}
     square
     {...props}
+    autoComplete="off"
+    sx={
+      props.headerDesign
+        ? {
+            '& .MuiOutlinedInput-root': {
+              // - The Input-root, inside the TextField-root
+              '& fieldset': {
+                // - The <fieldset> inside the Input-root
+                border: '1px solid #E9E9ED' // - Set the Input border
+              },
+              '&:hover fieldset': {
+                border: '1px solid #E9E9ED' // - Set the Input border when parent has :hover
+              },
+              '&.Mui-focused fieldset': {
+                // - Set the Input border when parent is focused
+                border: '1px solid #E9E9ED'
+              }
+            }
+          }
+        : {}
+    }
     InputProps={{
-      endAdornment: <InsertInvitation />,
+      endAdornment: <InsertInvitation style={{ fill: '#82859B' }} />,
+      style: props.headerDesign
+        ? {
+            borderRadius: '50px',
+            background: '#F8F8F8',
+            maxWidth: '170px'
+          }
+        : {}
     }}
   />
 ))(({ theme }) => ({
-  fontSize: "13px",
-  borderRadius: "7px",
+  fontSize: '13px',
+  borderRadius: '7px'
 }));
 
 const CustomPickersDay = styled(PickersDay, {
   shouldForwardProp: (prop) =>
-    prop !== "isExact" && prop !== "isFirstDay" && prop !== "isLastDay",
+    prop !== 'isExact' && prop !== 'isFirstDay' && prop !== 'isLastDay'
 })(({ theme, dayIsBetween, isFirstDay, isLastDay, isExact }) => ({
-  ".Mui-selected": {
-    background: "#8260CA",
-    color: "#fff",
+  '.Mui-selected': {
+    background: '#8260CA',
+    color: '#fff'
   },
-  "&.Mui-selected:hover": {
-    background: "#8260CA",
-    color: "#fff",
+  '&.Mui-selected:hover': {
+    background: '#8260CA',
+    color: '#fff'
   },
-  "&.Mui-selected:focus": {
-    background: "#8260CA",
-    color: "#fff",
+  '&.Mui-selected:focus': {
+    background: '#8260CA',
+    color: '#fff'
   },
-  "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
-  {
-    background:
-      "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
-    color: "#fff",
-    "&>div>button": {
-      color: "#fff",
+  '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight':
+    {
+      background:
+        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff'
+      }
     },
-  },
-  "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover":
-  {
-    background:
-      "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
-    color: "#fff",
-    "&>div>button": {
-      color: "#fff",
+  '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover':
+    {
+      background:
+        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff'
+      }
     },
-  },
-  "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus":
-  {
-    background:
-      "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
-    color: "#fff",
-    "&>div>button": {
-      color: "#fff",
-    },
-  },
+  '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus':
+    {
+      background:
+        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff'
+      }
+    }
 }));
 const renderWeekPickerDay = (day, DateRangeDayProps) => {
   return <CustomPickersDay {...DateRangeDayProps} isExact={false} />;
 };
 
-function SingleCalendarPicker({ date, onChange, label, placeholder = null }) {
+function SingleCalendarPicker({
+  date,
+  onChange,
+  label,
+  placeholder = null,
+  headerDesign = false
+}) {
   const dispatch = useDispatch();
   const anchorRef = React.useRef(null);
 
@@ -113,15 +151,15 @@ function SingleCalendarPicker({ date, onChange, label, placeholder = null }) {
   };
 
   function formatCheckInOutDate(date) {
-    return moment(date).format("YYYY-MM-DD");
+    return moment(date).format('YYYY-MM-DD');
   }
   return (
-    <Box position={"relative"} sx={{ maxWidth: "220px" }}>
-      <Box ref={anchorRef} display={"inline-flex"}>
-        <Box display={"flex"} flexDirection={"column"} gap={"5px"}>
-          {!location.pathname.includes("newWorkplan") && (
-            <Typography fontSize={"small"} color={"grey"}>
-              {label ? label : `${translate("Select Date")}:`}
+    <Box position={'relative'} sx={{ maxWidth: '220px' }}>
+      <Box ref={anchorRef} display={'inline-flex'}>
+        <Box display={'flex'} flexDirection={'column'} gap={'5px'}>
+          {!location.pathname.includes('newWorkplan') && !headerDesign && (
+            <Typography fontSize={'small'} color={'grey'}>
+              {label ? label : `${translate('Select Date')}:`}
             </Typography>
           )}
 
@@ -129,20 +167,28 @@ function SingleCalendarPicker({ date, onChange, label, placeholder = null }) {
             onClick={() => {
               handleOpen();
             }}
-            size={"small"}
+            size={'small'}
             sx={{
-              "& .css-19qh8xo-MuiInputBase-input-MuiOutlinedInput-input": {
-                color: "#B5B5C3",
-              },
+              '& .css-19qh8xo-MuiInputBase-input-MuiOutlinedInput-input': {
+                color: '#B5B5C3'
+              }
             }}
+            headerDesign={headerDesign}
             inputProps={{
-              placeholder: placeholder
+              placeholder: placeholder,
+              borderRadius: '50%',
+              style: headerDesign
+                ? {
+                    padding: '6.5px 14px'
+                  }
+                : {}
             }}
             value={
-              date ? String(moment(String(date)).format("DD/MM/YYYY")) : 'DD/MM/YYYY'
+              date
+                ? String(moment(String(date)).format('DD/MM/YYYY'))
+                : 'DD/MM/YYYY'
             }
           />
-
         </Box>
         <LocalizationProvider dateAdapter={AdapterMoment}>
           <ClickAwayListener onClickAway={handleClose}>
@@ -157,10 +203,9 @@ function SingleCalendarPicker({ date, onChange, label, placeholder = null }) {
                 <Grow {...TransitionProps} timeout={350}>
                   <Box
                     component={Card}
-                    borderRadius={"20px"}
-                    boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
+                    borderRadius={'20px'}
+                    boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
                   >
-
                     <StaticDatePicker
                       displayStaticWrapperAs="desktop"
                       ref={anchorRef}
@@ -168,33 +213,28 @@ function SingleCalendarPicker({ date, onChange, label, placeholder = null }) {
                       onChange={(newValue) => {
                         setOpen(false);
                         onChange(newValue);
-
                       }}
-
                       InputProps={{
-                        placeholder: "Today",
+                        placeholder: 'Today',
                         style: {
-                          flexDirection: "row-reverse",
-                        },
+                          flexDirection: 'row-reverse'
+                        }
                       }}
                       components={{
-                        OpenPickerIcon: CalendarToday,
+                        OpenPickerIcon: CalendarToday
                       }}
-
                       renderInput={(params) => (
                         <TextField
-
                           {...params}
                           size="small"
-                          maxRows={"40px"}
+                          maxRows={'40px'}
                           InputProps={{
-                            placeholder: "DD/MM/YYYY", // Placeholder text
-                            style: { maxWidth: "150px" },
+                            placeholder: 'DD/MM/YYYY', // Placeholder text
+                            style: { maxWidth: '150px' }
                           }}
                         />
                       )}
                     />
-
                   </Box>
                 </Grow>
               )}

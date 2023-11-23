@@ -59,6 +59,8 @@ import {
   onSelectCurrentWorkplan,
   setWorkplanAllFilter
 } from '@/Redux/Action/workplanAction';
+import FilterCalendar from './FilterCalendar';
+import FilterHeader from './FilterHeader';
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -392,6 +394,8 @@ function Header({
                 alignItems={'center'}
                 gap={'5px'}
               >
+                <FilterCalendar headerDesign={true} />
+
                 <WhatPopover
                   title={'Vehicle List'}
                   subtitle={
@@ -439,6 +443,7 @@ function Header({
                   onClick={(v) => {}}
                   selected={null}
                 />
+                <FilterHeader headerDesign={true} />
               </Box>
             </Box>
           )}
