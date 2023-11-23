@@ -2083,10 +2083,16 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
       containerOptions,
       thresholdList
     } = getState().workplanReducer;
-    console.log('payloaddd', containerOptions, containers, newRule);
+    console.log(
+      'payloaddd',
+      containerOptions,
+      containers,
+      newRule,
+      regular_bin_vehicles,
+      larger_container_vehicles
+    );
     const authState = getState().authReducer;
     const userDetails = authState?.AuthData?.userDetails;
-
     if (!type && id) {
       if (
         (containers && !!containers.length) ||
@@ -2129,13 +2135,13 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
             regular_bin_vehicles:
               regular_bin_vehicles && !!regular_bin_vehicles.length
                 ? regular_bin_vehicles?.map((el) =>
-                    typeof el === 'object' ? el.value : el
+                    typeof el === 'object' ? el.value ?? el?.id : el
                   )
                 : [],
             larger_container_vehicles:
               larger_container_vehicles && !!larger_container_vehicles.length
                 ? larger_container_vehicles?.map((el) =>
-                    typeof el === 'object' ? el.value : el
+                    typeof el === 'object' ? el.value ?? el?.id : el
                   )
                 : []
           }

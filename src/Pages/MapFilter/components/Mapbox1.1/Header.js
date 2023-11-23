@@ -397,7 +397,7 @@ function Header({
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={'Vehicle List'}
+                  title={'Waste Truck'}
                   subtitle={
                     !!newVechiles.length
                       ? newVechiles.map((el) => el?.name).length
@@ -412,7 +412,7 @@ function Header({
                   selected={null}
                 />
                 <WhatPopover
-                  title={'Vehicle Lift'}
+                  title={'Waste Collection'}
                   subtitle={
                     !!vechilesList.length
                       ? vechilesList.map((el) => el?.PLATE_ID).length
