@@ -257,6 +257,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
               name: el?.name,
               value: el?.id
             }))
+          : [],
+        larger_container_vehicles: !!data?.larger_container_vehicles.length
+          ? data?.larger_container_vehicles.map((el) => el?.id)
+          : [],
+        regular_bin_vehicles: !!data?.regular_bin_vehicles.length
+          ? data?.regular_bin_vehicles.map((el) => el?.id)
           : []
       }));
     }
@@ -1306,6 +1312,13 @@ export const onSelectCurrentWorkplan =
                     name: el?.name,
                     value: el?.id
                   }))
+                : [],
+              larger_container_vehicles: !!rule?.larger_container_vehicles
+                .length
+                ? rule?.larger_container_vehicles.map((el) => el?.id)
+                : [],
+              regular_bin_vehicles: !!rule?.regular_bin_vehicles.length
+                ? rule?.regular_bin_vehicles.map((el) => el?.id)
                 : []
             }));
           }
@@ -2259,6 +2272,12 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
                 name: el?.name,
                 value: el?.id
               }))
+            : [],
+          larger_container_vehicles: !!data?.larger_container_vehicles.length
+            ? data?.larger_container_vehicles.map((el) => el?.id)
+            : [],
+          regular_bin_vehicles: !!data?.regular_bin_vehicles.length
+            ? data?.regular_bin_vehicles.map((el) => el?.id)
             : []
         };
         dispatch(saveWorkplanRuleSuccess(formattedValue));
