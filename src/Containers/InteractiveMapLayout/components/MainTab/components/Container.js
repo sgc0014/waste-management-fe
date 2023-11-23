@@ -25,7 +25,7 @@ const Typography1 = styled(MuiTypography, {
 function Container({ toggleExpand, expand, activeTab, setActiveTab }) {
   const anchorRef = React.useRef(null);
 
-  const Icon = () => {
+  const Icon = (color = '#7239EA') => {
     return (
       <svg
         width="27"
@@ -37,7 +37,7 @@ function Container({ toggleExpand, expand, activeTab, setActiveTab }) {
         <path d="M0.5 6.175C0.5 3.04078 3.04078 0.5 6.175 0.5H20.825C23.9592 0.5 26.5 3.04078 26.5 6.175V20.825C26.5 23.9592 23.9592 26.5 20.825 26.5H6.175C3.04078 26.5 0.5 23.9592 0.5 20.825V6.175Z" />
         <path
           d="M0.5 6.175C0.5 3.04078 3.04078 0.5 6.175 0.5H20.825C23.9592 0.5 26.5 3.04078 26.5 6.175V20.825C26.5 23.9592 23.9592 26.5 20.825 26.5H6.175C3.04078 26.5 0.5 23.9592 0.5 20.825V6.175Z"
-          stroke="#7239EA"
+          stroke={color}
         />
         <path
           d="M0.5 6.175C0.5 3.04078 3.04078 0.5 6.175 0.5H20.825C23.9592 0.5 26.5 3.04078 26.5 6.175V20.825C26.5 23.9592 23.9592 26.5 20.825 26.5H6.175C3.04078 26.5 0.5 23.9592 0.5 20.825V6.175Z"
@@ -58,7 +58,7 @@ function Container({ toggleExpand, expand, activeTab, setActiveTab }) {
         <g mask="url(#mask0_3601_11205)">
           <path
             d="M10.665 20.0555C10.2985 20.0555 9.98492 19.9246 9.72416 19.6627C9.46295 19.4003 9.33235 19.085 9.33235 18.7169V10.0158H8.66602V8.67713H11.9977V8.00781H15.9957V8.67713H19.3274V10.0158H18.6611V18.7169C18.6611 19.085 18.5307 19.4003 18.2699 19.6627C18.0087 19.9246 17.6949 20.0555 17.3284 20.0555H10.665ZM17.3284 10.0158H10.665V18.7169H17.3284V10.0158ZM11.9977 17.3783H13.3304V11.3544H11.9977V17.3783ZM14.663 17.3783H15.9957V11.3544H14.663V17.3783Z"
-            fill="#7239EA"
+            fill={color}
           />
           <path
             d="M10.665 20.0555C10.2985 20.0555 9.98492 19.9246 9.72416 19.6627C9.46295 19.4003 9.33235 19.085 9.33235 18.7169V10.0158H8.66602V8.67713H11.9977V8.00781H15.9957V8.67713H19.3274V10.0158H18.6611V18.7169C18.6611 19.085 18.5307 19.4003 18.2699 19.6627C18.0087 19.9246 17.6949 20.0555 17.3284 20.0555H10.665ZM17.3284 10.0158H10.665V18.7169H17.3284V10.0158ZM11.9977 17.3783H13.3304V11.3544H11.9977V17.3783ZM14.663 17.3783H15.9957V11.3544H14.663V17.3783Z"
@@ -73,39 +73,20 @@ function Container({ toggleExpand, expand, activeTab, setActiveTab }) {
   return (
     <div ref={anchorRef}>
       <Box>
-        {!expand ? (
-          <Box
-            onClick={() => {
-              toggleExpand();
+        <Box
+          onClick={() => {
+            setActiveTab('container');
+          }}
+          position={'relative'}
+          className={clsx(styles.normalBox1, {
+            [styles.active]: activeTab === 'container'
+          })}
+          id={'mapTab'}
+        >
+          {Icon(activeTab !== 'container' ? 'black' : undefined)}
 
-              setTimeout(() => {
-                setActiveTab('container');
-              }, 200);
-            }}
-            position={'relative'}
-            sx={{}}
-            className={styles.box}
-            id={'mapTab'}
-          >
-            {Icon()}
-            <Typography color="black">{translate('Container')}</Typography>
-          </Box>
-        ) : (
-          <Box
-            onClick={() => {
-              setActiveTab('container');
-            }}
-            position={'relative'}
-            className={clsx(styles.normalBox1, {
-              [styles.active]: activeTab === 'container'
-            })}
-            id={'mapTab'}
-          >
-            {Icon()}
-
-            <Typography1 color="black">{translate('Container')}</Typography1>
-          </Box>
-        )}
+          <Typography1 color="black">{translate('Container')}</Typography1>
+        </Box>
       </Box>
     </div>
   );
