@@ -55,7 +55,9 @@ const AppBar = styled(MuiAppBar, {
 
 const LayoutContainer = ({ children }) => {
   const dispatch = useDispatch();
-  const { activeMapTab } = useSelector((state) => state.mapReducer);
+  const { activeMapTab, lastOpenActiveMapTab } = useSelector(
+    (state) => state.mapReducer
+  );
   const [open, setOpen] = React.useState(false);
 
   const [expand, setExpand] = React.useState(true);
@@ -133,6 +135,7 @@ const LayoutContainer = ({ children }) => {
                 toggleExpand={toggleExpand}
                 expand={expand}
                 activeTab={activeMapTab}
+                lastOpenActiveMapTab={lastOpenActiveMapTab}
                 setActiveTab={onSetTab}
               />
             </Box>

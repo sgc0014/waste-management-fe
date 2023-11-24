@@ -23,7 +23,13 @@ const Typography1 = styled(MuiTypography, {
   lineHeight: '18px'
 }));
 
-function Workplan({ toggleExpand, expand, activeTab, setActiveTab }) {
+function Workplan({
+  toggleExpand,
+  expand,
+  activeTab,
+  setActiveTab,
+  lastOpenActiveMapTab
+}) {
   const anchorRef = React.useRef(null);
 
   const Icon = (color = '#7239EA') => {
@@ -109,7 +115,8 @@ function Workplan({ toggleExpand, expand, activeTab, setActiveTab }) {
             }}
             position={'relative'}
             className={clsx(styles.normalBox1, {
-              [styles.active]: activeTab === 'workplan'
+              [styles.active]:
+                activeTab === 'workplan' || lastOpenActiveMapTab === 'workplan'
             })}
             id={'mapTab'}
           >

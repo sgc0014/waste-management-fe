@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   Col,
   Row,
@@ -9,26 +9,26 @@ import {
   Nav,
   Modal,
   Tab,
-  FormGroup,
-} from "react-bootstrap";
-import { useDispatch, useSelector } from "react-redux";
-import avatar from "../../assets/images/Frame.svg";
-import pencil from "../../assets/images/pen-to-square-regular.svg";
-import serviceIcon from "../../assets/images/service.svg";
-import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
-import Header from "../../Components/Header";
-import "../../Css/UserList.css";
-import html2canvas from "html2canvas";
-import { jsPDF } from "jspdf";
-import { ToastContainer, toast } from "react-toastify";
+  FormGroup
+} from 'react-bootstrap';
+import { useDispatch, useSelector } from 'react-redux';
+import avatar from '../../assets/images/Frame.svg';
+import pencil from '../../assets/images/pen-to-square-regular.svg';
+import serviceIcon from '../../assets/images/service.svg';
+import GoogleCityPolygonMap from '../../Components/Map/GoogleCityPolygonMap';
+import Header from '../../Components/Header';
+import '../../Css/UserList.css';
+import html2canvas from 'html2canvas';
+import { jsPDF } from 'jspdf';
+import { ToastContainer, toast } from 'react-toastify';
 import {
   getAllRoles,
   deleteSingleUser,
   setInitialVal,
   postChangePasswordeDetails,
   postChangePasswordeDetailsResponse,
-  getEventLogs,
-} from "../../Redux/Action/userAction.js";
+  getEventLogs
+} from '../../Redux/Action/userAction.js';
 import {
   getMyContractDetails,
   GetServiceLevel,
@@ -38,17 +38,18 @@ import {
   GetContractMapCoverage,
   GetContractGeneralSetting,
   GetInvitedServiceProvider,
-  GetInvitedServiceProviderAdmin,
-} from "../../Redux/Action/contractAction.js";
-import { useNavigate } from "react-router-dom";
-import moment from "moment";
-import LayoutContainer from "../../Containers/LayoutContainer";
+  GetInvitedServiceProviderAdmin
+} from '../../Redux/Action/contractAction.js';
+import { useNavigate } from 'react-router-dom';
+import moment from 'moment';
+import LayoutContainer from '../../Containers/LayoutContainer';
 import {
   getProfileDetails,
   postUpdateProfileDetails,
-  postUpdateProfilePicture,
-} from "../../Redux/Action/authAction";
-import { translate } from "@/helpers/common";
+  postUpdateProfilePicture
+} from '../../Redux/Action/authAction';
+import { translate } from '@/helpers/common';
+import CountrySelect from './countrySelect';
 
 const Profile = (props) => {
   const {
@@ -58,7 +59,7 @@ const Profile = (props) => {
     changePasswordStatus,
     changePasswordMessage,
     eventLogs,
-    currentAction,
+    currentAction
   } = useSelector((state) => state.userReducer);
   const {
     MyContracts,
@@ -69,7 +70,7 @@ const Profile = (props) => {
     GeneralSettingByContract,
     MapCoverageByContract,
     singleInvitedServicreProvider,
-    singleInvitedServiceProviderAdmin,
+    singleInvitedServiceProviderAdmin
   } = useSelector((state) => state.contractReducer);
   const { AuthData, userProfile, successUpdateProfile } = useSelector(
     (state) => state.authReducer
@@ -80,16 +81,17 @@ const Profile = (props) => {
   const navigate = useNavigate();
 
   // const [InviteUserShow, setInviteUserShow] = useState(false);
-  const [userProfileImage, setUserProfileImage] = useState("");
-  const [FirstName, setFirstName] = useState("");
-  const [LastName, setLastName] = useState("");
-  const [Email, setEmail] = useState("");
+  const [userProfileImage, setUserProfileImage] = useState('');
+  const [FirstName, setFirstName] = useState('');
+  const [LastName, setLastName] = useState('');
+  const [Email, setEmail] = useState('');
+  const [Country, setCountry] = useState(null);
   // const [Country, setCountry] = useState("");
   // const [Role, setRole] = useState("");
-  const [Phone, setPhone] = useState("");
-  const [ActionType] = useState("edit");
+  const [Phone, setPhone] = useState('');
+  const [ActionType] = useState('edit');
   const [showDeleteModal, deleteModaSetShow] = useState(false);
-  const [userId, setuserId] = useState("");
+  const [userId, setuserId] = useState('');
   const [intial, setInitial] = useState(true);
   // const [TimeZone, setTimeZone] = useState("");
   // const [HourFormat, setHourFormat] = useState("");
@@ -98,11 +100,11 @@ const Profile = (props) => {
   // const [Volume, setVolume] = useState("");
   // const [Currency, setCurrency] = useState("");
   // const [ContractId, setContractId] = useState("");
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confPassowrd, setConfPassowrd] = useState("");
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confPassowrd, setConfPassowrd] = useState('');
   const [MyContractDetail, setMyContractDetail] = useState({});
-  const [ContractCustomerEmail, setContractCustomerEmail] = useState("");
+  const [ContractCustomerEmail, setContractCustomerEmail] = useState('');
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   // const InviteUserHandleClose = () => setInviteUserShow(false);
@@ -120,17 +122,17 @@ const Profile = (props) => {
   }, []);
 
   useEffect(() => {
-    if (Object.keys(MyContracts).includes("id") && intial) {
+    if (Object.keys(MyContracts).includes('id') && intial) {
       setMyContractDetail({ ...MyContracts });
       // dispatch(GetInvitedCustomerAdmin(MyContracts.id, MyContracts.contract_type));
       dispatch(GetInvitedCustomerUser(MyContracts.id));
       dispatch(GetContractGeneralSetting(MyContracts.id));
       dispatch(GetContractMapCoverage(MyContracts.id));
       if (
-        localStorage.getItem("role") === "serviceProvider" ||
-        localStorage.getItem("role") === "customerAdmin" ||
-        localStorage.getItem("role") === "customer" ||
-        localStorage.getItem("role") === "serviceProviderAdmin"
+        localStorage.getItem('role') === 'serviceProvider' ||
+        localStorage.getItem('role') === 'customerAdmin' ||
+        localStorage.getItem('role') === 'customer' ||
+        localStorage.getItem('role') === 'serviceProviderAdmin'
       ) {
         dispatch(
           GetInvitedServiceProvider(MyContracts.id, MyContracts.contract_type)
@@ -184,23 +186,23 @@ const Profile = (props) => {
     if (successDeleteUser === 204) {
       deleteModalHandleClose();
       dispatch(setInitialVal());
-      toast.success("User deleted successfully.");
-      navigate("/users");
+      toast.success('User deleted successfully.');
+      navigate('/users');
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteUser]);
 
   const handleUpdateUser = () => {
     let requiredCheck = false;
-    if (FirstName === "") {
-      toast.error("Please Enter First Name");
+    if (FirstName === '') {
+      toast.error('Please Enter First Name');
       requiredCheck = true;
     }
-    if (LastName === "") {
-      toast.error("Please Enter Last Name");
+    if (LastName === '') {
+      toast.error('Please Enter Last Name');
       requiredCheck = true;
     }
-    if (Email === "") {
-      toast.error("Please Enter Email");
+    if (Email === '') {
+      toast.error('Please Enter Email');
       requiredCheck = true;
     }
     // if (Role === "") {
@@ -217,6 +219,7 @@ const Profile = (props) => {
       email: Email,
       // role: Role,
       phone: Phone,
+      country: Country ? Country?.label : null
       // change_password: singleUser.change_password,
       // password_complexity: singleUser.password_complexity
     };
@@ -227,8 +230,8 @@ const Profile = (props) => {
   const handleChangePassword = () => {
     let complexPassRegex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-    if (currentPassword === "") {
-      toast.error("Please Enter Current Password");
+    if (currentPassword === '') {
+      toast.error('Please Enter Current Password');
       return;
     }
     if (
@@ -236,30 +239,30 @@ const Profile = (props) => {
       userProfile?.password_info?.password_complexity
     ) {
       toast.error(
-        "Password must contain at least 8 characters, 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character"
+        'Password must contain at least 8 characters, 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character'
       );
       return;
     }
-    if (newPassword === "") {
-      toast.error("Please Enter New Password");
+    if (newPassword === '') {
+      toast.error('Please Enter New Password');
       return;
     }
-    if (confPassowrd === "") {
-      toast.error("Please Enter Confirm Password");
+    if (confPassowrd === '') {
+      toast.error('Please Enter Confirm Password');
       return;
     }
     if (newPassword !== confPassowrd) {
-      toast.error("Password and Confirm password did not match");
+      toast.error('Password and Confirm password did not match');
       return;
     }
     if (newPassword.trim().length < 6) {
-      toast.error("Password must contain at least 6 characters");
+      toast.error('Password must contain at least 6 characters');
       return;
     }
     let changePasswordPayload = {
       cur_password: currentPassword,
       password: newPassword,
-      password2: confPassowrd,
+      password2: confPassowrd
     };
     dispatch(postChangePasswordeDetails(changePasswordPayload));
   };
@@ -267,7 +270,7 @@ const Profile = (props) => {
   useEffect(() => {
     if (successUpdateProfile === 200) {
       dispatch(setInitialVal());
-      toast.success("User updated successfully.");
+      toast.success('User updated successfully.');
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateProfile]);
 
@@ -284,8 +287,8 @@ const Profile = (props) => {
 
   useEffect(() => {
     if (
-      localStorage.getItem("role") === "serviceProvider" ||
-      localStorage.getItem("role") === "customerAdmin"
+      localStorage.getItem('role') === 'serviceProvider' ||
+      localStorage.getItem('role') === 'customerAdmin'
     ) {
       dispatch(getMyContractDetails());
     }
@@ -293,39 +296,39 @@ const Profile = (props) => {
   }, []);
 
   useEffect(() => {
-    if (currentAction === "UPDATE_PROFILE_PICTURE") {
-      toast.success("Profile Image Updated Successfully");
-      localStorage.setItem("profileImage", userProfile?.profile_image);
+    if (currentAction === 'UPDATE_PROFILE_PICTURE') {
+      toast.success('Profile Image Updated Successfully');
+      localStorage.setItem('profileImage', userProfile?.profile_image);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
 
   const hanldeProfileChange = (e) => {
     if (e.target.files && e.target.files[0]) {
-      if (!e.target.files[0].type.includes("image")) {
-        toast.error("Please select image file");
+      if (!e.target.files[0].type.includes('image')) {
+        toast.error('Please select image file');
         return;
       }
       if (e.target.files[0].size / 1000000 > 3) {
-        toast.error("Please select image file with size less than 3MB");
+        toast.error('Please select image file with size less than 3MB');
         return;
       }
       var profileData = new FormData();
-      profileData.append("id", userId);
-      profileData.append("profile_image", e.target.files[0]);
+      profileData.append('id', userId);
+      profileData.append('profile_image', e.target.files[0]);
       dispatch(postUpdateProfilePicture(profileData));
     }
   };
 
   const printDocument = () => {
-    const input = document.getElementById("printSection");
+    const input = document.getElementById('printSection');
     html2canvas(input).then((canvas) => {
-      const imgData = canvas.toDataURL("image/png");
-      const pdf = new jsPDF("p", "mm", "a4");
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF('p', 'mm', 'a4');
       var width = pdf.internal.pageSize.getWidth();
       var height = pdf.internal.pageSize.getHeight();
-      pdf.addImage(imgData, "JPEG", 0, 0, width - 30, height - 20);
+      pdf.addImage(imgData, 'JPEG', 0, 0, width - 30, height - 20);
       // pdf.output('dataurlnewwindow');
-      pdf.save("download.pdf");
+      pdf.save('download.pdf');
     });
   };
 
@@ -349,7 +352,7 @@ const Profile = (props) => {
                           src={
                             userProfileImage
                               ? process.env.REACT_APP_FILE_URL +
-                              userProfileImage
+                                userProfileImage
                               : avatar
                           }
                         />
@@ -373,7 +376,7 @@ const Profile = (props) => {
                         <p>{userProfile?.role} </p>
                       </div>
 
-                      {localStorage.getItem("role") === "serviceProvider" && (
+                      {localStorage.getItem('role') === 'serviceProvider' && (
                         <>
                           <div className="contracts-box">
                             <h6>{userProfile?.no_of_contracts ?? 0}</h6>
@@ -381,16 +384,11 @@ const Profile = (props) => {
                           </div>
                           <div className="contracts-box">
                             <h6>{userProfile?.no_of_customers ?? 0}</h6>
-                            <p>
-                              {translate('Customers')}
-                            </p>
+                            <p>{translate('Customers')}</p>
                           </div>
                           <div className="contracts-box">
                             <h6>{userProfile?.no_of_vehicles ?? 0}</h6>
-                            <p>
-                              {translate('Vehicles')}
-
-                            </p>
+                            <p>{translate('Vehicles')}</p>
                           </div>
                         </>
                       )}
@@ -409,30 +407,30 @@ const Profile = (props) => {
                           >
                             <Nav.Item>
                               <Nav.Link eventKey="overview">
-                                {translate("Details")}
+                                {translate('Details')}
                               </Nav.Link>
                             </Nav.Item>
                             {/* {userProfile?.password_info?.change_password && ( */}
                             <Nav.Item>
                               <Nav.Link eventKey="security">
-                                {translate("Security")}
+                                {translate('Security')}
                               </Nav.Link>
                             </Nav.Item>
                             {/* )} */}
-                            {(localStorage.getItem("role") ===
-                              "serviceProvider" ||
-                              localStorage.getItem("role") === "customer" ||
-                              localStorage.getItem("role") ===
-                              "serviceProviderAdmin") && (
-                                <Nav.Item>
-                                  <Nav.Link eventKey="MyContract">
-                                    {translate("My Contract")}
-                                  </Nav.Link>
-                                </Nav.Item>
-                              )}
+                            {(localStorage.getItem('role') ===
+                              'serviceProvider' ||
+                              localStorage.getItem('role') === 'customer' ||
+                              localStorage.getItem('role') ===
+                                'serviceProviderAdmin') && (
+                              <Nav.Item>
+                                <Nav.Link eventKey="MyContract">
+                                  {translate('My Contract')}
+                                </Nav.Link>
+                              </Nav.Item>
+                            )}
                             <Nav.Item>
                               <Nav.Link eventKey="EventsLogs">
-                                {translate("Event & Logs")}
+                                {translate('Event & Logs')}
                               </Nav.Link>
                             </Nav.Item>
                             {/* <Nav.Item>
@@ -452,7 +450,7 @@ const Profile = (props) => {
                               <Row>
                                 <Col lg={12}>
                                   <div className="add-contact">
-                                    <p>{translate("Edit Details")}</p>
+                                    <p>{translate('Edit Details')}</p>
                                   </div>
                                 </Col>
                                 <Col lg={12}>
@@ -467,7 +465,7 @@ const Profile = (props) => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  {translate("First Name")}
+                                                  {translate('First Name')}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
@@ -478,7 +476,7 @@ const Profile = (props) => {
                                                     setFirstName(e.target.value)
                                                   }
                                                   readOnly={
-                                                    ActionType === "view"
+                                                    ActionType === 'view'
                                                   }
                                                 />
                                               </Form.Group>
@@ -489,7 +487,7 @@ const Profile = (props) => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  {translate("Last Name")}
+                                                  {translate('Last Name')}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
@@ -500,7 +498,7 @@ const Profile = (props) => {
                                                     setLastName(e.target.value)
                                                   }
                                                   readOnly={
-                                                    ActionType === "view"
+                                                    ActionType === 'view'
                                                   }
                                                 />
                                               </Form.Group>
@@ -511,7 +509,7 @@ const Profile = (props) => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  {translate("Email")}
+                                                  {translate('Email')}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
@@ -522,7 +520,7 @@ const Profile = (props) => {
                                                     setEmail(e.target.value)
                                                   }
                                                   readOnly={
-                                                    ActionType === "view"
+                                                    ActionType === 'view'
                                                   }
                                                 />
                                               </Form.Group>
@@ -533,7 +531,7 @@ const Profile = (props) => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  {translate("Phone")}{" "}
+                                                  {translate('Phone')}{' '}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
@@ -544,7 +542,7 @@ const Profile = (props) => {
                                                     setPhone(e.target.value)
                                                   }
                                                   readOnly={
-                                                    ActionType === "view"
+                                                    ActionType === 'view'
                                                   }
                                                 />
                                               </Form.Group>
@@ -555,10 +553,29 @@ const Profile = (props) => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  {translate("Role")}
+                                                  {translate('Country')}
                                                   <span className="require-star">
                                                     *
-                                                  </span>{" "}
+                                                  </span>{' '}
+                                                </Form.Label>
+                                              </Form.Group>
+                                            </Col>
+                                            <Col sm={12}>
+                                              <CountrySelect
+                                                value={Country}
+                                                setValue={setCountry}
+                                              />
+                                            </Col>
+                                            <Col lg={12}>
+                                              <Form.Group
+                                                className="security-options-heading"
+                                                controlId=""
+                                              >
+                                                <Form.Label>
+                                                  {translate('Role')}
+                                                  <span className="require-star">
+                                                    *
+                                                  </span>{' '}
                                                 </Form.Label>
                                               </Form.Group>
                                             </Col>
@@ -572,7 +589,7 @@ const Profile = (props) => {
                                                       id="accountAdmin"
                                                       checked
                                                       disabled={
-                                                        ActionType === "view"
+                                                        ActionType === 'view'
                                                       }
                                                     />
                                                   </div>
@@ -589,7 +606,7 @@ const Profile = (props) => {
                                                     </Form.Group>
                                                   </div>
                                                 </div>
-                                                {ActionType !== "view" && (
+                                                {ActionType !== 'view' && (
                                                   <div className="profile_page_button mt-5 ">
                                                     <button
                                                       type="button"
@@ -598,7 +615,7 @@ const Profile = (props) => {
                                                         handleUpdateUser()
                                                       }
                                                     >
-                                                      {translate("Save")}
+                                                      {translate('Save')}
                                                     </button>
                                                     {/* <button
                                                       type="button"
@@ -614,7 +631,7 @@ const Profile = (props) => {
                                                       className="btn-null"
                                                       onClick={() => setInVal()}
                                                     >
-                                                      {translate("Cancel")}
+                                                      {translate('Cancel')}
                                                     </Button>
                                                   </div>
                                                 )}
@@ -638,7 +655,7 @@ const Profile = (props) => {
                               <Row>
                                 <Col lg={12}>
                                   <div className="add-contact">
-                                    <p>{translate("Security")}</p>
+                                    <p>{translate('Security')}</p>
                                   </div>
                                 </Col>
                                 <Col lg={12}>
@@ -654,14 +671,14 @@ const Profile = (props) => {
                                               >
                                                 <Form.Label>
                                                   {translate(
-                                                    "Current Password"
-                                                  )}{" "}
+                                                    'Current Password'
+                                                  )}{' '}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="password"
                                                   placeholder={translate(
-                                                    "Password"
+                                                    'Password'
                                                   )}
                                                   onChange={(e) =>
                                                     setCurrentPassword(
@@ -678,13 +695,13 @@ const Profile = (props) => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  {translate("New Password")}
+                                                  {translate('New Password')}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="password"
                                                   placeholder={translate(
-                                                    "Password"
+                                                    'Password'
                                                   )}
                                                   onChange={(e) =>
                                                     setNewPassword(
@@ -701,14 +718,14 @@ const Profile = (props) => {
                                               >
                                                 <Form.Label>
                                                   {translate(
-                                                    "Confirm New Password"
+                                                    'Confirm New Password'
                                                   )}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="password"
                                                   placeholder={translate(
-                                                    "Password"
+                                                    'Password'
                                                   )}
                                                   onChange={(e) =>
                                                     setConfPassowrd(
@@ -728,10 +745,10 @@ const Profile = (props) => {
                                         className="zone-btn-save btn"
                                         onClick={handleChangePassword}
                                       >
-                                        {translate("Update")}
+                                        {translate('Update')}
                                       </button>
                                       <Button variant="" className="btn-null">
-                                        {translate("Cancel")}
+                                        {translate('Cancel')}
                                       </Button>
                                     </div>
                                   </div>
@@ -742,7 +759,7 @@ const Profile = (props) => {
                               <Row>
                                 <Col lg={12}>
                                   <div className="add-contact">
-                                    <p>{translate("My Contract")}</p>
+                                    <p>{translate('My Contract')}</p>
                                   </div>
                                 </Col>
                                 <Col lg={12}>
@@ -753,25 +770,25 @@ const Profile = (props) => {
                                       ) : (
                                         <Row
                                           id="printSection"
-                                          style={{ padding: "30px" }}
+                                          style={{ padding: '30px' }}
                                         >
                                           <Col lg={8}>
                                             <div className="add-contact justify-content-between flex-wrap">
                                               <p>
-                                                {translate("Contract Details")}
+                                                {translate('Contract Details')}
                                               </p>
                                             </div>
                                           </Col>
                                           <Col lg={4}>
                                             <div
                                               className="add-contact"
-                                              style={{ float: "right" }}
+                                              style={{ float: 'right' }}
                                             >
                                               <p className="date-add">
-                                                Date :{" "}
+                                                Date :{' '}
                                                 {moment(
                                                   MyContractDetail?.createdAt
-                                                ).format("DD/MM/YYYY")}
+                                                ).format('DD/MM/YYYY')}
                                               </p>
                                             </div>
                                           </Col>
@@ -823,7 +840,7 @@ const Profile = (props) => {
                                                     controlId=""
                                                   >
                                                     <Form.Label>
-                                                      Contract Start Date{" "}
+                                                      Contract Start Date{' '}
                                                       <span className="require-star">
                                                         *
                                                       </span>
@@ -844,7 +861,7 @@ const Profile = (props) => {
                                                     controlId=""
                                                   >
                                                     <Form.Label>
-                                                      Contract End Date{" "}
+                                                      Contract End Date{' '}
                                                       <span className="require-star">
                                                         *
                                                       </span>
@@ -1004,141 +1021,141 @@ const Profile = (props) => {
                                                 </Col>
                                                 {MyContractDetail?.services
                                                   ?.length > 0 && (
-                                                    <Col lg={12}>
-                                                      <Form.Group
-                                                        className="mb-3"
-                                                        controlId=""
-                                                      >
-                                                        <Form.Label>
-                                                          Select Services
-                                                          (multiple selection)
-                                                          <span className="require-star">
-                                                            *
-                                                          </span>
-                                                        </Form.Label>
-                                                        {AllServices?.results?.map(
-                                                          (data) => {
-                                                            let IsVisible = false;
-                                                            MyContractDetail?.services?.forEach(
-                                                              (serviceData) => {
-                                                                if (
-                                                                  serviceData.id ===
-                                                                  data.id
-                                                                ) {
-                                                                  IsVisible = true;
-                                                                }
+                                                  <Col lg={12}>
+                                                    <Form.Group
+                                                      className="mb-3"
+                                                      controlId=""
+                                                    >
+                                                      <Form.Label>
+                                                        Select Services
+                                                        (multiple selection)
+                                                        <span className="require-star">
+                                                          *
+                                                        </span>
+                                                      </Form.Label>
+                                                      {AllServices?.results?.map(
+                                                        (data) => {
+                                                          let IsVisible = false;
+                                                          MyContractDetail?.services?.forEach(
+                                                            (serviceData) => {
+                                                              if (
+                                                                serviceData.id ===
+                                                                data.id
+                                                              ) {
+                                                                IsVisible = true;
                                                               }
-                                                            );
-                                                            if (IsVisible) {
-                                                              return (
-                                                                <div className="services-agreement-box">
-                                                                  <div className="services-agreement-box-left">
-                                                                    <div className="services-image">
-                                                                      <img
-                                                                        src={
-                                                                          serviceIcon
-                                                                        }
-                                                                        alt=""
-                                                                      />
-                                                                    </div>
-                                                                    <div className="services-text">
-                                                                      <h3 className="active">
-                                                                        {
-                                                                          data.name
-                                                                        }
-                                                                      </h3>
-                                                                      <p>
-                                                                        Use images
-                                                                        to enhance
-                                                                        your post
-                                                                        flow
-                                                                      </p>
-                                                                    </div>
-                                                                  </div>
-                                                                  <div className="services-agreement-box-right single single-selection-radio">
-                                                                    <Form.Check
-                                                                      name="group1"
-                                                                      type="checkbox"
-                                                                      id="service"
-                                                                      value={
-                                                                        data.id
+                                                            }
+                                                          );
+                                                          if (IsVisible) {
+                                                            return (
+                                                              <div className="services-agreement-box">
+                                                                <div className="services-agreement-box-left">
+                                                                  <div className="services-image">
+                                                                    <img
+                                                                      src={
+                                                                        serviceIcon
                                                                       }
-                                                                      checked={
-                                                                        IsVisible
-                                                                      }
+                                                                      alt=""
                                                                     />
                                                                   </div>
+                                                                  <div className="services-text">
+                                                                    <h3 className="active">
+                                                                      {
+                                                                        data.name
+                                                                      }
+                                                                    </h3>
+                                                                    <p>
+                                                                      Use images
+                                                                      to enhance
+                                                                      your post
+                                                                      flow
+                                                                    </p>
+                                                                  </div>
                                                                 </div>
-                                                              );
-                                                            } else return null;
-                                                          }
-                                                        )}
-                                                      </Form.Group>
-                                                    </Col>
-                                                  )}
+                                                                <div className="services-agreement-box-right single single-selection-radio">
+                                                                  <Form.Check
+                                                                    name="group1"
+                                                                    type="checkbox"
+                                                                    id="service"
+                                                                    value={
+                                                                      data.id
+                                                                    }
+                                                                    checked={
+                                                                      IsVisible
+                                                                    }
+                                                                  />
+                                                                </div>
+                                                              </div>
+                                                            );
+                                                          } else return null;
+                                                        }
+                                                      )}
+                                                    </Form.Group>
+                                                  </Col>
+                                                )}
                                                 {singleInvitedServicreProvider.length >
                                                   0 && (
-                                                    <Col lg={12}>
-                                                      <Form>
-                                                        <Row>
-                                                          <Col lg={12}>
-                                                            <Form.Label
-                                                              column
-                                                              sm="12"
-                                                            >
-                                                              {MyContracts.contract_type ===
-                                                                "customer"
-                                                                ? "Customer "
-                                                                : "Service Provider "}
-                                                              Contract Owner Email
-                                                            </Form.Label>
-                                                          </Col>
-                                                        </Row>
-                                                        <Row
-                                                          style={{
-                                                            marginBottom: "8px",
-                                                          }}
-                                                        >
-                                                          <Col lg={5}>
-                                                            <Form.Group
-                                                              className=" align-items-center"
-                                                              controlId=""
-                                                            >
-                                                              <Form.Control
-                                                                type="email"
-                                                                placeholder="email"
-                                                                readOnly
-                                                                value={
-                                                                  singleInvitedServicreProvider[0]
-                                                                    ?.user?.email
-                                                                }
-                                                              />
-                                                            </Form.Group>
-                                                          </Col>
-                                                          <Col lg={5}>
+                                                  <Col lg={12}>
+                                                    <Form>
+                                                      <Row>
+                                                        <Col lg={12}>
+                                                          <Form.Label
+                                                            column
+                                                            sm="12"
+                                                          >
+                                                            {MyContracts.contract_type ===
+                                                            'customer'
+                                                              ? 'Customer '
+                                                              : 'Service Provider '}
+                                                            Contract Owner Email
+                                                          </Form.Label>
+                                                        </Col>
+                                                      </Row>
+                                                      <Row
+                                                        style={{
+                                                          marginBottom: '8px'
+                                                        }}
+                                                      >
+                                                        <Col lg={5}>
+                                                          <Form.Group
+                                                            className=" align-items-center"
+                                                            controlId=""
+                                                          >
                                                             <Form.Control
-                                                              disabled
-                                                              type="role"
-                                                              placeholder="role"
-                                                              value="Contract Owner"
-                                                              readOnly={true}
+                                                              type="email"
+                                                              placeholder="email"
+                                                              readOnly
+                                                              value={
+                                                                singleInvitedServicreProvider[0]
+                                                                  ?.user?.email
+                                                              }
                                                             />
-                                                          </Col>
-                                                          <Col lg={2}>
-                                                            <div className="invite-btn">
-                                                              <Button
-                                                                className="btn"
-                                                                variant=""
-                                                                disabled
-                                                              >
-                                                                Invited
-                                                              </Button>
-                                                            </div>
-                                                          </Col>
-                                                        </Row>
-                                                      </Form>
-                                                    </Col>
-                                                  )}
+                                                          </Form.Group>
+                                                        </Col>
+                                                        <Col lg={5}>
+                                                          <Form.Control
+                                                            disabled
+                                                            type="role"
+                                                            placeholder="role"
+                                                            value="Contract Owner"
+                                                            readOnly={true}
+                                                          />
+                                                        </Col>
+                                                        <Col lg={2}>
+                                                          <div className="invite-btn">
+                                                            <Button
+                                                              className="btn"
+                                                              variant=""
+                                                              disabled
+                                                            >
+                                                              Invited
+                                                            </Button>
+                                                          </div>
+                                                        </Col>
+                                                      </Row>
+                                                    </Form>
+                                                  </Col>
+                                                )}
                                                 {singleInvitedServiceProviderAdmin ? (
                                                   <Col lg={12}>
                                                     <Form>
@@ -1149,16 +1166,16 @@ const Profile = (props) => {
                                                             sm="12"
                                                           >
                                                             {MyContracts.contract_type ===
-                                                              "customer"
-                                                              ? "Customer "
-                                                              : "Service Provider "}{" "}
+                                                            'customer'
+                                                              ? 'Customer '
+                                                              : 'Service Provider '}{' '}
                                                             Administrator
                                                           </Form.Label>
                                                         </Col>
                                                       </Row>
                                                       <Row
                                                         style={{
-                                                          marginBottom: "8px",
+                                                          marginBottom: '8px'
                                                         }}
                                                       >
                                                         <Col lg={5}>
@@ -1172,15 +1189,15 @@ const Profile = (props) => {
                                                               readOnly
                                                               value={
                                                                 MyContracts.contract_type ===
-                                                                  "service_provider" &&
-                                                                  singleInvitedServiceProviderAdmin.length >
+                                                                  'service_provider' &&
+                                                                singleInvitedServiceProviderAdmin.length >
                                                                   0
                                                                   ? singleInvitedServiceProviderAdmin[0]
-                                                                    ?.user
-                                                                    ?.email
+                                                                      ?.user
+                                                                      ?.email
                                                                   : singleInvitedServiceProviderAdmin
-                                                                    ?.user
-                                                                    ?.email
+                                                                      ?.user
+                                                                      ?.email
                                                               }
                                                             />
                                                           </Form.Group>
@@ -1209,11 +1226,11 @@ const Profile = (props) => {
                                                     </Form>
                                                   </Col>
                                                 ) : (
-                                                  ""
+                                                  ''
                                                 )}
                                                 {allInvitedCustomerUser &&
                                                   allInvitedCustomerUser.length >
-                                                  0 && (
+                                                    0 && (
                                                     <Col lg={12}>
                                                       <Form>
                                                         <Row>
@@ -1229,13 +1246,13 @@ const Profile = (props) => {
                                                         </Row>
                                                         {allInvitedCustomerUser &&
                                                           allInvitedCustomerUser.length >
-                                                          0 &&
+                                                            0 &&
                                                           allInvitedCustomerUser.map(
                                                             (data) => (
                                                               <Row
                                                                 style={{
                                                                   marginBottom:
-                                                                    "8px",
+                                                                    '8px'
                                                                 }}
                                                               >
                                                                 <Col lg={5}>
@@ -1299,7 +1316,7 @@ const Profile = (props) => {
                                                             column
                                                             sm={4}
                                                           >
-                                                            Country{" "}
+                                                            Country{' '}
                                                             <span className="require-star">
                                                               *
                                                             </span>
@@ -1326,7 +1343,7 @@ const Profile = (props) => {
                                                             column
                                                             sm={4}
                                                           >
-                                                            Timezone{" "}
+                                                            Timezone{' '}
                                                             <span className="require-star">
                                                               *
                                                             </span>
@@ -1353,7 +1370,7 @@ const Profile = (props) => {
                                                             column
                                                             sm={4}
                                                           >
-                                                            Hour Format{" "}
+                                                            Hour Format{' '}
                                                             <span className="require-star">
                                                               *
                                                             </span>
@@ -1380,7 +1397,7 @@ const Profile = (props) => {
                                                             column
                                                             sm={4}
                                                           >
-                                                            Distance{" "}
+                                                            Distance{' '}
                                                             <span className="require-star">
                                                               *
                                                             </span>
@@ -1407,7 +1424,7 @@ const Profile = (props) => {
                                                             column
                                                             sm={4}
                                                           >
-                                                            Weight{" "}
+                                                            Weight{' '}
                                                             <span className="require-star">
                                                               *
                                                             </span>
@@ -1434,7 +1451,7 @@ const Profile = (props) => {
                                                             column
                                                             sm={4}
                                                           >
-                                                            Volume{" "}
+                                                            Volume{' '}
                                                             <span className="require-star">
                                                               *
                                                             </span>
@@ -1522,7 +1539,7 @@ const Profile = (props) => {
                                                           sm="6"
                                                         >
                                                           Cities and zone
-                                                          coverage{" "}
+                                                          coverage{' '}
                                                           <span className="require-star">
                                                             *
                                                           </span>
@@ -1565,7 +1582,7 @@ const Profile = (props) => {
                                                             <div
                                                               className="map-control"
                                                               style={{
-                                                                height: "350px",
+                                                                height: '350px'
                                                               }}
                                                             >
                                                               <GoogleCityPolygonMap
@@ -1636,7 +1653,7 @@ const Profile = (props) => {
                                                   <Button
                                                     className="btn-null btn pdf-btn"
                                                     variant=""
-                                                    style={{ color: "white" }}
+                                                    style={{ color: 'white' }}
                                                     onClick={() =>
                                                       printDocument()
                                                     }
@@ -1669,7 +1686,7 @@ const Profile = (props) => {
                                       <Col lg={12}>
                                         <div className="security-options-heading">
                                           <label className="form-label">
-                                            {translate("Login Sessions")}
+                                            {translate('Login Sessions')}
                                           </label>
                                         </div>
                                       </Col>
@@ -1678,12 +1695,12 @@ const Profile = (props) => {
                                           <Table responsive>
                                             <thead>
                                               <tr>
-                                                <th>{translate("Location")}</th>
-                                                <th>{translate("Device")}</th>
+                                                <th>{translate('Location')}</th>
+                                                <th>{translate('Device')}</th>
                                                 <th>
-                                                  {translate("IP Address")}
+                                                  {translate('IP Address')}
                                                 </th>
-                                                <th>{translate("Time")}</th>
+                                                <th>{translate('Time')}</th>
                                               </tr>
                                             </thead>
                                             <tbody>
@@ -1693,7 +1710,7 @@ const Profile = (props) => {
                                                     <tr key={index}>
                                                       <td>{event?.location}</td>
                                                       <td>
-                                                        {event?.device} -{" "}
+                                                        {event?.device} -{' '}
                                                         {event?.os_name}
                                                       </td>
                                                       <td>
@@ -1702,7 +1719,7 @@ const Profile = (props) => {
                                                       <td>
                                                         {moment(
                                                           event?.time
-                                                        ).fromNow(true)}{" "}
+                                                        ).fromNow(true)}{' '}
                                                         ago
                                                       </td>
                                                     </tr>
@@ -1717,7 +1734,7 @@ const Profile = (props) => {
                                           <div className="e_heading">
                                             <div className="security-options-heading">
                                               <label className="form-label">
-                                                {translate("Events")}
+                                                {translate('Events')}
                                               </label>
                                             </div>
                                             <div className="downloadReport">
@@ -1725,7 +1742,7 @@ const Profile = (props) => {
                                                 className="Download_Report_button"
                                                 variant=""
                                               >
-                                                {translate("Download Report")}{" "}
+                                                {translate('Download Report')}{' '}
                                               </Button>
                                             </div>
                                           </div>
@@ -1733,7 +1750,7 @@ const Profile = (props) => {
                                             <div className="e-details">
                                               <p>
                                                 Invoice
-                                                <strong>#WER-45670</strong>{" "}
+                                                <strong>#WER-45670</strong>{' '}
                                                 <span className="blue-span">
                                                   In Progress
                                                 </span>
@@ -1759,7 +1776,7 @@ const Profile = (props) => {
                                               <p>
                                                 Invoice
                                                 <strong>#KIO-45656</strong>
-                                                status has changed from{" "}
+                                                status has changed from{' '}
                                                 <span className="pending-status">
                                                   Pending
                                                 </span>

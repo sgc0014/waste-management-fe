@@ -21,7 +21,13 @@ const Typography1 = styled(MuiTypography, {
   lineHeight: '18px'
 }));
 
-function TruckWeight({ toggleExpand, expand, activeTab, setActiveTab }) {
+function TruckWeight({
+  toggleExpand,
+  expand,
+  activeTab,
+  setActiveTab,
+  lastOpenActiveMapTab
+}) {
   const anchorRef = React.useRef(null);
 
   const Icon = (color = '#7239EA') => {
@@ -64,7 +70,8 @@ function TruckWeight({ toggleExpand, expand, activeTab, setActiveTab }) {
           }}
           position={'relative'}
           className={clsx(styles.normalBox1, {
-            [styles.active]: activeTab === 'truck'
+            [styles.active]:
+              activeTab === 'truck' || lastOpenActiveMapTab === 'truck'
           })}
           id={'mapTab'}
         >
