@@ -1,4 +1,3 @@
-
 import { Modal, Button } from 'react-bootstrap';
 import { translate } from '../../helpers/common';
 
@@ -8,24 +7,25 @@ function DeleteAllSiteTypeModal(props) {
       className="delete-location"
       show={props.ShowMultipleDeleteModal}
       onHide={props.handleMultipleDeleteModalClose}
-      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
-
+      dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Delete_Site_Type")}</Modal.Title>
+        <Modal.Title>{translate('Delete_Region_Type')}</Modal.Title>
       </Modal.Header>
-      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
-        {translate(
-          "Are_you_sure_you_want_to_delete_all_selected_Site_types?"
-        )}
+      <Modal.Body
+        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      >
+        {translate('Are_you_sure_you_want_to_delete_this_Region_Types?')}
       </Modal.Body>
-      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+      <Modal.Footer
+        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      >
         <Button
           variant=""
           className="btn-null"
           onClick={props.handleMultipleDeleteModalClose}
         >
-          {translate("Cancel")}
+          {translate('Cancel')}
         </Button>
 
         <Button
@@ -33,7 +33,7 @@ function DeleteAllSiteTypeModal(props) {
           className="delete"
           onClick={props.handleMultipleZoneTypeDelete}
         >
-          {translate("Delete")}
+          {translate('Delete')}
         </Button>
       </Modal.Footer>
     </Modal>

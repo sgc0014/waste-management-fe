@@ -1,19 +1,37 @@
-import { LocalizationProvider, PickersDay, StaticDateRangePicker } from '@/Components/DatePickers';
+import {
+  LocalizationProvider,
+  PickersDay,
+  StaticDateRangePicker
+} from '@/Components/DatePickers';
 import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
 import SingleCalendarPicker from '@/Components/SingleCalendarPicker';
 import { filterDestinationStart, setAllFilter } from '@/Redux/Action/mapAction';
 import { CalendarMonth, Close, InsertInvitation } from '@mui/icons-material';
-import { Box, Card, ClickAwayListener, Grow, IconButton, Popper, TextField, Typography, styled } from '@mui/material'
+import {
+  Box,
+  Card,
+  ClickAwayListener,
+  Grow,
+  IconButton,
+  Popper,
+  TextField,
+  Typography,
+  styled
+} from '@mui/material';
 import moment from 'moment';
-import React from 'react'
+import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-
-
 const CustomTextField = styled((props) => (
-  <TextField disableGutters elevation={0} square {...props} InputProps={{
-    endAdornment: <InsertInvitation />
-  }} />
+  <TextField
+    disableGutters
+    elevation={0}
+    square
+    {...props}
+    InputProps={{
+      endAdornment: <InsertInvitation />
+    }}
+  />
 ))(({ theme }) => ({
   fontSize: '13px',
   borderRadius: '7px'
@@ -36,63 +54,51 @@ const CustomPickersDay = styled(PickersDay, {
     color: '#fff'
   },
   '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight':
-  {
-    background:
-      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-    color: '#fff',
-    '&>div>button': {
-      color: '#fff'
-    }
-  },
+    {
+      background:
+        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff'
+      }
+    },
   '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover':
-  {
-    background:
-      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-    color: '#fff',
-    '&>div>button': {
-      color: '#fff'
-    }
-  },
+    {
+      background:
+        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff'
+      }
+    },
   '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus':
-  {
-    background:
-      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-    color: '#fff',
-    '&>div>button': {
-      color: '#fff'
+    {
+      background:
+        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff'
+      }
     }
-  }
 }));
 const renderWeekPickerDay = (day, DateRangeDayProps) => {
-  return (
-    <CustomPickersDay
-      {...DateRangeDayProps}
-      isExact={false}
-    />
-  );
+  return <CustomPickersDay {...DateRangeDayProps} isExact={false} />;
 };
 
-function FilterCalendar({
-  setZoom
-}) {
-  const dispatch = useDispatch()
-  const anchorRef = React.useRef(null)
-  const { selectedDate: {
-    dateFrom,
-    dateTo
-  } } = useSelector((state) => state.mapReducer);
+function FilterCalendar({ setZoom, headerDesign = false }) {
+  const dispatch = useDispatch();
+  const anchorRef = React.useRef(null);
+  const {
+    selectedDate: { dateFrom, dateTo }
+  } = useSelector((state) => state.mapReducer);
 
   const [open, setOpen] = React.useState(false);
 
-
-
   const handleOpen = () => {
-
     setOpen(true);
   };
 
   const handleClose = (event) => {
-
     if (
       anchorRef.current &&
       event &&
@@ -111,6 +117,7 @@ function FilterCalendar({
     <Box position={'relative'}>
       <SingleCalendarPicker
         date={dateTo}
+        headerDesign={headerDesign}
         onChange={(newValue) => {
           dispatch(
             setAllFilter({
@@ -120,18 +127,15 @@ function FilterCalendar({
                 dateTo: formatCheckInOutDate(newValue)
               }
             })
-          )
-          dispatch(
-            filterDestinationStart()
-          )
+          );
+          dispatch(filterDestinationStart());
           if (setZoom) {
-            setZoom(6)
+            setZoom(6);
           }
         }}
       />
-
     </Box>
-  )
+  );
 }
 
-export default FilterCalendar
+export default FilterCalendar;
