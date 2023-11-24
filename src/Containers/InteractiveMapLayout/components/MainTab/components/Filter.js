@@ -11,9 +11,8 @@ function Filter({
   toggleExpand,
   activeTab,
   setActiveTab,
-  
+  lastOpenActiveMapTab
 }) {
-
   return (
     <Box
       border={'1px solid #EBEBEB'}
@@ -30,7 +29,7 @@ function Filter({
         toggleExpand={toggleExpand}
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-       
+        lastOpenActiveMapTab={lastOpenActiveMapTab}
       />
       <Divider className={styles.divider} />
 
@@ -39,8 +38,7 @@ function Filter({
         toggleExpand={toggleExpand}
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-       
-        
+        lastOpenActiveMapTab={lastOpenActiveMapTab}
       />
       <Divider className={styles.divider} />
 
@@ -50,7 +48,7 @@ function Filter({
         toggleExpand={toggleExpand}
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-       
+        lastOpenActiveMapTab={lastOpenActiveMapTab}
       />
       <Divider className={styles.divider} />
 
@@ -59,7 +57,7 @@ function Filter({
         toggleExpand={toggleExpand}
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-       
+        lastOpenActiveMapTab={lastOpenActiveMapTab}
       />
       <Divider className={styles.divider} />
     </Box>

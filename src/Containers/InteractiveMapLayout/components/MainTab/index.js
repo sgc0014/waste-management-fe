@@ -4,7 +4,13 @@ import { ToastContainer } from 'react-toastify';
 import { translate } from '../../../../helpers/common';
 import Filter from './components/Filter';
 
-function MainTab({ toggleExpand, expand, activeTab, setActiveTab }) {
+function MainTab({
+  toggleExpand,
+  expand,
+  activeTab,
+  setActiveTab,
+  lastOpenActiveMapTab
+}) {
   return (
     <Box display={'flex'} flexDirection={'column'} gridgap={'26px'}>
       <Box display={'flex'} justifyContent={'center'} gridgap={'32px'}>
@@ -27,6 +33,7 @@ function MainTab({ toggleExpand, expand, activeTab, setActiveTab }) {
             toggleExpand={toggleExpand}
             activeTab={activeTab}
             setActiveTab={setActiveTab}
+            lastOpenActiveMapTab={lastOpenActiveMapTab}
           />
 
           {/* <Form.Select

@@ -241,37 +241,34 @@ function Header({
           padding: '1rem 0'
         }}
       >
-        <Grid item xs={12}>
-          <Box
-            display={'flex'}
-            ml={'30px'}
-            flexDirection={'column'}
-            justifyContent={'start'}
-            alignItems={'start'}
-          >
-            <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
-              {lastOpenActiveMapTab === 'mapFilter'
-                ? 'Map Filter'
-                : lastOpenActiveMapTab === 'container'
-                ? 'Containers'
-                : lastOpenActiveMapTab === 'workplan'
-                ? 'Workplan'
-                : lastOpenActiveMapTab === 'truck'
-                ? 'Truck Weight'
-                : 'Map Filter'}
-            </Typography>
-          </Box>
-        </Grid>
         {console.log('containersList', containersList)}
         <Grid item xs={12}>
           {lastOpenActiveMapTab === 'container' ? (
             <Box>
               <Box
-                ml={'31px'}
+                ml={'20px'}
                 display={'flex'}
                 alignItems={'center'}
                 gap={'5px'}
               >
+                <Box
+                  display={'flex'}
+                  flexDirection={'column'}
+                  justifyContent={'start'}
+                  alignItems={'start'}
+                >
+                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                    {lastOpenActiveMapTab === 'mapFilter'
+                      ? 'Map Filter'
+                      : lastOpenActiveMapTab === 'container'
+                      ? 'Containers'
+                      : lastOpenActiveMapTab === 'workplan'
+                      ? 'Workplan'
+                      : lastOpenActiveMapTab === 'truck'
+                      ? 'Truck Weight'
+                      : 'Map Filter'}
+                  </Typography>
+                </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
@@ -327,11 +324,29 @@ function Header({
           ) : lastOpenActiveMapTab === 'workplan' ? (
             <Box>
               <Box
-                ml={'31px'}
+                ml={'20px'}
                 display={'flex'}
                 alignItems={'center'}
                 gap={'5px'}
               >
+                <Box
+                  display={'flex'}
+                  flexDirection={'column'}
+                  justifyContent={'start'}
+                  alignItems={'start'}
+                >
+                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                    {lastOpenActiveMapTab === 'mapFilter'
+                      ? 'Map Filter'
+                      : lastOpenActiveMapTab === 'container'
+                      ? 'Containers'
+                      : lastOpenActiveMapTab === 'workplan'
+                      ? 'Workplan'
+                      : lastOpenActiveMapTab === 'truck'
+                      ? 'Truck Weight'
+                      : 'Map Filter'}
+                  </Typography>
+                </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
@@ -415,11 +430,29 @@ function Header({
           ) : lastOpenActiveMapTab === 'truck' ? (
             <Box>
               <Box
-                ml={'31px'}
+                ml={'20px'}
                 display={'flex'}
                 alignItems={'center'}
                 gap={'5px'}
               >
+                <Box
+                  display={'flex'}
+                  flexDirection={'column'}
+                  justifyContent={'start'}
+                  alignItems={'start'}
+                >
+                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                    {lastOpenActiveMapTab === 'mapFilter'
+                      ? 'Map Filter'
+                      : lastOpenActiveMapTab === 'container'
+                      ? 'Containers'
+                      : lastOpenActiveMapTab === 'workplan'
+                      ? 'Workplan'
+                      : lastOpenActiveMapTab === 'truck'
+                      ? 'Truck Weight'
+                      : 'Map Filter'}
+                  </Typography>
+                </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
@@ -481,11 +514,29 @@ function Header({
           ) : (
             <Box>
               <Box
-                ml={'31px'}
+                ml={'20px'}
                 display={'flex'}
                 alignItems={'center'}
                 gap={'5px'}
               >
+                <Box
+                  display={'flex'}
+                  flexDirection={'column'}
+                  justifyContent={'start'}
+                  alignItems={'start'}
+                >
+                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                    {lastOpenActiveMapTab === 'mapFilter'
+                      ? 'Map Filter'
+                      : lastOpenActiveMapTab === 'container'
+                      ? 'Containers'
+                      : lastOpenActiveMapTab === 'workplan'
+                      ? 'Workplan'
+                      : lastOpenActiveMapTab === 'truck'
+                      ? 'Truck Weight'
+                      : 'Map Filter'}
+                  </Typography>
+                </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover

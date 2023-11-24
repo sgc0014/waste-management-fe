@@ -636,7 +636,7 @@ const VechileMarker = (props) => {
   const {
     lat,
     lng,
-    data: { name },
+    data: { name, status },
     handleClick,
     visible = true
   } = props;
