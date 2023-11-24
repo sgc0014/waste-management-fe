@@ -212,6 +212,24 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         axios3.get(`/workplan/waste_category/`),
         axios3.get(`/fleet/allVehicles/?&page=0&page_size=999999`)
       ]);
+    let vehicleResponse = null;
+    const userDetails = authState?.AuthData?.userDetails;
+
+    try {
+      vehicleResponse = await axios.get(`api/input3/vehicle_list`, {
+        params: {
+          customer_id: userDetails?.customer_id
+            ? userDetails?.customer_id
+            : undefined,
+          created_by_id: userDetails?.created_by_id
+            ? userDetails?.created_by_id
+            : undefined
+        }
+      });
+    } catch (error) {
+      console.log('error', error);
+    }
+
     console.log('defaulttesting');
     let containerSensorData = [];
 
@@ -225,7 +243,16 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       dumpingStations = [],
       containerGroupOptions = [],
       ruleList = [],
+      inputVechiles = [],
       vehicleListing = [];
+
+    if (
+      vehicleResponse &&
+      vehicleResponse?.data &&
+      vehicleResponse?.data.length
+    ) {
+      inputVechiles = vehicleResponse?.data.map((elem) => elem?.PLATE_ID);
+    }
 
     if (groupResponse?.data) {
       containerGroupOptions = groupResponse?.data?.container_groups.map(
@@ -259,10 +286,16 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
             }))
           : [],
         larger_container_vehicles: !!data?.larger_container_vehicles.length
-          ? data?.larger_container_vehicles.map((el) => el?.id)
+          ? data?.larger_container_vehicles.map((el) => ({
+              name: el?.licence_plate,
+              value: el?.id
+            }))
           : [],
         regular_bin_vehicles: !!data?.regular_bin_vehicles.length
-          ? data?.regular_bin_vehicles.map((el) => el?.id)
+          ? data?.regular_bin_vehicles.map((el) => ({
+              name: el?.licence_plate,
+              value: el?.id
+            }))
           : []
       }));
     }
@@ -300,7 +333,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         containerSensorData,
         dumpingStations,
         containerGroupOptions,
-        containergroupResponse: groupResponse?.data?.container_groups
+        containergroupResponse: groupResponse?.data?.container_groups,
+        inputVechiles
       })
     );
   } catch (error) {
@@ -1315,10 +1349,16 @@ export const onSelectCurrentWorkplan =
                 : [],
               larger_container_vehicles: !!rule?.larger_container_vehicles
                 .length
-                ? rule?.larger_container_vehicles.map((el) => el?.id)
+                ? rule?.larger_container_vehicles.map((el) => ({
+                    name: el?.vehicle_name,
+                    value: el?.id
+                  }))
                 : [],
               regular_bin_vehicles: !!rule?.regular_bin_vehicles.length
-                ? rule?.regular_bin_vehicles.map((el) => el?.id)
+                ? rule?.regular_bin_vehicles.map((el) => ({
+                    name: el?.vehicle_name,
+                    value: el?.id
+                  }))
                 : []
             }));
           }
@@ -2148,13 +2188,13 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
             regular_bin_vehicles:
               regular_bin_vehicles && !!regular_bin_vehicles.length
                 ? regular_bin_vehicles?.map((el) =>
-                    typeof el === 'object' ? el.value ?? el?.id : el
+                    typeof el === 'object' ? el?.value : el
                   )
                 : [],
             larger_container_vehicles:
               larger_container_vehicles && !!larger_container_vehicles.length
                 ? larger_container_vehicles?.map((el) =>
-                    typeof el === 'object' ? el.value ?? el?.id : el
+                    typeof el === 'object' ? el?.value : el
                   )
                 : []
           }
@@ -2179,6 +2219,18 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
           container_sites: !!data?.container_sites.length
             ? data?.container_sites.map((el) => ({
                 name: el?.name,
+                value: el?.id
+              }))
+            : [],
+          larger_container_vehicles: !!data?.larger_container_vehicles.length
+            ? data?.larger_container_vehicles.map((el) => ({
+                name: el?.vehicle_name,
+                value: el?.id
+              }))
+            : [],
+          regular_bin_vehicles: !!data?.regular_bin_vehicles.length
+            ? data?.regular_bin_vehicles.map((el) => ({
+                name: el?.vehicle_name,
                 value: el?.id
               }))
             : []
@@ -2243,12 +2295,16 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
 
           regular_bin_vehicles:
             regular_bin_vehicles && !!regular_bin_vehicles.length
-              ? regular_bin_vehicles
-              : [], // id
+              ? regular_bin_vehicles?.map((el) =>
+                  typeof el === 'object' ? el.value : el
+                )
+              : [],
           larger_container_vehicles:
-            regular_bin_vehicles && !!regular_bin_vehicles.length
-              ? regular_bin_vehicles
-              : [] // id
+            larger_container_vehicles && !!larger_container_vehicles.length
+              ? larger_container_vehicles?.map((el) =>
+                  typeof el === 'object' ? el.value : el
+                )
+              : []
         });
         const formattedValue = {
           ...data,
@@ -2274,10 +2330,16 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
               }))
             : [],
           larger_container_vehicles: !!data?.larger_container_vehicles.length
-            ? data?.larger_container_vehicles.map((el) => el?.id)
+            ? data?.larger_container_vehicles.map((el) => ({
+                name: el?.vehicle_name,
+                value: el?.id
+              }))
             : [],
           regular_bin_vehicles: !!data?.regular_bin_vehicles.length
-            ? data?.regular_bin_vehicles.map((el) => el?.id)
+            ? data?.regular_bin_vehicles.map((el) => ({
+                name: el?.vehicle_name,
+                value: el?.id
+              }))
             : []
         };
         dispatch(saveWorkplanRuleSuccess(formattedValue));

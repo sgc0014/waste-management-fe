@@ -154,7 +154,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            regular_bin_vehicles: [...regular_bin_vehicles, vechile]
+            larger_container_vehicles: [...larger_container_vehicles, vechile]
             // containers: [],
           }
         })
@@ -252,7 +252,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            regular_bin_vehicles: [...regular_bin_vehicles, vechile]
+            larger_container_vehicles: [...larger_container_vehicles, vechile]
             // containers: [],
           }
         })
@@ -376,7 +376,12 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           setWorkplanAllFilter({
             newRule: {
               ...newRule,
-              regular_bin_vehicles: vehicleListing?.map((el) => el?.id)
+              regular_bin_vehicles: !!vehicleListing.length
+                ? vehicleListing.map((el) => ({
+                    name: el?.licence_plate,
+                    value: el?.id
+                  }))
+                : []
             }
           })
         );
@@ -397,7 +402,12 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           setWorkplanAllFilter({
             newRule: {
               ...newRule,
-              larger_container_vehicles: vehicleListing?.map((el) => el?.id)
+              larger_container_vehicles: !!vehicleListing.length
+                ? vehicleListing.map((el) => ({
+                    name: el?.licence_plate,
+                    value: el?.id
+                  }))
+                : []
             }
           })
         );
@@ -561,13 +571,22 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           <Box>
             <SliderComp
               selectedData={regular_bin_vehicles}
-              handleAddData={(el) => handleAddVechile(el, 'regular')}
-              handleRemoveData={(el) => handleRemoveVechile(el, 'regular')}
+              handleAddData={(el, data) => handleAddVechile(data, 'regular')}
+              handleRemoveData={(el, data) =>
+                handleRemoveVechile(data, 'regular')
+              }
               enableTab={enableTab}
               handleReset={handleReset}
               title={'Vehicle List'}
               handleSetTab={handleSetTab}
-              data={vehicleListing?.map((el) => el?.id)}
+              data={
+                vehicleListing
+                  ? vehicleListing.map((el) => ({
+                      name: el?.licence_plate,
+                      value: el?.id
+                    }))
+                  : []
+              }
               handleAddParentData={() => {
                 handleSetTab('regular');
               }}
@@ -581,13 +600,22 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           <Box>
             <SliderComp
               selectedData={larger_container_vehicles}
-              handleAddData={(el) => handleAddVechile(el, 'large')}
-              handleRemoveData={(el) => handleRemoveVechile(el, 'large')}
+              handleAddData={(el, data) => handleAddVechile(data, 'large')}
+              handleRemoveData={(el, data) =>
+                handleRemoveVechile(data, 'large')
+              }
               enableTab={enableTab}
               handleReset={handleReset}
               title={'Vehicle List'}
               handleSetTab={handleSetTab}
-              data={vehicleListing?.map((el) => el?.id)}
+              data={
+                vehicleListing
+                  ? vehicleListing.map((el) => ({
+                      name: el?.licence_plate,
+                      value: el?.id
+                    }))
+                  : []
+              }
               handleAddParentData={() => {
                 handleSetTab('large');
               }}
@@ -609,7 +637,8 @@ const StyledBox = styled((props) => {
   background: '#F8F8F8',
   color: '#fff',
   border: `1px solid #E9E9ED`,
-  height: '46px'
+  height: '46px',
+  position: 'relative'
 }));
 const ParentCard = ({ setCurrentTab, title, active, currentTab }) => {
   return (
@@ -722,7 +751,7 @@ export const SliderComp = ({
   }, [search, data, enableTab, activeTab]);
 
   return (
-    <Box mt={'30px'}>
+    <Box mt={'30px'} position={'relative'}>
       <StyledBox
         display={'flex'}
         alignItems="center"
@@ -756,16 +785,23 @@ export const SliderComp = ({
           placeholder={translate('Search')}
         />
       </StyledBox>
-      {console.log('selectedData', selectedData)}
       <Box
         display="flex"
         alignItems="center"
         gap={'5px'}
-        maxWidth={'97%'}
+        maxWidth={'100%'}
         overflow="auto"
-        margin={'7px auto'}
         paddingBottom={'21px'}
+        position={'relative'}
+        pl={'33px'}
+        margin={'7px auto 7px 31px'}
       >
+        <Box position={'absolute'} left={'1px'}>
+          <IconButton>
+            <KeyboardArrowLeft />
+          </IconButton>
+        </Box>
+
         {filtered &&
           filtered.map((d) => {
             const final = selectedData
@@ -792,6 +828,11 @@ export const SliderComp = ({
               ></StyledChip>
             );
           })}
+      </Box>
+      <Box position={'absolute'} right={'1px'} top={'50px'}>
+        <IconButton>
+          <KeyboardArrowRight />
+        </IconButton>
       </Box>
     </Box>
   );
