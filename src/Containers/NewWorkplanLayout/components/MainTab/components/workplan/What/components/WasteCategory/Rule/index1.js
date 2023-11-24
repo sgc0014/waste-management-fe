@@ -705,6 +705,9 @@ export const SliderComp = ({
 }) => {
   const [search, setSearch] = useState('');
   const [filtered, setfiltered] = useState([]);
+
+  const [isScrollable, setIsScrollable] = useState(true);
+
   useEffect(() => {
     console.log('data====>', data);
     if (data) {
@@ -745,10 +748,22 @@ export const SliderComp = ({
       // Sort the filtered data using the custom sort function
       filteredData.sort(customSort);
       setfiltered(filteredData);
-    } else {
+
+      // Check if the content is scrollable
+      // const container = sliderRef.current;
+      // setIsScrollable(container.scrollWidth > container.clientWidth);
       setfiltered([]);
     }
   }, [search, data, enableTab, activeTab]);
+  const sliderRef = useRef();
+
+  const scrollToLeft = () => {
+    sliderRef.current.scrollLeft += 100;
+  };
+
+  const scrollToRight = () => {
+    sliderRef.current.scrollLeft += -100;
+  };
 
   return (
     <Box mt={'30px'} position={'relative'}>
@@ -785,7 +800,15 @@ export const SliderComp = ({
           placeholder={translate('Search')}
         />
       </StyledBox>
+      <Box position={'absolute'} left={'1px'} top={'52px'}>
+        {isScrollable && (
+          <IconButton onClick={scrollToRight}>
+            <KeyboardArrowLeft />
+          </IconButton>
+        )}
+      </Box>
       <Box
+        ref={sliderRef}
         display="flex"
         alignItems="center"
         gap={'5px'}
@@ -793,15 +816,9 @@ export const SliderComp = ({
         overflow="auto"
         paddingBottom={'21px'}
         position={'relative'}
-        pl={'33px'}
-        margin={'7px auto 7px 31px'}
+        pl={'9px'}
+        margin={'7px 40px 8px 38px'}
       >
-        <Box position={'absolute'} left={'1px'}>
-          <IconButton>
-            <KeyboardArrowLeft />
-          </IconButton>
-        </Box>
-
         {filtered &&
           filtered.map((d) => {
             const final = selectedData
@@ -830,9 +847,11 @@ export const SliderComp = ({
           })}
       </Box>
       <Box position={'absolute'} right={'1px'} top={'50px'}>
-        <IconButton>
-          <KeyboardArrowRight />
-        </IconButton>
+        {isScrollable && (
+          <IconButton onClick={scrollToLeft}>
+            <KeyboardArrowRight />
+          </IconButton>
+        )}
       </Box>
     </Box>
   );
