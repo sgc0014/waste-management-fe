@@ -11,6 +11,8 @@ import {
   Tab,
   FormGroup
 } from 'react-bootstrap';
+import { countries } from '@/Helper';
+
 import { useDispatch, useSelector } from 'react-redux';
 import avatar from '../../assets/images/Frame.svg';
 import pencil from '../../assets/images/pen-to-square-regular.svg';
@@ -76,7 +78,7 @@ const Profile = (props) => {
     (state) => state.authReducer
   );
   const [userData, setUserData] = useState({});
-  const { user_id } = AuthData || {};
+  const { user_id,country } = AuthData || {};
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -159,12 +161,13 @@ const Profile = (props) => {
 
   useEffect(() => {
     if (userProfile) {
-      let { first_name, last_name, email, phone, profile_image } =
+      let { first_name, last_name, email, phone, profile_image} =
         userProfile || {};
       setFirstName(first_name);
       setLastName(last_name);
       setEmail(email);
       setPhone(phone);
+      setCountry(country ?countries.find(el => el?.label === country) : null);
       // setRole(role);
       setUserData(userProfile);
       setUserProfileImage(profile_image);

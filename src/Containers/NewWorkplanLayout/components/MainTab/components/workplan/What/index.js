@@ -1,47 +1,47 @@
-import { Typography as MuiTypography, Paper, styled } from "@mui/material";
-import { Box } from "@mui/system";
-import clsx from "clsx";
-import React, { useState } from "react";
+import { Typography as MuiTypography, Paper, styled } from '@mui/material';
+import { Box } from '@mui/system';
+import clsx from 'clsx';
+import React, { useState } from 'react';
 
-import { translate } from "@/helpers/common";
-import { useDispatch, useSelector } from "react-redux";
+import { translate } from '@/helpers/common';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   StyledTab,
-  StyledTabs,
-} from "../../../../../../../Components/CustomTabs";
-import { BackButton } from "@/Components/Buttons";
-import { setAllFilter } from "../../../../../../../Redux/Action/mapAction";
-import { setWorkplanAllFilter } from "../../../../../../../Redux/Action/workplanAction";
-import styles from "../../../../../layout.module.css";
-import Wrapper from "../Wrapper";
-import MeasuresComponent from "./components/Measures";
-import Target from "./components/Target";
-import ThresholdComponent from "./components/Threshold";
-import Logic from "./components/Logic";
-import WasteCategory from "./components/WasteCategory";
-import { CheckIsItAccessible } from "@/Helper";
-import { toast } from "react-toastify";
+  StyledTabs
+} from '../../../../../../../Components/CustomTabs';
+import { BackButton } from '@/Components/Buttons';
+import { setAllFilter } from '../../../../../../../Redux/Action/mapAction';
+import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
+import styles from '../../../../../layout.module.css';
+import Wrapper from '../Wrapper';
+import MeasuresComponent from './components/Measures';
+import Target from './components/Target';
+import ThresholdComponent from './components/Threshold';
+import Logic from './components/Logic';
+import WasteCategory from './components/WasteCategory';
+import { CheckIsItAccessible } from '@/Helper';
+import { toast } from 'react-toastify';
 
 const Typography = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== "open",
+  shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme, open, expand }) => ({
-  fontSize: "15px",
+  fontSize: '15px',
   fontWeight: 400,
-  lineHeight: "22.5px",
+  lineHeight: '22.5px'
 }));
 const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== "active",
+  shouldForwardProp: (prop) => prop !== 'active'
 })(({ theme, active }) => ({
-  fontSize: "14px",
+  fontSize: '14px',
   fontWeight: 500,
-  lineHeight: "18px",
+  lineHeight: '18px'
 }));
 const Typography2 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== "active",
+  shouldForwardProp: (prop) => prop !== 'active'
 })(({ theme, active }) => ({
-  fontSize: "12px",
+  fontSize: '12px',
   fontWeight: 500,
-  lineHeight: "18px",
+  lineHeight: '18px'
 }));
 
 function What({
@@ -58,39 +58,36 @@ function What({
   selectedVechile,
   setSelectedVechile,
   enableEdit,
-  visited,
+  visited
 }) {
   const dispatch = useDispatch();
 
-  const {
-    thresholdTab: value,
-    allSelectedRuleList
-  } = useSelector((state) => state.workplanReducer);
+  const { thresholdTab: value, allSelectedRuleList } = useSelector(
+    (state) => state.workplanReducer
+  );
   const anchorRef = React.useRef(null);
 
   // const [value, setValue] = useState(0);
 
   const handleChange = (event, newValue) => {
-    console.log("currentTab", newValue);
+    console.log('currentTab', newValue);
     // setValue(newValue);
-    if (value === 0 && newValue === 1 && allSelectedRuleList && allSelectedRuleList.length === 0) {
-      toast.error('Please select atleast one waste category.')
-      return
-
+    if (
+      value === 0 &&
+      newValue === 1 &&
+      allSelectedRuleList &&
+      allSelectedRuleList.length === 0
+    ) {
+      toast.error('Please select atleast one waste category.');
+      return;
     }
 
     dispatch(
       setWorkplanAllFilter({
-        thresholdTab: newValue,
+        thresholdTab: newValue
       })
     );
-
-
-
   };
-
-
-
 
   return (
     <div ref={anchorRef}>
@@ -98,25 +95,24 @@ function What({
         {!expand ? (
           <Box
             onClick={() => {
-              if (CheckIsItAccessible("add", "workplan")) {
+              if (CheckIsItAccessible('add', 'workplan')) {
                 toggleExpand();
                 setTimeout(() => {
-                  visited && visited?.length > 0 && visited.includes("what")
-                    ? setActiveTab("what")
-                    : setActiveTab("where");
+                  visited && visited?.length > 0 && visited.includes('what')
+                    ? setActiveTab('what')
+                    : setActiveTab('where');
                 }, 200);
               } else {
-                toast.error('You do not have permission to create the workplan')
-
+                toast.error(
+                  'You do not have permission to create the workplan'
+                );
               }
-
-
             }}
-            position={"relative"}
+            position={'relative'}
             sx={{}}
             className={styles.box}
           >
-            <Typography color="black"> {translate("What")}</Typography>
+            <Typography color="black"> {translate('What')}</Typography>
 
             {/* <Box
               display={"flex"}
@@ -140,31 +136,31 @@ function What({
         ) : (
           <Box
             onClick={() => {
-              visited && visited?.length > 0 && visited.includes("what")
-                ? setActiveTab("what")
-                : setActiveTab("where");
+              visited && visited?.length > 0 && visited.includes('what')
+                ? setActiveTab('what')
+                : setActiveTab('where');
             }}
-            position={"relative"}
+            position={'relative'}
             className={clsx(styles.normalBox1, {
-              [styles.active]: activeTab === "what",
+              [styles.active]: activeTab === 'what'
             })}
           >
             <Box
-              display={"flex"}
-              gap={"32px"}
+              display={'flex'}
+              gap={'32px'}
               justifyContent="space-between"
-              alignItems={"center"}
+              alignItems={'center'}
             >
               <Box>
-                <Typography1 color="black">{translate("What")} </Typography1>
-                {activeTab !== "what" ? (
+                <Typography1 color="black">{translate('What')} </Typography1>
+                {activeTab !== 'what' ? (
                   <Typography1 color="black">
-                    {" "}
-                    {translate("Measure")}
+                    {' '}
+                    {translate('Measure')}
                   </Typography1>
                 ) : (
                   <Typography2 color="black">
-                    {translate("Threshold")}
+                    {translate('Threshold')}
                   </Typography2>
                 )}
               </Box>
@@ -193,18 +189,18 @@ function What({
         expand={expand}
         activeTab={activeTab}
         anchorRef={anchorRef}
-        activeValue={"what"}
-        placement={"bottom"}
+        activeValue={'what'}
+        placement={'bottom'}
       >
         <Box
           component={Paper}
-          style={{ borderRadius: "30px" }}
-          width={"775px"}
-          boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
-          maxHeight={"533px"}
+          style={{ borderRadius: '30px' }}
+          width={'775px'}
+          boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
+          maxHeight={'555px'}
           dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
         >
-          <Box p={"20px"}>
+          <Box p={'20px'}>
             {enableEdit ? (
               <StyledTabs
                 value={value}
@@ -214,40 +210,40 @@ function What({
                 {value === 0 ? (
                   <StyledTab
                     whereSection={true}
-                    label={translate("Waste Category")}
+                    label={translate('Waste Category')}
                   />
                 ) : value === 1 ? (
                   <StyledTab
                     whereSection={true}
-                    label={translate("Collection Reason")}
+                    label={translate('Collection Reason')}
                     sx={{
-                      color: "text.primary",
-                      background: "#fff",
+                      color: 'text.primary',
+                      background: '#fff'
                     }}
-                    style={{ pointerEvents: "none" }}
+                    style={{ pointerEvents: 'none' }}
                   />
                 ) : value === 2 ? (
                   <StyledTab
                     whereSection={true}
-                    label={translate("Collection Logic")}
-                    style={{ pointerEvents: "none" }}
+                    label={translate('Collection Logic')}
+                    style={{ pointerEvents: 'none' }}
                     sx={{
-                      color: "text.primary",
-                      background: "#fff",
+                      color: 'text.primary',
+                      background: '#fff'
                     }}
                   />
                 ) : value === 3 ? (
                   <StyledTab
                     whereSection={true}
-                    label={translate("Collection Target")}
-                    style={{ pointerEvents: "none" }}
+                    label={translate('Collection Target')}
+                    style={{ pointerEvents: 'none' }}
                     sx={{
-                      color: "text.primary",
-                      background: "#fff",
+                      color: 'text.primary',
+                      background: '#fff'
                     }}
                   />
                 ) : (
-                  " "
+                  ' '
                 )}
               </StyledTabs>
             ) : (
@@ -259,16 +255,16 @@ function What({
                 <StyledTab
                   whatSection={true}
                   label={
-                    <Typography sx={{ textAlign: "center" }}>
-                      {translate("Waste")} <br /> {translate("Category")}
+                    <Typography sx={{ textAlign: 'center' }}>
+                      {translate('Waste')} <br /> {translate('Category')}
                     </Typography>
                   }
                 />
                 <StyledTab
                   whatSection={true}
                   label={
-                    <Typography sx={{ textAlign: "center" }}>
-                      {translate("Collection")} <br /> {translate("Reason")}
+                    <Typography sx={{ textAlign: 'center' }}>
+                      {translate('Collection')} <br /> {translate('Reason')}
                     </Typography>
                   }
                 />
@@ -276,16 +272,16 @@ function What({
                 <StyledTab
                   whatSection={true}
                   label={
-                    <Typography sx={{ textAlign: "center" }}>
-                      {translate("Collection")} <br /> {translate("Logic")}
+                    <Typography sx={{ textAlign: 'center' }}>
+                      {translate('Collection')} <br /> {translate('Logic')}
                     </Typography>
                   }
                 />
                 <StyledTab
                   whatSection={true}
                   label={
-                    <Typography sx={{ textAlign: "center" }}>
-                      {translate("Collection")} <br /> {translate("Target")}
+                    <Typography sx={{ textAlign: 'center' }}>
+                      {translate('Collection')} <br /> {translate('Target')}
                     </Typography>
                   }
                 />
@@ -293,8 +289,8 @@ function What({
             )}
           </Box>
 
-          <Box maxHeight={'533px'} height={"53vh"} overflow={"auto"}>
-            <Box p={"0 20px"} height={"433px"}>
+          <Box maxHeight={'555px'} height={'53vh'} overflow={'auto'}>
+            <Box p={'0 20px'} height={'433px'}>
               {value === 0 ? (
                 <WasteCategory
                   handleReset={handleReset}

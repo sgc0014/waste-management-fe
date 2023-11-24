@@ -331,6 +331,7 @@ const initialState = {
   allSelectedRuleList: [],
   selectedDriver: [],
   vehicleListing: [],
+  inputVechiles: [],
   workplanName: "",
   selectedWorkplanCountainers: [],
   selectWorkplanLoading: false,
