@@ -321,6 +321,7 @@ export const WhatPopover = ({
           vertical: 40,
           horizontal: 'left'
         }}
+        disableScrollLock={true}
       >
         <Box p={'10px'} minWidth={'233px'}>
           {!multiple ? (

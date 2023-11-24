@@ -17,7 +17,8 @@ import {
   ListItemButton,
   ListItemIcon,
   Collapse,
-  ClickAwayListener
+  ClickAwayListener,
+  Button
 } from '@mui/material';
 import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
@@ -33,6 +34,7 @@ import '../custom.css';
 import {
   Check,
   Close,
+  FilterAlt,
   KeyboardArrowDown,
   KeyboardArrowRight,
   KeyboardArrowUp,
@@ -128,6 +130,36 @@ function Header({
     { value: 'DEACTIVATED', label: translate('Deactivated'), color: '#EF0C1A' }, //workplan ended
     { value: 'ENDED', label: translate('Ended'), color: '#7239EA' } //workplan not scheduled for today or not executed
   ];
+  function formatCheckInOutDate() {
+    return moment().format('YYYY-MM-DD');
+  }
+  const handleResetFilter = () => {
+    dispatch(
+      setAllFilter({
+        searchValue: '',
+        searchPolygon: null,
+        selectedDate: {
+          name: '2023',
+          dateFrom: formatCheckInOutDate(),
+          dateTo: formatCheckInOutDate()
+        },
+        workplanSearchType: 'All',
+        selectedTruckWeight: null,
+        workplanSearchValue: ''
+      })
+    );
+
+    dispatch(
+      setWorkplanAllFilter({
+        selectedWorkplan: null,
+        selectedWorkplanCountainers: []
+      })
+    );
+
+    dispatch(onFetchWorkplanStart(undefined, 1, 10, 'All'));
+
+    handleVehicleClick(null);
+  };
   return (
     <Box>
       <Box display={'flex'} gap={'85px'}>
@@ -240,6 +272,8 @@ function Header({
                 alignItems={'center'}
                 gap={'5px'}
               >
+                <FilterCalendar headerDesign={true} />
+
                 <WhatPopover
                   title={'Collected Containers'}
                   subtitle={
@@ -270,6 +304,24 @@ function Header({
                   onClick={(v) => {}}
                   selected={null}
                 />
+                <Box
+                  display={'inline-flex'}
+                  gap={'3px'}
+                  alignItems={'center'}
+                  onClick={handleResetFilter}
+                  sx={{
+                    cursor: 'pointer',
+                    color: (theme) => theme.palette.grey3.main
+                  }}
+                >
+                  <Typography fontSize={'12px'}>Clear Filters</Typography>
+                  <Button
+                    disableRipple
+                    sx={{ background: '#F5F8FA', minWidth: '35px' }}
+                  >
+                    <FilterAlt fontSize="small" style={{ fill: '#7E8299' }} />
+                  </Button>
+                </Box>
               </Box>
             </Box>
           ) : lastOpenActiveMapTab === 'workplan' ? (
@@ -280,6 +332,8 @@ function Header({
                 alignItems={'center'}
                 gap={'5px'}
               >
+                <FilterCalendar headerDesign={true} />
+
                 <WhatPopover
                   title={'Workplan List'}
                   subtitle={
@@ -338,6 +392,24 @@ function Header({
                   }}
                   selected={workplanSearchType}
                 />
+                <Box
+                  display={'inline-flex'}
+                  gap={'3px'}
+                  alignItems={'center'}
+                  onClick={handleResetFilter}
+                  sx={{
+                    cursor: 'pointer',
+                    color: (theme) => theme.palette.grey3.main
+                  }}
+                >
+                  <Typography fontSize={'12px'}>Clear Filters</Typography>
+                  <Button
+                    disableRipple
+                    sx={{ background: '#F5F8FA', minWidth: '35px' }}
+                  >
+                    <FilterAlt fontSize="small" style={{ fill: '#7E8299' }} />
+                  </Button>
+                </Box>
               </Box>
             </Box>
           ) : lastOpenActiveMapTab === 'truck' ? (
@@ -348,6 +420,8 @@ function Header({
                 alignItems={'center'}
                 gap={'5px'}
               >
+                <FilterCalendar headerDesign={true} />
+
                 <WhatPopover
                   title={'Truck Weight List'}
                   subtitle={
@@ -384,6 +458,24 @@ function Header({
                   }}
                   selected={selectedTruckWeight?.SENSOR_WEIGHT_ID}
                 />
+                <Box
+                  display={'inline-flex'}
+                  gap={'3px'}
+                  alignItems={'center'}
+                  onClick={handleResetFilter}
+                  sx={{
+                    cursor: 'pointer',
+                    color: (theme) => theme.palette.grey3.main
+                  }}
+                >
+                  <Typography fontSize={'12px'}>Clear Filters</Typography>
+                  <Button
+                    disableRipple
+                    sx={{ background: '#F5F8FA', minWidth: '35px' }}
+                  >
+                    <FilterAlt fontSize="small" style={{ fill: '#7E8299' }} />
+                  </Button>
+                </Box>
               </Box>
             </Box>
           ) : (
@@ -444,6 +536,24 @@ function Header({
                   selected={null}
                 />
                 <FilterHeader headerDesign={true} />
+                <Box
+                  display={'inline-flex'}
+                  gap={'3px'}
+                  alignItems={'center'}
+                  onClick={handleResetFilter}
+                  sx={{
+                    cursor: 'pointer',
+                    color: (theme) => theme.palette.grey3.main
+                  }}
+                >
+                  <Typography fontSize={'12px'}>Clear Filters</Typography>
+                  <Button
+                    disableRipple
+                    sx={{ background: '#F5F8FA', minWidth: '35px' }}
+                  >
+                    <FilterAlt fontSize="small" style={{ fill: '#7E8299' }} />
+                  </Button>
+                </Box>
               </Box>
             </Box>
           )}
@@ -526,6 +636,7 @@ export const WhatPopover = ({
           vertical: 40,
           horizontal: 'left'
         }}
+        disableScrollLock={true}
       >
         <Box p={'10px'} minWidth={'233px'}>
           <Box p={'5px 0'}>
