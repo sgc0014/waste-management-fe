@@ -155,6 +155,8 @@ export default function ContainerReport() {
 
   const dispatch = useDispatch();
 
+  const userCountry = authState?.AuthData?.country;
+
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
@@ -300,7 +302,8 @@ export default function ContainerReport() {
         : undefined,
       show_only_status: finalShowStatus
         ? "'" + finalShowStatus + "'"
-        : undefined
+        : undefined,
+      country: userCountry ?? 'Israel'
     };
 
     return params;

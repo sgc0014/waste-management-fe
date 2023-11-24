@@ -135,6 +135,7 @@ export default function Input3Report() {
   } = useSelector((state) => state.filterReducer);
 
   const authState = useSelector((state) => state.authReducer);
+  const userCountry = authState?.AuthData?.country;
 
   const dispatch = useDispatch();
 
@@ -240,7 +241,8 @@ export default function Input3Report() {
         ? selectLiftTypeOptions.join(':')
         : undefined,
       lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
-      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
+      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
+      country: userCountry ?? 'Israel'
     };
 
     return params;

@@ -140,7 +140,7 @@ export default function TruckReport() {
   const authState = useSelector((state) => state.authReducer);
 
   const dispatch = useDispatch();
-
+  const userCountry = authState?.AuthData?.country;
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
@@ -248,7 +248,8 @@ export default function TruckReport() {
       position: selectBinPositionOptions.map((el) => el?.toUpperCase()),
       color: selectBinColorOptions.map((el) => el?.toUpperCase()),
       size: selectBinSizeOptions.map((el) => el?.toUpperCase()),
-      capacity: selectedCapacityOptions.map((el) => el?.toUpperCase())
+      capacity: selectedCapacityOptions.map((el) => el?.toUpperCase()),
+      country: userCountry ?? 'Israel'
     };
 
     return params;
