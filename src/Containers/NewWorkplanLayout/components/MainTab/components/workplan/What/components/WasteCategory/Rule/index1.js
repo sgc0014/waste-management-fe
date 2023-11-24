@@ -750,8 +750,9 @@ export const SliderComp = ({
       setfiltered(filteredData);
 
       // Check if the content is scrollable
-      // const container = sliderRef.current;
-      // setIsScrollable(container.scrollWidth > container.clientWidth);
+      const container = sliderRef.current;
+      setIsScrollable(container.scrollWidth > container.clientWidth);
+    } else {
       setfiltered([]);
     }
   }, [search, data, enableTab, activeTab]);
@@ -801,11 +802,11 @@ export const SliderComp = ({
         />
       </StyledBox>
       <Box position={'absolute'} left={'1px'} top={'52px'}>
-        {isScrollable && (
-          <IconButton onClick={scrollToRight}>
-            <KeyboardArrowLeft />
-          </IconButton>
-        )}
+        {/* {isScrollable && ( */}
+        <IconButton onClick={scrollToRight}>
+          <KeyboardArrowLeft />
+        </IconButton>
+        {/* )} */}
       </Box>
       <Box
         ref={sliderRef}
@@ -847,11 +848,11 @@ export const SliderComp = ({
           })}
       </Box>
       <Box position={'absolute'} right={'1px'} top={'50px'}>
-        {isScrollable && (
-          <IconButton onClick={scrollToLeft}>
-            <KeyboardArrowRight />
-          </IconButton>
-        )}
+        {/* {isScrollable && ( */}
+        <IconButton onClick={scrollToLeft}>
+          <KeyboardArrowRight />
+        </IconButton>
+        {/* )} */}
       </Box>
     </Box>
   );
