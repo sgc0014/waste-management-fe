@@ -17,10 +17,12 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  KeyboardArrowLeft,
+  KeyboardArrowRight,
   Remove,
   Search
 } from '@mui/icons-material';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import whiteDustbinsSvg from '../../../../../../../../../assets/images/white-dustbins.svg';
 import whiteClipboardSvg from '../../../../../../../../../assets/images/white-clipboard.svg';
 import whitePencilSvg from '../../../../../../../../../assets/images/white-pencil.svg';
@@ -47,6 +49,7 @@ const WasteCategoryList = ({
   setNameMode
 }) => {
   const dispatch = useDispatch();
+  const sliderRef = useRef();
 
   const [search, setSearch] = useState('');
   const [filtered, setfiltered] = useState([]);
@@ -100,6 +103,15 @@ const WasteCategoryList = ({
     dispatch(deleteWorkplanRuleDelete(openDelete));
     setOpenDelete(false);
   };
+
+  const scrollToLeft = () => {
+    sliderRef.current.scrollLeft += 100;
+  };
+
+  const scrollToRight = () => {
+    sliderRef.current.scrollLeft += -100;
+  };
+
   return (
     <Box sx={{ position: 'relative' }}>
       <CustomDialog
@@ -146,8 +158,9 @@ const WasteCategoryList = ({
         <Divider />
         <Box
           pb={'10px'}
+          pt={'10px'}
           display={'flex'}
-          alignItems={'center'}
+          alignItems={'start'}
           justifyContent={'space-between'}
         >
           <MuiTypography
@@ -155,14 +168,16 @@ const WasteCategoryList = ({
               whiteSpace: 'noWrap',
               marginTop: '18px',
               marginLeft: '7px',
-              fontWeight: 500
+              fontWeight: 500,
+              padding: 0,
+              margin: 0
             }}
           >
             {translate('Select Waste Category List')}(
             {allSelectedRuleList && allSelectedRuleList?.length})
           </MuiTypography>
 
-          <Box>
+          <Box display={'flex'} alignItems={'center'}>
             <TextField
               sx={{ maxWidth: '160px' }}
               value={search}
@@ -180,6 +195,14 @@ const WasteCategoryList = ({
               }}
               placeholder={translate('Search')}
             />
+            <Box>
+              <IconButton onClick={scrollToRight}>
+                <KeyboardArrowLeft />
+              </IconButton>
+              <IconButton onClick={scrollToLeft}>
+                <KeyboardArrowRight />
+              </IconButton>
+            </Box>
           </Box>
         </Box>
 
@@ -188,6 +211,7 @@ const WasteCategoryList = ({
           gap={'12px'}
           overflow={'auto hidden'}
           paddingBottom={'25px'}
+          ref={sliderRef}
         >
           {filtered &&
             filtered?.map((rule) => (
