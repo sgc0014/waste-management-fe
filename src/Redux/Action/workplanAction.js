@@ -2134,7 +2134,8 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
       editWorkplan,
       previewMode,
       containerOptions,
-      thresholdList
+      thresholdList,
+      allSelectedRuleList
     } = getState().workplanReducer;
     console.log(
       'payloaddd',
@@ -2238,6 +2239,11 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
 
         //mutate threshold to show currate value in preview screen
         dispatch(saveWorkplanRuleSuccess(formattedValue));
+        dispatch(
+          setWorkplanAllFilter({
+            allSelectedRuleList: [...allSelectedRuleList, id]
+          })
+        );
         const finalThresholdList = thresholdList.map((threshold) => {
           let newRule = threshold?.rules.map((rule) => {
             if (rule?.id === id) {
@@ -2247,6 +2253,11 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
           });
           return { ...threshold, rules: newRule };
         });
+        dispatch(
+          setWorkplanAllFilter({
+            allSelectedRuleList: [...allSelectedRuleList, data?.id]
+          })
+        );
         dispatch(
           setWorkplanAllFilter({
             thresholdList: finalThresholdList
@@ -2343,6 +2354,11 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
             : []
         };
         dispatch(saveWorkplanRuleSuccess(formattedValue));
+        dispatch(
+          setWorkplanAllFilter({
+            allSelectedRuleList: [...allSelectedRuleList, data?.id]
+          })
+        );
       } else {
         toast.error('Please select atleast one value.');
         dispatch(saveWorkplanRuleFail());
