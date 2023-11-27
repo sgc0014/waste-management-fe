@@ -16,7 +16,7 @@ import { Done, Edit, KeyboardArrowDown } from '@mui/icons-material';
 import successSvg from '../../../../../../../../../assets/images/success.svg';
 import greenSuccessSvg from '../../../../../../../../../assets/images/greenSuccess.svg';
 import errorSvg from '../../../../../../../../../assets/images/error.svg';
-import Rule from './Rule/index1';
+import Rule from './Rule/index';
 import { translate } from '@/helpers/common';
 import { BackButton, ContainedButton } from '@/Components/Buttons';
 import { useDispatch, useSelector } from 'react-redux';
