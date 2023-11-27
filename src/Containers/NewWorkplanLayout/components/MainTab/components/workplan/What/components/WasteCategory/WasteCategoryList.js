@@ -268,11 +268,11 @@ export const SingleWasteCategory1 = ({
 
   const handleClick = (event) => {
     event.stopPropagation();
-    if (selectedWaste?.id === rule?.id) {
-      setSelectedWaste(null);
-      setSelectedShowWaste(null);
+
+    if (checkifSelected(rule)) {
+      handleRemoveRule(rule);
     } else {
-      setSelectedWaste(rule);
+      handleAddRule(rule);
     }
   };
   const handleClickEye = (event) => {
@@ -301,6 +301,8 @@ export const SingleWasteCategory1 = ({
   return (
     <div key={key}>
       <Box
+        onMouseOver={() => setMouseOver(true)}
+        onMouseLeave={() => setMouseOver(false)}
         display={'flex'}
         alignItems={'end'}
         justifyContent={'center'}
@@ -312,10 +314,10 @@ export const SingleWasteCategory1 = ({
         onClick={(e) => handleClick(e)}
         position={'relative'}
         borderRadius={'8px'}
-        border={open ? '1px solid #DDDDDD' : 'none'}
+        border={checkifSelected(rule) ? '1px solid #DDDDDD' : 'none'}
         sx={{
           border: (theme) =>
-            open
+            checkifSelected(rule)
               ? '1px solid' + theme.palette.success.main
               : '1px solid #DDDDDD',
           cursor: 'pointer'
@@ -342,13 +344,16 @@ export const SingleWasteCategory1 = ({
                 borderRadius={'50%'}
                 padding={'13px'}
               >
-                {open && <Check color="success" fontSize="small" />}
+                {checkifSelected(rule) && (
+                  <Check color="success" fontSize="small" />
+                )}
               </Box>
             </Box>
 
             <Typography
               sx={{
-                color: (theme) => (open ? theme.palette.success.main : 'black'),
+                color: (theme) =>
+                  checkifSelected(rule) ? theme.palette.success.main : 'black',
                 width: '88px',
                 overflowWrap: 'break-word'
               }}
@@ -361,7 +366,7 @@ export const SingleWasteCategory1 = ({
           <Box
             sx={{
               display: 'flex',
-              visibility: open ? 'visible' : 'hidden',
+              visibility: mouseOver ? 'visible' : 'hidden',
               alignItems: 'center',
               gap: '7px',
               flexDirection: 'column'
@@ -414,292 +419,6 @@ export const SingleWasteCategory1 = ({
           </Box>
         </Box>
       </Box>
-    </div>
-  );
-};
-export const SingleWasteCategory = ({
-  edit = true,
-  rule,
-  setMode,
-
-  selectedRuleList,
-  key,
-
-  handleAddRule,
-  handleRemoveRule,
-  setNameMode,
-  handleClickOpenDelete
-}) => {
-  const dispatch = useDispatch();
-  const [open, setOpen] = React.useState(false);
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const [mouseOver, setMouseOver] = React.useState(false);
-
-  const handleClick = (event) => {
-    event.stopPropagation();
-
-    setAnchorEl(event.currentTarget);
-    setOpen((previousOpen) => !previousOpen);
-  };
-
-  const canBeOpen = open && Boolean(anchorEl);
-  const id = canBeOpen ? 'transition-popper' : undefined;
-  const handleClose = () => {
-    setOpen(false);
-  };
-
-  const checkifSelected = (threshold) =>
-    selectedRuleList?.find((el) => el === threshold?.id);
-
-  const ruleInfo = [
-    { label: 'container', value: rule?.containers },
-    {
-      label: 'container groups',
-      value: rule?.container_groups
-    },
-    { label: 'container regions', value: rule?.container_regions },
-    { label: 'container sites', value: rule?.container_sites },
-    { label: 'regular bin vehicles', value: rule?.regular_bin_vehicles },
-    { label: 'larger container vehicles', value: rule?.regular_bin_vehicles }
-  ];
-
-  const [hover, setHover] = React.useState('');
-  return (
-    <div key={key}>
-      <Box
-        width={'100%'}
-        display={'flex'}
-        alignItems={'center'}
-        justifyContent={'space-between'}
-        p={'16px 0'}
-        borderBottom={'1px solid #E2E2E2'}
-        key={rule?.id}
-        // onClick={(e) => {
-        //   e.stopPropagation();
-        //   handleSelectThreshold(threshold);
-        // }}
-      >
-        <Box
-          display={'flex'}
-          alignItems={'center'}
-          gap={'12px'}
-          sx={{
-            fontSize: '16px',
-            fontWeight: 400,
-            lineHeight: '18.72px',
-            height: '40px',
-            borderRadius: '40px',
-            cursor: 'pointer',
-            padding: '8px 17px 8px 20px',
-            border: checkifSelected(rule)
-              ? (theme) => `1px solid ${theme.palette.success.main}`
-              : `1px solid black`,
-            color: checkifSelected(rule) ? 'success.main' : 'black'
-          }}
-          onMouseOver={() => setMouseOver(true)}
-          onMouseLeave={() => setMouseOver(open ? true : false)}
-        >
-          <Typography>{rule?.name}</Typography>
-          <Box
-            sx={{
-              display: mouseOver && edit ? 'flex' : 'none',
-              alignItems: 'center',
-              gap: '7px'
-            }}
-          >
-            <img
-              src={hover === 'eye' ? greenEyeSvg : whiteEyeSvg}
-              alt="eye"
-              onClick={handleClick}
-              onMouseOver={() => setHover('eye')}
-              onMouseLeave={() => setHover('')}
-            />
-            <img
-              src={hover === 'edit' ? greenEditSvg : whitePencilSvg}
-              alt="eye"
-              onClick={() => {
-                dispatch(
-                  setWorkplanAllFilter({
-                    newRule: rule
-                  })
-                );
-                setMode('create');
-                setNameMode('saved');
-              }}
-              onMouseOver={() => setHover('edit')}
-              onMouseLeave={() => setHover('')}
-            />
-            <img
-              src={
-                hover === 'clipboard' ? greenClipboardSvg : whiteClipboardSvg
-              }
-              alt="eye"
-              onMouseOver={() => setHover('clipboard')}
-              onMouseLeave={() => setHover('')}
-            />
-            <img
-              src={hover === 'delete' ? greenDustbinSvg : whiteDustbinsSvg}
-              alt="dustbin"
-              onClick={() => {
-                handleClickOpenDelete(rule);
-              }}
-              onMouseOver={() => setHover('delete')}
-              onMouseLeave={() => setHover('')}
-            />
-          </Box>
-        </Box>
-        <Box sx={{ width: '330px', overflowX: 'auto' }}>
-          <Typography
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between'
-            }}
-          >
-            <ChevronLeft sx={{ marginRight: '5px' }} />
-
-            <Box
-              sx={{
-                display: 'inline-block',
-                width: '330px',
-                overflowX: 'auto'
-              }}
-            >
-              {ruleInfo
-                ?.filter((el) => el?.value?.length > 0)
-                .map((el) => {
-                  return (
-                    <span>
-                      {el?.value?.length} {el?.label}{' '}
-                    </span>
-                  );
-                })}
-            </Box>
-            {/* {ruleInfo?.containers?.length > 0 &&
-              `${ruleInfo?.containers?.length}  container`}
-
-            {ruleInfo?.container_groups?.length > 0 &&
-              ` ${ruleInfo?.containers_groups?.length}  groups`}
-            {ruleInfo?.container_sites?.length > 0 &&
-              ` ${ruleInfo?.container_sites?.length}  sites `}
-            {ruleInfo?.container_regions?.length > 0 &&
-              ` ${ruleInfo?.container_regions?.length}  regions `}
-            {ruleInfo?.regular_bin_vehicles?.length > 0 &&
-              ` ${ruleInfo?.regular_bin_vehicles?.length}  regular bin vehicles `}
-            {ruleInfo?.larger_container_vehicles?.length > 0 &&
-              ` ${ruleInfo?.larger_container_vehicles?.length}  larger container vechicles `} */}
-
-            <ChevronRight />
-          </Typography>
-        </Box>
-
-        <Box display={'flex'} gap={'4px'}>
-          <IconButton
-            sx={{
-              border: '1px solid #5E5E5E',
-              width: '32px',
-              height: '32px'
-            }}
-            onClick={() => {
-              handleAddRule(rule);
-            }}
-            disabled={checkifSelected(rule)}
-          >
-            <Add />
-          </IconButton>
-          <IconButton
-            onClick={() => {
-              handleRemoveRule(rule);
-            }}
-            sx={{
-              border: '1px solid #5E5E5E',
-              width: '32px',
-              height: '32px'
-            }}
-            disabled={!checkifSelected(rule)}
-          >
-            <Remove />
-          </IconButton>
-        </Box>
-      </Box>
-      {/* Popper */}
-      <ClickAwayListener onClickAway={handleClose}>
-        <Popper
-          id={id}
-          open={open}
-          anchorEl={anchorEl}
-          transition
-          placement="bottom"
-          style={{
-            zIndex: '1800',
-            marginLeft: '1rem'
-          }}
-        >
-          {({ TransitionProps }) => (
-            <Fade {...TransitionProps} timeout={350}>
-              <Box
-                sx={{
-                  p: 3,
-                  bgcolor: 'background.paper',
-                  boxShadow: '0px 0px 20px 10px rgba(0, 0, 0, 0.05)',
-                  borderRadius: '10px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'flex-start',
-                  gap: '1.3rem',
-                  maxHeight: '400px',
-                  overflowY: 'auto',
-
-                  '&::-webkit-scrollbar': {
-                    width: '4px',
-                    height: '54px'
-                  },
-                  '&::-webkit-scrollbar-thumb': {
-                    background: '#B5B5C3',
-                    borderRadius: '5px'
-                  }
-                }}
-              >
-                <Typography sx={{ fontSize: '13px' }}>
-                  {translate('View')} {rule?.name}
-                </Typography>
-
-                {ruleInfo
-                  ?.filter((el) => el?.value?.length > 0)
-                  .map((el) => (
-                    <Typography>
-                      <Box
-                        sx={{
-                          display: 'flex',
-                          alignItems: 'center'
-                        }}
-                      >
-                        {' '}
-                        <ChevronLeft />
-                        <Typography
-                          sx={{ display: 'flex', whiteSpace: 'noWrap' }}
-                        >
-                          {el?.value?.length} {el?.label}
-                        </Typography>
-                        <ChevronRight />
-                      </Box>
-
-                      <Box>
-                        {el?.value?.map((item) => (
-                          <Typography
-                            sx={{ color: '#A1A5B7', marginLeft: '1rem' }}
-                          >
-                            {item?.name}
-                          </Typography>
-                        ))}
-                      </Box>
-                    </Typography>
-                  ))}
-              </Box>
-            </Fade>
-          )}
-        </Popper>
-      </ClickAwayListener>
     </div>
   );
 };
