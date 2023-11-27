@@ -195,9 +195,9 @@ function What({
         <Box
           component={Paper}
           style={{ borderRadius: '30px' }}
+          paddingBottom={'14px'}
           width={'775px'}
           boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
-          maxHeight={'555px'}
           dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
         >
           <Box p={'20px'}>
@@ -289,8 +289,8 @@ function What({
             )}
           </Box>
 
-          <Box maxHeight={'555px'} height={'53vh'} overflow={'auto'}>
-            <Box p={'0 20px'} height={'433px'}>
+          <Box maxHeight={'555px'} overflow={'auto'}>
+            <Box p={'0 20px'} height={'44vh'}>
               {value === 0 ? (
                 <WasteCategory
                   handleReset={handleReset}
