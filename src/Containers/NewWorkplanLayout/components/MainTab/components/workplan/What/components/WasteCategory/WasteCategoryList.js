@@ -88,7 +88,7 @@ const WasteCategoryList = ({
     } else {
       setfiltered([]);
     }
-  }, [search]);
+  }, [search, ruleList]);
 
   const handleClickOpenDelete = (workplan) => {
     setOpenDelete(workplan);
@@ -268,11 +268,11 @@ export const SingleWasteCategory1 = ({
 
   const handleClick = (event) => {
     event.stopPropagation();
-    if (selectedWaste?.id === rule?.id) {
-      setSelectedWaste(null);
-      setSelectedShowWaste(null);
+
+    if (checkifSelected(rule)) {
+      handleRemoveRule(rule);
     } else {
-      setSelectedWaste(rule);
+      handleAddRule(rule);
     }
   };
   const handleClickEye = (event) => {
@@ -301,6 +301,8 @@ export const SingleWasteCategory1 = ({
   return (
     <div key={key}>
       <Box
+        onMouseOver={() => setMouseOver(true)}
+        onMouseLeave={() => setMouseOver(false)}
         display={'flex'}
         alignItems={'end'}
         justifyContent={'center'}
@@ -312,10 +314,10 @@ export const SingleWasteCategory1 = ({
         onClick={(e) => handleClick(e)}
         position={'relative'}
         borderRadius={'8px'}
-        border={open ? '1px solid #DDDDDD' : 'none'}
+        border={checkifSelected(rule) ? '1px solid #DDDDDD' : 'none'}
         sx={{
           border: (theme) =>
-            open
+            checkifSelected(rule)
               ? '1px solid' + theme.palette.success.main
               : '1px solid #DDDDDD',
           cursor: 'pointer'
@@ -342,13 +344,16 @@ export const SingleWasteCategory1 = ({
                 borderRadius={'50%'}
                 padding={'13px'}
               >
-                {open && <Check color="success" fontSize="small" />}
+                {checkifSelected(rule) && (
+                  <Check color="success" fontSize="small" />
+                )}
               </Box>
             </Box>
 
             <Typography
               sx={{
-                color: (theme) => (open ? theme.palette.success.main : 'black'),
+                color: (theme) =>
+                  checkifSelected(rule) ? theme.palette.success.main : 'black',
                 width: '88px',
                 overflowWrap: 'break-word'
               }}
@@ -361,7 +366,7 @@ export const SingleWasteCategory1 = ({
           <Box
             sx={{
               display: 'flex',
-              visibility: open ? 'visible' : 'hidden',
+              visibility: mouseOver ? 'visible' : 'hidden',
               alignItems: 'center',
               gap: '7px',
               flexDirection: 'column'
@@ -417,6 +422,7 @@ export const SingleWasteCategory1 = ({
     </div>
   );
 };
+
 export const SingleWasteCategory = ({
   edit = true,
   rule,
@@ -512,38 +518,6 @@ export const SingleWasteCategory = ({
               alt="eye"
               onClick={handleClick}
               onMouseOver={() => setHover('eye')}
-              onMouseLeave={() => setHover('')}
-            />
-            <img
-              src={hover === 'edit' ? greenEditSvg : whitePencilSvg}
-              alt="eye"
-              onClick={() => {
-                dispatch(
-                  setWorkplanAllFilter({
-                    newRule: rule
-                  })
-                );
-                setMode('create');
-                setNameMode('saved');
-              }}
-              onMouseOver={() => setHover('edit')}
-              onMouseLeave={() => setHover('')}
-            />
-            <img
-              src={
-                hover === 'clipboard' ? greenClipboardSvg : whiteClipboardSvg
-              }
-              alt="eye"
-              onMouseOver={() => setHover('clipboard')}
-              onMouseLeave={() => setHover('')}
-            />
-            <img
-              src={hover === 'delete' ? greenDustbinSvg : whiteDustbinsSvg}
-              alt="dustbin"
-              onClick={() => {
-                handleClickOpenDelete(rule);
-              }}
-              onMouseOver={() => setHover('delete')}
               onMouseLeave={() => setHover('')}
             />
           </Box>
