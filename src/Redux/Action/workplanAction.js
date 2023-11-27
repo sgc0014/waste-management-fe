@@ -287,13 +287,13 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           : [],
         larger_container_vehicles: !!data?.larger_container_vehicles.length
           ? data?.larger_container_vehicles.map((el) => ({
-              name: el?.licence_plate,
+              name: el?.vehicle_name,
               value: el?.id
             }))
           : [],
         regular_bin_vehicles: !!data?.regular_bin_vehicles.length
           ? data?.regular_bin_vehicles.map((el) => ({
-              name: el?.licence_plate,
+              name: el?.vehicle_name,
               value: el?.id
             }))
           : []
