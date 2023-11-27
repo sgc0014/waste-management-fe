@@ -154,7 +154,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            regular_bin_vehicles: [...regular_bin_vehicles, vechile]
+            larger_container_vehicles: [...larger_container_vehicles, vechile]
             // containers: [],
           }
         })
@@ -252,7 +252,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            regular_bin_vehicles: [...regular_bin_vehicles, vechile]
+            larger_container_vehicles: [...larger_container_vehicles, vechile]
             // containers: [],
           }
         })
@@ -376,7 +376,12 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           setWorkplanAllFilter({
             newRule: {
               ...newRule,
-              regular_bin_vehicles: vehicleListing?.map((el) => el?.id)
+              regular_bin_vehicles: !!vehicleListing.length
+                ? vehicleListing.map((el) => ({
+                    name: el?.licence_plate,
+                    value: el?.id
+                  }))
+                : []
             }
           })
         );
@@ -397,7 +402,12 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           setWorkplanAllFilter({
             newRule: {
               ...newRule,
-              larger_container_vehicles: vehicleListing?.map((el) => el?.id)
+              larger_container_vehicles: !!vehicleListing.length
+                ? vehicleListing.map((el) => ({
+                    name: el?.licence_plate,
+                    value: el?.id
+                  }))
+                : []
             }
           })
         );
@@ -561,13 +571,22 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           <Box>
             <SliderComp
               selectedData={regular_bin_vehicles}
-              handleAddData={(el) => handleAddVechile(el, 'regular')}
-              handleRemoveData={(el) => handleRemoveVechile(el, 'regular')}
+              handleAddData={(el, data) => handleAddVechile(data, 'regular')}
+              handleRemoveData={(el, data) =>
+                handleRemoveVechile(data, 'regular')
+              }
               enableTab={enableTab}
               handleReset={handleReset}
               title={'Vehicle List'}
               handleSetTab={handleSetTab}
-              data={vehicleListing?.map((el) => el?.id)}
+              data={
+                vehicleListing
+                  ? vehicleListing.map((el) => ({
+                      name: el?.licence_plate,
+                      value: el?.id
+                    }))
+                  : []
+              }
               handleAddParentData={() => {
                 handleSetTab('regular');
               }}
@@ -581,13 +600,22 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           <Box>
             <SliderComp
               selectedData={larger_container_vehicles}
-              handleAddData={(el) => handleAddVechile(el, 'large')}
-              handleRemoveData={(el) => handleRemoveVechile(el, 'large')}
+              handleAddData={(el, data) => handleAddVechile(data, 'large')}
+              handleRemoveData={(el, data) =>
+                handleRemoveVechile(data, 'large')
+              }
               enableTab={enableTab}
               handleReset={handleReset}
               title={'Vehicle List'}
               handleSetTab={handleSetTab}
-              data={vehicleListing?.map((el) => el?.id)}
+              data={
+                vehicleListing
+                  ? vehicleListing.map((el) => ({
+                      name: el?.licence_plate,
+                      value: el?.id
+                    }))
+                  : []
+              }
               handleAddParentData={() => {
                 handleSetTab('large');
               }}
@@ -609,7 +637,8 @@ const StyledBox = styled((props) => {
   background: '#F8F8F8',
   color: '#fff',
   border: `1px solid #E9E9ED`,
-  height: '46px'
+  height: '46px',
+  position: 'relative'
 }));
 const ParentCard = ({ setCurrentTab, title, active, currentTab }) => {
   return (
@@ -676,6 +705,9 @@ export const SliderComp = ({
 }) => {
   const [search, setSearch] = useState('');
   const [filtered, setfiltered] = useState([]);
+
+  const [isScrollable, setIsScrollable] = useState(true);
+
   useEffect(() => {
     console.log('data====>', data);
     if (data) {
@@ -716,13 +748,26 @@ export const SliderComp = ({
       // Sort the filtered data using the custom sort function
       filteredData.sort(customSort);
       setfiltered(filteredData);
+
+      // Check if the content is scrollable
+      const container = sliderRef.current;
+      setIsScrollable(container.scrollWidth > container.clientWidth);
     } else {
       setfiltered([]);
     }
   }, [search, data, enableTab, activeTab]);
+  const sliderRef = useRef();
+
+  const scrollToLeft = () => {
+    sliderRef.current.scrollLeft += 100;
+  };
+
+  const scrollToRight = () => {
+    sliderRef.current.scrollLeft += -100;
+  };
 
   return (
-    <Box mt={'30px'}>
+    <Box mt={'30px'} position={'relative'}>
       <StyledBox
         display={'flex'}
         alignItems="center"
@@ -756,15 +801,24 @@ export const SliderComp = ({
           placeholder={translate('Search')}
         />
       </StyledBox>
-      {console.log('selectedData', selectedData)}
+      <Box position={'absolute'} left={'1px'} top={'52px'}>
+        {/* {isScrollable && ( */}
+        <IconButton onClick={scrollToRight}>
+          <KeyboardArrowLeft />
+        </IconButton>
+        {/* )} */}
+      </Box>
       <Box
+        ref={sliderRef}
         display="flex"
         alignItems="center"
         gap={'5px'}
-        maxWidth={'97%'}
+        maxWidth={'100%'}
         overflow="auto"
-        margin={'7px auto'}
         paddingBottom={'21px'}
+        position={'relative'}
+        pl={'9px'}
+        margin={'7px 40px 8px 38px'}
       >
         {filtered &&
           filtered.map((d) => {
@@ -792,6 +846,13 @@ export const SliderComp = ({
               ></StyledChip>
             );
           })}
+      </Box>
+      <Box position={'absolute'} right={'1px'} top={'50px'}>
+        {/* {isScrollable && ( */}
+        <IconButton onClick={scrollToLeft}>
+          <KeyboardArrowRight />
+        </IconButton>
+        {/* )} */}
       </Box>
     </Box>
   );

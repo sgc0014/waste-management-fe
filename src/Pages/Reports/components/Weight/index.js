@@ -154,6 +154,7 @@ export default function ContainerReport() {
   const { allRegion } = useSelector((state) => state.regionReducer);
 
   const authState = useSelector((state) => state.authReducer);
+  const userCountry = authState?.AuthData?.country;
 
   const dispatch = useDispatch();
 
@@ -347,7 +348,9 @@ export default function ContainerReport() {
 
       group_by: group_by ? group_by?.value : undefined,
       lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
-      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
+      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
+    country: userCountry ?? 'Israel'
+
     };
 
     return params;

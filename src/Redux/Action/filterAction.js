@@ -572,6 +572,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     selectedSite,
     selectedRegion
   } = filterState;
+  const userCountry = authState?.AuthData?.country;
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
@@ -743,7 +744,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
 
     group_by: group_by ? group_by?.value : undefined,
     lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
-    lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
+    lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
+    country: userCountry ?? 'Israel'
   };
 
   return params;
@@ -797,7 +799,7 @@ export const filterWeightQueryParams = (
     selectedEntrancePoint,
     selectedExitPoint
   } = filterState;
-
+  const userCountry = authState?.AuthData?.country;
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
@@ -969,7 +971,8 @@ export const filterWeightQueryParams = (
 
     show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
 
-    group_by: group_by ? group_by?.value : undefined
+    group_by: group_by ? group_by?.value : undefined,
+    country: userCountry ?? 'Israel'
   };
 
   return params;
@@ -1185,6 +1188,7 @@ export const containerFilterQueryParams = (
     containersData,
     containersData.filter((el) => selectedContainers.includes(el?.container_id))
   );
+  const userCountry = authState?.AuthData?.country;
 
   const finalContainer =
     dashboardType === 'containerGroup' &&
@@ -1283,7 +1287,8 @@ export const containerFilterQueryParams = (
     show_only_capacity: finalShowcapacity
       ? "'" + finalShowcapacity + "'"
       : undefined,
-    show_only_status: finalShowStatus ? "'" + finalShowStatus + "'" : undefined
+    show_only_status: finalShowStatus ? "'" + finalShowStatus + "'" : undefined,
+    country: userCountry ?? 'Israel'
   };
 
   return params;
