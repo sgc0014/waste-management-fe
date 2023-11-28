@@ -10,44 +10,56 @@ import { translate } from '../../helpers/common';
 function ViewLocationTypeModel(props) {
   const { locationTypeDetails } = props;
 
-  const [locationTypeName, setLocationTypeName] = useState("");
-  const [locationDescription, setLocationDescription] = useState("");
+  const [locationTypeName, setLocationTypeName] = useState('');
+  const [locationDescription, setLocationDescription] = useState('');
   const [locationTypeAttribute, setLocationTypeAttribute] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
-  const [createdBy, setCreatedBy] = useState("");
-
+  const [createdBy, setCreatedBy] = useState('');
 
   useEffect(() => {
     setLocationTypeName(locationTypeDetails?.name);
     setLocationDescription(locationTypeDetails?.description);
-    setLocationTypeAttribute(locationTypeDetails?.attribute || "");
+    setLocationTypeAttribute(locationTypeDetails?.attribute || '');
     setCustomerGroups(locationTypeDetails?.customer);
-    setCreatedBy(`${locationTypeDetails?.created_by?.username} ${moment(locationTypeDetails?.createdAt).format("DD-MM-YYYY")}`);
+    setCreatedBy(
+      `${locationTypeDetails?.created_by?.username} ${moment(
+        locationTypeDetails?.createdAt
+      ).format('DD-MM-YYYY')}`
+    );
   }, [locationTypeDetails]);
 
-  function handleHideViewLocationDetailsModel() { props.onHide() }
-  function handleCancelLocationTypeDetailsView() { props.onCancel() }
-  function handleDeleteLocationTypeDetails() { props.onDelete() }
-  function handleEditLocationTypeDetails() { props.onEdit() }
+  function handleHideViewLocationDetailsModel() {
+    props.onHide();
+  }
+  function handleCancelLocationTypeDetailsView() {
+    props.onCancel();
+  }
+  function handleDeleteLocationTypeDetails() {
+    props.onDelete();
+  }
+  function handleEditLocationTypeDetails() {
+    props.onEdit();
+  }
 
   return (
     <Modal
       show={props.visibility}
       className="new-wastemgmt-model"
       onHide={handleHideViewLocationDetailsModel}
-      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
-
+      dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("View Location Type")} </Modal.Title>
+        <Modal.Title>{translate('View Location Type')} </Modal.Title>
       </Modal.Header>
-      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+      <Modal.Body
+        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      >
         <Form>
           <Row>
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  {translate("Location_Type_Name")}
+                  {translate('Location_Type_Name')}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
@@ -62,7 +74,7 @@ function ViewLocationTypeModel(props) {
             <Col lg={6}>
               <Form.Group className=" " controlId="">
                 <Form.Label>
-                  {translate("Location_Type_Attribute")}
+                  {translate('Location_Type_Attribute')}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Select
@@ -70,39 +82,42 @@ function ViewLocationTypeModel(props) {
                   value={locationTypeAttribute}
                   disabled
                 >
-                  <option>{translate("Select_Attribute")} </option>
+                  <option>{translate('Select_Attribute')} </option>
                   <option value="STARTING POINT">
-                    {" "}
-                    {translate("Starting_Point")}{" "}
+                    {' '}
+                    {translate('Starting_Point')}{' '}
                   </option>
                   <option value="ENDING POINT">
-                    {" "}
-                    {translate("Ending_Point")}{" "}
+                    {' '}
+                    {translate('Ending_Point')}{' '}
                   </option>
                   <option value="DUMPING STATION">
-                    {" "}
-                    {translate("Dumping_Station")}{" "}
+                    {' '}
+                    {translate('Dumping_Station')}{' '}
                   </option>
                 </Form.Select>
               </Form.Group>
             </Col>
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>{translate("Description")} </Form.Label>
+                <Form.Label>{translate('Description')} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
                     placeholder="Short_Description_Here_(50_words)"
-                    style={{ height: "150px" }}
+                    style={{ height: '150px' }}
                     value={locationDescription}
                     readOnly
                   />
                 </FloatingLabel>
               </Form.Group>
             </Col>
-            {CheckIsItAccessible("assignCustomer", "customer") && (
+            {CheckIsItAccessible('assignCustomer', 'customer') && (
               <Col lg={12} className="my-3">
-                <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                <Form.Label>
+                  {translate('Assign_Customer(s)')}
+                  <span className="require-star">*</span>
+                </Form.Label>
                 <CustomMultiSelect
                   displayValue="customer_name"
                   selectedValues={customerGroups}
@@ -112,31 +127,33 @@ function ViewLocationTypeModel(props) {
             )}
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>{translate("Created_by")}</Form.Label>
+                <Form.Label>{translate('Created_by')}</Form.Label>
                 <Form.Control type="text" value={createdBy} disabled />
               </Form.Group>
             </Col>
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+      <Modal.Footer
+        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      >
         <div className="model-footer-left">
           <Button
             className="btn-null"
             variant=""
             onClick={handleCancelLocationTypeDetailsView}
           >
-            {translate("Cancel")}
+            {translate('Cancel')}
           </Button>
         </div>
         <div className="model-footer-right">
-          {CheckIsItAccessible("delete", "locationtype") && (
+          {CheckIsItAccessible('delete', 'locationtype') && (
             <Button
               className="btn-outline"
               variant=""
               onClick={handleDeleteLocationTypeDetails}
             >
-              {translate("Delete")}
+              {translate('Delete')}
             </Button>
           )}
           <Button
@@ -144,7 +161,7 @@ function ViewLocationTypeModel(props) {
             variant=""
             onClick={handleEditLocationTypeDetails}
           >
-            {translate("Edit")}
+            {translate('Edit')}
           </Button>
         </div>
       </Modal.Footer>
