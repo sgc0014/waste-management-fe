@@ -366,7 +366,7 @@ export const SingleWasteCategory1 = ({
           <Box
             sx={{
               display: 'flex',
-              visibility: mouseOver ? 'visible' : 'hidden',
+              visibility: mouseOver && edit ? 'visible' : 'hidden',
               alignItems: 'center',
               gap: '7px',
               flexDirection: 'column'
