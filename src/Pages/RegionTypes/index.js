@@ -27,11 +27,12 @@ import {
   getRegionTypesList,
   setInitialVal
 } from '../../Redux/Action/regionAction';
-import {
-  getAllCustomerNamesList
-} from '../../Redux/Action/userAction';
+import { getAllCustomerNamesList } from '../../Redux/Action/userAction';
 import addIconColor from '../../assets/images/add-iconColor.svg';
-import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
+import {
+  getLanguageBasedAlignmentTable,
+  translate
+} from '../../helpers/common';
 import AddSiteTypeModal from './AddSiteTypeModal';
 import DeleteAllSiteTypeModal from './DeleteAllSiteTypeModal';
 import DeleteSiteTypeModal from './DeleteSiteTypeModal';
@@ -138,6 +139,13 @@ function Zones() {
       toast.error('Please enter region type name.');
       requiredCheck = true;
     }
+    if (
+      CheckIsItAccessible('assignCustomer', 'customer') &&
+      Customers.length === 0
+    ) {
+      toast.error('Please select customer');
+      requiredCheck = true;
+    }
     if (requiredCheck) {
       return false;
     }
@@ -187,7 +195,7 @@ function Zones() {
     axios
       .delete(
         process.env.REACT_APP_BASE_API_URL +
-        `region/deleteSingleRegionType/${locationTypedeleteId}`,
+          `region/deleteSingleRegionType/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -228,7 +236,8 @@ function Zones() {
 
     axios
       .get(
-        process.env.REACT_APP_BASE_API_URL + `region/accessSingleRegionType/${id}`,
+        process.env.REACT_APP_BASE_API_URL +
+          `region/accessSingleRegionType/${id}`,
         config
       )
       .then((response) => {
@@ -245,6 +254,13 @@ function Zones() {
       toast.error('Please enter region type name.');
       requiredCheck = true;
     }
+    if (
+      CheckIsItAccessible('assignCustomer', 'customer') &&
+      Customers.length === 0
+    ) {
+      toast.error('Please select customer');
+      requiredCheck = true;
+    }
     if (requiredCheck) {
       return false;
     }
@@ -253,7 +269,7 @@ function Zones() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-        `region/updateSingleRegionType/${editId}/`,
+          `region/updateSingleRegionType/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
@@ -446,23 +462,22 @@ function Zones() {
                       </div>
                     ) : (
                       <>
-                        {!isExpired &&
-                          CheckIsItAccessible('add', 'site') && (
-                            <Nav.Link>
-                              <Button
-                                variant=""
-                                className="btn btn-fill"
-                                onClick={() => {
-                                  setFilterModal(false);
-                                  handleShow();
-                                  setCustomers([]);
-                                }}
-                              >
-                                <img src={addIconColor} alt="" />
-                                {translate('Add_Region_Type')}
-                              </Button>
-                            </Nav.Link>
-                          )}
+                        {!isExpired && CheckIsItAccessible('add', 'site') && (
+                          <Nav.Link>
+                            <Button
+                              variant=""
+                              className="btn btn-fill"
+                              onClick={() => {
+                                setFilterModal(false);
+                                handleShow();
+                                setCustomers([]);
+                              }}
+                            >
+                              <img src={addIconColor} alt="" />
+                              {translate('Add_Region_Type')}
+                            </Button>
+                          </Nav.Link>
+                        )}
                       </>
                     )}
                     <AddSiteTypeModal
@@ -491,11 +506,21 @@ function Zones() {
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('Region_Type_Name')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('DESCRIPTION')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_BY')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_AT')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('Action')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate('Region_Type_Name')}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate('DESCRIPTION')}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate('CREATED_BY')}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate('CREATED_AT')}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate('Action')}
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -516,13 +541,17 @@ function Zones() {
                                     />
                                   )}
                                 </td>
-                                <td style={getLanguageBasedAlignmentTable()}>{data.name}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>
+                                  {data.name}
+                                </td>
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="description-data">
                                     {data.description}
                                   </p>
                                 </td>
-                                <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.username}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>
+                                  {data?.created_by?.username}
+                                </td>
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="date-data">
                                     {moment(data.updated_at).format(
@@ -543,46 +572,46 @@ function Zones() {
                                         'view',
                                         'zonetype'
                                       ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              handleLocationEdit(data.id, 'View');
-                                            }}
-                                          >
-                                            {translate('View')}
-                                          </Dropdown.Item>
-                                        )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationEdit(data.id, 'View');
+                                          }}
+                                        >
+                                          {translate('View')}
+                                        </Dropdown.Item>
+                                      )}
                                       {CheckIsItAccessible(
                                         'change',
                                         'zonetype'
                                       ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              handleLocationEdit(data.id, 'Edit');
-                                            }}
-                                          >
-                                            {translate('Edit')}
-                                          </Dropdown.Item>
-                                        )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationEdit(data.id, 'Edit');
+                                          }}
+                                        >
+                                          {translate('Edit')}
+                                        </Dropdown.Item>
+                                      )}
                                       {(roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           'delete',
                                           'location'
                                         )) ||
-                                        (AuthData?.role === 'customer' &&
-                                          AuthData?.user_id ===
+                                      (AuthData?.role === 'customer' &&
+                                        AuthData?.user_id ===
                                           data?.created_by?.id &&
-                                          CheckIsItAccessible(
-                                            'delete',
-                                            'location'
-                                          )) ? (
+                                        CheckIsItAccessible(
+                                          'delete',
+                                          'location'
+                                        )) ? (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {
                                             handleLocationTypeDelete(data.id);
                                           }}
-                                        // onClick={setshowDeleteModal}
+                                          // onClick={setshowDeleteModal}
                                         >
                                           {translate('Delete')}
                                         </Dropdown.Item>

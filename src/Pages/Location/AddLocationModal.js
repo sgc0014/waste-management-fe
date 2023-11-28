@@ -95,7 +95,7 @@ function AddLocationModel(props) {
   };
 
   function createLocation() {
-    const isValidLocationDetails = validateLocationDetails({ locationName, address, locationType });
+    const isValidLocationDetails = validateLocationDetails({ locationName, address, locationType,customerGroups });
     if (isValidLocationDetails) {
       let customerIds = customerGroups.map((data) => data.id);
       const locationDetailsJson = generateLocationDetailsJson({ locationName, description, address, coords, geofenceRadius, locationType, customerIds });
@@ -162,7 +162,10 @@ function AddLocationModel(props) {
             </Col>
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
-                <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                <Form.Label>{translate("Assign_Customer(s)")}
+                <span className="require-star">*</span>
+                
+                </Form.Label>
                 <CustomMultiSelect
                   options={allCustomerNamesList}
                   displayValue={"customer_name"}

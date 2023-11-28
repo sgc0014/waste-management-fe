@@ -1,13 +1,13 @@
-import { Button, Col, Form, Modal, Row } from "react-bootstrap";
-import MapboxPolygon from "../../Components/Map/MapboxPolygon";
-import { Wrapper } from "@googlemaps/react-wrapper";
-import { CheckIsItAccessible } from "../../Helper";
-import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import zoneIcon from "../../assets/images/activity_zone.svg";
-import deleteIcon from "../../assets/images/delete.svg";
-import { translate } from "../../helpers/common";
-import { useDispatch, useSelector } from "react-redux";
-import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction";
+import { Button, Col, Form, Modal, Row } from 'react-bootstrap';
+import MapboxPolygon from '../../Components/Map/MapboxPolygon';
+import { Wrapper } from '@googlemaps/react-wrapper';
+import { CheckIsItAccessible } from '../../Helper';
+import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
+import zoneIcon from '../../assets/images/activity_zone.svg';
+import deleteIcon from '../../assets/images/delete.svg';
+import { translate } from '../../helpers/common';
+import { useDispatch, useSelector } from 'react-redux';
+import { getAllCitiesByCustomer } from '@/Redux/Action/cityAction';
 
 export const EditZone = ({
   EditZoneName,
@@ -39,31 +39,24 @@ export const EditZone = ({
   EditCities,
   setEditCities
 }) => {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setEditCustomers(selectedCustomerList);
-    const customerIds = selectedCustomerList.map(
-      (el) => el?.id
-    );
+    const customerIds = selectedCustomerList.map((el) => el?.id);
 
     if (
       customerIds.length > 0 &&
-      CheckIsItAccessible("assignCustomer", "customer")
+      CheckIsItAccessible('assignCustomer', 'customer')
     ) {
       dispatch(getAllCitiesByCustomer(customerIds));
-
-
     }
   };
 
-
   const handleAssignCities = (selectedTypeList = []) => {
     setEditCities(selectedTypeList);
-
-
   };
 
   return (
@@ -85,7 +78,7 @@ export const EditZone = ({
             onChange={(e) => setEditZoneType(e.target.value)}
             disabled={!MapEditMode}
           >
-            <option>{translate("Select_Zone_Type")}</option>
+            <option>{translate('Select_Zone_Type')}</option>
             {allZoneType?.results?.map((data, index) => {
               return (
                 <option
@@ -100,15 +93,15 @@ export const EditZone = ({
           </Form.Select>
         </div>
         <div className="zone-map-right">
-          {CheckIsItAccessible("change", "zone") && (
+          {CheckIsItAccessible('change', 'zone') && (
             <Button variant="" className="btn-null" onClick={handleEditMode}>
-              {translate("Edit_Mode")}
+              {translate('Edit_Mode')}
             </Button>
           )}
           <div className="zone-map-save-cancel">
             {UpdatedZone ? (
               <Button variant="" className="zone-btn-saved">
-                {translate("Saved")}
+                {translate('Saved')}
               </Button>
             ) : (
               <>
@@ -117,31 +110,38 @@ export const EditZone = ({
                   className="zone-btn-cancel"
                   onClick={handleEditZoneClose}
                 >
-                  {translate("Cancel")}
+                  {translate('Cancel')}
                 </Button>
-                {CheckIsItAccessible("change", "zone") && (
+                {CheckIsItAccessible('change', 'zone') && (
                   <Button
                     variant=""
                     className="zone-btn-save"
                     onClick={saveModelHandleShow}
                     disabled={!MapEditMode}
                   >
-                    {translate("Save")}
+                    {translate('Save')}
                   </Button>
                 )}
               </>
             )}
             <Modal
-              dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
-
-              show={ModelShow} onHide={saveModelHandleClose}>
+              dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+              show={ModelShow}
+              onHide={saveModelHandleClose}
+            >
               <Modal.Header closeButton>
                 <Modal.Title className="save-zone">
-                  {translate("Save_Zone?")}
+                  {translate('Save_Zone?')}
                 </Modal.Title>
               </Modal.Header>
-              <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>{translate("Save_zone_before_leaving?")}</Modal.Body>
-              <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+              <Modal.Body
+                dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+              >
+                {translate('Save_zone_before_leaving?')}
+              </Modal.Body>
+              <Modal.Footer
+                dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+              >
                 <div className="model-footer-left"></div>
                 <div className="model-footer-right">
                   <Button
@@ -149,7 +149,7 @@ export const EditZone = ({
                     variant=""
                     onClick={saveModelHandleClose}
                   >
-                    {translate("Cancel")}
+                    {translate('Cancel')}
                   </Button>
 
                   <Button
@@ -157,7 +157,7 @@ export const EditZone = ({
                     variant=""
                     onClick={handleUpdateZone}
                   >
-                    {translate("Save")}
+                    {translate('Save')}
                   </Button>
                 </div>
               </Modal.Footer>
@@ -172,11 +172,11 @@ export const EditZone = ({
             onClick={(e) => {
               document
                 .querySelector(
-                  ".zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_polygon"
+                  '.zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_polygon'
                 )
                 .click();
             }}
-            className={!MapEditMode ? "anchorDisabled" : ""}
+            className={!MapEditMode ? 'anchorDisabled' : ''}
           >
             <img src={zoneIcon} alt="" />
           </button>
@@ -184,11 +184,11 @@ export const EditZone = ({
             onClick={(e) => {
               document
                 .querySelector(
-                  ".zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_trash"
+                  '.zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_trash'
                 )
                 .click();
             }}
-            className={!MapEditMode ? "anchorDisabled" : ""}
+            className={!MapEditMode ? 'anchorDisabled' : ''}
           >
             <img src={deleteIcon} alt="" />
           </button>
@@ -202,17 +202,18 @@ export const EditZone = ({
           edit
         />
         <Wrapper
-          apiKey={"Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4"}
+          apiKey={'Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4'}
         ></Wrapper>
       </div>
       <Row>
-        {CheckIsItAccessible("assignCustomer", "customer") && (
+        {CheckIsItAccessible('assignCustomer', 'customer') && (
           <Form.Group
             className="mb-6 zone-type-created add-location-field vehicle-label"
             controlId=""
           >
             <Form.Label>
-              {translate("Assign_Customer(s)_to_Zone(s)")}
+              {translate('Assign_Customer(s)_to_Zone(s)')}{' '}
+              <span className="require-star">*</span>
             </Form.Label>
             <CustomMultiSelect
               options={CustomersOptions}
@@ -225,11 +226,11 @@ export const EditZone = ({
           </Form.Group>
         )}
         <Col lg={12} className="my-3">
-          <Form.Label>{translate("Link City")}</Form.Label>
+          <Form.Label>{translate('Link City')}</Form.Label>
           <CustomMultiSelect
             singleSelect
             options={EditCustomers.length === 0 ? Cities : allCity?.results}
-            displayValue={"name"}
+            displayValue={'name'}
             selectedValues={EditCities}
             onSelect={(data) => handleAssignCities(data)}
             onRemove={(data) => handleAssignCities(data)}
@@ -240,7 +241,7 @@ export const EditZone = ({
             className="my-3 zone-type-created add-location-field vehicle-label"
             controlId=""
           >
-            <Form.Label>{translate("Add_Vehicles_to_Zone")}</Form.Label>
+            <Form.Label>{translate('Add_Vehicles_to_Zone')}</Form.Label>
             <CustomMultiSelect
               options={MultipleVehicle}
               displayValue="vehicle_name"
@@ -254,7 +255,7 @@ export const EditZone = ({
             className="mb-3 zone-type-created add-location-field vehicle-label"
             controlId=""
           >
-            <Form.Label>{translate("Add_Vehicle_Group(s)_to_Zone")}</Form.Label>
+            <Form.Label>{translate('Add_Vehicle_Group(s)_to_Zone')}</Form.Label>
             <CustomMultiSelect
               options={VehicleGroupOptions}
               displayValue="name"
