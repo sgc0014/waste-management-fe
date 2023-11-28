@@ -1,5 +1,5 @@
-import { toast } from "react-toastify";
-import { CheckIsItAccessible } from "../Helper";
+import { toast } from 'react-toastify';
+import { CheckIsItAccessible } from '../Helper';
 export const accountInfoValidation = (accountInfoProps) => {
   const {
     ContractName,
@@ -9,39 +9,39 @@ export const accountInfoValidation = (accountInfoProps) => {
     NumberOfCities,
     NumberOfZones,
     NumberOfVehicles,
-    Services,
+    Services
   } = accountInfoProps;
 
-  if (ContractName === "") {
-    toast.error("Please enter contract name");
+  if (ContractName === '') {
+    toast.error('Please enter contract name');
     return false;
   }
-  if (ContractType === "") {
-    toast.error("Please select contract type");
+  if (ContractType === '') {
+    toast.error('Please select contract type');
     return false;
   }
-  if (ContractStartDate === "") {
-    toast.error("Please enter contract start date");
+  if (ContractStartDate === '') {
+    toast.error('Please enter contract start date');
     return false;
   }
-  if (ContractEndDate === "") {
-    toast.error("Please enter contract end date");
+  if (ContractEndDate === '') {
+    toast.error('Please enter contract end date');
     return false;
   }
-  if (NumberOfCities === "") {
-    toast.error("Please enter number of cities");
+  if (NumberOfCities === '') {
+    toast.error('Please enter number of cities');
     return false;
   }
-  if (NumberOfZones === "") {
-    toast.error("Please enter number of zones");
+  if (NumberOfZones === '') {
+    toast.error('Please enter number of zones');
     return false;
   }
-  if (NumberOfVehicles === "") {
-    toast.error("Please enter number of vehicles");
+  if (NumberOfVehicles === '') {
+    toast.error('Please enter number of vehicles');
     return false;
   }
   if (Services.length === 0) {
-    toast.error("Please select any services");
+    toast.error('Please select any services');
     return false;
   }
   return true;
@@ -49,8 +49,8 @@ export const accountInfoValidation = (accountInfoProps) => {
 
 export const contactMemberValidation = (contactMemberProps) => {
   const { ContractCustomerInvitation, contractActionType } = contactMemberProps;
-  if (!ContractCustomerInvitation?.email && contractActionType === "add") {
-    toast.error("Please invite contract owner");
+  if (!ContractCustomerInvitation?.email && contractActionType === 'add') {
+    toast.error('Please invite contract owner');
     return false;
   }
   return true;
@@ -59,28 +59,28 @@ export const contactMemberValidation = (contactMemberProps) => {
 export const generalSettingValidation = (generalSettingProps) => {
   const { Currency, Volume, Weight, Distance, HourFormat, TimeZone } =
     generalSettingProps;
-  if (Currency === "") {
-    toast.error("Please select currency");
+  if (Currency === '') {
+    toast.error('Please select currency');
     return false;
   }
-  if (Volume === "") {
-    toast.error("Please select volume");
+  if (Volume === '') {
+    toast.error('Please select volume');
     return false;
   }
-  if (Weight === "") {
-    toast.error("Please select weight");
+  if (Weight === '') {
+    toast.error('Please select weight');
     return false;
   }
-  if (Distance === "") {
-    toast.error("Please select distance");
+  if (Distance === '') {
+    toast.error('Please select distance');
     return false;
   }
-  if (HourFormat === "") {
-    toast.error("Please select hour format");
+  if (HourFormat === '') {
+    toast.error('Please select hour format');
     return false;
   }
-  if (TimeZone === "") {
-    toast.error("Please select time zone");
+  if (TimeZone === '') {
+    toast.error('Please select time zone');
     return false;
   }
   return true;
@@ -88,63 +88,86 @@ export const generalSettingValidation = (generalSettingProps) => {
 
 export const contractMapCoverageValidation = (contractMapCoverageProps) => {
   const { Address, CityRegion, geofenceRadius } = contractMapCoverageProps;
-  if (Address === "") {
-    toast.error("Please enter address");
+  if (Address === '') {
+    toast.error('Please enter address');
     return false;
   }
-  if (CityRegion === "") {
-    toast.error("Please enter cities and zone coverage");
+  if (CityRegion === '') {
+    toast.error('Please enter cities and zone coverage');
     return false;
   }
-  if (geofenceRadius === "") {
-    toast.error("Please select radius");
+  if (geofenceRadius === '') {
+    toast.error('Please select radius');
     return false;
   }
   return true;
 };
 
 export const validateLocationDetails = (locationDetailsProps = {}) => {
-  const { locationName, address, locationType, cities,
+  const { locationName, address, locationType, cities, customerGroups } =
+    locationDetailsProps;
 
-  } = locationDetailsProps;
-
-  if (locationName === "") {
-    toast.error("Please enter name");
+  if (locationName === '') {
+    toast.error('Please enter name');
     return false;
   }
-  if (locationType === "") {
-    toast.error("Please select location type");
+  if (locationType === '') {
+    toast.error('Please select location type');
     return false;
   }
-  if (address === "") {
-    toast.error("Please enter address");
+  if (address === '') {
+    toast.error('Please enter address');
     return false;
   }
   if (cities && cities.length === 0) {
-    toast.error("Please select atleast one city");
+    toast.error('Please select atleast one city');
     return false;
   }
+  if (
+    CheckIsItAccessible('assignCustomer', 'customer') &&
+    customerGroups.length === 0
+  ) {
+    toast.error('Please select customer');
+    return false;
+  }
+
   return true;
 };
 export const validateSiteDetails = (locationDetailsProps = {}) => {
-  const { name, locationType, cities, zones, region, entrance_point, exit_point } = locationDetailsProps;
+  const {
+    name,
+    locationType,
+    cities,
+    zones,
+    region,
+    entrance_point,
+    exit_point,
+    customerGroups
+  } = locationDetailsProps;
 
-  if (name === "") {
-    toast.error("Please enter name");
+  if (name === '') {
+    toast.error('Please enter name');
     return false;
   }
-  if (locationType === "") {
-    toast.error("Please select site type");
+  if (locationType === '') {
+    toast.error('Please select site type');
     return false;
   }
 
   if (cities.length === 0 && zones.length === 0 && region.length === 0) {
-    toast.error("Please select atleast one city or zone or region");
+    toast.error('Please select atleast one city or zone or region');
     return false;
   }
 
   if (entrance_point.length === 0 || exit_point.length === 0) {
-    toast.error("Please select entrance and exit point.");
+    toast.error('Please select entrance and exit point.');
+    return false;
+  }
+  if (
+    CheckIsItAccessible('assignCustomer', 'customer') &&
+    customerGroups.length === 0
+  ) {
+    toast.error('Please select customer');
     return false;
   }
 
@@ -152,32 +175,39 @@ export const validateSiteDetails = (locationDetailsProps = {}) => {
 };
 
 export const validateLocationTypeDetails = (locationTypeDetailsProps = {}) => {
-  const { locationTypeName, locationTypeAttribute } = locationTypeDetailsProps;
+  const { locationTypeName, locationTypeAttribute, customerGroups } =
+    locationTypeDetailsProps;
 
-  if (locationTypeName === "") {
-    toast.error("Please Enter Name.");
+  if (locationTypeName === '') {
+    toast.error('Please Enter Name.');
     return false;
   }
 
-
+  if (
+    CheckIsItAccessible('assignCustomer', 'customer') &&
+    customerGroups.length === 0
+  ) {
+    toast.error('Please select customer');
+    return false;
+  }
   return true;
 };
 
 export const validateCityDetails = (cityProps) => {
   const { CityName, PolygonCoordinates, tempCustomers } = cityProps;
-  if (CityName === "") {
-    toast.error("Please enter city name");
+  if (CityName === '') {
+    toast.error('Please enter city name');
     return false;
   }
   if (PolygonCoordinates.length === 0) {
-    toast.error("Please enter valid city name");
+    toast.error('Please enter valid city name');
     return false;
   }
   if (
-    CheckIsItAccessible("assignCustomer", "customer") &&
+    CheckIsItAccessible('assignCustomer', 'customer') &&
     tempCustomers.length === 0
   ) {
-    toast.error("Please select customer");
+    toast.error('Please select customer');
     return false;
   }
   return true;
@@ -191,16 +221,16 @@ export const validateContainerTypeDetails = (containerTypeProps) => {
     // container_manufacturer,
     container_height,
     collection_cost,
-    currency,
+    currency
     // container_volume,
     // container_weight,
   } = containerTypeProps;
-  if (name === "") {
-    toast.error("Please enter container type name");
+  if (name === '') {
+    toast.error('Please enter container type name');
     return false;
   }
   if (collection_cost && !currency) {
-    toast.error("Please select currency");
+    toast.error('Please select currency');
     return false;
   }
   // if (!position || position.length === 0) {
@@ -217,8 +247,8 @@ export const validateContainerTypeDetails = (containerTypeProps) => {
   //   toast.error("Please enter container capacity");
   //   return false;
   // }
-  if (container_height === "") {
-    toast.error("Please enter container height");
+  if (container_height === '') {
+    toast.error('Please enter container height');
     return false;
   }
   // if (container_volume === "") {
@@ -251,57 +281,58 @@ export const validateContainerDetails = (containerProps) => {
     // location,
     // waste_fraction,
     address,
-    cities, zones, region, site, locations,
+    cities,
+    zones,
+    region,
+    site,
+    locations,
     sensor_gps
     // collection_day,
   } = containerProps;
 
   if (!container_name) {
-    toast.error("Please enter container name");
+    toast.error('Please enter container name');
     return false;
   }
   if (!container_id) {
-    toast.error("Please enter container ID");
+    toast.error('Please enter container ID');
     return false;
   }
   if (!container_type) {
-    toast.error("Please select container type");
+    toast.error('Please select container type');
     return false;
   }
   if (!sensor_id) {
-    toast.error("Please enter container sensor ID");
+    toast.error('Please enter container sensor ID');
     return false;
   }
 
   if (collection_cost && !currency) {
-    toast.error("Please select currency");
+    toast.error('Please select currency');
     return false;
   }
   if (!full_alarm) {
-    toast.error("Please enter full alarm");
+    toast.error('Please enter full alarm');
     return false;
   }
   if (!empty_alarm) {
-    toast.error("Please enter empty alarm");
+    toast.error('Please enter empty alarm');
     return false;
   }
 
-
   if (parseInt(full_alarm) < 20 || parseInt(full_alarm) > 100) {
-    toast.error("Please enter valid value from (20-100) for full alarm");
+    toast.error('Please enter valid value from (20-100) for full alarm');
     return false;
   }
   if (parseInt(empty_alarm) < 0 || parseInt(empty_alarm) > 50) {
-    toast.error("Please enter valid value from (0-50) for empty alarm");
+    toast.error('Please enter valid value from (0-50) for empty alarm');
     return false;
   }
 
-  if
-    (parseInt(empty_alarm) > parseInt(full_alarm)) {
-    toast.error("Empty alarm cannot be greater than full alarm.");
+  if (parseInt(empty_alarm) > parseInt(full_alarm)) {
+    toast.error('Empty alarm cannot be greater than full alarm.');
     return false;
   }
-
 
   // if (!waste_fraction) {
   //   toast.error("Please select waste fraction");
@@ -313,22 +344,27 @@ export const validateContainerDetails = (containerProps) => {
   // }
   if (!sensor_gps) {
     if (!latitude) {
-      toast.error("Please enter Latitude");
+      toast.error('Please enter Latitude');
       return false;
     }
     if (!longitude) {
-      toast.error("Please enter Longitude");
+      toast.error('Please enter Longitude');
       return false;
     }
     if (!address) {
-      toast.error("Please select Address location");
+      toast.error('Please select Address location');
       return false;
     }
   }
 
-
-  if (cities.length === 0 && zones.length === 0 && region.length === 0 && site.length === 0 && locations.length === 0) {
-    toast.error("Please select atleast one city or zone or region or site");
+  if (
+    cities.length === 0 &&
+    zones.length === 0 &&
+    region.length === 0 &&
+    site.length === 0 &&
+    locations.length === 0
+  ) {
+    toast.error('Please select atleast one city or zone or region or site');
     return false;
   }
 
@@ -360,28 +396,28 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
     empty_alarm
   } = containerGroupProps;
 
-  if (name === "") {
-    toast.error("Please enter container group name");
+  if (name === '') {
+    toast.error('Please enter container group name');
     return false;
   }
 
   if (collection_cost && !currency) {
-    toast.error("Please select currency");
+    toast.error('Please select currency');
     return false;
   }
 
   if (!full_alarm) {
-    toast.error("Please enter full alarm");
+    toast.error('Please enter full alarm');
     return false;
   }
 
   if (!empty_alarm) {
-    toast.error("Please enter empty alarm");
+    toast.error('Please enter empty alarm');
     return false;
   }
 
   if (parseInt(full_alarm) < 0 || parseInt(full_alarm) > 100) {
-    toast.error("Please enter valid value from (0-100)");
+    toast.error('Please enter valid value from (0-100)');
     return false;
   }
 
@@ -389,8 +425,6 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
   //   toast.error("Please select work plan");
   //   return false;
   // }
-
-
 
   return true;
 };
