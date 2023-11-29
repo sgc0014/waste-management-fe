@@ -7,23 +7,25 @@
   min-height: 100vh;
 }
 .box {
-  width: 120px;
+  width: 155px;
   padding: 8px 8px 8px 24px;
   cursor: pointer;
   transition: all 0.6s;
-}
-.whenBox {
-  width: 143px;
-  padding: 8px 8px 8px 10px;
-  cursor: pointer;
-  transition: all 0.6s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 
 .whatBox {
-  width: 126px;
+  width: 175px;
   padding: 8px 8px 8px 24px;
   cursor: pointer;
   transition: all 0.6s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 .active {
   background: #fff;
@@ -34,27 +36,43 @@
 .normalBox {
   padding: 10px 17px;
   cursor: pointer;
-  width: 327px;
-  text-align: start;
+  width: 155px;
+  height: 60px;
   transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 .normalBox1 {
   padding: 10px 17px;
   cursor: pointer;
-  width: 132px;
-  text-align: start;
+  width: 155px;
+
+  height: 60px;
+
   transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 .normalBox2 {
   padding: 10px 17px;
   cursor: pointer;
-  width: 216px;
-  text-align: start;
+  width: 155px;
+
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
   transition: all 0.2s;
 }
 
 .divider {
   background: rgba(204, 216, 221, 1);
   height: 24px;
-  width: 2px;
+  width: 1px;
 }

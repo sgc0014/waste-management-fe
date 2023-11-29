@@ -3,12 +3,13 @@ import { Box } from '@mui/system';
 import React, { useEffect, useState } from 'react';
 import What from './What';
 import When from './When';
-import Where from './Where';
+import Where from './TrashOrigin';
 import styles from '../../../layout.module.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { resetFilterAndFilter } from '../../../../../Redux/Action/filterAction';
 import { useLocation } from 'react-router-dom';
 import moment from 'moment';
+import BinDetail from './BinDetail';
 
 function Filter({
   expand,
@@ -160,8 +161,8 @@ function Filter({
     <Box
       border={'1px solid #EBEBEB'}
       borderRadius={'40px'}
-      maxHeight={'59px'}
-      bgcolor="#fff"
+      maxHeight={'70px'}
+      bgcolor="#EBEBEB"
       p={'7px'}
       boxShadow={'0 0 0 1px rgb(0 0 0 / 4%), 0 8px 16px rgb(0 0 0 / 15%)'}
       display={'flex'}
@@ -187,6 +188,7 @@ function Filter({
         stateSelectedSite={stateSelectedSite}
         setSelectedSite={setSelectedSite}
         stateDashboardType={stateDashboardType}
+        setStateDashboardType={setStateDashboardType}
       />
       <Divider className={styles.divider} />
 
@@ -205,6 +207,25 @@ function Filter({
         setStateIsDynamicDate={setStateIsDynamicDate}
         stateIsDynamicDate={stateIsDynamicDate}
         stateDashboardType={stateDashboardType}
+      />
+
+      <Divider className={styles.divider} />
+      <BinDetail
+        expand={expand}
+        toggleExpand={toggleExpand}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        handleReset={handleReset}
+        stateSelectedDate={stateSelectedDate}
+        setStateSelectedDate={setStateSelectedDate}
+        stateSelectedRange={stateSelectedRange}
+        setStateSelectedRange={setStateSelectedRange}
+        stateIsFlexible={stateIsFlexible}
+        setStateIsFlexible={setStateIsFlexible}
+        setStateIsDynamicDate={setStateIsDynamicDate}
+        stateIsDynamicDate={stateIsDynamicDate}
+        stateDashboardType={stateDashboardType}
+        setStateDashboardType={setStateDashboardType}
       />
       <Divider className={styles.divider} />
 
