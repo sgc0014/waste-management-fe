@@ -46,6 +46,12 @@ const Typography3 = styled(Typography, {
   fontWeight: 600,
   lineHeight: '36px'
 }));
+const Typography1 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 600
+}));
 function Detail({
   selectedCity,
   selectedZone,
@@ -391,13 +397,33 @@ function Detail({
         : stateDashboardType === 'truck'
         ? newOptions
         : newOptions1;
-    setActiveData(opt.find((el) => el?.name === active) ?? null);
+    const defaultValue =
+      stateDashboardType === 'input3'
+        ? newOptions2[0]
+        : stateDashboardType === 'weightDisposal'
+        ? newOptions3[0]
+        : stateDashboardType === 'truck'
+        ? newOptions[0]
+        : newOptions1[0];
+    setActiveData(opt.find((el) => el?.name === active) ?? defaultValue);
+    setActive(
+      stateDashboardType === 'input3'
+        ? newOptions2[0]?.name
+        : stateDashboardType === 'weightDisposal'
+        ? newOptions3[0]?.name
+        : stateDashboardType === 'truck'
+        ? newOptions[0]?.name
+        : newOptions1[0]?.name
+    );
   }, [active, stateDashboardType]);
 
   console.log('activeData', activeData, stateDashboardType);
 
   return (
     <Box>
+      <Box margin={'12px 0'}>
+        <Typography1>Select Bin Detail</Typography1>
+      </Box>
       <Box
         display="flex"
         alignItems="center"

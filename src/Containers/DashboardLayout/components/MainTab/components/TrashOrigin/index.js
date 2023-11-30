@@ -8,6 +8,9 @@ import styles from '../../../../layout.module.css';
 import SourceOrigin from '../Source';
 import Wrapper from '../Wrapper';
 import Destination from './components/Destination';
+import Detail from '../BinDetail/components/Detail';
+import Vehicles from './components/Vehicles';
+import { ContainedButton } from '@/Components/Buttons';
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'active'
@@ -26,9 +29,9 @@ function TrashOrigin({
   selectedCity,
   selectedZone,
   selectedVechile,
+  setSelectedVechile,
   setSelectedCity,
   setSelectedZone,
-  setSelectedVechile,
   selectedLocation,
   setSelectedLocation,
   stateSelectedSite,
@@ -36,7 +39,9 @@ function TrashOrigin({
   stateSelectedRegion,
   setSelectedRegion,
   stateDashboardType,
-  setStateDashboardType
+  setStateDashboardType,
+  stateGroupBy,
+  setStateGroupBy
 }) {
   const [search, setSearch] = useState('');
 
@@ -126,7 +131,7 @@ function TrashOrigin({
             p={'22px 24px'}
             sx={{ borderRadius: '30px' }}
             boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
-            // width={"1107px"}
+            width={'823px'}
           >
             <SourceOrigin
               stateDashboardType={stateDashboardType}
@@ -134,22 +139,56 @@ function TrashOrigin({
               search={search}
               setSearch={setSearch}
             />
-            <Destination
-              selectedCity={selectedCity}
-              selectedZone={selectedZone}
-              selectedVechile={selectedVechile}
-              setSelectedCity={setSelectedCity}
-              setSelectedZone={setSelectedZone}
-              setSelectedVechile={setSelectedVechile}
-              selectedLocation={selectedLocation}
-              setSelectedLocation={setSelectedLocation}
-              stateSelectedSite={stateSelectedSite}
-              setSelectedSite={setSelectedSite}
-              stateSelectedRegion={stateSelectedRegion}
-              setSelectedRegion={setSelectedRegion}
-              stateDashboardType={stateDashboardType}
-              search={search}
-            />
+            <Box height={'450px'} overflow={'auto'}>
+              <Detail
+                stateDashboardType={stateDashboardType}
+                search={search}
+                setSearch={setSearch}
+                stateGroupBy={stateGroupBy}
+                setStateGroupBy={setStateGroupBy}
+              />
+              <Destination
+                selectedCity={selectedCity}
+                selectedZone={selectedZone}
+                selectedVechile={selectedVechile}
+                setSelectedCity={setSelectedCity}
+                setSelectedZone={setSelectedZone}
+                setSelectedVechile={setSelectedVechile}
+                selectedLocation={selectedLocation}
+                setSelectedLocation={setSelectedLocation}
+                stateSelectedSite={stateSelectedSite}
+                setSelectedSite={setSelectedSite}
+                stateSelectedRegion={stateSelectedRegion}
+                setSelectedRegion={setSelectedRegion}
+                stateDashboardType={stateDashboardType}
+                search={search}
+              />
+              <Vehicles
+                selectedCity={selectedCity}
+                selectedZone={selectedZone}
+                selectedVechile={selectedVechile}
+                setSelectedCity={setSelectedCity}
+                setSelectedZone={setSelectedZone}
+                setSelectedVechile={setSelectedVechile}
+                selectedLocation={selectedLocation}
+                setSelectedLocation={setSelectedLocation}
+                stateSelectedSite={stateSelectedSite}
+                setSelectedSite={setSelectedSite}
+                stateSelectedRegion={stateSelectedRegion}
+                setSelectedRegion={setSelectedRegion}
+                stateDashboardType={stateDashboardType}
+                search={search}
+              />
+            </Box>
+            <Box m={'10px 0 0 0'}>
+              <ContainedButton
+                onClick={() => {
+                  setActiveTab('when');
+                }}
+              >
+                Next Step
+              </ContainedButton>
+            </Box>
           </Box>
         </Wrapper>
       </Box>

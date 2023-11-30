@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import {
   Box,
@@ -18,7 +18,14 @@ import {
   Tooltip
 } from '@mui/material';
 import { styled } from '@mui/system';
-import { CheckCircle, Close } from '@mui/icons-material';
+import {
+  CheckCircle,
+  Close,
+  KeyboardArrowLeft,
+  KeyboardArrowRight,
+  Search
+} from '@mui/icons-material';
+import { translate } from '@/helpers/common';
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -37,6 +44,12 @@ const StyledChip = styled((props) => {
   '&&:focus': {
     background: active ? theme.palette.primary.main : '#fff'
   }
+}));
+const Typography1 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 600
 }));
 const Typography3 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'active'
@@ -58,9 +71,10 @@ function Destinations({
   setSelectedSite,
   stateSelectedRegion,
   setSelectedRegion,
-  stateDashboardType,
-  search
+  stateDashboardType
 }) {
+  const sliderRef = useRef();
+
   const { destinations, zones, locations, dashboardType, favoriteList } =
     useSelector((state) => state.filterReducer);
 
@@ -72,6 +86,7 @@ function Destinations({
   const [active, setActive] = useState('City');
   const [options, setOptions] = useState([]);
   const [activeData, setActiveData] = useState(null);
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     setOptions([
@@ -107,36 +122,88 @@ function Destinations({
   }, [active, options]);
   console.log('activeData', activeData);
 
+  const scrollToLeft = () => {
+    sliderRef.current.scrollLeft += 100;
+  };
+
+  const scrollToRight = () => {
+    sliderRef.current.scrollLeft += -100;
+  };
+
   return (
     <Box>
-      <Box
-        display="flex"
-        alignItems="center"
-        gap={'5px'}
-        maxWidth={'100%'}
-        overflow="auto"
-        paddingBottom={'21px'}
-        margin={'12px 0'}
-      >
-        {options.map((d) => (
-          <StyledChip
-            label={d?.name}
-            active={active === d?.name}
-            onClick={() => {
-              setActive(d?.name);
-            }}
-          />
-        ))}
+      <Box margin={'12px 0'}>
+        <Typography1>Select Area</Typography1>
       </Box>
-      <Box>
+      <Box
+        display={'flex'}
+        justifyContent={'space-between'}
+        alignItems={'center'}
+        gap={'10px'}
+        mb={'15px'}
+      >
         <Box
+          display="flex"
+          alignItems="center"
+          gap={'5px'}
+          maxWidth={'100%'}
+          overflow="auto"
+          paddingBottom={'21px'}
+          margin={'12px 0'}
+        >
+          {options.map((d) => (
+            <StyledChip
+              label={d?.name}
+              active={active === d?.name}
+              onClick={() => {
+                setActive(d?.name);
+              }}
+            />
+          ))}
+        </Box>
+        <TextField
+          sx={{ maxWidth: '160px' }}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Search />
+              </InputAdornment>
+            ),
+            style: {
+              height: '33px'
+            }
+          }}
+          placeholder={translate('Search')}
+        />
+      </Box>
+      <Box position={'relative'}>
+        <Box position={'absolute'} left={'1px'} top={'32px'}>
+          {/* {isScrollable && ( */}
+          <IconButton onClick={scrollToRight}>
+            <KeyboardArrowLeft />
+          </IconButton>
+          {/* )} */}
+        </Box>
+        <Box position={'absolute'} right={'1px'} top={'32px'}>
+          {/* {isScrollable && ( */}
+          <IconButton onClick={scrollToLeft}>
+            <KeyboardArrowRight />
+          </IconButton>
+          {/* )} */}
+        </Box>
+        <Box
+          ml={'51px'}
+          mr={'51px'}
+          pb={'25px'}
           display={'flex'}
-          flexWrap={'wrap'}
           alignItems={'center'}
           gap={'8px'}
           maxHeight={'189px'}
           overflow={'auto'}
           maxWidth={'820px'}
+          ref={sliderRef}
         >
           {activeData &&
             activeData.options &&

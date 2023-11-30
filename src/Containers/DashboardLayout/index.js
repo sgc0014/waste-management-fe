@@ -47,6 +47,7 @@ import {
 import { getAllLocationWithLimitedData } from '@/Redux/Action/locationAction';
 import { getAllCitiesWithLimitedData } from '@/Redux/Action/cityAction';
 import { getAllZonesWithLimitedData } from '@/Redux/Action/zoneAction';
+import { getAllVehicleLimited } from '@/Redux/Action/fleetAction';
 
 const drawerWidth = 100;
 
@@ -233,6 +234,7 @@ const LayoutContainer = ({ children }) => {
     dispatch(getAllVehicleTypes());
     dispatch(getAllCitiesWithLimitedData());
     dispatch(getAllZonesWithLimitedData());
+    dispatch(getAllVehicleLimited());
   }, []);
 
   useEffect(() => {

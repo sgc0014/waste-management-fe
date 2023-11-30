@@ -10,6 +10,7 @@ import { resetFilterAndFilter } from '../../../../../Redux/Action/filterAction';
 import { useLocation } from 'react-router-dom';
 import moment from 'moment';
 import BinDetail from './BinDetail';
+import AnalyticDashboard from './AnalyticDashboard';
 
 function Filter({
   expand,
@@ -189,6 +190,8 @@ function Filter({
         setSelectedSite={setSelectedSite}
         stateDashboardType={stateDashboardType}
         setStateDashboardType={setStateDashboardType}
+        stateGroupBy={stateGroupBy}
+        setStateGroupBy={setStateGroupBy}
       />
       <Divider className={styles.divider} />
 
@@ -210,7 +213,7 @@ function Filter({
       />
 
       <Divider className={styles.divider} />
-      <BinDetail
+      {/* <BinDetail
         expand={expand}
         toggleExpand={toggleExpand}
         activeTab={activeTab}
@@ -227,39 +230,18 @@ function Filter({
         stateDashboardType={stateDashboardType}
         setStateDashboardType={setStateDashboardType}
       />
-      <Divider className={styles.divider} />
+      <Divider className={styles.divider} /> */}
 
-      <What
+      <AnalyticDashboard
         expand={expand}
         toggleExpand={toggleExpand}
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        handleReset={handleReset}
-        stateSelectedDate={stateSelectedDate}
-        setStateSelectedDate={setStateSelectedDate}
-        stateSelectedRange={stateSelectedRange}
-        setStateSelectedRange={setStateSelectedRange}
-        selectedCity={stateSelectedCity}
-        selectedZone={stateSelectedZone}
-        selectedVechile={stateSelectedVechile}
-        setSelectedVechile={setSelectedVechile}
-        stateSelectedMeasure={stateSelectedMeasure}
-        setSelectedMeasure={setSelectedMeasure}
         stateGroupBy={stateGroupBy}
         setStateGroupBy={setStateGroupBy}
         stateDashboardType={stateDashboardType}
         setStateDashboardType={setStateDashboardType}
         handleFilter={handleFilter}
-        stateSelectedContainer={stateSelectedContainer}
-        setSelectedContainer={setSelectedContainer}
-        stateSelectedContainerMeasures={stateSelectedContainerMeasures}
-        setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
-        stateSelectedPickup={stateSelectedPickup}
-        setSelectedPickup={setSelectedPickup}
-        stateVehicleGroup={stateVehicleGroup}
-        setStateVehicleGroup={setStateVehicleGroup}
-        stateContainerGroup={stateContainerGroup}
-        setStateContainerGroup={setStateContainerGroup}
       />
     </Box>
   );

@@ -1,0 +1,233 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
+import {
+  Box,
+  Typography,
+  TextField,
+  InputAdornment,
+  Chip,
+  Button,
+  Grid,
+  IconButton,
+  FormControl,
+  Select,
+  OutlinedInput,
+  Checkbox,
+  ListItemText,
+  MenuItem,
+  Tooltip
+} from '@mui/material';
+import { styled } from '@mui/system';
+import {
+  CheckCircle,
+  Close,
+  KeyboardArrowLeft,
+  KeyboardArrowRight,
+  Search
+} from '@mui/icons-material';
+import { translate } from '@/helpers/common';
+
+const StyledChip = styled((props) => {
+  const { ...other } = props;
+  return <Chip {...other} />;
+})(({ theme, active }) => ({
+  background: active ? theme.palette.primary.main : '#fff',
+  color: active ? '#fff' : '#7E8299',
+  border: active
+    ? `1px solid ${theme.palette.primary.main}`
+    : `1px solid black`,
+  height: '36px',
+  minWidth: '86px',
+  '&&:hover': {
+    background: active ? theme.palette.primary.main : '#fff'
+  },
+  '&&:focus': {
+    background: active ? theme.palette.primary.main : '#fff'
+  }
+}));
+const StyledChip1 = styled((props) => {
+  const { ...other } = props;
+  return <Chip {...other} />;
+})(({ theme, active }) => ({
+  background: active ? theme.palette.success1.main : '#fff',
+  color: active ? '#fff' : '#7E8299',
+  border: active
+    ? `1px solid ${theme.palette.success1.main}`
+    : `1px solid black`,
+  height: '36px',
+  minWidth: '86px',
+  '&&:hover': {
+    background: active ? theme.palette.success1.main : '#fff'
+  },
+  '&&:focus': {
+    background: active ? theme.palette.success1.main : '#fff'
+  }
+}));
+const Typography1 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 600
+}));
+const Typography3 = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== 'active'
+})(({ theme, active }) => ({
+  fontSize: '14px',
+  fontWeight: 600,
+  lineHeight: '36px'
+}));
+function Vehicles({ selectedZone, selectedVechile, setSelectedVechile }) {
+  const sliderRef = useRef();
+
+  const { inputVechiles } = useSelector((state) => state.filterReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
+
+  const [active, setActive] = useState('plate');
+  const [options, setOptions] = useState([]);
+  const [activeData, setActiveData] = useState(null);
+  const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    setOptions([
+      {
+        name: 'Licence Plate' + `(${Vehicles.length})`,
+        value: 'plate',
+        options: Vehicles,
+        selected: selectedVechile,
+        setSelected: setSelectedVechile
+      },
+      {
+        name: 'Truck Type',
+        value: 'type',
+
+        options: [],
+        selected: selectedZone,
+        setSelected: setSelectedVechile
+      }
+    ]);
+  }, [selectedVechile]);
+
+  useEffect(() => {
+    setActiveData(options.find((el) => el?.value === active));
+  }, [active, options]);
+  console.log('activeData', activeData);
+
+  const scrollToLeft = () => {
+    sliderRef.current.scrollLeft += 100;
+  };
+
+  const scrollToRight = () => {
+    sliderRef.current.scrollLeft += -100;
+  };
+
+  return (
+    <Box>
+      <Box margin={'12px 0'}>
+        <Typography1>Select Area</Typography1>
+      </Box>
+      <Box
+        display={'flex'}
+        justifyContent={'space-between'}
+        alignItems={'center'}
+        gap={'10px'}
+        mb={'15px'}
+      >
+        <Box
+          display="flex"
+          alignItems="center"
+          gap={'5px'}
+          maxWidth={'100%'}
+          overflow="auto"
+          paddingBottom={'21px'}
+          margin={'12px 0'}
+        >
+          {options.map((d) => (
+            <StyledChip
+              label={d?.name}
+              active={active === d?.value}
+              onClick={() => {
+                setActive(d?.name);
+              }}
+            />
+          ))}
+        </Box>
+        <TextField
+          sx={{ maxWidth: '160px' }}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Search />
+              </InputAdornment>
+            ),
+            style: {
+              height: '33px'
+            }
+          }}
+          placeholder={translate('Search')}
+        />
+      </Box>
+      <Box position={'relative'}>
+        <Box position={'absolute'} left={'1px'} top={'0'}>
+          {/* {isScrollable && ( */}
+          <IconButton onClick={scrollToRight}>
+            <KeyboardArrowLeft />
+          </IconButton>
+          {/* )} */}
+        </Box>
+        <Box position={'absolute'} right={'1px'} top={'0'}>
+          {/* {isScrollable && ( */}
+          <IconButton onClick={scrollToLeft}>
+            <KeyboardArrowRight />
+          </IconButton>
+          {/* )} */}
+        </Box>
+        <Box
+          display={'flex'}
+          alignItems={'center'}
+          gap={'8px'}
+          overflow={'auto'}
+          maxWidth={'820px'}
+          ref={sliderRef}
+          margin={'0 38px'}
+        >
+          {activeData &&
+            activeData.options &&
+            activeData?.options
+              .filter(
+                (el) =>
+                  el?.vehicle_name
+                    ?.toLowerCase()
+                    .includes(search.toLowerCase()) ??
+                  el?.name?.toLowerCase().includes(search.toLowerCase()) ??
+                  el?.toLowerCase().includes(search.toLowerCase())
+              )
+              .map((item) => {
+                let setSelected = activeData.setSelected;
+                const label = item?.vehicle_name ?? item?.name ?? item;
+                let selected = activeData.selected.includes(label);
+
+                return (
+                  <StyledChip1
+                    label={label}
+                    active={selected}
+                    onClick={() => {
+                      if (selected) {
+                        setSelected(
+                          activeData.selected.filter((name) => name !== label)
+                        );
+                      } else {
+                        setSelected([...activeData.selected, label]);
+                      }
+                    }}
+                  />
+                );
+              })}
+        </Box>
+      </Box>
+    </Box>
+  );
+}
+
+export default Vehicles;
