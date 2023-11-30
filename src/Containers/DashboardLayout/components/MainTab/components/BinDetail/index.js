@@ -2,7 +2,7 @@ import { Typography as MuiTypography, Paper, styled } from '@mui/material';
 import { Box } from '@mui/system';
 import clsx from 'clsx';
 import moment from 'moment';
-import React from 'react';
+import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { translate } from '@/helpers/common';
 import styles from '../../../../layout.module.css';
@@ -47,10 +47,15 @@ function BinDetail({
   stateIsDynamicDate,
   setStateIsDynamicDate,
   stateDashboardType,
-  setStateDashboardType
+  setStateDashboardType,
+  stateSelectedMeasure,
+  setSelectedMeasure,
+  stateSelectedContainerMeasures,
+  setStateSelectedContainerMeasures
 }) {
   const anchorRef = React.useRef(null);
   const { selectedDate } = useSelector((state) => state.filterReducer);
+  const [search, setSearch] = useState('');
 
   const getText = () => {
     console.log('stateSelectedDate', selectedDate);
@@ -131,8 +136,20 @@ function BinDetail({
           <SourceOrigin
             stateDashboardType={stateDashboardType}
             setStateDashboardType={setStateDashboardType}
+            stateSelectedMeasure={stateSelectedMeasure}
+            setSelectedMeasure={setSelectedMeasure}
+            stateSelectedContainerMeasures={stateSelectedContainerMeasures}
+            setStateSelectedContainerMeasures={
+              setStateSelectedContainerMeasures
+            }
+            search={search}
+            setSearch={setSearch}
           />
-          <Detail />
+          <Detail
+            stateDashboardType={stateDashboardType}
+            search={search}
+            setSearch={setSearch}
+          />
         </Box>
       </Wrapper>
     </div>

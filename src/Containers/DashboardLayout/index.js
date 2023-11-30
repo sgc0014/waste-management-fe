@@ -236,7 +236,7 @@ const LayoutContainer = ({ children }) => {
   }, []);
 
   useEffect(() => {
-    if (expand) {
+    if (activeTab) {
       dispatch(getAllLocationWithLimitedData());
       getAllContainersLimited(1, 99999999999).then((response) => {
         dispatch({
@@ -245,7 +245,7 @@ const LayoutContainer = ({ children }) => {
         });
       });
     }
-  }, [expand]);
+  }, [activeTab]);
 
   return (
     <Box>
