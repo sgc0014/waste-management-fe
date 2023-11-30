@@ -3,12 +3,14 @@ import { Box } from '@mui/system';
 import React, { useEffect, useState } from 'react';
 import What from './What';
 import When from './When';
-import Where from './Where';
+import Where from './TrashOrigin';
 import styles from '../../../layout.module.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { resetFilterAndFilter } from '../../../../../Redux/Action/filterAction';
 import { useLocation } from 'react-router-dom';
 import moment from 'moment';
+import BinDetail from './BinDetail';
+import AnalyticDashboard from './AnalyticDashboard';
 
 function Filter({
   expand,
@@ -160,8 +162,8 @@ function Filter({
     <Box
       border={'1px solid #EBEBEB'}
       borderRadius={'40px'}
-      maxHeight={'59px'}
-      bgcolor="#fff"
+      maxHeight={'70px'}
+      bgcolor="#EBEBEB"
       p={'7px'}
       boxShadow={'0 0 0 1px rgb(0 0 0 / 4%), 0 8px 16px rgb(0 0 0 / 15%)'}
       display={'flex'}
@@ -187,6 +189,9 @@ function Filter({
         stateSelectedSite={stateSelectedSite}
         setSelectedSite={setSelectedSite}
         stateDashboardType={stateDashboardType}
+        setStateDashboardType={setStateDashboardType}
+        stateGroupBy={stateGroupBy}
+        setStateGroupBy={setStateGroupBy}
       />
       <Divider className={styles.divider} />
 
@@ -206,9 +211,9 @@ function Filter({
         stateIsDynamicDate={stateIsDynamicDate}
         stateDashboardType={stateDashboardType}
       />
-      <Divider className={styles.divider} />
 
-      <What
+      <Divider className={styles.divider} />
+      {/* <BinDetail
         expand={expand}
         toggleExpand={toggleExpand}
         activeTab={activeTab}
@@ -218,27 +223,25 @@ function Filter({
         setStateSelectedDate={setStateSelectedDate}
         stateSelectedRange={stateSelectedRange}
         setStateSelectedRange={setStateSelectedRange}
-        selectedCity={stateSelectedCity}
-        selectedZone={stateSelectedZone}
-        selectedVechile={stateSelectedVechile}
-        setSelectedVechile={setSelectedVechile}
-        stateSelectedMeasure={stateSelectedMeasure}
-        setSelectedMeasure={setSelectedMeasure}
+        stateIsFlexible={stateIsFlexible}
+        setStateIsFlexible={setStateIsFlexible}
+        setStateIsDynamicDate={setStateIsDynamicDate}
+        stateIsDynamicDate={stateIsDynamicDate}
+        stateDashboardType={stateDashboardType}
+        setStateDashboardType={setStateDashboardType}
+      />
+      <Divider className={styles.divider} /> */}
+
+      <AnalyticDashboard
+        expand={expand}
+        toggleExpand={toggleExpand}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
         stateGroupBy={stateGroupBy}
         setStateGroupBy={setStateGroupBy}
         stateDashboardType={stateDashboardType}
         setStateDashboardType={setStateDashboardType}
         handleFilter={handleFilter}
-        stateSelectedContainer={stateSelectedContainer}
-        setSelectedContainer={setSelectedContainer}
-        stateSelectedContainerMeasures={stateSelectedContainerMeasures}
-        setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
-        stateSelectedPickup={stateSelectedPickup}
-        setSelectedPickup={setSelectedPickup}
-        stateVehicleGroup={stateVehicleGroup}
-        setStateVehicleGroup={setStateVehicleGroup}
-        stateContainerGroup={stateContainerGroup}
-        setStateContainerGroup={setStateContainerGroup}
       />
     </Box>
   );

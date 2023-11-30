@@ -113,6 +113,37 @@ const initialState = {
     {
       name: 'Size',
       value: 'Home_Waste_Bin_Size'
+    },
+    {
+      name: 'Lift Status',
+      value: 'Lift_Status'
+    },
+    {
+      name: 'Lift Type',
+      value: 'Lift_Type'
+    },
+    {
+      name: 'Serial',
+      value: 'lift_serial'
+    }
+  ],
+  input3MeasureOptions: [
+    {
+      name: 'Color',
+      value: 'Home_Waste_Bin_Color'
+    },
+
+    {
+      name: 'Lift Status',
+      value: 'Lift_Status'
+    },
+    {
+      name: 'Lift Type',
+      value: 'Lift_Type'
+    },
+    {
+      name: 'Serial',
+      value: 'lift_serial'
     }
   ],
   containerMeasureOptions: [
@@ -134,11 +165,15 @@ const initialState = {
     {
       name: 'Weight Type',
       value: 'weightType'
+    },
+    {
+      name: 'Entrance Point',
+      value: 'Entrance Point'
+    },
+    {
+      name: 'Exit Point',
+      value: 'Exit Point'
     }
-    // {
-    //   name: 'Location Type',
-    //   value: 'locationType'
-    // },
   ],
   vehicleTypeWeightOptions: [
     {

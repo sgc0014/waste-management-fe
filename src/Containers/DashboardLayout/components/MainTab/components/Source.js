@@ -1,0 +1,167 @@
+import React, { useState } from 'react';
+import { Box, Typography, TextField, InputAdornment } from '@mui/material';
+import { styled } from '@mui/system';
+import regular from '@/assets/images/regular.png';
+import crane from '@/assets/images/crane.png';
+import largeContainer from '@/assets/images/largeContainer.png';
+import weight from '@/assets/images/weight.png';
+import container from '@/assets/images/container.png';
+import { Search } from '@mui/icons-material';
+import { translate } from '@/helpers/common';
+
+const Typography1 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 600
+}));
+const SourceOrigin = ({
+  setCurrentTab,
+  title,
+  active,
+  currentTab,
+  stateDashboardType,
+  setStateDashboardType,
+  search,
+  setSearch
+}) => {
+  const origin = [
+    {
+      title: 'Regular Home Bins',
+      name: 'Regular Home Bins',
+      img: regular,
+      type: 'truck'
+    },
+    {
+      title: 'Sensor Based Containers',
+      name: 'Sensor Based Containers',
+      img: container,
+      type: 'container'
+    },
+    {
+      title: 'Large Containers',
+      name: 'Large Containers',
+      img: largeContainer,
+      type: 'input3'
+    },
+    {
+      title: (
+        <>
+          Truck <br /> Weight
+        </>
+      ),
+      name: 'Truck Weight',
+      img: weight,
+      type: 'weightDisposal'
+    },
+    {
+      title: (
+        <>
+          Crane
+          <br /> Truck
+        </>
+      ),
+      name: 'Crane Truck',
+
+      img: crane,
+      type: 'crane'
+    }
+  ];
+
+  const onSetDashboard = (data) => {
+    setStateDashboardType(data);
+  };
+  return (
+    <Box minWidth={'775px'}>
+      <Box display={'flex'} alignItems={'center'} gap={'10px'} mb={'15px'}>
+        <Typography1>Select Trash Origin(5)</Typography1>
+        <TextField
+          sx={{ maxWidth: '160px' }}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Search />
+              </InputAdornment>
+            ),
+            style: {
+              height: '33px'
+            }
+          }}
+          placeholder={translate('Search')}
+        />
+      </Box>
+      <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+        {origin.map((data) => (
+          <ParentCard
+            title={data?.title}
+            img={data?.img}
+            data={data}
+            onSetDashboard={onSetDashboard}
+            stateDashboardType={stateDashboardType}
+          />
+        ))}
+      </Box>
+      <Box mt={'8px'}>
+        <Typography fontSize={'13px'} color="grey1.main">
+          Selected: {origin.find((el) => el?.type === stateDashboardType)?.name}
+        </Typography>
+      </Box>
+    </Box>
+  );
+};
+const ParentCard = ({
+  onSetDashboard,
+  title,
+  img,
+  data,
+  stateDashboardType
+}) => {
+  return (
+    <Box
+      display={'flex'}
+      alignItems={'end'}
+      justifyContent={'center'}
+      width={'147px'}
+      height={'147px'}
+      bgcolor={'#EEEEEE'}
+      onClick={() => {
+        onSetDashboard(data?.type);
+      }}
+      position={'relative'}
+      borderRadius={'8px'}
+      sx={{
+        cursor: 'pointer',
+        opacity: data?.type === stateDashboardType ? 1 : 0.5
+      }}
+    >
+      <img
+        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        src={img}
+        alt={title}
+      />
+      <Box
+        position={'absolute'}
+        bgcolor={'#fff'}
+        padding={'7px'}
+        borderRadius={'10px'}
+        left={'6px'}
+        bottom={'6px'}
+        width={'104px'}
+      >
+        <Typography
+          sx={{
+            color: 'black',
+            fontSize: '13px'
+          }}
+          fontWeight={600}
+        >
+          {title}
+        </Typography>
+      </Box>
+    </Box>
+  );
+};
+
+export default SourceOrigin;
