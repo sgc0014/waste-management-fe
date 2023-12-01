@@ -139,7 +139,7 @@ function TrashOrigin({
               search={search}
               setSearch={setSearch}
             />
-            <Box height={'calc(52vh - 113px)'} overflow={'auto'}>
+            <Box height={'calc(44vh - 113px)'} overflow={'auto'}>
               <Detail
                 stateDashboardType={stateDashboardType}
                 search={search}
