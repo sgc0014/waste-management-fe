@@ -242,6 +242,7 @@ function Filter({
         stateDashboardType={stateDashboardType}
         setStateDashboardType={setStateDashboardType}
         handleFilter={handleFilter}
+        handleReset={handleReset}
       />
     </Box>
   );

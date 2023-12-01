@@ -172,7 +172,7 @@ function Destinations({
               (el) =>
                 el?.name?.toLowerCase().includes(search.toLowerCase()) &&
                 (active !== 'Geographic Analysis'
-                  ? true
+                  ? el?.name.includes('Vehicle')
                   : !el?.name.includes('Vehicle'))
             )
             .map((item) => {
