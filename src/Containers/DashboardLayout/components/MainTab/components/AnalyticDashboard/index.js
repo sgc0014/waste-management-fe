@@ -2,7 +2,8 @@ import {
   Typography as MuiTypography,
   Paper,
   styled,
-  IconButton
+  IconButton,
+  Button
 } from '@mui/material';
 import { Box } from '@mui/system';
 import clsx from 'clsx';
@@ -52,7 +53,10 @@ function AnalyticDashboard({
   setStateSelectedContainerMeasures,
   stateGroupBy,
   setStateGroupBy,
-  handleFilter
+  handleFilter,
+  handleReset,
+  selectedVechile,
+  setSelectedVechile
 }) {
   const anchorRef = React.useRef(null);
   const { selectedDate } = useSelector((state) => state.filterReducer);
@@ -108,6 +112,10 @@ function AnalyticDashboard({
         className={clsx(styles.whatBox, {
           [styles.active]: activeTab === 'analytic'
         })}
+        style={{
+          width: activeTab ? '246px' : '185px',
+          transition: 'all .5s'
+        }}
       >
         <Box width={'20px'}>
           {Icon(activeTab !== 'analytic' ? 'black' : undefined)}
@@ -121,15 +129,38 @@ function AnalyticDashboard({
         >
           {translate('Analytics Dashboard')}
         </Typography1>
-        <IconButton
-          onClick={handleFilter}
-          sx={{
-            background:
-              'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
-          }}
-        >
-          <img src={charger} alt={'charger'} />
-        </IconButton>
+        {!activeTab ? (
+          <IconButton
+            onClick={handleReset}
+            sx={{
+              background:
+                'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
+            }}
+          >
+            <img src={charger} alt={'charger'} />
+          </IconButton>
+        ) : (
+          <Box>
+            <Button
+              sx={{
+                borderRadius: '40px',
+                background:
+                  'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+                flexDirection:
+                  localStorage.getItem('language') === 'he'
+                    ? 'row-reverse'
+                    : 'row'
+              }}
+              variant="contained"
+              onClick={handleFilter}
+            >
+              <img src={charger} alt="charger" />
+              <Typography variant={'subtitle1'} sx={{ marginLeft: '6px' }}>
+                {translate('Show')}
+              </Typography>
+            </Button>
+          </Box>
+        )}
       </Box>
       <Wrapper
         placement="bottom"
@@ -163,6 +194,8 @@ function AnalyticDashboard({
             setSearch={setSearch}
             stateGroupBy={stateGroupBy}
             setStateGroupBy={setStateGroupBy}
+            selectedVechile={selectedVechile}
+            setSelectedVechile={setSelectedVechile}
           />
         </Box>
       </Wrapper>
