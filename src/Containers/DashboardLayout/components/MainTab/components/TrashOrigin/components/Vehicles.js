@@ -1,31 +1,20 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { translate } from '@/helpers/common';
 import {
-  Box,
-  Typography,
-  TextField,
-  InputAdornment,
-  Chip,
-  Button,
-  Grid,
-  IconButton,
-  FormControl,
-  Select,
-  OutlinedInput,
-  Checkbox,
-  ListItemText,
-  MenuItem,
-  Tooltip
-} from '@mui/material';
-import { styled } from '@mui/system';
-import {
-  CheckCircle,
-  Close,
   KeyboardArrowLeft,
   KeyboardArrowRight,
   Search
 } from '@mui/icons-material';
-import { translate } from '@/helpers/common';
+import {
+  Box,
+  Chip,
+  IconButton,
+  InputAdornment,
+  TextField,
+  Typography
+} from '@mui/material';
+import { styled } from '@mui/system';
+import { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -76,7 +65,12 @@ const Typography3 = styled(Typography, {
   fontWeight: 600,
   lineHeight: '36px'
 }));
-function Vehicles({ selectedZone, selectedVechile, setSelectedVechile }) {
+function Vehicles({
+  selectedZone,
+  selectedVechile,
+  setSelectedVechile,
+  stateDashboardType
+}) {
   const sliderRef = useRef();
 
   const { inputVechiles } = useSelector((state) => state.filterReducer);
@@ -92,7 +86,7 @@ function Vehicles({ selectedZone, selectedVechile, setSelectedVechile }) {
       {
         name: 'Licence Plate' + `(${Vehicles.length})`,
         value: 'plate',
-        options: Vehicles,
+        options: stateDashboardType === 'truck' ? Vehicles : inputVechiles,
         selected: selectedVechile,
         setSelected: setSelectedVechile
       },
@@ -105,7 +99,7 @@ function Vehicles({ selectedZone, selectedVechile, setSelectedVechile }) {
         setSelected: setSelectedVechile
       }
     ]);
-  }, [selectedVechile]);
+  }, [selectedVechile, stateDashboardType]);
 
   useEffect(() => {
     setActiveData(options.find((el) => el?.value === active));

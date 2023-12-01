@@ -54,7 +54,9 @@ function AnalyticDashboard({
   stateGroupBy,
   setStateGroupBy,
   handleFilter,
-  handleReset
+  handleReset,
+  selectedVechile,
+  setSelectedVechile
 }) {
   const anchorRef = React.useRef(null);
   const { selectedDate } = useSelector((state) => state.filterReducer);
@@ -192,6 +194,8 @@ function AnalyticDashboard({
             setSearch={setSearch}
             stateGroupBy={stateGroupBy}
             setStateGroupBy={setStateGroupBy}
+            selectedVechile={selectedVechile}
+            setSelectedVechile={setSelectedVechile}
           />
         </Box>
       </Wrapper>

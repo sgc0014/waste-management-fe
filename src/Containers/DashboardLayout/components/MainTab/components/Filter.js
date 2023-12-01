@@ -1,16 +1,13 @@
 import { Divider } from '@mui/material';
 import { Box } from '@mui/system';
-import React, { useEffect, useState } from 'react';
-import What from './What';
-import When from './When';
-import Where from './TrashOrigin';
-import styles from '../../../layout.module.css';
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { resetFilterAndFilter } from '../../../../../Redux/Action/filterAction';
 import { useLocation } from 'react-router-dom';
-import moment from 'moment';
-import BinDetail from './BinDetail';
+import { resetFilterAndFilter } from '../../../../../Redux/Action/filterAction';
+import styles from '../../../layout.module.css';
 import AnalyticDashboard from './AnalyticDashboard';
+import Where from './TrashOrigin';
+import When from './When';
 
 function Filter({
   expand,
@@ -243,6 +240,8 @@ function Filter({
         setStateDashboardType={setStateDashboardType}
         handleFilter={handleFilter}
         handleReset={handleReset}
+        selectedVechile={stateSelectedVechile}
+        setSelectedVechile={setSelectedVechile}
       />
     </Box>
   );

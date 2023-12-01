@@ -1,23 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
-import {
-  Box,
-  Typography,
-  TextField,
-  InputAdornment,
-  Chip,
-  Button,
-  Grid,
-  IconButton,
-  FormControl,
-  Select,
-  OutlinedInput,
-  Checkbox,
-  ListItemText,
-  MenuItem,
-  Tooltip
-} from '@mui/material';
-import { styled } from '@mui/system';
+import { translate } from '@/helpers/common';
 import {
   CheckCircle,
   Close,
@@ -25,7 +6,18 @@ import {
   KeyboardArrowRight,
   Search
 } from '@mui/icons-material';
-import { translate } from '@/helpers/common';
+import {
+  Box,
+  Chip,
+  IconButton,
+  InputAdornment,
+  TextField,
+  Tooltip,
+  Typography
+} from '@mui/material';
+import { styled } from '@mui/system';
+import { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -74,9 +66,6 @@ function Destinations({
   stateDashboardType
 }) {
   const sliderRef = useRef();
-
-  const { destinations, zones, locations, dashboardType, favoriteList } =
-    useSelector((state) => state.filterReducer);
 
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Sites } = useSelector((state) => state.siteReducer);

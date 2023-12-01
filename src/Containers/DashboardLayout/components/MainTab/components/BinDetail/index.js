@@ -8,7 +8,7 @@ import { translate } from '@/helpers/common';
 import styles from '../../../../layout.module.css';
 import SourceOrigin from '../Source';
 import Wrapper from '../Wrapper';
-import Detail from './components/Detail';
+import Detail from '../TrashOrigin/components/Detail';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'

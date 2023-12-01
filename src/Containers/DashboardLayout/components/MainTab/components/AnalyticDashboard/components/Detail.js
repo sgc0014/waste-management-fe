@@ -1,25 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import {
-  Box,
-  Typography,
-  TextField,
-  InputAdornment,
-  Chip,
-  Button,
-  Grid,
-  IconButton,
-  FormControl,
-  Select,
-  OutlinedInput,
-  Checkbox,
-  ListItemText,
-  MenuItem,
-  Tooltip
-} from '@mui/material';
-import { styled } from '@mui/system';
-import { CheckCircle, Close } from '@mui/icons-material';
 import { setFilterControl } from '@/Redux/Action/filterAction';
+import { CheckCircle, Close } from '@mui/icons-material';
+import { Box, Chip, IconButton, Tooltip, Typography } from '@mui/material';
+import { styled } from '@mui/system';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import DriverName from './DriverName';
+import VehiclesComp from './Vehicles';
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -56,7 +42,9 @@ function Destinations({
   stateDashboardType,
   search,
   stateGroupBy,
-  setStateGroupBy
+  setStateGroupBy,
+  selectedVechile,
+  setSelectedVechile
 }) {
   const dispatch = useDispatch();
   const {
@@ -69,8 +57,10 @@ function Destinations({
       totalVechile,
       vechilePerformance,
       driverPerformance
-    }
+    },
+    inputVechiles
   } = useSelector((state) => state.filterReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const [active, setActive] = useState('Geographic Analysis');
 
@@ -83,19 +73,30 @@ function Destinations({
       ? truckWeightFilterBy
       : containerFilterBy;
 
-  const [options, setOptions] = useState([
-    { name: 'Geographic Analysis', value: 'geographic' },
-    { name: 'Vehicle/Track Analysis', value: 'vehicle' }
-  ]);
-  const [activeData, setActiveData] = useState({
-    name: 'Geographic Analysis',
-    value: 'geographic'
-  });
+  const [options, setOptions] = useState([]);
 
   useEffect(() => {
-    setActiveData(options.find((el) => el?.name === active));
-  }, [active, options]);
-  console.log('activeData', activeData);
+    let allOptions =
+      stateDashboardType === 'truck' || stateDashboardType === 'input3'
+        ? [
+            { name: 'Geographic Analysis', value: 'geographic' },
+            { name: 'Vehicle/Track Analysis', value: 'vehicle' },
+            { name: 'Vehicle/Licence Plate', value: 'vehicle_list' }
+          ]
+        : stateDashboardType === 'weightDisposal'
+        ? [{ name: 'Geographic Analysis', value: 'geographic' }]
+        : [
+            { name: 'Geographic Analysis', value: 'geographic' },
+            { name: 'Vehicle/Track Analysis', value: 'vehicle' },
+            { name: 'Vehicle/Licence Plate', value: 'vehicle_list' },
+            { name: 'Driver/Track Analysis', value: 'driver' },
+            { name: 'Driver/Name', value: 'driver_list' }
+          ];
+    setOptions(allOptions);
+    setActive(allOptions[0]?.name);
+  }, [stateDashboardType]);
+
+  console.log('activeData', active);
 
   const measureOptions = [
     {
@@ -157,97 +158,113 @@ function Destinations({
           />
         ))}
       </Box>
+
       <Box>
-        <Box
-          display={'flex'}
-          flexWrap={'wrap'}
-          alignItems={'center'}
-          gap={'8px'}
-          maxHeight={'189px'}
-          overflow={'auto'}
-          maxWidth={'820px'}
-        >
-          {filterByList
-            .filter(
-              (el) =>
-                el?.name?.toLowerCase().includes(search.toLowerCase()) &&
-                (active !== 'Geographic Analysis'
-                  ? el?.name.includes('Vehicle')
-                  : !el?.name.includes('Vehicle'))
-            )
-            .map((item) => {
-              let selected = stateGroupBy?.name === item?.name;
-              return (
-                <Box key={item?.id} sx={{ cursor: 'pointer' }}>
-                  <Box
-                    display="flex"
-                    justifyContent={'center'}
-                    alignItems="center"
-                    width="94px"
-                    borderRadius={'12px'}
-                    height="94px"
-                    bgcolor="#F8F8F8"
-                    position="relative"
-                    margin={'0 auto'}
-                    sx={{
-                      border: selected ? '1px solid ' : 'none',
-                      borderColor: selected ? 'success.main' : 'none'
-                    }}
-                    onClick={() => {
-                      setStateGroupBy(item);
-                    }}
-                  >
-                    <Typography3
-                      color={selected ? 'success.main' : 'black'}
-                      variant="body1"
-                    >
-                      {item?.name.slice(0, 2).toUpperCase()}
-                    </Typography3>
-                    {selected && (
-                      <CheckCircle
-                        sx={{
-                          color: 'success.main',
-                          position: 'absolute',
-                          bottom: '6px',
-                          right: '4px'
-                        }}
-                      />
-                    )}
-                    {selected && (
-                      <IconButton
-                        sx={{
-                          position: 'absolute',
-                          top: '2px',
-                          right: '2px',
-                          bgcolor: '#E6E6E6'
-                        }}
-                      >
-                        <Close
-                          sx={{
-                            color: 'text.primary',
-                            fontSize: '12px'
-                          }}
-                        />
-                      </IconButton>
-                    )}
-                  </Box>
-                  <Tooltip title={item.name}>
-                    <Typography
-                      color={selected ? 'success.main' : 'black'}
+        {active === 'Vehicle/Licence Plate' ? (
+          <VehiclesComp
+            options={stateDashboardType === 'truck' ? Vehicles : inputVechiles}
+            selectedVechile={selectedVechile}
+            setSelectedVechile={setSelectedVechile}
+          />
+        ) : active === 'Driver/Name' ? (
+          <DriverName />
+        ) : (
+          <Box
+            display={'flex'}
+            flexWrap={'wrap'}
+            alignItems={'center'}
+            gap={'8px'}
+            maxHeight={'189px'}
+            overflow={'auto'}
+            maxWidth={'820px'}
+          >
+            {filterByList
+              .filter(
+                (el) =>
+                  el?.name?.toLowerCase().includes(search.toLowerCase()) &&
+                  (active === 'Geographic Analysis'
+                    ? !el?.name.includes('Vehicle') ||
+                      !el?.name.includes('Driver') //remove vehile and driver from list if geographic selected
+                    : active === 'Vehicle/Track Analysis'
+                    ? el?.name.includes('Vehicle')
+                    : active === 'Driver/Track Analysis'
+                    ? el?.name.includes('Driver')
+                    : false)
+              )
+              .map((item) => {
+                let selected = stateGroupBy?.name === item?.name;
+                return (
+                  <Box key={item?.id} sx={{ cursor: 'pointer' }}>
+                    <Box
+                      display="flex"
+                      justifyContent={'center'}
+                      alignItems="center"
+                      width="94px"
+                      borderRadius={'12px'}
+                      height="94px"
+                      bgcolor="#F8F8F8"
+                      position="relative"
+                      margin={'0 auto'}
                       sx={{
-                        fontSize: '12px',
-                        maxWidth: '97px',
-                        margin: '0 auto'
+                        border: selected ? '1px solid ' : 'none',
+                        borderColor: selected ? 'success.main' : 'none'
+                      }}
+                      onClick={() => {
+                        setStateGroupBy(item);
                       }}
                     >
-                      {item?.name?.slice(0, 13)}{' '}
-                      {item?.name.length >= 13 ? '...' : ''}
-                    </Typography>
-                  </Tooltip>
-                </Box>
-              );
-            })}
-        </Box>
+                      <Typography3
+                        color={selected ? 'success.main' : 'black'}
+                        variant="body1"
+                      >
+                        {item?.name.slice(0, 2).toUpperCase()}
+                      </Typography3>
+                      {selected && (
+                        <CheckCircle
+                          sx={{
+                            color: 'success.main',
+                            position: 'absolute',
+                            bottom: '6px',
+                            right: '4px'
+                          }}
+                        />
+                      )}
+                      {selected && (
+                        <IconButton
+                          sx={{
+                            position: 'absolute',
+                            top: '2px',
+                            right: '2px',
+                            bgcolor: '#E6E6E6'
+                          }}
+                        >
+                          <Close
+                            sx={{
+                              color: 'text.primary',
+                              fontSize: '12px'
+                            }}
+                          />
+                        </IconButton>
+                      )}
+                    </Box>
+                    <Tooltip title={item.name}>
+                      <Typography
+                        color={selected ? 'success.main' : 'black'}
+                        sx={{
+                          fontSize: '12px',
+                          maxWidth: '97px',
+                          margin: '0 auto'
+                        }}
+                      >
+                        {item?.name?.slice(0, 13)}{' '}
+                        {item?.name.length >= 13 ? '...' : ''}
+                      </Typography>
+                    </Tooltip>
+                  </Box>
+                );
+              })}
+          </Box>
+        )}
       </Box>
       <Box>
         <Box margin={'12px 0'}>

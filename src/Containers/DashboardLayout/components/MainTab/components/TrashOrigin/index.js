@@ -8,7 +8,7 @@ import styles from '../../../../layout.module.css';
 import SourceOrigin from '../Source';
 import Wrapper from '../Wrapper';
 import Destination from './components/Destination';
-import Detail from '../BinDetail/components/Detail';
+import Detail from './components/Detail';
 import Vehicles from './components/Vehicles';
 import { ContainedButton } from '@/Components/Buttons';
 
