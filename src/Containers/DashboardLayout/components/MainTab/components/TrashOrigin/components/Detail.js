@@ -373,6 +373,17 @@ function Detail({
   }, []);
 
   useEffect(() => {
+    setActive(
+      stateDashboardType === 'input3'
+        ? newOptions2[0]?.name
+        : stateDashboardType === 'weightDisposal'
+        ? newOptions3[0]?.name
+        : stateDashboardType === 'truck'
+        ? newOptions[0]?.name
+        : newOptions1[0]?.name
+    );
+  }, [stateDashboardType]);
+  useEffect(() => {
     let opt =
       stateDashboardType === 'input3'
         ? newOptions2
@@ -390,16 +401,7 @@ function Detail({
         ? newOptions[0]
         : newOptions1[0];
     setActiveData(opt.find((el) => el?.name === active) ?? defaultValue);
-    setActive(
-      stateDashboardType === 'input3'
-        ? newOptions2[0]?.name
-        : stateDashboardType === 'weightDisposal'
-        ? newOptions3[0]?.name
-        : stateDashboardType === 'truck'
-        ? newOptions[0]?.name
-        : newOptions1[0]?.name
-    );
-  }, [stateDashboardType]);
+  }, [stateDashboardType, active]);
 
   console.log('activeData', activeData, stateDashboardType);
 
@@ -555,8 +557,8 @@ function Detail({
                           margin: '0 auto'
                         }}
                       >
-                        {item?.name?.slice(0, 13)}{' '}
-                        {item?.name.length >= 13 ? '...' : ''}
+                        {item?.name?.slice(0, 12)}{' '}
+                        {item?.name.length >= 12 ? '...' : ''}
                       </Typography>
                     </Tooltip>
                   </Box>

@@ -1,6 +1,7 @@
 .App {
   text-align: center;
   position: relative;
+  scrollbar-width: thin;
 }
 /* Chrome, Safari, Edge, Opera */
 .custom-quote::-webkit-outer-spin-button,
