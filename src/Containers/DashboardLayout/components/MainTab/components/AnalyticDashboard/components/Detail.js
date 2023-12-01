@@ -93,8 +93,11 @@ function Destinations({
             { name: 'Driver/Name', value: 'driver_list' }
           ];
     setOptions(allOptions);
-    setActive(allOptions[0]?.name);
   }, [stateDashboardType]);
+
+  useEffect(() => {
+    setActive(options[0]?.name);
+  }, [stateDashboardType, options]);
 
   console.log('activeData', active);
 
@@ -256,8 +259,8 @@ function Destinations({
                           margin: '0 auto'
                         }}
                       >
-                        {item?.name?.slice(0, 13)}{' '}
-                        {item?.name.length >= 13 ? '...' : ''}
+                        {item?.name?.slice(0, 12)}{' '}
+                        {item?.name.length >= 12 ? '...' : ''}
                       </Typography>
                     </Tooltip>
                   </Box>

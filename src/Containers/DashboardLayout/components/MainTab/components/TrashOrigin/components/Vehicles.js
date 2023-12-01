@@ -185,6 +185,7 @@ function Vehicles({
           maxWidth={'820px'}
           ref={sliderRef}
           margin={'0 38px'}
+          pb={'30px'}
         >
           {activeData &&
             activeData.options &&

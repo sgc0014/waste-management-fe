@@ -60,6 +60,7 @@ function Vehicles({ selectedVechile, setSelectedVechile, options }) {
           maxWidth={'820px'}
           ref={sliderRef}
           margin={'0 38px'}
+          pb={'30px'}
         >
           {options
             .filter(
