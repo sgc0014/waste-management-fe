@@ -100,6 +100,9 @@ function TrashOrigin({
         <Box
           onClick={() => {
             setActiveTab((prev) => (prev === 'where' ? null : 'where'));
+            setTimeout(() => {
+              toggleExpand(activeTab ? false : true);
+            }, 600);
           }}
           position={'relative'}
           className={clsx(styles.normalBox, {

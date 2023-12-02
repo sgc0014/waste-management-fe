@@ -102,6 +102,9 @@ function When({
       <Box
         onClick={() => {
           setActiveTab((prev) => (prev === 'when' ? null : 'when'));
+          setTimeout(() => {
+            toggleExpand(activeTab ? false : true);
+          }, 600);
         }}
         position={'relative'}
         className={clsx(styles.normalBox, {

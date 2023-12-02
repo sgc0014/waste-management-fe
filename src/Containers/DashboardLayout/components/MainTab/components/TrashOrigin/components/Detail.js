@@ -26,9 +26,8 @@ const StyledChip = styled((props) => {
 const Typography3 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'active'
 })(({ theme, active }) => ({
-  fontSize: '14px',
-  fontWeight: 600,
-  lineHeight: '36px'
+  fontSize: '12px',
+  fontWeight: 600
 }));
 const Typography1 = styled((props) => {
   const { ...other } = props;
@@ -487,9 +486,9 @@ function Detail({
                       display="flex"
                       justifyContent={'center'}
                       alignItems="center"
-                      width="94px"
+                      width="98px"
                       borderRadius={'12px'}
-                      height="94px"
+                      height="98px"
                       bgcolor="#F8F8F8"
                       position="relative"
                       margin={'0 auto'}
@@ -513,12 +512,14 @@ function Detail({
                           );
                         }
                       }}
+                      p={'0 10px'}
                     >
                       <Typography3
                         color={selected ? 'success.main' : 'black'}
                         variant="body1"
+                        style={{ wordBreak: 'break-word' }}
                       >
-                        {item?.name.slice(0, 2).toUpperCase()}
+                        {item?.value.toUpperCase()}
                       </Typography3>
                       {selected && (
                         <CheckCircle
@@ -557,8 +558,8 @@ function Detail({
                           margin: '0 auto'
                         }}
                       >
-                        {item?.name?.slice(0, 12)}{' '}
-                        {item?.name.length >= 12 ? '...' : ''}
+                        {item?.value?.slice(0, 12)}{' '}
+                        {item?.value.length >= 12 ? '...' : ''}
                       </Typography>
                     </Tooltip>
                   </Box>
