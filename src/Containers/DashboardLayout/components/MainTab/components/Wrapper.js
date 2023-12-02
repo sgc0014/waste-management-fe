@@ -1,15 +1,23 @@
-import { Grow, Paper, Popper } from '@mui/material'
-import { Box } from '@mui/system'
-import React from 'react'
+import { Grow, Paper, Popper } from '@mui/material';
+import { Box } from '@mui/system';
+import React from 'react';
 
-function Wrapper({ expand, activeTab, anchorRef, activeValue, children, placement, transformOrigin }) {
+function Wrapper({
+  expand,
+  activeTab,
+  anchorRef,
+  activeValue,
+  children,
+  placement,
+  transformOrigin
+}) {
   return (
     <Popper
       open={expand && activeTab === activeValue && anchorRef.current}
       anchorEl={anchorRef.current}
       role={undefined}
       transition
-      placement={placement ?? "bottom-start"}
+      placement={placement ?? 'bottom-start'}
       disablePortal={false}
       style={{ zIndex: 1200, paddingTop: '17px' }}
       modifiers={{
@@ -27,17 +35,16 @@ function Wrapper({ expand, activeTab, anchorRef, activeValue, children, placemen
           {...TransitionProps}
           style={{
             transformOrigin:
-              transformOrigin ??
-                placement === 'bottom' ? 'center top' : 'center bottom'
-
+              transformOrigin ?? placement === 'bottom'
+                ? 'center top'
+                : 'center bottom'
           }}
         >
-
           {children}
         </Grow>
       )}
     </Popper>
-  )
+  );
 }
 
-export default Wrapper
+export default Wrapper;

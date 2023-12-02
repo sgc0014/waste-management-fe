@@ -111,7 +111,12 @@ function MainTab({
   const favoriteSelected = favorite && favorite.type === 'filter';
   return (
     <Box display={'flex'} flexDirection={'column'} gridgap={'26px'}>
-      <Box display={'flex'} justifyContent={'center'} gridgap={'32px'}>
+      <Box
+        display={'flex'}
+        justifyContent={'center'}
+        gridgap={'32px'}
+        maxWidth={'72%'}
+      >
         <Tabs value={filterTabValue} onChange={handleChange}>
           <Tab label={translate('Dashboard')} color="black" />
           {favoriteList &&

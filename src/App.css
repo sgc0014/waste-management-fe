@@ -1470,3 +1470,16 @@ img.open-arrow {
   font-weight: 400;
   font-size: 13px;
 }
+
+/* For Webkit browsers (Chrome, Safari) */
+::-webkit-scrollbar {
+  width: 8px; /* Set the width of the scrollbar */
+}
+
+/* For Firefox */
+/* Note: Firefox doesn't support the customization of scrollbar appearance as extensively as Webkit browsers */
+/* You can use the following properties for Firefox, but they have limited effect */
+/* You may need to enable `layout.css.scrollbar-color.enabled` and `layout.css.scrollbar-width.enabled` in Firefox about:config */
+* {
+  scrollbar-width: thin;
+}

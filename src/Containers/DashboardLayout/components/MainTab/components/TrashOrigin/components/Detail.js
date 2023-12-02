@@ -486,9 +486,9 @@ function Detail({
                       display="flex"
                       justifyContent={'center'}
                       alignItems="center"
-                      width="94px"
+                      width="98px"
                       borderRadius={'12px'}
-                      height="94px"
+                      height="98px"
                       bgcolor="#F8F8F8"
                       position="relative"
                       margin={'0 auto'}
@@ -512,7 +512,7 @@ function Detail({
                           );
                         }
                       }}
-                      p={'0 14px'}
+                      p={'0 10px'}
                     >
                       <Typography3
                         color={selected ? 'success.main' : 'black'}

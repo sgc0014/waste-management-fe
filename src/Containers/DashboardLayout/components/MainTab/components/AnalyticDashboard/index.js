@@ -107,6 +107,9 @@ function AnalyticDashboard({
       <Box
         onClick={() => {
           setActiveTab((prev) => (prev === 'analytic' ? null : 'analytic'));
+          setTimeout(() => {
+            toggleExpand(activeTab ? false : true);
+          }, 600);
         }}
         position={'relative'}
         className={clsx(styles.whatBox, {
