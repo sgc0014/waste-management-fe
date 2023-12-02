@@ -298,11 +298,13 @@ export default function CardOverview({
 
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
+  const { showSidebar = false } = useSelector((state) => state.uiReducer);
+
 
   return (
     <Card
       sx={{ maxWidth: 345, position: 'relative', minHeight: '413px' }}
-      key={`${total} ${
+      key={`${total} ${showSidebar} ${
         group_by?.name
       } ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${
         !!data.length ? data[0]?.label : 'null'
