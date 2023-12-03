@@ -1449,5 +1449,6 @@
   "Select Number of Sites": "מספר אזורים מקסימלי",
   "Contract Owner Email": "בעל החשבון",
   "Cities and zone coverage": "איזור פעילות (מדינה, ערים, מרחבים ואזורים)",
-  "Contract administrator": "מנהל החשבון"
+  "Contract administrator": "מנהל החשבון",
+  "GeoLocation": "נקודות GPS"
 }
