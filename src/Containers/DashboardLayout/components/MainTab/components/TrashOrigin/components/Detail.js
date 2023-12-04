@@ -1,14 +1,14 @@
-import { setFilter, setFilterControl } from '@/Redux/Action/filterAction';
-import { translate } from '@/helpers/common';
-import { CheckCircle, Close } from '@mui/icons-material';
-import { Box, Chip, IconButton, Tooltip, Typography } from '@mui/material';
-import { styled } from '@mui/system';
-import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { setFilter, setFilterControl } from '@/Redux/Action/filterAction'
+import { translate } from '@/helpers/common'
+import { CheckCircle, Close } from '@mui/icons-material'
+import { Box, Chip, IconButton, Tooltip, Typography } from '@mui/material'
+import { styled } from '@mui/system'
+import { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 
-const StyledChip = styled((props) => {
-  const { ...other } = props;
-  return <Chip {...other} />;
+const StyledChip = styled(props => {
+  const { ...other } = props
+  return <Chip {...other} />
 })(({ theme, active }) => ({
   background: active ? theme.palette.primary.main : '#fff',
   color: active ? '#fff' : '#7E8299',
@@ -23,20 +23,20 @@ const StyledChip = styled((props) => {
   '&&:focus': {
     background: active ? theme.palette.primary.main : '#fff'
   }
-}));
+}))
 const Typography3 = styled(Typography, {
-  shouldForwardProp: (prop) => prop !== 'active'
+  shouldForwardProp: prop => prop !== 'active'
 })(({ theme, active }) => ({
   fontSize: '12px',
   fontWeight: 600
-}));
-const Typography1 = styled((props) => {
-  const { ...other } = props;
-  return <Typography {...other} />;
+}))
+const Typography1 = styled(props => {
+  const { ...other } = props
+  return <Typography {...other} />
 })(({ theme }) => ({
   fontWeight: 600
-}));
-function Detail({
+}))
+function Detail ({
   selectedCity,
   selectedZone,
   selectedVechile,
@@ -56,8 +56,8 @@ function Detail({
   stateSelectedContainerMeasures,
   setStateSelectedContainerMeasures
 }) {
-  const dispatch = useDispatch();
-  const filterState = useSelector((state) => state.filterReducer);
+  const dispatch = useDispatch()
+  const filterState = useSelector(state => state.filterReducer)
   const {
     filterControl: {
       binPosition,
@@ -101,115 +101,115 @@ function Detail({
     vehicleTypeWeightOptions,
     selectedVehicleWeight,
     input3MeasureOptions
-  } = filterState;
+  } = filterState
 
-  const { Cities } = useSelector((state) => state.cityReducer);
-  const { Sites } = useSelector((state) => state.siteReducer);
-  const { Region } = useSelector((state) => state.regionReducer);
-  const { Zones } = useSelector((state) => state.zoneReducer);
-  const { Locations } = useSelector((state) => state.locationReducer);
+  const { Cities } = useSelector(state => state.cityReducer)
+  const { Sites } = useSelector(state => state.siteReducer)
+  const { Region } = useSelector(state => state.regionReducer)
+  const { Zones } = useSelector(state => state.zoneReducer)
+  const { Locations } = useSelector(state => state.locationReducer)
 
-  const [active, setActive] = useState('City');
-  const [options, setOptions] = useState([]);
-  const [activeData, setActiveData] = useState(null);
+  const [active, setActive] = useState('City')
+  const [options, setOptions] = useState([])
+  const [activeData, setActiveData] = useState(null)
 
   const handleAddVechile = (option, showOnlyName, single = false) => {
     if (!single) {
-      console.log('showOnlyName', showOnlyName);
+      console.log('showOnlyName', showOnlyName)
       dispatch(
         setFilter({
           name: showOnlyName,
           value: [...filterState[showOnlyName], option]
         })
-      );
+      )
     } else {
       dispatch(
         setFilter({
           name: showOnlyName,
           value: [option]
         })
-      );
+      )
     }
-  };
+  }
   const handleRemoveVechile = (option, showOnlyName) => {
     dispatch(
       setFilter({
         name: showOnlyName,
-        value: filterState[showOnlyName].filter((el) => el !== option)
+        value: filterState[showOnlyName].filter(el => el !== option)
       })
-    );
-  };
+    )
+  }
 
-  const handleAddParentData = (option) => {
-    console.log(option);
+  const handleAddParentData = option => {
+    console.log(option)
     dispatch(
       setFilterControl({
         [option?.filterName]: true
       })
-    );
+    )
     stateDashboardType === 'truck'
       ? setSelectedMeasure([...stateSelectedMeasure, option?.value])
       : setStateSelectedContainerMeasures([
           ...stateSelectedContainerMeasures,
           option?.value
-        ]);
-  };
+        ])
+  }
 
-  const handleRemoveParentData = (option) => {
-    console.log('optionss=>', option);
+  const handleRemoveParentData = option => {
+    console.log('optionss=>', option)
     dispatch(
       setFilterControl({
         [option?.filterName]: false
       })
-    );
+    )
     stateDashboardType === 'truck'
       ? setSelectedMeasure(
-          stateSelectedMeasure?.filter((value) => value !== option?.value)
+          stateSelectedMeasure?.filter(value => value !== option?.value)
         )
       : setStateSelectedContainerMeasures(
           stateSelectedContainerMeasures?.filter(
-            (value) => value !== option?.value
+            value => value !== option?.value
           )
-        );
-  };
+        )
+  }
 
   const newOptions = measureOptions
-    ?.filter((d) => d.name !== 'Serial')
-    .map((el) => {
+    ?.filter(d => d.name !== 'Serial')
+    .map(el => {
       if (el?.name?.toLowerCase().includes('capacity')) {
         return {
           ...el,
           options: capacityOptions,
           showOnlyName: 'selectedCapacityOptions'
-        };
+        }
       }
       if (el?.name?.toLowerCase().includes('position')) {
         return {
           ...el,
           options: binPositionOptions,
           showOnlyName: 'selectBinPositionOptions'
-        };
+        }
       }
       if (el?.name?.toLowerCase().includes('size')) {
         return {
           ...el,
           options: binSizeOptions,
           showOnlyName: 'selectBinSizeOptions'
-        };
+        }
       }
       if (el?.name?.toLowerCase().includes('color')) {
         return {
           ...el,
           options: binColorOptions,
           showOnlyName: 'selectBinColorOptions'
-        };
+        }
       }
       if (el?.name?.toLowerCase().includes('status')) {
         return {
           ...el,
           options: liftStatusOptions,
           showOnlyName: 'selectLiftStatusOptions'
-        };
+        }
       }
       if (el?.name?.toLowerCase().includes('type')) {
         return {
@@ -217,7 +217,7 @@ function Detail({
           options: liftTypeOptions,
           showOnlyName: 'selectLiftTypeOptions',
           singleSelect: true
-        };
+        }
       }
       if (el?.name?.toLowerCase().includes('serial')) {
         return {
@@ -225,18 +225,18 @@ function Detail({
           options: serialsList,
 
           showOnlyName: 'selectSerial'
-        };
+        }
       }
-      return el;
-    });
+      return el
+    })
 
-  const newOptions1 = containerMeasureOptions?.map((el) => {
+  const newOptions1 = containerMeasureOptions?.map(el => {
     if (el?.name?.toLowerCase().includes('fullness')) {
       return {
         ...el,
         options: containerFullnessOptions,
         showOnlyName: 'selectedContainerFullnessOptions'
-      };
+      }
     }
 
     if (el?.name?.toLowerCase().includes('type')) {
@@ -244,14 +244,14 @@ function Detail({
         ...el,
         options: containerTypeOptions,
         showOnlyName: 'selectContainerTypeOptions'
-      };
+      }
     }
     if (el?.name?.toLowerCase().includes('status')) {
       return {
         ...el,
         options: liftStatusOptions,
         showOnlyName: 'selectLiftStatusOptions'
-      };
+      }
     }
     if (el?.name?.toLowerCase().includes('type')) {
       return {
@@ -259,24 +259,24 @@ function Detail({
         options: liftTypeOptions,
         showOnlyName: 'selectLiftTypeOptions',
         singleSelect: true
-      };
+      }
     }
-    return el;
-  });
+    return el
+  })
   const newOptions2 = input3MeasureOptions
     ?.filter(
-      (d) =>
+      d =>
         !d.name?.toLowerCase().includes('position') ||
         !d.name?.toLowerCase().includes('capacity')
     )
-    .map((el) => {
+    .map(el => {
       if (el?.name?.toLowerCase().includes('color')) {
         return {
           ...el,
           options: binColorOptions,
 
           showOnlyName: 'selectBinColorOptions'
-        };
+        }
       }
 
       if (el?.name?.toLowerCase().includes('status')) {
@@ -284,7 +284,7 @@ function Detail({
           ...el,
           options: liftStatusOptions,
           showOnlyName: 'selectLiftStatusOptions'
-        };
+        }
       }
       if (el?.name?.toLowerCase().includes('type')) {
         return {
@@ -292,7 +292,7 @@ function Detail({
           options: liftTypeOptions,
           showOnlyName: 'selectLiftTypeOptions',
           singleSelect: true
-        };
+        }
       }
       if (el?.name?.toLowerCase().includes('serial')) {
         return {
@@ -300,18 +300,18 @@ function Detail({
           options: serialsList,
 
           showOnlyName: 'selectSerial'
-        };
+        }
       }
-      return el;
-    });
-  const newOptions3 = truckWeightMeasureOptions?.map((el) => {
+      return el
+    })
+  const newOptions3 = truckWeightMeasureOptions?.map(el => {
     if (el?.value === 'vehicleType') {
       return {
         ...el,
         options: vehicleTypeOptions,
         showOnlyName: 'selectedVehicleType',
         singleSelect: false
-      };
+      }
     }
     if (el?.value === 'weightType') {
       return {
@@ -319,23 +319,23 @@ function Detail({
         options: vehicleTypeWeightOptions,
         showOnlyName: 'selectedVehicleWeight',
         singleSelect: true
-      };
+      }
     }
     if (el?.value === 'Entrance Point') {
       return {
         ...el,
         options: Locations,
         showOnlyName: 'selectedEntrancePoint'
-      };
+      }
     }
     if (el?.value === 'Exit Point') {
       return {
         ...el,
         options: Locations,
         showOnlyName: 'selectedExitPoint'
-      };
+      }
     }
-  });
+  })
 
   useEffect(() => {
     setOptions([
@@ -369,8 +369,8 @@ function Detail({
         selected: stateSelectedSite,
         setSelected: setSelectedSite
       }
-    ]);
-  }, []);
+    ])
+  }, [])
 
   useEffect(() => {
     setActive(
@@ -381,8 +381,8 @@ function Detail({
         : stateDashboardType === 'truck'
         ? newOptions[0]?.name
         : newOptions1[0]?.name
-    );
-  }, [stateDashboardType]);
+    )
+  }, [stateDashboardType])
   useEffect(() => {
     let opt =
       stateDashboardType === 'input3'
@@ -391,7 +391,7 @@ function Detail({
         ? newOptions3
         : stateDashboardType === 'truck'
         ? newOptions
-        : newOptions1;
+        : newOptions1
     const defaultValue =
       stateDashboardType === 'input3'
         ? newOptions2[0]
@@ -399,11 +399,11 @@ function Detail({
         ? newOptions3[0]
         : stateDashboardType === 'truck'
         ? newOptions[0]
-        : newOptions1[0];
-    setActiveData(opt.find((el) => el?.name === active) ?? defaultValue);
-  }, [stateDashboardType, active]);
+        : newOptions1[0]
+    setActiveData(opt.find(el => el?.name === active) ?? defaultValue)
+  }, [stateDashboardType, active])
 
-  console.log('activeData', activeData, stateDashboardType);
+  console.log('activeData', activeData, stateDashboardType)
 
   return (
     <Box>
@@ -411,50 +411,50 @@ function Detail({
         <Typography1>Select Bin Detail</Typography1>
       </Box>
       <Box
-        display="flex"
-        alignItems="center"
+        display='flex'
+        alignItems='center'
         gap={'5px'}
         maxWidth={'100%'}
-        overflow="auto"
+        overflow='auto'
         paddingBottom={'21px'}
         margin={'12px 0'}
       >
         {stateDashboardType === 'weightDisposal'
-          ? newOptions3.map((d) => (
+          ? newOptions3.map(d => (
               <StyledChip
                 label={d?.name}
                 active={active === d?.name}
                 onClick={() => {
-                  setActive(d?.name);
+                  setActive(d?.name)
                 }}
               />
             ))
           : stateDashboardType === 'input3'
-          ? newOptions2.map((d) => (
+          ? newOptions2.map(d => (
               <StyledChip
                 label={d?.name}
                 active={active === d?.name}
                 onClick={() => {
-                  setActive(d?.name);
+                  setActive(d?.name)
                 }}
               />
             ))
           : stateDashboardType === 'truck'
-          ? newOptions.map((d) => (
+          ? newOptions.map(d => (
               <StyledChip
                 label={d?.name}
                 active={active === d?.name}
                 onClick={() => {
-                  setActive(d?.name);
+                  setActive(d?.name)
                 }}
               />
             ))
-          : newOptions1.map((d) => (
+          : newOptions1.map(d => (
               <StyledChip
                 label={d?.name}
                 active={active === d?.name}
                 onClick={() => {
-                  setActive(d?.name);
+                  setActive(d?.name)
                 }}
               />
             ))}
@@ -472,57 +472,57 @@ function Detail({
           {activeData &&
             activeData.options &&
             activeData?.options
-              .filter((el) =>
+              .filter(el =>
                 el?.name?.toLowerCase().includes(search.toLowerCase())
               )
-              .map((item) => {
-                let selected = item?.value ?filterState[activeData?.showOnlyName]?.includes(
-                  item?.value 
-                ):filterState[activeData?.showOnlyName]?.includes(
-                  item?.name 
-                );
-                let setSelected = activeData.setSelected;
-                console.log('items', item, selected, activeData);
+              .map(item => {
+                let selected = item?.value
+                  ? filterState[activeData?.showOnlyName]?.includes(item?.value)
+                  : filterState[activeData?.showOnlyName]?.includes(item?.name)
+                let setSelected = activeData.setSelected
+                console.log('items', item, selected, activeData)
                 return (
                   <Box key={item?.id} sx={{ cursor: 'pointer' }}>
                     <Box
-                      display="flex"
+                      display='flex'
                       justifyContent={'center'}
-                      alignItems="center"
-                      width="98px"
+                      alignItems='center'
+                      width='98px'
                       borderRadius={'12px'}
-                      height="98px"
-                      bgcolor="#F8F8F8"
-                      position="relative"
+                      height='98px'
+                      bgcolor='#F8F8F8'
+                      position='relative'
                       margin={'0 auto'}
                       sx={{
                         border: selected ? '1px solid ' : 'none',
                         borderColor: selected ? 'success.main' : 'none'
                       }}
                       onClick={() => {
-                        console.log('selected', selected, item);
+                        console.log('selected', selected, item)
                         if (selected) {
                           handleRemoveVechile(
                             item?.name,
                             activeData?.showOnlyName,
                             activeData?.singleSelect ?? false
-                          );
+                          )
                         } else {
                           handleAddVechile(
                             item.name,
                             activeData?.showOnlyName,
                             activeData?.singleSelect ?? false
-                          );
+                          )
                         }
                       }}
                       p={'0 10px'}
                     >
                       <Typography3
                         color={selected ? 'success.main' : 'black'}
-                        variant="body1"
+                        variant='body1'
                         style={{ wordBreak: 'break-word' }}
                       >
-                        {item?.value ?translate(item?.value).toUpperCase() :item?.name}
+                        {item?.value
+                          ? translate(item?.value).toUpperCase()
+                          : item?.name}
                       </Typography3>
                       {selected && (
                         <CheckCircle
@@ -562,16 +562,22 @@ function Detail({
                         }}
                       >
                         {translate(item?.value ?? item?.name).slice(0, 12)}{' '}
-                        {item?.value ? (item?.value.length >= 12 ? '...' : ''):(item?.name.length >= 12 ? '...' : '')}
+                        {item?.value
+                          ? item?.value.length >= 12
+                            ? '...'
+                            : ''
+                          : item?.name.length >= 12
+                          ? '...'
+                          : ''}
                       </Typography>
                     </Tooltip>
                   </Box>
-                );
+                )
               })}
         </Box>
       </Box>
     </Box>
-  );
+  )
 }
 
-export default Detail;
+export default Detail
