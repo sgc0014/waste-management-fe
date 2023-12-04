@@ -1345,7 +1345,6 @@
   "Last Name": "שם משפחה",
   "First Name Here": "שם פרטי",
   "Last Name Here": "שם משפחה",
-  "Email": "כתובת מייל",
   "Email Here": "כתובת מייל",
   "Password": "סיסמה",
   "Customer": "לקוח",
@@ -1450,5 +1449,12 @@
   "Contract Owner Email": "בעל החשבון",
   "Cities and zone coverage": "איזור פעילות (מדינה, ערים, מרחבים ואזורים)",
   "Contract administrator": "מנהל החשבון",
-  "GeoLocation": "נקודות GPS"
+  "GeoLocation": "נקודות GPS",
+  "Category Picture Url": "קישור אל תמונה",
+  "Category Video Url": "קישור אל וידאו",
+  "Share as .CSV": "שתף כפורמט CSV",
+  "Share as .XLS": "שתף כפורמט XLS",
+  "Share as .Pdf": "שתף כפורמט PDF",
+  "Add the email you want to share with": "הוסף את כתובת המייל איתה תרצה לשתף את הדוח",
+  "Email": "אימייל"
 }

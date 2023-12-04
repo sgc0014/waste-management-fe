@@ -1,4 +1,5 @@
 import { setFilter, setFilterControl } from '@/Redux/Action/filterAction';
+import { translate } from '@/helpers/common';
 import { CheckCircle, Close } from '@mui/icons-material';
 import { Box, Chip, IconButton, Tooltip, Typography } from '@mui/material';
 import { styled } from '@mui/system';
@@ -519,7 +520,7 @@ function Detail({
                         variant="body1"
                         style={{ wordBreak: 'break-word' }}
                       >
-                        {item?.value.toUpperCase()}
+                        {translate(item?.value).toUpperCase()}
                       </Typography3>
                       {selected && (
                         <CheckCircle
@@ -549,7 +550,7 @@ function Detail({
                         </IconButton>
                       )}
                     </Box>
-                    <Tooltip title={item.name}>
+                    <Tooltip title={translate(item.name)}>
                       <Typography
                         color={selected ? 'success.main' : 'black'}
                         sx={{
@@ -558,7 +559,7 @@ function Detail({
                           margin: '0 auto'
                         }}
                       >
-                        {item?.value?.slice(0, 12)}{' '}
+                        {translate(item?.value).slice(0, 12)}{' '}
                         {item?.value.length >= 12 ? '...' : ''}
                       </Typography>
                     </Tooltip>

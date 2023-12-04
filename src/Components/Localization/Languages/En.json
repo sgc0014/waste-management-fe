@@ -1359,5 +1359,7 @@
   "Contract Owner Email": "Contract Owner Email",
   "Cities and zone coverage": "Cities and zone coverage",
   "Contract administrator": "Contract administrator",
-  "GeoLocation": "GeoLocation"
+  "GeoLocation": "GeoLocation",
+  "Category Picture Url": "Category Picture Url",
+  "Category Video Url": "Category Video Url"
 }
