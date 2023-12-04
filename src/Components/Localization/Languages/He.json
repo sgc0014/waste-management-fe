@@ -1562,5 +1562,8 @@
   "Are_you_sure_you_want_to_delete_all_selected_Region?": "האם את בטוח שברצונך למחוק את המרחבים שנבחרו?",
   "Are_you_sure_you_want_to_delete_all_selected_Site_types?": "האם את בטוח שברצונך למחוק את סוגי המרחבים שנבחרו?",
   "Are you sure you want to delete all selected Region?": "האם את בטוח שברצונך למחוק את המרחבים שנבחרו?",
-  "Are you sure you want to delete all selected Site types?": "האם את בטוח שברצונך למחוק את סוגי המרחבים שנבחרו?"
+  "Are you sure you want to delete all selected Site types?": "האם את בטוח שברצונך למחוק את סוגי המרחבים שנבחרו?",
+  "Delete_Site": "מחק אתר",
+  "Are you sure you want to delete_all_selected_Site?": "האם את בטוח שברצונך למחוק את האתרים שנבחרו?",
+  "Are you sure you want to delete all selected Site?": "האם את בטוח שברצונך למחוק את האתרים שנבחרו?"
 }
