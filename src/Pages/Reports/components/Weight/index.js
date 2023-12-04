@@ -349,8 +349,7 @@ export default function ContainerReport() {
       group_by: group_by ? group_by?.value : undefined,
       lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
       lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
-    country: userCountry ?? 'Israel'
-
+      country: userCountry ?? 'Israel'
     };
 
     return params;
@@ -851,7 +850,7 @@ export function EnhancedTableToolbar(props) {
         >
           {pendingTask || containerPendingProcess
             ? 'Generating'
-            : translate('Save_as_XLS')}
+            : translate('Download Report')}
         </Button>
       )}
     </Toolbar>
