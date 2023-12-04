@@ -929,7 +929,7 @@ export function EnhancedTableToolbar(props) {
         >
           {pendingTask || checkPendingProcess()
             ? 'Generating'
-            : translate('Save_as_XLS')}
+            : translate('Download Report')}
         </Button>
       )}
     </Toolbar>
@@ -1172,72 +1172,6 @@ export function TreeTable(props) {
               <TableCell align="right">{row[head?.id]}</TableCell>
             )
           )}
-
-        {/* <TableCell component="th" id={labelId} scope="row" padding="none">
-          {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
-            <>
-              <ExpandMore
-                expand={expanded}
-                onClick={handleExpandClick}
-                endIcon={<ExpandMoreIcon />}
-                aria-expanded={expanded}
-                aria-label="show more"
-                disableRipple
-              >
-                {row['EVENT_ID']}
-              </ExpandMore>
-            </>
-          ) : (
-            row['EVENT_ID']
-          )}
-        </TableCell>
-        <TableCell align="right">{row['CITY']}</TableCell>
-        <TableCell align="right">{row['ZONE']}</TableCell>
-        <TableCell align="right">{row['PLATE_ID']}</TableCell>
-        <TableCell align="right">{row['START_TIME']}</TableCell>
-        <TableCell align="right">{row['END_TIME']}</TableCell>
-        <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
-        <TableCell align="right">
-          <Button
-            id="demo-customized-button"
-            aria-controls={open ? 'demo-customized-menu' : undefined}
-            aria-haspopup="true"
-            aria-expanded={open ? 'true' : undefined}
-            variant="contained"
-            disableElevation
-            onClick={handleClick}
-            endIcon={<KeyboardArrowDownIcon />}
-          >
-            Options
-          </Button>
-          <StyledMenu
-            id="demo-customized-menu"
-            MenuListProps={{
-              'aria-labelledby': 'demo-customized-button'
-            }}
-            anchorEl={anchorEl}
-            open={open}
-            onClose={handleClose}
-          >
-            <MenuItem onClick={handleClose} disableRipple>
-              <EditIcon />
-              Edit
-            </MenuItem>
-            <MenuItem onClick={handleClose} disableRipple>
-              <FileCopyIcon />
-              Duplicate
-            </MenuItem>
-            <Divider sx={{ my: 0.5 }} />
-            <MenuItem onClick={handleClose} disableRipple>
-              <ArchiveIcon />
-              Archive
-            </MenuItem>
-            <MenuItem onClick={handleClose} disableRipple>
-              <MoreHorizIcon />
-              More
-            </MenuItem>
-          </StyledMenu>
-        </TableCell> */}
       </TableRow>
       {expanded ? (
         <TableRow>

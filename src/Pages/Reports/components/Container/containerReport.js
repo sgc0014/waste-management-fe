@@ -830,7 +830,7 @@ export function EnhancedTableToolbar(props) {
         >
           {pendingTask || containerPendingProcess
             ? 'Generating'
-            : translate('Save_as_XLS')}
+            : translate('Download Report')}
         </Button>
       )}
     </Toolbar>
