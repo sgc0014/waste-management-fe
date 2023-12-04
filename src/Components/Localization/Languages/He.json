@@ -1400,6 +1400,7 @@
   "Weight Collected (KG)": "סך הכל משקל (קג)",
   "PARTIAL": "מילוי חלקי",
   "Total Collected": "סך הכל נאספו",
+  "TOTAL_COLLECTED": "סך הכל נאספו",
   "Total Not Collected": "סך הכל לא נאספו",
   "Collected planned": "מתוכננים נאספו",
   "Vehicles": "רכבים",
@@ -1513,5 +1514,17 @@
   "TOTAL CONTAINERS": "כלל כלי האצירה",
   "TOTAL_PLANNED_COLLECTED": "כלל האיסופים המתוכננים",
   "UNPLANNED_COLLECTED": "איסופים לא מתוכננים",
-  "First daily Update": "עדכון יומי ראשון"
+  "First daily Update": "עדכון יומי ראשון",
+  "SITE_ENTRANCE": "כניסה לאתר",
+  "SITE_EXIT": "יצאה מהאתר",
+  "ENTER_TIMESTAMP": "זמן כניסה",
+  "EXIT_TIMESTAMP": "זמן יציאה",
+  "ENTRANCE_NET_WEIGHT": "משקל נטו בכניסה",
+  "EXIT_NET_WEIGHT": "משקל נטו ביציאה",
+  "TOTAL_NET_COLLECTED": "סך הכל נטו נאסף",
+  "ENTER_GPS": "נקודת GPS כניסה",
+  "EXIT_GPS": "נקודת GPS יציאה",
+  "ENTRANCE_GROSS_WEIGHT": "משקל ברוטו בכניסה",
+  "EXIT_GROSS_WEIGHT": "משקל ברוטו ביציאה",
+  "AVERAGE_SITE_DISTANCE_VALUE": "ממוצע מרחק לאתר"
 }
