@@ -476,8 +476,10 @@ function Detail({
                 el?.name?.toLowerCase().includes(search.toLowerCase())
               )
               .map((item) => {
-                let selected = filterState[activeData?.showOnlyName]?.includes(
-                  item?.name
+                let selected = item?.value ?filterState[activeData?.showOnlyName]?.includes(
+                  item?.value 
+                ):filterState[activeData?.showOnlyName]?.includes(
+                  item?.name 
                 );
                 let setSelected = activeData.setSelected;
                 console.log('items', item, selected, activeData);
@@ -520,7 +522,7 @@ function Detail({
                         variant="body1"
                         style={{ wordBreak: 'break-word' }}
                       >
-                        {translate(item?.value).toUpperCase()}
+                        {item?.value ?translate(item?.value).toUpperCase() :item?.name}
                       </Typography3>
                       {selected && (
                         <CheckCircle
@@ -550,7 +552,7 @@ function Detail({
                         </IconButton>
                       )}
                     </Box>
-                    <Tooltip title={translate(item.name)}>
+                    <Tooltip title={translate(item?.name ?? item?.value)}>
                       <Typography
                         color={selected ? 'success.main' : 'black'}
                         sx={{
@@ -559,8 +561,8 @@ function Detail({
                           margin: '0 auto'
                         }}
                       >
-                        {translate(item?.value).slice(0, 12)}{' '}
-                        {item?.value.length >= 12 ? '...' : ''}
+                        {translate(item?.value ?? item?.name).slice(0, 12)}{' '}
+                        {item?.value ? (item?.value.length >= 12 ? '...' : ''):(item?.name.length >= 12 ? '...' : '')}
                       </Typography>
                     </Tooltip>
                   </Box>

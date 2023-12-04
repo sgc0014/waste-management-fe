@@ -95,8 +95,9 @@ function Vehicles({
         value: 'type',
 
         options: [],
-        selected: selectedZone,
+        selected: selectedVechile,
         setSelected: setSelectedVechile
+  
       }
     ]);
   }, [selectedVechile, stateDashboardType]);
@@ -140,7 +141,7 @@ function Vehicles({
               label={d?.name}
               active={active === d?.value}
               onClick={() => {
-                setActive(d?.name);
+                setActive(d?.value);
               }}
             />
           ))}
