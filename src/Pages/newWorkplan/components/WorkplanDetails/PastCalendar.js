@@ -1,13 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useEffect } from "react";
 
-import dayGridPlugin from '@fullcalendar/daygrid';
-import FullCalendar from '@fullcalendar/react';
+import dayGridPlugin from "@fullcalendar/daygrid";
+import FullCalendar from "@fullcalendar/react";
 
-import calendar1Svg from '../../../../assets/images/calendar1.svg';
-import calendar2Svg from '../../../../assets/images/calendar2.svg';
+import calendar1Svg from "../../../../assets/images/calendar1.svg";
+import calendar2Svg from "../../../../assets/images/calendar2.svg";
 
-import { StyledCheckbox } from '@/Components/StyledCheckbox';
-import { translate } from '@/helpers/common';
+import { StyledCheckbox } from "@/Components/StyledCheckbox";
+import { translate } from "@/helpers/common";
 import {
   Box,
   Button,
@@ -15,27 +15,27 @@ import {
   IconButton,
   Popover,
   Typography,
-  styled
-} from '@mui/material';
+  styled,
+} from "@mui/material";
 
 import {
   onSelectCurrentWorkplan,
-  setWorkplanAllFilter
-} from '@/Redux/Action/workplanAction';
-import axios1 from '@/axiosConfig3';
-import axios from '@/axiosConfig1';
-import moment from 'moment';
-import { useDispatch, useSelector } from 'react-redux';
-import { uniqBy } from 'lodash';
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
+import axios1 from "@/axiosConfig3";
+import axios from "@/axiosConfig1";
+import moment from "moment";
+import { useDispatch, useSelector } from "react-redux";
+import { uniqBy } from "lodash";
 
 const StyledBox1 = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
 })(({ theme }) => ({
-  display: 'flex',
-  gap: '14px',
-  margin: '.4rem 0',
-  cursor: 'pointer'
+  display: "flex",
+  gap: "14px",
+  margin: ".4rem 0",
+  cursor: "pointer",
 }));
 
 const StyledTypo1 = styled((props) => {
@@ -43,24 +43,24 @@ const StyledTypo1 = styled((props) => {
   return <Typography {...other} />;
 })(({ theme }) => ({
   color: theme.palette.grey4.main,
-  fontSize: '12px'
+  fontSize: "12px",
 }));
 const StyledTypo2 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  fontSize: '12px',
-  color: theme.palette.grey12.main
+  fontSize: "12px",
+  color: theme.palette.grey12.main,
 }));
 const CheckboxLabel = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
   fontWeight: 400,
-  fontSize: '14px',
-  lineHeight: '19px',
-  color: '#7E8299',
-  textTransform: 'uppercase'
+  fontSize: "14px",
+  lineHeight: "19px",
+  color: "#7E8299",
+  textTransform: "uppercase",
 }));
 export default function App() {
   const dispatch = useDispatch();
@@ -81,11 +81,11 @@ export default function App() {
   const [workplanEventsToShowOnCalendar, setWorkplanEventsToShowOnCalendar] =
     React.useState([]);
   const [activeDay, setActiveDay] = React.useState(
-    moment().format('YYYY-MM-DD')
+    moment().format("YYYY-MM-DD")
   );
   const [dates, setDates] = React.useState([
-    moment().startOf('months').format('YYYY-MM-DD'),
-    moment().endOf('months').format('YYYY-MM-DD')
+    moment().startOf("months").format("YYYY-MM-DD"),
+    moment().endOf("months").format("YYYY-MM-DD"),
   ]);
 
   useEffect(() => {
@@ -100,12 +100,12 @@ export default function App() {
         from_date: dates[0],
         to_date: dates[1],
         workplan_id: selectedWorkplan?.id,
-        status: 'ENDED'
+        status: "ENDED",
       };
       const { data } = await axios1.get(`/workplan/workplan_details/`, {
         params: {
-          ...query
-        }
+          ...query,
+        },
       });
       if (data?.result && !!data?.result.length) {
         if (!selectedWorkplan) {
@@ -121,19 +121,19 @@ export default function App() {
                     workplanId: el?.workplan_id,
                     id: result?.workplan_instance_id,
                     title: `${el?.workplan_name} ${i + 1}`,
-                    start: moment(result?.date).format('YYYY-MM-DD'),
+                    start: moment(result?.date).format("YYYY-MM-DD"),
                     extendedProps: {
-                      date: moment(result?.date).format('YYYY-MM-DD'),
+                      date: moment(result?.date).format("YYYY-MM-DD"),
                       workplanId: el?.workplan_id,
-                      workplanName: el?.workplan_name
-                    }
-                  }
+                      workplanName: el?.workplan_name,
+                    },
+                  },
                 ];
                 return result;
               });
               return wpEvnts;
             });
-          console.log('wpEvnts', wpEvnts);
+          console.log("wpEvnts", wpEvnts);
 
           const condition = (item) => {
             if (!uniqueIds.has(item.start)) {
@@ -155,11 +155,11 @@ export default function App() {
             id: i + 1,
             title: `${selectedWorkplan?.name} ${i + 1}`,
             extendedProps: {
-              date: moment(el?.date).format('YYYY-MM-DD'),
+              date: moment(el?.date).format("YYYY-MM-DD"),
               workplanId: selectedWorkplan?.id,
-              workplanName: selectedWorkplan?.name
+              workplanName: selectedWorkplan?.name,
             },
-            start: moment(el?.date).format('YYYY-MM-DD')
+            start: moment(el?.date).format("YYYY-MM-DD"),
           }));
           const condition = (item) => {
             if (!uniqueIds.has(item.start)) {
@@ -189,15 +189,15 @@ export default function App() {
   const handleShow = async () => {
     try {
       const query = {
-        date: moment(selectedWorkplanInCalendar?.start).format('YYYY-MM-DD'),
+        date: moment(selectedWorkplanInCalendar?.start).format("YYYY-MM-DD"),
         workplan_id: selectedWorkplanInCalendar?.workplanId,
-        status: 'ENDED'
+        status: "ENDED",
       };
       //get workplan result
       const { data } = await axios1.get(`/workplan/workplan_details/`, {
         params: {
-          ...query
-        }
+          ...query,
+        },
       });
 
       let allContainers = [];
@@ -219,11 +219,11 @@ export default function App() {
             : [];
           const [containerSensorResponse] = await Promise.all([
             axios.post(`/api/container/latest_container_details`, {
-              imei: finalContainer ? "'" + finalContainer + "'" : undefined
-            })
+              imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+            }),
           ]);
           allContainers = containerSensorResponse?.data
-            ? uniqBy(containerSensorResponse?.data, 'CONTAINER_ID')
+            ? uniqBy(containerSensorResponse?.data, "CONTAINER_ID")
             : [];
         }
       } catch (error) {
@@ -233,24 +233,24 @@ export default function App() {
       dispatch(
         setWorkplanAllFilter({
           completedDetails:
-            data && data?.result?.hasOwnProperty('collected_planned_count')
+            data && data?.result?.hasOwnProperty("collected_planned_count")
               ? data.result
               : null,
           currentWpReportDate: moment(selectedWorkplanInCalendar?.start).format(
-            'YYYY-MM-DD'
+            "YYYY-MM-DD"
           ),
           activeWorkplanResult: {
             id: selectedWorkplanInCalendar?.workplanId,
             name: selectedWorkplanInCalendar?.extendedProps?.workplanName,
-            ...data?.result
+            ...data?.result,
           },
-          selectedWorkplanCountainers: allContainers
+          selectedWorkplanCountainers: allContainers,
         })
       );
     } catch (error) {
       dispatch(
         setWorkplanAllFilter({
-          completedDetails: null
+          completedDetails: null,
         })
       );
     }
@@ -276,7 +276,7 @@ export default function App() {
   };
 
   const handleDateOpen = (event) => {
-    console.log('event', event);
+    console.log("event", event);
     setStartDateEl(event.target);
   };
   const handleDateClose = () => {
@@ -289,9 +289,9 @@ export default function App() {
         src={url}
         alt="alt text"
         style={
-          localStorage.getItem('language') === 'he'
-            ? { marginLeft: '7px' }
-            : { marginRight: '7px' }
+          localStorage.getItem("language") === "he"
+            ? { marginLeft: "7px" }
+            : { marginRight: "7px" }
         }
       />
     );
@@ -301,24 +301,24 @@ export default function App() {
     <div>
       <StyledBox1
         sx={{
-          alignItems: 'center'
+          alignItems: "center",
         }}
         onClick={handleDateOpen}
       >
-        {console.log('dateAnchorEl', dateAnchorEl)}
+        {console.log("dateAnchorEl", dateAnchorEl)}
         <StyledTypo1>
           {StyledImg(calendar2Svg)}
-          {translate('Past Ended Results')}
-        </StyledTypo1>{' '}
+          {translate("Past Ended Results")}
+        </StyledTypo1>{" "}
         <Typography
           sx={{
-            fontSize: '12px',
-            textDecoration: 'underline',
-            color: '#0d6efd'
+            fontSize: "12px",
+            textDecoration: "underline",
+            color: "#0d6efd",
           }}
         >
-          {' '}
-          {translate('Select Date')}
+          {" "}
+          {translate("Select Date")}
         </Typography>
         <IconButton>
           <img src={calendar1Svg} alt="calendar" />
@@ -329,34 +329,34 @@ export default function App() {
         anchorEl={dateAnchorEl}
         onClose={handleDateClose}
         anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'center'
+          vertical: "bottom",
+          horizontal: "center",
         }}
         transformOrigin={{
-          vertical: 'top',
-          horizontal: 'center'
+          vertical: "top",
+          horizontal: "center",
         }}
       >
-        <div className="App" style={{ padding: '16px', width: '524px' }}>
-          <Box textAlign={'left'} pb={'25px'}>
+        <div className="App" style={{ padding: "16px", width: "524px" }}>
+          <Box textAlign={"left"} pb={"25px"}>
             <Typography>Select Workplan</Typography>
           </Box>
           <FullCalendar
             defaultView="dayGridMonth"
             header={{
-              left: 'prev,next',
-              right: 'dayGridMonth'
+              left: "prev,next",
+              right: "dayGridMonth",
             }}
             plugins={[dayGridPlugin]}
             events={workplanEventsToShowOnCalendar}
             eventDidMount={eventRender}
             eventClick={(arg) => {
-              console.log('event arg', arg);
+              console.log("event arg", arg);
               setActiveDay(arg?.event?.extendedProps?.date);
 
               setActiveWorkplan({
                 id: arg?.event?.extendedProps?.workplanId,
-                name: arg?.event?.extendedProps?.workplanName
+                name: arg?.event?.extendedProps?.workplanName,
               });
               setPopoverAnchor(arg.el);
               setPopoverContent(true);
@@ -364,13 +364,13 @@ export default function App() {
             id="my-calendar"
             datesSet={(arg) => {
               const endDate1 = moment().isBefore(
-                moment(arg.view.currentEnd).format('YYYY-MM-DD')
+                moment(arg.view.currentEnd).format("YYYY-MM-DD")
               )
-                ? moment().format('YYYY-MM-DD')
-                : moment(arg.view.currentEnd).format('YYYY-MM-DD');
+                ? moment().format("YYYY-MM-DD")
+                : moment(arg.view.currentEnd).format("YYYY-MM-DD");
               setDates([
-                moment(arg.view.currentStart).format('YYYY-MM-DD'),
-                endDate1
+                moment(arg.view.currentStart).format("YYYY-MM-DD"),
+                endDate1,
               ]);
             }}
           />
@@ -379,19 +379,19 @@ export default function App() {
             anchorEl={popoverAnchor}
             onClose={() => setPopoverContent(null)}
           >
-            <Box width={'215px'} p={'10px 15px'}>
-              <Box maxHeight={'200px'} overflow={'auto'}>
+            <Box width={"215px"} p={"10px 15px"}>
+              <Box maxHeight={"200px"} overflow={"auto"}>
                 {workplanEvents &&
                   workplanEvents
                     .filter((el) => el?.start === activeDay)
                     .map((wp) => (
-                      <Box pb={'10px'}>
+                      <Box pb={"10px"}>
                         <FormControlLabel
                           sx={{
-                            flexDirection: 'row-reverse',
+                            flexDirection: "row-reverse",
                             marginRight: 0,
-                            marginLeft: '0',
-                            justifyContent: 'space-between'
+                            marginLeft: "0",
+                            justifyContent: "space-between",
                           }}
                           control={
                             <StyledCheckbox
@@ -410,7 +410,7 @@ export default function App() {
                     ))}
               </Box>
 
-              <Box pt={'20px'}>
+              <Box pt={"20px"}>
                 <Button
                   disabled={!selectedWorkplanInCalendar}
                   variant="contained"
