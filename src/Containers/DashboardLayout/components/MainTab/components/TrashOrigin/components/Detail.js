@@ -422,7 +422,7 @@ function Detail ({
         {stateDashboardType === 'weightDisposal'
           ? newOptions3.map(d => (
               <StyledChip
-                label={d?.name}
+                label={translate(d?.name)}
                 active={active === d?.name}
                 onClick={() => {
                   setActive(d?.name)
@@ -432,7 +432,8 @@ function Detail ({
           : stateDashboardType === 'input3'
           ? newOptions2.map(d => (
               <StyledChip
-                label={d?.name}
+                label={translate(d?.name)}
+
                 active={active === d?.name}
                 onClick={() => {
                   setActive(d?.name)
@@ -442,7 +443,8 @@ function Detail ({
           : stateDashboardType === 'truck'
           ? newOptions.map(d => (
               <StyledChip
-                label={d?.name}
+                label={translate(d?.name)}
+
                 active={active === d?.name}
                 onClick={() => {
                   setActive(d?.name)
@@ -451,7 +453,8 @@ function Detail ({
             ))
           : newOptions1.map(d => (
               <StyledChip
-                label={d?.name}
+                label={translate(d?.name)}
+
                 active={active === d?.name}
                 onClick={() => {
                   setActive(d?.name)
@@ -522,7 +525,7 @@ function Detail ({
                       >
                         {item?.value
                           ? translate(item?.value).toUpperCase()
-                          : item?.name}
+                          : translate(item?.name)}
                       </Typography3>
                       {selected && (
                         <CheckCircle

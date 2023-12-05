@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import DriverName from './DriverName';
 import VehiclesComp from './Vehicles';
+import { translate } from '@/helpers/common';
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -79,18 +80,18 @@ function Destinations({
     let allOptions =
       stateDashboardType === 'truck' || stateDashboardType === 'input3'
         ? [
-            { name: 'Geographic Analysis', value: 'geographic' },
-            { name: 'Vehicle/Track Analysis', value: 'vehicle' },
-            { name: 'Vehicle/Licence Plate', value: 'vehicle_list' }
+            { name:translate('Geographic Analysis'), value: 'geographic' },
+            { name: translate('Vehicle/Track Analysis'), value: 'vehicle' },
+            { name: translate('Vehicle/Licence Plate'), value: 'vehicle_list' }
           ]
         : stateDashboardType === 'weightDisposal'
-        ? [{ name: 'Geographic Analysis', value: 'geographic' }]
+        ? [{ name:translate('Geographic Analysis'), value: 'geographic' }]
         : [
-            { name: 'Geographic Analysis', value: 'geographic' },
-            { name: 'Vehicle/Track Analysis', value: 'vehicle' },
-            { name: 'Vehicle/Licence Plate', value: 'vehicle_list' },
-            { name: 'Driver/Track Analysis', value: 'driver' },
-            { name: 'Driver/Name', value: 'driver_list' }
+            { name:translate('Geographic Analysis'), value: 'geographic' },
+            { name: translate('Vehicle/Track Analysis'), value: 'vehicle' },
+            { name: translate('Vehicle/Licence Plate'), value: 'vehicle_list' },
+            { name: translate('Driver/Track Analysis'), value: 'driver' },
+            { name: translate('Driver/Name'), value: 'driver_list' }
           ];
     setOptions(allOptions);
   }, [stateDashboardType]);

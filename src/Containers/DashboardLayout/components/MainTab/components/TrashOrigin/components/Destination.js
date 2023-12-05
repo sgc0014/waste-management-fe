@@ -80,25 +80,25 @@ function Destinations({
   useEffect(() => {
     setOptions([
       {
-        name: 'City',
+        name: translate('City'),
         options: Cities,
         selected: selectedCity,
         setSelected: setSelectedCity
       },
       {
-        name: 'Zone',
+        name: translate('Zone'),
         options: Zones,
         selected: selectedZone,
         setSelected: setSelectedZone
       },
       {
-        name: 'Region',
+        name: translate('Region'),
         options: Region,
         selected: stateSelectedRegion,
         setSelected: setSelectedRegion
       },
       {
-        name: 'Site',
+        name: translate('Site'),
         options: Sites,
         selected: stateSelectedSite,
         setSelected: setSelectedSite
@@ -242,7 +242,7 @@ function Destinations({
                         }
                         variant="body1"
                       >
-                        {item?.name.slice(0, 2).toUpperCase()}
+                        {translate(item?.name).slice(0, 2).toUpperCase()}
                       </Typography3>
                       {selected?.includes(item?.name) && (
                         <CheckCircle
@@ -272,7 +272,7 @@ function Destinations({
                         </IconButton>
                       )}
                     </Box>
-                    <Tooltip title={item.name}>
+                    <Tooltip title={translate(item.name)}>
                       <Typography
                         color={
                           selected?.includes(item) ? 'success.main' : 'black'
@@ -283,7 +283,7 @@ function Destinations({
                           margin: '0 auto'
                         }}
                       >
-                        {item?.name?.slice(0, 12)}{' '}
+                        {translate(item?.name)?.slice(0, 12)}{' '}
                         {item?.name.length >= 12 ? '...' : ''}
                       </Typography>
                     </Tooltip>

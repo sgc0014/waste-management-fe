@@ -84,14 +84,14 @@ function Vehicles({
   useEffect(() => {
     setOptions([
       {
-        name: 'Licence Plate' + `(${Vehicles.length})`,
+        name:translate('Licence Plate') + `(${Vehicles.length})`,
         value: 'plate',
         options: stateDashboardType === 'truck' ? Vehicles : inputVechiles,
         selected: selectedVechile,
         setSelected: setSelectedVechile
       },
       {
-        name: 'Truck Type',
+        name: translate('Truck Type'),
         value: 'type',
 
         options: [],
