@@ -1433,5 +1433,8 @@
   "AVERAGE_SITE_DISTANCE_VALUE": "AVERAGE SITE DISTANCE VALUE",
   "TOTAL_COLLECTED": "TOTAL COLLECTED",
   "Sensor GPS": "Sensor GPS",
-  "Short Description Here (50 words)": "Short Description Here (50 words)"
+  "Short Description Here (50 words)": "Short Description Here (50 words)",
+  "Interactive Map Filter":"Interactive Map Filter",
+  "Are_you_sure_you_want_to_delete_all_selected_Site?":"Are you sure you want to delete all selected Site ?",
+  "Are_you_sure_you_want_to_delete_all_selected_Region?":"Are you sure you want to delete all selected Region?"
 }

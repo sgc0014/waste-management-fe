@@ -257,7 +257,7 @@ const initialState = {
     {
       id: 'INACTIVE',
       value: 'INACTIVE',
-      name: translate('IN ACTIVE'),
+      name: translate('INACTIVE'),
       color: '#FFBC51'
     }, //workplan currently in_progress
     {
@@ -269,7 +269,7 @@ const initialState = {
     {
       id: 'IN_PROGRESS',
       value: 'IN_PROGRESS',
-      name: translate('IN_PROGRESS'),
+      name: translate('IN PROGRESS'),
       color: '#9B35CB'
     } //workplan not scheduled for today or not executed
   ],
