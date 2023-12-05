@@ -94,32 +94,32 @@ export default function MapHeader() {
   const getClassBasedOnDashboardType = () => {
     if (dashboardType === 'truck') {
       return [
-        { title: 'Capacity', value: selectedCapacityOptions },
-        { title: 'Position', value: selectBinPositionOptions },
-        { title: 'Color', value: selectBinColorOptions },
-        { title: 'Size', value: selectBinSizeOptions }
+        { title: translate('Capacity'), value: selectedCapacityOptions },
+        { title: translate('Position'), value: selectBinPositionOptions },
+        { title: translate('Color'), value: selectBinColorOptions },
+        { title: translate('Size'), value: selectBinSizeOptions }
         // { title: 'Lift Status', value: selectLiftStatusOptions },
         // { title: 'Lift Type', value: selectLiftTypeOptions }
       ];
     }
     if (dashboardType === 'container') {
       return [
-        { title: 'Type', value: selectContainerTypeOptions },
-        { title: 'Fullness', value: selectedContainerFullnessOptions }
+        { title: translate('Type'), value: selectContainerTypeOptions },
+        { title: translate('Fullness'), value: selectedContainerFullnessOptions }
       ];
     }
     if (dashboardType === 'input3') {
       return [
-        { title: 'Color', value: selectBinColorOptions },
-        { title: 'Serial', value: selectSerial },
-        { title: 'Lift Status', value: selectLiftStatusOptions },
-        { title: 'Lift Type', value: selectLiftTypeOptions }
+        { title: translate('Color'), value: selectBinColorOptions },
+        { title: translate('Serial'), value: selectSerial },
+        { title: translate('Lift Status'), value: selectLiftStatusOptions },
+        { title: translate('Lift Type'), value: selectLiftTypeOptions }
       ];
     }
     if (dashboardType === 'weightDisposal') {
       return [
-        { title: 'Vehicle Type', value: selectedVehicleType },
-        { title: 'Vehicle Weight', value: selectedVehicleWeight }
+        { title: translate('Vehicle Type'), value: selectedVehicleType },
+        { title: translate('Vehicle Weight'), value: selectedVehicleWeight }
       ];
     }
 
@@ -174,7 +174,7 @@ export default function MapHeader() {
       {/* Total Vehicle */}
 
       <WhatPopover
-        title={'Vehicles'}
+        title={translate('Vehicles')}
         subtitle={
           !!selectedVechile.length
             ? selectedVechile.length
@@ -194,7 +194,7 @@ export default function MapHeader() {
       {/* Vehicle Performance */}
 
       <WhatPopover
-        title={'Source'}
+        title={translate('Source')}
         subtitle={
           dashboardType === 'truck'
             ? 'Regular Bins'
@@ -213,7 +213,7 @@ export default function MapHeader() {
       />
 
       <WhatPopover
-        title={'Class'}
+        title={translate('Class')}
         subtitle={getClassBasedOnDashboardType()
           .map((el) => el?.title)
           .join(' | ')}
@@ -222,10 +222,10 @@ export default function MapHeader() {
         multipleArr={getClassBasedOnDashboardType()}
       />
 
-      <WhatPopover title={'Measures'} subtitle={group_by?.name} showSubtitle />
+      <WhatPopover title={translate('Measures')} subtitle={group_by?.name} showSubtitle />
 
       <WhatPopover
-        title={'Power Analytic'}
+        title={translate('Power Analytic')}
         subtitle={getPerformance()
           .map((el) => el?.title)
           .join(' | ')}
