@@ -1,3 +1,4 @@
+import { translate } from '@/helpers/common';
 import { Box, Typography } from '@mui/material';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
@@ -26,13 +27,13 @@ function SimpleDialog(props) {
         <Button variant="contained" onClick={onConfirm}>
           <Typography fontSize={'14px'} textTransform={'capitalize'}>
             {' '}
-            Confirm
+            {translate('Confirm')}
           </Typography>
         </Button>
         <Button variant="outlined" onClick={handleClose} color="error">
           <Typography fontSize={'14px'} textTransform={'capitalize'}>
             {' '}
-            Decline
+            {translate('Decline')}
           </Typography>
         </Button>
       </Box>
