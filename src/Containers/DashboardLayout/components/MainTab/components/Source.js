@@ -33,8 +33,8 @@ const SourceOrigin = ({
       type: 'truck'
     },
     {
-      title: 'Apartments Fill Level Sensor',
-      name: 'Apartments Fill Level Sensor',
+      title: 'Smart Dumpsters',
+      name: 'Smart Dumpsters',
       img: container,
       type: 'container'
     },
