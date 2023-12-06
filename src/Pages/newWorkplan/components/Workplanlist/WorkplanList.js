@@ -16,87 +16,93 @@ import {
   TableRow,
   Typography,
   styled,
-  Button
-} from '@mui/material';
+  Button,
+} from "@mui/material";
 
-import moment from 'moment';
-import { useDispatch, useSelector } from 'react-redux';
+import moment from "moment";
+import { useDispatch, useSelector } from "react-redux";
 
-import { CheckIsItAccessible, getWorkplanType } from '@/Helper';
-import { Check, Favorite, FavoriteBorder } from '@mui/icons-material';
-import { useState } from 'react';
+import { CheckIsItAccessible, getWorkplanType } from "@/Helper";
+import {
+  Check,
+  Favorite,
+  FavoriteBorder,
+  KeyboardArrowLeft,
+  KeyboardArrowRight,
+} from "@mui/icons-material";
+import { useState } from "react";
 import {
   fetchWorkplanPerformance,
   onSelectCurrentWorkplan,
   resetWorkplan,
-  setWorkplanAllFilter
-} from '@/Redux/Action/workplanAction';
-import FilterAlt from '@mui/icons-material/FilterAlt';
-import { translate } from '@/helpers/common';
-import { StyledCheckbox } from '@/Components/StyledCheckbox';
-import { Status } from './Status';
-import { useNavigate } from 'react-router-dom';
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
+import FilterAlt from "@mui/icons-material/FilterAlt";
+import { translate } from "@/helpers/common";
+import { StyledCheckbox } from "@/Components/StyledCheckbox";
+import { Status } from "./Status";
+import { useNavigate } from "react-router-dom";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
   color: theme.palette.grey3.main,
-  textTransform: 'uppercase',
-  fontSize: '12px',
-  fontWeight: 600
+  textTransform: "uppercase",
+  fontSize: "12px",
+  fontWeight: 600,
 }));
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  borderRadius: '50%',
-  width: '40px',
-  height: '40px',
-  border: '1px solid #BFC0CC',
-  cursor: 'pointer',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center'
+  borderRadius: "50%",
+  width: "40px",
+  height: "40px",
+  border: "1px solid #BFC0CC",
+  cursor: "pointer",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
 }));
 const StyledTypo1 = styled((props) => {
   const { active, ...other } = props;
   return <Typography {...other} />;
 })(({ theme, active }) => ({
-  fontSize: '14px',
-  textDecoration: 'underline'
+  fontSize: "14px",
+  textDecoration: "underline",
 }));
 const StyledTypo2 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  fontSize: '14px'
+  fontSize: "14px",
 }));
 const StyledFormControlLabel = styled((props) => {
   const { ...other } = props;
   return <FormControlLabel {...other} />;
 })(({ theme }) => ({
-  display: 'flex',
-  justifyContent: 'space-between'
+  display: "flex",
+  justifyContent: "space-between",
 }));
 
 const Typography5 = styled(Typography, {
-  shouldForwardProp: (prop) => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '12px',
+  fontSize: "12px",
   fontWeight: 400,
-  lineHeight: '21.45px',
-  color: '#B5B5C3'
+  lineHeight: "21.45px",
+  color: "#B5B5C3",
 }));
 const CheckboxLabel = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
   fontWeight: 400,
-  fontSize: '14px',
-  lineHeight: '19px',
-  color: '#7E8299',
-  textTransform: 'uppercase'
+  fontSize: "14px",
+  lineHeight: "19px",
+  color: "#7E8299",
+  textTransform: "uppercase",
 }));
 
 function WorkplanList({ handleChange }) {
@@ -105,9 +111,9 @@ function WorkplanList({ handleChange }) {
     totalPage,
     page,
     selectedWorkplan,
-    ruleList
+    ruleList,
   } = useSelector((state) => state.workplanReducer);
-  console.log('searchWorkplanList', workplanList);
+  console.log("searchWorkplanList", workplanList);
   const dispatch = useDispatch();
   const [anchorEl, setAnchorEl] = useState(null);
   const navigate = useNavigate();
@@ -124,52 +130,52 @@ function WorkplanList({ handleChange }) {
 
   const [headCells, setHeadCells] = useState([
     {
-      id: 'name',
+      id: "name",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Workplan Name'),
+      label: translate("Workplan Name"),
       visible: true,
-      sortKey: 'workplan_name'
+      sortKey: "workplan_name",
     },
 
     {
-      id: 'customer',
+      id: "customer",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Customer'),
-      visible: CheckIsItAccessible('menu', 'customer'),
-      sortKey: 'customer'
+      label: translate("Customer"),
+      visible: CheckIsItAccessible("menu", "customer"),
+      sortKey: "customer",
     },
 
     {
-      id: 'city',
+      id: "city",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('City/Area'),
+      label: translate("City/Area"),
       visible: true,
-      sortKey: 'city_area'
+      sortKey: "city_area",
     },
     {
-      id: 'last_executed',
+      id: "last_executed",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Last Executed'),
+      label: translate("Last Executed"),
       visible: true,
-      sortKey: 'last_executed'
+      sortKey: "last_executed",
     },
     {
-      id: 'status',
+      id: "status",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Status'),
+      label: translate("Status"),
       visible: true,
-      sortKey: 'status'
-    }
+      sortKey: "status",
+    },
   ]);
 
   const handleSelect = () => {
@@ -177,7 +183,7 @@ function WorkplanList({ handleChange }) {
       headCells.map((head) => {
         return {
           ...head,
-          visible: !isAllSelected ? false : true
+          visible: !isAllSelected ? false : true,
         };
       })
     );
@@ -190,13 +196,13 @@ function WorkplanList({ handleChange }) {
         return {
           ...head,
           visible:
-            head?.id === selected?.id ? !selected?.visible : head?.visible
+            head?.id === selected?.id ? !selected?.visible : head?.visible,
         };
       })
     );
   };
   const handleViewSelectWorkplan = (workplan, edit) => {
-    console.log('edit', edit, workplan);
+    console.log("edit", edit, workplan);
 
     if (edit) {
       dispatch(setWorkplanAllFilter({ FromInteractivePage: false }));
@@ -209,7 +215,7 @@ function WorkplanList({ handleChange }) {
             selectedWorkplan: null,
             activeWorkplanResult: null,
             currentWpReportDate: null,
-            completedDetails: null
+            completedDetails: null,
           })
         );
         dispatch(resetWorkplan());
@@ -217,7 +223,7 @@ function WorkplanList({ handleChange }) {
       } else {
         dispatch(
           setWorkplanAllFilter({
-            selectWorkplanLoading: true
+            selectWorkplanLoading: true,
           })
         );
         dispatch(onSelectCurrentWorkplan(workplan, edit));
@@ -226,17 +232,19 @@ function WorkplanList({ handleChange }) {
 
     // handlePieClose();
   };
+
+  const isRtl = localStorage.getItem("language") === "he";
   return (
-    <Box sx={{ width: '100%', overflow: 'hidden' }}>
+    <Box sx={{ width: "100%", overflow: "hidden" }}>
       <div
         className="filter-box"
-        style={{ display: 'flex', marginRight: '1rem', marginTop: '0rem' }}
+        style={{ display: "flex", marginRight: "1rem", marginTop: "0rem" }}
       >
         <Button
           type="button"
           className="btn btn-filter"
           onClick={handleClick}
-          style={{ width: '64px', marginLeft: 'auto' }}
+          style={{ width: "64px", marginLeft: "auto" }}
         >
           <FilterAlt />
         </Button>
@@ -246,31 +254,34 @@ function WorkplanList({ handleChange }) {
         anchorEl={anchorEl}
         onClose={handleClose}
         anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'left'
+          vertical: "bottom",
+          horizontal: "left",
         }}
         disableScrollLock={true}
         PaperProps={{
           sx: {
-            boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
-            borderRadius: '6px',
-            marginTop: '6px',
-            padding: '24px 2px 2px 19px',
-            width: '209px'
-          }
+            boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+            borderRadius: "6px",
+            marginTop: "6px",
+            padding:isRtl ? "24px 19px 2px 2px" : "24px 2px 2px 19px",
+            width: "209px",
+          },
         }}
       >
-        <Box display={'flex'} flexDirection={'column'}>
+        <Box display={"flex"} flexDirection={"column"}
+        dir={isRtl ? 'rtl' : 'ltr'}
+        
+        >
           <Box
-            display={'flex'}
-            gap={'10px'}
-            alignItems={'center'}
-            p={'5px 19px 10px 0'}
+            display={"flex"}
+            gap={"10px"}
+            alignItems={"center"}
+            p={"5px 19px 10px 0"}
           >
             <Button onClick={handleSelect} fullWidth>
               <Typography5>
-                {isAllSelected ? translate('Select') : translate('Deselect')}{' '}
-                {translate('all')}
+                {isAllSelected ? translate("Select") : translate("Deselect")}{" "}
+                {translate("all")}
               </Typography5>
             </Button>
           </Box>
@@ -278,10 +289,10 @@ function WorkplanList({ handleChange }) {
           {headCells.map((head) => (
             <FormControlLabel
               sx={{
-                flexDirection: 'row-reverse',
+                flexDirection: "row-reverse",
                 marginRight: 0,
-                marginLeft: '0',
-                justifyContent: 'space-between'
+                marginLeft: "0",
+                justifyContent: "space-between",
               }}
               control={
                 <StyledCheckbox
@@ -300,7 +311,7 @@ function WorkplanList({ handleChange }) {
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
-          size={'medium'}
+          size={"medium"}
           key={10}
           stickyHeader
         >
@@ -311,11 +322,11 @@ function WorkplanList({ handleChange }) {
                 .map((head) => (
                   <TableCell
                     style={
-                      localStorage.getItem('language') === 'he'
-                        ? { textAlign: 'right' }
+                      localStorage.getItem("language") === "he"
+                        ? { textAlign: "right" }
                         : {}
                     }
-                    sortDirection={'asc'}
+                    sortDirection={"asc"}
                   >
                     <StyledTypo> {head?.label}</StyledTypo>
                   </TableCell>
@@ -327,61 +338,61 @@ function WorkplanList({ handleChange }) {
               workplanList.map((workplan, i) => (
                 <TableRow
                   hover
-                  name={'tableRow'}
+                  name={"tableRow"}
                   role="checkbox"
                   tabIndex={-1}
                   key={workplan?.id}
                   onClick={(e) => {
                     e?.stopPropagation();
 
-                    console.log('e', e);
+                    console.log("e", e);
                     handleViewSelectWorkplan(workplan, false);
                   }}
                 >
                   {headCells
                     ?.filter((el) => el.visible)
                     .map((head) =>
-                      head?.id === 'name' ? (
+                      head?.id === "name" ? (
                         <TableCell
                           id="name"
                           style={
-                            localStorage.getItem('language') === 'he'
-                              ? { textAlign: 'right' }
+                            localStorage.getItem("language") === "he"
+                              ? { textAlign: "right" }
                               : {}
                           }
                         >
                           <Box
                             display="inline-flex"
-                            alignItems={'center'}
-                            gap={'5px'}
+                            alignItems={"center"}
+                            gap={"5px"}
                           >
                             <StyledTypo1
                               color={
                                 selectedWorkplan?.id === workplan?.id
-                                  ? 'success.main'
-                                  : 'primary'
+                                  ? "success.main"
+                                  : "primary"
                               }
                             >
-                              {' '}
+                              {" "}
                               {workplan?.name}
                             </StyledTypo1>
                             {i % 2 === 0 ? (
                               <FavoriteBorder
                                 color={
                                   selectedWorkplan?.id !== workplan?.id
-                                    ? 'primary'
-                                    : 'success'
+                                    ? "primary"
+                                    : "success"
                                 }
-                                sx={{ width: '13px', height: '12px' }}
+                                sx={{ width: "13px", height: "12px" }}
                               />
                             ) : (
                               <Favorite
                                 color={
                                   selectedWorkplan?.id !== workplan?.id
-                                    ? 'primary'
-                                    : 'success'
+                                    ? "primary"
+                                    : "success"
                                 }
-                                sx={{ width: '13px', height: '12px' }}
+                                sx={{ width: "13px", height: "12px" }}
                               />
                             )}
                             {selectedWorkplan?.id === workplan?.id && (
@@ -390,69 +401,69 @@ function WorkplanList({ handleChange }) {
                           </Box>
                           <Typography
                             sx={{
-                              fontSize: '11px',
-                              color: "rgba('#7E8299',0.6)"
+                              fontSize: "11px",
+                              color: "rgba('#7E8299',0.6)",
                             }}
                           >
-                            {translate('Created by')}{' '}
-                            <span style={{ color: '#7E8299' }}>
+                            {translate("Created by")}{" "}
+                            <span style={{ color: "#7E8299" }}>
                               {workplan?.user?.first_name
                                 ? `${workplan?.user?.first_name} ${workplan?.user?.last_name}` ??
-                                  '-'
-                                : ''}
+                                  "-"
+                                : ""}
                             </span>
                           </Typography>
                         </TableCell>
-                      ) : head?.id === 'customer' ? (
+                      ) : head?.id === "customer" ? (
                         <TableCell
                           style={
-                            localStorage.getItem('language') === 'he'
-                              ? { textAlign: 'right' }
+                            localStorage.getItem("language") === "he"
+                              ? { textAlign: "right" }
                               : {}
                           }
                         >
                           <StyledTypo2>
-                            {workplan?.customer?.customer_name ?? '-'}
+                            {workplan?.customer?.customer_name ?? "-"}
                           </StyledTypo2>
                         </TableCell>
-                      ) : head?.id === 'city' ? (
+                      ) : head?.id === "city" ? (
                         <TableCell
                           style={
-                            localStorage.getItem('language') === 'he'
-                              ? { textAlign: 'right' }
+                            localStorage.getItem("language") === "he"
+                              ? { textAlign: "right" }
                               : {}
                           }
                         >
                           <StyledTypo2>
-                            {' '}
+                            {" "}
                             {workplan?.cities
                               ? workplan?.cities
                                   .map((el) => el?.name)
-                                  .join(', ')
-                              : '-'}
+                                  .join(", ")
+                              : "-"}
                           </StyledTypo2>
                         </TableCell>
-                      ) : head?.id === 'last_executed' ? (
+                      ) : head?.id === "last_executed" ? (
                         <TableCell
                           style={
-                            localStorage.getItem('language') === 'he'
-                              ? { textAlign: 'right' }
+                            localStorage.getItem("language") === "he"
+                              ? { textAlign: "right" }
                               : {}
                           }
                         >
                           <StyledTypo2>
                             {workplan?.last_executed
                               ? moment(workplan?.last_executed).format(
-                                  'D MMM YYYY'
+                                  "D MMM YYYY"
                                 )
-                              : '-'}
+                              : "-"}
                           </StyledTypo2>
                         </TableCell>
-                      ) : head?.id === 'status' ? (
+                      ) : head?.id === "status" ? (
                         <TableCell
                           style={
-                            localStorage.getItem('language') === 'he'
-                              ? { textAlign: 'right' }
+                            localStorage.getItem("language") === "he"
+                              ? { textAlign: "right" }
                               : {}
                           }
                         >
@@ -463,7 +474,7 @@ function WorkplanList({ handleChange }) {
                           />
                         </TableCell>
                       ) : (
-                        ''
+                        ""
                       )
                     )}
                 </TableRow>
@@ -472,16 +483,31 @@ function WorkplanList({ handleChange }) {
         </Table>
       </TableContainer>
       <Box
-        pt={'10px'}
-        pb={'10px'}
-        pr={'10px'}
-        display={'flex'}
-        justifyContent={'end'}
+        pt={"10px"}
+        pb={"10px"}
+        pr={"10px"}
+        display={"flex"}
+        justifyContent={"end"}
       >
         <Box>
           <Pagination
             onChange={handleChange}
-            renderItem={(params) => <PaginationItem {...params} size="small" />}
+            renderItem={(params) => (
+              <PaginationItem
+              slots={{ next:isRtl ? KeyboardArrowLeft :KeyboardArrowRight, previous:isRtl ? KeyboardArrowRight: KeyboardArrowLeft }}
+    
+                // slots={{
+                //   previous: isRtl ? (
+                //     <KeyboardArrowRight />
+                //   ) : (
+                //     <KeyboardArrowLeft />
+                //   ),
+                //   next: isRtl ? <KeyboardArrowLeft /> : <KeyboardArrowRight />,
+                // }}
+                {...params}
+                size="small"
+              />
+            )}
             color="primary"
             count={totalPage}
             page={page + 1}

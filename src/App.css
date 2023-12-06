@@ -2,7 +2,9 @@
   text-align: center;
   position: relative;
   scrollbar-width: thin;
+  scroll-behavior: smooth;
 }
+
 /* Chrome, Safari, Edge, Opera */
 .custom-quote::-webkit-outer-spin-button,
 .custom-quote::-webkit-inner-spin-button {

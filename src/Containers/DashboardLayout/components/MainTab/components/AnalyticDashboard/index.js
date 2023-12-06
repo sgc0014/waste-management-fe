@@ -178,6 +178,8 @@ function AnalyticDashboard({
           sx={{ borderRadius: '30px' }}
           width={'860px'}
           boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
+          dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+
         >
           <SourceOrigin
             stateDashboardType={stateDashboardType}
