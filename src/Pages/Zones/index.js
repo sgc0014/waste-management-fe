@@ -305,7 +305,7 @@ const Zones = () => {
       vehicles: tempVehicles,
       ...(tempCustomers && tempCustomers.length && { customer: tempCustomers }),
       vehicle_groups: tempVehicleGroups,
-      link_city: EditCities.map((el) => el?.id)
+      link_city: EditCities ?EditCities.map((el) => el?.id) : []
     };
     dispatch(updateSingleZone(EditId, usersData));
   };
