@@ -128,10 +128,7 @@ const initialState = {
     }
   ],
   input3MeasureOptions: [
-    {
-      name: 'Color',
-      value: 'Home_Waste_Bin_Color'
-    },
+   
 
     {
       name: 'Collection Status',

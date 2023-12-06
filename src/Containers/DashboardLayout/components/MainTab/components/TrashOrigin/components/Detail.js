@@ -66,7 +66,8 @@ function Detail ({
     vehicleTypeOptions,
     vehicleTypeWeightOptions,
     selectedVehicleWeight,
-    input3MeasureOptions
+    input3MeasureOptions,
+    containerCollectedOptions
   } = filterState
 
  
@@ -232,19 +233,13 @@ function Detail ({
         !d.name?.toLowerCase().includes('capacity')
     )
     .map(el => {
-      if (el?.name?.toLowerCase().includes('color')) {
-        return {
-          ...el,
-          options: binColorOptions,
-
-          showOnlyName: 'selectBinColorOptions'
-        }
-      }
+    
 
       if (el?.name?.toLowerCase().includes('status')) {
         return {
           ...el,
-          options: liftStatusOptions,
+        options: containerCollectedOptions,
+
           showOnlyName: 'selectLiftStatusOptions'
         }
       }
