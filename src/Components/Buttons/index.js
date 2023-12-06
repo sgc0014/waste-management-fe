@@ -80,7 +80,7 @@ export const BackButton = ({ onClick }) => {
           textDecoration: "underline",
         }}
       >
-        <ChevronLeftIcon /> {translate("Back")}
+       { localStorage.getItem('language') === 'he' ?  <ChevronRightIcon /> : <ChevronLeftIcon />} {translate("Back")}
       </Typography>
     </Box>
   );

@@ -189,6 +189,8 @@ function DownloadReport () {
       toast.error('Please select one workplan.')
     }
   }
+  const isRtl = localStorage.getItem("language") === "he";
+
   return (
     <div>
       {' '}
@@ -215,7 +217,9 @@ function DownloadReport () {
           }
         }}
       >
-        <Box display={'flex'} flexDirection={'column'}>
+        <Box  display={'flex'} flexDirection={'column'}
+        dir={isRtl ? 'rtl' : 'ltr'}
+        >
           <Box>
             <StyledBox1
               onClick={() => {

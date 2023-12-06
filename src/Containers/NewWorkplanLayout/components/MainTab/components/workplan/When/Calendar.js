@@ -436,7 +436,7 @@ function Calendar({
         flexWrap={'wrap'}
       >
         <Typography
-          sx={{ width: '100%', textAlign: 'left', paddingBottom: '10px' }}
+          sx={{ width: '100%', textAlign: localStorage.getItem("language") === "he" ? 'right' :'left', paddingBottom: '10px' }}
         >
           {translate('Set Start & End Date for the Workplan?')}
         </Typography>

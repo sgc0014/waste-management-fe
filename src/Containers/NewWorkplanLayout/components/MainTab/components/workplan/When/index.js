@@ -55,6 +55,7 @@ function When({
   );
 
   console.log("ss", selectedCity, selectedZone, selectedLocation);
+  
   return (
     <div ref={anchorRef}>
       <Box>
@@ -124,6 +125,8 @@ function When({
             width: "713px",
           }}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
+        dir={localStorage.getItem("language") === "he" ? 'rtl' : 'ltr'}
+
         >
           <Calendar
             handleReset={handleReset}

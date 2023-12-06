@@ -1,6 +1,7 @@
 import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
 import { translate } from '@/helpers/common';
 import {
+  ArrowBack,
   ArrowForward,
   CheckCircle,
   Close,
@@ -646,7 +647,10 @@ const ParentCard = ({ setCurrentTab, title, active, currentTab }) => {
         cursor: 'pointer'
       }}
     >
-      <Close style={{ position: 'absolute', top: '5px', right: '6px' }} />
+      <Close style={{ position: 'absolute', top: '5px',
+       right:localStorage.getItem('language') === 'he' ? 'unset' :'6px',
+       left:localStorage.getItem('language') === 'he' ? '6px' :'unset',
+        }} />
       <Box display={'flex'} alignItems={'end'} gap={'10px'}>
         <Typography
           sx={{
@@ -660,7 +664,7 @@ const ParentCard = ({ setCurrentTab, title, active, currentTab }) => {
         {active === currentTab ? (
           <CheckCircle color="success" />
         ) : (
-          <ArrowForward />
+         localStorage.getItem('language') === 'he' ? <ArrowBack /> : <ArrowForward />
         )}
       </Box>
     </Box>
