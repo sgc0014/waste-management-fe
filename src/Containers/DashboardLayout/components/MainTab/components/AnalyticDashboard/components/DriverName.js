@@ -33,11 +33,25 @@ function DriverName({}) {
   console.log('activeData', activeData);
 
   const scrollToLeft = () => {
-    sliderRef.current.scrollLeft += 100;
+    const sliderElement = sliderRef.current;
+
+  if (sliderElement) {
+    sliderElement.scrollTo({
+      left: sliderElement.scrollLeft + 100,
+      behavior: 'smooth',
+    });
+  }
   };
 
   const scrollToRight = () => {
-    sliderRef.current.scrollLeft += -100;
+    const sliderElement = sliderRef.current;
+
+  if (sliderElement) {
+    sliderElement.scrollTo({
+      left: sliderElement.scrollLeft - 100,
+      behavior: 'smooth',
+    });
+  }
   };
 
   const setSelected = (value) => {

@@ -109,14 +109,28 @@ function Destinations({
   useEffect(() => {
     setActiveData(options.find((el) => el?.name === active));
   }, [active, options]);
-  console.log('activeData', activeData);
+  console.log('sliderRef', sliderRef);
 
   const scrollToLeft = () => {
-    sliderRef.current.scrollLeft += 100;
+    const sliderElement = sliderRef.current;
+
+  if (sliderElement) {
+    sliderElement.scrollTo({
+      left: sliderElement.scrollLeft + 100,
+      behavior: 'smooth',
+    });
+  }
   };
 
   const scrollToRight = () => {
-    sliderRef.current.scrollLeft += -100;
+    const sliderElement = sliderRef.current;
+
+    if (sliderElement) {
+      sliderElement.scrollTo({
+        left: sliderElement.scrollLeft - 100,
+        behavior: 'smooth',
+      });
+    }
   };
 
   return (
