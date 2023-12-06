@@ -135,6 +135,7 @@ function TrashOrigin({
             sx={{ borderRadius: '30px' }}
             boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
             width={'823px'}
+            dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
           >
             <SourceOrigin
               stateDashboardType={stateDashboardType}
@@ -189,7 +190,7 @@ function TrashOrigin({
                   setActiveTab('when');
                 }}
               >
-                Next Step
+                {translate('Next Step')}
               </ContainedButton>
             </Box>
           </Box>

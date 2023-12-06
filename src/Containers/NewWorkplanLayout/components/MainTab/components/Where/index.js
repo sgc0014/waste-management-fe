@@ -136,7 +136,8 @@ function Where({
         )}
 
         <Wrapper
-          placement="bottom-start"
+          placement={localStorage.getItem('language') === 'he' ? 'bottom-end' : 'bottom-start'}
+
           expand={expand}
           activeTab={activeTab}
           anchorRef={anchorRef}
@@ -153,6 +154,8 @@ function Where({
             width={"80vw"}
             maxWidth={'1220px'}
             height={"470px"}
+            dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+
           >
             <DestinationFilter
               selectedCity={selectedCity}

@@ -146,7 +146,9 @@ const ParentCard = ({
         bgcolor={'#fff'}
         padding={'7px'}
         borderRadius={'10px'}
-        left={'6px'}
+        left={localStorage.getItem('language') === 'he' ? '0': '6px'}
+        right={localStorage.getItem('language') === 'he' ? '6px': '0'}
+        
         bottom={'6px'}
         width={'104px'}
       >

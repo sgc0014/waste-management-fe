@@ -282,59 +282,71 @@ function DestinationFilter({
         }}
       >
         {localStorage.getItem("language") === "he" ? (
-          <Fragment>
-            <Grid item xs={3} sx={{ paddingRight: "15px" }}>
-              <SiteSection
-                selectedVechile={stateSelectedSite}
-                vechiles={Sites?.map((el) => el?.name)}
-                searchVechile={searchSite}
-                setSelectedVechile={setSelectedSite}
-                handleSelectAll={handleSelectAll}
-                setSearchVechile={setSearchSite}
-              />
+           <Fragment>
+           <Box
+             item
+             sx={{
+               width: "390px",
+               paddingLeft: "15px",
+             }}
+           >
 
-            </Grid>
+             {smallSc ?
+               <SmallCitySection
+                 selectedCity={selectedCity}
+                 destinations={Cities?.map((el) => el?.name)}
+                 searchCity={searchCity}
+                 setSearchCity={setSearchCity}
+                 handleSelectAll={handleSelectAll}
+                 setSelectedCity={setSelectedCity}
+               />
+               : <CitySection
+                 selectedCity={selectedCity}
+                 destinations={Cities?.map((el) => el?.name)}
+                 searchCity={searchCity}
+                 setSearchCity={setSearchCity}
+                 handleSelectAll={handleSelectAll}
+                 setSelectedCity={setSelectedCity}
+               />}
+           </Box>
+           <Box
+             item
+             sx={{
+               width: "303px",
 
-            <Grid item xs={3}>
-              <RegionSection
-                selectedVechile={stateSelectedRegion}
-                vechiles={Region?.map((el) => el?.name)}
-                searchVechile={searchRegion}
-                setSelectedVechile={setSelectedRegion}
-                handleSelectAll={handleSelectAll}
-                setSearchVechile={setSearchRegion}
-              />
-            </Grid>
-            <Grid item xs={3}>
-              <ZoneSection
-                selectedZone={selectedZone}
-                zones={Zones?.map((el) => el?.name)}
-                searchZone={searchZone}
-                setSelectedZone={setSelectedZone}
-                handleSelectAll={handleSelectAll}
-                setSearchZone={setSearchZone}
-              />
-            </Grid>
-            <Grid item xs={3}>
-              {smallSc ?
-                <SmallCitySection
-                  selectedCity={selectedCity}
-                  destinations={Cities?.map((el) => el?.name)}
-                  searchCity={searchCity}
-                  setSearchCity={setSearchCity}
-                  handleSelectAll={handleSelectAll}
-                  setSelectedCity={setSelectedCity}
-                />
-                : <CitySection
-                  selectedCity={selectedCity}
-                  destinations={Cities?.map((el) => el?.name)}
-                  searchCity={searchCity}
-                  setSearchCity={setSearchCity}
-                  handleSelectAll={handleSelectAll}
-                  setSelectedCity={setSelectedCity}
-                />}
-            </Grid>
-          </Fragment>
+               paddingLeft: "32px",
+             }}
+           >
+             <ZoneSection
+               selectedZone={selectedZone}
+               zones={Zones?.map((el) => el?.name)}
+               searchZone={searchZone}
+               setSelectedZone={setSelectedZone}
+               handleSelectAll={handleSelectAll}
+               setSearchZone={setSearchZone}
+             />
+           </Box>
+           <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+             <RegionSection
+               selectedVechile={stateSelectedRegion}
+               vechiles={Region?.map((el) => el?.name)}
+               searchVechile={searchRegion}
+               setSelectedVechile={setSelectedRegion}
+               handleSelectAll={handleSelectAll}
+               setSearchVechile={setSearchRegion}
+             />
+           </Box>
+           <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+             <SiteSection
+               selectedVechile={stateSelectedSite}
+               vechiles={Sites?.map((el) => el?.name)}
+               searchVechile={searchSite}
+               setSelectedVechile={setSelectedSite}
+               handleSelectAll={handleSelectAll}
+               setSearchVechile={setSearchSite}
+             />
+           </Box>
+         </Fragment>
         ) : (
           <Fragment>
             <Box
@@ -1255,9 +1267,7 @@ const DestinationHeader = ({
       alignItems="center"
       width={"100%"}
       justifyContent={"space-between"}
-      flexDirection={
-        localStorage.getItem("language") === "he" ? "row-reverse" : "row"
-      }
+     
     >
       <Box
         display={"flex"}

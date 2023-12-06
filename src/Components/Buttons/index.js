@@ -49,7 +49,7 @@ export const ContainedButton = ({
           },
         }}
       >
-        {children} {showIcon ? <ChevronRightIcon /> : null}
+        {children} {showIcon ? localStorage.getItem('language') === 'he' ?  <ChevronLeftIcon /> : <ChevronRightIcon /> : null}
       </Typography>
     </Box>
   );
