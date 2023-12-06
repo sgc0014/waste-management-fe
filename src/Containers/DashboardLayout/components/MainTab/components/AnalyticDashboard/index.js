@@ -134,7 +134,9 @@ function AnalyticDashboard({
         </Typography1>
         {!activeTab ? (
           <IconButton
-            onClick={handleReset}
+            onClick={(e)=>{
+              e.stopPropagation()
+              handleReset(e)} }
             sx={{
               background:
                 'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
@@ -155,7 +157,12 @@ function AnalyticDashboard({
                     : 'row'
               }}
               variant="contained"
-              onClick={handleFilter}
+              onClick={(e)=>{
+              e.stopPropagation()
+
+                handleFilter(e)
+              }
+                }
             >
               <img src={charger} alt="charger" />
               <Typography variant={'subtitle1'} sx={{ marginLeft: '6px' }}>

@@ -136,7 +136,7 @@ function Destinations({
   return (
     <Box>
       <Box margin={'12px 0'}>
-        <Typography1>Select Area</Typography1>
+        <Typography1>{translate('Select Area')}</Typography1>
       </Box>
       <Box
         display={'flex'}

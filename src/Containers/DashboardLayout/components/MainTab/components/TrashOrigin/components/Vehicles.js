@@ -129,10 +129,34 @@ function Vehicles({
   }
   };
 
+  function customSort(a, b) {
+    const labelA = a?.vehicle_name ?? a?.name ?? a;
+    const isSelectedA = activeData.selected.includes(labelA);
+    
+    // Check if 'a' is in the selected array
+
+    // Check if 'b' is in the selected array
+
+    const labelB = b?.vehicle_name ?? b?.name ?? b;
+    const isSelectedB = activeData.selected.includes(labelB);
+    
+
+    // If both are selected or both are not selected, do a regular sort
+    if (isSelectedA === isSelectedB) {
+      return 0;
+    }
+
+    // If 'a' is selected and 'b' is not, move 'a' to the top
+    return isSelectedA ? -1 : 1;
+  }
+
+  // Sort the filtered data using the custom sort function
+  let sortedValue = activeData ? activeData?.options.sort(customSort):[];
+
   return (
     <Box>
       <Box margin={'12px 0'}>
-        <Typography1>Select Area</Typography1>
+        <Typography1>{translate('Select Vehicles')}</Typography1>
       </Box>
       <Box
         display={'flex'}
@@ -203,8 +227,8 @@ function Vehicles({
           pb={'30px'}
         >
           {activeData &&
-            activeData.options &&
-            activeData?.options
+            sortedValue &&
+            sortedValue
               .filter(
                 (el) =>
                   el?.vehicle_name

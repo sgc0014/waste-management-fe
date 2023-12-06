@@ -242,7 +242,7 @@ export default function MapHeader() {
         onClick={reset}
         sx={{ cursor: 'pointer', color: (theme) => theme.palette.grey3.main }}
       >
-        <Typography fontSize={'12px'}>Clear Filters</Typography>
+        <Typography fontSize={'12px'}>{(translate('Clear Filters'))}</Typography>
         <Button disableRipple sx={{ background: '#F5F8FA', minWidth: '35px' }}>
           <FilterAlt fontSize="small" style={{ fill: '#7E8299' }} />
         </Button>

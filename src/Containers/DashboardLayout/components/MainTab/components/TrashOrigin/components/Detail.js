@@ -37,18 +37,7 @@ const Typography1 = styled(props => {
   fontWeight: 600
 }))
 function Detail ({
-  selectedCity,
-  selectedZone,
-  selectedVechile,
-  setSelectedCity,
-  setSelectedZone,
-  setSelectedVechile,
-  selectedLocation,
-  setSelectedLocation,
-  stateSelectedSite,
-  setSelectedSite,
-  stateSelectedRegion,
-  setSelectedRegion,
+  
   stateDashboardType,
   search,
   stateSelectedMeasure,
@@ -59,39 +48,16 @@ function Detail ({
   const dispatch = useDispatch()
   const filterState = useSelector(state => state.filterReducer)
   const {
-    filterControl: {
-      binPosition,
-      binSize,
-      binColor,
-      binCapacity,
-      fullness,
-      status,
-      size,
-      type
-    },
+  
     measureOptions,
-    interactiveClassOptions,
     containerMeasureOptions,
     capacityOptions,
     binColorOptions,
     binSizeOptions,
     binPositionOptions,
     liftStatusOptions,
-    fullnessOptions,
-    statusOptions,
-    typeOptions,
-    sizeOptions,
-
     liftTypeOptions,
-    containerWeightOptions,
-    containerCapacityOptions,
     containerTypeOptions,
-    containerStatusOptions,
-    containerCapacity,
-    containerWeight,
-    containerType,
-    containerStatus,
-    containerCollectedOptions,
     serialsList,
     containerFullness,
     containerFullnessOptions,
@@ -103,14 +69,10 @@ function Detail ({
     input3MeasureOptions
   } = filterState
 
-  const { Cities } = useSelector(state => state.cityReducer)
-  const { Sites } = useSelector(state => state.siteReducer)
-  const { Region } = useSelector(state => state.regionReducer)
-  const { Zones } = useSelector(state => state.zoneReducer)
+ 
   const { Locations } = useSelector(state => state.locationReducer)
 
   const [active, setActive] = useState('City')
-  const [options, setOptions] = useState([])
   const [activeData, setActiveData] = useState(null)
 
   const handleAddVechile = (option, showOnlyName, single = false) => {
@@ -294,7 +256,7 @@ function Detail ({
           singleSelect: true
         }
       }
-      if (el?.name?.toLowerCase().includes('serial')) {
+      if (el?.name?.toLowerCase().includes('Dumpster')) {
         return {
           ...el,
           options: serialsList,
@@ -337,40 +299,7 @@ function Detail ({
     }
   })
 
-  useEffect(() => {
-    setOptions([
-      {
-        name: 'Size',
-        options: Cities,
-        selected: selectedCity,
-        setSelected: setSelectedCity
-      },
-      {
-        name: 'Color',
-        options: Zones,
-        selected: selectedZone,
-        setSelected: setSelectedZone
-      },
-      {
-        name: 'Fullness',
-        options: Region,
-        selected: stateSelectedRegion,
-        setSelected: setSelectedRegion
-      },
-      {
-        name: 'Left Status',
-        options: Sites,
-        selected: stateSelectedSite,
-        setSelected: setSelectedSite
-      },
-      {
-        name: 'Left Type',
-        options: Sites,
-        selected: stateSelectedSite,
-        setSelected: setSelectedSite
-      }
-    ])
-  }, [])
+
 
   useEffect(() => {
     setActive(
@@ -408,7 +337,7 @@ function Detail ({
   return (
     <Box>
       <Box margin={'12px 0'}>
-        <Typography1>Select Bin Detail</Typography1>
+        <Typography1>{translate('Select Bin Detail')}</Typography1>
       </Box>
       <Box
         display='flex'
@@ -504,13 +433,13 @@ function Detail ({
                         console.log('selected', selected, item)
                         if (selected) {
                           handleRemoveVechile(
-                            item?.name,
+                            item?.value,
                             activeData?.showOnlyName,
                             activeData?.singleSelect ?? false
                           )
                         } else {
                           handleAddVechile(
-                            item.name,
+                            item.value,
                             activeData?.showOnlyName,
                             activeData?.singleSelect ?? false
                           )
