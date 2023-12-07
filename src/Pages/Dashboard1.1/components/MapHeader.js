@@ -9,21 +9,30 @@ import {
   Divider,
   List,
   ListItemText,
-  Popover
+  Popover,
+  InputAdornment,
+  ListItemButton,
+  ListItemIcon,
+  TextField,
+  Tabs,
+  Tab
 } from "@mui/material";
 
 import "./custom.css";
 
 // import Test from '../../../assets/images/Marker.png';
 import PopoverSearch from "@/Components/PopoverSearch";
-import { resetFilterAndFilter } from "@/Redux/Action/filterAction";
+import { resetFilterAndFilter, setAllFilter } from "@/Redux/Action/filterAction";
 import {
+  Check,
   FilterAlt,
   KeyboardArrowDown,
-  KeyboardArrowUp
+  KeyboardArrowUp,
+  Search,
 } from "@mui/icons-material";
 import { useState } from "react";
 import { translate } from "../../../helpers/common";
+import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -90,6 +99,15 @@ export default function MapHeader() {
     input3FilterBy,
     truckWeightFilterBy,
     containerFilterBy,
+    capacityOptions,
+    binPositionOptions,
+    binColorOptions,
+    binSizeOptions,
+    containerFullnessOptions,
+    serialsList,
+    liftStatusOptions,
+    liftTypeOptions,
+    vehicleTypeWeightOptions,
   } = useSelector((state) => state.filterReducer);
 
   const { Cities } = useSelector((state) => state.cityReducer);
@@ -100,35 +118,80 @@ export default function MapHeader() {
   const getClassBasedOnDashboardType = () => {
     if (dashboardType === "truck") {
       return [
-        { title: translate("Capacity"), value: selectedCapacityOptions },
-        { title: translate("Position"), value: selectBinPositionOptions },
-        { title: translate("Color"), value: selectBinColorOptions },
-        { title: translate("Size"), value: selectBinSizeOptions },
-        // { title: 'Lift Status', value: selectLiftStatusOptions },
-        // { title: 'Lift Type', value: selectLiftTypeOptions }
+        {
+          title: translate("Capacity"),
+          selected: selectedCapacityOptions,
+          value: capacityOptions,
+        },
+        {
+          title: translate("Position"),
+          selected: selectBinPositionOptions,
+          value: binPositionOptions,
+        },
+        {
+          title: translate("Color"),
+          selected: selectBinColorOptions,
+          value: binColorOptions,
+        },
+        {
+          title: translate("Size"),
+          selected: selectBinSizeOptions,
+          value: binSizeOptions,
+        },
+        // { title: 'Lift Status', selected: selectLiftStatusOptions,value: },
+        // { title: 'Lift Type', selected: selectLiftTypeOptions,value: }
       ];
     }
     if (dashboardType === "container") {
       return [
-        { title: translate("Type"), value: selectContainerTypeOptions },
+        {
+          title: translate("Type"),
+          selected: selectContainerTypeOptions,
+          value: [],
+        },
         {
           title: translate("Fullness"),
-          value: selectedContainerFullnessOptions,
+          selected: selectedContainerFullnessOptions,
+          value: containerFullnessOptions,
         },
       ];
     }
     if (dashboardType === "input3") {
       return [
-        { title: translate("Color"), value: selectBinColorOptions },
-        { title: translate("Serial"), value: selectSerial },
-        { title: translate("Lift Status"), value: selectLiftStatusOptions },
-        { title: translate("Lift Type"), value: selectLiftTypeOptions },
+        {
+          title: translate("Color"),
+          selected: selectBinColorOptions,
+          value: binColorOptions,
+        },
+        {
+          title: translate("Serial"),
+          selected: selectSerial,
+          value: serialsList,
+        },
+        {
+          title: translate("Lift Status"),
+          selected: selectLiftStatusOptions,
+          value: liftStatusOptions,
+        },
+        {
+          title: translate("Lift Type"),
+          selected: selectLiftTypeOptions,
+          value: liftTypeOptions,
+        },
       ];
     }
     if (dashboardType === "weightDisposal") {
       return [
-        { title: translate("Vehicle Type"), value: selectedVehicleType },
-        { title: translate("Vehicle Weight"), value: selectedVehicleWeight },
+        {
+          title: translate("Vehicle Type"),
+          selected: selectedVehicleType,
+          value: [],
+        },
+        {
+          title: translate("Vehicle Weight"),
+          selected: selectedVehicleWeight,
+          value: vehicleTypeWeightOptions,
+        },
       ];
     }
 
@@ -224,13 +287,20 @@ export default function MapHeader() {
             ? inputVechiles
             : vechiles
         }
-        onClick={(v) => {}}
+        onClick={(v) => {
+          // if(dashboardType === 'container'){
+          //   dispatch(setAllFilter({
+          //     selectedContainers:se[...selectedContainers,v]
+          //   }))
+          // }
+         
+        }}
         selected={
           dashboardType === "container" ? selectedContainers : selectedVechile
         }
       />
 
-      <WhatPopover
+      <MultiTabPopover
         title={translate("Class")}
         subtitle={getClassBasedOnDashboardType()
           .map((el) => el?.title)
@@ -284,7 +354,7 @@ export default function MapHeader() {
   );
 }
 
-export const WhatPopover = ({
+export const MultiTabPopover = ({
   title,
   value,
   multiple = false,
@@ -304,6 +374,12 @@ export const WhatPopover = ({
 
   const open = Boolean(anchorEl);
   const id = open ? "simple-popover" : undefined;
+
+  const [tabvalue, setTabValue] = useState(0);
+
+  const handleChange = (event, newValue) => {
+    setTabValue(newValue);
+  };
 
   return (
     <Box display="flex" alignItems={"center"} gap={"2px"} flexDirection={"row"}>
@@ -356,21 +432,183 @@ export const WhatPopover = ({
         }}
         disableScrollLock={true}
       >
-        <Box p={"10px"} minWidth={"233px"}>
+        <Box p={"10px"} maxWidth={"290px"} minWidth={"233px"}>
+          {(
+              <>
+               <Tabs customWidth={'auto'} value={tabvalue} onChange={handleChange}>
+            {multipleArr.map((d) => (
+              <Tab label={translate(d?.title)} />
+            ))}
+          </Tabs>
+                <PopSearch value={multipleArr[tabvalue]?.value} selected={multipleArr[tabvalue]?.selected} />
+              </>
+          )}
+        </Box>
+      </Popover>
+    </Box>
+  );
+};
+
+export const PopSearch = ({ value, selected }) => {
+  const [searchValue, setSearchValue] = useState("");
+
+  return (
+    <Box p={"10px"} >
+      <Divider />
+      <TextField
+        value={searchValue}
+        autoComplete="off"
+        onChange={(e) => {
+          setSearchValue(e.target.value);
+        }}
+        variant="outlined"
+        placeholder={translate("Search")}
+        InputProps={{
+          startAdornment: (
+            <InputAdornment position="start">
+              <Search />
+            </InputAdornment>
+          ),
+          style: {
+            height: "35px",
+            borderRadius: "7px",
+            marginTop: "10px",
+          },
+          autoComplete: "off",
+        }}
+        inputProps={{
+          autoComplete: "off",
+          id: "newText",
+        }}
+        fullWidth
+      />
+      <List style={{ padding: "5px", maxHeight: "200px", overflow: "auto" }}>
+        {value &&
+          value
+            .filter((e) =>
+              !!searchValue.length
+                ? String(e?.name ?? e)
+                    .toLowerCase()
+                    .includes(searchValue.toLowerCase())
+                : true
+            )
+            .map((d) => {
+              const isSelected = selected?.includes(d?.name ?? d?.value ?? d);
+              return (
+                <ListItemButton>
+                  <ListItemText
+                    onClick={() => {}}
+                    sx={{
+                      padding: "2px 0",
+                      cursor: "pointer",
+                      color: (theme) =>
+                        isSelected
+                          ? theme.palette.success.main
+                          : theme.palette.text.primary,
+                    }}
+                  >
+                    {d?.name ?? d}
+                  </ListItemText>
+                  {isSelected && (
+                    <ListItemIcon>
+                      <Check color={"success"} />
+                    </ListItemIcon>
+                  )}
+                </ListItemButton>
+              );
+            })}
+      </List>
+    </Box>
+  );
+};
+
+export const WhatPopover = ({
+  title,
+  value,
+  multiple = false,
+  multipleArr,
+  subtitle,
+  showSubtitle = false
+}) => {
+  const [anchorEl, setAnchorEl] = useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? 'simple-popover' : undefined;
+
+  return (
+    <Box display="flex" alignItems={'center'} gap={'2px'} flexDirection={'row'}>
+      <StyledChip
+        onClick={handleClick}
+        label={
+          <Box display={'inline-flex'} gap={'5px'} pt={'4px'}>
+            <StyledTypo variant="body2" color="text.secondary">
+              {translate(`${title}`)}
+            </StyledTypo>
+            {
+              <StyledTypo
+                style={{ fontWeight: 700 }}
+                variant="body2"
+                color="text.secondary"
+              >
+                {subtitle}
+              </StyledTypo>
+            }
+            {open ? (
+              <KeyboardArrowUp
+                sx={{
+                  paddingBottom: '3px',
+                  marginLeft: '3px',
+                  fill: (theme) => theme.palette.grey.dark,
+                  color: (theme) => theme.palette.grey.dark
+                }}
+              />
+            ) : (
+              <KeyboardArrowDown
+                sx={{
+                  paddingBottom: '3px',
+                  marginLeft: '3px',
+                  fill: (theme) => theme.palette.grey.dark,
+                  color: (theme) => theme.palette.grey.dark
+                }}
+              />
+            )}
+          </Box>
+        }
+      />
+      <Popover
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: 40,
+          horizontal: 'left'
+        }}
+        disableScrollLock={true}
+      >
+        <Box p={'10px'} minWidth={'233px'}>
           {!multiple ? (
             <>
-              <Box p={"5px 0"}>
+              <Box p={'5px 0'}>
                 <Typography level="h2" fontSize="md">
                   {showSubtitle ? subtitle : title}
                 </Typography>
               </Box>
               <Divider />
               <List
-                style={{ padding: "5px", maxHeight: "200px", overflow: "a" }}
+                style={{ padding: '5px', maxHeight: '200px', overflow: 'a' }}
               >
                 {value &&
                   value.map((d) => (
-                    <ListItemText style={{ padding: "2px 0" }}>
+                    <ListItemText style={{ padding: '2px 0' }}>
                       {d}
                     </ListItemText>
                   ))}
@@ -379,7 +617,7 @@ export const WhatPopover = ({
           ) : (
             multipleArr.map((data) => (
               <>
-                <Box key={data?.value} p={"5px 0"}>
+                <Box key={data?.value} p={'5px 0'}>
                   <Typography level="h2" fontSize="md">
                     {data?.title}
                   </Typography>
@@ -387,16 +625,16 @@ export const WhatPopover = ({
                 <Divider />
                 <List
                   style={{
-                    padding: "8px 5px 5px 21px",
-                    maxHeight: "200px",
-                    overflow: "a",
-                    listStyle: "disc",
+                    padding: '8px 5px 5px 21px',
+                    maxHeight: '200px',
+                    overflow: 'a',
+                    listStyle: 'disc'
                   }}
                 >
                   {data?.value &&
                     data?.value.map((d) => (
                       <li>
-                        <ListItemText style={{ padding: "2px 0" }}>
+                        <ListItemText style={{ padding: '2px 0' }}>
                           {d}
                         </ListItemText>
                       </li>
@@ -410,5 +648,4 @@ export const WhatPopover = ({
     </Box>
   );
 };
-
 

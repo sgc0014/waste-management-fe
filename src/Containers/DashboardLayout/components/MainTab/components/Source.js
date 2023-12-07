@@ -143,12 +143,13 @@ const ParentCard = ({
         right={localStorage.getItem('language') === 'he' ? '6px': '0'}
         
         bottom={'6px'}
-        width={'104px'}
+        width={'116px'}
       >
         <Typography
           sx={{
             color: 'black',
-            fontSize: '13px'
+            fontSize: '13px',
+            wordSpacing:data?.type === 'crane' || (data?.type === 'input3' && localStorage.getItem('language') === 'he') ? '22px': 'unset'
           }}
           fontWeight={600}
         >
