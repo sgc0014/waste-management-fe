@@ -128,13 +128,10 @@ const initialState = {
     }
   ],
   input3MeasureOptions: [
-    {
-      name: 'Color',
-      value: 'Home_Waste_Bin_Color'
-    },
+   
 
     {
-      name: 'Lift Status',
+      name: 'Collection Status',
       value: 'Lift_Status'
     },
     {
@@ -142,7 +139,7 @@ const initialState = {
       value: 'Lift_Type'
     },
     {
-      name: 'Serial',
+      name: 'Dumpster ID',
       value: 'lift_serial'
     }
   ],
@@ -163,7 +160,7 @@ const initialState = {
       value: 'vehicleType'
     },
     {
-      name: 'Weight Type',
+      name: 'Measure By',
       value: 'weightType'
     },
     {
@@ -173,6 +170,20 @@ const initialState = {
     {
       name: 'Exit Point',
       value: 'Exit Point'
+    }
+  ],
+  craneMeasure: [
+    {
+      name: 'Collection Status',
+      value: 'Lift_Status'
+    },
+    {
+      name: 'Lift Type',
+      value: 'Lift_Type'
+    },
+    {
+      name: 'Dumpster ID',
+      value: 'lift_serial'
     }
   ],
   vehicleTypeWeightOptions: [
@@ -259,76 +270,76 @@ const initialState = {
   placesWeight: [],
   capacityOptions: [
     {
-      name: 'capacity_0',
-      value: '0%'
+      value: 'capacity_0',
+      name: '0%'
     },
     {
-      name: 'capacity_50',
-      value: '50%'
+      value: 'capacity_50',
+      name: '50%'
     },
     {
-      name: 'capacity_100',
-      value: '100%'
+      value: 'capacity_100',
+      name: '100%'
     }
   ],
   binColorOptions: [
     {
-      name: 'color_green',
-      value: 'GREEN'
+      value: 'color_green',
+      name: 'GREEN'
     },
     {
-      name: 'color_blue',
-      value: 'BLUE'
+      value: 'color_blue',
+      name: 'BLUE'
     },
     {
-      name: 'color_orange',
-      value: 'ORANGE'
+      value: 'color_orange',
+      name: 'ORANGE'
     },
     {
-      name: 'color_unknown',
-      value: 'UNKNOWN'
+      value: 'color_unknown',
+      name: 'UNKNOWN'
     }
   ],
   binSizeOptions: [
     {
-      name: 'size_240_360',
-      value: '240/360'
+      value: 'size_240_360',
+      name: '240/360'
     },
     {
-      name: 'size_770_1100',
-      value: '770/1100'
+      value: 'size_770_1100',
+      name: '770/1100'
     }
   ],
 
   binPositionOptions: [
     {
-      name: 'position_open',
-      value: 'OPEN'
+      value: 'position_open',
+      name: 'OPEN'
     },
     {
-      name: 'position_close',
-      value: 'CLOSE'
+      value: 'position_close',
+      name: 'CLOSE'
     }
   ],
   liftStatusOptions: [
     {
-      name: 'BEGIN',
-      value: 'BEGIN'
+      value: 'BEGIN',
+      name: 'BEGIN'
     },
     {
-      name: 'MIDDLE',
-      value: 'MIDDLE'
+      value: 'MIDDLE',
+      name: 'MIDDLE'
     },
     {
-      name: 'END',
-      value: 'END'
+      value: 'END',
+      name: 'END'
     }
   ],
 
   liftTypeOptions: [
     {
-      name: 'Qualified Lift',
-      value: 'Qualified Lift'
+      value: 'Qualified Lift',
+      name: 'Qualified Lift'
     },
     {
       name: 'Unqualified Lift',

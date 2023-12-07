@@ -81,14 +81,14 @@ function Destinations({
       stateDashboardType === 'truck' || stateDashboardType === 'input3'
         ? [
             { name:translate('Geographic Analysis'), value: 'geographic' },
-            { name: translate('Vehicle/Track Analysis'), value: 'vehicle' },
+            { name: translate('Vehicle/Truck Analysis'), value: 'vehicle' },
             { name: translate('Vehicle/Licence Plate'), value: 'vehicle_list' }
           ]
         : stateDashboardType === 'weightDisposal'
         ? [{ name:translate('Geographic Analysis'), value: 'geographic' }]
         : [
             { name:translate('Geographic Analysis'), value: 'geographic' },
-            { name: translate('Vehicle/Track Analysis'), value: 'vehicle' },
+            { name: translate('Vehicle/Truck Analysis'), value: 'vehicle' },
             { name: translate('Vehicle/Licence Plate'), value: 'vehicle_list' },
             { name: translate('Driver/Track Analysis'), value: 'driver' },
             { name: translate('Driver/Name'), value: 'driver_list' }
@@ -189,7 +189,7 @@ function Destinations({
                   (active === 'Geographic Analysis'
                     ? !el?.name.includes('Vehicle') ||
                       !el?.name.includes('Driver') //remove vehile and driver from list if geographic selected
-                    : active === 'Vehicle/Track Analysis'
+                    : active === 'Vehicle/Truck Analysis'
                     ? el?.name.includes('Vehicle')
                     : active === 'Driver/Track Analysis'
                     ? el?.name.includes('Driver')

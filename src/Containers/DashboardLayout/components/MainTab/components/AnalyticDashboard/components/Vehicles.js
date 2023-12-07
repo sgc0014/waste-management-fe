@@ -48,6 +48,29 @@ function Vehicles({ selectedVechile, setSelectedVechile, options }) {
     });
   }
   };
+  function customSort(a, b) {
+    const labelA = a?.vehicle_name ?? a?.name ?? a;
+    const isSelectedA = selectedVechile.includes(labelA);
+    
+    // Check if 'a' is in the selected array
+
+    // Check if 'b' is in the selected array
+
+    const labelB = b?.vehicle_name ?? b?.name ?? b;
+    const isSelectedB = selectedVechile.includes(labelB);
+    
+
+    // If both are selected or both are not selected, do a regular sort
+    if (isSelectedA === isSelectedB) {
+      return 0;
+    }
+
+    // If 'a' is selected and 'b' is not, move 'a' to the top
+    return isSelectedA ? -1 : 1;
+  }
+
+  // Sort the filtered data using the custom sort function
+  let sortedValue = options ? options.sort(customSort):[];
 
   return (
     <Box>
@@ -76,7 +99,7 @@ function Vehicles({ selectedVechile, setSelectedVechile, options }) {
           margin={'0 38px'}
           pb={'30px'}
         >
-          {options
+          {sortedValue
             .filter(
               (el) =>
                 el?.vehicle_name

@@ -41,7 +41,8 @@ function TrashOrigin({
   stateDashboardType,
   setStateDashboardType,
   stateGroupBy,
-  setStateGroupBy
+  setStateGroupBy,
+  handleFilter
 }) {
   const [search, setSearch] = useState('');
 
@@ -150,6 +151,7 @@ function TrashOrigin({
                 setSearch={setSearch}
                 stateGroupBy={stateGroupBy}
                 setStateGroupBy={setStateGroupBy}
+                handleFilter={handleFilter}
               />
               <Destination
                 selectedCity={selectedCity}
@@ -166,6 +168,7 @@ function TrashOrigin({
                 setSelectedRegion={setSelectedRegion}
                 stateDashboardType={stateDashboardType}
                 search={search}
+                handleFilter={handleFilter}
               />
               <Vehicles
                 selectedCity={selectedCity}
@@ -182,6 +185,7 @@ function TrashOrigin({
                 setSelectedRegion={setSelectedRegion}
                 stateDashboardType={stateDashboardType}
                 search={search}
+                handleFilter={handleFilter}
               />
             </Box>
             <Box m={'10px 0 0 0'}>

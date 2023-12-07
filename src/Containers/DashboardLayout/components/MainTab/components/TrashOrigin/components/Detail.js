@@ -1,97 +1,62 @@
-import { setFilter, setFilterControl } from '@/Redux/Action/filterAction'
-import { translate } from '@/helpers/common'
-import { CheckCircle, Close } from '@mui/icons-material'
-import { Box, Chip, IconButton, Tooltip, Typography } from '@mui/material'
-import { styled } from '@mui/system'
-import { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { setFilter, setFilterControl } from "@/Redux/Action/filterAction";
+import { translate } from "@/helpers/common";
+import { CheckCircle, Close } from "@mui/icons-material";
+import { Box, Chip, IconButton, Tooltip, Typography } from "@mui/material";
+import { styled } from "@mui/system";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
-const StyledChip = styled(props => {
-  const { ...other } = props
-  return <Chip {...other} />
+const StyledChip = styled((props) => {
+  const { ...other } = props;
+  return <Chip {...other} />;
 })(({ theme, active }) => ({
-  background: active ? theme.palette.primary.main : '#fff',
-  color: active ? '#fff' : '#7E8299',
+  background: active ? theme.palette.primary.main : "#fff",
+  color: active ? "#fff" : "#7E8299",
   border: active
     ? `1px solid ${theme.palette.primary.main}`
     : `1px solid black`,
-  height: '36px',
-  minWidth: '86px',
-  '&&:hover': {
-    background: active ? theme.palette.primary.main : '#fff'
+  height: "36px",
+  minWidth: "86px",
+  "&&:hover": {
+    background: active ? theme.palette.primary.main : "#fff",
   },
-  '&&:focus': {
-    background: active ? theme.palette.primary.main : '#fff'
-  }
-}))
+  "&&:focus": {
+    background: active ? theme.palette.primary.main : "#fff",
+  },
+}));
 const Typography3 = styled(Typography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '12px',
-  fontWeight: 600
-}))
-const Typography1 = styled(props => {
-  const { ...other } = props
-  return <Typography {...other} />
+  fontSize: "12px",
+  fontWeight: 600,
+}));
+const Typography1 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
 })(({ theme }) => ({
-  fontWeight: 600
-}))
-function Detail ({
-  selectedCity,
-  selectedZone,
-  selectedVechile,
-  setSelectedCity,
-  setSelectedZone,
-  setSelectedVechile,
-  selectedLocation,
-  setSelectedLocation,
-  stateSelectedSite,
-  setSelectedSite,
-  stateSelectedRegion,
-  setSelectedRegion,
+  fontWeight: 600,
+}));
+function Detail({
   stateDashboardType,
   search,
   stateSelectedMeasure,
   setSelectedMeasure,
   stateSelectedContainerMeasures,
-  setStateSelectedContainerMeasures
+  setStateSelectedContainerMeasures,
+  handleFilter,
 }) {
-  const dispatch = useDispatch()
-  const filterState = useSelector(state => state.filterReducer)
+  const dispatch = useDispatch();
+  const filterState = useSelector((state) => state.filterReducer);
   const {
-    filterControl: {
-      binPosition,
-      binSize,
-      binColor,
-      binCapacity,
-      fullness,
-      status,
-      size,
-      type
-    },
     measureOptions,
-    interactiveClassOptions,
     containerMeasureOptions,
     capacityOptions,
     binColorOptions,
     binSizeOptions,
     binPositionOptions,
     liftStatusOptions,
-    fullnessOptions,
-    statusOptions,
-    typeOptions,
-    sizeOptions,
-
     liftTypeOptions,
-    containerWeightOptions,
-    containerCapacityOptions,
     containerTypeOptions,
-    containerStatusOptions,
-    containerCapacity,
-    containerWeight,
-    containerType,
-    containerStatus,
-    containerCollectedOptions,
     serialsList,
     containerFullness,
     containerFullnessOptions,
@@ -100,428 +65,429 @@ function Detail ({
     vehicleTypeOptions,
     vehicleTypeWeightOptions,
     selectedVehicleWeight,
-    input3MeasureOptions
-  } = filterState
+    input3MeasureOptions,
+    containerCollectedOptions,
+    craneMeasure,
+  } = filterState;
 
-  const { Cities } = useSelector(state => state.cityReducer)
-  const { Sites } = useSelector(state => state.siteReducer)
-  const { Region } = useSelector(state => state.regionReducer)
-  const { Zones } = useSelector(state => state.zoneReducer)
-  const { Locations } = useSelector(state => state.locationReducer)
+  const { Locations } = useSelector((state) => state.locationReducer);
 
-  const [active, setActive] = useState('City')
-  const [options, setOptions] = useState([])
-  const [activeData, setActiveData] = useState(null)
+  const [active, setActive] = useState("City");
+  const [activeData, setActiveData] = useState(null);
 
   const handleAddVechile = (option, showOnlyName, single = false) => {
     if (!single) {
-      console.log('showOnlyName', showOnlyName)
+      console.log("showOnlyName", showOnlyName);
       dispatch(
         setFilter({
           name: showOnlyName,
-          value: [...filterState[showOnlyName], option]
+          value: [...filterState[showOnlyName], option],
         })
-      )
+      );
     } else {
       dispatch(
         setFilter({
           name: showOnlyName,
-          value: [option]
+          value: [option],
         })
-      )
+      );
     }
-  }
+  };
   const handleRemoveVechile = (option, showOnlyName) => {
     dispatch(
       setFilter({
         name: showOnlyName,
-        value: filterState[showOnlyName].filter(el => el !== option)
+        value: filterState[showOnlyName].filter((el) => el !== option),
       })
-    )
-  }
+    );
+  };
 
-  const handleAddParentData = option => {
-    console.log(option)
+  const handleAddParentData = (option) => {
+    console.log(option);
     dispatch(
       setFilterControl({
-        [option?.filterName]: true
+        [option?.filterName]: true,
       })
-    )
-    stateDashboardType === 'truck'
+    );
+    stateDashboardType === "truck"
       ? setSelectedMeasure([...stateSelectedMeasure, option?.value])
       : setStateSelectedContainerMeasures([
           ...stateSelectedContainerMeasures,
-          option?.value
-        ])
-  }
+          option?.value,
+        ]);
+  };
 
-  const handleRemoveParentData = option => {
-    console.log('optionss=>', option)
+  const handleRemoveParentData = (option) => {
+    console.log("optionss=>", option);
     dispatch(
       setFilterControl({
-        [option?.filterName]: false
+        [option?.filterName]: false,
       })
-    )
-    stateDashboardType === 'truck'
+    );
+    stateDashboardType === "truck"
       ? setSelectedMeasure(
-          stateSelectedMeasure?.filter(value => value !== option?.value)
+          stateSelectedMeasure?.filter((value) => value !== option?.value)
         )
       : setStateSelectedContainerMeasures(
           stateSelectedContainerMeasures?.filter(
-            value => value !== option?.value
+            (value) => value !== option?.value
           )
-        )
-  }
+        );
+  };
 
   const newOptions = measureOptions
-    ?.filter(d => d.name !== 'Serial')
-    .map(el => {
-      if (el?.name?.toLowerCase().includes('capacity')) {
+    ?.filter((d) => d.name !== "Serial")
+    .map((el) => {
+      if (el?.name?.toLowerCase().includes("capacity")) {
         return {
           ...el,
           options: capacityOptions,
-          showOnlyName: 'selectedCapacityOptions'
-        }
+          showOnlyName: "selectedCapacityOptions",
+        };
       }
-      if (el?.name?.toLowerCase().includes('position')) {
+      if (el?.name?.toLowerCase().includes("position")) {
         return {
           ...el,
           options: binPositionOptions,
-          showOnlyName: 'selectBinPositionOptions'
-        }
+          showOnlyName: "selectBinPositionOptions",
+        };
       }
-      if (el?.name?.toLowerCase().includes('size')) {
+      if (el?.name?.toLowerCase().includes("size")) {
         return {
           ...el,
           options: binSizeOptions,
-          showOnlyName: 'selectBinSizeOptions'
-        }
+          showOnlyName: "selectBinSizeOptions",
+        };
       }
-      if (el?.name?.toLowerCase().includes('color')) {
+      if (el?.name?.toLowerCase().includes("color")) {
         return {
           ...el,
           options: binColorOptions,
-          showOnlyName: 'selectBinColorOptions'
-        }
+          showOnlyName: "selectBinColorOptions",
+        };
       }
-      if (el?.name?.toLowerCase().includes('status')) {
+      if (el?.name?.toLowerCase().includes("status")) {
         return {
           ...el,
           options: liftStatusOptions,
-          showOnlyName: 'selectLiftStatusOptions'
-        }
+          showOnlyName: "selectLiftStatusOptions",
+        };
       }
-      if (el?.name?.toLowerCase().includes('type')) {
+      if (el?.name?.toLowerCase().includes("type")) {
         return {
           ...el,
           options: liftTypeOptions,
-          showOnlyName: 'selectLiftTypeOptions',
-          singleSelect: true
-        }
+          showOnlyName: "selectLiftTypeOptions",
+          singleSelect: true,
+        };
       }
-      if (el?.name?.toLowerCase().includes('serial')) {
+      if (el?.name?.toLowerCase().includes("serial")) {
         return {
           ...el,
           options: serialsList,
 
-          showOnlyName: 'selectSerial'
-        }
+          showOnlyName: "selectSerial",
+        };
       }
-      return el
-    })
+      return el;
+    });
 
-  const newOptions1 = containerMeasureOptions?.map(el => {
-    if (el?.name?.toLowerCase().includes('fullness')) {
+  const newOptions1 = containerMeasureOptions?.map((el) => {
+    if (el?.name?.toLowerCase().includes("fullness")) {
       return {
         ...el,
         options: containerFullnessOptions,
-        showOnlyName: 'selectedContainerFullnessOptions'
-      }
+        showOnlyName: "selectedContainerFullnessOptions",
+      };
     }
 
-    if (el?.name?.toLowerCase().includes('type')) {
+    if (el?.name?.toLowerCase().includes("type")) {
       return {
         ...el,
         options: containerTypeOptions,
-        showOnlyName: 'selectContainerTypeOptions'
-      }
+        showOnlyName: "selectContainerTypeOptions",
+      };
     }
-    if (el?.name?.toLowerCase().includes('status')) {
+    if (el?.name?.toLowerCase().includes("status")) {
       return {
         ...el,
         options: liftStatusOptions,
-        showOnlyName: 'selectLiftStatusOptions'
-      }
+        showOnlyName: "selectLiftStatusOptions",
+      };
     }
-    if (el?.name?.toLowerCase().includes('type')) {
+    if (el?.name?.toLowerCase().includes("type")) {
       return {
         ...el,
         options: liftTypeOptions,
-        showOnlyName: 'selectLiftTypeOptions',
-        singleSelect: true
-      }
+        showOnlyName: "selectLiftTypeOptions",
+        singleSelect: true,
+      };
     }
-    return el
-  })
+    return el;
+  });
   const newOptions2 = input3MeasureOptions
     ?.filter(
-      d =>
-        !d.name?.toLowerCase().includes('position') ||
-        !d.name?.toLowerCase().includes('capacity')
+      (d) =>
+        !d.name?.toLowerCase().includes("position") ||
+        !d.name?.toLowerCase().includes("capacity")
     )
-    .map(el => {
-      if (el?.name?.toLowerCase().includes('color')) {
+    .map((el) => {
+      if (el?.name?.toLowerCase().includes("status")) {
         return {
           ...el,
-          options: binColorOptions,
+          options: containerCollectedOptions,
 
-          showOnlyName: 'selectBinColorOptions'
-        }
+          showOnlyName: "selectLiftStatusOptions",
+        };
       }
-
-      if (el?.name?.toLowerCase().includes('status')) {
-        return {
-          ...el,
-          options: liftStatusOptions,
-          showOnlyName: 'selectLiftStatusOptions'
-        }
-      }
-      if (el?.name?.toLowerCase().includes('type')) {
+      if (el?.name?.toLowerCase().includes("type")) {
         return {
           ...el,
           options: liftTypeOptions,
-          showOnlyName: 'selectLiftTypeOptions',
-          singleSelect: true
-        }
+          showOnlyName: "selectLiftTypeOptions",
+          singleSelect: true,
+        };
       }
-      if (el?.name?.toLowerCase().includes('serial')) {
+      if (el?.name?.toLowerCase().includes("Dumpster")) {
         return {
           ...el,
           options: serialsList,
 
-          showOnlyName: 'selectSerial'
-        }
+          showOnlyName: "selectSerial",
+        };
       }
-      return el
-    })
-  const newOptions3 = truckWeightMeasureOptions?.map(el => {
-    if (el?.value === 'vehicleType') {
+      return el;
+    });
+  const newOptions4 = craneMeasure.map((el) => {
+    if (el?.name?.toLowerCase().includes("status")) {
+      return {
+        ...el,
+        options: containerCollectedOptions,
+
+        showOnlyName: "selectLiftStatusOptions",
+      };
+    }
+    if (el?.name?.toLowerCase().includes("type")) {
+      return {
+        ...el,
+        options: liftTypeOptions,
+        showOnlyName: "selectLiftTypeOptions",
+        singleSelect: true,
+      };
+    }
+    if (el?.name?.toLowerCase().includes("Dumpster")) {
+      return {
+        ...el,
+        options: serialsList,
+
+        showOnlyName: "selectSerial",
+      };
+    }
+    return el;
+  });
+  const newOptions3 = truckWeightMeasureOptions?.map((el) => {
+    if (el?.value === "vehicleType") {
       return {
         ...el,
         options: vehicleTypeOptions,
-        showOnlyName: 'selectedVehicleType',
-        singleSelect: false
-      }
+        showOnlyName: "selectedVehicleType",
+        singleSelect: false,
+      };
     }
-    if (el?.value === 'weightType') {
+    if (el?.value === "weightType") {
       return {
         ...el,
         options: vehicleTypeWeightOptions,
-        showOnlyName: 'selectedVehicleWeight',
-        singleSelect: true
-      }
+        showOnlyName: "selectedVehicleWeight",
+        singleSelect: true,
+      };
     }
-    if (el?.value === 'Entrance Point') {
+    if (el?.value === "Entrance Point") {
       return {
         ...el,
         options: Locations,
-        showOnlyName: 'selectedEntrancePoint'
-      }
+        showOnlyName: "selectedEntrancePoint",
+      };
     }
-    if (el?.value === 'Exit Point') {
+    if (el?.value === "Exit Point") {
       return {
         ...el,
         options: Locations,
-        showOnlyName: 'selectedExitPoint'
-      }
+        showOnlyName: "selectedExitPoint",
+      };
     }
-  })
-
-  useEffect(() => {
-    setOptions([
-      {
-        name: 'Size',
-        options: Cities,
-        selected: selectedCity,
-        setSelected: setSelectedCity
-      },
-      {
-        name: 'Color',
-        options: Zones,
-        selected: selectedZone,
-        setSelected: setSelectedZone
-      },
-      {
-        name: 'Fullness',
-        options: Region,
-        selected: stateSelectedRegion,
-        setSelected: setSelectedRegion
-      },
-      {
-        name: 'Left Status',
-        options: Sites,
-        selected: stateSelectedSite,
-        setSelected: setSelectedSite
-      },
-      {
-        name: 'Left Type',
-        options: Sites,
-        selected: stateSelectedSite,
-        setSelected: setSelectedSite
-      }
-    ])
-  }, [])
+  });
 
   useEffect(() => {
     setActive(
-      stateDashboardType === 'input3'
+      stateDashboardType === "input3"
         ? newOptions2[0]?.name
-        : stateDashboardType === 'weightDisposal'
+        : stateDashboardType === "weightDisposal"
         ? newOptions3[0]?.name
-        : stateDashboardType === 'truck'
+        : stateDashboardType === "truck"
         ? newOptions[0]?.name
+        : stateDashboardType === "crane"
+        ? newOptions4[0]?.name
         : newOptions1[0]?.name
-    )
-  }, [stateDashboardType])
+    );
+  }, [stateDashboardType]);
   useEffect(() => {
     let opt =
-      stateDashboardType === 'input3'
+      stateDashboardType === "input3"
         ? newOptions2
-        : stateDashboardType === 'weightDisposal'
+        : stateDashboardType === "weightDisposal"
         ? newOptions3
-        : stateDashboardType === 'truck'
+        : stateDashboardType === "truck"
         ? newOptions
-        : newOptions1
+        : stateDashboardType === "crane"
+        ? newOptions4
+        : newOptions1;
     const defaultValue =
-      stateDashboardType === 'input3'
+      stateDashboardType === "input3"
         ? newOptions2[0]
-        : stateDashboardType === 'weightDisposal'
+        : stateDashboardType === "weightDisposal"
         ? newOptions3[0]
-        : stateDashboardType === 'truck'
+        : stateDashboardType === "truck"
         ? newOptions[0]
-        : newOptions1[0]
-    setActiveData(opt.find(el => el?.name === active) ?? defaultValue)
-  }, [stateDashboardType, active])
+        : stateDashboardType === "crane"
+        ? newOptions4[0]
+        : newOptions1[0];
+    setActiveData(opt.find((el) => el?.name === active) ?? defaultValue);
+  }, [stateDashboardType, active]);
 
-  console.log('activeData', activeData, stateDashboardType)
+  console.log("activeData", activeData, stateDashboardType);
 
   return (
     <Box>
-      <Box margin={'12px 0'}>
-        <Typography1>Select Bin Detail</Typography1>
+      <Box margin={"12px 0"}>
+        <Typography1>
+          {stateDashboardType === "crane"
+            ? translate("Dumpster Info")
+            : stateDashboardType === "weightDisposal"
+            ? translate("Weight Info")
+            : translate("Select Bin Detail")}
+        </Typography1>
       </Box>
       <Box
-        display='flex'
-        alignItems='center'
-        gap={'5px'}
-        maxWidth={'100%'}
-        overflow='auto'
-        paddingBottom={'21px'}
-        margin={'12px 0'}
+        display="flex"
+        alignItems="center"
+        gap={"5px"}
+        maxWidth={"100%"}
+        overflow="auto"
+        paddingBottom={"21px"}
+        margin={"12px 0"}
       >
-        {stateDashboardType === 'weightDisposal'
-          ? newOptions3.map(d => (
+        {stateDashboardType === "weightDisposal"
+          ? newOptions3.map((d) => (
               <StyledChip
                 label={translate(d?.name)}
                 active={active === d?.name}
                 onClick={() => {
-                  setActive(d?.name)
+                  setActive(d?.name);
                 }}
               />
             ))
-          : stateDashboardType === 'input3'
-          ? newOptions2.map(d => (
+          : stateDashboardType === "input3"
+          ? newOptions2.map((d) => (
               <StyledChip
                 label={translate(d?.name)}
-
                 active={active === d?.name}
                 onClick={() => {
-                  setActive(d?.name)
+                  setActive(d?.name);
                 }}
               />
             ))
-          : stateDashboardType === 'truck'
-          ? newOptions.map(d => (
+          : stateDashboardType === "truck"
+          ? newOptions.map((d) => (
               <StyledChip
                 label={translate(d?.name)}
-
                 active={active === d?.name}
                 onClick={() => {
-                  setActive(d?.name)
+                  setActive(d?.name);
                 }}
               />
             ))
-          : newOptions1.map(d => (
+          : stateDashboardType === "crane"
+          ? newOptions4.map((d) => (
               <StyledChip
                 label={translate(d?.name)}
-
                 active={active === d?.name}
                 onClick={() => {
-                  setActive(d?.name)
+                  setActive(d?.name);
+                }}
+              />
+            ))
+          : newOptions1.map((d) => (
+              <StyledChip
+                label={translate(d?.name)}
+                active={active === d?.name}
+                onClick={() => {
+                  setActive(d?.name);
                 }}
               />
             ))}
       </Box>
       <Box>
         <Box
-          display={'flex'}
-          flexWrap={'wrap'}
-          alignItems={'center'}
-          gap={'8px'}
-          maxHeight={'189px'}
-          overflow={'auto'}
-          maxWidth={'820px'}
+          display={"flex"}
+          flexWrap={"wrap"}
+          alignItems={"center"}
+          gap={"8px"}
+          maxHeight={"189px"}
+          overflow={"auto"}
+          maxWidth={"820px"}
         >
           {activeData &&
             activeData.options &&
             activeData?.options
-              .filter(el =>
+              .filter((el) =>
                 el?.name?.toLowerCase().includes(search.toLowerCase())
               )
-              .map(item => {
+              .map((item) => {
                 let selected = item?.value
                   ? filterState[activeData?.showOnlyName]?.includes(item?.value)
-                  : filterState[activeData?.showOnlyName]?.includes(item?.name)
-                let setSelected = activeData.setSelected
-                console.log('items', item, selected, activeData)
+                  : filterState[activeData?.showOnlyName]?.includes(item?.name);
+                let setSelected = activeData.setSelected;
+                console.log("items", item, selected, activeData);
                 return (
-                  <Box key={item?.id} sx={{ cursor: 'pointer' }}>
+                  <Box key={item?.id} sx={{ cursor: "pointer" }}>
                     <Box
-                      display='flex'
-                      justifyContent={'center'}
-                      alignItems='center'
-                      width='98px'
-                      borderRadius={'12px'}
-                      height='98px'
-                      bgcolor='#F8F8F8'
-                      position='relative'
-                      margin={'0 auto'}
+                      display="flex"
+                      justifyContent={"center"}
+                      alignItems="center"
+                      width="98px"
+                      borderRadius={"12px"}
+                      height="98px"
+                      bgcolor="#F8F8F8"
+                      position="relative"
+                      margin={"0 auto"}
                       sx={{
-                        border: selected ? '1px solid ' : 'none',
-                        borderColor: selected ? 'success.main' : 'none'
+                        border: selected ? "1px solid " : "none",
+                        borderColor: selected ? "success.main" : "none",
                       }}
                       onClick={() => {
-                        console.log('selected', selected, item)
+                        console.log("selected", selected, item);
                         if (selected) {
                           handleRemoveVechile(
-                            item?.name,
+                            item?.value,
                             activeData?.showOnlyName,
                             activeData?.singleSelect ?? false
-                          )
+                          );
                         } else {
                           handleAddVechile(
-                            item.name,
+                            item.value,
                             activeData?.showOnlyName,
                             activeData?.singleSelect ?? false
-                          )
+                          );
                         }
+                        handleFilter(false);
                       }}
-                      p={'0 10px'}
+                      p={"0 10px"}
                     >
                       <Typography3
-                        color={selected ? 'success.main' : 'black'}
-                        variant='body1'
-                        style={{ wordBreak: 'break-word' }}
+                        color={selected ? "success.main" : "black"}
+                        variant="body1"
+                        style={{ wordBreak: "break-word" }}
                       >
                         {item?.value
                           ? translate(item?.value).toUpperCase()
@@ -530,26 +496,26 @@ function Detail ({
                       {selected && (
                         <CheckCircle
                           sx={{
-                            color: 'success.main',
-                            position: 'absolute',
-                            bottom: '6px',
-                            right: '4px'
+                            color: "success.main",
+                            position: "absolute",
+                            bottom: "6px",
+                            right: "4px",
                           }}
                         />
                       )}
                       {selected && (
                         <IconButton
                           sx={{
-                            position: 'absolute',
-                            top: '2px',
-                            right: '2px',
-                            bgcolor: '#E6E6E6'
+                            position: "absolute",
+                            top: "2px",
+                            right: "2px",
+                            bgcolor: "#E6E6E6",
                           }}
                         >
                           <Close
                             sx={{
-                              color: 'text.primary',
-                              fontSize: '12px'
+                              color: "text.primary",
+                              fontSize: "12px",
                             }}
                           />
                         </IconButton>
@@ -557,30 +523,30 @@ function Detail ({
                     </Box>
                     <Tooltip title={translate(item?.name ?? item?.value)}>
                       <Typography
-                        color={selected ? 'success.main' : 'black'}
+                        color={selected ? "success.main" : "black"}
                         sx={{
-                          fontSize: '12px',
-                          maxWidth: '97px',
-                          margin: '0 auto'
+                          fontSize: "12px",
+                          maxWidth: "97px",
+                          margin: "0 auto",
                         }}
                       >
-                        {translate(item?.value ?? item?.name).slice(0, 12)}{' '}
+                        {translate(item?.value ?? item?.name).slice(0, 12)}{" "}
                         {item?.value
                           ? item?.value.length >= 12
-                            ? '...'
-                            : ''
+                            ? "..."
+                            : ""
                           : item?.name.length >= 12
-                          ? '...'
-                          : ''}
+                          ? "..."
+                          : ""}
                       </Typography>
                     </Tooltip>
                   </Box>
-                )
+                );
               })}
         </Box>
       </Box>
     </Box>
-  )
+  );
 }
 
-export default Detail
+export default Detail;

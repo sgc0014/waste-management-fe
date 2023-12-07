@@ -63,7 +63,8 @@ function Destinations({
   setSelectedSite,
   stateSelectedRegion,
   setSelectedRegion,
-  stateDashboardType
+  stateDashboardType,
+  handleFilter
 }) {
   const sliderRef = useRef();
 
@@ -136,7 +137,7 @@ function Destinations({
   return (
     <Box>
       <Box margin={'12px 0'}>
-        <Typography1>Select Area</Typography1>
+        <Typography1>{translate('Select Area')}</Typography1>
       </Box>
       <Box
         display={'flex'}
@@ -246,6 +247,7 @@ function Destinations({
                         } else {
                           setSelected([...selected, item?.name]);
                         }
+                        // handleFilter(false)
                       }}
                     >
                       <Typography3

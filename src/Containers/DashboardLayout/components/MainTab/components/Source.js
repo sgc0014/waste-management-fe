@@ -27,40 +27,33 @@ const SourceOrigin = ({
 }) => {
   const origin = [
     {
-      title: 'Regular Home Bins',
-      name: 'Regular Home Bins',
+      title: ('Residential Containers'),
+      name: 'Residential Containers',
       img: regular,
       type: 'truck'
     },
     {
-      title: 'Sensor Based Containers',
-      name: 'Sensor Based Containers',
+      title: 'Smart Dumpsters',
+      name: 'Smart Dumpsters',
       img: container,
       type: 'container'
     },
     {
-      title: 'Large Containers',
-      name: 'Large Containers',
+      title: 'Commercial Dumpster',
+      name: 'Commercial Dumpster',
       img: largeContainer,
       type: 'input3'
     },
     {
       title: (
-        <>
-          Truck <br /> Weight
-        </>
+        "Weight-Monitor Trucks"
       ),
-      name: 'Truck Weight',
+      name: 'Weight-Monitor Trucks',
       img: weight,
       type: 'weightDisposal'
     },
     {
-      title: (
-        <>
-          Crane
-          <br /> Truck
-        </>
-      ),
+      title: 'Crane Truck',
       name: 'Crane Truck',
 
       img: crane,
@@ -74,7 +67,7 @@ const SourceOrigin = ({
   return (
     <Box minWidth={'775px'}>
       <Box display={'flex'} alignItems={'center'} gap={'10px'} mb={'15px'}>
-        <Typography1>Select Trash Origin(5)</Typography1>
+        <Typography1>{translate('Select Trash Origin')}(5)</Typography1>
         <TextField
           sx={{ maxWidth: '160px' }}
           value={search}
@@ -95,7 +88,7 @@ const SourceOrigin = ({
       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
         {origin.map((data) => (
           <ParentCard
-            title={data?.title}
+            title={translate(data?.title)}
             img={data?.img}
             data={data}
             onSetDashboard={onSetDashboard}
@@ -105,7 +98,7 @@ const SourceOrigin = ({
       </Box>
       <Box mt={'8px'}>
         <Typography fontSize={'13px'} color="grey1.main">
-          Selected: {origin.find((el) => el?.type === stateDashboardType)?.name}
+          {translate('Selected')}: {`${translate(origin.find((el) => el?.type === stateDashboardType)?.name)}`}
         </Typography>
       </Box>
     </Box>
