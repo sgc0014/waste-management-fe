@@ -172,6 +172,20 @@ const initialState = {
       value: 'Exit Point'
     }
   ],
+  craneMeasure: [
+    {
+      name: 'Collection Status',
+      value: 'Lift_Status'
+    },
+    {
+      name: 'Lift Type',
+      value: 'Lift_Type'
+    },
+    {
+      name: 'Dumpster ID',
+      value: 'lift_serial'
+    }
+  ],
   vehicleTypeWeightOptions: [
     {
       name: 'Net',

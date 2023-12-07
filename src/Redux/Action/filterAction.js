@@ -1328,11 +1328,13 @@ const santizeMapData = (arrayToSanitize) => {
       };
     });
 };
-export const filterStart = () => async (dispatch, getState) => {
+export const filterStart = (loading=true) => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
   const authState = getState().authReducer;
+if(loading){
 
   dispatch(filterBegin());
+}
 
   try {
     const queryParams = filterQueryParams(authState, filterState);

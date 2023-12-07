@@ -70,6 +70,7 @@ function Vehicles({
   selectedVechile,
   setSelectedVechile,
   stateDashboardType,
+  handleFilter
 }) {
   const sliderRef = useRef();
 
@@ -258,6 +259,7 @@ function Vehicles({
                       } else {
                         setSelected([...activeData.selected, label]);
                       }
+                      // handleFilter(false)
                     }}
                   />
                 );

@@ -173,6 +173,7 @@ function Filter({
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         handleReset={handleReset}
+        handleFilter={handleFilter}
         selectedCity={stateSelectedCity}
         setSelectedCity={setSelectedCity}
         selectedZone={stateSelectedZone}

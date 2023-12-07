@@ -63,7 +63,8 @@ function Destinations({
   setSelectedSite,
   stateSelectedRegion,
   setSelectedRegion,
-  stateDashboardType
+  stateDashboardType,
+  handleFilter
 }) {
   const sliderRef = useRef();
 
@@ -246,6 +247,7 @@ function Destinations({
                         } else {
                           setSelected([...selected, item?.name]);
                         }
+                        // handleFilter(false)
                       }}
                     >
                       <Typography3

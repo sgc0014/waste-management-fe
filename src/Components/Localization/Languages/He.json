@@ -417,7 +417,7 @@
   "City_selected": "ערים שנבחרו",
   "Classes": "קטגוריות",
   "Measures": "מדדים",
-  "Power Analytics": "אנליטיקה",
+  "Power Analytics": "סטטיסטיקות",
   "Average": "ממוצע",
   "Choose_dates_to_compare_with": "בחר תאריכים להשוואה",
   "Total_Bins": "כלל הפחים",
@@ -1590,7 +1590,7 @@
   "Select Area": "אזור פעילות",
   "Select Vehicles": "בחר רכבים",
   "License plate": "מספר רישו",
-  "Truck type": "סוג משאית",
+  "Truck Type": "סוג משאית",
   "Select Bin Detail": "פרטי כלי אצירה",
   "Type": "סוג כלי אצירה",
   "Measure By": " מדד שקילה",
@@ -1602,5 +1602,8 @@
   "Dumpster ID":"מספר מזהה",
   "Weight-Monitor Trucks":"משאית מבוססת שקילה",
   "Licence Plate":"מספר רישוי",
-  "Smart Dumpsters":"כלי אצירה עם חיישנים"
+  "Smart Dumpsters":"כלי אצירה עם חיישנים",
+  "Weight Info":"נתוני משקל",
+  "Crane Trucks":"משאיות מנוף",
+  "Dumpster Info":"פרטי כלי אצירה"
 }

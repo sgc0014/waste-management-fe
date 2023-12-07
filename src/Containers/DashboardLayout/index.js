@@ -178,7 +178,7 @@ const LayoutContainer = ({ children }) => {
   );
   const { allVehicleType } = useSelector((state) => state.fleetTypeReducer);
 
-  const handleFilter = () => {
+  const handleFilter = (loading=true) => {
     dispatch(
       setAllFilter({
         selectedDate: stateSelectedDate,
@@ -203,11 +203,14 @@ const LayoutContainer = ({ children }) => {
     );
 
     if (router.pathname === '/dashboard') {
-      dispatch(filterStart());
+      dispatch(filterStart(loading));
     } else if (router.pathname === '/reports') {
-      dispatch(filterReport());
+      dispatch(filterReport(loading));
     }
-    handleClickAway();
+    if(loading){
+
+      handleClickAway();
+    }
   };
 
   useEffect(() => {
