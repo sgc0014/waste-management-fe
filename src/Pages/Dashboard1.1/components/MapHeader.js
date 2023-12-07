@@ -22,7 +22,7 @@ import "./custom.css";
 
 // import Test from '../../../assets/images/Marker.png';
 import PopoverSearch from "@/Components/PopoverSearch";
-import { resetFilterAndFilter } from "@/Redux/Action/filterAction";
+import { resetFilterAndFilter, setAllFilter } from "@/Redux/Action/filterAction";
 import {
   Check,
   FilterAlt,
@@ -287,7 +287,14 @@ export default function MapHeader() {
             ? inputVechiles
             : vechiles
         }
-        onClick={(v) => {}}
+        onClick={(v) => {
+          // if(dashboardType === 'container'){
+          //   dispatch(setAllFilter({
+          //     selectedContainers:se[...selectedContainers,v]
+          //   }))
+          // }
+         
+        }}
         selected={
           dashboardType === "container" ? selectedContainers : selectedVechile
         }
@@ -514,13 +521,14 @@ export const PopSearch = ({ value, selected }) => {
     </Box>
   );
 };
+
 export const WhatPopover = ({
   title,
   value,
   multiple = false,
   multipleArr,
   subtitle,
-  showSubtitle = false,
+  showSubtitle = false
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
 
@@ -533,20 +541,14 @@ export const WhatPopover = ({
   };
 
   const open = Boolean(anchorEl);
-  const id = open ? "simple-popover" : undefined;
-
-  const [tabvalue, setTabValue] = useState(0);
-
-  const handleChange = (event, newValue) => {
-    setTabValue(newValue);
-  };
+  const id = open ? 'simple-popover' : undefined;
 
   return (
-    <Box display="flex" maxWidth={"290px"} minWidth={"233px"} alignItems={"center"} gap={"2px"} flexDirection={"row"}>
+    <Box display="flex" alignItems={'center'} gap={'2px'} flexDirection={'row'}>
       <StyledChip
         onClick={handleClick}
         label={
-          <Box display={"inline-flex"} gap={"5px"} pt={"4px"}>
+          <Box display={'inline-flex'} gap={'5px'} pt={'4px'}>
             <StyledTypo variant="body2" color="text.secondary">
               {translate(`${title}`)}
             </StyledTypo>
@@ -562,19 +564,19 @@ export const WhatPopover = ({
             {open ? (
               <KeyboardArrowUp
                 sx={{
-                  paddingBottom: "3px",
-                  marginLeft: "3px",
+                  paddingBottom: '3px',
+                  marginLeft: '3px',
                   fill: (theme) => theme.palette.grey.dark,
-                  color: (theme) => theme.palette.grey.dark,
+                  color: (theme) => theme.palette.grey.dark
                 }}
               />
             ) : (
               <KeyboardArrowDown
                 sx={{
-                  paddingBottom: "3px",
-                  marginLeft: "3px",
+                  paddingBottom: '3px',
+                  marginLeft: '3px',
                   fill: (theme) => theme.palette.grey.dark,
-                  color: (theme) => theme.palette.grey.dark,
+                  color: (theme) => theme.palette.grey.dark
                 }}
               />
             )}
@@ -588,42 +590,62 @@ export const WhatPopover = ({
         onClose={handleClose}
         anchorOrigin={{
           vertical: 40,
-          horizontal: "left",
+          horizontal: 'left'
         }}
         disableScrollLock={true}
       >
-        <Box p={"90px"} >
-          {console.log("multipleArr", multipleArr)}
-          <StyledTabs value={tabvalue} onChange={handleChange}>
-            {multipleArr.map((d) => (
-              <StyledTab label={translate(d?.title)} />
-            ))}
-            <StyledTab label={123} />
-          </StyledTabs>
-
-          <Box key={multipleArr[tabvalue]?.value} p={"5px 0"}>
-            <Typography level="h2" fontSize="md">
-              {multipleArr[tabvalue]?.title}
-            </Typography>
-          </Box>
-          <Divider />
-          <List
-            style={{
-              padding: "8px 5px 5px 21px",
-              maxHeight: "200px",
-              overflow: "a",
-              listStyle: "disc",
-            }}
-          >
-            {multipleArr[tabvalue]?.value &&
-              multipleArr[tabvalue]?.value.map((d) => (
-                <li>
-                  <ListItemText style={{ padding: "2px 0" }}>{d}</ListItemText>
-                </li>
-              ))}
-          </List>
+        <Box p={'10px'} minWidth={'233px'}>
+          {!multiple ? (
+            <>
+              <Box p={'5px 0'}>
+                <Typography level="h2" fontSize="md">
+                  {showSubtitle ? subtitle : title}
+                </Typography>
+              </Box>
+              <Divider />
+              <List
+                style={{ padding: '5px', maxHeight: '200px', overflow: 'a' }}
+              >
+                {value &&
+                  value.map((d) => (
+                    <ListItemText style={{ padding: '2px 0' }}>
+                      {d}
+                    </ListItemText>
+                  ))}
+              </List>
+            </>
+          ) : (
+            multipleArr.map((data) => (
+              <>
+                <Box key={data?.value} p={'5px 0'}>
+                  <Typography level="h2" fontSize="md">
+                    {data?.title}
+                  </Typography>
+                </Box>
+                <Divider />
+                <List
+                  style={{
+                    padding: '8px 5px 5px 21px',
+                    maxHeight: '200px',
+                    overflow: 'a',
+                    listStyle: 'disc'
+                  }}
+                >
+                  {data?.value &&
+                    data?.value.map((d) => (
+                      <li>
+                        <ListItemText style={{ padding: '2px 0' }}>
+                          {d}
+                        </ListItemText>
+                      </li>
+                    ))}
+                </List>
+              </>
+            ))
+          )}
         </Box>
       </Popover>
     </Box>
   );
 };
+
