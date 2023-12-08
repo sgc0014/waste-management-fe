@@ -306,7 +306,7 @@ export default function CardOverview({
       sx={{ maxWidth: 345, position: 'relative', minHeight: '413px' }}
       key={`${total} ${showSidebar} ${
         group_by?.name
-      } ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${
+      } ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode}   ${dashboardType} ${
         !!data.length ? data[0]?.label : 'null'
       }`}
     >
