@@ -105,7 +105,10 @@ function AddLocation(props) {
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
-
+    setZones([])
+    setCities([])
+    setSite([])
+    setSite([])
     const customerIds = selectedCustomerList.map(
       (selectedCustomerDetails) => selectedCustomerDetails.id
     );
@@ -274,10 +277,11 @@ function AddLocation(props) {
         geofenceRadius,
         locationType,
         customerIds,
-        site: site.map((el) => el?.id),
-        region: region.map((el) => el?.id),
-        zones: zones.map((el) => el?.id),
-        city: cities.map((el) => el?.id)
+        city: cities ? cities[0]?.id : null,
+        zones: zones ? zones[0]?.id : null,
+        region: region ? region[0]?.id : null,
+        site: site ? site[0]?.id : null,
+       
       });
       dispatch(saveLocation(locationDetailsJson));
     }
