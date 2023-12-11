@@ -371,8 +371,18 @@ function Header({
                         ...b,
                         show: true,
                       }));
+                      setContainersMarkerList(containersMarkerList);
+                      setContainersLiftsList(updatedList);
+
+
+                    }else{
+                      setContainersLiftsList(updatedList);
+                      setContainersMarkerList(updatedList);
+                      
+
                     }
-                                        setContainersLiftsList(updatedList);
+                                    
+
 
                   }}
                   selected={
@@ -396,6 +406,27 @@ function Header({
                   }
                   onClick={(v) => {}}
                   selected={null}
+                />
+                   <WhatPopover
+                  title={"Container Fill"}
+                  subtitle={
+                    !!containersLiftsList.length
+                      ? containersLiftsList.map((el) => el?.CONTAINER_ID).length
+                      : []
+                  }
+                  value={
+                  ['Empty','Partial','Full']
+                  }
+                  onClick={(v) => {
+
+                  
+
+                  }}
+              
+                  selected={
+                   []
+                  }
+                 
                 />
                 <Box
                   display={"inline-flex"}
@@ -648,6 +679,7 @@ function Header({
                       : []
                   }
                   onClick={(v) => {
+
                     let updatedList = newVechiles.map((vechile) => {
                       let display = true;
                       if (
@@ -720,31 +752,53 @@ function Header({
                       : []
                   }
                   onClick={(v) => {
-                    const updatedList = containersLiftsList.map((vechile) => {
-                      if (vechile?.name === v) {
-                        return { ...vechile, show: !vechile.show };
-                      }
-                      return vechile;
-                    });
-                    const updatedList1 = containersMarkerList.map((vechile) => {
+
+                    let updatedList = containersLiftsList.map((vechile) => {
+                      let display = true;
                       if (
-                        containersLiftsList.find(
-                          (el) => el?.CONTAINER_ID === vechile?.CONTAINER_ID
-                        ) &&
-                        vechile?.name === v
+                        containersLiftsList.filter((a) => a?.show).length ===
+                        containersLiftsList.length
                       ) {
-                        return { ...vechile, show: !vechile.show };
+                        //if selected is showed then hide others
+                        if (vechile?.CONTAINER_ID === v) {
+                          display = !vechile?.show;
+                          return { ...vechile, show: true };
+                        }
+                        return { ...vechile, show: !display };
+                      } else {
+                        if (vechile?.CONTAINER_ID === v) {
+                          display = !vechile?.show;
+                          return { ...vechile, show: display };
+                        }
+                        return vechile;
                       }
-                      return { ...vechile };
                     });
-                    setContainersList(updatedList1);
-                    setContainersMarkerList(updatedList1);
+                    //if deselect all select all
+
+                    if (
+                      updatedList.filter((a) => !a?.show).length ===
+                      updatedList.length
+                    ) {
+                      updatedList = updatedList.map((b) => ({
+                        ...b,
+                        show: true,
+                      }));
+                    }
+                    console.log("updatedList==>", updatedList, newVechiles);
+
                     setContainersLiftsList(updatedList);
+
                   }}
-                  selected={containersLiftsList
-                    .filter((v) => v?.show)
-                    .map((d) => d?.CONTAINER_ID)}
+              
+                  selected={
+                    containersLiftsList.filter((a) => a?.show).length ===
+                    containersLiftsList.length
+                      ? []
+                      : containersLiftsList.filter((v) => v?.show).map((d) => d?.CONTAINER_ID)
+                  }
+                 
                 />
+               
                 <FilterHeader headerDesign={true} />
                 <Box
                   display={"inline-flex"}
