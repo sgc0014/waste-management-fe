@@ -210,7 +210,7 @@ const LayoutContainer = ({ children }) => {
     if (router.pathname === '/dashboard') {
       dispatch(filterStart(loading));
     } else if (router.pathname === '/reports') {
-      dispatch(filterReport(loading));
+      dispatch(filterReport());
     }
     if(loading){
 
