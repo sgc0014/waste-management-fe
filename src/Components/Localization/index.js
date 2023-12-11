@@ -7,7 +7,7 @@ export const Localization = (props) => {
     <IntlProvider
       onError={(err) => {
         if (err.code === 'MISSING_TRANSLATION') {
-          console.warn('Missing translation', err.message);
+          // console.warn('Missing translation', err.message);
           return;
         }
         throw err;

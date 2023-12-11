@@ -182,12 +182,13 @@ function Destinations({
             overflow={'auto'}
             maxWidth={'820px'}
           >
+          
             {filterByList
               .filter(
                 (el) =>
                   el?.name?.toLowerCase().includes(search.toLowerCase()) &&
                   (active === 'Geographic Analysis'
-                    ? !el?.name.includes('Vehicle') ||
+                    ? !el?.name.includes('Vehicle') &&
                       !el?.name.includes('Driver') //remove vehile and driver from list if geographic selected
                     : active === 'Vehicle/Truck Analysis'
                     ? el?.name.includes('Vehicle')

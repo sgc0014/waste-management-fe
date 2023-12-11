@@ -1,14 +1,14 @@
-import Box from '@mui/material/Box';
-import { Avatar } from '@mui/material';
-import Card from '@mui/material/Card';
-import Typography from '@mui/material/Typography';
-import { styled } from '@mui/material/styles';
-import { isArray, isEmpty } from 'lodash';
-import * as React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import useWebSocket from 'react-use-websocket';
-import axios3 from '../../../../axiosConfig3';
-import ImageIcon from '@mui/icons-material/Image';
+import Box from "@mui/material/Box";
+import { Avatar } from "@mui/material";
+import Card from "@mui/material/Card";
+import Typography from "@mui/material/Typography";
+import { styled } from "@mui/material/styles";
+import { isArray, isEmpty } from "lodash";
+import * as React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import useWebSocket from "react-use-websocket";
+import axios3 from "../../../../axiosConfig3";
+import ImageIcon from "@mui/icons-material/Image";
 
 import {
   Circle,
@@ -19,32 +19,36 @@ import {
   MarkerClusterer,
   Polygon,
   Polyline,
-  useJsApiLoader
-} from '@react-google-maps/api';
+  useJsApiLoader,
+} from "@react-google-maps/api";
 
-import axios1 from '../../../../axiosConfig1';
-import '../custom.css';
+import axios1 from "../../../../axiosConfig1";
+import "../custom.css";
 
 // import Test from '../../../../assets/images/Marker.png';
-import { translate } from '@/helpers/common';
-import { CircularProgress } from '@mui/material';
-import { orderBy } from 'lodash';
-import moment from 'moment';
-import momentTz from 'moment-timezone';
-import { toast } from 'react-toastify';
+import { translate } from "@/helpers/common";
+import { CircularProgress } from "@mui/material";
+import { orderBy } from "lodash";
+import moment from "moment";
+import momentTz from "moment-timezone";
+import { toast } from "react-toastify";
 import {
   filterDestinationStart,
   filterStart,
-  setAllFilter
-} from '../../../../Redux/Action/mapAction';
+  setAllFilter,
+} from "../../../../Redux/Action/mapAction";
 import {
   executeWorkplanSuccess,
-  saveWorkplanSuccess
-} from '../../../../Redux/Action/workplanAction';
-import alarmSvg from '../../../../assets/images/alarm.svg';
-import deleteDriver from '../../../../assets/images/deleteDriver.svg';
-import thermostat from '../../../../assets/images/thermostat.svg';
-import Header from './Header';
+  saveWorkplanSuccess,
+} from "../../../../Redux/Action/workplanAction";
+import alarmSvg from "../../../../assets/images/alarm.svg";
+import deleteDriver from "../../../../assets/images/deleteDriver.svg";
+import thermostat from "../../../../assets/images/thermostat.svg";
+import Header from "./Header";
+import FilterMap from "./FilterMap";
+import ContainerMap from "./ContainerMap";
+import WorkplanMap from "./WorkplanMap";
+import TruckWeightMap from "./TruckWeightMap";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -52,13 +56,13 @@ const MenuProps = {
   PaperProps: {
     style: {
       maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250
-    }
-  }
+      width: 250,
+    },
+  },
 };
 const containerStyle = {
-  width: '100%',
-  height: '80vh'
+  width: "100%",
+  height: "80vh",
 };
 
 const StyledTypo = styled((props) => {
@@ -66,40 +70,40 @@ const StyledTypo = styled((props) => {
   return <Typography {...other} />;
 })(({ theme }) => ({
   fontWeight: 300,
-  fontSize: '12px',
-  lineHeight: '20px',
-  color: '#7E8299'
+  fontSize: "12px",
+  lineHeight: "20px",
+  color: "#7E8299",
 }));
 const StyledTypo1 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#CECCDB',
-  fontSize: '14px'
+  color: "#CECCDB",
+  fontSize: "14px",
 }));
 const StyledTypo3 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#707070',
-  fontSize: '11px'
+  color: "#707070",
+  fontSize: "11px",
 }));
 const StyledTypo2 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#363636',
-  fontSize: '12px',
-  fontWeight: 500
+  color: "#363636",
+  fontSize: "12px",
+  fontWeight: 500,
 }));
 const Content = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  fontSize: '12px',
-  lineHeight: '20px',
-  color: '#3F4254',
-  fontWeight: 300
+  fontSize: "12px",
+  lineHeight: "20px",
+  color: "#3F4254",
+  fontWeight: 300,
 }));
 
 const controller = new AbortController();
@@ -120,7 +124,7 @@ const CustomMarker = (props) => {
     mark,
     num,
     isLast,
-    visible = true
+    visible = true,
   } = props;
 
   const [loading, setLoading] = React.useState(false);
@@ -147,34 +151,34 @@ const CustomMarker = (props) => {
         plate_id: data?.PLATE_ID,
         datetime: data?.EVENT_START,
         position: data?.POSITION_OPEN
-          ? 'Open'
+          ? "Open"
           : data?.POSITION_CLOSE
-          ? 'Close'
-          : '',
+          ? "Close"
+          : "",
         size: data?.SIZE_240_360
-          ? '240/360'
+          ? "240/360"
           : data?.SIZE_770_1100
-          ? '770/1100'
-          : '',
+          ? "770/1100"
+          : "",
         color: data?.COLOR_BLUE
-          ? 'BLUE'
+          ? "BLUE"
           : data?.COLOR_GREEN
-          ? 'GREEN'
+          ? "GREEN"
           : data?.COLOR_ORANGE
-          ? 'ORANGE'
+          ? "ORANGE"
           : data?.COLOR_UNKNOWN
-          ? 'UNKNOWN'
-          : '',
+          ? "UNKNOWN"
+          : "",
         capacity: data?.CAPACITY_0
-          ? '0%'
+          ? "0%"
           : data?.CAPACITY_50
-          ? '50%'
+          ? "50%"
           : data?.CAPACITY_100
-          ? '100%'
-          : '',
+          ? "100%"
+          : "",
         binCount: data?.BIN_UNIQUE,
 
-        img_url: data?.PREVIEW_PIC_URL
+        img_url: data?.PREVIEW_PIC_URL,
       };
     }
     return null;
@@ -184,9 +188,9 @@ const CustomMarker = (props) => {
     try {
       const liftStatus = !!selectLiftStatusOptions.length
         ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
-        : 'BEGIN';
+        : "BEGIN";
       const { data } = await axios1.get(`/api/preview_bin/${id}`, {
-        params: { preview_bin_lift_status: liftStatus }
+        params: { preview_bin_lift_status: liftStatus },
       });
       setLoading(false);
       if (!isEmpty(data)) {
@@ -200,10 +204,10 @@ const CustomMarker = (props) => {
   };
   const color =
     mark?.FULL_ALARM === 1
-      ? '#EF0C1A'
+      ? "#EF0C1A"
       : mark?.ACTUAL_VOLUME <= mark?.EMPTY_ALARM_THRESHOLD
-      ? '#41C76D'
-      : '#FFC530';
+      ? "#41C76D"
+      : "#FFC530";
   const svg = `
       <svg width="50" height="50" viewBox="0 0 60 81" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M30.0336 80.2488C29.0354 80.2488 28.124 79.8148 27.473 79.0336C21.0496 71.0043 0 43.7918 0 29.9902C0 13.4544 13.4544 0 29.9902 0C46.5261 0 59.9804 13.4544 59.9804 29.9902C59.9804 43.8352 38.9743 71.0477 32.5075 79.0336C31.9433 79.8148 31.0318 80.2488 30.0336 80.2488ZM30.0336 6.72718C17.2303 6.72718 6.81398 17.1435 6.81398 29.9468C6.81398 42.7502 17.2303 53.1664 30.0336 53.1664C42.837 53.1664 53.2533 42.7502 53.2533 29.9468C53.2533 17.1435 42.837 6.72718 30.0336 6.72718Z" fill="url(#paint0_linear_1097_10904)"/>
@@ -240,9 +244,9 @@ const CustomMarker = (props) => {
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
         url:
-          'data:image/svg+xml;charset=utf-8,' +
+          "data:image/svg+xml;charset=utf-8," +
           encodeURIComponent(isLast ? flagSVG : svg),
-        fillColor: '#EB00FF'
+        fillColor: "#EB00FF",
       }}
       onClick={() => {
         setShowInfoWindow(null);
@@ -271,10 +275,10 @@ const CustomMarker = (props) => {
                 alt={finalData?.plate_id}
                 src={finalData?.img_url}
                 sx={{
-                  width: '100%',
+                  width: "100%",
                   height: 90,
-                  marginTop: '10px',
-                  marginBottom: '10px'
+                  marginTop: "10px",
+                  marginBottom: "10px",
                 }}
                 variant="rounded"
               >
@@ -295,7 +299,7 @@ const CustomMarker = (props) => {
                   </th>
                   <td>
                     <Content>
-                      {moment(finalData?.datetime).format('YYYY-MM-DD')}
+                      {moment(finalData?.datetime).format("YYYY-MM-DD")}
                     </Content>
                   </td>
                 </tr>
@@ -305,7 +309,7 @@ const CustomMarker = (props) => {
                   </th>
                   <td>
                     <Content>
-                      {moment(finalData?.datetime).format('hh:mm:ss')}
+                      {moment(finalData?.datetime).format("hh:mm:ss")}
                     </Content>
                   </td>
                 </tr>
@@ -330,7 +334,7 @@ const CustomMarker = (props) => {
                     <StyledTypo>Capacity</StyledTypo>
                   </th>
                   <td>
-                    <Content>{finalData?.capcity ?? '-'}</Content>
+                    <Content>{finalData?.capcity ?? "-"}</Content>
                   </td>
                 </tr>
                 <tr>
@@ -362,7 +366,7 @@ const ContainerMarker = (props) => {
     containerAllDetails,
     handleSaveExecuteNow,
     handleSaveExecuteNext,
-    visible = true
+    visible = true,
   } = props;
   const sensorError = (item) =>
     Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999 ? true : false;
@@ -371,14 +375,14 @@ const ContainerMarker = (props) => {
   // const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
   const color =
     data?.is_online === false || sensorError(data)
-      ? '#808080'
+      ? "#808080"
       : data?.FULL_ALARM === 1
-      ? '#EF0C1A'
+      ? "#EF0C1A"
       : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD
-      ? '#41C76D'
-      : '#FFC530';
+      ? "#41C76D"
+      : "#FFC530";
 
-  console.log('data', data);
+  console.log("data", data);
 
   const svg = `
   <svg width="30" height="40" viewBox="0 0 59 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -396,10 +400,10 @@ const ContainerMarker = (props) => {
   
 
   `;
-  console.log(' showDetail', selectedContainer);
+  console.log(" showDetail", selectedContainer);
 
   const handleClick = (e) => {
-    console.log(' click', e);
+    console.log(" click", e);
 
     handleClickContainer(data);
   };
@@ -410,8 +414,8 @@ const ContainerMarker = (props) => {
       position={{ lat, lng }}
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF'
+        url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
+        fillColor: "#EB00FF",
       }}
       onClick={handleClick}
       visible={visible}
@@ -426,176 +430,176 @@ const ContainerMarker = (props) => {
         >
           <Box>
             <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
-              <Typography fontSize={'medium'} fontWeight={'300'}>
-                {translate('Container')} :{' '}
+              <Typography fontSize={"medium"} fontWeight={"300"}>
+                {translate("Container")} :{" "}
                 <Typography
-                  component={'span'}
-                  fontSize={'medium'}
-                  fontWeight={'400'}
-                  style={{ cursor: 'pointer' }}
-                  color={'purple'}
+                  component={"span"}
+                  fontSize={"medium"}
+                  fontWeight={"400"}
+                  style={{ cursor: "pointer" }}
+                  color={"purple"}
                 >
                   {Number(containerAllDetails?.CONTAINER_NAME)}
                 </Typography>
               </Typography>
             </Box>
             <Box>
-              <StyledTypo2 fontSize={'small'} fontWeight={'400'}>
+              <StyledTypo2 fontSize={"small"} fontWeight={"400"}>
                 {containerAllDetails?.CONTAINER_ADDRESS}
               </StyledTypo2>
-              <Box textAlign={'left'}>
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Container Id')} :{' '}
+              <Box textAlign={"left"}>
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Container Id")} :{" "}
                   <StyledTypo2
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
                   >
-                    {Number(containerAllDetails?.CONTAINER_ID) ?? '-'}
+                    {Number(containerAllDetails?.CONTAINER_ID) ?? "-"}
                   </StyledTypo2>
                 </StyledTypo2>
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Type')} :{' '}
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Type")} :{" "}
                   <StyledTypo2
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
                   >
-                    {containerAllDetails?.CONTAINER_TYPE ?? '-'}
+                    {containerAllDetails?.CONTAINER_TYPE ?? "-"}
                   </StyledTypo2>
                 </StyledTypo2>
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Last updated')}:{' '}
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Last updated")}:{" "}
                   <StyledTypo2
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
                   >
                     {containerAllDetails?.UPDATED_AT
                       ? momentTz(containerAllDetails?.UPDATED_AT)
-                          .tz('Israel')
-                          .format('LT ddd, MMM DD') ?? '-'
-                      : '-'}
+                          .tz("Israel")
+                          .format("LT ddd, MMM DD") ?? "-"
+                      : "-"}
                   </StyledTypo2>
                 </StyledTypo2>
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Code Id')}:{' '}
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Code Id")}:{" "}
                   <StyledTypo2
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
                   >
-                    {data?.code_id ?? '-'}
+                    {data?.code_id ?? "-"}
                     {}
                   </StyledTypo2>
                 </StyledTypo2>
-                <Box pt={'10px'} pb={'10px'}>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Last Collected')}:{' '}
+                <Box pt={"10px"} pb={"10px"}>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Last Collected")}:{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
-                      {containerAllDetails?.LAST_PICKUP_DATE ?? '-'}
+                      {containerAllDetails?.LAST_PICKUP_DATE ?? "-"}
                     </StyledTypo2>
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Next Collection')} :{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Next Collection")} :{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
                       {data?.next_schedule_date
                         ? moment(data?.next_schedule_date).format(
-                            'YYYY-MM-DD LT'
+                            "YYYY-MM-DD LT"
                           )
-                        : '- '}
+                        : "- "}
                     </StyledTypo2>
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Volume')}{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Volume")}{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
                       {Math.round(containerAllDetails?.ACTUAL_VOLUME)}%
                     </StyledTypo2>
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Weight')} :{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Weight")} :{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
                       {Math.round(containerAllDetails?.ACTUAL_WEIGHT)}KG
                     </StyledTypo2>
                   </StyledTypo2>
                 </Box>
 
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Visit Frequency')} :{' '}
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Visit Frequency")} :{" "}
                   <StyledTypo2
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
                   >
-                    {translate('Once a week')}
+                    {translate("Once a week")}
                   </StyledTypo2>
                 </StyledTypo2>
               </Box>
               <Box
-                pt={'15px'}
-                display={'flex'}
-                alignItems={'center'}
-                gap={'14px'}
+                pt={"15px"}
+                display={"flex"}
+                alignItems={"center"}
+                gap={"14px"}
               >
                 <Box
-                  display={'flex'}
-                  alignItems={'center'}
+                  display={"flex"}
+                  alignItems={"center"}
                   sx={{
-                    width: '33%',
-                    height: '58px',
-                    borderRadius: '6.18px',
-                    background: '#41C76D'
+                    width: "33%",
+                    height: "58px",
+                    borderRadius: "6.18px",
+                    background: "#41C76D",
                   }}
-                  justifyContent={'center'}
+                  justifyContent={"center"}
                 >
-                  <img src={deleteDriver} alt={'del'} />
+                  <img src={deleteDriver} alt={"del"} />
                 </Box>
                 <Box
-                  display={'flex'}
-                  alignItems={'center'}
-                  flexDirection={'column'}
-                  pt={'14px'}
+                  display={"flex"}
+                  alignItems={"center"}
+                  flexDirection={"column"}
+                  pt={"14px"}
                   sx={{
-                    width: '33%',
-                    height: '58px',
-                    borderRadius: '6.18px',
-                    background: '#E2963D'
+                    width: "33%",
+                    height: "58px",
+                    borderRadius: "6.18px",
+                    background: "#E2963D",
                   }}
-                  justifyContent={'center'}
+                  justifyContent={"center"}
                 >
-                  <img src={thermostat} alt={'dthermostatel'} />
-                  <p style={{ color: '#fff' }}>
+                  <img src={thermostat} alt={"dthermostatel"} />
+                  <p style={{ color: "#fff" }}>
                     {containerAllDetails?.TEMPERATURE}C
                   </p>
                 </Box>
                 <Box
-                  display={'flex'}
-                  alignItems={'center'}
+                  display={"flex"}
+                  alignItems={"center"}
                   sx={{
-                    width: '33%',
-                    height: '58px',
-                    borderRadius: '6.18px',
-                    background: '#FFB9BD'
+                    width: "33%",
+                    height: "58px",
+                    borderRadius: "6.18px",
+                    background: "#FFB9BD",
                   }}
-                  justifyContent={'center'}
+                  justifyContent={"center"}
                 >
-                  <img src={alarmSvg} alt={'alarmSvg'} />
+                  <img src={alarmSvg} alt={"alarmSvg"} />
                 </Box>
               </Box>
             </Box>
@@ -613,13 +617,13 @@ const TruckWeightMarker = (props) => {
     data,
     handleClickTruckWeight,
     selectedTruckWeight,
-    visible = true
+    visible = true,
   } = props;
 
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   // const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
 
-  console.log('data', data);
+  console.log("data", data);
 
   const svg = `
   <svg width="34" height="47" viewBox="0 0 34 47" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -648,7 +652,7 @@ const TruckWeightMarker = (props) => {
   `;
 
   const handleClick = (e) => {
-    console.log(' click', e);
+    console.log(" click", e);
 
     handleClickTruckWeight(data?.id ?? data?.SENSOR_WEIGHT_ID);
   };
@@ -658,8 +662,8 @@ const TruckWeightMarker = (props) => {
       position={{ lat, lng }}
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF'
+        url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
+        fillColor: "#EB00FF",
       }}
       onClick={handleClick}
       visible={visible}
@@ -681,51 +685,51 @@ const TruckWeightMarker = (props) => {
           {
             <Box>
               <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
-                <Typography fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Truck Weight')} :{' '}
+                <Typography fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Truck Weight")} :{" "}
                   <Typography
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
-                    style={{ cursor: 'pointer' }}
-                    color={'purple'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
+                    style={{ cursor: "pointer" }}
+                    color={"purple"}
                   >
                     {Number(data?.SENSOR_WEIGHT_ID)}
                   </Typography>
                 </Typography>
               </Box>
               <Box>
-                <Box textAlign={'left'}>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Weight Net')} :{' '}
+                <Box textAlign={"left"}>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Weight Net")} :{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
-                      {data?.WEIGHT_DATA_NET ?? '-'}
+                      {data?.WEIGHT_DATA_NET ?? "-"}
                     </StyledTypo2>
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Weight Gross')}:{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Weight Gross")}:{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
-                      {data?.WEIGHT_DATA_GROSS ?? '-'}
+                      {data?.WEIGHT_DATA_GROSS ?? "-"}
                     </StyledTypo2>
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Updated at:{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Updated at:{" "}
                     {
                       <StyledTypo2
-                        component={'span'}
-                        fontSize={'medium'}
-                        fontWeight={'400'}
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
                       >
                         {console.log(
-                          'selectedTruckWeight',
+                          "selectedTruckWeight",
                           selectedTruckWeight,
                           data
                         )}
@@ -734,26 +738,26 @@ const TruckWeightMarker = (props) => {
                           ? momentTz
                               .utc(
                                 data?.TRUCK_UPDATE_TIME,
-                                'YYYY/MM/DD HH:mm:ss'
+                                "YYYY/MM/DD HH:mm:ss"
                               )
-                              .tz('Israel')
-                              .format('YYYY/MM/DD HH:mm:ss')
+                              .tz("Israel")
+                              .format("YYYY/MM/DD HH:mm:ss")
                           : data?.WEIGHT_DATA_TIME
                           ? momentTz
-                              .utc(data?.WEIGHT_DATA_TIME, 'DD/MM/YY HH:mm')
-                              .format('YYYY/MM/DD HH:mm')
-                          : '-'}
+                              .utc(data?.WEIGHT_DATA_TIME, "DD/MM/YY HH:mm")
+                              .format("YYYY/MM/DD HH:mm")
+                          : "-"}
                       </StyledTypo2>
                     }
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('GPS ID')}:{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("GPS ID")}:{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
-                      {data?.TRUCK_GPS_ID ?? '-'}
+                      {data?.TRUCK_GPS_ID ?? "-"}
                       {}
                     </StyledTypo2>
                   </StyledTypo2>
@@ -801,8 +805,8 @@ const CityMarker = (props) => {
       }}
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF'
+        url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
+        fillColor: "#EB00FF",
       }}
       visible={visible}
     >
@@ -838,7 +842,7 @@ const CityMarker = (props) => {
 const VechileMarker = (props) => {
   const { lat, lng, data, handleClick, visible = true } = props;
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
-  console.log('data', data);
+  console.log("data", data);
   const handleMouseOver = (e) => {
     setShowInfoWindow(data?.name);
   };
@@ -880,11 +884,11 @@ const VechileMarker = (props) => {
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
         url:
-          'data:image/svg+xml;charset=utf-8,' +
+          "data:image/svg+xml;charset=utf-8," +
           encodeURIComponent(
-            data?.status === 'online' ? onlineSvg : offlineSvg
+            data?.status === "online" ? onlineSvg : offlineSvg
           ),
-        fillColor: '#EB00FF'
+        fillColor: "#EB00FF",
       }}
       visible={visible}
     >
@@ -896,7 +900,7 @@ const VechileMarker = (props) => {
           <table>
             <tr>
               <th>
-                <StyledTypo>{translate('Truck No')}</StyledTypo>
+                <StyledTypo>{translate("Truck No")}</StyledTypo>
               </th>
               <td>
                 <Content>{data?.name}</Content>
@@ -922,14 +926,14 @@ export default function Index() {
   const [singleVehicleMode, setSingleVehicleMode] = React.useState(null);
   const [route, setShowRoute] = React.useState(true);
 
-  const [pickDate, setPickDate] = React.useState(moment().format('YYYY-MM-DD'));
+  const [pickDate, setPickDate] = React.useState(moment().format("YYYY-MM-DD"));
 
   const [radiusCircle, setRadiusCircle] = React.useState(1000);
 
   const [zoom, setZoom] = React.useState(6);
   const [center, setCenter] = React.useState({
     lat: 32.0879994,
-    lng: 34.7622266
+    lng: 34.7622266,
   });
   const [allMarkers, setAllMarkers] = React.useState([]);
   const [selectedMarker, setSelectedMarker] = React.useState(null);
@@ -953,12 +957,11 @@ export default function Index() {
   const [containerAllDetails, setContainerAllDetails] = React.useState(null);
   const [currentLatLng, setCurrentLatLng] = React.useState([]);
 
-  const [activeMapTab, setActiveMapTab] = React.useState(null);
   const [selectedTruckWeight, setSelectedTruckWeight] = React.useState(null);
 
   const { isLoaded } = useJsApiLoader({
-    id: 'google-map-script',
-    googleMapsApiKey: 'AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU'
+    id: "google-map-script",
+    googleMapsApiKey: "AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU",
   });
 
   const {
@@ -980,7 +983,9 @@ export default function Index() {
     vehicle: { vehicleList },
     truckWeight: { truckWeightList: truckWeightListData },
     searchPolygon,
-    selectedTruckWeightDetail
+    selectedTruckWeightDetail,
+    activeMapTab,
+    lastOpenActiveMapTab
   } = useSelector((state) => state.mapReducer);
   const { selectedWorkplanCountainers } = useSelector(
     (state) => state.workplanReducer
@@ -997,25 +1002,25 @@ export default function Index() {
             return {
               ...el,
               longitude: el?.LONGITUDE,
-              latitude: el?.LATITUDE
+              latitude: el?.LATITUDE,
             };
           })
         : [];
 
       // let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
-      console.log('polygonsList', polygonsList);
+      console.log("polygonsList", polygonsList);
       setWorkplanPolygon(polygonsList);
       const lineCoord1 = getDirectionCoord(
         polygonsList.map((el) => {
           return {
             location: {
               lat: Number(el?.latitude),
-              lng: Number(el?.longitude)
-            }
+              lng: Number(el?.longitude),
+            },
           };
         })
       );
-      console.log('lineCoord1==>', lineCoord1);
+      console.log("lineCoord1==>", lineCoord1);
     } else {
       setWorkplanPolygon([]);
       setWorkplanContainerRoute([]);
@@ -1040,7 +1045,7 @@ export default function Index() {
       // Waypoints does not include first station (origin) and last station (destination)
       var waypoints = [];
       waypoints = parts[i];
-      waypoints = orderBy(parts[i], 'EVENT_START');
+      waypoints = orderBy(parts[i], "EVENT_START");
 
       waypoints.splice(0, 1);
       waypoints.splice(waypoints.length - 1, 1);
@@ -1057,19 +1062,19 @@ export default function Index() {
           destination: end,
           waypoints: waypoints,
           travelMode: window.google.maps.TravelMode.DRIVING,
-          optimizeWaypoints: true
+          optimizeWaypoints: true,
         },
 
         (result, status) => {
           setZoom(15);
           setCenter({
             lat: formattedMapRoute[0]?.location?.lat,
-            lng: formattedMapRoute[0]?.location?.lng
+            lng: formattedMapRoute[0]?.location?.lng,
           });
 
           if (status === window.google.maps.DirectionsStatus.OK) {
             const overViewCoords = result.routes[0].overview_path;
-            console.log('overViewCoords', overViewCoords, route);
+            console.log("overViewCoords", overViewCoords, route);
 
             setWorkplanContainerRoute(overViewCoords);
           } else {
@@ -1078,19 +1083,19 @@ export default function Index() {
         }
       );
     }
-    console.log('lineCoord', routeCoord);
+    console.log("lineCoord", routeCoord);
     return routeCoord;
   };
 
   const { readyState, lastJsonMessage, sendMessage } = useWebSocket(
     process.env.REACT_APP_WS_URL,
     {
-      share: true
+      share: true,
     }
   );
-  console.log('readyState', readyState, lastJsonMessage);
+  console.log("readyState", readyState, lastJsonMessage);
 
-  console.log('VEHICLELIST', vehicleList, currentLatLng, gpsIds);
+  console.log("VEHICLELIST", vehicleList, currentLatLng, gpsIds);
 
   React.useEffect(() => {
     if (vehicleList) {
@@ -1099,7 +1104,7 @@ export default function Index() {
           return {
             ...el,
             name: el?.vehicle_name,
-            show: true
+            show: true,
           };
         })
       );
@@ -1110,7 +1115,7 @@ export default function Index() {
     //collecting the gps ids
     if (vehicleList) {
       let ids = vehicleList
-        ?.filter((el) => el?.status === 'online')
+        ?.filter((el) => el?.gps_id && !isNaN(Number(el?.gps_id)))
         .map((el) => el?.gps_id);
       setGpsIds(ids);
     } else {
@@ -1125,7 +1130,7 @@ export default function Index() {
           return {
             ...el,
             name: el?.vehicle_name,
-            show: true
+            show: true,
           };
         })
       );
@@ -1139,7 +1144,7 @@ export default function Index() {
     let interval;
     if (readyState === 1 && gpsIds) {
       let formattedIds = gpsIds.filter((el) => el !== null);
-      console.log('SEND MESSAGE', formattedIds);
+      console.log("SEND MESSAGE", formattedIds);
       sendMessage(formattedIds);
       // interval = setInterval(() => {
       //   sendMessage(formattedIds);
@@ -1163,14 +1168,14 @@ export default function Index() {
       setCurrentLatLng(
         lastJsonMessage?.result.map((el) => ({
           id: el?.id,
-          latitude: el?.telemetry['position.latitude']?.value,
-          longitude: el?.telemetry['position.longitude']?.value
+          latitude: el?.telemetry["position.latitude"]?.value,
+          longitude: el?.telemetry["position.longitude"]?.value,
         }))
       );
     }
   }, [lastJsonMessage, readyState]);
 
-  console.log('CURRENT LOCATION', currentLatLng);
+  console.log("CURRENT LOCATION", lastJsonMessage);
 
   React.useEffect(() => {
     if (plate_event) {
@@ -1183,7 +1188,7 @@ export default function Index() {
               plate_event.length === 0 ||
               plate_event.find((data) => data === el)
                 ? true
-                : false
+                : false,
           };
         })
       );
@@ -1196,7 +1201,7 @@ export default function Index() {
     if (searchPolygon) {
       if (searchPolygon?.city_coordinates) {
         let obj;
-        if (searchPolygon?.city_coordinates?.geojson?.type === 'MultiPolygon') {
+        if (searchPolygon?.city_coordinates?.geojson?.type === "MultiPolygon") {
           let coordinates =
             searchPolygon?.city_coordinates?.geojson?.coordinates.flat();
           let coordArr = [];
@@ -1204,13 +1209,13 @@ export default function Index() {
           collection = coordinates.map((polygon) =>
             polygon.map((ring) => ({
               lat: ring[1],
-              lng: ring[0]
+              lng: ring[0],
             }))
           );
-          console.log('collection', collection);
+          console.log("collection", collection);
           obj = {
-            type: 'multi',
-            data: collection
+            type: "multi",
+            data: collection,
           };
         } else {
           let coordinates =
@@ -1238,8 +1243,8 @@ export default function Index() {
             return coordArr;
           }
           obj = {
-            type: 'single',
-            data: coordArr
+            type: "single",
+            data: coordArr,
           };
         }
 
@@ -1252,7 +1257,7 @@ export default function Index() {
     }
   }, [searchPolygon]);
 
-  console.log('coordArr', polygons, polygonObj);
+  console.log("coordArr", polygons, polygonObj);
 
   React.useEffect(() => {
     if (containerLifts) {
@@ -1263,7 +1268,7 @@ export default function Index() {
             name: el?.CONTAINER_ID,
             show: true,
             latitude: el?.LATITUDE,
-            longitude: el?.LONGITUDE
+            longitude: el?.LONGITUDE,
           };
         })
       );
@@ -1281,7 +1286,7 @@ export default function Index() {
             name: el?.CONTAINER_ID,
             show: true,
             latitude: el?.LATITUDE,
-            longitude: el?.LONGITUDE
+            longitude: el?.LONGITUDE,
           };
         })
       );
@@ -1292,7 +1297,7 @@ export default function Index() {
             name: el?.CONTAINER_ID,
             show: true,
             latitude: el?.LATITUDE,
-            longitude: el?.LONGITUDE
+            longitude: el?.LONGITUDE,
           };
         })
       );
@@ -1301,7 +1306,7 @@ export default function Index() {
       setContainersMarkerList([]);
     }
   }, [containerlist]);
-  console.log('containerMarker', containersMarkerList);
+  console.log("containerMarker", containersMarkerList);
 
   React.useEffect(() => {
     if (zoom < 10) {
@@ -1335,7 +1340,7 @@ export default function Index() {
           setZoom(7);
           setCenter({
             lat: 32.0879994,
-            lng: 34.7622266
+            lng: 34.7622266,
           });
         } else {
           stateCluster.forEach((pos) => {
@@ -1359,7 +1364,7 @@ export default function Index() {
   const authState = useSelector((state) => state.authReducer);
   const filterState = useSelector((state) => state.mapReducer);
 
-  console.log('mapSelectedCity', mapSelectedCity, polygons);
+  console.log("mapSelectedCity", mapSelectedCity, polygons);
 
   const handleVehicleClick = async (vehicle) => {
     setMapLoading(true);
@@ -1384,8 +1389,8 @@ export default function Index() {
           city: cityQuery,
           lat: !cityQuery ? mapSelectedCity?.lat : undefined,
           lng: !cityQuery ? mapSelectedCity?.lng : undefined,
-          distance: !cityQuery ? radiusCircle : undefined
-        }
+          distance: !cityQuery ? radiusCircle : undefined,
+        },
       });
       const cityList = Object.keys(mapRoute);
       let allCityMarker = [];
@@ -1397,9 +1402,9 @@ export default function Index() {
         lat: Number(el?.LAT),
         lng: Number(el?.LNG),
         EVENT_START: new Date(el?.EVENT_START).getTime(),
-        EVENT_ID: el?.EVENT_ID
+        EVENT_ID: el?.EVENT_ID,
       }));
-      console.log('newMap', newMap);
+      console.log("newMap", newMap);
 
       let allLineCords = [];
       cityList?.forEach((city) => {
@@ -1407,24 +1412,24 @@ export default function Index() {
           name: city,
           lineCoord: [],
           markers: [],
-          polygon: []
+          polygon: [],
         };
         const newMap = allCityMarker?.map((el) => ({
           lat: Number(el?.LAT),
           lng: Number(el?.LNG),
           EVENT_START: new Date(el?.EVENT_START).getTime(),
-          EVENT_ID: el?.EVENT_ID
+          EVENT_ID: el?.EVENT_ID,
         }));
         //markers
-        const formattedMapMarkers = orderBy(newMap, 'EVENT_START');
+        const formattedMapMarkers = orderBy(newMap, "EVENT_START");
         obj.markers = formattedMapMarkers;
-        const formattedMapRoute = orderBy(newMap, 'EVENT_START').map((el) => {
+        const formattedMapRoute = orderBy(newMap, "EVENT_START").map((el) => {
           return {
             location: {
               lat: Number(el?.lat),
               lng: Number(el?.lng),
-              EVENT_START: el?.EVENT_START
-            }
+              EVENT_START: el?.EVENT_START,
+            },
           };
         });
         //lineCoordinates
@@ -1441,11 +1446,11 @@ export default function Index() {
           var lastIndex = parts[i].length - 1;
           var start = parts[i][0].location;
           var end = parts[i][lastIndex].location;
-          console.log('test', lastIndex, start, end);
+          console.log("test", lastIndex, start, end);
           // Waypoints does not include first station (origin) and last station (destination)
           var waypoints = [];
           waypoints = parts[i];
-          waypoints = orderBy(parts[i], 'EVENT_START');
+          waypoints = orderBy(parts[i], "EVENT_START");
 
           waypoints.splice(0, 1);
           waypoints.splice(waypoints.length - 1, 1);
@@ -1460,14 +1465,14 @@ export default function Index() {
               origin: start,
               destination: end,
               waypoints: waypoints,
-              travelMode: window.google.maps.TravelMode.DRIVING
+              travelMode: window.google.maps.TravelMode.DRIVING,
             },
             (result, status) => {
-              console.log('result', result, status);
+              console.log("result", result, status);
               setZoom(15);
               setCenter({
                 lat: formattedMapRoute[0]?.location?.lat,
-                lng: formattedMapRoute[0]?.location?.lng
+                lng: formattedMapRoute[0]?.location?.lng,
               });
 
               if (status === window.google.maps.DirectionsStatus.OK) {
@@ -1488,7 +1493,7 @@ export default function Index() {
         let coordArr = [];
         if (selectedCityPolygon) {
           let coordinates =
-            selectedCityPolygon.geojson?.type === 'MultiPolygon'
+            selectedCityPolygon.geojson?.type === "MultiPolygon"
               ? selectedCityPolygon.geojson?.coordinates[0][0]
               : selectedCityPolygon.geojson?.coordinates[0] ?? [];
           if (selectedCityPolygon.geojson) {
@@ -1505,11 +1510,11 @@ export default function Index() {
 
         allLineCords.push(obj);
       });
-      console.log('allLineCords', allLineCords);
+      console.log("allLineCords", allLineCords);
       setLineCoord(allLineCords);
       setMapLoading(false);
     } catch (err) {
-      console.log('err==>', err);
+      console.log("err==>", err);
       setMapLoading(false);
     }
   };
@@ -1528,17 +1533,17 @@ export default function Index() {
     setMapLoading(true);
     try {
       let data;
-      if (formattedCity?.types.includes('locality')) {
+      if (formattedCity?.types.includes("locality")) {
         const { data: res } = await axios1.get(
           `/api/work_plan/get_city_near_polygon`,
           {
             params: {
-              latitude: formattedCity?.geometry?.location?.lat() ?? '',
-              longitude: formattedCity?.geometry?.location?.lng() ?? ''
-            }
+              latitude: formattedCity?.geometry?.location?.lat() ?? "",
+              longitude: formattedCity?.geometry?.location?.lng() ?? "",
+            },
           }
         );
-        console.log('res', res);
+        console.log("res", res);
         let eventResponse = [];
         if (res) {
           //get bin lift data
@@ -1548,9 +1553,9 @@ export default function Index() {
               offset: 9999999,
               cid: authState?.AuthData?.user_id ?? undefined,
               city_list: res[0]?.city_name,
-              occurence_from: moment().startOf('months').format('YYYY-MM-DD'),
-              occurence_to: moment().endOf('months').format('YYYY-MM-DD')
-            }
+              occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
+              occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
+            },
           });
           eventResponse = eventRes;
 
@@ -1563,8 +1568,8 @@ export default function Index() {
               params: {
                 link_city: cityId?.id,
                 page: 0,
-                page_size: 9999999 ?? 0
-              }
+                page_size: 9999999 ?? 0,
+              },
             });
             if (data?.results && data?.results.length) {
               const finalContainer = data?.results
@@ -1573,8 +1578,8 @@ export default function Index() {
 
               const [containerSensorResponse] = await Promise.all([
                 axios1.post(`/api/container/latest_container_details`, {
-                  imei: finalContainer ? "'" + finalContainer + "'" : undefined
-                })
+                  imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+                }),
               ]);
               let containerSensorData = containerSensorResponse?.data ?? [];
               setContainersList(
@@ -1586,7 +1591,7 @@ export default function Index() {
                     ...elem,
                     ...selected,
                     name: elem?.sensor_id,
-                    show: true
+                    show: true,
                   };
                 })
               );
@@ -1597,7 +1602,7 @@ export default function Index() {
                 return {
                   ...el,
                   name: el?.sensor_id,
-                  show: true
+                  show: true,
                 };
               })
             );
@@ -1609,18 +1614,18 @@ export default function Index() {
             eventResponse &&
             eventResponse.map((el) => ({
               lat: Number(el?.GPSLAT),
-              lng: Number(el?.GPSLNG)
+              lng: Number(el?.GPSLNG),
             }));
 
           const selectedCityPolygon = res[0].polygons;
           let coordArr = [];
           if (selectedCityPolygon) {
             let coordinates =
-              selectedCityPolygon.geojson?.type === 'MultiPolygon'
+              selectedCityPolygon.geojson?.type === "MultiPolygon"
                 ? selectedCityPolygon.geojson?.coordinates[0][0]
                 : selectedCityPolygon.geojson?.coordinates[0] ?? [];
             console.log(
-              'selectedCityPolygon',
+              "selectedCityPolygon",
               selectedCityPolygon,
               coordinates
             );
@@ -1646,19 +1651,19 @@ export default function Index() {
           setPolygon([]);
         }
         setCenter({
-          lat: formattedCity?.geometry?.location?.lat() ?? '',
-          lng: formattedCity?.geometry?.location?.lng() ?? ''
+          lat: formattedCity?.geometry?.location?.lat() ?? "",
+          lng: formattedCity?.geometry?.location?.lng() ?? "",
         });
         setMapSelectedCity({
           name: data?.CITY,
-          lat: formattedCity?.geometry?.location?.lat() ?? '',
-          lng: formattedCity?.geometry?.location?.lng() ?? ''
+          lat: formattedCity?.geometry?.location?.lat() ?? "",
+          lng: formattedCity?.geometry?.location?.lng() ?? "",
         });
         dispatch(
           filterStart({
             name: data?.CITY,
-            lat: formattedCity?.geometry?.location?.lat() ?? '',
-            lng: formattedCity?.geometry?.location?.lng() ?? ''
+            lat: formattedCity?.geometry?.location?.lat() ?? "",
+            lng: formattedCity?.geometry?.location?.lng() ?? "",
           })
         );
         setZoom(12);
@@ -1670,12 +1675,12 @@ export default function Index() {
           {
             params: {
               cid: authState?.AuthData?.user_id ?? undefined,
-              occurence_from: moment().startOf('months').format('YYYY-MM-DD'),
-              occurence_to: moment().endOf('months').format('YYYY-MM-DD'),
-              lat: formattedCity?.geometry?.location?.lat() ?? '',
-              lng: formattedCity?.geometry?.location?.lng() ?? '',
-              distance: radiusCircle
-            }
+              occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
+              occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
+              lat: formattedCity?.geometry?.location?.lat() ?? "",
+              lng: formattedCity?.geometry?.location?.lng() ?? "",
+              distance: radiusCircle,
+            },
           }
         );
         data = res;
@@ -1684,10 +1689,10 @@ export default function Index() {
             `/api/container/get_containers_by_lat_lng`,
             {
               params: {
-                latitude: formattedCity?.geometry?.location?.lat() ?? '',
-                longitude: formattedCity?.geometry?.location?.lng() ?? '',
-                distance: radiusCircle
-              }
+                latitude: formattedCity?.geometry?.location?.lat() ?? "",
+                longitude: formattedCity?.geometry?.location?.lng() ?? "",
+                distance: radiusCircle,
+              },
             }
           );
           if (data?.results && data?.results.length) {
@@ -1696,8 +1701,8 @@ export default function Index() {
 
             const [containerSensorResponse] = await Promise.all([
               axios1.post(`/api/container/latest_container_details`, {
-                imei: finalContainer ? "'" + finalContainer + "'" : undefined
-              })
+                imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+              }),
             ]);
             let containerSensorData = containerSensorResponse?.data ?? [];
             setContainersList(
@@ -1709,7 +1714,7 @@ export default function Index() {
                   ...elem,
                   ...selected,
                   name: elem?.sensor_id,
-                  show: true
+                  show: true,
                 };
               })
             );
@@ -1720,18 +1725,18 @@ export default function Index() {
 
         setMapLoading(false);
         setSearchMode({
-          lat: formattedCity?.geometry?.location?.lat() ?? '',
-          lng: formattedCity?.geometry?.location?.lng() ?? ''
+          lat: formattedCity?.geometry?.location?.lat() ?? "",
+          lng: formattedCity?.geometry?.location?.lng() ?? "",
         });
         setMapSelectedCity({
-          name: '',
-          lat: formattedCity?.geometry?.location?.lat() ?? '',
-          lng: formattedCity?.geometry?.location?.lng() ?? ''
+          name: "",
+          lat: formattedCity?.geometry?.location?.lat() ?? "",
+          lng: formattedCity?.geometry?.location?.lng() ?? "",
         });
 
         const formattedLatLng = data.map((el) => ({
           lat: Number(el?.LAT),
-          lng: Number(el?.LNG)
+          lng: Number(el?.LNG),
         }));
         setAllMarkers(formattedLatLng);
         setPolygon([]);
@@ -1745,8 +1750,8 @@ export default function Index() {
           });
         } else {
           setCenter({
-            lat: formattedCity?.geometry?.location?.lat() ?? '',
-            lng: formattedCity?.geometry?.location?.lng() ?? ''
+            lat: formattedCity?.geometry?.location?.lat() ?? "",
+            lng: formattedCity?.geometry?.location?.lng() ?? "",
           });
           setZoom(12);
         }
@@ -1755,12 +1760,12 @@ export default function Index() {
       setMapLoading(false);
       setZoom(12);
       setCenter({
-        lat: formattedCity?.geometry?.location?.lat() ?? '',
-        lng: formattedCity?.geometry?.location?.lng() ?? ''
+        lat: formattedCity?.geometry?.location?.lat() ?? "",
+        lng: formattedCity?.geometry?.location?.lng() ?? "",
       });
       setMapSelectedCity({
-        lat: formattedCity?.geometry?.location?.lat() ?? '',
-        lng: formattedCity?.geometry?.location?.lng() ?? ''
+        lat: formattedCity?.geometry?.location?.lat() ?? "",
+        lng: formattedCity?.geometry?.location?.lng() ?? "",
       });
     }
   };
@@ -1768,11 +1773,11 @@ export default function Index() {
   const filterQueryForDjango = (searchMode, searchId, page, page_size) => {
     let link_city, link_zone, link_location;
 
-    if (searchMode === 'city') {
+    if (searchMode === "city") {
       link_city = searchId;
-    } else if (searchMode === 'zone') {
+    } else if (searchMode === "zone") {
       link_zone = searchId;
-    } else if (searchMode === 'location') {
+    } else if (searchMode === "location") {
       link_location = searchId;
     } else {
       link_city = undefined;
@@ -1785,12 +1790,12 @@ export default function Index() {
       link_zone,
       link_location,
       page,
-      page_size
+      page_size,
     };
   };
   const handleLocationClick = async (selectedData) => {
     setMapLoading(true);
-    console.log('selectedData', selectedData);
+    console.log("selectedData", selectedData);
     try {
       let eventResponse;
       try {
@@ -1800,16 +1805,16 @@ export default function Index() {
             offset: 9999999,
             cid: authState?.AuthData?.user_id ?? undefined,
             city_list: selectedData?.name,
-            occurence_from: moment().startOf('months').format('YYYY-MM-DD'),
-            occurence_to: moment().endOf('months').format('YYYY-MM-DD')
-          }
+            occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
+            occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
+          },
         });
         eventResponse = eventRes;
         const formattedLatLng =
           eventResponse &&
           eventResponse.map((el) => ({
             lat: Number(el?.GPSLAT),
-            lng: Number(el?.GPSLNG)
+            lng: Number(el?.GPSLNG),
           }));
 
         if (selectedData?.city_coordinates) {
@@ -1818,11 +1823,11 @@ export default function Index() {
           let coordArr = [];
           if (selectedCityPolygon) {
             let coordinates =
-              selectedCityPolygon.geojson?.type === 'MultiPolygon'
+              selectedCityPolygon.geojson?.type === "MultiPolygon"
                 ? selectedCityPolygon.geojson?.coordinates[0][0]
                 : selectedCityPolygon.geojson?.coordinates[0] ?? [];
             console.log(
-              'selectedCityPolygon',
+              "selectedCityPolygon",
               selectedCityPolygon,
               coordinates
             );
@@ -1860,8 +1865,8 @@ export default function Index() {
               selectedData?.id,
               0,
               99999
-            )
-          }
+            ),
+          },
         });
         const finalContainer = data?.results
           ?.map((elem) => elem?.container_id)
@@ -1869,8 +1874,8 @@ export default function Index() {
 
         const [containerSensorResponse] = await Promise.all([
           axios1.post(`/api/container/latest_container_details`, {
-            imei: finalContainer ? "'" + finalContainer + "'" : undefined
-          })
+            imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+          }),
         ]);
         let containerSensorData = containerSensorResponse?.data ?? [];
         setContainersList(
@@ -1882,7 +1887,7 @@ export default function Index() {
               ...elem,
               ...selected,
               name: elem?.sensor_id,
-              show: true
+              show: true,
             };
           })
         );
@@ -1897,8 +1902,8 @@ export default function Index() {
               selectedData?.id,
               0,
               99999
-            )
-          }
+            ),
+          },
         });
 
         setNewVechiles(
@@ -1906,7 +1911,7 @@ export default function Index() {
             return {
               ...el,
               name: el?.vehicle_name,
-              show: true
+              show: true,
             };
           })
         );
@@ -1915,19 +1920,19 @@ export default function Index() {
       }
 
       setCenter({
-        lat: Number(selectedData?.lat) ?? '',
-        lng: Number(selectedData?.lng) ?? ''
+        lat: Number(selectedData?.lat) ?? "",
+        lng: Number(selectedData?.lng) ?? "",
       });
       setMapSelectedCity({
         name: selectedData?.name,
-        lat: Number(selectedData?.lat) ?? '',
-        lng: Number(selectedData?.lng) ?? ''
+        lat: Number(selectedData?.lat) ?? "",
+        lng: Number(selectedData?.lng) ?? "",
       });
       if (selectedData?.geofence_radius) {
         setSearchMode({
           name: selectedData?.name,
-          lat: Number(selectedData?.lat) ?? '',
-          lng: Number(selectedData?.lng) ?? ''
+          lat: Number(selectedData?.lat) ?? "",
+          lng: Number(selectedData?.lng) ?? "",
         });
       } else {
         setSearchMode(true);
@@ -1942,7 +1947,7 @@ export default function Index() {
   };
 
   const handleClickContainer = (cont) => {
-    console.log('cont', cont);
+    console.log("cont", cont);
     if (cont) {
       setSelectedContainer(
         cont?.container_id ?? cont?.CONTAINER_ID ?? cont?.IMEI
@@ -1955,11 +1960,11 @@ export default function Index() {
   };
 
   const getContainerDetails = async (cont) => {
-    console.log('cont', cont);
+    console.log("cont", cont);
     const { data } = await axios1.post(
       `/api/container/latest_container_details`,
       {
-        imei: "'" + (cont?.container_id ?? cont?.CONTAINER_ID) + "'"
+        imei: "'" + (cont?.container_id ?? cont?.CONTAINER_ID) + "'",
       }
     );
     if (data && !!data.length) {
@@ -1978,39 +1983,39 @@ export default function Index() {
   const handleSaveExecuteNow = async (container, workplan) => {
     try {
       const { data } = await axios1.put(`/api/work_plan/${workplan?.id}`, {
-        container_id: workplan?.container_id + `,${container}`
+        container_id: workplan?.container_id + `,${container}`,
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }));
       const { data: exeucteData } = await axios1.get(
         `/api/work_plan/execute_work_plan_now/${workplan?.id}`
       );
       dispatch(executeWorkplanSuccess(data));
-      toast.success('Workplan executed successfully');
+      toast.success("Workplan executed successfully");
     } catch (error) {
-      console.log('error', error);
-      toast.error('Something went wrong');
+      console.log("error", error);
+      toast.error("Something went wrong");
     }
   };
   const handleSaveExecuteNext = async (container, workplan) => {
     try {
       const { data } = await axios1.put(`/api/work_plan/${workplan?.id}`, {
-        container_id: workplan?.container_id + `,${container}`
+        container_id: workplan?.container_id + `,${container}`,
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }));
 
-      toast.success('Workplan updated successfully');
+      toast.success("Workplan updated successfully");
     } catch (error) {
-      console.log('error', error);
-      toast.error('Something went wrong');
+      console.log("error", error);
+      toast.error("Something went wrong");
     }
   };
-  console.log('searchMode', searchMode, isLoaded);
+  console.log("searchMode", searchMode, isLoaded);
 
   React.useEffect(() => {
     if (filterState?.resetMap) {
       dispatch(
         setAllFilter({
-          resetMap: false
+          resetMap: false,
         })
       );
       handleResetSearchMainMode();
@@ -2037,26 +2042,26 @@ export default function Index() {
     // }))
     dispatch(
       setAllFilter({
-        searchValue: 'Israel',
-        searchMode: 'country',
+        searchValue: "Israel",
+        searchMode: "country",
         searchPolygon: null,
-        searchType: 'All',
+        searchType: "All",
         containerPageData: false,
-        selectedTruckWeightDetail: []
+        selectedTruckWeightDetail: [],
       })
     );
     dispatch(filterDestinationStart());
   };
 
   {
-    console.log('newVechiles', newVechiles);
+    console.log("newVechiles", newVechiles);
   }
 
   return (
     <Card>
       <Header
         activeMapTab={activeMapTab}
-        setActiveMapTab={setActiveMapTab}
+        setActiveMapTab={()=>{}}
         setContainersLiftsList={setContainersLiftsList}
         containersLiftsList={containersLiftsList}
         selectedCity={selectedCity}
@@ -2079,7 +2084,7 @@ export default function Index() {
             setZoom(10);
             setCenter({
               lat: 32.0879994,
-              lng: 34.7622266
+              lng: 34.7622266,
             });
           }
         }}
@@ -2102,347 +2107,108 @@ export default function Index() {
         setZoom={setZoom}
       />
 
-      {isLoaded ? (
-        <GoogleMap
-          mapContainerStyle={containerStyle}
+      {(lastOpenActiveMapTab === null || lastOpenActiveMapTab === "mapFilter") && (
+        <FilterMap
           center={center}
           zoom={zoom}
           onLoad={onLoad}
           onUnmount={onUnmount}
-          onZoomChanged={handleZoomChanged}
-        >
-          {mapLoading && (
-            <Box
-              sx={{
-                position: 'absolute',
-                inset: 0,
-                background: '#fff',
-                zIndex: 999,
-                background: 'rgba(0, 0, 0, 0.5)',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}
-            >
-              <CircularProgress />
-            </Box>
-          )}
+          handleZoomChanged={handleZoomChanged}
+          mapLoading={mapLoading}
+          singleVehicleMode={singleVehicleMode}
+          searchMode={searchMode}
+          allMarkers={allMarkers}
+          polygons={polygons}
+          containersList={containersList}
+          vechilesList={vechilesList}
+          activeMapTab={lastOpenActiveMapTab}
+          containersLiftsList={containersLiftsList}
+          newVechiles={newVechiles}
+          currentLatLng={currentLatLng}
+          handleVehicleClick={handleVehicleClick}
+          setSingleVehicleMode={setSingleVehicleMode}
+          containerPins={containerPins}
+          containersMarkerList={containersMarkerList}
+          handleClickContainer={handleClickContainer}
+          containerAllDetails={containerAllDetails}
+          selectedContainer={selectedContainer}
+          workplanList={workplanList}
+          handleSaveExecuteNow={handleSaveExecuteNow}
+          handleSaveExecuteNext={handleSaveExecuteNext}
+          polygonObj={polygonObj}
+          radiusCircle={radiusCircle}
+          lineCoord={lineCoord}
+          pins={pins}
+          onClickMarker={onClickMarker}
+          selectedMarker={selectedMarker}
+          setSelectedMarker={setSelectedMarker}
+          route={route}
+        />
+      )}
+      {( lastOpenActiveMapTab === "container") && (
+        <ContainerMap
+        activeMapTab={activeMapTab}
 
-          {singleVehicleMode ? (
-            <>
-              {lineCoord.length &&
-                lineCoord?.map((lineCord) => (
-                  <>
-                    {route &&
-                      lineCord?.lineCoord.map((data) => (
-                        <Polyline
-                          path={data}
-                          geodesic={false}
-                          options={{
-                            strokeColor: '#7854C2',
-                            strokeOpacity: 1,
-                            strokeWeight: 7
-                          }}
-                        />
-                      ))}
-                    {console.log('lineCord?.markers', lineCord?.markers)}
-                    {pins &&
-                      lineCord?.markers.map((mark, i) => (
-                        <CustomMarker
-                          key={mark['EVENT_ID']}
-                          lat={mark?.lat}
-                          lng={mark?.lng}
-                          onClick={onClickMarker}
-                          id={mark['EVENT_ID']}
-                          num={i + 1}
-                          isLast={i + 1 === allMarkers.length}
-                          selectedMarker={selectedMarker}
-                          setSelectedMarker={setSelectedMarker}
-                          mark={mark}
-                        />
-                      ))}
-                    {lineCord?.polygon && (
-                      <Polygon
-                        paths={lineCord?.polygon}
-                        options={{
-                          fillColor: '#E4E3E1',
-                          strokeColor: '#228B22',
-                          strokeWeight: 1
-                        }}
-                      />
-                    )}
-                  </>
-                ))}
-              {console.log(
-                'newVechiles',
-                newVechiles,
-                newVechiles?.filter(
-                  (el) =>
-                    el?.status === 'online' &&
-                    el?.status !== 'offline' &&
-                    el?.show
-                )
-              )}
-              {newVechiles &&
-                newVechiles
-                  ?.filter(
-                    (el) =>
-                      el?.status === 'online' &&
-                      el?.status !== 'offline' &&
-                      el?.show
-                  )
-                  .map((mark) => {
-                    return (
-                      <VechileMarker
-                        lat={mark?.latitude}
-                        lng={mark?.longitude}
-                        data={mark}
-                        handleClick={(name) => {
-                          handleVehicleClick(name);
-                        }}
-                        singleVehicleMode={singleVehicleMode}
-                        setSingleVehicleMode={setSingleVehicleMode}
-                      />
-                    );
-                  })}
-            </>
-          ) : searchMode ? (
-            <>
-              {allMarkers &&
-                allMarkers.map((mark, i) => (
-                  <CustomMarker1
-                    key={mark['EVENT_ID']}
-                    lat={mark?.lat}
-                    lng={mark?.lng}
-                  />
-                ))}
-              {searchMode?.lat && (
-                <Circle center={searchMode} radius={radiusCircle} />
-              )}
+        center={center}
+        zoom={zoom}
+        onLoad={onLoad}
+        onUnmount={onUnmount}
+        handleZoomChanged={handleZoomChanged}
+        mapLoading={mapLoading}
+        searchMode={searchMode}
+        allMarkers={allMarkers}
+        polygons={polygons}
+        containersList={containersList}
+        containerPins={containerPins}
+        containersMarkerList={containersMarkerList}
+        handleClickContainer={handleClickContainer}
+        containerAllDetails={containerAllDetails}
+        selectedContainer={selectedContainer}
+        workplanList={workplanList}
+        handleSaveExecuteNow={handleSaveExecuteNow}
+        handleSaveExecuteNext={handleSaveExecuteNext}
+        radiusCircle={radiusCircle}
+      
+        />
+      )}
+      {console.log('activeMapTab',activeMapTab)}
+        {( lastOpenActiveMapTab === "workplan") && (
+        <WorkplanMap
+        activeMapTab={activeMapTab}
 
-              {polygons && (
-                <Polygon
-                  paths={polygons}
-                  options={{
-                    fillColor: '#E4E3E1',
-                    strokeColor: '#228B22',
-                    strokeWeight: 1
-                  }}
-                />
-              )}
-              {containersList &&
-                containersList
-                  ?.filter((el) => el?.show)
-                  .map((mark) => {
-                    return (
-                      <ContainerMarker
-                        lat={mark?.latitude}
-                        lng={mark?.longitude}
-                        data={mark}
-                        handleClickContainer={handleClickContainer}
-                        selectedContainer={selectedContainer}
-                        containerAllDetails={containerAllDetails}
-                        workplanList={workplanList}
-                        handleSaveExecuteNow={handleSaveExecuteNow}
-                        handleSaveExecuteNext={handleSaveExecuteNext}
-                      />
-                    );
-                  })}
-            </>
-          ) : (
-            <>
-              {vechilesList &&
-                vechilesList
-                  ?.filter((el) => el?.show)
-                  .map((mark) => (
-                    <CityMarker
-                      lat={Number(mark?.lat)}
-                      lng={Number(mark?.lng)}
-                      data={mark}
-                      handleClick={(data) => handleVehicleClick(data?.PLATE_ID)}
-                      visible={
-                        activeMapTab === null || activeMapTab === 'mapFilter'
-                      }
-                    />
-                  ))}
+        center={center}
+        zoom={zoom}
+        onLoad={onLoad}
+        onUnmount={onUnmount}
+        handleZoomChanged={handleZoomChanged}
+        mapLoading={mapLoading}
+        handleClickContainer={handleClickContainer}
+        containerAllDetails={containerAllDetails}
+        selectedContainer={selectedContainer}
+        workplanList={workplanList}
+        handleSaveExecuteNow={handleSaveExecuteNow}
+        handleSaveExecuteNext={handleSaveExecuteNext}
+        workplanContainerRoute={workplanContainerRoute}
+        workplanRoutePolygon={workplanRoutePolygon}
+        selectedPoint={selectedPoint}
+        setSelectedPoint={setSelectedPoint}
+        />
+      )}
+        {( lastOpenActiveMapTab === "truck") && (
+        <TruckWeightMap
+        activeMapTab={activeMapTab}
 
-              {newVechiles &&
-                newVechiles
-                  ?.filter((el) => el?.show && el?.gps_id)
-                  .map((mark) => {
-                    const detail = currentLatLng.find(
-                      (data) => String(data?.id) === String(mark?.gps_id)
-                    );
-                    console.log('detail', detail);
-                    return (
-                      <VechileMarker
-                        lat={detail?.latitude}
-                        lng={detail?.longitude}
-                        data={mark}
-                        handleClick={(name) => {
-                          handleVehicleClick(name);
-                        }}
-                        singleVehicleMode={singleVehicleMode}
-                        setSingleVehicleMode={setSingleVehicleMode}
-                        visible={
-                          activeMapTab === null || activeMapTab === 'mapFilter'
-                        }
-                      />
-                    );
-                  })}
-              {(activeMapTab === null ||
-                activeMapTab === 'container' ||
-                activeMapTab === 'mapFilter') && (
-                <MarkerClusterer
-                  minimumClusterSize={5}
-                  gridSize={80}
-                  maxZoom={30}
-                  zoomOnClick={true}
-                >
-                  {/* Child components, such as markers, info windows, etc. */}
-                  {(clusterer) =>
-                    containerPins &&
-                    containersMarkerList &&
-                    containersMarkerList
-                      ?.filter((el) => el?.show)
-                      .map((mark) => {
-                        return (
-                          <ContainerMarker
-                            clusterer={
-                              (activeMapTab === null ||
-                                activeMapTab === 'container' ||
-                                activeMapTab === 'mapFilter') &&
-                              clusterer
-                            }
-                            lat={mark?.latitude}
-                            lng={mark?.longitude}
-                            data={mark}
-                            handleClickContainer={handleClickContainer}
-                            containerAllDetails={containerAllDetails}
-                            selectedContainer={selectedContainer}
-                            workplanList={workplanList}
-                            handleSaveExecuteNow={handleSaveExecuteNow}
-                            handleSaveExecuteNext={handleSaveExecuteNext}
-                            visible={
-                              activeMapTab === null ||
-                              activeMapTab === 'container' ||
-                              activeMapTab === 'mapFilter'
-                            }
-                          />
-                        );
-                      })
-                  }
-                </MarkerClusterer>
-              )}
-              <MarkerClusterer
-                minimumClusterSize={5}
-                gridSize={80}
-                maxZoom={30}
-                zoomOnClick={true}
-              >
-                {/* Child components, such as markers, info windows, etc. */}
-                {(clusterer) =>
-                  selectedTruckWeightDetail &&
-                  selectedTruckWeightDetail.map((data) => {
-                    return (
-                      <TruckWeightMarker
-                        clusterer={clusterer}
-                        lat={data?.LATITUDE}
-                        lng={data?.LONGITUDE}
-                        data={data}
-                        handleClickTruckWeight={handleClickTruckWeight}
-                        selectedTruckWeight={selectedTruckWeight}
-                        visible={
-                          activeMapTab === null ||
-                          activeMapTab === 'truck' ||
-                          activeMapTab === 'mapFilter'
-                        }
-                      />
-                    );
-                  })
-                }
-              </MarkerClusterer>
-              {activeMapTab === 'workplan' &&
-                workplanContainerRoute.length > 0 && (
-                  <Polyline
-                    path={workplanContainerRoute}
-                    geodesic={false}
-                    options={{
-                      strokeColor: '#7854C2',
-                      strokeOpacity: 1,
-                      strokeWeight: 7
-                    }}
-                  />
-                )}
-              {console.log(
-                'workplanRoutePolygon',
-                workplanRoutePolygon,
-                selectedContainer
-              )}
-              {activeMapTab === 'workplan' &&
-                workplanRoutePolygon.map((marker, i) => (
-                  <ContainerMarker
-                    lat={Number(marker.latitude)}
-                    lng={Number(marker.longitude)}
-                    num={i + 1}
-                    isLast={i + 1 === workplanRoutePolygon.length}
-                    data={marker}
-                    selectedPoint={selectedPoint}
-                    setSelectedPoint={setSelectedPoint}
-                    selectedContainer={selectedContainer}
-                    containerAllDetails={containerAllDetails}
-                    workplanList={workplanList}
-                    handleSaveExecuteNow={handleSaveExecuteNow}
-                    handleSaveExecuteNext={handleSaveExecuteNext}
-                    handleClickContainer={handleClickContainer}
-                    visible={
-                      activeMapTab === null || activeMapTab === 'workplan'
-                    }
-                  />
-                ))}
-              {(!selectedTruckWeightDetail ||
-                selectedTruckWeightDetail?.length === 0) &&
-                truckWeightlist &&
-                truckWeightlist.map((data) => (
-                  <TruckWeightMarker
-                    lat={data?.LATITUDE}
-                    lng={data?.LONGITUDE}
-                    data={data}
-                    handleClickTruckWeight={handleClickTruckWeight}
-                    selectedTruckWeight={selectedTruckWeight}
-                    visible={
-                      activeMapTab === null ||
-                      activeMapTab === 'truck' ||
-                      activeMapTab === 'mapFilter'
-                    }
-                  />
-                ))}
-              {polygonObj?.type === 'multi' ? (
-                polygonObj?.data?.map((poly) => (
-                  <Polygon
-                    paths={poly}
-                    options={{
-                      fillColor: '#E4E3E1',
-                      strokeColor: '#228B22',
-                      strokeWeight: 1
-                    }}
-                  />
-                ))
-              ) : (
-                <Polygon
-                  paths={polygonObj?.data}
-                  options={{
-                    fillColor: '#E4E3E1',
-                    strokeColor: '#228B22',
-                    strokeWeight: 1
-                  }}
-                />
-              )}
-            </>
-          )}
-        </GoogleMap>
-      ) : (
-        <Box sx={{ height: 400 }}></Box>
+        center={center}
+        zoom={zoom}
+        onLoad={onLoad}
+        onUnmount={onUnmount}
+        handleZoomChanged={handleZoomChanged}
+        mapLoading={mapLoading}
+        truckWeightlist={truckWeightlist}
+        handleClickTruckWeight={handleClickTruckWeight}
+        selectedTruckWeight={selectedTruckWeight}
+        polygonObj={polygonObj}
+        />
       )}
     </Card>
   );
