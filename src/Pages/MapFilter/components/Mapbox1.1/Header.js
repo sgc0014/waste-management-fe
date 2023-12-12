@@ -19,6 +19,8 @@ import {
   Collapse,
   ClickAwayListener,
   Button,
+  FormGroup,
+  Stack,
 } from "@mui/material";
 import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
@@ -63,6 +65,7 @@ import {
 } from "@/Redux/Action/workplanAction";
 import FilterCalendar from "./FilterCalendar";
 import FilterHeader from "./FilterHeader";
+import CustomSwitch from "@/Pages/Reports/components/CustomSwitch";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -273,9 +276,20 @@ function Header({
 
                 <WhatPopover
                   title={"Containers"}
+                  showAll={() => {
+                    setContainersMarkerList(
+                      containersMarkerList.map((el) => ({ ...el, show: true }))
+                    );
+                  }}
+                  hideAll={() => {
+                    setContainersMarkerList(
+                      containersMarkerList.map((el) => ({ ...el, show: false }))
+                    );
+                  }}
                   subtitle={
                     !!containersMarkerList.length
-                      ? containersMarkerList.map((el) => el?.CONTAINER_ID).length
+                      ? containersMarkerList.map((el) => el?.CONTAINER_ID)
+                          .length
                       : []
                   }
                   value={
@@ -284,8 +298,6 @@ function Header({
                       : []
                   }
                   onClick={(v) => {
-                     
-
                     let updatedList = containersMarkerList.map((vechile) => {
                       let display = true;
                       if (
@@ -318,16 +330,48 @@ function Header({
                       }));
                     }
                     setContainersMarkerList(updatedList);
-
                   }}
                   selected={
                     containersMarkerList.filter((a) => a?.show).length ===
                     containersMarkerList.length
                       ? []
-                      : containersMarkerList.filter((v) => v?.show).map((d) => d?.CONTAINER_ID)}
+                      : containersMarkerList
+                          .filter((v) => v?.show)
+                          .map((d) => d?.CONTAINER_ID)
+                  }
                 />
                 <WhatPopover
                   title={"Collected Containers"}
+                  showAll={() => {
+                    setContainersMarkerList(
+                      containersMarkerList.map((el) => ({
+                        ...el,
+                        show: containersLiftsList
+                          .map((a) => a?.CONTAINER_ID)
+                          .includes(el?.CONTAINER_ID)
+                          ? true
+                          : el?.show,
+                      }))
+                    );
+                    setContainersLiftsList(
+                      containersLiftsList.map((el) => ({ ...el, show: true }))
+                    );
+                  }}
+                  hideAll={() => {
+                    setContainersMarkerList(
+                      containersMarkerList.map((el) => ({
+                        ...el,
+                        show: containersLiftsList
+                          .map((a) => a?.CONTAINER_ID)
+                          .includes(el?.CONTAINER_ID)
+                          ? false
+                          : el?.show,
+                      }))
+                    );
+                    setContainersLiftsList(
+                      containersLiftsList.map((el) => ({ ...el, show: false }))
+                    );
+                  }}
                   subtitle={
                     !!containersLiftsList.length
                       ? containersLiftsList.map((el) => el?.CONTAINER_ID).length
@@ -339,8 +383,6 @@ function Header({
                       : []
                   }
                   onClick={(v) => {
-                     
-
                     let updatedList = containersLiftsList.map((vechile) => {
                       let display = true;
                       if (
@@ -373,25 +415,21 @@ function Header({
                       }));
                       setContainersMarkerList(containersMarkerList);
                       setContainersLiftsList(updatedList);
-
-
-                    }else{
+                    } else {
                       setContainersLiftsList(updatedList);
                       setContainersMarkerList(updatedList);
-                      
-
                     }
-                                    
-
-
                   }}
                   selected={
                     containersLiftsList.filter((a) => a?.show).length ===
                     containersLiftsList.length
                       ? []
-                      : containersLiftsList.filter((v) => v?.show).map((d) => d?.CONTAINER_ID)}
+                      : containersLiftsList
+                          .filter((v) => v?.show)
+                          .map((d) => d?.CONTAINER_ID)
+                  }
                 />
-               
+
                 <WhatPopover
                   title={"Containers Route"}
                   subtitle={
@@ -407,26 +445,16 @@ function Header({
                   onClick={(v) => {}}
                   selected={null}
                 />
-                   <WhatPopover
+                <WhatPopover
                   title={"Container Fill"}
                   subtitle={
                     !!containersLiftsList.length
                       ? containersLiftsList.map((el) => el?.CONTAINER_ID).length
                       : []
                   }
-                  value={
-                  ['Empty','Partial','Full']
-                  }
-                  onClick={(v) => {
-
-                  
-
-                  }}
-              
-                  selected={
-                   []
-                  }
-                 
+                  value={["Empty", "Partial", "Full"]}
+                  onClick={(v) => {}}
+                  selected={[]}
                 />
                 <Box
                   display={"inline-flex"}
@@ -678,8 +706,20 @@ function Header({
                       ? newVechiles.map((el) => el?.name)
                       : []
                   }
-                  onClick={(v) => {
+                  showAll={() => {
+                    console.log("showAll");
 
+                    setNewVechiles(
+                      newVechiles.map((el) => ({ ...el, show: true }))
+                    );
+                  }}
+                  hideAll={() => {
+                    console.log("hideAll");
+                    setNewVechiles(
+                      newVechiles.map((el) => ({ ...el, show: false }))
+                    );
+                  }}
+                  onClick={(v) => {
                     let updatedList = newVechiles.map((vechile) => {
                       let display = true;
                       if (
@@ -712,7 +752,6 @@ function Header({
                       }));
                     }
                     console.log("updatedList==>", updatedList, newVechiles);
-
                     setNewVechiles(updatedList);
                   }}
                   selected={
@@ -738,9 +777,29 @@ function Header({
                     handleVehicleClick(singleVehicleMode === v ? null : v);
                   }}
                   selected={singleVehicleMode}
+                  showAll={() => {
+                    setVechilesList(
+                      vechilesList.map((el) => ({ ...el, show: true }))
+                    );
+                  }}
+                  hideAll={() => {
+                    setVechilesList(
+                      vechilesList.map((el) => ({ ...el, show: false }))
+                    );
+                  }}
                 />
                 <WhatPopover
                   title={"Container lift"}
+                  showAll={() => {
+                    setContainersLiftsList(
+                      containersLiftsList.map((el) => ({ ...el, show: true }))
+                    );
+                  }}
+                  hideAll={() => {
+                    setContainersLiftsList(
+                      containersLiftsList.map((el) => ({ ...el, show: false }))
+                    );
+                  }}
                   subtitle={
                     !!containersLiftsList.length
                       ? containersLiftsList.map((el) => el?.CONTAINER_ID).length
@@ -752,7 +811,6 @@ function Header({
                       : []
                   }
                   onClick={(v) => {
-
                     let updatedList = containersLiftsList.map((vechile) => {
                       let display = true;
                       if (
@@ -787,18 +845,17 @@ function Header({
                     console.log("updatedList==>", updatedList, newVechiles);
 
                     setContainersLiftsList(updatedList);
-
                   }}
-              
                   selected={
                     containersLiftsList.filter((a) => a?.show).length ===
                     containersLiftsList.length
                       ? []
-                      : containersLiftsList.filter((v) => v?.show).map((d) => d?.CONTAINER_ID)
+                      : containersLiftsList
+                          .filter((v) => v?.show)
+                          .map((d) => d?.CONTAINER_ID)
                   }
-                 
                 />
-               
+
                 <FilterHeader headerDesign={true} />
                 <Box
                   display={"inline-flex"}
@@ -834,9 +891,18 @@ export const WhatPopover = ({
   onClick,
   selected,
   handleSearch,
+  showAll = null,
+  hideAll = null,
 }) => {
+  const { lastOpenActiveMapTab } = useSelector((state) => state.mapReducer);
+
   const [anchorEl, setAnchorEl] = useState(null);
+  const [isShowAll, setIsShowAll] = useState(true);
   const [searchValue, setSearchValue] = useState("");
+
+  useEffect(() => {
+    setSearchValue("");
+  }, [lastOpenActiveMapTab]);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -902,14 +968,61 @@ export const WhatPopover = ({
         }}
         disableScrollLock={true}
       >
-        <Box p={"10px"} minWidth={"233px"}>
-          <Box p={"5px 0"}>
+        <Box p={"10px"} minWidth={"340px"}>
+          <Box
+            p={"5px 0"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
+            style={{gap:'30px'}}
+          >
             <Typography level="h2" fontSize="md">
               {showSubtitle ? subtitle : title}
             </Typography>
+            <FormGroup>
+              {showAll && (
+                <Stack
+                  direction={
+                    localStorage.getItem("language") === "he"
+                      ? "row-reverse"
+                      : "row"
+                  }
+                  spacing={1}
+                  alignItems="center"
+                >
+                  <Typography
+                    sx={{
+                      marginRight:
+                        localStorage.getItem("language") === "he" ? "8px" : "0",
+                    }}
+                    fontSize={"small"}
+                  >
+                    {translate("Hide All")}
+                  </Typography>
+
+                  <CustomSwitch
+                    checked={isShowAll}
+                    onChange={() => {
+                      if (isShowAll) {
+                        hideAll();
+                      } else {
+                        showAll();
+                      }
+                      setIsShowAll((prev) => !prev);
+                    }}
+                    inputProps={{ "aria-label": "ant design" }}
+                  />
+                  <Typography fontSize={"small"}>
+                    {" "}
+                    {translate("Show All")}
+                  </Typography>
+                </Stack>
+              )}
+            </FormGroup>
           </Box>
           <Divider />
           <TextField
+          fullWidth
             value={searchValue}
             autoComplete="off"
             onChange={(e) => {
@@ -947,14 +1060,13 @@ export const WhatPopover = ({
                   !!searchValue.length ? String(e).includes(searchValue) : true
                 )
                 .map((d) => (
-                  <ListItemButton>
+                  <ListItemButton onClick={() => selectVehicle(d)}>
                     <ListItemText
-                      onClick={() => selectVehicle(d)}
                       sx={{
                         padding: "2px 0",
                         cursor: "pointer",
                         color: (theme) =>
-                        selected &&( selected === d || selected.includes(d))
+                          selected && (selected === d || selected.includes(d))
                             ? theme.palette.success.main
                             : theme.palette.text.primary,
                       }}

@@ -2190,7 +2190,6 @@ export const filterReport =
   async (dispatch, getState) => {
     const authState = getState().authReducer;
     const filterState = getState().filterReducer;
-
     dispatch(filterReportStart());
 
     const {
