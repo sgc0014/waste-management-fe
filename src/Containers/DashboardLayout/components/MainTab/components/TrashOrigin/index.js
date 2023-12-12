@@ -188,13 +188,13 @@ function TrashOrigin({
                 handleFilter={handleFilter}
               />
             </Box>
-            <Box m={'10px 0 0 0'}>
+            <Box m={'10px 15px 0 0'}>
               <ContainedButton
                 onClick={() => {
                   setActiveTab('when');
                 }}
               >
-                {translate('Next Step')}
+                {translate('Choose Period of Time')}
               </ContainedButton>
             </Box>
           </Box>
