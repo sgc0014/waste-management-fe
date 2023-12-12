@@ -281,7 +281,6 @@ function Location() {
     CheckIsItAccessible('assignCustomer', 'customer') &&
       dispatch(getAllCustomerNamesList());
 
-    dispatch(getRegionList());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
