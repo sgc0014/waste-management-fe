@@ -69,7 +69,7 @@ export const getAllVehicleByCustomer =
       let baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(",")}`;
       axios
         .get(baseurl)
-        .then((response) => dispatch(getAllVehiclesTypeResponse(response.data)))
+        .then((response) => dispatch({ type: ALL_VEHICLE, payload: response.data }))
         .catch((error) => ({
           type: GET_ALL_VEHICLE_REQUEST_FAIL,
           payload: error.response,

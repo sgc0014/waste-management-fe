@@ -429,6 +429,8 @@ const Zones = () => {
       dispatch(getAllVehicleByCustomer(customerIds));
       dispatch(getAllVehicleGroupByCustomer(customerIds));
       dispatch(getAllCitiesByCustomer(customerIds));
+      dispatch(getZoneTypesListByCustomer(customerIds));
+
     }
   }, [Customers]);
   useEffect(() => {
@@ -441,6 +443,8 @@ const Zones = () => {
       dispatch(getAllVehicleByCustomer(customerIds));
       dispatch(getAllVehicleGroupByCustomer(customerIds));
       dispatch(getAllCitiesByCustomer(customerIds));
+      dispatch(getZoneTypesListByCustomer(customerIds));
+
     }
   }, [EditCustomers]);
 

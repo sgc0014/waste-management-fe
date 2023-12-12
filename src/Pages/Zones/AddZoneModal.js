@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllCustomers } from './../../Redux/Action/userAction';
 import { toast } from 'react-toastify';
-import { getZoneTypesList, saveZone } from '../../Redux/Action/zoneAction';
+import { getZoneTypesList, getZoneTypesListByCustomer, saveZone } from '../../Redux/Action/zoneAction';
 import {
   getAllVehicles,
   getAllVehicleGroups,
@@ -23,7 +23,7 @@ import { getAllCitiesByCustomer } from '@/Redux/Action/cityAction';
 export const AddZoneModal = (props) => {
   const dispatch = useDispatch();
 
-  const { allZoneType, SuccessAddZone } = useSelector(
+  const { allZoneType, SuccessAddZone,getAllZoneTypeResponse } = useSelector(
     (state) => state.zoneReducer
   );
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -102,7 +102,8 @@ export const AddZoneModal = (props) => {
     if (selectedCustomer && selectedCustomer.length) {
       const customerIds = selectedCustomer.map((customer) => customer.id);
       dispatch(getAllVehicleByCustomer(customerIds));
-      dispatch(getAllVehicleGroupByCustomer(customerIds));
+      dispatch(getAllVehicleGroupByCustomer(customerIds))
+      dispatch(getZoneTypesListByCustomer(customerIds));
     }
   }, [selectedCustomer]);
 
@@ -183,9 +184,10 @@ export const AddZoneModal = (props) => {
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setSelectedCustomer(selectedCustomerList);
-    setSelectedVehicle([]);
-    setSelectedVehicleGroups([]);
-    setCities([]);
+    setSelectedVehicle([])
+    setSelectedVehicleGroups([])
+    setCities([])
+    setSelectedZoneType('')
     const customerIds = selectedCustomerList.map((el) => el?.id);
 
     if (
@@ -238,7 +240,16 @@ export const AddZoneModal = (props) => {
                   placeholder={translate('Select')}
                 >
                   <option value="">{translate('Select_Type')}</option>
-                  {allZoneType?.results?.map((data, index) => {
+                  {
+                  selectedCustomer && !!selectedCustomer.length ?
+                  getAllZoneTypeResponse?.results?.map((data, index) => {
+                    return (
+                      <option key={index} value={data.id}>
+                        {data.name}
+                      </option>
+                    );
+                  }):
+                  allZoneType?.results?.map((data, index) => {
                     return (
                       <option key={index} value={data.id}>
                         {data.name}
