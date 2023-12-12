@@ -473,7 +473,7 @@ export const filterFail = (updatedDriver) => {
     payload: {},
   };
 };
-export const filterDestinationStart =
+export const  filterDestinationStart =
   (address) => async (dispatch, getState) => {
     const filterState = getState().mapReducer;
 
@@ -832,7 +832,7 @@ export const onFetchContainerStart =
 
         const authState = getState().authReducer;
 
-        console.log("city_list", city);
+        console.log("city_list",containers, city);
 
         if (!!containers.length) {
           dispatch(

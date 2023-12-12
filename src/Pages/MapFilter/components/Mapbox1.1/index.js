@@ -1121,7 +1121,7 @@ export default function Index() {
     } else {
       setGpsIds([]);
     }
-  }, [vehicleList]);
+  }, [vehicleList,lastOpenActiveMapTab]);
 
   React.useEffect(() => {
     if (truckWeightListData) {
@@ -1137,7 +1137,7 @@ export default function Index() {
     } else {
       setTruckWeightList([]);
     }
-  }, [truckWeightListData]);
+  }, [truckWeightListData,lastOpenActiveMapTab]);
 
   /* Sending the message to web socker every 5 sec to get latest lat lng */
   React.useEffect(() => {
@@ -1195,7 +1195,7 @@ export default function Index() {
     } else {
       setVechilesList([]);
     }
-  }, [plate_event]);
+  }, [plate_event,lastOpenActiveMapTab]);
 
   React.useEffect(() => {
     if (searchPolygon) {
@@ -1255,7 +1255,7 @@ export default function Index() {
     } else {
       setPolygonObj([]);
     }
-  }, [searchPolygon]);
+  }, [searchPolygon,lastOpenActiveMapTab]);
 
   console.log("coordArr", polygons, polygonObj);
 
@@ -1275,7 +1275,7 @@ export default function Index() {
     } else {
       setContainersLiftsList([]);
     }
-  }, [containerLifts]);
+  }, [containerLifts,lastOpenActiveMapTab]);
 
   React.useEffect(() => {
     if (containerlist) {
@@ -1305,7 +1305,7 @@ export default function Index() {
       setContainersList([]);
       setContainersMarkerList([]);
     }
-  }, [containerlist]);
+  }, [containerlist,lastOpenActiveMapTab]);
   console.log("containerMarker", containersMarkerList);
 
   React.useEffect(() => {
