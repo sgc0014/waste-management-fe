@@ -44,7 +44,7 @@ import {
 } from "@mui/icons-material";
 import { IconButton } from "@mui/material";
 import { styled } from "@mui/system";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import ContainerList from "./ContainerList";
 import VehicleList from "./VehicleList";
 
@@ -66,6 +66,7 @@ import {
 import FilterCalendar from "./FilterCalendar";
 import FilterHeader from "./FilterHeader";
 import CustomSwitch from "@/Pages/Reports/components/CustomSwitch";
+import CustomCheckbox from "@/Components/CustomCheckbox";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -276,6 +277,7 @@ function Header({
 
                 <WhatPopover
                   title={"Containers"}
+                  data={containersMarkerList}
                   showAll={() => {
                     setContainersMarkerList(
                       containersMarkerList.map((el) => ({ ...el, show: true }))
@@ -342,6 +344,7 @@ function Header({
                 />
                 <WhatPopover
                   title={"Collected Containers"}
+                  data={containersMarkerList}
                   showAll={() => {
                     setContainersMarkerList(
                       containersMarkerList.map((el) => ({
@@ -432,6 +435,7 @@ function Header({
 
                 <WhatPopover
                   title={"Containers Route"}
+                  data={containersList}
                   subtitle={
                     !!containersList.length
                       ? containersList.map((el) => el?.CONTAINER_ID).length
@@ -516,6 +520,7 @@ function Header({
                       ? workplanList.map((el) => el?.name)
                       : []
                   }
+                  data={workplanList}
                   handleSearch={(search) => {
                     dispatch(setAllFilter({ workplanSearchValue: search }));
 
@@ -541,6 +546,7 @@ function Header({
                 />
                 <WhatPopover
                   title={"Workplan Status"}
+                  data={workplanType}
                   subtitle={
                     !!workplanType.length
                       ? workplanType.map((el) => el?.value).length
@@ -612,6 +618,7 @@ function Header({
 
                 <WhatPopover
                   title={"Truck Weight List"}
+                  data={truckWeightList}
                   subtitle={
                     !!truckWeightList.length
                       ? truckWeightList.map((el) => el?.SENSOR_WEIGHT_ID).length
@@ -696,6 +703,7 @@ function Header({
 
                 <WhatPopover
                   title={"Waste Truck"}
+                  data={newVechiles}
                   subtitle={
                     !!newVechiles.length
                       ? newVechiles.map((el) => el?.name).length
@@ -763,6 +771,7 @@ function Header({
                 />
                 <WhatPopover
                   title={"Waste Collection"}
+                  data={vechilesList}
                   subtitle={
                     !!vechilesList.length
                       ? vechilesList.map((el) => el?.PLATE_ID).length
@@ -790,6 +799,7 @@ function Header({
                 />
                 <WhatPopover
                   title={"Container lift"}
+                  data={containersLiftsList}
                   showAll={() => {
                     setContainersLiftsList(
                       containersLiftsList.map((el) => ({ ...el, show: true }))
@@ -883,210 +893,279 @@ function Header({
     </Box>
   );
 }
-export const WhatPopover = ({
-  title,
-  value,
-  subtitle,
-  showSubtitle = false,
-  onClick,
-  selected,
-  handleSearch,
-  showAll = null,
-  hideAll = null,
-}) => {
-  const { lastOpenActiveMapTab } = useSelector((state) => state.mapReducer);
+export const WhatPopover = memo(
+  ({
+    title,
+    value,
+    subtitle,
+    showSubtitle = false,
+    onClick,
+    selected,
+    handleSearch,
+    showAll = null,
+    hideAll = null,
+    data,
+  }) => {
+    const { lastOpenActiveMapTab } = useSelector((state) => state.mapReducer);
 
-  const [anchorEl, setAnchorEl] = useState(null);
-  const [isShowAll, setIsShowAll] = useState(true);
-  const [searchValue, setSearchValue] = useState("");
+    const [anchorEl, setAnchorEl] = useState(null);
+    const [isShowAll, setIsShowAll] = useState(true);
+    const [isHideAll, setIsHideAll] = useState(false);
+    const [searchValue, setSearchValue] = useState("");
 
-  useEffect(() => {
-    setSearchValue("");
-  }, [lastOpenActiveMapTab]);
+    useEffect(() => {
+      if (data && !!data.length) {
+        const isAllShow = data.find((el) => !el.show) ? false : true;
+        const isAllHide = data.find((el) => el.show) ? false : true;
 
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
-  const open = Boolean(anchorEl);
-  const id = open ? "simple-popover" : undefined;
-  const selectVehicle = (value) => {
-    onClick(value);
-  };
-  return (
-    <Box display="flex" alignItems={"center"} gap={"2px"} flexDirection={"row"}>
-      <StyledChip
-        onClick={handleClick}
-        label={
-          <Box display={"inline-flex"} gap={"5px"} pt={"4px"}>
-            <StyledTypo variant="body2" color="text.secondary">
-              {translate(`${title}`)}
-            </StyledTypo>
-            {
-              <StyledTypo
-                style={{ fontWeight: 700 }}
-                variant="body2"
-                color="text.secondary"
-              >
-                {subtitle}
-              </StyledTypo>
-            }
-            {open ? (
-              <KeyboardArrowUp
-                sx={{
-                  paddingBottom: "3px",
-                  marginLeft: "3px",
-                  fill: (theme) => theme.palette.grey.dark,
-                  color: (theme) => theme.palette.grey.dark,
-                }}
-              />
-            ) : (
-              <KeyboardArrowDown
-                sx={{
-                  paddingBottom: "3px",
-                  marginLeft: "3px",
-                  fill: (theme) => theme.palette.grey.dark,
-                  color: (theme) => theme.palette.grey.dark,
-                }}
-              />
-            )}
-          </Box>
+        if (!isAllShow && showAll) {
+          setIsShowAll(false);
         }
-      />
-      <Popover
-        id={id}
-        open={open}
-        anchorEl={anchorEl}
-        onClose={handleClose}
-        anchorOrigin={{
-          vertical: 40,
-          horizontal: "left",
-        }}
-        disableScrollLock={true}
-      >
-        <Box p={"10px"} minWidth={"340px"}>
-          <Box
-            p={"5px 0"}
-            display={"flex"}
-            alignItems={"center"}
-            justifyContent={"space-between"}
-            style={{gap:'30px'}}
-          >
-            <Typography level="h2" fontSize="md">
-              {showSubtitle ? subtitle : title}
-            </Typography>
-            <FormGroup>
-              {showAll && (
-                <Stack
-                  direction={
-                    localStorage.getItem("language") === "he"
-                      ? "row-reverse"
-                      : "row"
-                  }
-                  spacing={1}
-                  alignItems="center"
-                >
-                  <Typography
-                    sx={{
-                      marginRight:
-                        localStorage.getItem("language") === "he" ? "8px" : "0",
-                    }}
-                    fontSize={"small"}
-                  >
-                    {translate("Hide All")}
-                  </Typography>
 
-                  <CustomSwitch
-                    checked={isShowAll}
-                    onChange={() => {
-                      if (isShowAll) {
-                        hideAll();
-                      } else {
-                        showAll();
-                      }
-                      setIsShowAll((prev) => !prev);
-                    }}
-                    inputProps={{ "aria-label": "ant design" }}
-                  />
-                  <Typography fontSize={"small"}>
-                    {" "}
-                    {translate("Show All")}
-                  </Typography>
-                </Stack>
-              )}
-            </FormGroup>
-          </Box>
-          <Divider />
-          <TextField
-          fullWidth
-            value={searchValue}
-            autoComplete="off"
-            onChange={(e) => {
-              setSearchValue(e.target.value);
-              if (handleSearch) {
-                handleSearch(e.target.value);
+        if (!isAllHide && hideAll) {
+          setIsHideAll(false);
+        }
+        if (isAllHide && !hideAll && !isAllShow) {
+          setIsHideAll(true);
+        }
+      }
+    }, [data]);
+
+    console.log("show state", isShowAll, title);
+
+    useEffect(() => {
+      setSearchValue("");
+    }, [lastOpenActiveMapTab]);
+
+    const handleClick = (event) => {
+      setAnchorEl(event.currentTarget);
+    };
+
+    const handleClose = () => {
+      setAnchorEl(null);
+    };
+
+    const open = Boolean(anchorEl);
+    const id = open ? "simple-popover" : undefined;
+    const selectVehicle = (value) => {
+      onClick(value);
+    };
+    return (
+      <Box
+        display="flex"
+        alignItems={"center"}
+        gap={"2px"}
+        flexDirection={"row"}
+      >
+        <StyledChip
+          onClick={handleClick}
+          label={
+            <Box display={"inline-flex"} gap={"5px"} pt={"4px"}>
+              <StyledTypo variant="body2" color="text.secondary">
+                {translate(`${title}`)}
+              </StyledTypo>
+              {
+                <StyledTypo
+                  style={{ fontWeight: 700 }}
+                  variant="body2"
+                  color="text.secondary"
+                >
+                  {subtitle}
+                </StyledTypo>
               }
-            }}
-            variant="outlined"
-            placeholder={translate("Search")}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Search />
-                </InputAdornment>
-              ),
-              style: {
-                height: "35px",
-                borderRadius: "7px",
-                marginTop: "10px",
-              },
-              autoComplete: "off",
-            }}
-            inputProps={{
-              autoComplete: "off",
-              id: "newText",
-            }}
-          />
-          <List
-            style={{ padding: "5px", maxHeight: "200px", overflow: "auto" }}
-          >
-            {value &&
-              value
-                .filter((e) =>
-                  !!searchValue.length ? String(e).includes(searchValue) : true
-                )
-                .map((d) => (
-                  <ListItemButton onClick={() => selectVehicle(d)}>
-                    <ListItemText
-                      sx={{
-                        padding: "2px 0",
-                        cursor: "pointer",
-                        color: (theme) =>
-                          selected && (selected === d || selected.includes(d))
-                            ? theme.palette.success.main
-                            : theme.palette.text.primary,
+              {open ? (
+                <KeyboardArrowUp
+                  sx={{
+                    paddingBottom: "3px",
+                    marginLeft: "3px",
+                    fill: (theme) => theme.palette.grey.dark,
+                    color: (theme) => theme.palette.grey.dark,
+                  }}
+                />
+              ) : (
+                <KeyboardArrowDown
+                  sx={{
+                    paddingBottom: "3px",
+                    marginLeft: "3px",
+                    fill: (theme) => theme.palette.grey.dark,
+                    color: (theme) => theme.palette.grey.dark,
+                  }}
+                />
+              )}
+            </Box>
+          }
+        />
+        <Popover
+          id={id}
+          open={open}
+          anchorEl={anchorEl}
+          onClose={handleClose}
+          anchorOrigin={{
+            vertical: 40,
+            horizontal: "left",
+          }}
+          disableScrollLock={true}
+        >
+          <Box p={"10px"} minWidth={"340px"}>
+            <Box
+              p={"5px 0"}
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-between"}
+              style={{ gap: "30px" }}
+            >
+              <Typography level="h2" fontSize="md">
+                {showSubtitle ? subtitle : title}
+              </Typography>
+              <Stack flexDirection={"row"}>
+                <Box>
+                  {showAll && (
+                    <Stack
+                      direction={
+                        localStorage.getItem("language") === "he"
+                          ? "row-reverse"
+                          : "row"
+                      }
+                      spacing={1}
+                      alignItems="center"
+                      sx={{ cursor: "pointer" }}
+                      onClick={() => {
+                        if (!isHideAll) {
+                          setIsShowAll(false);
+                          setIsHideAll(true);
+                          hideAll();
+                        } else {
+                          showAll();
+                        }
                       }}
                     >
-                      {d}
-                    </ListItemText>
-                    {selected && (selected === d || selected.includes(d)) && (
-                      <ListItemIcon>
-                        <Check color={"success"} />
-                      </ListItemIcon>
-                    )}
-                  </ListItemButton>
-                ))}
-          </List>
-        </Box>
-      </Popover>
-    </Box>
-  );
-};
-export default Header;
+                      <Typography
+                        sx={{
+                          marginRight:
+                            localStorage.getItem("language") === "he"
+                              ? "8px"
+                              : "0",
+                        }}
+                        fontSize={"small"}
+                      >
+                        {translate("Hide All")}
+                      </Typography>
+
+                      <CustomCheckbox
+                        checked={isHideAll}
+                        onChange={() => {}}
+                        inputProps={{ "aria-label": "ant design" }}
+                      />
+                    </Stack>
+                  )}
+                </Box>
+                <Box>
+                  {showAll && (
+                    <Stack
+                      direction={
+                        localStorage.getItem("language") === "he"
+                          ? "row-reverse"
+                          : "row"
+                      }
+                      spacing={1}
+                      alignItems="center"
+                      sx={{ cursor: "pointer" }}
+                      onClick={() => {
+                        console.log("isShowAll", isShowAll);
+                        if (isShowAll) {
+                          hideAll();
+                        } else {
+                          showAll();
+                          setIsShowAll(true);
+                          setIsHideAll(false);
+                        }
+                      }}
+                    >
+                      <Typography fontSize={"small"}>
+                        {" "}
+                        {translate("Show All")}
+                      </Typography>
+
+                      <CustomCheckbox
+                        checked={isShowAll}
+                        onChange={() => {}}
+                        inputProps={{ "aria-label": "ant design" }}
+                      />
+                    </Stack>
+                  )}
+                </Box>
+              </Stack>
+            </Box>
+            <Divider />
+            <TextField
+              fullWidth
+              value={searchValue}
+              autoComplete="off"
+              onChange={(e) => {
+                setSearchValue(e.target.value);
+                if (handleSearch) {
+                  handleSearch(e.target.value);
+                }
+              }}
+              variant="outlined"
+              placeholder={translate("Search")}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Search />
+                  </InputAdornment>
+                ),
+                style: {
+                  height: "35px",
+                  borderRadius: "7px",
+                  marginTop: "10px",
+                },
+                autoComplete: "off",
+              }}
+              inputProps={{
+                autoComplete: "off",
+                id: "newText",
+              }}
+            />
+            <List
+              style={{ padding: "5px", maxHeight: "200px", overflow: "auto" }}
+            >
+              {value &&
+                value
+                  .filter((e) =>
+                    !!searchValue.length
+                      ? String(e).includes(searchValue)
+                      : true
+                  )
+                  .map((d) => (
+                    <ListItemButton onClick={() => selectVehicle(d)}>
+                      <ListItemText
+                        sx={{
+                          padding: "2px 0",
+                          cursor: "pointer",
+                          color: (theme) =>
+                            selected && (selected === d || selected.includes(d))
+                              ? theme.palette.success.main
+                              : theme.palette.text.primary,
+                        }}
+                      >
+                        {d}
+                      </ListItemText>
+                      {selected && (selected === d || selected.includes(d)) && (
+                        <ListItemIcon>
+                          <Check color={"success"} />
+                        </ListItemIcon>
+                      )}
+                    </ListItemButton>
+                  ))}
+            </List>
+          </Box>
+        </Popover>
+      </Box>
+    );
+  }
+);
+export default memo(Header);
 const StyledTab = styled(Tab, {
   shouldForwardProp: (prop) => prop !== "isFavorite",
 })(({ theme }) => ({
@@ -1099,306 +1178,312 @@ const StyledTab = styled(Tab, {
 
 const autocompleteService = { current: null };
 
-export const MapFilter = ({
-  newVechiles,
-  setNewVechiles,
-  setPickDate,
-  pickDate,
-  setVechilesList,
-  vechilesList,
-  singleVehicleMode,
-  handleVehicleClick,
-  isLoaded,
-  handleCitySearchClick,
-  handleLocationClick,
-  containersList,
-  setContainersList,
-  setContainersMarkerList,
-  handleResetSearchMode,
-  setTruckWeightList,
-  truckWeightList,
-  pins,
-  setShowPins,
-  route,
-  setShowRoute,
-  containerPins,
-  setShowContainerPins,
-  setActiveMapTab,
-  setZoom,
-  setContainersLiftsList,
-  containersLiftsList,
-  containersMarkerList,
-}) => {
-  const dispatch = useDispatch();
-  const {
-    selectedCity,
-    cityData,
-    vechiles,
-    zonesData,
-    locationsData,
-    activeMapTab,
-  } = useSelector((state) => state.mapReducer);
+export const MapFilter = memo(
+  ({
+    newVechiles,
+    setNewVechiles,
+    setPickDate,
+    pickDate,
+    setVechilesList,
+    vechilesList,
+    singleVehicleMode,
+    handleVehicleClick,
+    isLoaded,
+    handleCitySearchClick,
+    handleLocationClick,
+    containersList,
+    setContainersList,
+    setContainersMarkerList,
+    handleResetSearchMode,
+    setTruckWeightList,
+    truckWeightList,
+    pins,
+    setShowPins,
+    route,
+    setShowRoute,
+    containerPins,
+    setShowContainerPins,
+    setActiveMapTab,
+    setZoom,
+    setContainersLiftsList,
+    containersLiftsList,
+    containersMarkerList,
+  }) => {
+    const dispatch = useDispatch();
+    const {
+      selectedCity,
+      cityData,
+      vechiles,
+      zonesData,
+      locationsData,
+      activeMapTab,
+    } = useSelector((state) => state.mapReducer);
 
-  const [open, setOpen] = useState(null);
-  const [selectedStateCity, setStateSelectedCity] = useState([]);
-  const [selectedStateVechile, setSelectedStateVechile] = useState([]);
-  const [personName, setPersonName] = useState([]);
-  const [mapSearch, setMapSearch] = useState("");
+    const [open, setOpen] = useState(null);
+    const [selectedStateCity, setStateSelectedCity] = useState([]);
+    const [selectedStateVechile, setSelectedStateVechile] = useState([]);
+    const [personName, setPersonName] = useState([]);
+    const [mapSearch, setMapSearch] = useState("");
 
-  useEffect(() => {
-    if (activeMapTab === "mapFilter") {
-      setOpen(true);
-    } else {
-      setOpen(false);
-    }
-  }, [activeMapTab]);
-
-  useEffect(() => {
-    if (selectedCity) {
-      setStateSelectedCity(selectedCity);
-    } else {
-      setStateSelectedCity(selectedStateCity);
-    }
-  }, [selectedCity]);
-
-  const handleClick = (event) => {
-    setOpen((prev) => !prev);
-    setActiveMapTab(!open ? "mapFilter" : null);
-  };
-
-  const handleChange = (value, city = false) => {
-    if (!city) {
-      setSelectedStateVechile(value);
-    } else {
-      setStateSelectedCity(value);
-    }
-  };
-
-  const handleCloseFilter = (event) => {
-    if (
-      event &&
-      (event?.target?.localName === "body" ||
-        event.target.id === "mapTab" ||
-        event?.target?.parentNode?.id === "mapTab" ||
-        event?.target?.parentNode?.parentNode?.id === "mapTab")
-    ) {
-      return;
-    }
-    setOpen(null);
-    setValue(0);
-    dispatch(
-      setAllFilter({
-        activeMapTab: null,
-      })
-    );
-  };
-
-  const [value, setValue] = useState(0);
-
-  const handleChangeTab = (event, newValue) => {
-    setValue(newValue);
-  };
-
-  const [anchorEl, setAnchorEl] = useState(null);
-  const [mapSearchType, setMapSearchType] = useState("All");
-
-  const handleClickSetting = (event) => {
-    setAnchorEl(anchorEl ? null : event.currentTarget);
-  };
-
-  const openSetting = Boolean(anchorEl);
-  const id = openSetting ? "simple-popper" : undefined;
-
-  const searchSetting = [
-    { name: translate("All"), selected: true },
-    { name: translate("City"), selected: false },
-    { name: translate("Zone"), selected: false },
-    { name: translate("Location"), selected: false },
-  ];
-
-  const [checked, setChecked] = useState(false);
-
-  const handleChangeCollapse = () => {
-    setChecked((prev) => !prev);
-  };
-
-  const [allList, setAllList] = useState([]);
-
-  useEffect(() => {
-    setAllList([
-      ...cityData?.map((el) => {
-        return {
-          ...el,
-          name: el?.name,
-          type: "city",
-          lat: el?.city_coordinates?.lat,
-          lng: el?.city_coordinates?.lon,
-        };
-      }),
-      // ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
-      // ,
-      ...zonesData?.map((el) => {
-        return {
-          ...el,
-          name: el?.name,
-          type: "zones",
-          lat: el?.city_coordinates?.lat,
-          lng: el?.city_coordinates?.lon,
-        };
-      }),
-      ...locationsData?.map((el) => {
-        return {
-          ...el,
-          name: el?.address,
-          type: "location",
-          lat: el?.latitude,
-          lng: el?.longitude,
-        };
-      }),
-    ]);
-  }, [cityData, vechiles, zonesData, locationsData]);
-
-  const [filteredList, setFilteredList] = useState([]);
-  const [groubByData, setGroubByData] = useState([]);
-  useEffect(() => {
-    if (mapSearch && allList) {
-      const data = allList?.filter((el) =>
-        mapSearchType === "All"
-          ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-          : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-      );
-      console.log("allList", data, mapSearchType, allList);
-
-      var debounce_fun = _.debounce(function () {
-        setFilteredList(data);
-        setGroubByData(groupBy(data, "type"));
-      }, 2000);
-
-      debounce_fun();
-    } else {
-      setFilteredList([]);
-      setGroubByData(groupBy([], "type"));
-    }
-  }, [mapSearch, allList]);
-
-  // useEffect(() => {
-  //   if (!!filteredList.length) {
-  //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
-
-  //     handleGetCity(latLngValue)
-  //   } else {
-  //     handleGetCity()
-  //   }
-  // }, [filteredList])
-
-  const [placeValue, setPlaceValue] = useState(null);
-  const [inputValue, setInputValue] = useState("");
-  const [options, setOptions] = useState([]);
-  const loaded = useRef(false);
-
-  loaded.current = isLoaded;
-
-  const { loading } = useSelector((state) => state.mapReducer);
-
-  useEffect(() => {
-    //reset input value after filter
-    if (!loading) {
-      setPlaceValue(null);
-    }
-  }, [loading]);
-
-  const fetch = useMemo(
-    () =>
-      debounce((request, callback) => {
-        autocompleteService.current.getPlacePredictions(request, callback);
-      }, 400),
-    []
-  );
-
-  useEffect(() => {
-    let active = true;
-    if (!autocompleteService.current && window.google) {
-      autocompleteService.current =
-        new window.google.maps.places.AutocompleteService();
-    }
-    if (!autocompleteService.current) {
-      return undefined;
-    }
-
-    if (mapSearch === "") {
-      setOptions([]);
-      return undefined;
-    }
-
-    fetch(
-      { input: mapSearch, componentRestrictions: { country: "IL" } },
-      (results) => {
-        if (active) {
-          let newOptions = [];
-
-          if (results) {
-            newOptions = [...newOptions, ...results];
-          }
-
-          setOptions(newOptions);
-        }
-      }
-    );
-
-    return () => {
-      active = false;
-    };
-  }, [value, mapSearch, fetch]);
-
-  const handleCityData = (data) => {
-    var geocoder = new window.google.maps.Geocoder();
-    geocoder.geocode({ address: data.description }, function (results, status) {
-      if (status === window.google.maps.GeocoderStatus.OK) {
-        handleCitySearchClick(results);
+    useEffect(() => {
+      if (activeMapTab === "mapFilter") {
+        setOpen(true);
       } else {
-        alert("Can't find address: " + status);
+        setOpen(false);
       }
-    });
-  };
+    }, [activeMapTab]);
 
-  return (
-    <ClickAwayListener onClickAway={handleCloseFilter}>
-      <Drawer
-        anchor={"right"}
-        open={activeMapTab === "mapFilter"}
-        onClose={() => handleCloseFilter()}
-        onOpen={() => handleClick()}
-        ModalProps={{
-          slots: { backdrop: "div" },
-          slotProps: {
-            root: {
-              //override the fixed position + the size of backdrop
-              style: {
-                position: "absolute",
-                top: "unset",
-                bottom: "unset",
-                left: "unset",
-                right: "unset",
+    useEffect(() => {
+      if (selectedCity) {
+        setStateSelectedCity(selectedCity);
+      } else {
+        setStateSelectedCity(selectedStateCity);
+      }
+    }, [selectedCity]);
+
+    const handleClick = (event) => {
+      setOpen((prev) => !prev);
+      setActiveMapTab(!open ? "mapFilter" : null);
+    };
+
+    const handleChange = (value, city = false) => {
+      if (!city) {
+        setSelectedStateVechile(value);
+      } else {
+        setStateSelectedCity(value);
+      }
+    };
+
+    const handleCloseFilter = (event) => {
+      if (
+        event &&
+        (event?.target?.localName === "body" ||
+          event.target.id === "mapTab" ||
+          event?.target?.parentNode?.id === "mapTab" ||
+          event?.target?.parentNode?.parentNode?.id === "mapTab")
+      ) {
+        return;
+      }
+      setOpen(null);
+      setValue(0);
+      dispatch(
+        setAllFilter({
+          activeMapTab: null,
+        })
+      );
+    };
+
+    const [value, setValue] = useState(0);
+
+    const handleChangeTab = (event, newValue) => {
+      setValue(newValue);
+    };
+
+    const [anchorEl, setAnchorEl] = useState(null);
+    const [mapSearchType, setMapSearchType] = useState("All");
+
+    const handleClickSetting = (event) => {
+      setAnchorEl(anchorEl ? null : event.currentTarget);
+    };
+
+    const openSetting = Boolean(anchorEl);
+    const id = openSetting ? "simple-popper" : undefined;
+
+    const searchSetting = [
+      { name: translate("All"), selected: true },
+      { name: translate("City"), selected: false },
+      { name: translate("Zone"), selected: false },
+      { name: translate("Location"), selected: false },
+    ];
+
+    const [checked, setChecked] = useState(false);
+
+    const handleChangeCollapse = () => {
+      setChecked((prev) => !prev);
+    };
+
+    const [allList, setAllList] = useState([]);
+
+    useEffect(() => {
+      setAllList([
+        ...cityData?.map((el) => {
+          return {
+            ...el,
+            name: el?.name,
+            type: "city",
+            lat: el?.city_coordinates?.lat,
+            lng: el?.city_coordinates?.lon,
+          };
+        }),
+        // ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
+        // ,
+        ...zonesData?.map((el) => {
+          return {
+            ...el,
+            name: el?.name,
+            type: "zones",
+            lat: el?.city_coordinates?.lat,
+            lng: el?.city_coordinates?.lon,
+          };
+        }),
+        ...locationsData?.map((el) => {
+          return {
+            ...el,
+            name: el?.address,
+            type: "location",
+            lat: el?.latitude,
+            lng: el?.longitude,
+          };
+        }),
+      ]);
+    }, [cityData, vechiles, zonesData, locationsData]);
+
+    const [filteredList, setFilteredList] = useState([]);
+    const [groubByData, setGroubByData] = useState([]);
+    useEffect(() => {
+      if (mapSearch && allList) {
+        const data = allList?.filter((el) =>
+          mapSearchType === "All"
+            ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+            : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
+              el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+        );
+        console.log("allList", data, mapSearchType, allList);
+
+        var debounce_fun = _.debounce(function () {
+          setFilteredList(data);
+          setGroubByData(groupBy(data, "type"));
+        }, 2000);
+
+        debounce_fun();
+      } else {
+        setFilteredList([]);
+        setGroubByData(groupBy([], "type"));
+      }
+    }, [mapSearch, allList]);
+
+    // useEffect(() => {
+    //   if (!!filteredList.length) {
+    //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
+
+    //     handleGetCity(latLngValue)
+    //   } else {
+    //     handleGetCity()
+    //   }
+    // }, [filteredList])
+
+    const [placeValue, setPlaceValue] = useState(null);
+    const [inputValue, setInputValue] = useState("");
+    const [options, setOptions] = useState([]);
+    const loaded = useRef(false);
+
+    loaded.current = isLoaded;
+
+    const { loading } = useSelector((state) => state.mapReducer);
+
+    useEffect(() => {
+      //reset input value after filter
+      if (!loading) {
+        setPlaceValue(null);
+      }
+    }, [loading]);
+
+    const fetch = useMemo(
+      () =>
+        debounce((request, callback) => {
+          autocompleteService.current.getPlacePredictions(request, callback);
+        }, 400),
+      []
+    );
+
+    useEffect(() => {
+      let active = true;
+      if (!autocompleteService.current && window.google) {
+        autocompleteService.current =
+          new window.google.maps.places.AutocompleteService();
+      }
+      if (!autocompleteService.current) {
+        return undefined;
+      }
+
+      if (mapSearch === "") {
+        setOptions([]);
+        return undefined;
+      }
+
+      fetch(
+        { input: mapSearch, componentRestrictions: { country: "IL" } },
+        (results) => {
+          if (active) {
+            let newOptions = [];
+
+            if (results) {
+              newOptions = [...newOptions, ...results];
+            }
+
+            setOptions(newOptions);
+          }
+        }
+      );
+
+      return () => {
+        active = false;
+      };
+    }, [value, mapSearch, fetch]);
+
+    const handleCityData = (data) => {
+      var geocoder = new window.google.maps.Geocoder();
+      geocoder.geocode(
+        { address: data.description },
+        function (results, status) {
+          if (status === window.google.maps.GeocoderStatus.OK) {
+            handleCitySearchClick(results);
+          } else {
+            alert("Can't find address: " + status);
+          }
+        }
+      );
+    };
+
+    return (
+      <ClickAwayListener onClickAway={handleCloseFilter}>
+        <Drawer
+          disableScrollLock={true}
+
+          anchor={"right"}
+          open={activeMapTab === "mapFilter"}
+          onClose={() => handleCloseFilter()}
+          onOpen={() => handleClick()}
+          ModalProps={{
+            slots: { backdrop: "div" },
+            slotProps: {
+              root: {
+                //override the fixed position + the size of backdrop
+                style: {
+                  position: "absolute",
+                  top: "unset",
+                  bottom: "unset",
+                  left: "unset",
+                  right: "unset",
+                },
               },
             },
-          },
-        }}
-      >
-        <Box width={"465px"} p={2}>
-          <Box
-            display={"flex"}
-            alignItems={"center"}
-            justifyContent={"space-between"}
-          >
-            <Typography>{translate("Filter Map")}</Typography>
-            <IconButton onClick={handleCloseFilter}>
-              <Close fontSize="small" sx={{ fill: "#000" }} />
-            </IconButton>
-          </Box>
+          }}
+        >
+          <Box width={"465px"} p={2}>
+            <Box
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-between"}
+            >
+              <Typography>{translate("Filter Map")}</Typography>
+              <IconButton onClick={handleCloseFilter}>
+                <Close fontSize="small" sx={{ fill: "#000" }} />
+              </IconButton>
+            </Box>
 
-          {/* Map Search Section Start */}
-          {/* <Box>
+            {/* Map Search Section Start */}
+            {/* <Box>
               <Box display={"flex"} alignItems={"center"}>
                 <TextField
                   id="input-with-icon-textfield"
@@ -1490,36 +1575,465 @@ export const MapFilter = ({
                 </>
               )}
             </Box>  */}
-          {/* Map Search Section End */}
+            {/* Map Search Section End */}
 
-          <Divider />
-          {mapSearch.length === 0 && (
-            <Box>
-              <Tabs
-                indicatorColor="white"
-                value={value}
-                onChange={handleChangeTab}
-                aria-label="basic tabs example"
+            <Divider />
+            {mapSearch.length === 0 && (
+              <Box>
+                <Tabs
+                  indicatorColor="white"
+                  value={value}
+                  onChange={handleChangeTab}
+                  aria-label="basic tabs example"
+                >
+                  <StyledTab
+                    label={
+                      <Typography
+                        textTransform={"capitalize"}
+                        fontSize={"13px"}
+                      >
+                        {translate("Map Elements")}
+                      </Typography>
+                    }
+                  />
+                  <StyledTab
+                    label={
+                      <Typography
+                        textTransform={"capitalize"}
+                        fontSize={"13px"}
+                      >
+                        {translate("Vehicle Route")}
+                      </Typography>
+                    }
+                  />
+                </Tabs>
+                <Divider />
+
+                <TabPanel value={value} index={0}>
+                  <VehicleList
+                    newVechiles={newVechiles}
+                    setNewVechiles={setNewVechiles}
+                    setVechilesList={setVechilesList}
+                    vechilesList={vechilesList}
+                    containersList={containersList}
+                    setContainersList={setContainersList}
+                    setContainersMarkerList={setContainersMarkerList}
+                    setContainersLiftsList={setContainersLiftsList}
+                    containersLiftsList={containersLiftsList}
+                    setZoom={setZoom}
+                    containersMarkerList={containersMarkerList}
+                  />
+                </TabPanel>
+                <TabPanel value={value} index={1}>
+                  <VehicleRoute
+                    vechilesList={vechilesList}
+                    singleVehicleMode={singleVehicleMode}
+                    handleVehicleClick={handleVehicleClick}
+                    pins={pins}
+                    setShowPins={setShowPins}
+                    route={route}
+                    setShowRoute={setShowRoute}
+                    setZoom={setZoom}
+                  />
+                </TabPanel>
+
+                <TabPanel value={value} index={3}>
+                  <TruckWeightTab
+                    truckWeightList={truckWeightList}
+                    setZoom={setZoom}
+                  />
+                </TabPanel>
+              </Box>
+            )}
+          </Box>
+        </Drawer>
+      </ClickAwayListener>
+    );
+  }
+);
+
+export const MapSearch = memo(
+  ({
+    filteredList,
+    groubByData,
+    mapSearchType,
+    handleLocationClick,
+    options,
+    handleCityData,
+  }) => {
+    return (
+      <>
+        <Box
+          display={"flex"}
+          gap={"5px"}
+          justifyContent={"space-between"}
+          alignItems={"center"}
+        >
+          <Box>
+            <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
+              {filteredList?.length} {translate("Results")}
+            </Typography>
+            <Box
+              width={"4px"}
+              borderRadius={"50%"}
+              height={"4px"}
+              bgcolor={"grey5.main"}
+            ></Box>
+          </Box>
+
+          {groubByData &&
+            Object.keys(groubByData)
+              ?.filter((el) => {
+                if (mapSearchType?.toLowerCase() === "all") {
+                  return el;
+                }
+                return mapSearchType?.toLowerCase() === el.toLowerCase();
+              })
+              ?.map((key) => (
+                <Typography
+                  sx={{ fontSize: "13px" }}
+                  textTransform="capitalize"
+                  color={"grey5.main"}
+                >
+                  {key} &gt; {groubByData[key]?.length} item .
+                </Typography>
+              ))}
+        </Box>
+
+        <Box maxHeight={"82vh"} sx={{ overflowX: "auto" }}>
+          {filteredList &&
+            filteredList.map((data) => (
+              <Box
+                sx={{ cursor: "pointer" }}
+                onClick={() => handleLocationClick(data)}
+                p={"10px"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"space-between"}
               >
-                <StyledTab
-                  label={
-                    <Typography textTransform={"capitalize"} fontSize={"13px"}>
-                      {translate("Map Elements")}
-                    </Typography>
-                  }
-                />
-                <StyledTab
-                  label={
-                    <Typography textTransform={"capitalize"} fontSize={"13px"}>
-                      {translate("Vehicle Route")}
-                    </Typography>
-                  }
-                />
-              </Tabs>
-              <Divider />
+                <Box display={"flex"} alignItems={"center"} gap={"20px"}>
+                  <Box display={"flex"} gap={"14px"} alignItems={"center"}>
+                    <RoomIcon sx={{ color: "grey1.main" }} />
+                    <Typography>{data?.name}</Typography>
+                  </Box>
+                  <KeyboardArrowRight />
+                </Box>
 
+                <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
+                  {data?.type ?? "google"}
+                </Typography>
+              </Box>
+            ))}
+        </Box>
+        <Box maxHeight={"82vh"} sx={{ overflowX: "auto" }}>
+          {options &&
+            options.map((data) => (
+              <Box
+                sx={{ cursor: "pointer" }}
+                onClick={() => handleCityData(data)}
+                p={"10px"}
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"space-between"}
+              >
+                <Box display={"flex"} alignItems={"center"} gap={"20px"}>
+                  <Box display={"flex"} gap={"14px"} alignItems={"center"}>
+                    <RoomIcon sx={{ color: "grey1.main" }} />
+                    <Typography>{data?.description}</Typography>
+                  </Box>
+                  <KeyboardArrowRight />
+                </Box>
+                <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
+                  {"google"}
+                </Typography>
+              </Box>
+            ))}
+        </Box>
+      </>
+    );
+  }
+);
+export const ContainerFilter = memo(
+  ({
+    newVechiles,
+    setNewVechiles,
+    setVechilesList,
+    vechilesList,
+    isLoaded,
+    handleCitySearchClick,
+    containersList,
+    setContainersList,
+    setContainersMarkerList,
+
+    setActiveMapTab,
+    setShowContainerPins,
+    setZoom,
+    containerPins,
+    setContainersLiftsList,
+    containersLiftsList,
+  }) => {
+    const dispatch = useDispatch();
+    const { selectedCity, activeMapTab } = useSelector(
+      (state) => state.mapReducer
+    );
+
+    const [open, setOpen] = useState(null);
+    const [selectedStateCity, setStateSelectedCity] = useState([]);
+    const [selectedStateVechile, setSelectedStateVechile] = useState([]);
+    const [personName, setPersonName] = useState([]);
+    const [mapSearch, setMapSearch] = useState("");
+
+    useEffect(() => {
+      if (activeMapTab === "container") {
+        setOpen(true);
+      } else {
+        setOpen(false);
+      }
+    }, [activeMapTab]);
+
+    useEffect(() => {
+      if (selectedCity) {
+        setStateSelectedCity(selectedCity);
+      } else {
+        setStateSelectedCity(selectedStateCity);
+      }
+    }, [selectedCity]);
+
+    const handleClick = (event) => {
+      setOpen((prev) => !prev);
+      setShowContainerPins(true);
+      setActiveMapTab(!open ? "container" : null);
+    };
+
+    const handleChange = (value, city = false) => {
+      if (!city) {
+        setSelectedStateVechile(value);
+      } else {
+        setStateSelectedCity(value);
+      }
+    };
+
+    const handleCloseFilter = (event) => {
+      console.log("event", event);
+
+      if (
+        event &&
+        (event?.target?.localName === "body" ||
+          event.target.id === "mapTab" ||
+          event?.target?.parentNode?.id === "mapTab" ||
+          event?.target?.parentNode?.parentNode?.id === "mapTab")
+      ) {
+        return;
+      }
+
+      setOpen(null);
+      dispatch(
+        setAllFilter({
+          activeMapTab: null,
+        })
+      );
+    };
+
+    const [value, setValue] = useState(0);
+
+    const [anchorEl, setAnchorEl] = useState(null);
+    const [mapSearchType, setMapSearchType] = useState("All");
+
+    const openSetting = Boolean(anchorEl);
+    const id = openSetting ? "simple-popper" : undefined;
+
+    const [checked, setChecked] = useState(false);
+
+    const handleChangeCollapse = () => {
+      setChecked((prev) => !prev);
+    };
+
+    const [allList, setAllList] = useState([]);
+
+    const [filteredList, setFilteredList] = useState([]);
+    const [groubByData, setGroubByData] = useState([]);
+
+    useEffect(() => {
+      if (mapSearch && allList) {
+        const data = allList?.filter((el) =>
+          mapSearchType === "All"
+            ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+            : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
+              el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+        );
+
+        var debounce_fun = _.debounce(function () {
+          setFilteredList(data);
+          setGroubByData(groupBy(filteredList, "type"));
+        }, 2000);
+
+        debounce_fun();
+      }
+    }, [mapSearch, allList]);
+
+    // useEffect(() => {
+    //   if (!!filteredList.length) {
+    //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
+
+    //     handleGetCity(latLngValue)
+    //   } else {
+    //     handleGetCity()
+    //   }
+    // }, [filteredList])
+
+    const handleChangeTab = (event, newValue) => {
+      setValue(newValue);
+    };
+
+    const [placeValue, setPlaceValue] = useState(null);
+    const [inputValue, setInputValue] = useState("");
+    const [options, setOptions] = useState([]);
+    const loaded = useRef(false);
+
+    loaded.current = isLoaded;
+
+    const { loading } = useSelector((state) => state.mapReducer);
+
+    useEffect(() => {
+      //reset input value after filter
+      if (!loading) {
+        setPlaceValue(null);
+      }
+    }, [loading]);
+
+    const fetch = useMemo(
+      () =>
+        debounce((request, callback) => {
+          autocompleteService.current.getPlacePredictions(request, callback);
+        }, 400),
+      []
+    );
+
+    useEffect(() => {
+      let active = true;
+      if (!autocompleteService.current && window.google) {
+        autocompleteService.current =
+          new window.google.maps.places.AutocompleteService();
+      }
+      if (!autocompleteService.current) {
+        return undefined;
+      }
+
+      if (mapSearch === "") {
+        setOptions([]);
+        return undefined;
+      }
+
+      fetch(
+        { input: mapSearch, componentRestrictions: { country: "IL" } },
+        (results) => {
+          if (active) {
+            let newOptions = [];
+
+            if (results) {
+              newOptions = [...newOptions, ...results];
+            }
+
+            setOptions(newOptions);
+          }
+        }
+      );
+
+      return () => {
+        active = false;
+      };
+    }, [value, mapSearch, fetch]);
+
+    const handleCityData = (data) => {
+      var geocoder = new window.google.maps.Geocoder();
+      geocoder.geocode(
+        { address: data.description },
+        function (results, status) {
+          if (status === window.google.maps.GeocoderStatus.OK) {
+            handleCitySearchClick(results);
+          } else {
+            alert("Can't find address: " + status);
+          }
+        }
+      );
+    };
+
+    return (
+      <ClickAwayListener onClickAway={handleCloseFilter}>
+        <Drawer
+          disableScrollLock={true}
+
+          anchor={"right"}
+          open={activeMapTab === "container"}
+          onClose={() => handleCloseFilter()}
+          onOpen={() => handleClick()}
+          ModalProps={{
+            slots: { backdrop: "div" },
+            slotProps: {
+              root: {
+                //override the fixed position + the size of backdrop
+                style: {
+                  position: "absolute",
+                  top: "unset",
+                  bottom: "unset",
+                  left: "unset",
+                  right: "unset",
+                },
+              },
+            },
+          }}
+        >
+          <Box width={"585px"} p={2}>
+            <Box
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-between"}
+            >
+              <Box
+                display={"flex"}
+                alignItems={"center"}
+                gap={"10px"}
+                p={"10px 0"}
+              >
+                <img src={containerFilter} alt={"map"} />
+
+                <Typography fontSize={"19px"} fontWeight={500}>
+                  {translate("Containers")}
+                </Typography>
+              </Box>
+              <IconButton onClick={handleCloseFilter}>
+                <Close fontSize="small" sx={{ fill: "#000" }} />
+              </IconButton>
+            </Box>
+            <Divider />
+
+            <Tabs
+              indicatorColor="white"
+              value={value}
+              onChange={handleChangeTab}
+              aria-label="basic tabs example"
+            >
+              {" "}
+              <StyledTab
+                label={
+                  <Typography textTransform={"capitalize"} fontSize={"13px"}>
+                    {translate("Container List")}
+                  </Typography>
+                }
+              />
+              <StyledTab
+                label={
+                  <Typography textTransform={"capitalize"} fontSize={"13px"}>
+                    {translate("Container Route")}
+                  </Typography>
+                }
+              />
+            </Tabs>
+            <Divider />
+
+            <Box>
               <TabPanel value={value} index={0}>
-                <VehicleList
+                <ContainerList
                   newVechiles={newVechiles}
                   setNewVechiles={setNewVechiles}
                   setVechilesList={setVechilesList}
@@ -1527,414 +2041,257 @@ export const MapFilter = ({
                   containersList={containersList}
                   setContainersList={setContainersList}
                   setContainersMarkerList={setContainersMarkerList}
-                  setContainersLiftsList={setContainersLiftsList}
-                  containersLiftsList={containersLiftsList}
                   setZoom={setZoom}
-                  containersMarkerList={containersMarkerList}
                 />
               </TabPanel>
               <TabPanel value={value} index={1}>
-                <VehicleRoute
-                  vechilesList={vechilesList}
-                  singleVehicleMode={singleVehicleMode}
-                  handleVehicleClick={handleVehicleClick}
-                  pins={pins}
-                  setShowPins={setShowPins}
-                  route={route}
-                  setShowRoute={setShowRoute}
+                <ContainerRoute
+                  containersList={containersList}
+                  setContainersList={setContainersList}
+                  setContainersMarkerList={setContainersMarkerList}
+                  setShowContainerPins={setShowContainerPins}
                   setZoom={setZoom}
-                />
-              </TabPanel>
-
-              <TabPanel value={value} index={3}>
-                <TruckWeightTab
-                  truckWeightList={truckWeightList}
-                  setZoom={setZoom}
+                  containerPins={containerPins}
+                  setContainersLiftsList={setContainersLiftsList}
+                  containersLiftsList={containersLiftsList}
                 />
               </TabPanel>
             </Box>
-          )}
-        </Box>
-      </Drawer>
-    </ClickAwayListener>
-  );
-};
-
-export const MapSearch = ({
-  filteredList,
-  groubByData,
-  mapSearchType,
-  handleLocationClick,
-  options,
-  handleCityData,
-}) => {
-  console.log("filteredList", filteredList, options);
-  return (
-    <>
-      <Box
-        display={"flex"}
-        gap={"5px"}
-        justifyContent={"space-between"}
-        alignItems={"center"}
-      >
-        <Box>
-          <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
-            {filteredList?.length} {translate("Results")}
-          </Typography>
-          <Box
-            width={"4px"}
-            borderRadius={"50%"}
-            height={"4px"}
-            bgcolor={"grey5.main"}
-          ></Box>
-        </Box>
-
-        {groubByData &&
-          Object.keys(groubByData)
-            ?.filter((el) => {
-              if (mapSearchType?.toLowerCase() === "all") {
-                return el;
-              }
-              return mapSearchType?.toLowerCase() === el.toLowerCase();
-            })
-            ?.map((key) => (
-              <Typography
-                sx={{ fontSize: "13px" }}
-                textTransform="capitalize"
-                color={"grey5.main"}
-              >
-                {key} &gt; {groubByData[key]?.length} item .
-              </Typography>
-            ))}
-      </Box>
-
-      <Box maxHeight={"82vh"} sx={{ overflowX: "auto" }}>
-        {filteredList &&
-          filteredList.map((data) => (
-            <Box
-              sx={{ cursor: "pointer" }}
-              onClick={() => handleLocationClick(data)}
-              p={"10px"}
-              display={"flex"}
-              alignItems={"center"}
-              justifyContent={"space-between"}
-            >
-              <Box display={"flex"} alignItems={"center"} gap={"20px"}>
-                <Box display={"flex"} gap={"14px"} alignItems={"center"}>
-                  <RoomIcon sx={{ color: "grey1.main" }} />
-                  <Typography>{data?.name}</Typography>
-                </Box>
-                <KeyboardArrowRight />
-              </Box>
-
-              <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
-                {data?.type ?? "google"}
-              </Typography>
-            </Box>
-          ))}
-      </Box>
-      <Box maxHeight={"82vh"} sx={{ overflowX: "auto" }}>
-        {options &&
-          options.map((data) => (
-            <Box
-              sx={{ cursor: "pointer" }}
-              onClick={() => handleCityData(data)}
-              p={"10px"}
-              display={"flex"}
-              alignItems={"center"}
-              justifyContent={"space-between"}
-            >
-              <Box display={"flex"} alignItems={"center"} gap={"20px"}>
-                <Box display={"flex"} gap={"14px"} alignItems={"center"}>
-                  <RoomIcon sx={{ color: "grey1.main" }} />
-                  <Typography>{data?.description}</Typography>
-                </Box>
-                <KeyboardArrowRight />
-              </Box>
-              <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
-                {"google"}
-              </Typography>
-            </Box>
-          ))}
-      </Box>
-    </>
-  );
-};
-export const ContainerFilter = ({
-  newVechiles,
-  setNewVechiles,
-  setVechilesList,
-  vechilesList,
-  isLoaded,
-  handleCitySearchClick,
-  containersList,
-  setContainersList,
-  setContainersMarkerList,
-
-  setActiveMapTab,
-  setShowContainerPins,
-  setZoom,
-  containerPins,
-  setContainersLiftsList,
-  containersLiftsList,
-}) => {
-  const dispatch = useDispatch();
-  const { selectedCity, activeMapTab } = useSelector(
-    (state) => state.mapReducer
-  );
-
-  const [open, setOpen] = useState(null);
-  const [selectedStateCity, setStateSelectedCity] = useState([]);
-  const [selectedStateVechile, setSelectedStateVechile] = useState([]);
-  const [personName, setPersonName] = useState([]);
-  const [mapSearch, setMapSearch] = useState("");
-
-  useEffect(() => {
-    if (activeMapTab === "container") {
-      setOpen(true);
-    } else {
-      setOpen(false);
-    }
-  }, [activeMapTab]);
-
-  useEffect(() => {
-    if (selectedCity) {
-      setStateSelectedCity(selectedCity);
-    } else {
-      setStateSelectedCity(selectedStateCity);
-    }
-  }, [selectedCity]);
-
-  const handleClick = (event) => {
-    setOpen((prev) => !prev);
-    setShowContainerPins(true);
-    setActiveMapTab(!open ? "container" : null);
-  };
-
-  const handleChange = (value, city = false) => {
-    if (!city) {
-      setSelectedStateVechile(value);
-    } else {
-      setStateSelectedCity(value);
-    }
-  };
-
-  const handleCloseFilter = (event) => {
-    console.log("event", event);
-
-    if (
-      event &&
-      (event?.target?.localName === "body" ||
-        event.target.id === "mapTab" ||
-        event?.target?.parentNode?.id === "mapTab" ||
-        event?.target?.parentNode?.parentNode?.id === "mapTab")
-    ) {
-      return;
-    }
-
-    setOpen(null);
-    dispatch(
-      setAllFilter({
-        activeMapTab: null,
-      })
+          </Box>
+        </Drawer>
+      </ClickAwayListener>
     );
-  };
+  }
+);
+export const WorkplanFilter = memo(
+  ({
+    newVechiles,
+    setNewVechiles,
+    setVechilesList,
+    vechilesList,
+    isLoaded,
+    containersList,
+    setContainersList,
+    setContainersMarkerList,
+    setActiveMapTab,
+    setZoom,
+  }) => {
+    const dispatch = useDispatch();
+    const { selectedCity, activeMapTab } = useSelector(
+      (state) => state.mapReducer
+    );
+    const [open, setOpen] = useState(null);
 
-  const [value, setValue] = useState(0);
+    useEffect(() => {
+      if (activeMapTab === "workplan") {
+        setOpen(true);
+      } else {
+        setOpen(false);
+      }
+    }, [activeMapTab]);
 
-  const [anchorEl, setAnchorEl] = useState(null);
-  const [mapSearchType, setMapSearchType] = useState("All");
+    const [selectedStateCity, setStateSelectedCity] = useState([]);
+    const [selectedStateVechile, setSelectedStateVechile] = useState([]);
+    const [personName, setPersonName] = useState([]);
+    const [mapSearch, setMapSearch] = useState("");
 
-  const openSetting = Boolean(anchorEl);
-  const id = openSetting ? "simple-popper" : undefined;
+    useEffect(() => {
+      if (selectedCity) {
+        setStateSelectedCity(selectedCity);
+      } else {
+        setStateSelectedCity(selectedStateCity);
+      }
+    }, [selectedCity]);
 
-  const [checked, setChecked] = useState(false);
+    const handleClick = (event) => {
+      setOpen((prev) => !prev);
+      setActiveMapTab(!open ? "workplan" : null);
+    };
 
-  const handleChangeCollapse = () => {
-    setChecked((prev) => !prev);
-  };
+    const handleCloseFilter = (event) => {
+      if (
+        event &&
+        (event?.target?.localName === "body" ||
+          event.target.id === "mapTab" ||
+          event?.target?.parentNode?.id === "mapTab" ||
+          event?.target?.parentNode?.parentNode?.id === "mapTab")
+      ) {
+        return;
+      }
+      setOpen(null);
+      dispatch(
+        setAllFilter({
+          activeMapTab: null,
+        })
+      );
+    };
 
-  const [allList, setAllList] = useState([]);
+    const [value, setValue] = useState(0);
 
-  const [filteredList, setFilteredList] = useState([]);
-  const [groubByData, setGroubByData] = useState([]);
+    const handleChangeTab = (event, newValue) => {
+      setValue(newValue);
+    };
 
-  useEffect(() => {
-    if (mapSearch && allList) {
-      const data = allList?.filter((el) =>
-        mapSearchType === "All"
-          ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-          : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+    const [anchorEl, setAnchorEl] = useState(null);
+    const [mapSearchType, setMapSearchType] = useState("All");
+
+    const openSetting = Boolean(anchorEl);
+    const id = openSetting ? "simple-popper" : undefined;
+
+    const searchSetting = [
+      { name: "All", selected: true },
+      { name: "City", selected: false },
+      { name: "Address", selected: false },
+      { name: "Zone", selected: false },
+      { name: "Location", selected: false },
+      { name: "Vehicle", selected: false },
+      { name: "Container", selected: false },
+    ];
+
+    const [checked, setChecked] = useState(false);
+
+    const handleChangeCollapse = () => {
+      setChecked((prev) => !prev);
+    };
+
+    const [allList, setAllList] = useState([]);
+
+    const [filteredList, setFilteredList] = useState([]);
+    const [groubByData, setGroubByData] = useState([]);
+
+    useEffect(() => {
+      if (mapSearch && allList) {
+        const data = allList?.filter((el) =>
+          mapSearchType === "All"
+            ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+            : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
+              el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+        );
+
+        var debounce_fun = _.debounce(function () {
+          setFilteredList(data);
+          setGroubByData(groupBy(filteredList, "type"));
+        }, 2000);
+
+        debounce_fun();
+      }
+    }, [mapSearch, allList]);
+
+    // useEffect(() => {
+    //   if (!!filteredList.length) {
+    //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
+
+    //     handleGetCity(latLngValue)
+    //   } else {
+    //     handleGetCity()
+    //   }
+    // }, [filteredList])
+
+    const [placeValue, setPlaceValue] = useState(null);
+    const [inputValue, setInputValue] = useState("");
+    const [options, setOptions] = useState([]);
+    const loaded = useRef(false);
+
+    loaded.current = isLoaded;
+
+    const { loading } = useSelector((state) => state.mapReducer);
+
+    useEffect(() => {
+      //reset input value after filter
+      if (!loading) {
+        setPlaceValue(null);
+      }
+    }, [loading]);
+
+    const fetch = useMemo(
+      () =>
+        debounce((request, callback) => {
+          autocompleteService.current.getPlacePredictions(request, callback);
+        }, 400),
+      []
+    );
+
+    useEffect(() => {
+      let active = true;
+      if (!autocompleteService.current && window.google) {
+        autocompleteService.current =
+          new window.google.maps.places.AutocompleteService();
+      }
+      if (!autocompleteService.current) {
+        return undefined;
+      }
+
+      if (mapSearch === "") {
+        setOptions([]);
+        return undefined;
+      }
+
+      fetch(
+        { input: mapSearch, componentRestrictions: { country: "IL" } },
+        (results) => {
+          if (active) {
+            let newOptions = [];
+
+            if (results) {
+              newOptions = [...newOptions, ...results];
+            }
+
+            setOptions(newOptions);
+          }
+        }
       );
 
-      var debounce_fun = _.debounce(function () {
-        setFilteredList(data);
-        setGroubByData(groupBy(filteredList, "type"));
-      }, 2000);
+      return () => {
+        active = false;
+      };
+    }, [value, mapSearch, fetch]);
 
-      debounce_fun();
-    }
-  }, [mapSearch, allList]);
+    return (
+      <ClickAwayListener onClickAway={handleCloseFilter}>
+        <Drawer
+          disableScrollLock={true}
 
-  // useEffect(() => {
-  //   if (!!filteredList.length) {
-  //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
-
-  //     handleGetCity(latLngValue)
-  //   } else {
-  //     handleGetCity()
-  //   }
-  // }, [filteredList])
-
-  const handleChangeTab = (event, newValue) => {
-    setValue(newValue);
-  };
-
-  const [placeValue, setPlaceValue] = useState(null);
-  const [inputValue, setInputValue] = useState("");
-  const [options, setOptions] = useState([]);
-  const loaded = useRef(false);
-
-  loaded.current = isLoaded;
-
-  const { loading } = useSelector((state) => state.mapReducer);
-
-  useEffect(() => {
-    //reset input value after filter
-    if (!loading) {
-      setPlaceValue(null);
-    }
-  }, [loading]);
-
-  const fetch = useMemo(
-    () =>
-      debounce((request, callback) => {
-        autocompleteService.current.getPlacePredictions(request, callback);
-      }, 400),
-    []
-  );
-
-  useEffect(() => {
-    let active = true;
-    if (!autocompleteService.current && window.google) {
-      autocompleteService.current =
-        new window.google.maps.places.AutocompleteService();
-    }
-    if (!autocompleteService.current) {
-      return undefined;
-    }
-
-    if (mapSearch === "") {
-      setOptions([]);
-      return undefined;
-    }
-
-    fetch(
-      { input: mapSearch, componentRestrictions: { country: "IL" } },
-      (results) => {
-        if (active) {
-          let newOptions = [];
-
-          if (results) {
-            newOptions = [...newOptions, ...results];
-          }
-
-          setOptions(newOptions);
-        }
-      }
-    );
-
-    return () => {
-      active = false;
-    };
-  }, [value, mapSearch, fetch]);
-
-  const handleCityData = (data) => {
-    var geocoder = new window.google.maps.Geocoder();
-    geocoder.geocode({ address: data.description }, function (results, status) {
-      if (status === window.google.maps.GeocoderStatus.OK) {
-        handleCitySearchClick(results);
-      } else {
-        alert("Can't find address: " + status);
-      }
-    });
-  };
-
-  return (
-    <ClickAwayListener onClickAway={handleCloseFilter}>
-      <Drawer
-        anchor={"right"}
-        open={activeMapTab === "container"}
-        onClose={() => handleCloseFilter()}
-        onOpen={() => handleClick()}
-        ModalProps={{
-          slots: { backdrop: "div" },
-          slotProps: {
-            root: {
-              //override the fixed position + the size of backdrop
-              style: {
-                position: "absolute",
-                top: "unset",
-                bottom: "unset",
-                left: "unset",
-                right: "unset",
+          anchor={"right"}
+          open={activeMapTab === "workplan"}
+          onClose={() => handleCloseFilter()}
+          onOpen={() => handleClick()}
+          ModalProps={{
+            slots: { backdrop: "div" },
+            slotProps: {
+              root: {
+                //override the fixed position + the size of backdrop
+                style: {
+                  position: "absolute",
+                  top: "unset",
+                  bottom: "unset",
+                  left: "unset",
+                  right: "unset",
+                },
               },
             },
-          },
-        }}
-      >
-        <Box width={"585px"} p={2}>
-          <Box
-            display={"flex"}
-            alignItems={"center"}
-            justifyContent={"space-between"}
-          >
+          }}
+        >
+          <Box width={"585px"} p={2}>
             <Box
               display={"flex"}
               alignItems={"center"}
-              gap={"10px"}
-              p={"10px 0"}
+              justifyContent={"space-between"}
             >
-              <img src={containerFilter} alt={"map"} />
+              <Box display={"flex"} alignItems={"center"} gap={"10px"}>
+                <img src={workplanFilter} alt={"map"} />
 
-              <Typography fontSize={"19px"} fontWeight={500}>
-                {translate("Containers")}
-              </Typography>
+                <Typography fontSize={"19px"} fontWeight={500}>
+                  {translate("Workplan List")}
+                </Typography>
+              </Box>
+              <IconButton onClick={handleCloseFilter}>
+                <Close fontSize="small" sx={{ fill: "#000" }} />
+              </IconButton>
             </Box>
-            <IconButton onClick={handleCloseFilter}>
-              <Close fontSize="small" sx={{ fill: "#000" }} />
-            </IconButton>
-          </Box>
-          <Divider />
 
-          <Tabs
-            indicatorColor="white"
-            value={value}
-            onChange={handleChangeTab}
-            aria-label="basic tabs example"
-          >
-            {" "}
-            <StyledTab
-              label={
-                <Typography textTransform={"capitalize"} fontSize={"13px"}>
-                  {translate("Container List")}
-                </Typography>
-              }
-            />
-            <StyledTab
-              label={
-                <Typography textTransform={"capitalize"} fontSize={"13px"}>
-                  {translate("Container Route")}
-                </Typography>
-              }
-            />
-          </Tabs>
-          <Divider />
-
-          <Box>
-            <TabPanel value={value} index={0}>
-              <ContainerList
+            <Divider />
+            <Box>
+              <WorkplanList
                 newVechiles={newVechiles}
                 setNewVechiles={setNewVechiles}
                 setVechilesList={setVechilesList}
@@ -1944,510 +2301,261 @@ export const ContainerFilter = ({
                 setContainersMarkerList={setContainersMarkerList}
                 setZoom={setZoom}
               />
-            </TabPanel>
-            <TabPanel value={value} index={1}>
-              <ContainerRoute
-                containersList={containersList}
-                setContainersList={setContainersList}
-                setContainersMarkerList={setContainersMarkerList}
-                setShowContainerPins={setShowContainerPins}
-                setZoom={setZoom}
-                containerPins={containerPins}
-                setContainersLiftsList={setContainersLiftsList}
-                containersLiftsList={containersLiftsList}
-              />
-            </TabPanel>
-          </Box>
-        </Box>
-      </Drawer>
-    </ClickAwayListener>
-  );
-};
-export const WorkplanFilter = ({
-  newVechiles,
-  setNewVechiles,
-  setVechilesList,
-  vechilesList,
-  isLoaded,
-  containersList,
-  setContainersList,
-  setContainersMarkerList,
-  setActiveMapTab,
-  setZoom,
-}) => {
-  const dispatch = useDispatch();
-  const { selectedCity, activeMapTab } = useSelector(
-    (state) => state.mapReducer
-  );
-  const [open, setOpen] = useState(null);
-
-  useEffect(() => {
-    if (activeMapTab === "workplan") {
-      setOpen(true);
-    } else {
-      setOpen(false);
-    }
-  }, [activeMapTab]);
-
-  const [selectedStateCity, setStateSelectedCity] = useState([]);
-  const [selectedStateVechile, setSelectedStateVechile] = useState([]);
-  const [personName, setPersonName] = useState([]);
-  const [mapSearch, setMapSearch] = useState("");
-
-  useEffect(() => {
-    if (selectedCity) {
-      setStateSelectedCity(selectedCity);
-    } else {
-      setStateSelectedCity(selectedStateCity);
-    }
-  }, [selectedCity]);
-
-  const handleClick = (event) => {
-    setOpen((prev) => !prev);
-    setActiveMapTab(!open ? "workplan" : null);
-  };
-
-  const handleCloseFilter = (event) => {
-    if (
-      event &&
-      (event?.target?.localName === "body" ||
-        event.target.id === "mapTab" ||
-        event?.target?.parentNode?.id === "mapTab" ||
-        event?.target?.parentNode?.parentNode?.id === "mapTab")
-    ) {
-      return;
-    }
-    setOpen(null);
-    dispatch(
-      setAllFilter({
-        activeMapTab: null,
-      })
-    );
-  };
-
-  const [value, setValue] = useState(0);
-
-  const handleChangeTab = (event, newValue) => {
-    setValue(newValue);
-  };
-
-  const [anchorEl, setAnchorEl] = useState(null);
-  const [mapSearchType, setMapSearchType] = useState("All");
-
-  const openSetting = Boolean(anchorEl);
-  const id = openSetting ? "simple-popper" : undefined;
-
-  const searchSetting = [
-    { name: "All", selected: true },
-    { name: "City", selected: false },
-    { name: "Address", selected: false },
-    { name: "Zone", selected: false },
-    { name: "Location", selected: false },
-    { name: "Vehicle", selected: false },
-    { name: "Container", selected: false },
-  ];
-
-  const [checked, setChecked] = useState(false);
-
-  const handleChangeCollapse = () => {
-    setChecked((prev) => !prev);
-  };
-
-  const [allList, setAllList] = useState([]);
-
-  const [filteredList, setFilteredList] = useState([]);
-  const [groubByData, setGroubByData] = useState([]);
-
-  useEffect(() => {
-    if (mapSearch && allList) {
-      const data = allList?.filter((el) =>
-        mapSearchType === "All"
-          ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-          : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-      );
-
-      var debounce_fun = _.debounce(function () {
-        setFilteredList(data);
-        setGroubByData(groupBy(filteredList, "type"));
-      }, 2000);
-
-      debounce_fun();
-    }
-  }, [mapSearch, allList]);
-
-  // useEffect(() => {
-  //   if (!!filteredList.length) {
-  //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
-
-  //     handleGetCity(latLngValue)
-  //   } else {
-  //     handleGetCity()
-  //   }
-  // }, [filteredList])
-
-  const [placeValue, setPlaceValue] = useState(null);
-  const [inputValue, setInputValue] = useState("");
-  const [options, setOptions] = useState([]);
-  const loaded = useRef(false);
-
-  loaded.current = isLoaded;
-
-  const { loading } = useSelector((state) => state.mapReducer);
-
-  useEffect(() => {
-    //reset input value after filter
-    if (!loading) {
-      setPlaceValue(null);
-    }
-  }, [loading]);
-
-  const fetch = useMemo(
-    () =>
-      debounce((request, callback) => {
-        autocompleteService.current.getPlacePredictions(request, callback);
-      }, 400),
-    []
-  );
-
-  useEffect(() => {
-    let active = true;
-    if (!autocompleteService.current && window.google) {
-      autocompleteService.current =
-        new window.google.maps.places.AutocompleteService();
-    }
-    if (!autocompleteService.current) {
-      return undefined;
-    }
-
-    if (mapSearch === "") {
-      setOptions([]);
-      return undefined;
-    }
-
-    fetch(
-      { input: mapSearch, componentRestrictions: { country: "IL" } },
-      (results) => {
-        if (active) {
-          let newOptions = [];
-
-          if (results) {
-            newOptions = [...newOptions, ...results];
-          }
-
-          setOptions(newOptions);
-        }
-      }
-    );
-
-    return () => {
-      active = false;
-    };
-  }, [value, mapSearch, fetch]);
-
-  return (
-    <ClickAwayListener onClickAway={handleCloseFilter}>
-      <Drawer
-        anchor={"right"}
-        open={activeMapTab === "workplan"}
-        onClose={() => handleCloseFilter()}
-        onOpen={() => handleClick()}
-        ModalProps={{
-          slots: { backdrop: "div" },
-          slotProps: {
-            root: {
-              //override the fixed position + the size of backdrop
-              style: {
-                position: "absolute",
-                top: "unset",
-                bottom: "unset",
-                left: "unset",
-                right: "unset",
-              },
-            },
-          },
-        }}
-      >
-        <Box width={"585px"} p={2}>
-          <Box
-            display={"flex"}
-            alignItems={"center"}
-            justifyContent={"space-between"}
-          >
-            <Box display={"flex"} alignItems={"center"} gap={"10px"}>
-              <img src={workplanFilter} alt={"map"} />
-
-              <Typography fontSize={"19px"} fontWeight={500}>
-                {translate("Workplan List")}
-              </Typography>
             </Box>
-            <IconButton onClick={handleCloseFilter}>
-              <Close fontSize="small" sx={{ fill: "#000" }} />
-            </IconButton>
           </Box>
-
-          <Divider />
-          <Box>
-            <WorkplanList
-              newVechiles={newVechiles}
-              setNewVechiles={setNewVechiles}
-              setVechilesList={setVechilesList}
-              vechilesList={vechilesList}
-              containersList={containersList}
-              setContainersList={setContainersList}
-              setContainersMarkerList={setContainersMarkerList}
-              setZoom={setZoom}
-            />
-          </Box>
-        </Box>
-      </Drawer>
-    </ClickAwayListener>
-  );
-};
-export const TruckWeight = ({
-  setTruckWeightList,
-  truckWeightList,
-  isLoaded,
-  setActiveMapTab,
-  setZoom,
-}) => {
-  const dispatch = useDispatch();
-
-  const { selectedCity, activeMapTab } = useSelector(
-    (state) => state.mapReducer
-  );
-  useEffect(() => {
-    if (activeMapTab === "truck") {
-      setOpen(true);
-    } else {
-      setOpen(false);
-    }
-  }, [activeMapTab]);
-  const [open, setOpen] = useState(null);
-  const [selectedStateCity, setStateSelectedCity] = useState([]);
-  const [selectedStateVechile, setSelectedStateVechile] = useState([]);
-  const [personName, setPersonName] = useState([]);
-  const [mapSearch, setMapSearch] = useState("");
-
-  useEffect(() => {
-    if (selectedCity) {
-      setStateSelectedCity(selectedCity);
-    } else {
-      setStateSelectedCity(selectedStateCity);
-    }
-  }, [selectedCity]);
-
-  const handleClick = (event) => {
-    setOpen((prev) => !prev);
-    setActiveMapTab(!open ? "truck" : null);
-  };
-
-  const handleCloseFilter = (event) => {
-    if (
-      event &&
-      (event?.target?.localName === "body" ||
-        event.target.id === "mapTab" ||
-        event?.target?.parentNode?.id === "mapTab" ||
-        event?.target?.parentNode?.parentNode?.id === "mapTab")
-    ) {
-      return;
-    }
-    setOpen(null);
-    dispatch(
-      setAllFilter({
-        activeMapTab: null,
-      })
+        </Drawer>
+      </ClickAwayListener>
     );
-  };
+  }
+);
+export const TruckWeight = memo(
+  ({
+    setTruckWeightList,
+    truckWeightList,
+    isLoaded,
+    setActiveMapTab,
+    setZoom,
+  }) => {
+    const dispatch = useDispatch();
 
-  const [value, setValue] = useState(0);
+    const { selectedCity, activeMapTab } = useSelector(
+      (state) => state.mapReducer
+    );
+    useEffect(() => {
+      if (activeMapTab === "truck") {
+        setOpen(true);
+      } else {
+        setOpen(false);
+      }
+    }, [activeMapTab]);
+    const [open, setOpen] = useState(null);
+    const [selectedStateCity, setStateSelectedCity] = useState([]);
+    const [selectedStateVechile, setSelectedStateVechile] = useState([]);
+    const [personName, setPersonName] = useState([]);
+    const [mapSearch, setMapSearch] = useState("");
 
-  const handleChangeTab = (event, newValue) => {
-    setValue(newValue);
-  };
+    useEffect(() => {
+      if (selectedCity) {
+        setStateSelectedCity(selectedCity);
+      } else {
+        setStateSelectedCity(selectedStateCity);
+      }
+    }, [selectedCity]);
 
-  const [anchorEl, setAnchorEl] = useState(null);
-  const [mapSearchType, setMapSearchType] = useState("All");
+    const handleClick = (event) => {
+      setOpen((prev) => !prev);
+      setActiveMapTab(!open ? "truck" : null);
+    };
 
-  const openSetting = Boolean(anchorEl);
-  const id = openSetting ? "simple-popper" : undefined;
+    const handleCloseFilter = (event) => {
+      if (
+        event &&
+        (event?.target?.localName === "body" ||
+          event.target.id === "mapTab" ||
+          event?.target?.parentNode?.id === "mapTab" ||
+          event?.target?.parentNode?.parentNode?.id === "mapTab")
+      ) {
+        return;
+      }
+      setOpen(null);
+      dispatch(
+        setAllFilter({
+          activeMapTab: null,
+        })
+      );
+    };
 
-  const searchSetting = [
-    { name: "All", selected: true },
-    { name: "City", selected: false },
-    { name: "Address", selected: false },
-    { name: "Zone", selected: false },
-    { name: "Location", selected: false },
-    { name: "Vehicle", selected: false },
-    { name: "Container", selected: false },
-  ];
+    const [value, setValue] = useState(0);
 
-  const [checked, setChecked] = useState(false);
+    const handleChangeTab = (event, newValue) => {
+      setValue(newValue);
+    };
 
-  const handleChangeCollapse = () => {
-    setChecked((prev) => !prev);
-  };
+    const [anchorEl, setAnchorEl] = useState(null);
+    const [mapSearchType, setMapSearchType] = useState("All");
 
-  const [allList, setAllList] = useState([]);
+    const openSetting = Boolean(anchorEl);
+    const id = openSetting ? "simple-popper" : undefined;
 
-  const [filteredList, setFilteredList] = useState([]);
-  const [groubByData, setGroubByData] = useState([]);
+    const searchSetting = [
+      { name: "All", selected: true },
+      { name: "City", selected: false },
+      { name: "Address", selected: false },
+      { name: "Zone", selected: false },
+      { name: "Location", selected: false },
+      { name: "Vehicle", selected: false },
+      { name: "Container", selected: false },
+    ];
 
-  useEffect(() => {
-    if (mapSearch && allList) {
-      const data = allList?.filter((el) =>
-        mapSearchType === "All"
-          ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-          : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+    const [checked, setChecked] = useState(false);
+
+    const handleChangeCollapse = () => {
+      setChecked((prev) => !prev);
+    };
+
+    const [allList, setAllList] = useState([]);
+
+    const [filteredList, setFilteredList] = useState([]);
+    const [groubByData, setGroubByData] = useState([]);
+
+    useEffect(() => {
+      if (mapSearch && allList) {
+        const data = allList?.filter((el) =>
+          mapSearchType === "All"
+            ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+            : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
+              el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+        );
+
+        var debounce_fun = _.debounce(function () {
+          setFilteredList(data);
+          setGroubByData(groupBy(filteredList, "type"));
+        }, 2000);
+
+        debounce_fun();
+      }
+    }, [mapSearch, allList]);
+
+    // useEffect(() => {
+    //   if (!!filteredList.length) {
+    //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
+
+    //     handleGetCity(latLngValue)
+    //   } else {
+    //     handleGetCity()
+    //   }
+    // }, [filteredList])
+
+    const [placeValue, setPlaceValue] = useState(null);
+    const [inputValue, setInputValue] = useState("");
+    const [options, setOptions] = useState([]);
+    const loaded = useRef(false);
+
+    loaded.current = isLoaded;
+
+    const { loading } = useSelector((state) => state.mapReducer);
+
+    useEffect(() => {
+      //reset input value after filter
+      if (!loading) {
+        setPlaceValue(null);
+      }
+    }, [loading]);
+
+    const fetch = useMemo(
+      () =>
+        debounce((request, callback) => {
+          autocompleteService.current.getPlacePredictions(request, callback);
+        }, 400),
+      []
+    );
+
+    useEffect(() => {
+      let active = true;
+      if (!autocompleteService.current && window.google) {
+        autocompleteService.current =
+          new window.google.maps.places.AutocompleteService();
+      }
+      if (!autocompleteService.current) {
+        return undefined;
+      }
+
+      if (mapSearch === "") {
+        setOptions(value ? [value] : []);
+        return undefined;
+      }
+
+      fetch(
+        { input: mapSearch, componentRestrictions: { country: "IL" } },
+        (results) => {
+          if (active) {
+            let newOptions = [];
+
+            if (value) {
+              newOptions = [value];
+            }
+
+            if (results) {
+              newOptions = [...newOptions, ...results];
+            }
+
+            setOptions(newOptions);
+          }
+        }
       );
 
-      var debounce_fun = _.debounce(function () {
-        setFilteredList(data);
-        setGroubByData(groupBy(filteredList, "type"));
-      }, 2000);
+      return () => {
+        active = false;
+      };
+    }, [value, mapSearch, fetch]);
 
-      debounce_fun();
-    }
-  }, [mapSearch, allList]);
+    return (
+      <ClickAwayListener onClickAway={handleCloseFilter}>
+        <Drawer
+          anchor={"right"}
+          disableScrollLock={true}
 
-  // useEffect(() => {
-  //   if (!!filteredList.length) {
-  //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
-
-  //     handleGetCity(latLngValue)
-  //   } else {
-  //     handleGetCity()
-  //   }
-  // }, [filteredList])
-
-  const [placeValue, setPlaceValue] = useState(null);
-  const [inputValue, setInputValue] = useState("");
-  const [options, setOptions] = useState([]);
-  const loaded = useRef(false);
-
-  loaded.current = isLoaded;
-
-  const { loading } = useSelector((state) => state.mapReducer);
-
-  useEffect(() => {
-    //reset input value after filter
-    if (!loading) {
-      setPlaceValue(null);
-    }
-  }, [loading]);
-
-  const fetch = useMemo(
-    () =>
-      debounce((request, callback) => {
-        autocompleteService.current.getPlacePredictions(request, callback);
-      }, 400),
-    []
-  );
-
-  useEffect(() => {
-    let active = true;
-    if (!autocompleteService.current && window.google) {
-      autocompleteService.current =
-        new window.google.maps.places.AutocompleteService();
-    }
-    if (!autocompleteService.current) {
-      return undefined;
-    }
-
-    if (mapSearch === "") {
-      setOptions(value ? [value] : []);
-      return undefined;
-    }
-
-    fetch(
-      { input: mapSearch, componentRestrictions: { country: "IL" } },
-      (results) => {
-        if (active) {
-          let newOptions = [];
-
-          if (value) {
-            newOptions = [value];
-          }
-
-          if (results) {
-            newOptions = [...newOptions, ...results];
-          }
-
-          setOptions(newOptions);
-        }
-      }
-    );
-
-    return () => {
-      active = false;
-    };
-  }, [value, mapSearch, fetch]);
-
-  return (
-    <ClickAwayListener onClickAway={handleCloseFilter}>
-      <Drawer
-        anchor={"right"}
-        open={activeMapTab === "truck"}
-        onClose={() => handleCloseFilter()}
-        onOpen={() => handleClick()}
-        ModalProps={{
-          slots: { backdrop: "div" },
-          slotProps: {
-            root: {
-              //override the fixed position + the size of backdrop
-              style: {
-                position: "absolute",
-                top: "unset",
-                bottom: "unset",
-                left: "unset",
-                right: "unset",
+          open={activeMapTab === "truck"}
+          onClose={() => handleCloseFilter()}
+          onOpen={() => handleClick()}
+          ModalProps={{
+            slots: { backdrop: "div" },
+            slotProps: {
+              root: {
+                //override the fixed position + the size of backdrop
+                style: {
+                  position: "absolute",
+                  top: "unset",
+                  bottom: "unset",
+                  left: "unset",
+                  right: "unset",
+                },
               },
             },
-          },
-        }}
-      >
-        <Box width={"585px"} p={2}>
-          <Box
-            display={"flex"}
-            alignItems={"center"}
-            justifyContent={"space-between"}
-          >
+          }}
+        >
+          <Box width={"585px"} p={2}>
             <Box
               display={"flex"}
               alignItems={"center"}
-              gap={"10px"}
-              p={"10px 0"}
+              justifyContent={"space-between"}
             >
-              <img src={dumpTruck} alt={"map"} />
+              <Box
+                display={"flex"}
+                alignItems={"center"}
+                gap={"10px"}
+                p={"10px 0"}
+              >
+                <img src={dumpTruck} alt={"map"} />
 
-              <Typography fontSize={"19px"} fontWeight={500}>
-                {" "}
-                {translate("Truck Weight")}
-              </Typography>
+                <Typography fontSize={"19px"} fontWeight={500}>
+                  {" "}
+                  {translate("Truck Weight")}
+                </Typography>
+              </Box>
+              <IconButton onClick={handleCloseFilter}>
+                <Close fontSize="small" sx={{ fill: "#000" }} />
+              </IconButton>
             </Box>
-            <IconButton onClick={handleCloseFilter}>
-              <Close fontSize="small" sx={{ fill: "#000" }} />
-            </IconButton>
+
+            <Divider />
+
+            <Divider />
+
+            <Box>
+              <TruckWeightList
+                setTruckWeightList={setTruckWeightList}
+                truckWeightList={truckWeightList}
+                isLoaded={isLoaded}
+                setZoom={setZoom}
+              />
+            </Box>
           </Box>
-
-          <Divider />
-
-          <Divider />
-
-          <Box>
-            <TruckWeightList
-              setTruckWeightList={setTruckWeightList}
-              truckWeightList={truckWeightList}
-              isLoaded={isLoaded}
-              setZoom={setZoom}
-            />
-          </Box>
-        </Box>
-      </Drawer>
-    </ClickAwayListener>
-  );
-};
+        </Drawer>
+      </ClickAwayListener>
+    );
+  }
+);
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
