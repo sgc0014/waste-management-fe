@@ -114,6 +114,8 @@ function Header({
   setContainersLiftsList,
   containersLiftsList,
   containersMarkerList,
+  containerSelectedFill,
+  setContainerSelectedFill,
 }) {
   const dispatch = useDispatch();
   const {
@@ -123,6 +125,7 @@ function Header({
     workplanSearchType,
     workplanSearchValue,
     selectedTruckWeight,
+    searchType,
   } = useSelector((state) => state.mapReducer);
 
   const { selectedWorkplan, ruleList } = useSelector(
@@ -138,31 +141,7 @@ function Header({
     return moment().format("YYYY-MM-DD");
   }
   const handleResetFilter = () => {
-    dispatch(
-      setAllFilter({
-        searchValue: "",
-        searchPolygon: null,
-        selectedDate: {
-          name: "2023",
-          dateFrom: formatCheckInOutDate(),
-          dateTo: formatCheckInOutDate(),
-        },
-        workplanSearchType: "All",
-        selectedTruckWeight: null,
-        workplanSearchValue: "",
-      })
-    );
-
-    dispatch(
-      setWorkplanAllFilter({
-        selectedWorkplan: null,
-        selectedWorkplanCountainers: [],
-      })
-    );
-
-    dispatch(onFetchWorkplanStart(undefined, 1, 10, "All"));
-
-    handleVehicleClick(null);
+    handleResetSearchMode();
   };
   return (
     <Box>
@@ -279,13 +258,13 @@ function Header({
                   title={"Containers"}
                   data={containersMarkerList}
                   showAll={() => {
-                    setContainersMarkerList(
-                      containersMarkerList.map((el) => ({ ...el, show: true }))
+                    setContainersMarkerList((prev) =>
+                      prev.map((el) => ({ ...el, show: true }))
                     );
                   }}
                   hideAll={() => {
-                    setContainersMarkerList(
-                      containersMarkerList.map((el) => ({ ...el, show: false }))
+                    setContainersMarkerList((prev) =>
+                      prev.map((el) => ({ ...el, show: false }))
                     );
                   }}
                   subtitle={
@@ -451,14 +430,42 @@ function Header({
                 />
                 <WhatPopover
                   title={"Container Fill"}
-                  subtitle={
-                    !!containersLiftsList.length
-                      ? containersLiftsList.map((el) => el?.CONTAINER_ID).length
-                      : []
-                  }
-                  value={["Empty", "Partial", "Full"]}
-                  onClick={(v) => {}}
-                  selected={[]}
+                  subtitle={""}
+                  value={["EMPTY", "PARTIAL", "FULL"]}
+                  onClick={(v) => {
+                    if (containerSelectedFill.includes(v)) {
+                      setContainerSelectedFill("");
+                    } else {
+                      setContainerSelectedFill(v);
+                    }
+                  }}
+                  selected={[containerSelectedFill]}
+                />
+                <WhatPopover
+                  title={"Container Fill"}
+                  subtitle={""}
+                  value={["Online", "Offline", "collected", "notCollected"]}
+                  onClick={(v) => {
+                    if (containerSelectedFill.includes(v)) {
+                      dispatch(
+                        setAllFilter({
+                          searchType: "All",
+
+                          containerPageData: true,
+                        })
+                      );
+                    } else {
+                      setContainerSelectedFill(v);
+                      dispatch(
+                        setAllFilter({
+                          searchType: v,
+
+                          containerPageData: true,
+                        })
+                      );
+                    }
+                  }}
+                  selected={[searchType]}
                 />
                 <Box
                   display={"inline-flex"}
@@ -720,11 +727,24 @@ function Header({
                     setNewVechiles(
                       newVechiles.map((el) => ({ ...el, show: true }))
                     );
+                    setVechilesList(
+                      vechilesList.map((el) => ({
+                        ...el,
+                        show: true,
+                      }))
+                    );
                   }}
                   hideAll={() => {
                     console.log("hideAll");
                     setNewVechiles(
                       newVechiles.map((el) => ({ ...el, show: false }))
+                    );
+
+                    setVechilesList(
+                      vechilesList.map((el) => ({
+                        ...el,
+                        show: false,
+                      }))
                     );
                   }}
                   onClick={(v) => {
@@ -759,8 +779,18 @@ function Header({
                         show: true,
                       }));
                     }
+
                     console.log("updatedList==>", updatedList, newVechiles);
                     setNewVechiles(updatedList);
+                    const showFilted = updatedList
+                      .filter((a) => a?.show)
+                      ?.map((d) => d?.licence_plate);
+                    setVechilesList(
+                      vechilesList.map((el) => ({
+                        ...el,
+                        show: showFilted.includes(el?.PLATE_ID) ? true : false,
+                      }))
+                    );
                   }}
                   selected={
                     newVechiles.filter((a) => a?.show).length ===
@@ -1449,7 +1479,6 @@ export const MapFilter = memo(
       <ClickAwayListener onClickAway={handleCloseFilter}>
         <Drawer
           disableScrollLock={true}
-
           anchor={"right"}
           open={activeMapTab === "mapFilter"}
           onClose={() => handleCloseFilter()}
@@ -1962,7 +1991,6 @@ export const ContainerFilter = memo(
       <ClickAwayListener onClickAway={handleCloseFilter}>
         <Drawer
           disableScrollLock={true}
-
           anchor={"right"}
           open={activeMapTab === "container"}
           onClose={() => handleCloseFilter()}
@@ -2250,7 +2278,6 @@ export const WorkplanFilter = memo(
       <ClickAwayListener onClickAway={handleCloseFilter}>
         <Drawer
           disableScrollLock={true}
-
           anchor={"right"}
           open={activeMapTab === "workplan"}
           onClose={() => handleCloseFilter()}
@@ -2494,7 +2521,6 @@ export const TruckWeight = memo(
         <Drawer
           anchor={"right"}
           disableScrollLock={true}
-
           open={activeMapTab === "truck"}
           onClose={() => handleCloseFilter()}
           onOpen={() => handleClick()}

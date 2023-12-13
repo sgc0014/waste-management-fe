@@ -35,11 +35,14 @@ import { toast } from "react-toastify";
 import {
   filterDestinationStart,
   filterStart,
+  onFetchContainerStart,
+  onFetchWorkplanStart,
   setAllFilter,
 } from "../../../../Redux/Action/mapAction";
 import {
   executeWorkplanSuccess,
   saveWorkplanSuccess,
+  setWorkplanAllFilter,
 } from "../../../../Redux/Action/workplanAction";
 import alarmSvg from "../../../../assets/images/alarm.svg";
 import deleteDriver from "../../../../assets/images/deleteDriver.svg";
@@ -985,8 +988,20 @@ export default function Index() {
     searchPolygon,
     selectedTruckWeightDetail,
     activeMapTab,
-    lastOpenActiveMapTab
+    lastOpenActiveMapTab,
+    containerSelectedFill
   } = useSelector((state) => state.mapReducer);
+
+React.useEffect(() => {
+ dispatch(onFetchContainerStart())
+}, [containerSelectedFill])
+
+
+ const setContainerSelectedFill = (value)=>{
+    dispatch(setAllFilter({
+      containerSelectedFill:value
+    }))
+  }
   const { selectedWorkplanCountainers } = useSelector(
     (state) => state.workplanReducer
   );
@@ -2030,26 +2045,43 @@ export default function Index() {
     setMapSelectedCity(null);
     setZoom(6);
     setLineCoord([]);
+    setContainersMarkerList(containersMarkerList.map(d=>({...d,show:true})))
+    setContainersLiftsList(containersLiftsList.map(d=>({...d,show:true})))
+    setTruckWeightList(truckWeightlist.map(d=>({...d,show:true})))
+    setContainerSelectedFill('')
 
-    // setContainersList(containerlist?.map(el => {
-
-    //   return {
-    //     ...el,
-    //     name: el?.sensor_id,
-    //     show: true
-
-    //   }
-    // }))
     dispatch(
       setAllFilter({
+        searchPolygon: null,
+        selectedDate: {
+          name: "2023",
+          dateFrom: moment().format("YYYY-MM-DD"),
+          dateTo: moment().format("YYYY-MM-DD"),
+        },
+        workplanSearchType: "All",
+        selectedTruckWeight: null,
+        workplanSearchValue: "",
         searchValue: "Israel",
         searchMode: "country",
-        searchPolygon: null,
         searchType: "All",
         containerPageData: false,
-        selectedTruckWeightDetail: [],
+        selectedTruckWeightDetail: [], 
+                                                             
       })
     );
+
+    dispatch(
+      setWorkplanAllFilter({
+        selectedWorkplan: null,
+        selectedWorkplanCountainers: [],
+      })
+    );
+
+    dispatch(onFetchWorkplanStart(undefined, 1, 10, "All"));
+
+    handleVehicleClick(null);
+   
+   
     dispatch(filterDestinationStart());
   };
 
@@ -2060,6 +2092,8 @@ export default function Index() {
   return (
     <Card>
       <Header
+        containerSelectedFill={containerSelectedFill} 
+        setContainerSelectedFill={setContainerSelectedFill}
         activeMapTab={activeMapTab}
         setActiveMapTab={()=>{}}
         setContainersLiftsList={setContainersLiftsList}
@@ -2143,6 +2177,7 @@ export default function Index() {
           selectedMarker={selectedMarker}
           setSelectedMarker={setSelectedMarker}
           route={route}
+        
         />
       )}
       {( lastOpenActiveMapTab === "container") && (

@@ -415,6 +415,7 @@ const ContainerMarker = (props) => {
       }}
       onClick={handleClick}
       visible={visible}
+      
     >
       {selectedContainer === data?.CONTAINER_ID && (
         <InfoWindowF
@@ -977,6 +978,7 @@ const CityMarker = (props) => {
                   gridSize={80}
                   maxZoom={30}
                   zoomOnClick={true}
+                  onUnmount={(clusterer) => clusterer.clearMarkers()}
                 >
                   {/* Child components, such as markers, info windows, etc. */}
                   {(clusterer) =>

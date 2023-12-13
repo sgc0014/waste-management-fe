@@ -140,7 +140,7 @@ export default function useSetFilterFromQuery() {
         dispatch(onSelectFavorite(getDataFromQuery("id", false)));
       }
 
-      if (router.pathname.includes("dashboard")) {
+      if (router.pathname.includes("dashboard")  ) {
         dispatch(filterStart());
         // dispatch(fetchWasteBinMore())
       } else if (router.pathname.includes("reports")) {

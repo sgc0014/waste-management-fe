@@ -42,6 +42,7 @@ import { randomId } from '@/Helper.js';
 import { translate } from '@/helpers/common.js';
 
 const initialState = {
+  containerSelectedFill:'',
   destinations: [],
   truckDetails: [],
   zones: [],
@@ -320,7 +321,7 @@ const initialState = {
   selectedTruckWeight: null,
   selectedTruckWeightDetail: null,
   activeMapTab: null,
-  lastOpenActiveMapTab: 'mapFilter'
+  lastOpenActiveMapTab: 'mapFilter',
 };
 
 const mapReducer = (state = initialState, action) => {
