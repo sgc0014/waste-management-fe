@@ -435,7 +435,7 @@ const ContainerMarker = (props) => {
                   style={{ cursor: 'pointer' }}
                   color={'purple'}
                 >
-                  {Number(containerAllDetails?.CONTAINER_NAME)}
+                  {(containerAllDetails?.CONTAINER_NAME)}
                 </Typography>
               </Typography>
             </Box>
