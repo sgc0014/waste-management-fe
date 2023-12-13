@@ -835,7 +835,7 @@ const CityMarker = (props) => {
   );
 };
 
-export default function ContainerMap({
+ function ContainerMap({
   center,
   zoom,
   onLoad,
@@ -1017,3 +1017,4 @@ export default function ContainerMap({
     </Card>
   );
 }
+export default React.memo(ContainerMap)

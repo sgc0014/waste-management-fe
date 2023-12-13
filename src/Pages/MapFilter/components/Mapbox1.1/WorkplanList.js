@@ -36,7 +36,7 @@ import {
 } from '@/Redux/Action/workplanAction';
 import { useNavigate } from 'react-router-dom';
 
-export default function WorkplanList({ setZoom }) {
+ function WorkplanList({ setZoom }) {
   const {
     workplan: { workplanlist: workplanList, total },
     workplanSearchType,
@@ -86,6 +86,8 @@ export default function WorkplanList({ setZoom }) {
     </div>
   );
 }
+export default React.memo(WorkplanList)
+
 
 const WorkplanListTable = ({
   data,
