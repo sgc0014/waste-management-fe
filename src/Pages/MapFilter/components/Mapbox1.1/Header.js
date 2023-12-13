@@ -258,13 +258,13 @@ function Header({
                   title={"Containers"}
                   data={containersMarkerList}
                   showAll={() => {
-                    setContainersMarkerList(
-                      containersMarkerList.map((el) => ({ ...el, show: true }))
+                    setContainersMarkerList((prev) =>
+                      prev.map((el) => ({ ...el, show: true }))
                     );
                   }}
                   hideAll={() => {
-                    setContainersMarkerList(
-                      containersMarkerList.map((el) => ({ ...el, show: false }))
+                    setContainersMarkerList((prev) =>
+                      prev.map((el) => ({ ...el, show: false }))
                     );
                   }}
                   subtitle={
