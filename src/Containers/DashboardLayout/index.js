@@ -258,7 +258,7 @@ const LayoutContainer = ({ children }) => {
 
   return (
     <Box>
-      {(mapLoading || loading || defaultLoading) && <Loader />}
+      {(mapLoading || loading || defaultLoading ) &&  !router.pathname.includes("notifications")  && <Loader />}
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
