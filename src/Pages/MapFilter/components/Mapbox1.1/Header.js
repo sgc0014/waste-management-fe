@@ -66,6 +66,7 @@ import {
 import FilterCalendar from "./FilterCalendar";
 import FilterHeader from "./FilterHeader";
 import CustomSwitch from "@/Pages/Reports/components/CustomSwitch";
+import CustomCheckbox from "@/Components/CustomCheckbox";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -276,6 +277,7 @@ function Header({
 
                 <WhatPopover
                   title={"Containers"}
+                  data={containersMarkerList}
                   showAll={() => {
                     setContainersMarkerList(
                       containersMarkerList.map((el) => ({ ...el, show: true }))
@@ -342,6 +344,7 @@ function Header({
                 />
                 <WhatPopover
                   title={"Collected Containers"}
+                  data={containersMarkerList}
                   showAll={() => {
                     setContainersMarkerList(
                       containersMarkerList.map((el) => ({
@@ -432,6 +435,7 @@ function Header({
 
                 <WhatPopover
                   title={"Containers Route"}
+                  data={containersList}
                   subtitle={
                     !!containersList.length
                       ? containersList.map((el) => el?.CONTAINER_ID).length
@@ -516,6 +520,7 @@ function Header({
                       ? workplanList.map((el) => el?.name)
                       : []
                   }
+                  data={workplanList}
                   handleSearch={(search) => {
                     dispatch(setAllFilter({ workplanSearchValue: search }));
 
@@ -541,6 +546,7 @@ function Header({
                 />
                 <WhatPopover
                   title={"Workplan Status"}
+                  data={workplanType}
                   subtitle={
                     !!workplanType.length
                       ? workplanType.map((el) => el?.value).length
@@ -612,6 +618,7 @@ function Header({
 
                 <WhatPopover
                   title={"Truck Weight List"}
+                  data={truckWeightList}
                   subtitle={
                     !!truckWeightList.length
                       ? truckWeightList.map((el) => el?.SENSOR_WEIGHT_ID).length
@@ -696,6 +703,7 @@ function Header({
 
                 <WhatPopover
                   title={"Waste Truck"}
+                  data={newVechiles}
                   subtitle={
                     !!newVechiles.length
                       ? newVechiles.map((el) => el?.name).length
@@ -763,6 +771,7 @@ function Header({
                 />
                 <WhatPopover
                   title={"Waste Collection"}
+                  data={vechilesList}
                   subtitle={
                     !!vechilesList.length
                       ? vechilesList.map((el) => el?.PLATE_ID).length
@@ -790,6 +799,7 @@ function Header({
                 />
                 <WhatPopover
                   title={"Container lift"}
+                  data={containersLiftsList}
                   showAll={() => {
                     setContainersLiftsList(
                       containersLiftsList.map((el) => ({ ...el, show: true }))
@@ -893,12 +903,32 @@ export const WhatPopover = ({
   handleSearch,
   showAll = null,
   hideAll = null,
+  data,
 }) => {
   const { lastOpenActiveMapTab } = useSelector((state) => state.mapReducer);
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [isShowAll, setIsShowAll] = useState(true);
+  const [isHideAll, setIsHideAll] = useState(false);
   const [searchValue, setSearchValue] = useState("");
+
+  useEffect(() => {
+    const isAllShow = data.find((el) => !el.show) ? false : true;
+    const isAllHide = data.find((el) => el.show) ? false : true;
+
+    if (!isAllShow && showAll) {
+      setIsShowAll(false);
+    }
+
+    if (!isAllHide && hideAll) {
+      setIsHideAll(false);
+    }
+    if (isAllHide && !hideAll && !isAllShow) {
+      setIsHideAll(true);
+    }
+  }, [data]);
+
+  console.log("show state", isShowAll, title);
 
   useEffect(() => {
     setSearchValue("");
@@ -974,55 +1004,94 @@ export const WhatPopover = ({
             display={"flex"}
             alignItems={"center"}
             justifyContent={"space-between"}
-            style={{gap:'30px'}}
+            style={{ gap: "30px" }}
           >
             <Typography level="h2" fontSize="md">
               {showSubtitle ? subtitle : title}
             </Typography>
-            <FormGroup>
-              {showAll && (
-                <Stack
-                  direction={
-                    localStorage.getItem("language") === "he"
-                      ? "row-reverse"
-                      : "row"
-                  }
-                  spacing={1}
-                  alignItems="center"
-                >
-                  <Typography
-                    sx={{
-                      marginRight:
-                        localStorage.getItem("language") === "he" ? "8px" : "0",
-                    }}
-                    fontSize={"small"}
-                  >
-                    {translate("Hide All")}
-                  </Typography>
-
-                  <CustomSwitch
-                    checked={isShowAll}
-                    onChange={() => {
-                      if (isShowAll) {
+            <Stack flexDirection={"row"}>
+              <Box>
+                {showAll && (
+                  <Stack
+                    direction={
+                      localStorage.getItem("language") === "he"
+                        ? "row-reverse"
+                        : "row"
+                    }
+                    spacing={1}
+                    alignItems="center"
+                    sx={{ cursor: "pointer" }}
+                    onClick={() => {
+                      if (!isHideAll) {
+                        setIsShowAll(false);
+                        setIsHideAll(true);
                         hideAll();
                       } else {
                         showAll();
                       }
-                      setIsShowAll((prev) => !prev);
                     }}
-                    inputProps={{ "aria-label": "ant design" }}
-                  />
-                  <Typography fontSize={"small"}>
-                    {" "}
-                    {translate("Show All")}
-                  </Typography>
-                </Stack>
-              )}
-            </FormGroup>
+                  >
+                    <Typography
+                      sx={{
+                        marginRight:
+                          localStorage.getItem("language") === "he"
+                            ? "8px"
+                            : "0",
+                      }}
+                      fontSize={"small"}
+                    >
+                      {translate("Hide All")}
+                    </Typography>
+
+                    <CustomCheckbox
+                      checked={isHideAll}
+                      onChange={() => {}}
+                      inputProps={{ "aria-label": "ant design" }}
+                    />
+                  </Stack>
+                )}
+              </Box>
+              <Box>
+                {showAll && (
+                  <Stack
+                    direction={
+                      localStorage.getItem("language") === "he"
+                        ? "row-reverse"
+                        : "row"
+                    }
+                    spacing={1}
+                    alignItems="center"
+                    sx={{ cursor: "pointer" }}
+
+                    onClick={() => {
+                      console.log("isShowAll", isShowAll);
+                      if (isShowAll) {
+                        hideAll();
+                      } else {
+                        showAll();
+                        setIsShowAll(true);
+                        setIsHideAll(false);
+                      }
+                    }}
+                  >
+                    <Typography fontSize={"small"}>
+                      {" "}
+                      {translate("Show All")}
+                    </Typography>
+
+                    <CustomCheckbox
+                      checked={isShowAll}
+                      onChange={() => {}}
+                      inputProps={{ "aria-label": "ant design" }}
+                    />
+                  </Stack>
+                )}
+              </Box>
+            </Stack>
           </Box>
           <Divider />
           <TextField
-          fullWidth
+            fullWidth
             value={searchValue}
             autoComplete="off"
             onChange={(e) => {
