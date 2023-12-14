@@ -40,7 +40,7 @@ steps:
     git push https://projaixgit:$$GIT_ACCESS_TOKEN@github.com/ProjAIX/devops-gcp.git main
 availableSecrets:
   secretManager:
-  - versionName: projects/$PROJECT_NUMBER/secrets/github-access-token/versions/latest
+  - versionName: projects/$PROJECT_NUMBER/secrets/github-access-token/versions/1
     env: 'GIT_ACCESS_TOKEN'
 
 # availableSecrets:
