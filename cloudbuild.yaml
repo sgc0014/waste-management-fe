@@ -25,12 +25,12 @@ images: ['gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest', 'gcr.io/${PROJECT_ID}/wast
 # Deploy ArgoCD
 - name: 'gcr.io/cloud-builders/docker'
   env:
-  - 'APP_DEV=fe-pre-qa'
+    - 'APP_DEV=fe-pre-qa'
   script: |
-   argocd login --plaintext argocd-gcp.projaix.com --username admin --password $ARGO_PASSWORD
-   argocd --plaintext app set ${APP_DEV} -p base-chart-aix.image.tag=${SHORT_SHA}
-   argocd app sync ${APP_DEV}
-   argocd --plaintext app wait ${APP_DEV} --health
+    argocd login --plaintext argocd-gcp.projaix.com --username admin --password $ARGO_PASSWORD
+    argocd --plaintext app set ${APP_DEV} -p base-chart-aix.image.tag=${SHORT_SHA}
+    argocd app sync ${APP_DEV}
+    argocd --plaintext app wait ${APP_DEV} --health
   secretEnv: ['ARGO_PASSWORD']
 availableSecrets:
   secretManager:
