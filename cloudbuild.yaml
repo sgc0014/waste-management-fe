@@ -29,9 +29,9 @@ steps:
   - '-c'
   - |
     git clone https://projaixgit:$$GIT_ACCESS_TOKEN@github.com/ProjAIX/devops-gcp.git
-    ls -la
     echo "Updating image tag version ..."
-    cd waste-mgmt-fe/PRE-QA
+    cd devops-gcp/waste-mgmt-fe/PRE-QA
+    ls -la
     sed -i "s|tag:.*|tag: ${SHORT_SHA}|" pre-qa-values.yaml
     echo "Pushing changes to k8s manifest repo ..."
     git config --global user.name "<github-user>"
