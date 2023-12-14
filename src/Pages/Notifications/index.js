@@ -1,39 +1,32 @@
-import React, { useState, useEffect, useLocation } from "react";
+import LayoutContainer from "@/Containers/DashboardLayout";
+import CustomPagination from "@/CustomPagination";
+import { Typography, styled } from "@mui/material";
+import React, { useState } from "react";
 import {
-  Col,
-  Row,
-  Form,
-  Container,
   Button,
-  Table,
-  Nav,
+  Col,
+  Container,
   Dropdown,
-  Modal,
+  Form,
+  Row,
+  Table
 } from "react-bootstrap";
 import { BiSearch } from "react-icons/bi";
-import addIconColor from "../../assets/images/add-iconColor.svg";
-import CustomPagination from "@/CustomPagination";
-import { Divider, styled, Typography } from "@mui/material";
 import { HiFilter } from "react-icons/hi";
-import LayoutContainer from "@/Containers/DashboardLayout";
 import { useSelector } from "react-redux";
-import documentSvg from "./../../assets/images/document.svg";
-import documentActive from "./../../assets/images/documentActive.svg";
-import printerSvg from "../../assets/images/printer-filled.svg";
-import emailSvg from "../../assets/images/email-filled.svg";
-import excelSvg from "../../assets/images/file-excel.svg";
-import refreshSvg from "../../assets/images/refresh.svg";
-import pencilSvg from "../../assets/images/pencil-outline.svg";
-import deleteSvg from "../../assets/images/delete-outline.svg";
-import exportSvg from "../../assets/images/export.svg";
-import dropdownSvg from "../../assets/images/dropdown_down_arrow.svg";
-import { Box, Popper } from "@mui/material";
-import { useTheme } from "@mui/material";
-import { ExecuteModal } from "./components/ExecuteModal";
-import { FilterNotificationModal } from "./components/FilterNotificationModal";
-import { CheckIsItAccessible } from "../../Helper";
-import { CreateNotificationModal } from "./components/CreateNotificationModal";
+
+import readSvg from "./../../assets/images/readSvg.svg";
+import unReadSvg from "./../../assets/images/unReadSvg.svg";
+
+import bellActiveSvg from "./../../assets/images/bellActiveSvg.svg";
+import bellSvg from "./../../assets/images/bellSvg.svg";
+
+
 import { translate } from "@/helpers/common";
+import { Box, useTheme } from "@mui/material";
+import dropdownSvg from "../../assets/images/dropdown_down_arrow.svg";
+import { Filter } from "./components/Filter";
+import { View } from "./components/View";
 
 
 let PageSize = 10;
@@ -45,17 +38,19 @@ const StyledTypo = styled((props) => {
   padding: "7px 15px",
   width: "max-content",
   borderRadius: "5px",
-  fontSize: '11px'
+  fontSize: "11px",
 }));
 
 const Notifications = () => {
   // const [editUserShow, editUserSetShow] = useState(false);
-  const [queryString, setQueryString] = useState("");
   const [currentPage, setcurrentPage] = useState(1);
-  const [showExecute, setShowExecute] = React.useState(false);
+  const [showSend, setShowSend] = React.useState(false);
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [showNotificationModal, setShowNotificationModal] =
     React.useState(false);
+  const [showViewNotificationModal, setShowViewNotificationModal] =
+    React.useState(false);
+
   const theme = useTheme();
 
   const { total } = useSelector((state) => state.userReducer);
@@ -70,6 +65,10 @@ const Notifications = () => {
     setShowNotificationModal(true);
   };
 
+  const handleViewNotificationDialog = () => {
+    setShowViewNotificationModal(true);
+  };
+
   return (
     <div>
       <LayoutContainer>
@@ -78,6 +77,12 @@ const Notifications = () => {
             <Row>
               <Col lg={12}>
                 <div className="dashboard-table-box">
+                  {/* ======================================== */}
+                  {/***
+                   *
+                   * Start: Table header
+                   *
+                   *  */}{" "}
                   <div className="table-top">
                     <div className="table-top-left">
                       <Form.Group
@@ -102,102 +107,54 @@ const Notifications = () => {
                           <HiFilter /> Filter
                         </Button>
                         {showFilterModal === true ? (
-                          <FilterNotificationModal
-                            onHide={() => setShowFilterModal(false)}
-                          />
+                          <Filter onHide={() => setShowFilterModal(false)} />
                         ) : null}
                       </div>
                     </div>
-                    <div className="table-top-right">
-                      {CheckIsItAccessible("add", "user_data") ? (
-                        <Button
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={() => handleNotificationDialog()}
-                        >
-                          <img src={addIconColor} alt="" /> Create Notification
-                        </Button>
-                      ) : (
-                        ""
-                      )}
-                    </div>
                   </div>
-                  <div className="dashboard-table user-list-table">
+                  {/***
+                   *
+                   * Start:: Table to show notifications
+                   *
+                   *  */}
+                  <div className="dashboard-table user-list-table my-5">
                     <Table responsive>
                       <thead>
                         <tr>
                           <th>
-                            <img src={documentSvg} alt="notification" />
+                            <img src={bellSvg} alt="notification" />
                           </th>
                           <th>NOTIFICATION NAME</th>
                           <th>CREATED BY</th>
-                          <th>CUSTOMER</th>
+
                           <th>CITIES</th>
                           <th>ZONES</th>
                           <th>LOCATION</th>
 
-                          <th>ASSIGNED TO </th>
+                          <th>LAST READ</th>
                           <th>
-                            <Typography sx={{ width: "max-content" }}>
-                              DATE & TIME
-                            </Typography>
-                          </th>
-                          <th>
-                            <Typography sx={{ width: "100px" }}>
-                              SEVERITY
-                            </Typography>
+                            {/* <Typography sx={{ width: "100px" }}> */}
+                            SEVERITY
+                            {/* </Typography> */}
                           </th>
                           <th>ACTIONS</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
-                          <td onClick={() => {
-                            handleNotificationDialog()
-                          }}>
-                            <img src={documentActive} alt="notification" />
+                          <td>
+                            <Box onClick={() => handleViewNotificationDialog()}>
+                              <img src={bellActiveSvg} alt="notification" />
+                            </Box>
                           </td>
                           <td>
-                            <Typography sx={{ fontSize: '14px' }}>
+                            <Typography sx={{ fontSize: "14px" }}>
                               2453-454534 <br />{" "}
                               <small> Nov 27, 2022, 10:44:44 PM</small>
-
                             </Typography>
                           </td>
                           <td>User A</td>
-                          <td>
-                            <Box
-                              sx={{
-                                display: "flex",
-                                alignItems: "flex-end",
-                                gap: "5px",
-                              }}
-                            >
-                              <Box
-                                display={"flex"}
-                                gap={"5px"}
-                                flexDirection={"column"}
-                              >
-                                <StyledTypo
-                                  sx={{
-                                    color: theme.palette.violet.main,
-                                    backgroundColor: theme.palette.violet.light,
-                                  }}
-                                >
-                                  Customer1
-                                </StyledTypo>
-                                <StyledTypo
-                                  sx={{
-                                    color: theme.palette.violet.main,
-                                    backgroundColor: theme.palette.violet.light,
-                                  }}
-                                >
-                                  Customer1
-                                </StyledTypo>
-                              </Box>{" "}
-                              <span>...</span>
-                            </Box>
-                          </td>
+
                           <td>
                             <Box
                               sx={{
@@ -300,6 +257,73 @@ const Notifications = () => {
                               <span>...</span>{" "}
                             </Box>
                           </td>
+
+                          <td>
+                            <Typography fontSize={"14px"}>
+                              Sunday, Nov 27, 2022, 10:44:44{" "}
+                            </Typography>{" "}
+                          </td>
+                          <td>
+                            <Button
+                              variant="outline-primary"
+                              disabled
+                              sx={{
+                                cursor: "pointer",
+                                wordBreak: "keep-all",
+                              }}
+                            >
+                              <span style={{ fontSize: "10px" }}>Primary</span>
+                            </Button>
+                          </td>
+                          <td>
+                            <Dropdown
+                              className="action-dropdown"
+                              style={{ width: "0" }}
+                            >
+                              <Dropdown.Toggle
+                                variant=""
+                                id="dropdown-basic"
+                                style={{
+                                  fontSize: "10px",
+                                  padding: "16px 18px",
+                                }}
+                              >
+                                Action{" "}
+                                <img
+                                  src={dropdownSvg}
+                                  style={{
+                                    marginLeft: "5px",
+                                    width: "8px",
+                                    height: "8px",
+                                  }}
+                                />
+                              </Dropdown.Toggle>
+                              <Dropdown.Menu style={{ height: "max-content" }}>
+                                <Dropdown.Item>
+                                  <img src={unReadSvg} width="14px" />
+                                  &nbsp; &nbsp; Mark as Unread
+                                </Dropdown.Item>
+                                <Dropdown.Item>
+                                  &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; View
+                                </Dropdown.Item>
+                              </Dropdown.Menu>
+                            </Dropdown>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <Box onClick={() => handleViewNotificationDialog()}>
+                              <img src={bellActiveSvg} alt="notification" />
+                            </Box>
+                          </td>
+                          <td>
+                            <Typography sx={{ fontSize: "14px" }}>
+                              2453-454534 <br />{" "}
+                              <small> Nov 27, 2022, 10:44:44 PM</small>
+                            </Typography>
+                          </td>
+                          <td>User A</td>
+
                           <td>
                             <Box
                               sx={{
@@ -316,22 +340,90 @@ const Notifications = () => {
                               >
                                 <StyledTypo
                                   sx={{
-                                    color: theme.palette.fade.main,
-                                    backgroundColor: theme.palette.fade.light,
+                                    color: theme.palette.blue.main,
+                                    backgroundColor: theme.palette.blue.light,
                                   }}
                                 >
-                                  Vehicle 1
+                                  City A
                                 </StyledTypo>
                                 <StyledTypo
                                   sx={{
-                                    color: theme.palette.fade.main,
-                                    backgroundColor: theme.palette.fade.light,
+                                    color: theme.palette.blue.main,
+                                    backgroundColor: theme.palette.blue.light,
                                   }}
                                 >
-                                  Vehicle 2
+                                  City B
                                 </StyledTypo>
                               </Box>{" "}
-                              <span style={{ wordBreak: "keep-all" }}>...</span>{" "}
+                              <span>...</span>{" "}
+                            </Box>
+                          </td>
+                          <td>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                alignItems: "flex-end",
+                                gap: "5px",
+                              }}
+                            >
+                              {" "}
+                              <Box
+                                display={"flex"}
+                                gap={"5px"}
+                                flexDirection={"column"}
+                              >
+                                <StyledTypo
+                                  sx={{
+                                    color: theme.palette.blue.main,
+                                    backgroundColor: theme.palette.blue.light,
+                                  }}
+                                >
+                                  Zones 1
+                                </StyledTypo>
+                                <StyledTypo
+                                  sx={{
+                                    color: theme.palette.blue.main,
+                                    backgroundColor: theme.palette.blue.light,
+                                  }}
+                                >
+                                  Zones 2
+                                </StyledTypo>
+                              </Box>{" "}
+                              <span>...</span>{" "}
+                            </Box>
+                          </td>
+                          <td>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                alignItems: "flex-end",
+                                gap: "5px",
+                              }}
+                            >
+                              {" "}
+                              <Box
+                                display={"flex"}
+                                gap={"5px"}
+                                flexDirection={"column"}
+                              >
+                                <StyledTypo
+                                  sx={{
+                                    color: theme.palette.blue.main,
+                                    backgroundColor: theme.palette.blue.light,
+                                  }}
+                                >
+                                  Loc 1
+                                </StyledTypo>
+                                <StyledTypo
+                                  sx={{
+                                    color: theme.palette.blue.main,
+                                    backgroundColor: theme.palette.blue.light,
+                                  }}
+                                >
+                                  Loc 2
+                                </StyledTypo>
+                              </Box>{" "}
+                              <span>...</span>{" "}
                             </Box>
                           </td>
 
@@ -342,82 +434,46 @@ const Notifications = () => {
                           </td>
                           <td>
                             <Button
-                              variant="outline-primary"
+                              variant="outline-warning"
                               disabled
                               sx={{
                                 cursor: "pointer",
                                 wordBreak: "keep-all",
                               }}
                             >
-                              <span style={{ fontSize: '10px' }}>Primary</span>
+                              <span style={{ fontSize: "10px" }}>Primary</span>
                             </Button>
                           </td>
                           <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic" style={{ fontSize: '10px' }}>
+                            <Dropdown
+                              className="action-dropdown"
+                              style={{ width: "0" }}
+                            >
+                              <Dropdown.Toggle
+                                variant=""
+                                id="dropdown-basic"
+                                style={{
+                                  fontSize: "10px",
+                                  padding: "16px 18px",
+                                }}
+                              >
                                 Action{" "}
                                 <img
                                   src={dropdownSvg}
-                                  style={{ marginLeft: "5px", width: "12px" }}
+                                  style={{
+                                    marginLeft: "5px",
+                                    width: "8px",
+                                    height: "8px",
+                                  }}
                                 />
                               </Dropdown.Toggle>
                               <Dropdown.Menu style={{ height: "max-content" }}>
-                                <Dropdown.Item
-                                  onClick={() => setShowExecute(true)}
-                                >
-                                  <img src={refreshSvg} width="14px" />
-                                  &nbsp; &nbsp;Execute
-                                </Dropdown.Item>
-
-                                {/***
-                                 *
-                                 *
-                                 * Execute modal Dialog
-                                 *
-                                 *   */}
-
-                                <ExecuteModal
-                                  show={showExecute}
-                                  onHide={() => setShowExecute(false)}
-                                />
-                                <Dropdown.Item onClick={() => {
-                                  handleNotificationDialog()
-                                }}>
-                                  <img src={pencilSvg} width="14px" />
-                                  &nbsp; &nbsp; Edit
+                                <Dropdown.Item>
+                                  <img src={readSvg} width="14px" />
+                                  &nbsp; &nbsp; Mark as Read
                                 </Dropdown.Item>
                                 <Dropdown.Item>
-                                  <img src={deleteSvg} width="11px" />
-                                  &nbsp; &nbsp;Delete
-                                </Dropdown.Item>
-                                <Dropdown.Item>
-                                  <img src={exportSvg} width="12px" />
-                                  &nbsp; &nbsp; Export as
-                                  <br />
-                                  <div
-                                    style={{
-                                      margin: "20px 0 0 10px",
-                                      display: "flex",
-                                      gap: "5px",
-                                      justifyContent: "space-between",
-                                    }}
-                                  >
-                                    <img
-                                      src={excelSvg}
-                                      alt="excel"
-                                      width="12px"
-                                    />
-                                    <img
-                                      src={printerSvg}
-                                      alt="printer"
-                                      width="16px"
-                                    />
-                                    <img
-                                      src={deleteSvg}
-                                      alt="email"
-                                      width="12px"
-                                    />
-                                  </div>
+                                  &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; View
                                 </Dropdown.Item>
                               </Dropdown.Menu>
                             </Dropdown>
@@ -425,20 +481,20 @@ const Notifications = () => {
                         </tr>
                       </tbody>
                     </Table>
+                    {/* ================================================== */}
+                    {/* ========================Modals==================== */}
+                    {/* =================================================== */}
 
-                    {/****
+                    {/***
                      *
+                     * Modal for View Notification
                      *
-                     * Modal for create notification
-                     *
-                     *
-                     *   */}
-                    {showNotificationModal && (
-                      <CreateNotificationModal
-                        visibility={showNotificationModal}
-                        onHide={() => {
-                          setShowNotificationModal(false);
-                        }}
+                     *  */}
+
+                    {showViewNotificationModal && (
+                      <View
+                        visibility={showViewNotificationModal}
+                        onHide={() => setShowViewNotificationModal(false)}
                       />
                     )}
 

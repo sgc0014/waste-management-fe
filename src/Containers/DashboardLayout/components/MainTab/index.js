@@ -185,41 +185,32 @@ function MainTab({
             stateSelectedSite={stateSelectedSite}
             setSelectedSite={setSelectedSite}
           />
-          {!router.pathname.includes('notifications') && (
-            <FavoriteButton
-              sx={{
-                flexDirection:
-                  localStorage.getItem('language') === 'he'
-                    ? 'row-reverse'
-                    : 'row'
-              }}
-              favoriteSelected={favoriteSelected}
-              onClick={handleFavorite}
-              variant={'outlined'}
-              color={'inherit'}
-              startIcon={
-                <Box
-                  ml={
-                    localStorage.getItem('language') === 'he'
-                      ? '5px'
-                      : undefined
-                  }
-                >
-                  {favoriteSelected ? (
-                    <FavoriteOutlined fontSize="small" />
-                  ) : (
-                    <FavoriteBorder fontSize="small" sx={{ fill: '#000' }} />
-                  )}
-                </Box>
-              }
-            >
-              <Typography1 isFavorite={favoriteSelected}>
-                {favoriteSelected
-                  ? translate('Edit Favorite')
-                  : translate('Add to Favorites')}
-              </Typography1>
-            </FavoriteButton>
-          )}
+          {(router.pathname.includes("alerts") || router.pathname.includes('notifications')) ?
+           ""
+           :
+           <FavoriteButton
+           sx={{}}
+           favoriteSelected={favoriteSelected}
+           onClick={handleFavorite}
+           variant={"outlined"}
+           color={"inherit"}
+           startIcon={
+             favoriteSelected ? (
+               <FavoriteOutlined fontSize="small" />
+             ) : (
+               <FavoriteBorder fontSize="small" sx={{ fill: "#000" }} />
+             )
+           }
+         >
+           
+             <Typography1 isFavorite={favoriteSelected}>
+               {favoriteSelected
+                 ? translate('Edit Favorite')
+                 : translate('Add to Favorites')}
+             </Typography1>
+           </FavoriteButton> 
+          }
+          
           {/* <Form.Select
             onChange={(e) => {
               localStorage.setItem("language", e?.target?.value);

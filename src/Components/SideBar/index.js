@@ -25,6 +25,8 @@ import listicon4_inactive from "../../../src/assets/images/listicon4_inactive.sv
 import listicon5 from "../../../src/assets/images/location.svg";
 import listicon6 from "../../../src/assets/images/groups.svg";
 import listicon7 from "../../../src/assets/images/car.svg";
+import alarmActiveSvg from "../../../src/assets/images/alarmActiveSvg.svg";
+import alarmInactiveSvg from "../../../src/assets/images/AlarmInactiveSvg.svg";
 import listicon15 from "../../../src/assets/images/delete-sidebar-icon.svg";
 import listicon8 from "../../../src/assets/images/objects.svg";
 import listicon9 from "../../../src/assets/images/cities.svg";
@@ -46,8 +48,9 @@ import chevronRight from "../../../src/assets/images/chevron_right.svg";
 import backArrow from "../../../src/assets/images/back-arrow.svg";
 import { useNavigate, useLocation } from "react-router-dom";
 import ProjaxLogo from "../../../src/assets/images/projaxlogo.png";
-import documentSvg from "../../assets/images/document.svg";
-import documentActive from "../../assets/images/documentActive.svg";
+
+import notificationActiveSvg from "../../assets/images/notificationActiveSvg.svg";
+import notificationInactiveSvg from "../../assets/images/notificationInactiveSvg.svg";
 
 // sidebar-view
 import { Accordion } from "react-bootstrap";
@@ -55,6 +58,8 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../Redux/Action/authAction";
+
+import Popper from "@mui/material/Popper";
 import {
   getAllContracts,
   AddNewContract,
@@ -68,12 +73,14 @@ import ConfrimModal from "../ConfirmModal/ConfirmModal";
 import { toast } from "react-toastify";
 import { handleChangeSidebar } from "../../Redux/Action/uiAction";
 import NavigateLogo from "../../../src/assets/images/nav.svg";
-import { Box, Typography, Button as MuiButton } from "@mui/material";
+import { Box, Typography, Button as MuiButton, ClickAwayListener } from "@mui/material";
 import RoutePoint from "./components/RoutePoint";
 import { updateDriverContainerStart } from "../../Redux/Action/workplanDriverAction";
 import SelectedRoutePoint from "./components/SelectedRoutePoint";
 import { isEmpty } from "lodash";
 import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
+import { NotificationCard } from "@/Pages/Notifications/components/NotificationCard";
+
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -90,6 +97,15 @@ function useOutsideAlerter(ref, setState) {
 }
 
 const SideBar = () => {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
+  };
+
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popper" : undefined;
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
@@ -125,8 +141,8 @@ const SideBar = () => {
   var profileImage = userProfile?.profile_image
     ? process.env.REACT_APP_FILE_URL + userProfile?.profile_image
     : profile_image
-      ? process.env.REACT_APP_FILE_URL + profile_image
-      : avatar;
+    ? process.env.REACT_APP_FILE_URL + profile_image
+    : avatar;
 
   useOutsideAlerter(myPorfileRef, setshowUserDetail);
 
@@ -259,6 +275,11 @@ const SideBar = () => {
       {translate('Interactive Map Filter')}
     </Tooltip>
   );
+  const AlertTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
+      Alerts
+    </Tooltip>
+  );
   return (
     <>
       <ConfrimModal
@@ -345,7 +366,7 @@ const SideBar = () => {
                             />
                           </OverlayTrigger>
                         </Navbar.Brand>
-                        <Nav className="">
+                        <Nav className="" style={{ height: "90%" }}>
                           {showConfiguration && (
                             <OverlayTrigger
                               placement={
@@ -451,7 +472,7 @@ const SideBar = () => {
                                 onClick={() => navigate("/users")}
                                 className={
                                   location.pathname.includes("users") ||
-                                    location.pathname.includes("roles")
+                                  location.pathname.includes("roles")
                                     ? "active"
                                     : ""
                                 }
@@ -556,27 +577,91 @@ const SideBar = () => {
                           <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
-                            overlay={NotificationTooltip}
+                            overlay={AlertTooltip}
                           >
                             <Nav.Link
-                              onClick={() => navigate("/notifications")}
+                              onClick={() => navigate("/alerts")}
                               className={
-                                location.pathname.includes("notifications")
+                                location.pathname.includes("alerts")
                                   ? "active"
                                   : ""
                               }
                             >
                               <img
                                 src={
-                                  location.pathname.includes("notifications")
-                                    ? documentActive
-                                    : documentSvg
+                                  location.pathname.includes("alerts")
+                                    ? notificationActiveSvg
+                                    : notificationInactiveSvg
                                 }
-                                style={{ maxWidth: '16px' }}
+                                style={{ width: "22px" }}
                                 alt=""
                               />
                             </Nav.Link>
                           </OverlayTrigger>
+                          <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={NotificationTooltip}
+                          >
+                            <Nav.Link
+                              onClick={(event) => {
+                                navigate("/notifications");
+                                handleClick(event);
+                              }}
+                              className={
+                                location.pathname.includes("notifications")
+                                  ? "active"
+                                  : ""
+                              }
+                              style={{
+                                marginTop: "auto",
+                                position: "relative",
+                                mb:'36px'
+                              }}
+                              aria-describedby={id}
+                            >
+                              <span
+                                style={{
+                                  width: "17px",
+                                  height: "17px",
+                                  backgroundColor: "red",
+                                  color: "white",
+                                  borderRadius: "50%",
+                                  fontSize: "12px",
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  position: "absolute",
+                                  top: "-4px",
+                                  right: "-3px",
+                                }}
+                              >
+                                2
+                              </span>
+                              <img
+                                src={
+                                  location.pathname.includes("notifications")
+                                    ? alarmActiveSvg
+                                    : alarmInactiveSvg
+                                }
+                                style={{ width: "22px" }}
+                                alt=""
+                              />
+                            </Nav.Link>
+                          </OverlayTrigger>
+                          {/* notification card popper */}
+
+                       
+                          <Popper
+                            id={id}
+                            open={open}
+                            anchorEl={anchorEl}
+                            sx={{ zIndex: "1500", marginLeft:'10px' }}
+                          >
+                            <Box sx={{borderRadius:'10px'}}>
+                              <NotificationCard onHide={()=>setAnchorEl(null)}/>
+                            </Box>
+                          </Popper>
                         </Nav>
                       </Navbar>
                     </div>
@@ -663,12 +748,13 @@ const SideBar = () => {
                                         role="button"
 
                                         key={index}
-                                        className={`${showAddNewContract &&
+                                        className={`${
+                                          showAddNewContract &&
                                           currentlySelectedContract?.id ===
-                                          data?.id
-                                          ? "active"
-                                          : ""
-                                          } contract-main d-flex align-items-center`}
+                                            data?.id
+                                            ? "active"
+                                            : ""
+                                        } contract-main d-flex align-items-center`}
                                       >
                                         <div
                                           className="d-flex"
@@ -687,9 +773,9 @@ const SideBar = () => {
                                         <div
                                           className={
                                             showAddNewContract &&
-                                              currentlySelectedContract?.id ===
+                                            currentlySelectedContract?.id ===
                                               data?.id &&
-                                              contractActionType === "edit"
+                                            contractActionType === "edit"
                                               ? "contract-detail-mouse-icon active"
                                               : "contract-detail-mouse-icon"
                                           }
@@ -744,6 +830,7 @@ const SideBar = () => {
                      *
                      *
                      */}
+
                     {localStorage.getItem("token") ? (
                       <div ref={myPorfileRef}>
                         {localStorage.getItem("language") === "he" ? (
@@ -1010,15 +1097,15 @@ const SideBar = () => {
                     )}
 
                     {path !== "/" &&
-                      path !== "/register" &&
-                      path !== "/users" &&
-                      path !== "/roles" &&
-                      path !== "/myprofile" &&
-                      path !== "/generalSettings" &&
-                      path !== "/admin/setup" &&
-                      path !== "/admin/general" &&
-                      path !== "/driver-dashboard" &&
-                      path.indexOf("userdetail") === -1 ? (
+                    path !== "/register" &&
+                    path !== "/users" &&
+                    path !== "/roles" &&
+                    path !== "/myprofile" &&
+                    path !== "/generalSettings" &&
+                    path !== "/admin/setup" &&
+                    path !== "/admin/general" &&
+                    path !== "/driver-dashboard" &&
+                    path.indexOf("userdetail") === -1 ? (
                       <div>
                         {path !== "/contracts" && (
                           <div className="sidebar-view">
@@ -1066,7 +1153,7 @@ const SideBar = () => {
                                       <Nav.Link
                                         className={
                                           path === "/location" ||
-                                            path === "/zones"
+                                          path === "/zones"
                                             ? "active"
                                             : ""
                                         }
@@ -1319,10 +1406,10 @@ const SideBar = () => {
                                     //   "serviceProviderAdmin") &&
                                     //   (
                                     CheckIsItAccessible("view", "customer") ||
-                                      CheckIsItAccessible(
-                                        "view",
-                                        "customer_type"
-                                      ) ? (
+                                    CheckIsItAccessible(
+                                      "view",
+                                      "customer_type"
+                                    ) ? (
                                       // )
                                       <Accordion.Item eventKey="1">
                                         <Accordion.Header>
@@ -1389,8 +1476,8 @@ const SideBar = () => {
                                     )
                                   }
                                   {CheckIsItAccessible("view", "vehicle") ||
-                                    CheckIsItAccessible("view", "vehiclegroup") ||
-                                    CheckIsItAccessible("view", "driver") ? (
+                                  CheckIsItAccessible("view", "vehiclegroup") ||
+                                  CheckIsItAccessible("view", "driver") ? (
                                     <Accordion.Item eventKey="2">
                                       <Accordion.Header>
                                         <img src={listicon7} alt="" />

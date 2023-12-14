@@ -42,6 +42,7 @@ import '../Css/ZonesGroups.css';
 import '../Css/container.css';
 import '../Css/create.css';
 import Loader from '@/Containers/LayoutContainer/loader';
+import Alerts from '@/Pages/Alerts';
 
 const PreviewWorkplan = React.lazy(() =>
   import('@/Pages/newWorkplan/components/previewWorkplan')
@@ -112,7 +113,7 @@ export default function RoutesWrapper() {
   const {
     vechiles: mapVechiles,
     destinations: mapDestinations,
-    loading: mapLoading
+    loading: mapLoading,
   } = useSelector((state) => state.mapReducer);
 
   useEffect(() => {
@@ -207,6 +208,7 @@ export default function RoutesWrapper() {
           <Route path="/driver-login" element={<DriverLogin />} />
           <Route path="/driver-dashboard" element={<DriverDashboard />} />
 
+          <Route path="/alerts" element={<Alerts />} />
           <Route path="/notifications" element={<Notifications />} />
         </Route>
         <Route
