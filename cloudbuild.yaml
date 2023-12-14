@@ -1,8 +1,20 @@
 steps:
+  # Dockerhub login
+  - name: 'gcr.io/cloud-builders/docker'
+   entrypoint: 'bash'
+   args: ['-c', 'docker login --username=$$USERNAME --password=$$PASSWORD']
+   secretEnv: ['USERNAME', 'PASSWORD']
   # Docker Build
   - name: 'gcr.io/cloud-builders/docker'
     args: ['build', '-t', 
            'gcr.io/cs-host-59305427db7348dd9c3cf0/waste-mgmt-fe:latest', '-f', 'Dockerfile.PRE-QA' ,
            '.']
+    #secretEnv: ['USERNAME']
+ availableSecrets:
+   secretManager:
+   - versionName: projects/451030480661/secrets/dockerhub-password/versions/1
+     env: 'PASSWORD'
+   - versionName: projects/451030480661/secrets/dockerhub-username/versions/1
+     env: 'USERNAME'
 options:
   logging: CLOUD_LOGGING_ONLY
