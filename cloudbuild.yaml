@@ -6,10 +6,20 @@ steps:
   secretEnv: ['USERNAME', 'PASSWORD']
 # Docker Build
 - name: 'gcr.io/cloud-builders/docker'
-  args: ['build', '-t', 
-          'gcr.io/cs-host-59305427db7348dd9c3cf0/waste-mgmt-fe:latest', '-f', 'Dockerfile.PRE-QA' ,
+  args: ['build', 
+          '-t', 
+          'gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest', 
+          '-t', 
+          'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${COMMIT_SHA}',
+          '-f', 'Dockerfile.PRE-QA' ,
           '.']
   #secretEnv: ['USERNAME']
+# Docker Push
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['push', 
+         'gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest',
+         'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${COMMIT_SHA}'
+         ]
 availableSecrets:
   secretManager:
   - versionName: projects/451030480661/secrets/dockerhub-password/versions/1
