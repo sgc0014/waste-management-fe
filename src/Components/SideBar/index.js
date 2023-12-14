@@ -48,8 +48,9 @@ import chevronRight from "../../../src/assets/images/chevron_right.svg";
 import backArrow from "../../../src/assets/images/back-arrow.svg";
 import { useNavigate, useLocation } from "react-router-dom";
 import ProjaxLogo from "../../../src/assets/images/projaxlogo.png";
-import documentSvg from "../../assets/images/document.svg";
-import documentActive from "../../assets/images/documentActive.svg";
+
+import notificationActiveSvg from "../../assets/images/notificationActiveSvg.svg";
+import notificationInactiveSvg from "../../assets/images/notificationInactiveSvg.svg";
 
 // sidebar-view
 import { Accordion } from "react-bootstrap";
@@ -78,6 +79,8 @@ import { updateDriverContainerStart } from "../../Redux/Action/workplanDriverAct
 import SelectedRoutePoint from "./components/SelectedRoutePoint";
 import { isEmpty } from "lodash";
 import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
+import { NotificationCard } from "@/Pages/Notifications/components/NotificationCard";
+
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -270,6 +273,11 @@ const SideBar = () => {
   const InteractiveMapTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       {translate('Interactive Map Filter')}
+    </Tooltip>
+  );
+  const AlertTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
+      Alerts
     </Tooltip>
   );
   return (
@@ -569,6 +577,30 @@ const SideBar = () => {
                           <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
+                            overlay={AlertTooltip}
+                          >
+                            <Nav.Link
+                              onClick={() => navigate("/alerts")}
+                              className={
+                                location.pathname.includes("alerts")
+                                  ? "active"
+                                  : ""
+                              }
+                            >
+                              <img
+                                src={
+                                  location.pathname.includes("alerts")
+                                    ? notificationActiveSvg
+                                    : notificationInactiveSvg
+                                }
+                                style={{ width: "22px" }}
+                                alt=""
+                              />
+                            </Nav.Link>
+                          </OverlayTrigger>
+                          <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
                             overlay={NotificationTooltip}
                           >
                             <Nav.Link
@@ -584,6 +616,7 @@ const SideBar = () => {
                               style={{
                                 marginTop: "auto",
                                 position: "relative",
+                                mb:'36px'
                               }}
                               aria-describedby={id}
                             >
@@ -616,6 +649,19 @@ const SideBar = () => {
                               />
                             </Nav.Link>
                           </OverlayTrigger>
+                          {/* notification card popper */}
+
+                       
+                          <Popper
+                            id={id}
+                            open={open}
+                            anchorEl={anchorEl}
+                            sx={{ zIndex: "1500", marginLeft:'10px' }}
+                          >
+                            <Box sx={{borderRadius:'10px'}}>
+                              <NotificationCard onHide={()=>setAnchorEl(null)}/>
+                            </Box>
+                          </Popper>
                         </Nav>
                       </Navbar>
                     </div>
