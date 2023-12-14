@@ -431,7 +431,7 @@ function Header({
                 <WhatPopover
                   title={"Container Fill"}
                   subtitle={""}
-                  value={["EMPTY", "PARTIAL", "FULL"]}
+                  value={["Empty", "Partial", "Full"]}
                   onClick={(v) => {
                     if (containerSelectedFill.includes(v)) {
                       setContainerSelectedFill("");
@@ -442,7 +442,7 @@ function Header({
                   selected={[containerSelectedFill]}
                 />
                 <WhatPopover
-                  title={"Container Fill"}
+                  title={"Container Status"}
                   subtitle={""}
                   value={["Online", "Offline", "collected", "notCollected"]}
                   onClick={(v) => {
@@ -455,7 +455,6 @@ function Header({
                         })
                       );
                     } else {
-                      setContainerSelectedFill(v);
                       dispatch(
                         setAllFilter({
                           searchType: v,
@@ -1179,7 +1178,7 @@ export const WhatPopover = memo(
                               : theme.palette.text.primary,
                         }}
                       >
-                        {d}
+                        {translate(d)}
                       </ListItemText>
                       {selected && (selected === d || selected.includes(d)) && (
                         <ListItemIcon>
