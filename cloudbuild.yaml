@@ -4,3 +4,5 @@ steps:
     args: ['build', '-t', 
            'gcr.io/cs-host-59305427db7348dd9c3cf0/waste-mgmt-fe:latest', '-f', 'Dockerfile.PRE-QA' ,
            '.']
+options:
+  logging: CLOUD_LOGGING_ONLY
