@@ -21,15 +21,23 @@ steps:
 #   - |
 #     docker push gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest
 #     docker push gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}
+
+# Install ArgoCD
+- name: 'gcr.io/cloud-builders/docker'
+  entrypoint: 'bash'
+  args: 
+    - '-c'
+    - |
+      curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
+      install -m 555 argocd-linux-amd64 /usr/local/bin/argocd
+      rm argocd-linux-amd64
+
 # Deploy ArgoCD
 - name: 'gcr.io/cloud-builders/docker'
   env:
     - 'APP_DEV=fe-pre-qa'
   script: |
     set -e
-    curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
-    install -m 555 argocd-linux-amd64 /usr/local/bin/argocd
-    rm argocd-linux-amd64
     argocd login --plaintext argocd-gcp.projaix.com --username admin --password $ARGO_PASSWORD
     argocd --plaintext app set ${APP_DEV} -p base-chart-aix.image.tag=${SHORT_SHA}
     argocd app sync ${APP_DEV}
