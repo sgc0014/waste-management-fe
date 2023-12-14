@@ -22,42 +22,34 @@ steps:
 #     docker push gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest
 #     docker push gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}
 
-# Install ArgoCD
-- name: 'gcr.io/cloud-builders/docker'
-  entrypoint: 'bash'
-  args: 
-    - '-c'
-    - |
-      curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
-      install -m 555 argocd-linux-amd64 /usr/local/bin/argocd
-      rm argocd-linux-amd64
-# # Add ArgoCD binary location to PATH
-# - name: 'gcr.io/cloud-builders/docker'
-#   entrypoint: 'bash'
-#   args: 
-#     - '-c'
-#     - echo "export PATH=$PATH:/usr/local/bin" >> $BASH_ENV && source $BASH_ENV
-# Deploy ArgoCD
-- name: 'gcr.io/cloud-builders/docker'
-  env:
-    - 'APP_DEV=fe-pre-qa'
-    #- 'PATH=$PATH:/usr/local/bin'  # Add /usr/local/bin to PATH for this step
-  script: |
-    set -e
-    export PATH=$PATH:/usr/local/bin  # Add /usr/local/bin to PATH for this step
-    /usr/local/bin/argocd argocd login --plaintext argocd-gcp.projaix.com --username admin --password $ARGO_PASSWORD
-    /usr/local/bin/argocd argocd --plaintext app set ${APP_DEV} -p base-chart-aix.image.tag=${SHORT_SHA}
-    /usr/local/bin/argocd argocd app sync ${APP_DEV}
-    /usr/local/bin/argocd argocd --plaintext app wait ${APP_DEV} --health
-  secretEnv: ['ARGO_PASSWORD']
-#images: ['gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest', 'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}']
+- name: 'gcr.io/cloud-builders/gcloud'
+  entrypoint: /bin/sh
+  secretEnv: ['GIT_ACCESS_TOKEN']
+  args:
+  - '-c'
+  - |
+    git clone https://projaixgit:$$GIT_ACCESS_TOKEN@github.com/ProjAIX/devops-gcp.git main
+    echo "Updating image tag version ..."
+    cd waste-mgmt-fe/PRE-QA
+    sed -i "s|tag:.*|tag: ${SHORT_SHA}|" pre-qa-values.yaml
+    echo "Pushing changes to k8s manifest repo ..."
+    git config --global user.name "<github-user>"
+    git config --global user.email "<github-email>"
+    git add -A
+    git commit -m "[Cloud Builder] from commit ${COMMIT_SHA}"
+    git push https://projaixgit:$$GIT_ACCESS_TOKEN@github.com/ProjAIX/devops-gcp.git main
 availableSecrets:
   secretManager:
+  - versionName: projects/$PROJECT_NUMBER/secrets/github-access-token/versions/latest
+    env: 'GIT_ACCESS_TOKEN'
+
+# availableSecrets:
+#   secretManager:
   # - versionName: projects/451030480661/secrets/dockerhub-password/versions/1
   #   env: 'PASSWORD'
   # - versionName: projects/451030480661/secrets/dockerhub-username/versions/1
   #   env: 'USERNAME'
-  - versionName: projects/451030480661/secrets/argocd-password/versions/1
-    env: 'ARGO_PASSWORD'
+  # - versionName: projects/451030480661/secrets/argocd-password/versions/1
+  #   env: 'ARGO_PASSWORD'
 options:
   logging: CLOUD_LOGGING_ONLY
