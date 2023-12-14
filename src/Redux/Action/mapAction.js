@@ -955,7 +955,7 @@ export const onFetchContainerStart =
               user_id: authState?.AuthData?.user_id ?? undefined,
               filter:
                 containerSelectedFill && !!containerSelectedFill.length
-                  ? containerSelectedFill
+                  ?  containerSelectedFill.toUpperCase()
                   : null,
             }
           );
@@ -1009,7 +1009,7 @@ export const onFetchContainerStart =
               user_id: authState?.AuthData?.user_id ?? undefined,
               filter:
                 containerSelectedFill && !!containerSelectedFill.length
-                  ? containerSelectedFill
+                  ?  containerSelectedFill.toUpperCase()
                   : null,
             }
           );
@@ -1108,7 +1108,7 @@ export const onFetchContainerStart =
             user_id: authState?.AuthData?.user_id ?? undefined,
             filter:
               containerSelectedFill && !!containerSelectedFill.length
-                ? containerSelectedFill
+                ? containerSelectedFill.toUpperCase()
                 : null,
           }
         );
