@@ -33,7 +33,7 @@ steps:
   - '-c'
   - |
     cat /persistent_volume/file
-    commit-short-sha=$(head -n 1 file)
+    commit-short-sha=$(head -n 1 /persistent_volume/file)
     git clone https://projaixgit:$$GIT_ACCESS_TOKEN@github.com/ProjAIX/devops-gcp.git
     echo "Updating image tag version ..."
     cd devops-gcp/waste-mgmt-fe/PRE-QA
