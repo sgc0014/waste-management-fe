@@ -41,9 +41,10 @@ steps:
 - name: 'gcr.io/cloud-builders/docker'
   env:
     - 'APP_DEV=fe-pre-qa'
-    - 'PATH=$PATH:/usr/local/bin'  # Add /usr/local/bin to PATH for this step
+    #- 'PATH=$PATH:/usr/local/bin'  # Add /usr/local/bin to PATH for this step
   script: |
     set -e
+    export PATH=$PATH:/usr/local/bin  # Add /usr/local/bin to PATH for this step
     argocd login --plaintext argocd-gcp.projaix.com --username admin --password $ARGO_PASSWORD
     argocd --plaintext app set ${APP_DEV} -p base-chart-aix.image.tag=${SHORT_SHA}
     argocd app sync ${APP_DEV}
