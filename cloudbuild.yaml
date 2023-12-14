@@ -10,21 +10,33 @@ steps:
           '-t', 
           'gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest', 
           '-t', 
-          'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${COMMIT_SHA}',
+          'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}',
           '-f', 'Dockerfile.PRE-QA' ,
           '.']
   #secretEnv: ['USERNAME']
 # Docker Push
 - name: 'gcr.io/cloud-builders/docker'
-  args: ['push', 
-         'gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest',
-         'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${COMMIT_SHA}'
-         ]
+  args: 
+    - 'push'
+    - 'gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest'
+    - 'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}'
+# Deploy ArgoCD
+- name: 'gcr.io/cloud-builders/docker'
+  env:
+  - 'APP_DEV=fe-pre-qa'
+  script: |
+   argocd login --plaintext argocd-gcp.projaix.com --username admin --password $ARGO_PASSWORD
+   argocd --plaintext app set ${APP_DEV} -p base-chart-aix.image.tag=${SHORT_SHA}
+   argocd app sync ${APP_DEV}
+   argocd --plaintext app wait ${APP_DEV} --health
+  secretEnv: ['ARGO_PASSWORD']
 availableSecrets:
   secretManager:
   - versionName: projects/451030480661/secrets/dockerhub-password/versions/1
     env: 'PASSWORD'
   - versionName: projects/451030480661/secrets/dockerhub-username/versions/1
     env: 'USERNAME'
+  - versionName: projects/451030480661/secrets/argocd-password/versions/1
+    env: 'ARGO_PASSWORD'
 options:
   logging: CLOUD_LOGGING_ONLY
