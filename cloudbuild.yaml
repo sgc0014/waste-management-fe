@@ -29,6 +29,7 @@ steps:
   - '-c'
   - |
     git clone https://projaixgit:$$GIT_ACCESS_TOKEN@github.com/ProjAIX/devops-gcp.git
+    ls -la
     echo "Updating image tag version ..."
     cd waste-mgmt-fe/PRE-QA
     sed -i "s|tag:.*|tag: ${SHORT_SHA}|" pre-qa-values.yaml
