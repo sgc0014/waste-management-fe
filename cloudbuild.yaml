@@ -31,7 +31,12 @@ steps:
       curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
       install -m 555 argocd-linux-amd64 /usr/local/bin/argocd
       rm argocd-linux-amd64
-
+# Add ArgoCD binary location to PATH
+- name: 'gcr.io/cloud-builders/docker'
+  entrypoint: 'bash'
+  args: 
+    - '-c'
+    - echo "export PATH=$PATH:/usr/local/bin" >> $BASH_ENV && source $BASH_ENV
 # Deploy ArgoCD
 - name: 'gcr.io/cloud-builders/docker'
   env:
