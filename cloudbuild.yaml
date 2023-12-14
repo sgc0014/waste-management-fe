@@ -1,5 +1,5 @@
 steps:
-  # Dockerhub login
+# Dockerhub login
 - name: 'gcr.io/cloud-builders/docker'
   entrypoint: 'bash'
   args: ['-c', 'docker login --username=$$USERNAME --password=$$PASSWORD']
@@ -14,14 +14,6 @@ steps:
           '-f', 'Dockerfile.PRE-QA' ,
           '.']
 images: ['gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest', 'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}']
-
-# # Docker Push
-# - name: 'gcr.io/cloud-builders/docker'
-#   args: 
-#     - 'push'
-#     - 'gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest'
-#     - 'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}'
-
 # Deploy ArgoCD
 - name: 'gcr.io/cloud-builders/docker'
   env:
