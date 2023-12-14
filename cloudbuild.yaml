@@ -45,10 +45,10 @@ steps:
   script: |
     set -e
     export PATH=$PATH:/usr/local/bin  # Add /usr/local/bin to PATH for this step
-    argocd login --plaintext argocd-gcp.projaix.com --username admin --password $ARGO_PASSWORD
-    argocd --plaintext app set ${APP_DEV} -p base-chart-aix.image.tag=${SHORT_SHA}
-    argocd app sync ${APP_DEV}
-    argocd --plaintext app wait ${APP_DEV} --health
+    /usr/local/bin/argocd argocd login --plaintext argocd-gcp.projaix.com --username admin --password $ARGO_PASSWORD
+    /usr/local/bin/argocd argocd --plaintext app set ${APP_DEV} -p base-chart-aix.image.tag=${SHORT_SHA}
+    /usr/local/bin/argocd argocd app sync ${APP_DEV}
+    /usr/local/bin/argocd argocd --plaintext app wait ${APP_DEV} --health
   secretEnv: ['ARGO_PASSWORD']
 #images: ['gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest', 'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}']
 availableSecrets:
