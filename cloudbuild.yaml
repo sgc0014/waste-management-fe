@@ -13,13 +13,15 @@ steps:
           'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}',
           '-f', 'Dockerfile.PRE-QA' ,
           '.']
-  #secretEnv: ['USERNAME']
-# Docker Push
-- name: 'gcr.io/cloud-builders/docker'
-  args: 
-    - 'push'
-    - 'gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest'
-    - 'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}'
+images: ['gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest', 'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}']
+
+# # Docker Push
+# - name: 'gcr.io/cloud-builders/docker'
+#   args: 
+#     - 'push'
+#     - 'gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest'
+#     - 'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}'
+
 # Deploy ArgoCD
 - name: 'gcr.io/cloud-builders/docker'
   env:
