@@ -1,33 +1,33 @@
 steps:
-# Dockerhub login
-- name: 'gcr.io/cloud-builders/docker'
-  entrypoint: 'bash'
-  args: ['-c', 'docker login --username=$$USERNAME --password=$$PASSWORD']
-  secretEnv: ['USERNAME', 'PASSWORD']
-# Docker Build
-- name: 'gcr.io/cloud-builders/docker'
-  args: ['build', 
-          '-t', 
-          'gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest', 
-          '-t', 
-          'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}',
-          '-f', 'Dockerfile.PRE-QA' ,
-          '.']
-#### Pushing Docker Image ####
-- name: 'gcr.io/cloud-builders/docker'
-  entrypoint: /bin/sh
-  args: 
-  - -c
-  - |
-    docker push gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest
-    docker push gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}
+# # Dockerhub login
+# - name: 'gcr.io/cloud-builders/docker'
+#   entrypoint: 'bash'
+#   args: ['-c', 'docker login --username=$$USERNAME --password=$$PASSWORD']
+#   secretEnv: ['USERNAME', 'PASSWORD']
+# # Docker Build
+# - name: 'gcr.io/cloud-builders/docker'
+#   args: ['build', 
+#           '-t', 
+#           'gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest', 
+#           '-t', 
+#           'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}',
+#           '-f', 'Dockerfile.PRE-QA' ,
+#           '.']
+# #### Pushing Docker Image ####
+# - name: 'gcr.io/cloud-builders/docker'
+#   entrypoint: /bin/sh
+#   args: 
+#   - -c
+#   - |
+#     docker push gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest
+#     docker push gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}
 # Deploy ArgoCD
 - name: 'gcr.io/cloud-builders/docker'
   env:
     - 'APP_DEV=fe-pre-qa'
   script: |
     curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
-    sudo install -m 555 argocd-linux-amd64 /usr/local/bin/argocd
+    install -m 555 argocd-linux-amd64 /usr/local/bin/argocd
     rm argocd-linux-amd64
     argocd login --plaintext argocd-gcp.projaix.com --username admin --password $ARGO_PASSWORD
     argocd --plaintext app set ${APP_DEV} -p base-chart-aix.image.tag=${SHORT_SHA}
