@@ -25,11 +25,19 @@ import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
+import showingIcon from '@/assets/images/showing.svg';
 
-
-import { FormControlLabel, FormGroup, IconButton, Popover, Tab, Tabs, Typography } from '@mui/material';
+import {
+  FormControlLabel,
+  FormGroup,
+  IconButton,
+  Popover,
+  Tab,
+  Tabs,
+  Typography
+} from '@mui/material';
 import { Stack } from '@mui/system';
-import _ from 'lodash';
+import _, { uniq } from 'lodash';
 import LayoutContainer from '../../../../Containers/DashboardLayout';
 
 import { ContentCopy, FilterAlt } from '@mui/icons-material';
@@ -43,8 +51,10 @@ import MainReport from './containerMainReport';
 import DetailedReport from './containerDetailed';
 import SummaryCityReport from './ContainerSummaryCityReport';
 import SummaryWorkplanReport from './ContainerSummaryWorkplanReport';
-
-
+import Share from '../Share';
+import { setAllFilter } from '@/Redux/Action/filterAction';
+import JsFileDownloader from 'js-file-downloader';
+import ReportFilter from './ReportFilter';
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -52,7 +62,7 @@ const StyledCheckbox = styled((props) => {
 })(({ theme, isActive }) => ({
   borderRadius: '4px',
   '&>svg': {
-    color: isActive ? theme.palette.purple : theme.palette.grey.main,
+    color: isActive ? theme.palette.purple : theme.palette.grey.main
   }
 }));
 const Typography5 = styled(Typography, {
@@ -66,7 +76,7 @@ const Typography5 = styled(Typography, {
 const CheckboxLabel = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
-})(({ theme, }) => ({
+})(({ theme }) => ({
   fontWeight: 400,
   fontSize: '14px',
   lineHeight: '19px',
@@ -94,142 +104,7 @@ function TabPanel(props) {
   );
 }
 export default function ContainerReport() {
-  const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('EVENT_START');
-  const [selected, setSelected] = React.useState([]);
-  const [page, setPage] = React.useState(1);
-  const [totalPage, setTotalPage] = React.useState(1);
-  const [rowsPerPage, setRowsPerPage] = React.useState(10);
-
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: 'ID',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('ID'),
-      visible: true,
-      sortKey: 'ID'
-    },
-    {
-      id: 'IMEI',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('IMEI'),
-      visible: true,
-      sortKey: 'IMEI'
-    },
-    {
-      id: 'CREATED_AT',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('Created At'),
-      visible: true,
-      sortKey: 'CREATED_AT'
-
-    },
-    {
-      id: 'UPDATED_AT',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('Updated At'),
-      visible: true,
-      sortKey: 'UPDATED_AT'
-    },
-    {
-      id: 'LATITUDE',
-      numeric: false,
-      disablePadding: true,
-      sortable: false,
-      label: translate('Lat'),
-      visible: true,
-      sortKey: 'LATITUDE'
-
-
-    },
-    {
-      id: 'LONGITUDE',
-      numeric: false,
-      disablePadding: true,
-      sortable: false,
-      label: translate('Lng'),
-      visible: true,
-      sortKey: 'LONGITUDE'
-
-
-    },
-
-    {
-      id: 'FULL_ALARM',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('Full Alarm'),
-      visible: true,
-      sortKey: 'FULL_ALARM'
-
-
-    },
-    {
-      id: 'FRAME_COUNTER',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('Frame Counter'),
-      visible: true,
-      sortKey: 'FRAME_COUNTER'
-
-
-    },
-    {
-      id: 'BATTERY_ALARM',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('Battery Alarm'),
-      visible: true,
-      sortKey: 'BATTERY_ALARM'
-
-
-    },
-    {
-      id: 'RSRP',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('RSRP'),
-      visible: true,
-      sortKey: 'RSRP'
-
-
-    },
-    {
-      id: 'VOLT',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('VOLT'),
-      visible: true,
-      sortKey: 'VOLT'
-
-
-    },
-    // {
-    //   id: 'actions',
-    //   numeric: true,
-    //   sortable: false,
-    //   disablePadding: false,
-    //   label: 'Actions',
-    //   visible: true
-
-    // }
-  ]
-  )
   const [tabValue, setTabValue] = React.useState(0);
-
 
   const {
     zones,
@@ -247,108 +122,192 @@ export default function ContainerReport() {
     selectBinPositionOptions,
     group_by,
     selectLiftTypeOptions,
-    selectLiftStatusOptions
+    selectLiftStatusOptions,
+    dashboardType,
+    selectedType,
+    selectedDriverClass,
+    selectedRange,
+    selectedContainers,
+    selectContainerStatusOptions,
+    selectedContainerCapacityOptions,
+    selectBinWeightOptions,
+    selectContainerTypeOptions,
+    selectContainerWeightOptions,
+    containers,
+    containersData,
+    selectPickup,
+    containerTypeOptions,
+    show_only_pickup_reason,
+    show_only_collected_not_collected,
+    show_only_capacity,
+    show_only_status,
+    selectedContainerGroup,
+    containergroupResponse,
+    selectedContainerFullnessOptions,
+    selectedRegion,
+    selectedSite
   } = useSelector((state) => state.filterReducer);
-
+  console.log('selectedDate', selectedDate);
+  const { allSite } = useSelector((state) => state.siteReducer);
+  const { allRegion } = useSelector((state) => state.regionReducer);
 
   const authState = useSelector((state) => state.authReducer);
 
   const dispatch = useDispatch();
 
-
+  const userCountry = authState?.AuthData?.country;
 
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f}','${s}`)
-      : !!destinations.length
-        ? destinations.reduce((f, s) => `${f}','${s}`)
+
+    const finalCity =
+      !!selectedCity.length && !selectedCity.includes('all')
+        ? selectedCity.reduce((f, s) => `${f}','${s}`)
         : undefined;
-    const finalVechile = !!selectedVechile.length
-      ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-      : !!vechiles.length
-        ? vechiles.reduce((f, s) => `${f}','${s}`)
+    const finalType = !!selectedType.length
+      ? selectedType.reduce((f, s) => `${f}','${s}`)
+      : `'all'`;
+    const finalRegion = !!selectedRegion.length
+      ? selectedRegion.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalSite = !!selectedSite.length
+      ? selectedSite.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalVechile =
+      !!selectedVechile.length && !selectedVechile.includes('all')
+        ? selectedVechile.reduce((f, s) => `${f}','${s}`)
         : undefined;
-    const finalMeasure = !!selectedMeasures.length
-      ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
+    const finalDriverClass = !!selectedDriverClass.length
+      ? selectedDriverClass.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
+    const getSensorId = (array = []) => {
+      return containersData
+        .filter((el) => array.includes(el?.container_id))
+        .map((data) => {
+          return data?.sensor_id;
+        });
+    };
 
-    const finalShowColor = !!selectBinColorOptions.length
-      ? selectBinColorOptions.reduce((f, s) => `${f}','${s}`)
+    let allContainerIdFromContainerGroup = [];
+    if (!!selectedContainerGroup.length) {
+      const selectedGroup = containergroupResponse.filter((el) =>
+        selectedContainerGroup.includes(el?.name)
+      );
+      selectedGroup.map((el) => {
+        allContainerIdFromContainerGroup = [
+          ...allContainerIdFromContainerGroup,
+          ...el?.containers.map((el) => el?.sensor_id)
+        ];
+        return el;
+      });
+    }
+
+    const finalContainer =
+      dashboardType === 'containerGroup' &&
+      !!allContainerIdFromContainerGroup.length
+        ? allContainerIdFromContainerGroup.reduce((f, s) => `${f}','${s}`)
+        : !!selectedContainers.length
+        ? getSensorId(selectedContainers).reduce((f, s) => `${f}','${s}`)
+        : undefined;
+
+    const finalVolume = !!selectContainerWeightOptions.length
+      ? selectContainerWeightOptions.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalShowSize = !!selectBinSizeOptions.length
-      ? selectBinSizeOptions.reduce((f, s) => `${f}','${s}`)
+    const finalContainerFullness = !!selectedContainerFullnessOptions.length
+      ? selectedContainerFullnessOptions.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalShowCapacity = !!selectedCapacityOptions.length
-      ? selectedCapacityOptions.reduce((f, s) => `${f}','${s}`)
+    const finalStatus = !!selectContainerStatusOptions.length
+      ? selectContainerStatusOptions.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalShowPosition = !!selectBinPositionOptions.length
-      ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
+    const finalCapacity = !!selectedContainerCapacityOptions.length
+      ? selectedContainerCapacityOptions.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalLiftStatus = !!selectLiftStatusOptions.length
-      ? selectLiftStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    const finalContainerType = !!selectContainerTypeOptions.length
+      ? selectContainerTypeOptions.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalLiftType = !!selectLiftTypeOptions.length
-      ? selectLiftTypeOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+
+    const finalPickup = !!selectPickup.length
+      ? selectPickup.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
       : undefined;
+    const finalShowPickup =
+      show_only_pickup_reason && show_only_pickup_reason.length
+        ? show_only_pickup_reason.reduce(
+            (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+          )
+        : undefined;
+    const finalShowCollected =
+      show_only_collected_not_collected &&
+      show_only_collected_not_collected.length
+        ? show_only_collected_not_collected.reduce(
+            (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+          )
+        : undefined;
+    const finalShowcapacity =
+      show_only_capacity && show_only_capacity.length
+        ? show_only_capacity.reduce(
+            (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+          )
+        : undefined;
+    const finalShowStatus =
+      show_only_status && show_only_status.length
+        ? show_only_status.reduce(
+            (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+          )
+        : undefined;
     const params = {
-      bin_type: 'Waste_Bin_Lift',
-      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-      city_list: finalCity ? "'" + finalCity + "'" : undefined,
+      bin_type: undefined,
+      zone_list: finalZone
+        ? "'" + finalZone + "'"
+        : dashboardType === 'container'
+        ? undefined
+        : `'all'`,
+      city_list: finalCity
+        ? "'" + finalCity + "'"
+        : dashboardType === 'container'
+        ? undefined
+        : `'all'`,
+      // city_list: finalType ? "'" + finalType + "'" : "all",
+      imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
+      site: finalSite ? "'" + finalSite + "'" : undefined,
+      region: finalRegion ? "'" + finalRegion + "'" : undefined,
+      driver_list: finalDriverClass ? "'" + finalDriverClass + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
-      blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
-      green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
-      orange_count: selectBinColorOptions?.includes('color_orange')
-        ? 1
+      total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,
+      capacity: finalCapacity ? "'" + finalCapacity + "'" : undefined,
+      // collect_not_collect: finalContainerType ? "'" + finalContainerType + "'" : undefined,
+      container_type: finalContainerType
+        ? "'" + finalContainerType + "'"
         : undefined,
-      unknown_count: selectBinColorOptions?.includes('color_unknown')
-        ? 1
+      status: finalStatus ? "'" + finalStatus + "'" : undefined,
+      finalContainerFullness: finalContainerFullness
+        ? "'" + finalContainerFullness + "'"
         : undefined,
-      position_open: selectBinPositionOptions?.includes('position_open')
-        ? 1
+      group_by: group_by
+        ? `${group_by?.value === 'plate' ? 'license_plate' : group_by?.value}`
         : undefined,
-      position_close: selectBinPositionOptions?.includes('position_close')
-        ? 1
+      finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined,
+      show_only_pickup_reason: finalShowPickup
+        ? "'" + finalShowPickup + "'"
         : undefined,
-      size_240_360: selectBinSizeOptions?.includes('size_240_360')
-        ? 1
+      show_only_collected_not_collected: finalShowCollected
+        ? "'" + finalShowCollected + "'"
         : undefined,
-      size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
-        ? 1
+      show_only_capacity: finalShowcapacity
+        ? "'" + finalShowcapacity + "'"
         : undefined,
-      capacity_0: selectedCapacityOptions?.includes('capacity_0') ? 1 : undefined,
-      capacity_50: selectedCapacityOptions?.includes('capacity_50')
-        ? 1
+      show_only_status: finalShowStatus
+        ? "'" + finalShowStatus + "'"
         : undefined,
-      capacity_100: selectedCapacityOptions?.includes('capacity_100')
-        ? 1
-        : undefined,
-      measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
-      show_only_color: finalShowColor ? "'" + finalShowColor + "'" : undefined,
-      show_only_position: finalShowPosition ? "'" + finalShowPosition + "'" : undefined,
-
-      show_only_capacity: finalShowCapacity ? "'" + finalShowCapacity + "'" : undefined,
-
-      show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
-
-      group_by: group_by ? group_by?.value : undefined,
-      selectLiftStatusOptions:
-        !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
-      selectLiftTypeOptions:
-        !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
-      lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
-      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
+      country: userCountry ?? 'Israel'
     };
 
     return params;
-
   };
-
 
   // Avoid a layout jump when reaching the last page with empty rows.
   // const emptyRows = page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
@@ -359,32 +318,36 @@ export default function ContainerReport() {
           <TabPanel value={tabValue} index={0}>
             <SummaryCityReport
               tabValue={tabValue}
-              setTabValue={setTabValue} filterParamsData={filterParamsData}
+              setTabValue={setTabValue}
+              filterParamsData={filterParamsData}
             />
-
           </TabPanel>
           <TabPanel value={tabValue} index={1}>
             <SummaryWorkplanReport
               tabValue={tabValue}
-              setTabValue={setTabValue} filterParamsData={filterParamsData}
+              setTabValue={setTabValue}
+              filterParamsData={filterParamsData}
             />
-
           </TabPanel>
           <TabPanel value={tabValue} index={2}>
             <MainReport
               tabValue={tabValue}
-              setTabValue={setTabValue} filterParamsData={filterParamsData} />
+              setTabValue={setTabValue}
+              filterParamsData={filterParamsData}
+            />
           </TabPanel>
           <TabPanel value={tabValue} index={3}>
-            <DetailedReport tabValue={tabValue}
-              setTabValue={setTabValue} filterParamsData={filterParamsData} />
+            <DetailedReport
+              tabValue={tabValue}
+              setTabValue={setTabValue}
+              filterParamsData={filterParamsData}
+            />
           </TabPanel>
         </Paper>
       </Box>
-    </LayoutContainer >
+    </LayoutContainer>
   );
 }
-
 
 export function EnhancedTableHead(props) {
   const {
@@ -409,46 +372,48 @@ export function EnhancedTableHead(props) {
   return (
     <TableHead>
       <TableRow>
-        {!noCheckbox && <TableCell padding="checkbox">
-          <Checkbox
-            color="primary"
-            indeterminate={numSelected > 0 && numSelected < rowCount}
-            checked={
-              _.difference(reportsData, selected).length === 0
-            }
-            onChange={onSelectAllClick}
-            inputProps={{
-              'aria-label': 'select all desserts'
-            }}
-          />
-        </TableCell>}
-        {headCells.filter(elem => elem?.visible).map((headCell) => (
-          <TableCell
-            key={headCell.id}
-            align={headCell.numeric ? 'right' : 'left'}
-            padding={headCell.disablePadding ? 'none' : 'normal'}
-            sortDirection={orderBy === headCell.id ? order : false}
-          >
-            {headCell.sortable ? (
-              <TableSortLabel
-                active={orderBy === headCell.id}
-                direction={orderBy === headCell.id ? order : 'asc'}
-                onClick={createSortHandler(headCell.sortKey)}
-              >
-                {headCell.label}
-                {orderBy === headCell.id ? (
-                  <Box component="span" sx={visuallyHidden}>
-                    {order === 'desc'
-                      ? 'sorted descending'
-                      : 'sorted ascending'}
-                  </Box>
-                ) : null}
-              </TableSortLabel>
-            ) : (
-              headCell.label
-            )}
+        {!noCheckbox && (
+          <TableCell padding="checkbox">
+            <Checkbox
+              color="primary"
+              indeterminate={numSelected > 0 && numSelected < rowCount}
+              checked={_.difference(reportsData, selected).length === 0}
+              onChange={onSelectAllClick}
+              inputProps={{
+                'aria-label': 'select all desserts'
+              }}
+            />
           </TableCell>
-        ))}
+        )}
+        {headCells
+          .filter((elem) => elem?.visible)
+          .map((headCell) => (
+            <TableCell
+              key={headCell.id}
+              align={headCell.numeric ? 'right' : 'left'}
+              padding={headCell.disablePadding ? 'none' : 'normal'}
+              sortDirection={orderBy === headCell.id ? order : false}
+            >
+              {headCell.sortable ? (
+                <TableSortLabel
+                  active={orderBy === headCell.id}
+                  direction={orderBy === headCell.id ? order : 'asc'}
+                  onClick={createSortHandler(headCell.sortKey)}
+                >
+                  {headCell.label}
+                  {orderBy === headCell.id ? (
+                    <Box component="span" sx={visuallyHidden}>
+                      {order === 'desc'
+                        ? 'sorted descending'
+                        : 'sorted ascending'}
+                    </Box>
+                  ) : null}
+                </TableSortLabel>
+              ) : (
+                headCell.label
+              )}
+            </TableCell>
+          ))}
       </TableRow>
     </TableHead>
   );
@@ -464,7 +429,8 @@ EnhancedTableHead.propTypes = {
 };
 
 export function EnhancedTableToolbar(props) {
-  const { numSelected,
+  const {
+    numSelected,
     headCells,
     setHeadCells,
     selected,
@@ -479,23 +445,30 @@ export function EnhancedTableToolbar(props) {
     headers = [],
     hidePageEvents = false
   } = props;
-  const [allEvents1, setAllEvents1] = React.useState(false);
-  const [allEvents2, setAllEvents2] = React.useState(false);
-  const [allEvents3, setAllEvents3] = React.useState(false);
+  console.log('share', page);
+  const [allEvents1, setAllEvents1] = React.useState(true);
+  const [allEvents2, setAllEvents2] = React.useState(true);
+  const [allEvents3, setAllEvents3] = React.useState(true);
+  const [allEvents4, setAllEvents4] = React.useState(true);
   const [detailedReports, setDetailedReports] = React.useState(true);
+  const [pendingTask, setPendingTask] = React.useState(null);
+  const dispatch = useDispatch();
 
-  const { group_by } = useSelector(state => state.filterReducer)
+  const { containerPendingProcess } = useSelector(
+    (state) => state.filterReducer
+  );
 
-  let allEvents = tabValue === 0 ?
-    allEvents1 :
-    tabValue === 1 ? allEvents2
+  let allEvents =
+    tabValue === 0
+      ? allEvents1
+      : tabValue === 1
+      ? allEvents2
       : allEvents3
+      ? allEvents3
+      : allEvents4;
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [loading, setLoading] = React.useState(false);
-
-
-
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -509,26 +482,136 @@ export function EnhancedTableToolbar(props) {
   const id = open ? 'simple-popover' : undefined;
 
   const hideHeader = (selected) => {
-    setHeadCells(headCells.map(head => {
-      return {
-        ...head,
-        visible: head?.id === selected?.id ? !selected?.visible : head?.visible
-      }
-    }))
-  }
+    setHeadCells(
+      headCells.map((head) => {
+        return {
+          ...head,
+          visible:
+            head?.id === selected?.id ? !selected?.visible : head?.visible
+        };
+      })
+    );
+  };
   const handleSelect = () => {
-    setHeadCells(headCells.map(head => {
-      return {
-        ...head,
-        visible: !isAllSelected ? false : true
-      }
-    }))
-  }
-  const isAllSelected = headCells?.find(el => !el?.visible)
-
+    setHeadCells(
+      headCells.map((head) => {
+        return {
+          ...head,
+          visible: !isAllSelected ? false : true
+        };
+      })
+    );
+  };
+  const isAllSelected = headCells?.find((el) => !el?.visible);
 
   const handleChange = (event, newValue) => {
     setTabValue(newValue);
+  };
+
+  React.useEffect(() => {
+    if (pendingTask) {
+      toast.info('Please wait preparing your file.');
+      getLinkForPending();
+    }
+  }, [pendingTask]);
+
+  const setPendingProcess = (type) => {
+    dispatch(
+      setAllFilter({
+        containerPendingProcess: type
+      })
+    );
+  };
+
+  const getLinkForPending = async () => {
+    try {
+      setPendingProcess(true);
+      const status = await axios1.get(
+        allEvents
+          ? `/api/oci/${pendingTask?.task_id}/status`
+          : `/api/${pendingTask?.task_id}/status`
+      );
+      if (status?.data?.state === 'SUCCESS') {
+        setPendingTask(null);
+        setPendingProcess(false);
+        new JsFileDownloader({
+          url: API.slice(0, -1) + status?.data?.path
+        });
+      } else if (
+        status?.data?.state === 'FAILURE' ||
+        status?.data?.state === 'ERROR'
+      ) {
+        setPendingTask(null);
+        setPendingProcess(false);
+
+        toast.error('Something went wrong.');
+      } else {
+        setTimeout(() => {
+          getLinkForPending();
+        }, 5000);
+      }
+    } catch (error) {
+      setPendingTask(null);
+      setPendingProcess(false);
+      toast.error('Something went wrong.');
+    }
+  };
+
+  const generateDoc = async () => {
+    const filterQueryParams = props.filterParamsData();
+    const rowsId =
+      !selected.length &&
+      !!rows.length &&
+      rows.map((el) => (altEvent ? el?.LIFT_ID : el?.EVENT_ID));
+
+    const finalEventId = !!selected.length
+      ? selected.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+      : rowsId && !!rowsId.length
+      ? rowsId.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+      : undefined;
+
+    let finalHeaders = headers;
+
+    console.log('headers', headers);
+    finalHeaders = [
+      ...headers.map((el) => {
+        return el;
+      })
+    ];
+
+    const finalQuery = {
+      ...filterQueryParams,
+      offset: 9999999999,
+      type: 'email',
+      file_format: 'xls',
+      page: !allEvents ? page : 1,
+      order: order.toUpperCase(),
+      sort: orderBy,
+      columns_headers: uniq(finalHeaders),
+      all_event: allEvents ? true : false,
+      isHebrew: localStorage.getItem('language')
+        ? localStorage.getItem('language') === 'he'
+          ? true
+          : false
+        : false
+    };
+
+    axios1
+      .post(
+        allEvents
+          ? '/api/container/summary_collection_report/download'
+          : '/api/container/summary_collection_report/download',
+        {
+          ...finalQuery,
+          all_event: allEvents ? true : false
+        }
+      )
+      .then((res) => {
+        setPendingTask(res.data);
+        setPendingProcess(true);
+
+        handleClose();
+      });
   };
   return (
     <Toolbar
@@ -544,12 +627,13 @@ export function EnhancedTableToolbar(props) {
         })
       }}
     >
-      <Button sx={{ background: (theme) => theme.palette.grey2.main }} startIcon={<FilterAlt />}
+      <Button
+        sx={{ background: (theme) => theme.palette.grey2.main }}
+        startIcon={<img alt="showing" src={showingIcon} />}
         onClick={handleClick}
       >
-        <Typography fontSize={'small'} textTransform={'capitalize'} >
-
-          {translate("Filter")}
+        <Typography fontSize={'small'} textTransform={'capitalize'}>
+          {translate('Showing')}
         </Typography>
       </Button>
       <Popover
@@ -559,10 +643,9 @@ export function EnhancedTableToolbar(props) {
         onClose={handleClose}
         anchorOrigin={{
           vertical: 'bottom',
-          horizontal: 'left',
+          horizontal: 'left'
         }}
         disableScrollLock={true}
-
         PaperProps={{
           sx: {
             boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
@@ -570,69 +653,98 @@ export function EnhancedTableToolbar(props) {
             marginTop: '6px',
             padding: '24px 2px 2px 19px',
             width: '209px'
-
           }
         }}
       >
         <Box display={'flex'} flexDirection={'column'}>
-          <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'5px 19px 10px 0'}>
-            <Button onClick={handleSelect} fullWidth >
+          <Box
+            display={'flex'}
+            gap={'10px'}
+            alignItems={'center'}
+            p={'5px 19px 10px 0'}
+          >
+            <Button onClick={handleSelect} fullWidth>
               <Typography5>
-
-                {isAllSelected ? translate('Select') : translate('Deselect')} {translate("all")}
+                {isAllSelected ? translate('Select') : translate('Deselect')}{' '}
+                {translate('all')}
               </Typography5>
             </Button>
-
           </Box>
-          {headCells?.map(head => (
-            <FormControlLabel sx={{
-              flexDirection: 'row-reverse',
-              marginRight: 0,
-              marginLeft: '0',
-              justifyContent: 'space-between'
-
-            }} control={<StyledCheckbox isActive={head?.visible} checked={head?.visible} onClick={() => hideHeader(head)}
-            />}
-              label={<CheckboxLabel>{head?.label}
-              </CheckboxLabel>
+          {headCells?.map((head) => (
+            <FormControlLabel
+              sx={{
+                flexDirection: 'row-reverse',
+                marginRight: 0,
+                marginLeft: '0',
+                justifyContent: 'space-between'
+              }}
+              control={
+                <StyledCheckbox
+                  isActive={head?.visible}
+                  checked={head?.visible}
+                  onClick={() => hideHeader(head)}
+                />
               }
+              label={<CheckboxLabel>{head?.label}</CheckboxLabel>}
             />
-
           ))}
-
-
-
         </Box>
       </Popover>
+      <ReportFilter />
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={tabValue} onChange={handleChange} aria-label="basic tabs example">
-          <Tab label={
-            <Box display={'flex'} alignItems={'center'} >
-              <StyledCheckbox isActive={true} checked={tabValue === 0} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary City")}</Typography>
-            </Box>
-
-          } />
-          <Tab label={
-            <Box display={'flex'} alignItems={'center'} >
-              <StyledCheckbox isActive={true} checked={tabValue === 1} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary Workplan")}</Typography>
-            </Box>
-
-          } />
-          <Tab label={
-            <Box display={'flex'} alignItems={'center'} >
-              <StyledCheckbox isActive={true} checked={tabValue === 2} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main Reports")}</Typography>
-            </Box>
-
-          } />
-          <Tab label={
-            <Box display={'flex'} alignItems={'center'} >
-              <StyledCheckbox isActive={true} checked={tabValue === 3} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Detailed Reports")}</Typography>
-            </Box>
-          } />
+        <Tabs
+          value={tabValue}
+          onChange={handleChange}
+          aria-label="basic tabs example"
+        >
+          <Tab
+            sx={{ padding: '12px 4px' }}
+            label={
+              <Box display={'flex'} alignItems={'center'}>
+                <StyledCheckbox isActive={true} checked={tabValue === 0} />
+                <Typography textTransform={'capitalize'} fontSize={'small'}>
+                  {' '}
+                  {translate('Summary collection')}
+                </Typography>
+              </Box>
+            }
+          />
+          <Tab
+            sx={{ padding: '12px 4px' }}
+            label={
+              <Box display={'flex'} alignItems={'center'}>
+                <StyledCheckbox isActive={true} checked={tabValue === 1} />
+                <Typography textTransform={'capitalize'} fontSize={'small'}>
+                  {' '}
+                  {translate('Detailed Collection')}
+                </Typography>
+              </Box>
+            }
+          />
+          <Tab
+            sx={{ padding: '12px 4px' }}
+            label={
+              <Box display={'flex'} alignItems={'center'}>
+                <StyledCheckbox isActive={true} checked={tabValue === 2} />
+                <Typography textTransform={'capitalize'} fontSize={'small'}>
+                  {' '}
+                  {translate('Containers Summary')}
+                </Typography>
+              </Box>
+            }
+          />
+          <Tab
+            sx={{ padding: '12px 4px' }}
+            label={
+              <Box display={'flex'} alignItems={'center'}>
+                <StyledCheckbox isActive={true} checked={tabValue === 3} />
+                <Typography textTransform={'capitalize'} fontSize={'small'}>
+                  {' '}
+                  {translate('Containers Detailed')}
+                </Typography>
+              </Box>
+            }
+          />
         </Tabs>
       </Box>
       {/* <FormGroup>
@@ -645,39 +757,83 @@ export function EnhancedTableToolbar(props) {
         </Stack>
       </FormGroup> */}
       <div style={{ flexGrow: 1 }} />
-      <Box
-        wi dth={'1px'}
-        height={'20px'}
-        bgcolor={'black'}
-        m={'0 8px'}>
-      </Box>
-      {!hidePageEvents && <FormGroup>
-        <Stack direction="row" spacing={1} alignItems="center">
-          <Typography fontSize={'small'}> {translate("Page events")}</Typography>
+      <Box wi dth={'1px'} height={'20px'} bgcolor={'black'} m={'0 8px'}></Box>
+      {!hidePageEvents && (
+        <FormGroup>
+          <Stack direction="row" spacing={1} alignItems="center">
+            <Typography fontSize={'small'}>
+              {/* {translate("Page events")} */}
+            </Typography>
 
-          <CustomSwitch checked={
-            tabValue === 0 ?
-              allEvents1 :
-              tabValue === 1 ? allEvents2
-                : allEvents3
-          } onChange={() => {
-            tabValue === 0 ?
-              setAllEvents1(!allEvents1)
-              :
-              tabValue === 1 ?
-                setAllEvents2(!allEvents2)
-                :
-                setAllEvents3(!allEvents3)
+            <CustomSwitch
+              checked={
+                tabValue === 0
+                  ? allEvents1
+                  : tabValue === 1
+                  ? allEvents2
+                  : allEvents3
+              }
+              onChange={() => {
+                // tabValue === 0 ?
+                //   setAllEvents1(!allEvents1)
+                //   :
+                //   tabValue === 1 ?
+                //     setAllEvents2(!allEvents2)
+                //     :
+                //     setAllEvents3(!allEvents3)
+                //       ?
+                //       setAllEvents3(!allEvents3)
+                //       : setAllEvents4(!allEvents4)
+              }}
+              inputProps={{ 'aria-label': 'ant design' }}
+            />
+            <Typography fontSize={'small'}>
+              {' '}
+              {translate('All events')}
+            </Typography>
+          </Stack>
+        </FormGroup>
+      )}
 
-          }} inputProps={{ 'aria-label': 'ant design' }} />
-          <Typography fontSize={'small'}> {translate("All events")}</Typography>
-
-
-        </Stack>
-      </FormGroup>}
-
-
-    </Toolbar >
+      <Share
+        allEvents={
+          tabValue === 0 ? allEvents1 : tabValue === 1 ? allEvents2 : allEvents3
+        }
+        filterParamsData={props.filterParamsData}
+        selected={selected}
+        headCells={headCells}
+        rows={rows}
+        page={page}
+        order={order}
+        sort={orderBy}
+        rowsPerPage={rowsPerPage}
+        detailedReports={detailedReports}
+        type={
+          tabValue === 0
+            ? 'summaryCity'
+            : tabValue === 1
+            ? 'summaryWorkplan'
+            : tabValue === 2
+            ? 'main'
+            : 'detailed'
+        }
+        altEvent={altEvent}
+        headers={headers}
+        allowAll={true}
+      />
+      {tabValue === 0 && (
+        <Button
+          variant="outlined"
+          sx={{ ml: 2, textDecoration: 'none' }}
+          onClick={() => generateDoc()}
+          disabled={loading || pendingTask || containerPendingProcess}
+        >
+          {pendingTask || containerPendingProcess
+            ? 'Generating'
+            : translate('Download Report')}
+        </Button>
+      )}
+    </Toolbar>
   );
 }
 
@@ -743,7 +899,15 @@ const ExpandMore = styled((props) => {
 }));
 
 export function TreeTable(props) {
-  const { row, onClick, isItemSelected, labelId, headCells, reportsData, noCheckbox } = props;
+  const {
+    row,
+    onClick,
+    isItemSelected,
+    labelId,
+    headCells,
+    reportsData,
+    noCheckbox
+  } = props;
 
   const [expanded, setExpanded] = React.useState(false);
 
@@ -761,41 +925,36 @@ export function TreeTable(props) {
     setExpanded(!expanded);
   };
   const handleCopy = (row) => {
-    console.log('row', row, row?.EVENT_ID, row['EVENT_ID'])
+    console.log('row', row, row?.EVENT_ID, row['EVENT_ID']);
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(row?.EVENT_ID)
-
+      navigator.clipboard.writeText(row?.EVENT_ID);
     } else {
-      var textArea = document.createElement("textarea");
+      var textArea = document.createElement('textarea');
       textArea.value = row['EVENT_ID'];
-      textArea.style.position = "fixed";  //avoid scrolling to bottom
+      textArea.style.position = 'fixed'; //avoid scrolling to bottom
       document.body.appendChild(textArea);
       textArea.focus();
       textArea.select();
 
       try {
         var successful = document.execCommand('copy');
-        toast.success('Event Id copied.')
-
+        toast.success('Event Id copied.');
       } catch (err) {
-        console.log(err)
+        console.log(err);
       }
 
-      document.body.removeChild(textArea)
+      document.body.removeChild(textArea);
       return;
     }
-
-  }
+  };
 
   const liftScores = {
     BEGIN: 10,
     MIDDLE: 20,
     END: 30
-  }
+  };
   return (
     <>
-      <ToastContainer />
-
       <TableRow
         hover
         role="checkbox"
@@ -804,7 +963,7 @@ export function TreeTable(props) {
         key={row.name}
         selected={isItemSelected}
       >
-        {!noCheckbox &&
+        {!noCheckbox && (
           <TableCell padding="checkbox">
             <Checkbox
               onClick={(event) => onClick(event, row.EVENT_ID ?? row.LIFT_ID)}
@@ -814,216 +973,154 @@ export function TreeTable(props) {
                 'aria-labelledby': labelId
               }}
             />
-          </TableCell>}
-        {headCells?.filter(el => el?.visible).map(head => (
-          head?.id === 'EVENT_ID' ?
-            <TableCell component="th" id={labelId} scope="row" padding="none">
-              {(
-                <>
-                  <ExpandMore
-                    expand={expanded}
-                    onClick={handleExpandClick}
-                    endIcon={<ExpandMoreIcon />}
-                    aria-expanded={expanded}
-                    aria-label="show more"
-                    disableRipple
-                  >
-                    {row[head?.id] ?? '-'}
-                  </ExpandMore>
-                </>
-              )}
+          </TableCell>
+        )}
+        {headCells
+          ?.filter((el) => el?.visible)
+          .map((head) =>
+            head?.id === 'EVENT_ID' ? (
+              <TableCell component="th" id={labelId} scope="row" padding="none">
+                {
+                  <>
+                    <ExpandMore
+                      expand={expanded}
+                      onClick={handleExpandClick}
+                      endIcon={<ExpandMoreIcon />}
+                      aria-expanded={expanded}
+                      aria-label="show more"
+                      disableRipple
+                    >
+                      {row[head?.id] ?? '-'}
+                    </ExpandMore>
+                  </>
+                }
 
-
-
-              <IconButton onClick={() => handleCopy(row)} >
-                <ContentCopy sx={{ width: '14px', height: '14px' }} />
-              </IconButton>
-
-            </TableCell>
-            :
-            head?.id === 'TOTAL_BINS' ?
-              <TableCell align="right">{row['TOTAL_BINS'] ?? '-'}</TableCell>
-              :
-              head?.id === 'actions' ?
-                <TableCell align="right">
-                  <Button
-                    id="demo-customized-button"
-                    aria-controls={open ? 'demo-customized-menu' : undefined}
-                    aria-haspopup="true"
-                    aria-expanded={open ? 'true' : undefined}
-                    variant="contained"
-                    disableElevation
-                    onClick={handleClick}
-                    endIcon={<KeyboardArrowDownIcon />}
-                  >
-                    Options
-                  </Button>
-                  <StyledMenu
-                    id="demo-customized-menu"
-                    MenuListProps={{
-                      'aria-labelledby': 'demo-customized-button'
-                    }}
-                    anchorEl={anchorEl}
-                    open={open}
-                    onClose={handleClose}
-                  >
-                    <MenuItem onClick={handleClose} disableRipple>
-                      <EditIcon />
-                      Edit
-                    </MenuItem>
-                    <MenuItem onClick={handleClose} disableRipple>
-                      <FileCopyIcon />
-                      Duplicate
-                    </MenuItem>
-                    <Divider sx={{ my: 0.5 }} />
-                    <MenuItem onClick={handleClose} disableRipple>
-                      <ArchiveIcon />
-                      Archive
-                    </MenuItem>
-                    <MenuItem onClick={handleClose} disableRipple>
-                      <MoreHorizIcon />
-                      More
-                    </MenuItem>
-                  </StyledMenu>
-                </TableCell>
-                :
-                head?.id.includes('START_TIME') || head?.id.includes('END_TIME') || head?.id.includes('EVENT_START') || head?.id.includes('EVENT_END') ?
-                  <TableCell align="right">{moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}</TableCell>
-
-                  :
-                  <TableCell align="right">{row[head?.id]}</TableCell>
-        ))}
-
-        {/* <TableCell component="th" id={labelId} scope="row" padding="none">
-          {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
-            <>
-              <ExpandMore
-                expand={expanded}
-                onClick={handleExpandClick}
-                endIcon={<ExpandMoreIcon />}
-                aria-expanded={expanded}
-                aria-label="show more"
-                disableRipple
-              >
-                {row['EVENT_ID']}
-              </ExpandMore>
-            </>
-          ) : (
-            row['EVENT_ID']
+                <IconButton onClick={() => handleCopy(row)}>
+                  <ContentCopy sx={{ width: '14px', height: '14px' }} />
+                </IconButton>
+              </TableCell>
+            ) : head?.id === 'TOTAL_BINS' ? (
+              <TableCell>{row['TOTAL_BINS'] ?? '-'}</TableCell>
+            ) : head?.id === 'actions' ? (
+              <TableCell>
+                <Button
+                  id="demo-customized-button"
+                  aria-controls={open ? 'demo-customized-menu' : undefined}
+                  aria-haspopup="true"
+                  aria-expanded={open ? 'true' : undefined}
+                  variant="contained"
+                  disableElevation
+                  onClick={handleClick}
+                  endIcon={<KeyboardArrowDownIcon />}
+                >
+                  Options
+                </Button>
+                <StyledMenu
+                  id="demo-customized-menu"
+                  MenuListProps={{
+                    'aria-labelledby': 'demo-customized-button'
+                  }}
+                  anchorEl={anchorEl}
+                  open={open}
+                  onClose={handleClose}
+                >
+                  <MenuItem onClick={handleClose} disableRipple>
+                    <EditIcon />
+                    Edit
+                  </MenuItem>
+                  <MenuItem onClick={handleClose} disableRipple>
+                    <FileCopyIcon />
+                    Duplicate
+                  </MenuItem>
+                  <Divider sx={{ my: 0.5 }} />
+                  <MenuItem onClick={handleClose} disableRipple>
+                    <ArchiveIcon />
+                    Archive
+                  </MenuItem>
+                  <MenuItem onClick={handleClose} disableRipple>
+                    <MoreHorizIcon />
+                    More
+                  </MenuItem>
+                </StyledMenu>
+              </TableCell>
+            ) : head?.id.includes('START_TIME') ||
+              head?.id.includes('END_TIME') ||
+              head?.id.includes('EVENT_START') ||
+              head?.id.includes('EVENT_END') ? (
+              <TableCell>
+                {moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}
+              </TableCell>
+            ) : (
+              <TableCell>{row[head?.id]}</TableCell>
+            )
           )}
-        </TableCell>
-        <TableCell align="right">{row['CITY']}</TableCell>
-        <TableCell align="right">{row['ZONE']}</TableCell>
-        <TableCell align="right">{row['PLATE_ID']}</TableCell>
-        <TableCell align="right">{row['START_TIME']}</TableCell>
-        <TableCell align="right">{row['END_TIME']}</TableCell>
-        <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
-        <TableCell align="right">
-          <Button
-            id="demo-customized-button"
-            aria-controls={open ? 'demo-customized-menu' : undefined}
-            aria-haspopup="true"
-            aria-expanded={open ? 'true' : undefined}
-            variant="contained"
-            disableElevation
-            onClick={handleClick}
-            endIcon={<KeyboardArrowDownIcon />}
-          >
-            Options
-          </Button>
-          <StyledMenu
-            id="demo-customized-menu"
-            MenuListProps={{
-              'aria-labelledby': 'demo-customized-button'
-            }}
-            anchorEl={anchorEl}
-            open={open}
-            onClose={handleClose}
-          >
-            <MenuItem onClick={handleClose} disableRipple>
-              <EditIcon />
-              Edit
-            </MenuItem>
-            <MenuItem onClick={handleClose} disableRipple>
-              <FileCopyIcon />
-              Duplicate
-            </MenuItem>
-            <Divider sx={{ my: 0.5 }} />
-            <MenuItem onClick={handleClose} disableRipple>
-              <ArchiveIcon />
-              Archive
-            </MenuItem>
-            <MenuItem onClick={handleClose} disableRipple>
-              <MoreHorizIcon />
-              More
-            </MenuItem>
-          </StyledMenu>
-        </TableCell> */}
       </TableRow>
-      {
-        expanded ? (
-          <TableRow>
-            <TableCell colSpan="8">
-              <Table>
-                <TableHead>
-                  <TableRow>
-                    <TableCell>{translate("Lift Status")}</TableCell>
-                    <TableCell>{translate("Position")}</TableCell>
-                    <TableCell>{translate("Capacity")}</TableCell>
-                    <TableCell>{translate("Color")}</TableCell>
-                    <TableCell>{translate("Size")}</TableCell>
-                    <TableCell>{translate("Category Picture Url")}</TableCell>
-                    <TableCell>{translate("Category Video Url")}</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {
-                    reportsData[row['EVENT_ID']] && reportsData[row['EVENT_ID']].sort((a, b) => {
-                      return liftScores[a['LIFT_STATUS']] > liftScores[b['LIFT_STATUS']] ? 1 : -1;
-                    }).map(event => (
+      {expanded ? (
+        <TableRow>
+          <TableCell colSpan="8">
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell>{translate('Lift Status')}</TableCell>
+                  <TableCell>{translate('Position')}</TableCell>
+                  <TableCell>{translate('Capacity')}</TableCell>
+                  <TableCell>{translate('Color')}</TableCell>
+                  <TableCell>{translate('Size')}</TableCell>
+                  <TableCell>{translate('Category Picture Url')}</TableCell>
+                  <TableCell>{translate('Category Video Url')}</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {reportsData[row['EVENT_ID']] &&
+                  reportsData[row['EVENT_ID']]
+                    .sort((a, b) => {
+                      return liftScores[a['LIFT_STATUS']] >
+                        liftScores[b['LIFT_STATUS']]
+                        ? 1
+                        : -1;
+                    })
+                    .map((event) => (
                       <TableRow>
+                        <TableCell>{event['LIFT_STATUS'] ?? '-'}</TableCell>
+                        <TableCell>{event['BIN_POSITION'] ?? '-'}</TableCell>
+                        <TableCell>{event['BIN_CAPACITY'] ?? '-'}</TableCell>
+                        <TableCell>{event['BIN_COLOR'] ?? '-'}</TableCell>
+                        <TableCell>{event['BIN_SIZE'] ?? '-'}</TableCell>
                         <TableCell>
-                          {event['LIFT_STATUS'] ?? '-'}
+                          {(event['BIN_COLOR_URL'] ||
+                            event['BIN_POSITION_URL'] ||
+                            event['BIN_SIZE_URL'] ||
+                            event['PIC_URL']) && (
+                            <a
+                              href={
+                                event['BIN_COLOR_URL'] ??
+                                event['BIN_POSITION_URL'] ??
+                                event['BIN_SIZE_URL'] ??
+                                event['PIC_URL']
+                              }
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <LazyLoadImage
+                                alt={'img'}
+                                src={
+                                  event['BIN_COLOR_URL'] ??
+                                  event['BIN_POSITION_URL'] ??
+                                  event['BIN_SIZE_URL'] ??
+                                  event['PIC_URL']
+                                }
+                                width={'148px'}
+                                height={'148px'}
+                                effect="blur"
+                              />
+                            </a>
+                          )}
                         </TableCell>
-                        <TableCell>
-                          {event['BIN_POSITION'] ?? '-'}
-
-                        </TableCell>
-                        <TableCell>
-                          {event['BIN_CAPACITY'] ?? '-'}
-                        </TableCell>
-                        <TableCell>
-                          {event['BIN_COLOR'] ?? '-'}
-
-                        </TableCell>
-                        <TableCell>
-                          {event['BIN_SIZE'] ?? '-'}
-
-                        </TableCell>
-                        <TableCell>
-                          {(event['BIN_COLOR_URL'] || event['BIN_POSITION_URL'] || event['BIN_SIZE_URL'] || event['PIC_URL']) && <a
-                            href={event['BIN_COLOR_URL'] ?? event['BIN_POSITION_URL'] ?? event['BIN_SIZE_URL'] ?? event['PIC_URL']}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            <LazyLoadImage
-                              alt={'img'}
-                              src={event['BIN_COLOR_URL'] ?? event['BIN_POSITION_URL'] ?? event['BIN_SIZE_URL'] ?? event['PIC_URL']}
-                              width={'148px'}
-                              height={'148px'}
-                              effect="blur"
-                            />
-
-                          </a>}
-                        </TableCell>
-                        <TableCell>
-
-                        </TableCell>
+                        <TableCell></TableCell>
                       </TableRow>
-                    ))
-                  }
+                    ))}
 
-                  {/* {row['PIC_URL'].map((row1) => {
+                {/* {row['PIC_URL'].map((row1) => {
                     if (row1['urls'].length > 0) {
                       return row1['urls'].map((row2) => {
                         return (
@@ -1061,12 +1158,11 @@ export function TreeTable(props) {
                       </TableRow>
                     );
                   })} */}
-                </TableBody>
-              </Table>
-            </TableCell>
-          </TableRow>
-        ) : null
-      }
+              </TableBody>
+            </Table>
+          </TableCell>
+        </TableRow>
+      ) : null}
     </>
   );
 }

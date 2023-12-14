@@ -19,9 +19,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import { useSelector } from 'react-redux';
 import { translate } from './../../../helpers/common';
 import moment from 'moment';
-
-
-
+import { uniq } from 'lodash';
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -38,7 +36,8 @@ const Typo = styled((props) => {
 }));
 
 function SimpleDialog(props) {
-  const { onClose, email, open, setEmail, type, setType, sendData, selected } = props;
+  const { onClose, email, open, setEmail, type, setType, sendData, selected } =
+    props;
 
   const handleClose = () => {
     onClose();
@@ -48,7 +47,6 @@ function SimpleDialog(props) {
     onClose(value);
   };
 
-
   const handleChange = (event) => {
     setType(event.target.value);
   };
@@ -56,8 +54,23 @@ function SimpleDialog(props) {
   return (
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
-        <Box p={'34px 29px'} display={'flex'} justifyContent={'space-between'}>
-          <Typography>{translate("Share")} {!!selected.length ? `(${selected.length})` : ''} {translate("Reports")}</Typography>
+        <Box
+          flexDirection={
+            localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+          }
+          p={'34px 29px'}
+          display={'flex'}
+          justifyContent={'space-between'}
+        >
+          <Typography
+            textAlign={
+              localStorage.getItem('language') === 'he' ? 'right' : 'left'
+            }
+          >
+            {translate('Share')}{' '}
+            {!!selected.length ? `(${selected.length})` : ''}{' '}
+            {translate('Reports')}
+          </Typography>
           <IconButton onClick={handleClose}>
             <Close />
           </IconButton>
@@ -69,13 +82,19 @@ function SimpleDialog(props) {
           flexDirection={'column'}
           gap={'10px'}
         >
-          <Typography>{translate("Share via email")}</Typography>
+          <Typography
+            textAlign={
+              localStorage.getItem('language') === 'he' ? 'right' : 'left'
+            }
+          >
+            {translate('Share via email')}
+          </Typography>
           <Box display={'flex'} gap={'10px'}>
             <StyledTextField
-              placeholder="Email"
+              placeholder={translate('Email')}
               value={email}
               onChange={(e) => {
-                setEmail(e.target.value)
+                setEmail(e.target.value);
               }}
               sx={{ flex: '1' }}
             ></StyledTextField>
@@ -86,9 +105,9 @@ function SimpleDialog(props) {
               label="Age"
               onChange={handleChange}
             >
-              <MenuItem value={'xls'}>{translate("Share as .XLS")}</MenuItem>
-              <MenuItem value={'csv'}>{translate("Share as .CSV")}</MenuItem>
-              <MenuItem value={'pdf'}>{translate("Share as .Pdf")}</MenuItem>
+              <MenuItem value={'xls'}>{translate('Share as .XLS')}</MenuItem>
+              <MenuItem value={'csv'}>{translate('Share as .CSV')}</MenuItem>
+              <MenuItem value={'pdf'}>{translate('Share as .Pdf')}</MenuItem>
             </Select>
             <Button
               sx={{
@@ -99,11 +118,18 @@ function SimpleDialog(props) {
               variant={'contained'}
               onClick={sendData}
             >
-              {translate("Share")}
+              {translate('Share')}
             </Button>
           </Box>
-          <Typography fontSize={'small'} color="black">
-            {translate("Add the email you want to share with")} <br /> {translate("comma between each mail")}
+          <Typography
+            textAlign={
+              localStorage.getItem('language') === 'he' ? 'right' : 'left'
+            }
+            fontSize={'small'}
+            color="black"
+          >
+            {translate('Add the email you want to share with')} <br />{' '}
+            {translate('comma between each mail')}
           </Typography>
         </Box>
       </Box>
@@ -117,7 +143,12 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired
 };
 
-export default function Share({ filterParamsData, selected, rows, headCells, allEvents,
+export default function Share({
+  filterParamsData,
+  selected,
+  rows,
+  headCells,
+  allEvents,
   page,
   order,
   sort,
@@ -128,39 +159,39 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   headers = [],
   allowAll = false
 }) {
-  const { group_by } = useSelector(state => state.filterReducer)
+  console.log('share modal', page);
+
+  const { dashboardType } = useSelector((state) => state.filterReducer);
+  const { group_by } = useSelector((state) => state.filterReducer);
 
   const [open, setOpen] = React.useState(false);
   const [email, setEmail] = React.useState('');
   const [type, setType] = React.useState('csv');
 
-  console.log('altEvent', altEvent, rows)
+  console.log('altEvent', altEvent, rows);
   const handleClickOpen = () => {
     setOpen(true);
   };
 
   const handleClose = () => {
-    setEmail('')
+    setEmail('');
     setOpen(false);
   };
   const sendData = async () => {
     const filterQueryParams = filterParamsData();
-    const rowsId = !selected.length && !!rows.length && rows.map(el => altEvent ? el?.LIFT_ID : el?.EVENT_ID)
+    const rowsId =
+      !selected.length &&
+      !!rows.length &&
+      rows.map((el) => (altEvent ? el?.LIFT_ID : el?.EVENT_ID));
 
     const finalEventId = !!selected.length
-      ? selected.reduce(
-        (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
-      )
-      : rowsId && !!rowsId.length ?
-        rowsId.reduce(
-          (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
-        )
-        :
-        undefined;
+      ? selected.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+      : rowsId && !!rowsId.length
+      ? rowsId.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+      : undefined;
 
-
-    let finalHeaders = headers
-
+    let finalHeaders = headers;
+    console.log('dashboardType', dashboardType);
     if (reportType === 'detailed') {
       // headers = [
       //   "LIFT_ID",
@@ -177,7 +208,6 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       //   "END_URL",
       // ]
     } else if (reportType === 'summary') {
-
       // headers = [
       //   "EVENT_START",
       //   "TOTAL_LIFTS",
@@ -194,91 +224,264 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       //   "CAPACITY_50",
       //   "CAPACITY_100",
       // ]
-
-      if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
-
-        finalHeaders = ["PLATE_ID", "CITY", ...headers]
-      } else {
-        finalHeaders = ["CITY", "PLATE_ID", ...headers]
-
+      if (dashboardType !== 'container' && dashboardType !== 'weightDisposal') {
+        if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
+          finalHeaders = ['PLATE_ID', 'CITY', ...headers];
+        } else {
+          finalHeaders = ['CITY', 'PLATE_ID', ...headers];
+        }
       }
     } else {
-      console.log("headers", headers)
-      finalHeaders = [...headers.map(el => {
-        if (el?.includes('EVENT_ID')) {
-          return 'LIFT_ID'
-        }
-        if (el?.includes('PLATE_ID')) {
-          return 'LICENSE_PLATE_ID'
-        }
-        if (el?.includes('START_TIME')) {
-          return 'EVENT_START'
-        }
-        if (el?.includes('END_TIME')) {
-          return 'EVENT_END'
-        }
-        return el
-      })]
+      console.log('headers', headers);
+      finalHeaders = [
+        ...headers.map((el) => {
+          if (
+            dashboardType !== 'container' &&
+            dashboardType !== 'weightDisposal'
+          ) {
+            if (el?.includes('EVENT_ID')) {
+              return 'LIFT_ID';
+            }
+            if (el?.includes('PLATE_ID')) {
+              if (dashboardType === 'input3') {
+                return 'PLATE_ID';
+              }
+              return 'LICENSE_PLATE_ID';
+            }
+            if (el?.includes('START_TIME')) {
+              return 'EVENT_START';
+            }
+            if (el?.includes('END_TIME')) {
+              return 'EVENT_END';
+            }
+          }
+          return el;
+        })
+      ];
     }
     const finalQuery = {
       ...filterQueryParams,
-      event_ids: (reportType !== 'summary' && finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-      offset: allEvents ? allowAll && type === 'csv' ? undefined : 500 : rows.length >= 500 ? 500 : rows.length,
+      event_ids:
+        dashboardType !== 'container' &&
+        reportType !== 'summary' &&
+        finalEventId &&
+        !allEvents
+          ? "'" + finalEventId + "'"
+          : undefined,
+      offset: allEvents
+        ? allowAll && type === 'csv'
+          ? dashboardType === 'container'
+            ? 9999999999
+            : undefined
+          : 500
+        : rows.length >= 500
+        ? 500
+        : rows.length,
       type: 'email',
       file_format: type,
       email,
-      page: 1,
-      order,
+      page:
+        dashboardType === 'container'
+          ? page
+          : reportType === 'summary' && !allEvents
+          ? page
+          : !allEvents
+          ? page
+          : 1,
+      order: dashboardType === 'container' ? order.toUpperCase() : order,
       sort,
-      columns_headers: finalHeaders,
-      isHebrew: localStorage.getItem('language') ? localStorage.getItem('language') === 'he' ? true : false : false
+      columns_headers: uniq(finalHeaders),
+      all_event: allEvents ? true : false,
+      isHebrew: localStorage.getItem('language')
+        ? localStorage.getItem('language') === 'he'
+          ? true
+          : false
+        : false
+    };
+    console.log(
+      'dashboardType',
+      dashboardType,
+      'reportType',
+      reportType,
+      allEvents,
+      allowAll,
+      'finalQuery',
+      finalQuery
+    );
+    if (dashboardType === 'input3') {
+      axios1
+        .post(
+          reportType === 'detailed'
+            ? allEvents && allowAll && type === 'csv'
+              ? '/api/input3/details_report/mass'
+              : '/api/input3/details_report/download'
+            : reportType === 'summary'
+            ? allEvents && allowAll && type === 'csv'
+              ? '/api/input3/summary_report/mass'
+              : '/api/input3/summary_report/download'
+            : allEvents && allowAll && type === 'csv'
+            ? '/api/input3/main_report/mass'
+            : '/api/input3/main_report/download',
+          {
+            ...finalQuery
+          }
+        )
+        .then((res) => {
+          if (
+            (reportType === 'detailed' || reportType === 'summary') &&
+            allEvents &&
+            allowAll &&
+            type === 'csv'
+          ) {
+            toast.success(
+              'File being generated. You will receive an email soon.'
+            );
+          } else {
+            toast.success('Email sent successfully');
+          }
+
+          handleClose();
+        });
+    } else if (dashboardType === 'truck') {
+      axios1
+        .post(
+          reportType === 'detailed'
+            ? allEvents && allowAll
+              ? '/api/mass/details_report'
+              : '/api/main_report'
+            : reportType === 'summary'
+            ? allEvents && allowAll
+              ? 'api/summary_report_v2/download'
+              : '/api/export_summary_report'
+            : '/api/detail_report',
+          {
+            ...finalQuery,
+            all_event: allEvents && allowAll ? true : false,
+            zones: reportType === 'summary' ? finalQuery?.zone_list : undefined,
+            regions: reportType === 'summary' ? finalQuery?.region : undefined,
+            sites: reportType === 'summary' ? finalQuery?.site : undefined,
+            plate_ids: filterQueryParams?.plate_id_list
+          }
+        )
+        .then((res) => {
+          if (
+            (reportType === 'detailed' || reportType === 'summary') &&
+            allEvents &&
+            allowAll &&
+            type === 'csv'
+          ) {
+            toast.success(
+              'File being generated. You will receive an email soon.'
+            );
+          } else {
+            toast.success('Email sent successfully');
+          }
+
+          handleClose();
+        });
+    } else if (dashboardType === 'weightDisposal') {
+      axios1
+        .post(
+          reportType === 'detailed'
+            ? allEvents && allowAll
+              ? '/api/truck_weight/detail_report/download'
+              : '/api/truck_weight/detail_report/download'
+            : reportType === 'summary'
+            ? allEvents && allowAll
+              ? '/api/truck_weight/summary_report/download'
+              : '/api/truck_weight/summary_report/download'
+            : reportType === 'main'
+            ? allEvents && allowAll
+              ? '/api/truck_weight/main_report/download'
+              : '/api/truck_weight/main_report/download'
+            : '/api/detail_report',
+          {
+            ...finalQuery,
+            all_event: allEvents && allowAll ? true : false
+          }
+        )
+        .then((res) => {
+          if (
+            (reportType === 'detailed' || reportType === 'summary') &&
+            allEvents &&
+            allowAll &&
+            type === 'csv'
+          ) {
+            toast.success(
+              'File being generated. You will receive an email soon.'
+            );
+          } else {
+            toast.success('Email sent successfully');
+          }
+
+          handleClose();
+        });
+    } else {
+      axios1
+        .post(
+          reportType === 'detailed'
+            ? allEvents && allowAll && type === 'csv'
+              ? '/api/container/container_detail_status_report/download'
+              : '/api/container/container_detail_status_report/download'
+            : reportType === 'summaryCity'
+            ? allEvents && allowAll && type === 'csv'
+              ? '/api/container/summary_collection_report/download'
+              : '/api/container/summary_collection_report/download'
+            : reportType === 'summaryWorkplan'
+            ? allEvents && allowAll && type === 'csv'
+              ? '/api/container/detail_collection_report/download'
+              : '/api/container/detail_collection_report/download'
+            : '/api/container/container_summary_status_report/download',
+          {
+            ...finalQuery,
+            all_event: allEvents && allowAll ? true : false
+          }
+        )
+        .then((res) => {
+          if (
+            (reportType === 'detailed' || reportType === 'summary') &&
+            allEvents &&
+            allowAll &&
+            type === 'csv'
+          ) {
+            toast.success(
+              'File being generated. You will receive an email soon.'
+            );
+          } else {
+            toast.success('Email sent successfully');
+          }
+
+          handleClose();
+        });
     }
-
-    axios1
-      .post(reportType === 'detailed' ?
-        allEvents && allowAll && type === 'csv' ?
-          '/api/mass/details_report' :
-          '/api/export_details_report' :
-        reportType === 'summary' ?
-          allEvents && allowAll && type === 'csv' ?
-            '/api/mass/summary_report'
-            :
-            '/api/export_summary_report'
-          :
-          '/api/export_docs_v2'
-        ,
-        {
-          ...finalQuery,
-        }
-      )
-      .then((res) => {
-        if ((reportType === 'detailed' || reportType === 'summary') &&
-          allEvents && allowAll && type === 'csv') {
-          toast.success('File being generated. You will receive an email soon.');
-
-        } else {
-
-          toast.success('Email sent successfully');
-        }
-
-        handleClose()
-      });
   };
   return (
     <div>
       <Button
         variant="contained"
         onClick={handleClickOpen}
-        endIcon={<ShareIcon />}
-        sx={{ ml: '8px' }}
+        endIcon={
+          localStorage.getItem('language') !== 'he' ? undefined : <ShareIcon />
+        }
+        startIcon={
+          localStorage.getItem('language') !== 'he' ? (
+            <ShareIcon sx={{ transform: 'rotate(180deg)' }} />
+          ) : undefined
+        }
+        sx={{
+          ml: '8px',
+          mr: localStorage.getItem('language') === 'he' ? '8px' : 0,
+          gap: '10px'
+        }}
       >
-        {translate("Share")}
+        {translate('Share')}
       </Button>
       <SimpleDialog
         selectedValue={email}
         setSelectedValue={setEmail}
         open={open}
-        onClose={handleClose} type={type}
+        onClose={handleClose}
+        type={type}
         setType={setType}
         sendData={sendData}
         email={email}

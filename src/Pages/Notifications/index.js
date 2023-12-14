@@ -1,39 +1,32 @@
-import React, { useState, useEffect, useLocation } from "react";
+import LayoutContainer from "@/Containers/DashboardLayout";
+import CustomPagination from "@/CustomPagination";
+import { Typography, styled } from "@mui/material";
+import React, { useState } from "react";
 import {
-  Col,
-  Row,
-  Form,
-  Container,
   Button,
-  Table,
-  Nav,
+  Col,
+  Container,
   Dropdown,
-  Modal,
+  Form,
+  Row,
+  Table
 } from "react-bootstrap";
 import { BiSearch } from "react-icons/bi";
-import addIconColor from "../../assets/images/add-iconColor.svg";
-import CustomPagination from "@/CustomPagination";
-import { Divider, styled, Typography } from "@mui/material";
 import { HiFilter } from "react-icons/hi";
-import LayoutContainer from "@/Containers/DashboardLayout";
 import { useSelector } from "react-redux";
 
 import readSvg from "./../../assets/images/readSvg.svg";
 import unReadSvg from "./../../assets/images/unReadSvg.svg";
 
-import bellSvg from "./../../assets/images/bellSvg.svg";
-import bellInactiveSvg from "./../../assets/images/bellInactiveSvg.svg";
 import bellActiveSvg from "./../../assets/images/bellActiveSvg.svg";
+import bellSvg from "./../../assets/images/bellSvg.svg";
 
 
-import dropdownSvg from "../../assets/images/dropdown_down_arrow.svg";
-import { Box, Popper } from "@mui/material";
-import { useTheme } from "@mui/material";
-import { Filter } from "./components/Filter";
-import { CheckIsItAccessible } from "../../Helper";
-import { View } from "./components/View";
-import { CreateNotificationModal } from "./components/CreateNotificationModal";
 import { translate } from "@/helpers/common";
+import { Box, useTheme } from "@mui/material";
+import dropdownSvg from "../../assets/images/dropdown_down_arrow.svg";
+import { Filter } from "./components/Filter";
+import { View } from "./components/View";
 
 
 let PageSize = 10;

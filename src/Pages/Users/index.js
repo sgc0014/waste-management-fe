@@ -57,6 +57,7 @@ import {
 } from "../../Redux/Action/types";
 import { Switch } from "@mui/material";
 import Drivers from "../Drivers";
+import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common";
 
 let PageSize = 10;
 
@@ -75,7 +76,7 @@ const Users = () => {
     allCustomerNamesList,
     total,
     getAllCreatedByUser,
-    currentAction
+    currentAction,
   } = useSelector((state) => state.userReducer);
   // const [InviteUserShow, setShow] = useState(false);
   const [addUserShow, setAddShow] = useState(false);
@@ -101,7 +102,6 @@ const Users = () => {
   const [CustomersFilter, setCustomersFilter] = useState([]);
 
   const [getChangePage, setChangePage] = useState("users");
-
 
   // const editUserHandleClose = () => editUserSetShow(false);
   // const editUserHandleShow = () => editUserSetShow(true);
@@ -271,7 +271,10 @@ const Users = () => {
   }, [successUpdateUser]);
 
   useEffect(() => {
-    if (successDeleteUser === 200 && currentAction === GET_SUCCESS_DELETE_SINGLE_USER) {
+    if (
+      successDeleteUser === 200 &&
+      currentAction === GET_SUCCESS_DELETE_SINGLE_USER
+    ) {
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       // dispatch(setInitialVal());
       setShowDeleteModal(false);
@@ -304,7 +307,10 @@ const Users = () => {
   };
 
   useEffect(() => {
-    if (successDeleteSelectedUser === 204 && currentAction === GET_SUCCESS_DELETE_SELECTED_USER) {
+    if (
+      successDeleteSelectedUser === 204 &&
+      currentAction === GET_SUCCESS_DELETE_SELECTED_USER
+    ) {
       toast.success("Selected users Deleted Successfully!");
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       // dispatch(setInitialVal());
@@ -314,19 +320,21 @@ const Users = () => {
   }, [successDeleteSelectedUser, currentAction]);
 
   const setChange = () => {
-    setChangePage(getChangePage !== "users" ? "users" : "drivers")
-  }
+    setChangePage(getChangePage !== "users" ? "users" : "drivers");
+  };
   //END DELETE SELECTED  VEHICLE
-  const label = { inputProps: { 'aria-label': 'Size switch demo', color: "#7239EA" } };
+  const label = {
+    inputProps: { "aria-label": "Size switch demo", color: "#7239EA" },
+  };
   return (
     <>
-      {getChangePage === "users" ?
+      {getChangePage === "users" ? (
         <LayoutContainer>
           <div className="dashboard-view">
             <Container fluid>
               <Row>
                 <Col lg={12}>
-                  <Header />
+                  <Header userPageStatus={getChangePage} />
                 </Col>
                 <Col lg={12}>
                   <div className="dashboard-table-box">
@@ -339,7 +347,7 @@ const Users = () => {
                           <BiSearch />
                           <Form.Control
                             type="search"
-                            placeholder={("Search")}
+                            placeholder={"Search"}
                             onChange={(e) => {
                               applyFilter(e.target.value);
                             }}
@@ -351,7 +359,8 @@ const Users = () => {
                             className="btn btn-filter"
                             onClick={() => setShowFilterModal(!false)}
                           >
-                            <HiFilter /> Filter
+                            <HiFilter />
+                            {translate("Filter")}
                           </Button>
                           {showFilterModal === true ? (
                             <FilterUserModal
@@ -368,13 +377,38 @@ const Users = () => {
                             />
                           ) : null}
                         </div>
-                        Drivers <Switch {...label} defaultChecked onChange={() => setChange()} /> Users List
+                        {
+                          localStorage.getItem('language') === 'he' ?
+                            <>
+                              {translate("Users List")}
+
+                              <Switch
+                                {...label}
+                                defaultChecked
+                                onChange={() => setChange()}
+                              />{" "}
+                              {translate("Drivers")}
+
+                            </>
+                            :
+                            <>
+                              {translate("Drivers")}
+                              <Switch
+                                {...label}
+                                defaultChecked
+                                onChange={() => setChange()}
+                              />{" "}
+                              {translate("Users List")}
+                            </>
+                        }
+
                       </div>
-                      <div className="table-top-right">
+                      <div className="table-top-right" style={{ flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row' }}>
                         {buttonVisible ? (
                           <div className="delete-items">
                             <button>
-                              <span>{CheckboxListCount}</span> Selected
+                              <span>{CheckboxListCount}</span>{" "}
+                              {translate("Selected")}
                             </button>
                             {CheckIsItAccessible("delete", "user_data") && (
                               <Button
@@ -382,7 +416,7 @@ const Users = () => {
                                 variant=""
                                 onClick={() => setShowMultipleDeleteModal(true)}
                               >
-                                Delete Selected
+                                {translate("Delete Selected")}
                               </Button>
                             )}
                           </div>
@@ -392,7 +426,8 @@ const Users = () => {
                             className="btn invite-user-btn"
                             onClick={() => addUserHandleShow("invite")}
                           >
-                            <img src={addInviteUser} alt="" /> Invite User
+                            <img src={addInviteUser} alt="" />
+                            {translate("Invite User")}
                           </Button>
                         )}
 
@@ -403,7 +438,8 @@ const Users = () => {
                             className="btn btn-fill"
                             onClick={() => addUserHandleShow("add")}
                           >
-                            <img src={addIconColor} alt="" /> Create User
+                            <img src={addIconColor} alt="" />{" "}
+                            {translate("Create User")}
                           </Button>
                         ) : (
                           ""
@@ -414,7 +450,7 @@ const Users = () => {
                       <Table responsive>
                         <thead>
                           <tr>
-                            <th>
+                            <th style={getLanguageBasedAlignmentTable()}>
                               <Form.Check
                                 className="table-check-box"
                                 aria-label="option 1"
@@ -422,20 +458,20 @@ const Users = () => {
                                 onChange={(e) => handleAllChange(e)}
                               />
                             </th>
-                            <th>User Name</th>
-                            <th>ROLE</th>
-                            <th>Service Provider</th>
-                            <th>Customer</th>
-                            <th>Created By</th>
-                            <th>lAST LOGIN</th>
-                            <th>Joined date</th>
-                            <th>Actions</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("User Name")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}> {translate("ROLE")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("Service Provider")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("Customer")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("Created By")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("LAST LOGIN")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("Joined date")}</th>
+                            <th style={getLanguageBasedAlignmentTable()}>{translate("Actions")}</th>
                           </tr>
                         </thead>
                         <tbody>
                           {allCustomerUsers?.results?.map((data, index) => (
                             <tr>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {data.disable_action === false && (
                                   <Form.Check
                                     className="table-check-box"
@@ -447,48 +483,59 @@ const Users = () => {
                                   />
                                 )}
                               </td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {data.first_name} {data.last_name} <br />
                                 {data.username}
                               </td>
-                              <td>{data?.role?.name}</td>
-                              <td>{data?.contract?.contract_name}</td>
-                              <td>{data?.customer?.customer_name}</td>
-                              <td>{data?.created_by?.email}</td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data?.role?.name}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data?.contract?.contract_name}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data?.customer?.customer_name}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.email}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {moment(data.updated_at).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
                               </td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {moment(data.created_at).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
                               </td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <Nav.Link href="/contracts">
                                   {/* <MdOutlineWork /> */}{" "}
                                 </Nav.Link>
                                 <Dropdown className="action-dropdown">
-                                  <Dropdown.Toggle variant="" id="dropdown-basic">
-                                    Action
+                                  <Dropdown.Toggle
+                                    variant=""
+                                    id="dropdown-basic"
+                                  >
+                                    {translate("Action")}
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    {CheckIsItAccessible("view", "user_data") && (
-                                      <Dropdown.Item
-                                        href={"/userdetails/" + data.id}
-                                      // onClick={userViewHandleShow}
-                                      >
-                                        View
-                                      </Dropdown.Item>
-                                    )}
+                                    {CheckIsItAccessible(
+                                      "view",
+                                      "user_data"
+                                    ) && (
+                                        <Dropdown.Item
+                                          href={"/userdetails/" + data.id}
+                                        // onClick={userViewHandleShow}
+                                        >
+                                          {translate("View")}
+                                        </Dropdown.Item>
+                                      )}
                                     {data.disable_action === false &&
-                                      CheckIsItAccessible("edit", "user_data") && (
+                                      CheckIsItAccessible(
+                                        "change",
+                                        "user_data"
+                                      ) && (
                                         <Dropdown.Item
                                           href=""
-                                          onClick={() => handleUserUpdate(data.id)}
+                                          onClick={() =>
+                                            handleUserUpdate(data.id)
+                                          }
                                         >
-                                          Edit
+                                          {translate("Edit")}
                                         </Dropdown.Item>
                                       )}
                                     {data.disable_action === false &&
@@ -502,7 +549,7 @@ const Users = () => {
                                             handleDeleteUserModal(data.id)
                                           }
                                         >
-                                          Delete
+                                          {translate("Delete")}
                                         </Dropdown.Item>
                                       )}
                                   </Dropdown.Menu>
@@ -554,7 +601,11 @@ const Users = () => {
             <ToastContainer />
           </div>
         </LayoutContainer>
-        : <Drivers isFromUser setChange={setChange} />}
+      ) : (
+        <Drivers
+          getChangePage={getChangePage}
+          isFromUser setChange={setChange} />
+      )}
     </>
   );
 };

@@ -11,9 +11,14 @@ import driverReducer from "./driverReducer";
 import contractReducer from "./contractReducer";
 import filterReducer from "./filterReducer";
 import mapReducer from "./mapReducer";
+import siteReducer from "./siteReducer";
+import regionReducer from "./regionReducer.js";
 import workplanReducer from "./workplanReducer";
 import workplanDriverReducer from "./workplanDriverReducer";
 import containerReducer from "./ContainerReducer.js";
+import interactiveMapReducer from "./interactiveMapReducer.js";
+import newWorkplanReducer from "./newWorkplanReducer.js";
+import fleetTypeReducer from "./fleetTypeReducer.js";
 import storage from "redux-persist/lib/storage";
 import { persistReducer } from "redux-persist";
 import { LOGOUT } from "../Action/types.js";
@@ -40,13 +45,15 @@ const reducers = combineReducers({
   containerReducer,
   workplanReducer,
   workplanDriverReducer,
-
+  interactiveMapReducer,
+  newWorkplanReducer,
+  siteReducer,
+  regionReducer,
+  fleetTypeReducer
 });
 
 const rootReducer = (state, action) => {
   if (action.type === LOGOUT) {
-
-
     return reducers(undefined, action);
   }
   return reducers(state, action);

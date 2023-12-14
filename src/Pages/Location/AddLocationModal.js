@@ -22,7 +22,7 @@ import "../../Css/LocationTable.css";
 import { useDispatch, useSelector } from "react-redux";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import { validateLocationDetails } from "../../helpers/Validation.js";
-import { translate } from "../../helpers/common.js";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
 
 
 function AddLocationModel(props) {
@@ -34,6 +34,8 @@ function AddLocationModel(props) {
   const [locationName, setLocationName] = useState("");
   const [locationType, setLocationType] = useState("");
   const [description, setDescription] = useState("");
+  const [latitude, setLatitude] = useState("");
+  const [longitude, setLongitude] = useState("");
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
   const [coords, setCoords] = useState({});
@@ -93,7 +95,7 @@ function AddLocationModel(props) {
   };
 
   function createLocation() {
-    const isValidLocationDetails = validateLocationDetails({ locationName, address, locationType });
+    const isValidLocationDetails = validateLocationDetails({ locationName, address, locationType,customerGroups });
     if (isValidLocationDetails) {
       let customerIds = customerGroups.map((data) => data.id);
       const locationDetailsJson = generateLocationDetailsJson({ locationName, description, address, coords, geofenceRadius, locationType, customerIds });
@@ -102,16 +104,46 @@ function AddLocationModel(props) {
     }
   }
 
+  const getAddressFromLatLng = (latitude, longitude) => {
+    var geocoder = new window.google.maps.Geocoder();
+    var latlng = new window.google.maps.LatLng(latitude, longitude);
+    geocoder.geocode({ latLng: latlng }, function (results, status) {
+      if (status === window.google.maps.GeocoderStatus.OK) {
+        if (results[0]) {
+          var formattedAddress = results[0].formatted_address;
+          setAddress(formattedAddress);
+          setAddress(address)
+        } else {
+          console.log("No results found");
+        }
+      } else {
+        console.log("Geocoder failed due to: " + status);
+      }
+    });
+  };
+  useEffect(() => {
+    if (latitude && longitude) {
+      getAddressFromLatLng(latitude, longitude);
+      setCoords({
+        lat: parseFloat(latitude),
+        lng: parseFloat(longitude),
+      });
+
+    }
+  }, [latitude, longitude]);
+
   return (
     <Modal
       className="new-wastemgmt-model"
       show={props.visibility}
       onHide={props.onHide}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
     >
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_First_Location")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Form>
           <Row>
             <Col lg={12}>
@@ -130,7 +162,10 @@ function AddLocationModel(props) {
             </Col>
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
-                <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                <Form.Label>{translate("Assign_Customer(s)")}
+                <span className="require-star">*</span>
+                
+                </Form.Label>
                 <CustomMultiSelect
                   options={allCustomerNamesList}
                   displayValue={"customer_name"}
@@ -185,6 +220,55 @@ function AddLocationModel(props) {
                 </FloatingLabel>
               </Form.Group>
             </Col>
+            <Form.Label>
+              {translate("GeoLocation")} <span className="require-star">*</span>
+            </Form.Label>
+            <Col lg={6}>
+
+
+              <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                <input
+                  placeholder={translate("Container Lat")}
+                  name="latitude"
+                  type="name"
+                  id=""
+                  className="form-control"
+                  value={latitude}
+                  onChange={(e) => {
+                    setLatitude(e.target.value)
+                    if (
+                      e.target.value === "" &&
+                      longitude === ""
+                    ) {
+                    }
+                  }}
+                />
+              </div>
+            </Col>
+            <Col lg={6}>
+
+              <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                <input
+                  placeholder={translate("Container Lng")}
+                  name="longitude"
+                  type="name"
+                  id=""
+                  className="form-control"
+                  value={longitude}
+                  onChange={(e) => {
+                    setLongitude(e.target.value)
+
+                    if (
+                      e.target.value === "" &&
+                      longitude === ""
+                    ) {
+                      // setLocationBy("");
+                    }
+                  }}
+                />
+              </div>
+            </Col>
+
             <Col lg={12}>
               <div className="address-field">
                 <Form.Label>
@@ -247,7 +331,7 @@ function AddLocationModel(props) {
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={props.onCancel}>
             {translate("Cancel")}

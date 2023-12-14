@@ -48,12 +48,14 @@ export function CustomSelect({
   limit = 2,
   singleSelect = false,
   nestedOptions = false,
+  nestedValue = false,
   previewMode = false,
   singleSelectType = false,
   handleClickAddOption,
   typeSelected,
   typeOptions,
   nestedOptionsType = false,
+  hideSelectAll = false,
 }) {
   console.log("previewMode", title, previewMode, typeOptions);
 
@@ -75,6 +77,7 @@ export function CustomSelect({
               selected={typeSelected}
               handleClickOption={handleClickAddOption}
               previewMode={previewMode}
+              hideSelectAll={hideSelectAll}
             />
           )}
         </Box>
@@ -112,20 +115,20 @@ export function CustomSelect({
                     padding: "3px 10px",
                   }}
                 >
-                  <Tooltip title={translate(head)}>
+                  <Tooltip title={head?.name ?? translate(head)}>
                     <Box>
                       <Typography
                         fontSize={"small"}
                         sx={{ color: (theme) => theme.palette.grey4.main }}
                       >
-                        {translate(head)?.slice(0, 4)}
+                        {head?.name?.slice(0, 4) ?? translate(head)?.slice(0, 4)}
                         {head.length > 4 ? "..." : ""}
                       </Typography>
                     </Box>
                   </Tooltip>
                   {!previewMode && (
                     <Box>
-                      <IconButton onClick={() => handleClickRemove(head)}>
+                      <IconButton onClick={() => handleClickRemove(nestedValue ? head?.value : head)}>
                         <Close
                           sx={{
                             width: "14px",
@@ -146,16 +149,19 @@ export function CustomSelect({
                 previewMode={previewMode}
                 selected={selected}
                 handleClickRemove={handleClickRemove}
+                nestedValue={nestedValue}
               />
             </Box>
           )}
           <AddMore
             nestedOptions={nestedOptions}
+            nestedValue={nestedValue}
             singleSelect={singleSelect}
             options={options}
             selected={selected}
             handleClickOption={handleClickOption}
             previewMode={previewMode}
+            hideSelectAll={hideSelectAll}
           />
         </Box>
       </Box>
@@ -168,8 +174,10 @@ const AddMore = ({
   handleClickOption,
   plain = false,
   nestedOptions = false,
+  nestedValue = false,
   singleSelect = false,
   previewMode = false,
+  hideSelectAll
 }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   console.log("previewMode", previewMode);
@@ -188,7 +196,13 @@ const AddMore = ({
 
   React.useEffect(() => {
     if (selected) {
-      setSelectedOptions(selected);
+      if (nestedValue) {
+        setSelectedOptions(selected ? selected.map(el => el?.value) : []);
+
+      } else {
+
+        setSelectedOptions(selected);
+      }
     }
   }, [selected]);
 
@@ -307,7 +321,9 @@ const AddMore = ({
               options
                 .filter((el) =>
                   nestedOptions
-                    ? el?.value.toLowerCase().includes(search.toLowerCase())
+                    ?
+                    el?.name ? el?.name.toLowerCase().includes(search.toLowerCase()) :
+                      el?.value.toLowerCase().includes(search.toLowerCase())
                     : el.toLowerCase().includes(search.toLowerCase())
                 )
                 .map((head) => (
@@ -367,6 +383,7 @@ const AddMoreTypes = ({
   nestedOptions = false,
   singleSelect = false,
   previewMode = false,
+  hideSelectAll
 }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   console.log("previewMode", previewMode);
@@ -382,7 +399,6 @@ const AddMoreTypes = ({
   };
 
   const [selectedOptions, setSelectedOptions] = React.useState([]);
-
   React.useEffect(() => {
     if (selected) {
       setSelectedOptions(selected);
@@ -428,7 +444,7 @@ const AddMoreTypes = ({
         flex={1}
         display={"flex"}
         alignItems={"center"}
-        gap={"20px"}
+        gap={"0"}
         sx={{ padding: "3px 10px" }}
       >
         {previewMode ? (
@@ -473,11 +489,11 @@ const AddMoreTypes = ({
             flexDirection={"column"}
           >
             <Box padding={"5px 0 10px 0"}>
-              <Button onClick={handleSelectDeselect}>
+              {!hideSelectAll && <Button onClick={handleSelectDeselect}>
                 {selectedOptions.length === options.length
                   ? translate("DESELECT ALL")
                   : translate("SELECT ALL")}
-              </Button>
+              </Button>}
             </Box>
 
             <Box padding={"5px 0 10px 0"}>
@@ -557,7 +573,7 @@ const AddMoreTypes = ({
   );
 };
 
-const ShowMore = ({ selected, handleClickRemove, previewMode }) => {
+const ShowMore = ({ selected, handleClickRemove, previewMode, nestedValue }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
 
   const open = Boolean(anchorEl);
@@ -612,13 +628,13 @@ const ShowMore = ({ selected, handleClickRemove, previewMode }) => {
                   alignItems={"center"}
                   gap={"2px"}
                 >
-                  <Typography fontSize={"small"}>{head}</Typography>
+                  <Typography fontSize={"small"}>{head?.name ?? head}</Typography>
                   {!previewMode && (
                     <IconButton
                       disableRipple
                       onClick={() => {
                         handleClose();
-                        handleClickRemove(head);
+                        handleClickRemove(nestedValue ? head?.value : head)
                       }}
                     >
                       <Close fontSize="small" />

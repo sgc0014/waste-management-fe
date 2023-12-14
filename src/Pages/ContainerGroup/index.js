@@ -57,8 +57,11 @@ import { AddContainerDialog } from "../Container/AddContainerDialog.js";
 import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
 import { getAllLocationWithLimitedData } from "../../Redux/Action/locationAction.js";
-import { getAllVehicleLimited, getAllVehicles } from "../../Redux/Action/fleetAction.js";
-import { translate } from "../../helpers/common.js";
+import {
+  getAllVehicleLimited,
+  getAllVehicles,
+} from "../../Redux/Action/fleetAction.js";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
 // import { getAllContainerGroup } from "../../API/Container/ContainerGroup.js";
 
 const Test = () => {
@@ -256,7 +259,7 @@ const Test = () => {
 
     !Object.keys(AllCustomer)?.includes("results") &&
       dispatch(allCustomersList());
-      
+
     allWorkPlan?.length === 0 &&
       getAllWorkPlan()
         .then((response) => {
@@ -471,7 +474,7 @@ const Test = () => {
                             onHandleAddContainerModalShow();
                           }}
                           icon={addIconColor}
-                          name={translate("Add_Container")}
+                          name={translate("Add Container")}
                         />
                       )}
                       {CheckIsItAccessible("add", "containergroup") && (
@@ -482,7 +485,7 @@ const Test = () => {
                             setAddContainerGroupDialogShow(true);
                           }}
                           icon={addIconColor}
-                          name={translate("Add_Container_Group")}
+                          name={translate("Add Container Group")}
                         />
                       )}
                     </div>
@@ -493,7 +496,7 @@ const Test = () => {
                     <table className="table">
                       <thead>
                         <tr>
-                          <th>
+                          <th style={getLanguageBasedAlignmentTable()}>
                             <div className="table-check-box">
                               <input
                                 aria-label="option 1"
@@ -503,20 +506,20 @@ const Test = () => {
                               />
                             </div>
                           </th>
-                          <th>{translate("Container_Group_Name")}</th>
-                          <th>{translate("description")}</th>
-                          <th>{translate("grouped_Containers")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Container Group Name")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Description")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("GROUPED CONTAINERS")}</th>
                           {/* <th className="w-2">{translate("Workplan")}</th> */}
-                          <th>{translate("Created_by")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Created_by")}</th>
 
-                          <th>{translate("Actions")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Actions")}</th>
                         </tr>
                       </thead>
                       <tbody>
                         {allContainerGroup?.map((item) => {
                           return (
                             <tr key={item?.id}>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <div className="table-check-box">
                                   <input
                                     aria-label="option 1"
@@ -529,14 +532,14 @@ const Test = () => {
                                   />
                                 </div>
                               </td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <span className="customer-list mb-1 ">
                                   {item?.name}
                                 </span>
                               </td>
 
-                              <td>{item?.description}</td>
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>{item?.description}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 {item?.containers?.length > 0 && (
                                   <div
                                     className="customer-box"
@@ -550,17 +553,17 @@ const Test = () => {
                                           className="customer-list mb-1"
                                           key={inner_item?.id}
                                         >
-                                          {inner_item?.container_id}
+                                          {inner_item?.name}
                                         </span>
                                       );
                                     })}
                                   </div>
                                 )}
                               </td>
-                              {/* <td>{item?.work_plan?.title}</td> */}
-                              <td>{item?.created_by?.username}</td>
+                              {/* <td style={getLanguageBasedAlignmentTable()}>{item?.work_plan?.title}</td> */}
+                              <td style={getLanguageBasedAlignmentTable()}>{item?.created_by?.username}</td>
 
-                              <td>
+                              <td style={getLanguageBasedAlignmentTable()}>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
                                     variant=""
@@ -690,7 +693,8 @@ const Test = () => {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    {translate("Created_by")} <button>{translate("Projaix")}</button>
+                    {translate("Created_by")}{" "}
+                    <button>{translate("Projaix")}</button>
                   </p>
                 </div>
                 {/* <div className="footer-right">

@@ -23,13 +23,13 @@ export const ViewContainerTypeDialog = (props) => {
               onClick={props?.onHide}
             ></button>
           </div>
-          <div className="modal-body">
+          <div className="modal-body" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <form className="">
               <div className="row">
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate("Container_Type_Name")}{" "}
+                      {translate("Container Type Name")}{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
                     <input
@@ -45,7 +45,7 @@ export const ViewContainerTypeDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate("Container_Position")}{" "}
+                      {translate("Container Position")}{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
                     <input
@@ -78,7 +78,7 @@ export const ViewContainerTypeDialog = (props) => {
                     </div> */}
                   <div className="col-lg-6">
                     <div className="mb-3">
-                      <Form.Label>{translate("Container_Shape")}</Form.Label>
+                      <Form.Label>{translate("Container Shape")}</Form.Label>
                       <input
                         name="nameLocationType"
                         type="text"
@@ -112,7 +112,7 @@ export const ViewContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Container_Height(Meter)")}
+                        {translate("Container Height(Meter)")}
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
@@ -128,7 +128,7 @@ export const ViewContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Collection_Cost")}
+                        {translate("Collection Cost")}
                         <span className="require-star"></span>
                       </label>
                       <div className="d-flex">
@@ -156,7 +156,7 @@ export const ViewContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Container_Volume(Liter)")}
+                        {translate("Container Volume(Liter)")}
                       </label>
                       <input
                         name="nameLocationType"
@@ -171,7 +171,7 @@ export const ViewContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Container_Weight(Kilograms)")}
+                        {translate("Container Weight(Kilograms)")}
                       </label>
                       <input
                         name="nameLocationType"
@@ -203,7 +203,7 @@ export const ViewContainerTypeDialog = (props) => {
               </div>
             </form>
           </div>
-          <div className="modal-footer">
+          <div className="modal-footer" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <div className="model-footer-left">
               <button
                 type="button"

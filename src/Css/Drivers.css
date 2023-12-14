@@ -1,89 +1,89 @@
-.dashboard-table.driver-list-table .table thead tr th:first-child{
-    width: 5%;
+.dashboard-table.driver-list-table .table thead tr th:first-child {
+  width: 5%;
 }
-.dashboard-table.driver-list-table .table thead tr th:nth-child(2){
-    width: 15%;
+.dashboard-table.driver-list-table .table thead tr th:nth-child(2) {
+  width: 15%;
 }
-.dashboard-table.driver-list-table .table thead tr th:nth-child(3){
-    width: 20%;
+.dashboard-table.driver-list-table .table thead tr th:nth-child(3) {
+  width: 20%;
 }
-.dashboard-table.driver-list-table .table thead tr th:nth-child(4){
-    width: 20%;
+.dashboard-table.driver-list-table .table thead tr th:nth-child(4) {
+  width: 20%;
 }
-.dashboard-table.driver-list-table .table thead tr th:nth-child(5){
-    width: 15%;
+.dashboard-table.driver-list-table .table thead tr th:nth-child(5) {
+  width: 15%;
 }
-.dashboard-table.driver-list-table .table thead tr th:nth-child(6){
-    width: 15%;
+.dashboard-table.driver-list-table .table thead tr th:nth-child(6) {
+  width: 15%;
 }
-.dashboard-table.driver-list-table .table thead tr th:nth-child(7){
-    width: 10%;
+.dashboard-table.driver-list-table .table thead tr th:nth-child(7) {
+  width: 10%;
 }
 span.work-status-badge {
-    padding: 4px 15px;
-    border: 1px solid;
-    border-radius: 3px;
-    font-size: 11px;
-    line-height: 11.05px;
-    display: inline-block;
+  padding: 4px 15px;
+  border: 1px solid;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 11.05px;
+  display: inline-block;
 }
-span.work-status-badge.work-off{
-    color: #f11432;
-    border: 1px solid #F1416C;
-    text-align: center;
-}
-
-.status-active{
-    color: #41C76D;
+span.work-status-badge.work-off {
+  color: #f11432;
+  border: 1px solid #f1416c;
+  text-align: center;
 }
 
-.status-invited{
-    color: #3292EB;
+.status-active {
+  color: #41c76d;
 }
 
-span.work-status-badge.work-on{
-    color: #3292EB;
-    border: 1px solid #3292EB;
+.status-invited {
+  color: #3292eb;
+}
+
+span.work-status-badge.work-on {
+  color: #3292eb;
+  border: 1px solid #3292eb;
 }
 .driver-name {
-    color: #009EF7;
-    margin-bottom: 0;
+  color: #009ef7;
+  margin-bottom: 0;
 }
-.assigned-vehicle{
-    color: #40a9e9;
-    margin: 0;
+.assigned-vehicle {
+  color: #40a9e9;
+  margin: 0;
 }
-.custom-search{
-    position: relative;
+.custom-search {
+  position: relative;
 }
-.add-location-btn{
-    position: absolute;
-    right: 9px;
-    top: 12px;
-    background-color: transparent;
-    border: none;
+.add-location-btn {
+  position: absolute;
+  right: 9px;
+  top: 12px;
+  background-color: transparent;
+  border: none;
 }
-.add-location-btn:focus:not(:focus-visible) img{
-    filter: inherit;
+.add-location-btn:focus:not(:focus-visible) img {
+  filter: inherit;
 }
 /* .new-wastemgmt-model.model-outline input, .new-wastemgmt-model.model-outline .form-select{
     border: 1px solid #E9E9ED;
     background-color: transparent;
 } */
 
-input[type="radio"] {
+input[type='radio'] {
   display: none;
 }
 
-input[type="radio"] + label {
+input[type='radio'] + label {
   display: inline-block;
   position: relative;
   padding-left: 25px; /* adjust as needed */
   cursor: pointer;
 }
 
-input[type="radio"] + label::before {
-  content: "";
+input[type='radio'] + label::before {
+  content: '';
   display: inline-block;
   position: absolute;
   left: 0;
@@ -94,15 +94,26 @@ input[type="radio"] + label::before {
   border: 1px solid #ccc;
 }
 
-input[type="radio"]:checked + label::before {
-  background-color: #7239EA; /* change to the desired color */
+[dir='rtl'] input[type='radio'] + label::before {
+  content: '';
+  display: inline-block;
+  position: absolute;
+  right: 0;
+  top: 2px; /* adjust as needed */
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
 }
 
-.primary-default-color{
-    color: #A1A5B7 !important;
+input[type='radio']:checked + label::before {
+  background-color: #7239ea; /* change to the desired color */
 }
 
-.primary-checked-color{
-    color: #7239EA !important;
+.primary-default-color {
+  color: #a1a5b7 !important;
 }
-  
+
+.primary-checked-color {
+  color: #7239ea !important;
+}

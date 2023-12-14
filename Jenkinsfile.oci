@@ -1,11 +1,87 @@
+def custom_msg_success()
+{
+  def JENKINS_URL= "https://build.projaix.com"
+  def JOB_NAME = env.JOB_NAME
+  def BUILD_ID= env.BUILD_ID
+  def JENKINS_JOB_URL = "${JENKINS_URL}/job/${JOB_NAME.replace('/', '/job/')}/${BUILD_ID}/consoleText"
+  def JENKINS_LOG = "SUCCESS: Job [${env.JOB_NAME}] URL: ${JENKINS_JOB_URL}"
+  return JENKINS_LOG
+}
+
+def custom_msg_failed ()
+{
+  def JENKINS_URL= "https://build.projaix.com"
+  def JOB_NAME = env.JOB_NAME
+  def BUILD_ID= env.BUILD_ID
+  def JENKINS_JOB_URL = "${JENKINS_URL}/job/${JOB_NAME.replace('/', '/job/')}/${BUILD_ID}/consoleText"
+  def JENKINS_LOG = "FAILED: Job [${env.JOB_NAME}] URL: ${JENKINS_JOB_URL}"
+  return JENKINS_LOG
+}
+
 pipeline {
     agent none
 
+    environment {
+        APP_DEV = 'fe-dev'
+        APP_PRE_QA = 'fe-pre-qa'
+        APP_QA = 'fe-qa-prod'
+        APP_PROD = 'fe-prod'
+        DOCKER_IMAGE = 'projaixdev/waste-mgmt-fe'
+    }
+
     stages {
 
-        
-
-        stage ('Deploy') {
+        stage ('Build and Push image') {
+            agent {
+                kubernetes {
+                  yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    spec:
+                        containers:
+                        - name: kaniko
+                          image: gcr.io/kaniko-project/executor:debug
+                          command:
+                          - sleep
+                          args:
+                          - 9999999
+                          volumeMounts:
+                          - name: docker-config
+                            mountPath: /kaniko/.docker/
+                        resources:
+                          requests:
+                            memory: "4096Mi"    # Request 256 megabytes of memory
+                            cpu: "2"         # Request 0.1 CPU cores (100 milliCPU)
+                          limits:
+                            memory: "8096Mi"    # Limit memory usage
+                            cpu: "3"         # Limit CPU usage
+                        volumes:
+                          - name: docker-config
+                            secret:
+                              secretName: kaniko-docker-config-secret
+                '''
+                }
+            }
+            steps {
+                container('kaniko') {
+                    script {
+                        def branchName = env.BRANCH_NAME
+                        def commitHash = env.GIT_COMMIT
+                        
+                        sh """
+                            /kaniko/executor version
+                            echo `pwd`
+                            ls -la
+                            /kaniko/executor --context="." --dockerfile="Dockerfile.${branchName}" --destination="${DOCKER_IMAGE}:${commitHash}" --cache="true" --cache-dir="./cache"
+                        """
+                    }
+                }
+            }
+        }
+        stage ('Deploy to DEV') {
+            when {
+                branch 'DEV'
+            }
             agent {
                 kubernetes {
                     yaml '''
@@ -18,10 +94,11 @@ pipeline {
                         - name: regcred
                         containers:
                         - name: argo
-                          image: projaixdev/argocd-cli:v2.7.5
+                          image: projaixdev/argocd-cli:v2.7.5-ubuntu
                           tty: true
                           command:
                           - sleep
+                          - 99999
                           env:
                           - name: USER
                             value: root
@@ -31,24 +108,179 @@ pipeline {
             steps {
                 container('argo') {
                     withCredentials([usernamePassword(credentialsId: 'argocd-credentials', usernameVariable: 'ARGO_USERNAME', passwordVariable: 'ARGO_PASSWORD')]) {
-                      // available as an env variable, but will be masked if you try to print it out any which way
-                      // note: single quotes prevent Groovy interpolation; expansion is by Bourne Shell, which is what you want
-                      sh 'echo $ARGO_PASSWORD'
-                      // also available as a Groovy variable
-                      echo ARGO_USERNAME
-                      // or inside double quotes for string interpolation
-                      echo "username is $ARGO_USERNAME"
-
-                      //def commitHash = env.GIT_COMMIT
                       retry(5) {
                           sh label: "Setting image tag", script: '''
                           argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
-                          argocd --plaintext app set fe-pre-qa -p base-chart-aix.image.tag=62eb0f246efa9dc61c03ccbcb2c54e812314ee17
+                          argocd --plaintext app set ${APP_DEV} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          argocd app sync ${APP_DEV} # Do not need to wait 3 mins https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automated-sync-semantics
                           '''
+                      }
+                      retry(2) {
+                          timeout(time: 2, unit: 'MINUTES') {
+                            sh label: "Wait for sync to finish", script: '''
+                            argocd --plaintext app wait ${APP_DEV} --health
+                            '''
+                          }
                       }
                     }
                 }
             }
+        }
+        stage ('Deploy to PRE-QA') {
+            when {
+                branch 'PRE-QA'
+            }
+            agent {
+                kubernetes {
+                    yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                        labels: {}
+                    spec:
+                        imagePullSecrets:
+                        - name: regcred
+                        containers:
+                        - name: argo
+                          image: projaixdev/argocd-cli:v2.7.5-ubuntu
+                          tty: true
+                          command:
+                          - sleep
+                          - 99999
+                          env:
+                          - name: USER
+                            value: root
+                    '''
+                }
+            }
+            steps {
+                container('argo') {
+                    withCredentials([usernamePassword(credentialsId: 'argocd-credentials', usernameVariable: 'ARGO_USERNAME', passwordVariable: 'ARGO_PASSWORD')]) {
+                      retry(5) {
+                          sh label: "Setting image tag", script: '''
+                          argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
+                          argocd --plaintext app set ${APP_PRE_QA} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          argocd app sync ${APP_PRE_QA} # Do not need to wait 3 mins https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automated-sync-semantics
+                          '''
+                      }
+                      retry(2) {
+                          timeout(time: 2, unit: 'MINUTES') {
+                            sh label: "Wait for sync to finish", script: '''
+                            argocd --plaintext app wait ${APP_PRE_QA} --health
+                            '''
+                          }
+                      }
+                    }
+                }
+            }
+        }
+        stage ('Deploy to QA-Prod') {
+            when {
+                branch 'QA-Prod'
+            }
+            agent {
+                kubernetes {
+                    yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                        labels: {}
+                    spec:
+                        imagePullSecrets:
+                        - name: regcred
+                        containers:
+                        - name: argo
+                          image: projaixdev/argocd-cli:v2.7.5-ubuntu
+                          tty: true
+                          command:
+                          - sleep
+                          - 99999
+                          env:
+                          - name: USER
+                            value: root
+                    '''
+                }
+            }
+            steps {
+                container('argo') {
+                    withCredentials([usernamePassword(credentialsId: 'argocd-credentials', usernameVariable: 'ARGO_USERNAME', passwordVariable: 'ARGO_PASSWORD')]) {
+                      retry(5) {
+                          sh label: "Setting image tag", script: '''
+                          argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
+                          argocd --plaintext app set ${APP_QA} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          argocd app sync ${APP_QA} # Do not need to wait 3 mins https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automated-sync-semantics
+                          '''
+                      }
+                      retry(2) {
+                          timeout(time: 2, unit: 'MINUTES') {
+                            sh label: "Wait for sync to finish", script: '''
+                            argocd --plaintext app wait ${APP_QA} --health
+                            '''
+                          }
+                      }
+                    }
+                }
+            }
+        }
+        stage ('Deploy to PROD') {
+            when {
+                branch 'PROD'
+            }
+            agent {
+                kubernetes {
+                    yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                        labels: {}
+                    spec:
+                        imagePullSecrets:
+                        - name: regcred
+                        containers:
+                        - name: argo
+                          image: projaixdev/argocd-cli:v2.7.5-ubuntu
+                          tty: true
+                          command:
+                          - sleep
+                          - 99999
+                          env:
+                          - name: USER
+                            value: root
+                    '''
+                }
+            }
+            steps {
+                container('argo') {
+                    withCredentials([usernamePassword(credentialsId: 'argocd-credentials', usernameVariable: 'ARGO_USERNAME', passwordVariable: 'ARGO_PASSWORD')]) {
+                      retry(5) {
+                          sh label: "Setting image tag", script: '''
+                          argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
+                          argocd --plaintext app set ${APP_PROD} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          argocd app sync ${APP_PROD} # Do not need to wait 3 mins https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/#automated-sync-semantics
+
+                          '''
+                      }
+                      retry(2) {
+                          timeout(time: 2, unit: 'MINUTES') {
+                            sh label: "Wait for sync to finish", script: '''
+                            argocd --plaintext app wait ${APP_PROD} --health
+            
+                            '''
+                          }
+                      }
+                    }
+                }
+            }
+        }
+    }
+    post {
+        success {
+          //slackSend color: '#36a64f', message: "${custom_msg()}"
+            slackSend( channel: "projaix-devops-alerts", color: "good", message: "${custom_msg_success()}")
+        }
+        failure {
+          //slackSend color: '#ff0000', message: "${custom_msg()}"
+            slackSend( channel: "projaix-devops-alerts", color: "danger", message: "${custom_msg_failed()}")
         }
     }
 }

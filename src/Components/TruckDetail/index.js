@@ -158,9 +158,8 @@ function SimpleDialog(props) {
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>Last updated</StyledTypo1>
                 <StyledTypo2>
-                  {moment(selectedTruckWeight?.TRUCK_UPDATE_TIME)
-                    .tz("Israel")
-                    .format("LT ddd, MMM DD") ?? "-"}
+                  {moment.utc(selectedTruckWeight?.TRUCK_UPDATE_TIME, "YYYY/MM/DD HH:mm:ss").tz("Israel").format("YYYY/MM/DD HH:mm:ss")
+                    ?? "-"}
                 </StyledTypo2>
               </Box>
 
@@ -212,7 +211,12 @@ function SimpleDialog(props) {
                         gap="10px"
                       >
                         <Box width={"33%"}>
-                          <StyledTypo2>{row?.WEIGHT_DATA_TIME}</StyledTypo2>
+                          <StyledTypo2>{
+                            row?.WEIGHT_DATA_TIME ?
+                              moment.utc(row?.WEIGHT_DATA_TIME, "DD/MM/YY HH:mm").format("YYYY/MM/DD HH:mm")
+                              : '-'
+                          }</StyledTypo2>
+
                         </Box>
                         <Box width={"33%"}>
                           <StyledTypo2>{row?.WEIGHT_DATA_NET}</StyledTypo2>

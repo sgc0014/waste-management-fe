@@ -6,6 +6,7 @@ import {
   IconButton,
   Typography,
   styled,
+  useMediaQuery,
 } from "@mui/material";
 import moment from "moment";
 import momentTz from "moment-timezone";
@@ -102,6 +103,12 @@ function EditWorkplan({
             (selectedWorkplan?.city_list
               ? selectedWorkplan?.city_list.split(",")
               : []) ?? [],
+          containerGroup:
+            (selectedWorkplan?.container_group_id
+              ? selectedWorkplan?.container_group_id
+                  .split(",")
+                  .map((el) => Number(el))
+              : []) ?? [],
           selectedZone:
             (selectedWorkplan?.zone_list
               ? selectedWorkplan?.zone_list.split(",")
@@ -136,7 +143,11 @@ function EditWorkplan({
               ? Number(selectedWorkplan?.containers_quote)
               : 0) ?? 0,
           name: selectedWorkplan?.name ?? "Workplan " + workplanList.length,
-          type: selectedWorkplan?.type ?? "container",
+          type:
+            (selectedWorkplan?.is_container_group
+              ? "containerGroup"
+              : selectedWorkplan?.type ?? "container") ?? "container",
+
           lifts_quote:
             (selectedWorkplan?.lifts_quote
               ? Number(selectedWorkplan?.lifts_quote)
@@ -241,7 +252,9 @@ function EditWorkplan({
           (selectedWorkplan?.containers_quote
             ? Number(selectedWorkplan?.containers_quote)
             : 0) ?? 0,
-        type: selectedWorkplan?.type ?? "truck",
+        type: selectedWorkplan?.is_container_group
+          ? "containerGroup"
+          : selectedWorkplan?.type ?? "truck",
         lifts_quote:
           (selectedWorkplan?.lifts_quote
             ? Number(selectedWorkplan?.lifts_quote)
@@ -309,7 +322,7 @@ function EditWorkplan({
         <img src={img ?? StarSvg} alt={"logo"} />
 
         <Box display={"flex"} flexWrap={"wrap"} alignItems="center" gap={"4px"}>
-          <Typography2 fontSize={"14px"}>{translate(title)}</Typography2>
+          <Typography2 fontSize={"12px"}>{translate(title)}</Typography2>
           <Typography2 sx={{ fontWeight: 500 }}>{value ?? "-"}</Typography2>
         </Box>
       </Box>
@@ -351,7 +364,7 @@ function EditWorkplan({
         xs={3}
         sx={{
           borderRight: "1px solid #EBEBEB",
-          paddingRight: "15px",
+          maxWidth: "298px",
         }}
       >
         <SaveWorkplanModal
@@ -361,9 +374,9 @@ function EditWorkplan({
           setOpen={setOpenFavModal}
         />
 
-        <Box maxWidth={"1140px"} margin={"0 auto"}>
+        <Box margin={"0 auto"}>
           <Box
-            mt={"48px"}
+            // mt={"48px"}
             cursor={"pointer"}
             display={"flex"}
             alignItems={"flex-start"}
@@ -372,15 +385,17 @@ function EditWorkplan({
               <ArrowBackIosNewIcon sx={{ width: "16px" }} fontSize="small" />
             </IconButton>
             <>
-              <Typography>
+              <Typography sx={{ fontSize: "24px" }}>
                 {translate("Preview Workplan")}
-                <Typography color="primary">{name ?? "Workplan"}</Typography>
+                <Typography color="primary" sx={{ fontSize: "24px" }}>
+                  {name ?? "Workplan"}
+                </Typography>
               </Typography>
             </>
           </Box>
           {/* <Assign customPopper={{ zIndex: 1300 }} /> */}
 
-          <Box textAlign={"left"} p={"10px"}>
+          <Box textAlign={"left"} p={"10px"} mt={"1.8rem"}>
             <Box>
               {!!selectedCity.length && (
                 <RowData
@@ -476,7 +491,7 @@ function EditWorkplan({
               />
             </Box>
 
-            {/* 
+            {/*
             <FavoriteButton
                   sx={{}}
                   favoriteSelected={selectedWorkplan}
@@ -497,28 +512,30 @@ function EditWorkplan({
 
 
                 <Execute /> */}
-
-            {selectedWorkplan && (
+          </Box>
+          {selectedWorkplan && (
+            <Box textAlign={"left"} p={"10px"} mt={"1rem"} width={"254px"}>
               <Box
                 sx={{
                   border: "1.4px solid lightgrey",
                   borderRadius: "5px",
                 }}
-                p={"13px"}
+                p={"1.2rem"}
               >
                 <Typography
                   variant="h6"
                   fontSize={"small"}
                   color="initial"
                   style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.1)" }}
+                  sx={{ fontSize: "16px" }}
                 >
                   # Tip
                 </Typography>
                 <Typography
                   variant="body1"
                   color="initial"
-                  fontSize={"small"}
-                  sx={{ margin: "7px 0" }}
+                  fontSize={"16px"}
+                  sx={{ margin: "1.5rem 0 2.5rem 0" }}
                 >
                   Finish setting ? <br /> Compare the workplan
                 </Typography>
@@ -526,6 +543,12 @@ function EditWorkplan({
                 <Button
                   variant="contained"
                   color="info"
+                  sx={{
+                    borderRadius: "15px",
+                    textTransform: "capitalize",
+                    margin: "0 auto",
+                    whiteSpace: "nowrap",
+                  }}
                   onClick={() => {
                     setActiveTab("when");
                   }}
@@ -533,8 +556,8 @@ function EditWorkplan({
                   {translate("Compare Now")}
                 </Button>
               </Box>
-            )}
-          </Box>
+            </Box>
+          )}
         </Box>
       </Grid>
       <Grid
@@ -565,7 +588,6 @@ function EditWorkplan({
         item
         xs={3}
         sx={{
-          borderRight: "1px solid #EBEBEB",
           paddingRight: "15px",
         }}
       >
@@ -613,13 +635,11 @@ export const Where = () => {
         })
       );
     } else {
-      {
-        dispatch(
-          setWorkplanAllFilter({
-            selectedLocation: selectedData,
-          })
-        );
-      }
+      dispatch(
+        setWorkplanAllFilter({
+          selectedLocation: selectedData,
+        })
+      );
     }
   };
   const handleClickRemoveCity = (selectedData, type = "city") => {
@@ -653,8 +673,10 @@ export const Where = () => {
       );
     }
   };
+  const matches = useMediaQuery("(min-width:1300px)");
+
   return (
-    <Box p={"20px"}>
+    <Box p={"10px"}>
       <Box>
         <CustomAccordion
           value={"where"}
@@ -672,8 +694,10 @@ export const Where = () => {
       </Box>
       <Box
         sx={{
-          maxHeight: "47vh",
+          maxHeight: "50vh",
           overflow: "auto",
+
+          padding: "15px",
         }}
       >
         <Box mt={"21px"}>
@@ -737,8 +761,10 @@ export const When = () => {
     period,
     day_week_month,
   } = useSelector((state) => state.workplanReducer);
+  const matches = useMediaQuery("(min-width:1300px)");
+
   return (
-    <Box p={"20px"}>
+    <Box p={"10px"}>
       <Box>
         <CustomAccordion
           value={"when"}
@@ -755,10 +781,11 @@ export const When = () => {
         />
       </Box>
       <Box
-        mt={"10px"}
+        mt={"20px"}
         sx={{
-          maxHeight: "47vh",
+          maxHeight: "48vh",
           overflow: "auto",
+          padding: "15px",
         }}
       >
         <Typography variant="subtitle2">
@@ -809,6 +836,9 @@ export const What = () => {
     containerAlarmsOptions,
     container_alarm,
     typeOptions,
+    containerGroup,
+    containerGroupOptions,
+    containergroupResponse,
   } = useSelector((state) => state.workplanReducer);
 
   const handleClickCity = (selectedData, type = "city") => {
@@ -817,6 +847,32 @@ export const What = () => {
         setWorkplanAllFilter({
           selectedVechile: selectedData,
           bins_quote: selectedData.length,
+        })
+      );
+    } else if (type === "containerGroup") {
+      let finalGroupId = [
+        ...containerGroup.map((el) => el?.value),
+        ...selectedData,
+      ];
+      console.log("finalGroupId", finalGroupId, containerGroup, selectedData);
+      const selectedContainerGroup = containergroupResponse.filter((el) =>
+        finalGroupId.includes(el?.id)
+      );
+
+      let selectedContainers = [];
+
+      selectedContainerGroup.forEach((data) => {
+        selectedContainers = [...selectedContainers, ...data?.containers];
+      });
+
+      dispatch(
+        setWorkplanAllFilter({
+          containerGroup: finalGroupId.filter((n) => n),
+          selectedContainers: selectedContainers.map(
+            (data) => data?.container_id
+          ),
+          containers_quote: selectedContainers.map((data) => data?.container_id)
+            .length,
         })
       );
     } else if (type === "selectedContainers") {
@@ -840,6 +896,30 @@ export const What = () => {
         setWorkplanAllFilter({
           selectedVechile: selectedVechile.filter((el) => el !== selectedData),
           bins_quote: selectedVechile.filter((el) => el !== selectedData)
+            .length,
+        })
+      );
+    } else if (type === "containerGroup") {
+      console.log("selectedData", selectedData, containerGroup);
+      let finalGroupId = containerGroup.filter((el) => selectedData !== el);
+
+      const selectedContainerGroup = containergroupResponse.filter((el) =>
+        finalGroupId.includes(el?.id)
+      );
+
+      let selectedContainers = [];
+
+      selectedContainerGroup.forEach((data) => {
+        selectedContainers = [...selectedContainers, ...data?.containers];
+      });
+
+      dispatch(
+        setWorkplanAllFilter({
+          containerGroup: finalGroupId.filter((n) => n),
+          selectedContainers: selectedContainers
+            .map((data) => data?.container_id)
+            .filter((n) => n),
+          containers_quote: selectedContainers.map((data) => data?.container_id)
             .length,
         })
       );
@@ -872,8 +952,10 @@ export const What = () => {
     );
   };
 
+  const matches = useMediaQuery("(min-width:1300px)");
+
   return (
-    <Box p={"20px"}>
+    <Box p={"10px"}>
       <Box>
         <CustomAccordion
           value={"what"}
@@ -893,30 +975,13 @@ export const What = () => {
       <Box
         mt={"21px"}
         sx={{
-          maxHeight: "47vh",
+          maxHeight: "50vh",
           overflow: "auto",
+          padding: "15px",
         }}
       >
         <Typography variant="subtitle2">{translate("SOURCE")}</Typography>
-        {type !== "container" ? (
-          <Box>
-            <CustomSelect
-              singleSelectType
-              title={"Trucks"}
-              typeSelected={[type]}
-              typeOptions={typeOptions}
-              handleClickAddOption={(data) => handleClickAddOption(data)}
-              selected={selectedVechile}
-              options={vechiles}
-              handleClickRemove={(head) =>
-                handleClickRemoveCity(head, "selectedVechile")
-              }
-              handleClickOption={(data) =>
-                handleClickCity(data, "selectedVechile")
-              }
-            />
-          </Box>
-        ) : (
+        {type === "container" ? (
           <Box>
             <CustomSelect
               singleSelectType
@@ -932,135 +997,71 @@ export const What = () => {
               handleClickOption={(data) =>
                 handleClickCity(data, "selectedContainers")
               }
+              hideSelectAll
+            />
+          </Box>
+        ) : type === "containerGroup" ? (
+          <Box>
+            {console.log(
+              "containerGroupOptions",
+              containerGroupOptions,
+              containerGroup,
+              containerGroupOptions
+                ? containerGroupOptions.filter((el) =>
+                    containerGroup?.includes(el?.value)
+                  )
+                : []
+            )}
+            <CustomSelect
+              singleSelectType
+              title={"Containers Group"}
+              typeSelected={[type]}
+              typeOptions={typeOptions}
+              nestedOptions
+              nestedValue
+              handleClickAddOption={(data) => handleClickAddOption(data)}
+              selected={
+                containerGroupOptions
+                  ? containerGroupOptions.filter((el) =>
+                      containerGroup?.includes(el?.value)
+                    )
+                  : []
+              }
+              options={containerGroupOptions}
+              handleClickRemove={(head) =>
+                handleClickRemoveCity(head, "containerGroup")
+              }
+              handleClickOption={(data) =>
+                handleClickCity(data, "containerGroup")
+              }
+              hideSelectAll
+            />
+          </Box>
+        ) : (
+          <Box>
+            <CustomSelect
+              singleSelectType
+              title={"Trucks"}
+              typeSelected={[type]}
+              typeOptions={typeOptions}
+              handleClickAddOption={(data) => handleClickAddOption(data)}
+              selected={selectedVechile}
+              options={vechiles}
+              handleClickRemove={(head) =>
+                handleClickRemoveCity(head, "selectedVechile")
+              }
+              handleClickOption={(data) =>
+                handleClickCity(data, "selectedVechile")
+              }
+              hideSelectAll
             />
           </Box>
         )}
 
         <Box>
           <Typography variant="subtitle2">{translate("TARGET")}</Typography>
-          {type !== "container" ? (
+          {type === "container" || type === "containerGroup" ? (
             <Box mt={"21px"}>
-              <Box
-                display={"flex"}
-                alignItems={"center"}
-                justifyContent={"space-between"}
-                sx={{
-                  border: (theme) => `1px solid ${theme.palette.grey9.main}`,
-                }}
-                p={1}
-                mb={"10px"}
-                borderRadius={"7px"}
-              >
-                <Typography>
-                  <span>{translate("Bins")}:</span>
-                  <Typography
-                    component={"span"}
-                    variant="subtitle2"
-                    fontWeight={"300"}
-                  >
-                    {" "}
-                    {bins_quote}
-                  </Typography>
-                </Typography>
-                <Box display={"flex"} alignItems={"center"} gap={"8px"}>
-                  <Box display={"flex"} alignItems={"center"} gap={"4px"}>
-                    <IconButton
-                      disabled={bins_quote === vechiles.length}
-                      onClick={() => {
-                        dispatch(
-                          setWorkplanAllFilter({
-                            bins_quote: Number(bins_quote) + 1,
-                          })
-                        );
-                      }}
-                      sx={{
-                        border: "1px solid #5E5E5E",
-                        width: "32px",
-                        height: "32px",
-                      }}
-                    >
-                      <Add />
-                    </IconButton>
-                    <input
-                      className={"custom-quote"}
-                      type={"number"}
-                      style={{
-                        border: "none",
-                        outline: "none",
-                        fontSize: "13px",
-                        width: "30px",
-                      }}
-                      id="setInput"
-                      value={bins_quote === 0 ? null : bins_quote}
-                      onChange={(e) => {
-                        console.log(
-                          "check",
-                          e.target.value,
-                          Number(e.target.value) <= vechiles.length &&
-                            Number(e.target.value) <= selectedVechile.length
-                        );
-                        if (
-                          Number(e.target.value) <= vechiles.length &&
-                          Number(e.target.value) <= selectedVechile.length
-                        ) {
-                          dispatch(
-                            setWorkplanAllFilter({
-                              bins_quote: Number(e.target.value)
-                                ? Number(e.target.value)
-                                : 0,
-                            })
-                          );
-                        } else {
-                          dispatch(
-                            setWorkplanAllFilter({
-                              bins_quote: selectedVechile.length,
-                            })
-                          );
-                        }
-                      }}
-                      placeholder="set"
-                    />
-                    <IconButton
-                      onClick={() => {
-                        if (bins_quote > 0) {
-                          dispatch(
-                            setWorkplanAllFilter({
-                              bins_quote: Number(bins_quote) - 1,
-                            })
-                          );
-                        }
-                      }}
-                      sx={{
-                        border: "1px solid #5E5E5E",
-                        width: "32px",
-                        height: "32px",
-                      }}
-                    >
-                      <Remove />
-                    </IconButton>
-                  </Box>
-                  <img
-                    src={reset}
-                    alt="img"
-                    style={{ cursor: "pointer" }}
-                    onClick={() => {
-                      dispatch(
-                        setWorkplanAllFilter({
-                          bins_quote: Number(selectedWorkplan?.bins_quote),
-                        })
-                      );
-                    }}
-                  />
-                </Box>
-              </Box>
-            </Box>
-          ) : (
-            <Box mt={"21px"}>
-              {console.log(
-                "containers_quote",
-                containers_quote,
-                containers.length
-              )}
               <Box
                 display={"flex"}
                 alignItems={"center"}
@@ -1178,6 +1179,122 @@ export const What = () => {
                     );
                   }}
                 />
+              </Box>
+            </Box>
+          ) : (
+            <Box mt={"21px"}>
+              <Box
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"space-between"}
+                sx={{
+                  border: (theme) => `1px solid ${theme.palette.grey9.main}`,
+                }}
+                p={1}
+                mb={"10px"}
+                borderRadius={"7px"}
+              >
+                <Typography>
+                  <span>{translate("Bins")}:</span>
+                  <Typography
+                    component={"span"}
+                    variant="subtitle2"
+                    fontWeight={"300"}
+                  >
+                    {" "}
+                    {bins_quote}
+                  </Typography>
+                </Typography>
+                <Box display={"flex"} alignItems={"center"} gap={"8px"}>
+                  <Box display={"flex"} alignItems={"center"} gap={"4px"}>
+                    <IconButton
+                      disabled={bins_quote === vechiles.length}
+                      onClick={() => {
+                        dispatch(
+                          setWorkplanAllFilter({
+                            bins_quote: Number(bins_quote) + 1,
+                          })
+                        );
+                      }}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <Add />
+                    </IconButton>
+                    <input
+                      className={"custom-quote"}
+                      type={"number"}
+                      style={{
+                        border: "none",
+                        outline: "none",
+                        fontSize: "13px",
+                        width: "30px",
+                      }}
+                      id="setInput"
+                      value={bins_quote === 0 ? null : bins_quote}
+                      onChange={(e) => {
+                        console.log(
+                          "check",
+                          e.target.value,
+                          Number(e.target.value) <= vechiles.length &&
+                            Number(e.target.value) <= selectedVechile.length
+                        );
+                        if (
+                          Number(e.target.value) <= vechiles.length &&
+                          Number(e.target.value) <= selectedVechile.length
+                        ) {
+                          dispatch(
+                            setWorkplanAllFilter({
+                              bins_quote: Number(e.target.value)
+                                ? Number(e.target.value)
+                                : 0,
+                            })
+                          );
+                        } else {
+                          dispatch(
+                            setWorkplanAllFilter({
+                              bins_quote: selectedVechile.length,
+                            })
+                          );
+                        }
+                      }}
+                      placeholder="set"
+                    />
+                    <IconButton
+                      onClick={() => {
+                        if (bins_quote > 0) {
+                          dispatch(
+                            setWorkplanAllFilter({
+                              bins_quote: Number(bins_quote) - 1,
+                            })
+                          );
+                        }
+                      }}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <Remove />
+                    </IconButton>
+                  </Box>
+                  <img
+                    src={reset}
+                    alt="img"
+                    style={{ cursor: "pointer" }}
+                    onClick={() => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          bins_quote: Number(selectedWorkplan?.bins_quote),
+                        })
+                      );
+                    }}
+                  />
+                </Box>
               </Box>
             </Box>
           )}

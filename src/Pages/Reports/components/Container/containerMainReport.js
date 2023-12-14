@@ -9,9 +9,9 @@ import { filterReport } from '../../../../Redux/Action/filterAction';
 
 function MainReport({
   tabValue,
-  setTabValue, }) {
+  setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('EVENT_START');
+  const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -46,44 +46,16 @@ function MainReport({
     {
       id: 'CREATED_AT_DATE',
       numeric: false,
-      disablePadding: true,
+      disablePadding: false,
       sortable: true,
-      label: translate('CREATED_AT_DATE'),
+      label: translate('DATE'),
       visible: true,
       sortKey: 'CREATED_AT_DATE'
     },
     {
-      id: 'DAY',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DAY'),
-      visible: true,
-      sortKey: 'DAY'
-    },
-    {
-      id: 'LICENCE_PLATE',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('LICENCE_PLATE'),
-      visible: true,
-      sortKey: 'LICENCE_PLATE'
-
-    },
-    {
-      id: 'DRIVER_NAME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DRIVER_NAME'),
-      visible: true,
-      sortKey: 'DRIVER_NAME'
-    },
-    {
       id: 'CITY',
       numeric: false,
-      disablePadding: true,
+      disablePadding: false,
       sortable: true,
       label: translate('CITY'),
       visible: true,
@@ -94,7 +66,7 @@ function MainReport({
     {
       id: 'ZONE',
       numeric: false,
-      disablePadding: true,
+      disablePadding: false,
       sortable: true,
       label: translate('ZONE'),
       visible: true,
@@ -102,62 +74,86 @@ function MainReport({
 
 
     },
-
     {
-      id: 'TOTAL_WORKPLAN_CONTAINERS',
-      numeric: true,
+      id: 'REGION',
+      numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('TOTAL_WORKPLAN_CONTAINERS'),
+      label: translate('REGION'),
       visible: true,
-      sortKey: 'TOTAL_WORKPLAN_CONTAINERS'
+      sortKey: 'REGION'
 
 
     },
     {
-      id: 'COLLECTED',
-      numeric: true,
+      id: 'SITE',
+      numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('COLLECTED'),
+      label: translate('SITE'),
       visible: true,
-      sortKey: 'COLLECTED'
+      sortKey: 'SITE'
+
+
+    },
+    // {
+    //   id: 'CODE_ID',
+    //   numeric: false,
+    //   disablePadding: false,
+    //   sortable: true,
+    //   label: translate('CODE_ID'),
+    //   visible: true,
+    //   sortKey: 'CODE_ID'
+
+
+    // },
+
+
+    {
+      id: 'TOTAL_CONTAINERS',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('TOTAL_CONTAINERS'),
+      visible: true,
+      sortKey: 'TOTAL_CONTAINERS'
 
 
     },
     {
-      id: 'NOT_COLLECTED',
-      numeric: true,
+      id: 'TOTAL_STATUS_EMPTY',
+      numeric: false,
       disablePadding: false,
-      sortable: false,
-      label: translate('NOT_COLLECTED'),
+      sortable: true,
+      label: translate('TOTAL_STATUS_EMPTY'),
       visible: true,
-      sortKey: 'NOT_COLLECTED'
+      sortKey: 'TOTAL_STATUS_EMPTY'
 
 
     },
     {
-      id: 'UNPLANNED_COLLECTED',
-      numeric: true,
+      id: 'TOTAL_STATUS_FULL',
+      numeric: false,
       disablePadding: false,
-      sortable: false,
-      label: translate('UNPLANNED_COLLECTED'),
+      sortable: true,
+      label: translate('TOTAL_STATUS_FULL'),
       visible: true,
-      sortKey: 'UNPLANNED_COLLECTED'
+      sortKey: 'TOTAL_STATUS_FULL'
 
 
     },
     {
-      id: 'AVG_VOLUME_COLLECTION',
-      numeric: true,
+      id: 'TOTAL_STATUS_PARTIAL',
+      numeric: false,
       disablePadding: false,
-      sortable: false,
-      label: translate('AVG_VOLUME_COLLECTION'),
+      sortable: true,
+      label: translate('TOTAL_STATUS_PARTIAL'),
       visible: true,
-      sortKey: 'AVG_VOLUME_COLLECTION'
+      sortKey: 'TOTAL_STATUS_PARTIAL'
 
 
     },
+
 
   ]
   )
@@ -166,85 +162,6 @@ function MainReport({
 
 
 
-  const filterParamsData = () => {
-    const finalZone = !!selectedZone.length
-      ? selectedZone.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f}','${s}`)
-      : !!destinations.length
-        ? destinations.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-    const finalVechile = !!selectedVechile.length
-      ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-      : !!vechiles.length
-        ? vechiles.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-    const finalMeasure = !!selectedMeasures.length
-      ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-
-
-    const finalShowColor = !!selectBinColorOptions.length
-      ? selectBinColorOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowSize = !!selectBinSizeOptions.length
-      ? selectBinSizeOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowCapacity = !!selectedCapacityOptions.length
-      ? selectedCapacityOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowPosition = !!selectBinPositionOptions.length
-      ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const params = {
-      bin_type: 'Waste_Bin_Lift',
-      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-      city_list: finalCity ? "'" + finalCity + "'" : undefined,
-      plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-      occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
-      occurence_to: selectedDate?.dateTo ?? '2022-01-01',
-      blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
-      green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
-      orange_count: selectBinColorOptions?.includes('color_orange')
-        ? 1
-        : undefined,
-      unknown_count: selectBinColorOptions?.includes('color_unknown')
-        ? 1
-        : undefined,
-      position_open: selectBinPositionOptions?.includes('position_open')
-        ? 1
-        : undefined,
-      position_close: selectBinPositionOptions?.includes('position_close')
-        ? 1
-        : undefined,
-      size_240_360: selectBinSizeOptions?.includes('size_240_360')
-        ? 1
-        : undefined,
-      size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
-        ? 1
-        : undefined,
-      capacity_0: selectedCapacityOptions?.includes('capacity_0') ? 1 : undefined,
-      capacity_50: selectedCapacityOptions?.includes('capacity_50')
-        ? 1
-        : undefined,
-      capacity_100: selectedCapacityOptions?.includes('capacity_100')
-        ? 1
-        : undefined,
-      measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
-      show_only_color: finalShowColor ? "'" + finalShowColor + "'" : undefined,
-      show_only_position: finalShowPosition ? "'" + finalShowPosition + "'" : undefined,
-
-      show_only_capacity: finalShowCapacity ? "'" + finalShowCapacity + "'" : undefined,
-
-      show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
-
-      group_by: group_by ? group_by?.value : undefined
-    };
-
-    return {};
-
-  };
 
   const handleRequestSort = async (event, property) => {
     const isAsc = orderBy === property && order === 'asc';
@@ -252,7 +169,7 @@ function MainReport({
     setOrderBy(property);
     setPage(1);
 
-    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'detailed'));
+    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'main'));
   };
 
   const handleSelectAllClick = (event) => {
@@ -288,14 +205,14 @@ function MainReport({
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'detailed'));
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'main'));
   };
 
   const handleChangeRowsPerPage = (event) => {
     const newRowsPerPage = parseInt(event.target.value, 10);
     setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'detailed'));
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'main'));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
@@ -345,7 +262,7 @@ function MainReport({
             {rows.map((row, index) => {
               return (
                 <TreeTable
-                noCheckbox
+                  noCheckbox
                   key={row['LIFT_ID']}
                   row={row}
                   onClick={handleClick}

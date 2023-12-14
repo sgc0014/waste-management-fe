@@ -43,7 +43,10 @@ import DeleteZoneTypeModal from './DeleteZoneTypeModal';
 import ViewZoneTypeModal from './ViewZoneType';
 import DeleteAllZoneTypeModal from './DeleteAllZoneTypeModal';
 import FilterZoneTypeModal from './FilterZoneTypeModal';
-import { translate } from './../../helpers/common';
+import {
+  getLanguageBasedAlignmentTable,
+  translate
+} from './../../helpers/common';
 
 let PageSize = 10;
 
@@ -143,6 +146,13 @@ function Zones() {
     let requiredCheck = false;
     if (zoneTypesName === '') {
       toast.error('Please enter zone type name.');
+      requiredCheck = true;
+    }
+    if (
+      CheckIsItAccessible('assignCustomer', 'customer') &&
+      Customers.length === 0
+    ) {
+      toast.error('Please select customer');
       requiredCheck = true;
     }
     if (requiredCheck) {
@@ -250,6 +260,13 @@ function Zones() {
     let requiredCheck = false;
     if (nameEdit === '') {
       toast.error('Please enter zone type name.');
+      requiredCheck = true;
+    }
+    if (
+      CheckIsItAccessible('assignCustomer', 'customer') &&
+      Customers.length === 0
+    ) {
+      toast.error('Please select customer');
       requiredCheck = true;
     }
     if (requiredCheck) {
@@ -491,18 +508,28 @@ function Zones() {
                   <Table responsive>
                     <thead>
                       <tr>
-                        <th>
+                        <th style={getLanguageBasedAlignmentTable()}>
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>{translate('Zone_Type_Name')}</th>
-                        <th>{translate('DESCRIPTION')}</th>
-                        <th>{translate('CREATED_BY')}</th>
-                        <th>{translate('CREATED_AT')}</th>
-                        <th>{translate('Action')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate('Zone_Type_Name')}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate('DESCRIPTION')}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate('CREATED_BY')}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate('CREATED_AT')}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate('Action')}
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -511,7 +538,7 @@ function Zones() {
                           return (
                             <>
                               <tr key={index}>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   {data.disable_action === false && (
                                     <Form.Check
                                       className="table-check-box"
@@ -523,21 +550,25 @@ function Zones() {
                                     />
                                   )}
                                 </td>
-                                <td>{data.name}</td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
+                                  {data.name}
+                                </td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="description-data">
                                     {data.description}
                                   </p>
                                 </td>
-                                <td>{data?.created_by?.username}</td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
+                                  {data?.created_by?.username}
+                                </td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="date-data">
                                     {moment(data.updated_at).format(
                                       'DD-MM-YYYY hh:mm:ss'
                                     )}
                                   </p>
                                 </td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <Dropdown className="action-dropdown">
                                     <Dropdown.Toggle
                                       variant=""
@@ -605,7 +636,10 @@ function Zones() {
                         })
                       ) : (
                         <tr>
-                          <td colSpan="6">
+                          <td
+                            style={getLanguageBasedAlignmentTable()}
+                            colSpan="6"
+                          >
                             <div className="no-record-found">
                               <p>{translate('no_record_found')}</p>
                             </div>

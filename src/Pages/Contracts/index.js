@@ -63,6 +63,7 @@ import LayoutContainer from "../../Containers/LayoutContainer";
 import { logout } from "../../Redux/Action/authAction";
 import trashsolid from "../../assets/images/trash-solid.svg";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
+import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common";
 function Contracts() {
   const location = useLocation();
   const dispatch = useDispatch();
@@ -100,6 +101,8 @@ function Contracts() {
   const [ContractStartDate, setContractStartDate] = useState("");
   const [ContractEndDate, setContractEndDate] = useState("");
   const [NumberOfZones, setNumberOfZones] = useState("");
+  const [NumberOfSites, setNumberOfSites] = useState("");
+  const [NumberOfRegions, setNumberOfRegions] = useState("");
   const [NumberOfCities, setNumberOfCities] = useState("");
   const [NumberOfVehicles, setNumberOfVehicles] = useState("");
   const [Services, setServices] = useState([]);
@@ -193,6 +196,8 @@ function Contracts() {
       setNumberOfVehicles("");
       setNumberOfCities("");
       setNumberOfZones("");
+      setNumberOfRegions("");
+      setNumberOfSites("");
       setContractAdminInvitation({});
       setContractCustomerInvitation({});
       setContractAdminEmail("");
@@ -297,6 +302,8 @@ function Contracts() {
       end_date: ContractEndDate,
       number_of_zones: NumberOfZones,
       number_of_cities: NumberOfCities,
+      number_of_sites: NumberOfSites,
+      number_of_regions: NumberOfRegions,
       vehicles: Number(NumberOfVehicles),
       service_level_agreement: ServiceLever,
       services: Services,
@@ -744,6 +751,8 @@ function Contracts() {
         end_date,
         number_of_zones,
         number_of_cities,
+        number_of_sites,
+        number_of_regions,
         vehicles,
         service_level_agreement,
         services,
@@ -762,6 +771,8 @@ function Contracts() {
       setContractEndDate(end_date);
       setNumberOfZones(number_of_zones);
       setNumberOfCities(number_of_cities);
+      setNumberOfRegions(number_of_regions);
+      setNumberOfSites(number_of_sites);
       setNumberOfVehicles(vehicles);
       setServiceLever(service_level_agreement?.id);
       var serviceLevelChecked = false;
@@ -820,9 +831,7 @@ function Contracts() {
   useEffect(() => {
     if (singleInvitedServicreProvider) {
       setContractCustomerEmail(singleInvitedServicreProvider?.user?.email);
-      setoldContractCustomerEmail(
-        singleInvitedServicreProvider?.user?.email
-      );
+      setoldContractCustomerEmail(singleInvitedServicreProvider?.user?.email);
       let customerInvitation = {
         email: singleInvitedServicreProvider?.user?.email,
         contract: ContractId,
@@ -939,6 +948,14 @@ function Contracts() {
     if (ContractReadOnly) return;
     setNumberOfCities(value);
   };
+  const handleChangeNumberOfRegions = (value) => {
+    if (ContractReadOnly) return;
+    setNumberOfRegions(value);
+  };
+  const handleChangeNumberOfSites = (value) => {
+    if (ContractReadOnly) return;
+    setNumberOfSites(value);
+  };
 
   return (
     <LayoutContainer>
@@ -965,7 +982,7 @@ function Contracts() {
                         >
                           <img src={navigationBar} alt="" />
                         </Button>
-                        <h3>Getting Started</h3>
+                        <h3>{translate("Getting Started")}</h3>
                       </div>
                     </div>
                     <div className="header-right-items">
@@ -986,7 +1003,7 @@ function Contracts() {
                           </Dropdown.Toggle>
                           <Dropdown.Menu>
                             <Dropdown.Item onClick={handleLogout}>
-                              <span>LOGOUT</span>
+                              <span>{translate("LOGOUT")}</span>
                             </Dropdown.Item>
                           </Dropdown.Menu>
                         </Dropdown>
@@ -1004,12 +1021,13 @@ function Contracts() {
                       </div>
                       <div className="alert-text">
                         <Alert.Heading>
-                          Welcome{" "}
+                          {translate("Welcome")}{" "}
                           <span>{localStorage.getItem("first_name")}</span>
                         </Alert.Heading>
                         <p>
-                          Start by adding all the details and preferences for
-                          your contract
+                          {translate(
+                            "Start by adding all the details and preferences for your contract"
+                          )}
                         </p>
                       </div>
                       <div className="close-icon">
@@ -1033,17 +1051,21 @@ function Contracts() {
                         className="mb-3"
                         onSelect={(e) => setcontractTab(e)}
                       >
-                        <Tab eventKey="accountInfo" title="Account Info">
+                        <Tab eventKey="accountInfo" title={translate("Account Info")}>
                           <div className="tab-view">
                             {showAddNewContract && (
                               <Form>
                                 <Row className="justify-content-center">
                                   <Col lg={10}>
-                                    <div className="account-info">
-                                      <h3>Contract Details</h3>
+                                    <div className="account-info" style={getLanguageBasedAlignmentTable()}>
+                                      <h3>{translate("Contract Details")}</h3>
                                       <p>
-                                        If you need more info, please check out{" "}
-                                        <button>Help Page</button>{" "}
+                                        {translate(
+                                          "If you need more info, please check out"
+                                        )}{" "}
+                                        <button>
+                                          {translate("Help Page")}
+                                        </button>{" "}
                                       </p>
                                     </div>
                                   </Col>
@@ -1055,8 +1077,8 @@ function Contracts() {
                                             className="mb-3 align-items-center"
                                             controlId=""
                                           >
-                                            <Form.Label column sm="5">
-                                              Contract Name
+                                            <Form.Label style={getLanguageBasedAlignmentTable()} column sm={localStorage.getItem('language') === 'he' ? '12' : "5"}>
+                                              {translate("Contract Name")}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1077,8 +1099,8 @@ function Contracts() {
                                         </Col>
                                         <Col lg={12}>
                                           <Form.Group className="mb-3">
-                                            <Form.Label column sm="5">
-                                              Contract Type
+                                            <Form.Label style={getLanguageBasedAlignmentTable()} column sm={localStorage.getItem('language') === 'he' ? '12' : "5"}>
+                                              {translate("Contract Type")}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1092,16 +1114,18 @@ function Contracts() {
                                               }
                                             >
                                               <option value="">
-                                                Select Type
+                                                {translate("Select Type")}
                                               </option>
                                               {localStorage.getItem("role") !==
                                                 "serviceProvider" && (
                                                   <option value="service_provider">
-                                                    Service Provider
+                                                    {translate(
+                                                      "Service Provider"
+                                                    )}
                                                   </option>
                                                 )}
                                               <option value="customer">
-                                                Customer
+                                                {translate("Customer")}
                                               </option>
                                             </Form.Select>
                                           </Form.Group>
@@ -1111,8 +1135,11 @@ function Contracts() {
                                             className="mb-3"
                                             controlId=""
                                           >
-                                            <Form.Label>
-                                              Contract Start Date{" "}
+                                            <Form.Label
+                                              column
+                                              sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+                                              style={getLanguageBasedAlignmentTable()}>
+                                              {translate("Contract Start Date")}{" "}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1135,8 +1162,12 @@ function Contracts() {
                                             className="mb-3"
                                             controlId=""
                                           >
-                                            <Form.Label>
-                                              Contract End Date{" "}
+                                            <Form.Label
+                                              sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+
+                                              column
+                                              style={getLanguageBasedAlignmentTable()}>
+                                              {translate("Contract End Date")}{" "}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1156,37 +1187,41 @@ function Contracts() {
                                         </Col>
                                         <Col lg={12}>
                                           <Form.Group className="mb-3">
-                                            <Form.Label column sm="5">
-                                              Subscription
+                                            <Form.Label style={getLanguageBasedAlignmentTable()} column
+                                              sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+                                            >
+                                              {translate("Subscription")}
                                               <span className="require-star">
                                                 *
                                               </span>
                                             </Form.Label>
                                             <Form.Select aria-label="Default select example">
                                               <option value="">
-                                                Select Type
+                                                {translate("Select Type")}
                                               </option>
                                             </Form.Select>
                                           </Form.Group>
                                         </Col>
                                         <Col lg={12}>
                                           <Form.Group className="mb-5">
-                                            <Form.Label column sm="5">
-                                              Contract Rate
+                                            <Form.Label style={getLanguageBasedAlignmentTable()} column
+                                              sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+                                            >
+                                              {translate("Contract Rate")}
                                               <span className="require-star">
                                                 *
                                               </span>
                                             </Form.Label>
                                             <Form.Select aria-label="Default select example">
                                               <option value="">
-                                                Select Type
+                                                {translate("Select Type")}
                                               </option>
 
                                               <option value="service_provider">
-                                                Service Provider
+                                                {translate("Service Provider")}
                                               </option>
                                               <option value="customer">
-                                                Customer
+                                                {translate("Customer")}
                                               </option>
                                             </Form.Select>
                                           </Form.Group>
@@ -1202,8 +1237,14 @@ function Contracts() {
                                             className="mb-3"
                                             controlId=""
                                           >
-                                            <Form.Label>
-                                              Select Number of Zones
+                                            <Form.Label
+                                              sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+
+                                              column
+                                              style={getLanguageBasedAlignmentTable()}>
+                                              {translate(
+                                                "Select Number of Zones"
+                                              )}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1282,10 +1323,11 @@ function Contracts() {
                                                 </div>
                                               </button>
                                             </div>
-                                            <p className="form-sub-text">
-                                              Customers will see this shortened
-                                              version of your statement
-                                              descriptor
+                                            <p className="form-sub-text" style={getLanguageBasedAlignmentTable()}
+                                            >
+                                              {translate(
+                                                "Customers will see this shortened version of your statement descriptor"
+                                              )}
                                             </p>
                                           </Form.Group>
                                         </Col>
@@ -1294,8 +1336,14 @@ function Contracts() {
                                             className="mb-3"
                                             controlId=""
                                           >
-                                            <Form.Label>
-                                              Select Number of Cities
+                                            <Form.Label
+                                              sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+
+                                              column
+                                              style={getLanguageBasedAlignmentTable()}>
+                                              {translate(
+                                                "Select Number of Cities"
+                                              )}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1374,10 +1422,211 @@ function Contracts() {
                                                 </div>
                                               </button>
                                             </div>
-                                            <p className="form-sub-text">
-                                              Customers will see this shortened
-                                              version of your statement
-                                              descriptor
+                                            <p className="form-sub-text"
+                                              style={getLanguageBasedAlignmentTable()}>
+                                              {translate(
+                                                "Customers will see this shortened version of your statement descriptor"
+                                              )}
+                                            </p>
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={12}>
+                                          <Form.Group
+                                            className="mb-3"
+                                            controlId=""
+                                          >
+                                            <Form.Label
+                                              sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+
+                                              column
+                                              style={getLanguageBasedAlignmentTable()}>
+                                              {translate(
+                                                "Select Number of Sites"
+                                              )}
+                                              <span className="require-star">
+                                                *
+                                              </span>
+                                            </Form.Label>
+                                            <div className="select-zone-number">
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfSites(
+                                                    "1-3"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfSites === "1-3"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>1-3</p>
+                                                </div>
+                                              </button>
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfSites(
+                                                    "3-10"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfSites === "3-10"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>3-10</p>
+                                                </div>
+                                              </button>
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfSites(
+                                                    "10-50"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfSites === "10-50"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>10-50</p>
+                                                </div>
+                                              </button>
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfSites(
+                                                    "50+"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfSites === "50+"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>50+</p>
+                                                </div>
+                                              </button>
+                                            </div>
+                                            <p className="form-sub-text"
+                                              style={getLanguageBasedAlignmentTable()}
+                                            >
+                                              {translate(
+                                                "Customers will see this shortened version of your statement descriptor"
+                                              )}
+                                            </p>
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={12}>
+                                          <Form.Group
+                                            className="mb-3"
+                                            controlId=""
+                                          >
+                                            <Form.Label
+                                              sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+
+                                              column
+                                              style={getLanguageBasedAlignmentTable()}>
+                                              {translate(
+                                                "Select Number of Regions"
+                                              )}
+                                              <span className="require-star">
+                                                *
+                                              </span>
+                                            </Form.Label>
+                                            <div className="select-zone-number">
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfRegions(
+                                                    "1-3"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfRegions === "1-3"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>1-3</p>
+                                                </div>
+                                              </button>
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfRegions(
+                                                    "3-10"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfRegions === "3-10"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>3-10</p>
+                                                </div>
+                                              </button>
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfRegions(
+                                                    "10-50"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfRegions === "10-50"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>10-50</p>
+                                                </div>
+                                              </button>
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfRegions(
+                                                    "50+"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfRegions === "50+"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>50+</p>
+                                                </div>
+                                              </button>
+                                            </div>
+                                            <p className="form-sub-text"
+                                              style={getLanguageBasedAlignmentTable()}
+                                            >
+                                              {translate(
+                                                "Customers will see this shortened version of your statement descriptor"
+                                              )}
                                             </p>
                                           </Form.Group>
                                         </Col>
@@ -1386,8 +1635,11 @@ function Contracts() {
                                             className="mb-3"
                                             controlId=""
                                           >
-                                            <Form.Label>
-                                              Number of Vehicles
+                                            <Form.Label
+                                              sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+                                              column
+                                              style={getLanguageBasedAlignmentTable()}>
+                                              {translate("Number of Vehicles")}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1405,8 +1657,10 @@ function Contracts() {
                                               }
                                             />
                                           </Form.Group>
-                                          <p className="form-sub-text">
-                                            Set the accurate number of vehicles
+                                          <p className="form-sub-text" style={getLanguageBasedAlignmentTable()}>
+                                            {translate(
+                                              "Set the accurate number of vehicles"
+                                            )}
                                           </p>
                                         </Col>
                                         <Col lg={12}>
@@ -1414,9 +1668,13 @@ function Contracts() {
                                             className="mb-5 services-box"
                                             controlId=""
                                           >
-                                            <Form.Label>
-                                              Service Level AGREEMENT (Single
-                                              selection)
+                                            <Form.Label
+                                              sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+                                              column
+                                              style={getLanguageBasedAlignmentTable()}>
+                                              {translate(
+                                                "Service Level AGREEMENT (Single selection)"
+                                              )}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1431,13 +1689,14 @@ function Contracts() {
                                                         alt=""
                                                       />
                                                     </div>
-                                                    <div className="services-text">
+                                                    <div className="services-text" style={getLanguageBasedAlignmentTable()}>
                                                       <h3 className="active">
                                                         {data.name}
                                                       </h3>
                                                       <p>
-                                                        Use images to enhance
-                                                        your post flow
+                                                        {translate(
+                                                          "Use images to enhance your post flow"
+                                                        )}
                                                       </p>
                                                     </div>
                                                   </div>
@@ -1477,9 +1736,13 @@ function Contracts() {
                                             className="mb-3"
                                             controlId=""
                                           >
-                                            <Form.Label>
-                                              Select Services (multiple
-                                              selection)
+                                            <Form.Label
+                                              sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+                                              column
+                                              style={getLanguageBasedAlignmentTable()}>
+                                              {translate(
+                                                "Select Services (multiple selection)"
+                                              )}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1494,13 +1757,14 @@ function Contracts() {
                                                         alt=""
                                                       />
                                                     </div>
-                                                    <div className="services-text">
+                                                    <div className="services-text" style={getLanguageBasedAlignmentTable()}>
                                                       <h3 className="active">
                                                         {data.name}
                                                       </h3>
                                                       <p>
-                                                        Use images to enhance
-                                                        your post flow
+                                                        {translate(
+                                                          "Use images to enhance your post flow"
+                                                        )}
                                                       </p>
                                                     </div>
                                                   </div>
@@ -1539,7 +1803,7 @@ function Contracts() {
                                                 dispatch(AddNewContract(false));
                                               }}
                                             >
-                                              Cancel
+                                              {translate("Cancel")}
                                             </Button>
                                             <Button
                                               className="btn-fill btn"
@@ -1553,6 +1817,8 @@ function Contracts() {
                                                     ContractEndDate,
                                                     NumberOfCities,
                                                     NumberOfZones,
+                                                    NumberOfSites,
+                                                    NumberOfRegions,
                                                     NumberOfVehicles,
                                                     Services,
                                                   });
@@ -1562,7 +1828,7 @@ function Contracts() {
                                                   );
                                               }}
                                             >
-                                              Continue {">"}
+                                              {translate("Continue")} {">"}
                                             </Button>
                                           </div>
                                         </Col>
@@ -1576,15 +1842,15 @@ function Contracts() {
                         </Tab>
                         <Tab
                           eventKey="contractMembers"
-                          title="Contract Members"
+                          title={translate("Contract Members")}
                         >
                           <div className="contract-members-tab p-4">
                             {showAddNewContract && (
                               <Row className="justify-content-center">
                                 <Col lg={10}>
-                                  <div className="account-info">
+                                  <div className="account-info" style={getLanguageBasedAlignmentTable()}>
                                     <h3>
-                                      Invite Contract Members{" "}
+                                      {translate("Invite Contract Members")}{" "}
                                       {CountInvitedMembers > 0 && (
                                         <span
                                           style={{
@@ -1592,13 +1858,16 @@ function Contracts() {
                                             textDecoration: "none",
                                           }}
                                         >
-                                          ({CountInvitedMembers} invited)
+                                          ({CountInvitedMembers}{" "}
+                                          {translate("invited")})
                                         </span>
                                       )}
                                     </h3>
                                     <p>
-                                      If you need more info, please check out{" "}
-                                      <button>Help Page</button>{" "}
+                                      {translate(
+                                        "If you need more info, please check out"
+                                      )}{" "}
+                                      <button>{translate("Help Page")}</button>{" "}
                                     </p>
                                   </div>
                                 </Col>
@@ -1607,11 +1876,13 @@ function Contracts() {
                                   <Form>
                                     <Row>
                                       <Col lg={12}>
-                                        <Form.Label column sm="4">
+                                        <Form.Label
+                                          sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+                                          column
+                                          style={getLanguageBasedAlignmentTable()} >
                                           {ContractType === "customer"
-                                            ? "Customer "
-                                            : "Service Provider "}
-                                          Contract Owner Email
+                                            ? translate("Customer Contract Owner Email")
+                                            : translate("Service Provider Contract Owner Email")}
                                         </Form.Label>
                                       </Col>
                                     </Row>
@@ -1651,7 +1922,7 @@ function Contracts() {
                                               disabled={ContractReadOnly}
                                               type="role"
                                               placeholder="role"
-                                              value="Contract Owner"
+                                              value={translate("Contract Owner")}
                                               readOnly={true}
                                             />
                                           </Col>
@@ -1694,7 +1965,7 @@ function Contracts() {
                                                       )
                                                     }
                                                   >
-                                                    Resend
+                                                    {translate("Resend")}
                                                   </Button>
                                                   <Button
                                                     className="btn reset-password"
@@ -1710,7 +1981,9 @@ function Contracts() {
                                                     }
                                                   >
                                                     {" "}
-                                                    Reset Password{" "}
+                                                    {translate(
+                                                      "Reset Password"
+                                                    )}{" "}
                                                   </Button>
                                                 </div>
                                               </Col>
@@ -1726,11 +1999,12 @@ function Contracts() {
                                   <Form>
                                     <Row>
                                       <Col lg={12}>
-                                        <Form.Label column sm="4">
+                                        <Form.Label style={getLanguageBasedAlignmentTable()}
+                                          sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+                                          column>
                                           {ContractType === "customer"
-                                            ? "Customer "
-                                            : "Service Provider "}{" "}
-                                          Administrator
+                                            ? translate("Customer Administrator")
+                                            : translate("Service Provider Administrator")}
                                         </Form.Label>
                                       </Col>
                                     </Row>
@@ -1766,7 +2040,7 @@ function Contracts() {
                                           disabled={ContractReadOnly}
                                           type="role"
                                           placeholder="role"
-                                          value="Account Administrator"
+                                          value={translate("Account Administrator")}
                                           readOnly={true}
                                         />
                                       </Col>
@@ -1808,7 +2082,7 @@ function Contracts() {
                                                   )
                                                 }
                                               >
-                                                Resend
+                                                {translate("Resend")}
                                               </Button>
                                               <Button
                                                 className="btn reset-password"
@@ -1823,7 +2097,9 @@ function Contracts() {
                                                 }
                                               >
                                                 {" "}
-                                                Reset Password{" "}
+                                                {translate(
+                                                  "Reset Password"
+                                                )}{" "}
                                               </Button>
                                             </div>
                                           </Col>
@@ -1885,12 +2161,12 @@ function Contracts() {
                                                 }}
                                               >
                                                 <option value="">
-                                                  Select Role
+                                                  {translate("Select Role")}
                                                 </option>
                                                 {allRoles?.results?.map(
                                                   (val) => (
                                                     <option value={val.id}>
-                                                      {val.name}
+                                                      {translate(val.name)}
                                                     </option>
                                                   )
                                                 )}
@@ -1910,8 +2186,8 @@ function Contracts() {
                                                     }
                                                   >
                                                     {data.invited
-                                                      ? "Invited"
-                                                      : "Invite"}
+                                                      ? translate("Invited")
+                                                      : translate("Invite")}
                                                   </Button>
                                                   {/* <Button className="delete-invite">
                                                     <img src={trashsolid} className="img-fluid" alt="" />
@@ -1937,7 +2213,7 @@ function Contracts() {
                                                         )
                                                       }
                                                     >
-                                                      Resend
+                                                      {translate("Resend")}
                                                     </Button>
                                                     <Button
                                                       className="btn reset-password"
@@ -1953,7 +2229,9 @@ function Contracts() {
                                                       }
                                                     >
                                                       {" "}
-                                                      Reset Password{" "}
+                                                      {translate(
+                                                        "Reset Password"
+                                                      )}{" "}
                                                     </Button>
                                                   </div>
                                                 </>
@@ -1973,7 +2251,8 @@ function Contracts() {
                                                 InviteAnotherMember()
                                               }
                                             >
-                                              +invite another member
+                                              +
+                                              {translate("invite another member")}
                                             </Nav.Link>
                                           </Form.Text>
                                         </Col>
@@ -1988,7 +2267,7 @@ function Contracts() {
                                               setcontractTab("accountInfo")
                                             }
                                           >
-                                            Back
+                                            {translate("Back")}
                                           </Button>
                                           <Button
                                             className="btn-fill btn"
@@ -2005,7 +2284,7 @@ function Contracts() {
                                                 );
                                             }}
                                           >
-                                            Continue {">"}
+                                            {translate("Continue")} {">"}
                                           </Button>
                                         </div>
                                       </Col>
@@ -2018,29 +2297,33 @@ function Contracts() {
                         </Tab>
                         <Tab
                           eventKey="generalSettings"
-                          title="General Settings"
+                          title={translate("General Settings")}
                         >
                           <div className="general-settings-tab p-4">
                             {showAddNewContract && (
                               <Row className="justify-content-center">
                                 <Col lg={10}>
-                                  <div className="account-info">
-                                    <h3>General Settings</h3>
+                                  <div className="account-info" style={getLanguageBasedAlignmentTable()}>
+                                    <h3>{translate("General Settings")}</h3>
                                     <p>
-                                      If you need more info, please check out
-                                      <button>Help Page</button>
+                                      {translate(
+                                        "If you need more info, please check out"
+                                      )}
+                                      <button>{translate("Help Page")}</button>
                                     </p>
                                   </div>
                                 </Col>
-                                <Col lg={9}>
+                                <Col lg={10}>
                                   <Form>
                                     <Form.Group
                                       as={Row}
                                       className="mb-3"
                                       controlId="formHorizontalEmail"
                                     >
-                                      <Form.Label column sm={4}>
-                                        Country
+                                      <Form.Label style={getLanguageBasedAlignmentTable()}
+                                        sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+                                        column>
+                                        {translate("Country")}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2053,7 +2336,7 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
                                           {countryOptions?.map((country) => (
                                             <option value={country?.name}>
@@ -2069,8 +2352,9 @@ function Contracts() {
                                       className="mb-3"
                                       controlId="formHorizontalPassword"
                                     >
-                                      <Form.Label column sm={4}>
-                                        Timezone{" "}
+                                      <Form.Label style={getLanguageBasedAlignmentTable()} sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+                                        column>
+                                        {translate("Timezone")}{" "}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2083,7 +2367,7 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
                                           {timezoneOptions?.map((timezone) => (
                                             <option value={timezone}>
@@ -2098,8 +2382,9 @@ function Contracts() {
                                       className="mb-3"
                                       controlId="formHorizontalPassword"
                                     >
-                                      <Form.Label column sm={4}>
-                                        Hour Format{" "}
+                                      <Form.Label style={getLanguageBasedAlignmentTable()} sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+                                        column>
+                                        {translate("Hour Format")}{" "}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2112,10 +2397,14 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
-                                          <option>24-hour clock</option>
-                                          <option>12-hour clock</option>
+                                          <option>
+                                            {translate("24-hour clock")}
+                                          </option>
+                                          <option>
+                                            {translate("12-hour clock")}
+                                          </option>
                                         </Form.Select>
                                       </Col>
                                     </Form.Group>
@@ -2124,8 +2413,9 @@ function Contracts() {
                                       className="mb-3"
                                       controlId="formHorizontalPassword"
                                     >
-                                      <Form.Label column sm={4}>
-                                        Distance{" "}
+                                      <Form.Label style={getLanguageBasedAlignmentTable()} sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+                                        column>
+                                        {translate("Distance")}{" "}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2138,12 +2428,20 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
-                                          <option>Meters (m)</option>
-                                          <option>Millimeters (mm)</option>
-                                          <option>Kilometers (km)</option>
-                                          <option>Centimeters (cm)</option>
+                                          <option>
+                                            {translate("Meters (m)")}
+                                          </option>
+                                          <option>
+                                            {translate("Millimeters (mm)")}
+                                          </option>
+                                          <option>
+                                            {translate("Kilometers (km)")}
+                                          </option>
+                                          <option>
+                                            {translate("Centimeters (cm)")}
+                                          </option>
                                         </Form.Select>
                                       </Col>
                                     </Form.Group>
@@ -2152,8 +2450,9 @@ function Contracts() {
                                       className="mb-3"
                                       controlId="formHorizontalPassword"
                                     >
-                                      <Form.Label column sm={4}>
-                                        Weight{" "}
+                                      <Form.Label style={getLanguageBasedAlignmentTable()} sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+                                        column>
+                                        {translate("Weight")}{" "}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2166,14 +2465,26 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
-                                          <option>Kilograms (Kg)</option>
-                                          <option>Milligram(mg)</option>
-                                          <option>Centigram(cg)</option>
-                                          <option>Gram(g)</option>
-                                          <option>Dekagram (dag)</option>
-                                          <option>Hectogram (hg)</option>
+                                          <option>
+                                            {translate("Kilograms (Kg)")}
+                                          </option>
+                                          <option>
+                                            {translate("Milligram(mg)")}
+                                          </option>
+                                          <option>
+                                            {translate("Centigram(cg)")}
+                                          </option>
+                                          <option>
+                                            {translate("Gram(g)")}
+                                          </option>
+                                          <option>
+                                            {translate("Dekagram (dag)")}
+                                          </option>
+                                          <option>
+                                            {translate("Hectogram (hg)")}
+                                          </option>
                                         </Form.Select>
                                       </Col>
                                     </Form.Group>
@@ -2182,8 +2493,9 @@ function Contracts() {
                                       className="mb-3"
                                       controlId="formHorizontalPassword"
                                     >
-                                      <Form.Label column sm={4}>
-                                        Volume{" "}
+                                      <Form.Label style={getLanguageBasedAlignmentTable()} sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+                                        column>
+                                        {translate("Volume")}{" "}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2196,12 +2508,20 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
-                                          <option>Liter (L)</option>
-                                          <option>Gallon (gal)</option>
-                                          <option>Quart (qt)</option>
-                                          <option>Pint (pt)</option>
+                                          <option>
+                                            {translate("Liter (L)")}
+                                          </option>
+                                          <option>
+                                            {translate("Gallon (gal)")}
+                                          </option>
+                                          <option>
+                                            {translate("Quart (qt)")}
+                                          </option>
+                                          <option>
+                                            {translate("Pint (pt)")}
+                                          </option>
                                         </Form.Select>
                                       </Col>
                                     </Form.Group>
@@ -2210,8 +2530,9 @@ function Contracts() {
                                       className="mb-3"
                                       controlId="formHorizontalPassword"
                                     >
-                                      <Form.Label column sm={4}>
-                                        Currency
+                                      <Form.Label style={getLanguageBasedAlignmentTable()} sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+                                        column>
+                                        {translate("Currency")}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2224,7 +2545,7 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
                                           {currencyOptions?.map((currency) => (
                                             <option value={currency.name}>
@@ -2245,7 +2566,7 @@ function Contracts() {
                                               setcontractTab("contractMembers")
                                             }
                                           >
-                                            Back
+                                            {translate("Back")}
                                           </Button>
                                           <Button
                                             className="btn-fill btn"
@@ -2266,7 +2587,7 @@ function Contracts() {
                                                 );
                                             }}
                                           >
-                                            Continue {">"}
+                                            {translate("Continue")} {">"}
                                           </Button>
                                         </div>
                                       </Col>
@@ -2279,7 +2600,7 @@ function Contracts() {
                         </Tab>
                         <Tab
                           eventKey="contractMapCoverage"
-                          title="Contract Map Coverage"
+                          title={translate("Contract Map Coverage")}
                         >
                           <div className="contract-map-coverage tab-view p-4">
                             {showAddNewContract && (
@@ -2292,8 +2613,9 @@ function Contracts() {
                                           className="mb-lg-3 align-items-center"
                                           controlId=""
                                         >
-                                          <Form.Label column sm="4">
-                                            Address
+                                          <Form.Label style={getLanguageBasedAlignmentTable()} sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+                                            column>
+                                            {translate("Address")}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2336,8 +2658,10 @@ function Contracts() {
                                         </Form.Group>
                                       </Col>
                                       <Col xl={4} lg={4}>
-                                        <p className="form-sub-text">
-                                          Please enter the point of interest
+                                        <p className="form-sub-text" style={getLanguageBasedAlignmentTable()}>
+                                          {translate(
+                                            "Please enter the point of interest"
+                                          )}
                                         </p>
                                       </Col>
                                       <Col xl={8} lg={8}>
@@ -2345,8 +2669,11 @@ function Contracts() {
                                           className="mb-lg-3"
                                           controlId=""
                                         >
-                                          <Form.Label>
-                                            Coverage{" "}
+                                          <Form.Label
+                                            sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+                                            column
+                                            style={getLanguageBasedAlignmentTable()}>
+                                            {translate("Coverage")}{" "}
                                             <span className="require-star">
                                               *
                                             </span>{" "}
@@ -2389,9 +2716,10 @@ function Contracts() {
                                         </Form.Group>
                                       </Col>
                                       <Col lg={4}>
-                                        <p className="form-sub-text">
-                                          Please enter the area you would like
-                                          to cover under this contract
+                                        <p className="form-sub-text" style={getLanguageBasedAlignmentTable()}>
+                                          {translate(
+                                            "Please enter the area you would like to cover under this contract"
+                                          )}
                                         </p>
                                       </Col>
                                       <Col lg={12}>
@@ -2399,8 +2727,9 @@ function Contracts() {
                                           className="align-items-center"
                                           controlId=""
                                         >
-                                          <Form.Label column sm="3">
-                                            Location on Map
+                                          <Form.Label style={getLanguageBasedAlignmentTable()} sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+                                            column>
+                                            {translate("Location on Map")}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2442,12 +2771,12 @@ function Contracts() {
                                             className="mb-lg-3 align-items-center"
                                             controlId=""
                                           >
-                                            <Form.Label
+                                            <Form.Label style={getLanguageBasedAlignmentTable()}
+                                              sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
                                               column
-                                              sm="4"
                                               className="w-100"
                                             >
-                                              Geofence Radius
+                                              {translate("Geofence Radius")}
                                             </Form.Label>
                                             <Form.Select
                                               disabled={ContractReadOnly}
@@ -2460,25 +2789,25 @@ function Contracts() {
                                               }
                                             >
                                               <option value="">
-                                                Select radius
+                                                {translate("Select radius")}
                                               </option>
                                               <option value={500}>
-                                                500 meters
+                                                {translate("500 meters")}
                                               </option>
                                               <option value={1000}>
-                                                1000 meters
+                                                {translate("1000 meters")}
                                               </option>
                                               <option value={1500}>
-                                                1500 meters
+                                                {translate("1500 meters")}
                                               </option>
                                             </Form.Select>
                                           </Form.Group>
                                         </Col>
                                         <Col lg={5}>
-                                          <p className="form-sub-text">
-                                            The geofence radius is used to
-                                            determine the location entries that
-                                            are associated to this place.
+                                          <p className="form-sub-text" style={getLanguageBasedAlignmentTable()}>
+                                            {translate(
+                                              "The geofence radius is used to determine the location entries that are associated to this place."
+                                            )}
                                           </p>
                                         </Col>
                                       </Row>
@@ -2491,22 +2820,26 @@ function Contracts() {
                                               setcontractTab("generalSettings")
                                             }
                                           >
-                                            Back
+                                            {translate("Back")}
                                           </Button>
                                           <Modal
                                             className="delete-location"
                                             show={showCancelContract}
                                             onHide={handleCloseCancelContract}
+                                            dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
                                           >
                                             <Modal.Header closeButton>
                                               <Modal.Title>
-                                                Cancel Customer Contract
-                                                Creation
+                                                {translate(
+                                                  "Cancel Customer Contract Creation"
+                                                )}
                                               </Modal.Title>
                                             </Modal.Header>
                                             <Modal.Body>
-                                              Do you want to cancel Customer
-                                              Contract Creation?
+                                              {translate(
+                                                "Do you want to cancel Customer Contract Creation?"
+                                              )}
                                             </Modal.Body>
                                             <Modal.Footer>
                                               <Button
@@ -2516,7 +2849,7 @@ function Contracts() {
                                                   handleCloseCancelContract
                                                 }
                                               >
-                                                No
+                                                {translate("No")}
                                               </Button>
                                               <Button
                                                 variant=""
@@ -2525,7 +2858,7 @@ function Contracts() {
                                                   handleCloseCancelContract
                                                 }
                                               >
-                                                Yes
+                                                {translate("Yes")}
                                               </Button>
                                             </Modal.Footer>
                                           </Modal>
@@ -2543,7 +2876,7 @@ function Contracts() {
                                                 setcontractTab("review");
                                             }}
                                           >
-                                            Continue {">"}
+                                            {translate("Continue")} {">"}
                                           </Button>
                                         </div>
                                       </Col>
@@ -2554,7 +2887,7 @@ function Contracts() {
                             )}
                           </div>
                         </Tab>
-                        <Tab eventKey="review" title="Review">
+                        <Tab eventKey="review" title={translate("Review")}>
                           {showAddNewContract && (
                             <div className="tab-view Review">
                               <Row
@@ -2562,8 +2895,8 @@ function Contracts() {
                                 id="printSection"
                               >
                                 <Col lg={10}>
-                                  <div className="account-info d-flex flex-wrap align-items-baseline justify-content-between">
-                                    <h3>Contract Details</h3>
+                                  <div className="account-info d-flex flex-wrap align-items-baseline justify-content-between" style={getLanguageBasedAlignmentTable()}>
+                                    <h3>{translate("Contract Details")}</h3>
                                     <p className="date-add">
                                       Date :{" "}
                                       {contractActionType === "edit" ||
@@ -2583,8 +2916,9 @@ function Contracts() {
                                           className="mb-3 align-items-center"
                                           controlId=""
                                         >
-                                          <Form.Label column sm="5">
-                                            Contract Name
+                                          <Form.Label style={getLanguageBasedAlignmentTable()} sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+                                            column>
+                                            {translate("Contract Name")}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2599,8 +2933,8 @@ function Contracts() {
                                       </Col>
                                       <Col lg={12}>
                                         <Form.Group className="mb-3">
-                                          <Form.Label column sm="5">
-                                            Contract Type
+                                          <Form.Label style={getLanguageBasedAlignmentTable()} column sm={localStorage.getItem('language') === 'he' ? '12' : "5"}>
+                                            {translate("Contract Type")}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2618,8 +2952,11 @@ function Contracts() {
                                           className="mb-3"
                                           controlId=""
                                         >
-                                          <Form.Label>
-                                            Contract Start Date{" "}
+                                          <Form.Label
+                                            sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+                                            column
+                                            style={getLanguageBasedAlignmentTable()}>
+                                            {translate("Contract Start Date")}{" "}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2637,8 +2974,11 @@ function Contracts() {
                                           className="mb-3"
                                           controlId=""
                                         >
-                                          <Form.Label>
-                                            Contract End Date{" "}
+                                          <Form.Label
+                                            sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+                                            column
+                                            style={getLanguageBasedAlignmentTable()}>
+                                            {translate("Contract End Date")}{" "}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2656,8 +2996,10 @@ function Contracts() {
                                           className="mb-3"
                                           controlId=""
                                         >
-                                          <Form.Label>
-                                            Select Number of Zones
+                                          <Form.Label style={getLanguageBasedAlignmentTable()}>
+                                            {translate(
+                                              "Select Number of Zones"
+                                            )}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2669,9 +3011,10 @@ function Contracts() {
                                               </div>
                                             </button>
                                           </div>
-                                          <p className="form-sub-text">
-                                            Customers will see this shortened
-                                            version of your statement descriptor
+                                          <p className="form-sub-text" style={getLanguageBasedAlignmentTable()}>
+                                            {translate(
+                                              "Customers will see this shortened version of your statement descriptor"
+                                            )}
                                           </p>
                                         </Form.Group>
                                       </Col>
@@ -2680,8 +3023,14 @@ function Contracts() {
                                           className="mb-5"
                                           controlId=""
                                         >
-                                          <Form.Label>
-                                            Select Number of Cities
+                                          <Form.Label
+                                            sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+
+                                            column
+                                            style={getLanguageBasedAlignmentTable()}>
+                                            {translate(
+                                              "Select Number of Cities"
+                                            )}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2697,11 +3046,72 @@ function Contracts() {
                                       </Col>
                                       <Col lg={12}>
                                         <Form.Group
+                                          className="mb-3"
+                                          controlId=""
+                                        >
+                                          <Form.Label
+                                            sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+
+                                            column
+                                            style={getLanguageBasedAlignmentTable()}>
+                                            {translate(
+                                              "Select Number of Regions"
+                                            )}
+                                            <span className="require-star">
+                                              *
+                                            </span>
+                                          </Form.Label>
+                                          <div className="select-zone-number">
+                                            <button type="button">
+                                              <div className="zone-number-box active">
+                                                <p>{NumberOfRegions}</p>
+                                              </div>
+                                            </button>
+                                          </div>
+                                          <p className="form-sub-text" style={getLanguageBasedAlignmentTable()}>
+                                            {translate(
+                                              "Customers will see this shortened version of your statement descriptor"
+                                            )}
+                                          </p>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={12}>
+                                        <Form.Group
                                           className="mb-5"
                                           controlId=""
                                         >
-                                          <Form.Label>
-                                            Number of Vehicles
+                                          <Form.Label
+                                            sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+
+                                            column
+                                            style={getLanguageBasedAlignmentTable()}>
+                                            {translate(
+                                              "Select Number of Sites"
+                                            )}
+                                            <span className="require-star">
+                                              *
+                                            </span>
+                                          </Form.Label>
+                                          <div className="select-zone-number">
+                                            <button type="button">
+                                              <div className="zone-number-box active">
+                                                <p>{NumberOfSites}</p>
+                                              </div>
+                                            </button>
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={12}>
+                                        <Form.Group
+                                          className="mb-5"
+                                          controlId=""
+                                        >
+                                          <Form.Label
+                                            sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+
+                                            column
+                                            style={getLanguageBasedAlignmentTable()}>
+                                            {translate("Number of Vehicles")}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2720,9 +3130,14 @@ function Contracts() {
                                           className="mb-5 services-box"
                                           controlId=""
                                         >
-                                          <Form.Label>
-                                            Service Level AGREEMENT (Single
-                                            selection)
+                                          <Form.Label
+                                            sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+
+                                            column
+                                            style={getLanguageBasedAlignmentTable()}>
+                                            {translate(
+                                              "Service Level AGREEMENT (Single selection)"
+                                            )}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2742,13 +3157,14 @@ function Contracts() {
                                                           alt=""
                                                         />
                                                       </div>
-                                                      <div className="services-text">
+                                                      <div className="services-text" style={getLanguageBasedAlignmentTable()}>
                                                         <h3 className="active">
                                                           {data.name}
                                                         </h3>
                                                         <p>
-                                                          Use images to enhance
-                                                          your post flow
+                                                          {translate(
+                                                            "Use images to enhance your post flow"
+                                                          )}
                                                         </p>
                                                       </div>
                                                     </div>
@@ -2777,8 +3193,14 @@ function Contracts() {
                                           className="mb-5"
                                           controlId=""
                                         >
-                                          <Form.Label>
-                                            Select Services (multiple selection)
+                                          <Form.Label
+                                            sm={localStorage.getItem('language') === 'he' ? '12' : "5"}
+
+                                            column
+                                            style={getLanguageBasedAlignmentTable()}>
+                                            {translate(
+                                              "Select Services (multiple selection)"
+                                            )}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2796,13 +3218,14 @@ function Contracts() {
                                                         alt=""
                                                       />
                                                     </div>
-                                                    <div className="services-text">
+                                                    <div className="services-text" style={getLanguageBasedAlignmentTable()}>
                                                       <h3 className="active">
                                                         {data.name}
                                                       </h3>
                                                       <p>
-                                                        Use images to enhance
-                                                        your post flow
+                                                        {translate(
+                                                          "Use images to enhance your post flow"
+                                                        )}
                                                       </p>
                                                     </div>
                                                   </div>
@@ -2829,11 +3252,17 @@ function Contracts() {
                                         <Form>
                                           <Row>
                                             <Col lg={12}>
-                                              <Form.Label column>
+                                              <Form.Label
+                                                sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+
+                                                column
+                                                style={getLanguageBasedAlignmentTable()} >
                                                 {ContractType === "customer"
-                                                  ? "Customer "
-                                                  : "Service Provider "}
-                                                Contract Owner Email
+                                                  ? translate("Customer")
+                                                  : translate("Service Provider")}
+                                                {translate(
+                                                  "Contract Owner Email"
+                                                )}
                                               </Form.Label>
                                             </Col>
                                           </Row>
@@ -2878,7 +3307,7 @@ function Contracts() {
                                                     disabled={ContractReadOnly}
                                                     type="role"
                                                     placeholder="role"
-                                                    value="Contract Owner"
+                                                    value={translate("Contract Owner")}
                                                     readOnly={true}
                                                   />
                                                 </Col>
@@ -2910,11 +3339,17 @@ function Contracts() {
                                         <Form>
                                           <Row>
                                             <Col lg={12}>
-                                              <Form.Label column sm="4">
+                                              <Form.Label
+                                                sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+
+                                                column
+                                                style={getLanguageBasedAlignmentTable()}>
                                                 {ContractType === "customer"
-                                                  ? "Customer "
-                                                  : "Service Provider "}{" "}
-                                                Administrator
+                                                  ? translate("Customer Administrator")
+                                                  : translate(
+                                                    "Service Provider Administrator"
+                                                  )}{" "}
+
                                               </Form.Label>
                                             </Col>
                                           </Row>
@@ -2953,7 +3388,7 @@ function Contracts() {
                                                 disabled={ContractReadOnly}
                                                 type="role"
                                                 placeholder="role"
-                                                value="Account Administrator"
+                                                value={translate("Account Administrator")}
                                                 readOnly={true}
                                               />
                                             </Col>
@@ -2970,8 +3405,8 @@ function Contracts() {
                                                   }
                                                 >
                                                   {ContractAdminInvitation?.email
-                                                    ? "Invited"
-                                                    : "Invite"}
+                                                    ? translate("Invited")
+                                                    : translate("Invite")}
                                                 </Button>
                                               </div>
                                             </Col>
@@ -3030,7 +3465,9 @@ function Contracts() {
                                                       }}
                                                     >
                                                       <option value="">
-                                                        Select Role
+                                                        {translate(
+                                                          "Select Role"
+                                                        )}
                                                       </option>
                                                       {allRoles?.results?.map(
                                                         (val) => (
@@ -3056,8 +3493,8 @@ function Contracts() {
                                                         }
                                                       >
                                                         {data.invited
-                                                          ? "Invited"
-                                                          : "Invite"}
+                                                          ? translate("Invited")
+                                                          : translate("Invite")}
                                                       </Button>
                                                     </div>
                                                   </Col>
@@ -3075,7 +3512,10 @@ function Contracts() {
                                                     )
                                                   }
                                                 >
-                                                  +invite another member
+                                                  +
+                                                  {translate(
+                                                    "invite another member"
+                                                  )}
                                                 </Nav.Link>
                                               </Form.Text>
                                             </Col>
@@ -3083,8 +3523,10 @@ function Contracts() {
                                         </Form>
                                       </Col>
                                       <Col lg={7}>
-                                        <div className="account-info">
-                                          <h3>General Settings</h3>
+                                        <div className="account-info" style={getLanguageBasedAlignmentTable()}>
+                                          <h3>
+                                            {translate("General Settings")}
+                                          </h3>
                                         </div>
                                       </Col>
                                       <Col lg={12}>
@@ -3096,8 +3538,8 @@ function Contracts() {
                                                 className="mb-3"
                                                 controlId="formHorizontalEmail"
                                               >
-                                                <Form.Label column sm={4}>
-                                                  Country{" "}
+                                                <Form.Label style={getLanguageBasedAlignmentTable()} column sm={4}>
+                                                  {translate("Country")}{" "}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3109,7 +3551,9 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
+                                                      {translate(
+                                                        "Open this select menu"
+                                                      )}
                                                     </option>
                                                     {countryOptions?.map(
                                                       (country) => (
@@ -3131,8 +3575,8 @@ function Contracts() {
                                                 className="mb-3"
                                                 controlId="formHorizontalPassword"
                                               >
-                                                <Form.Label column sm={4}>
-                                                  Timezone{" "}
+                                                <Form.Label style={getLanguageBasedAlignmentTable()} column sm={4}>
+                                                  {translate("Timezone")}{" "}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3149,7 +3593,9 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
+                                                      {translate(
+                                                        "Open this select menu"
+                                                      )}
                                                     </option>
                                                     {timezoneOptions?.map(
                                                       (timezone) => (
@@ -3170,8 +3616,8 @@ function Contracts() {
                                                 className="mb-3"
                                                 controlId="formHorizontalPassword"
                                               >
-                                                <Form.Label column sm={4}>
-                                                  Hour Format{" "}
+                                                <Form.Label style={getLanguageBasedAlignmentTable()} column sm={4}>
+                                                  {translate("Hour Format")}{" "}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3188,13 +3634,19 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
+                                                      {translate(
+                                                        "Open this select menu"
+                                                      )}
                                                     </option>
                                                     <option>
-                                                      24-hour clock
+                                                      {translate(
+                                                        "24-hour clock"
+                                                      )}
                                                     </option>
                                                     <option>
-                                                      12-hour clock
+                                                      {translate(
+                                                        "12-hour clock"
+                                                      )}
                                                     </option>
                                                   </Form.Select>
                                                 </Col>
@@ -3206,8 +3658,8 @@ function Contracts() {
                                                 className="mb-3"
                                                 controlId="formHorizontalPassword"
                                               >
-                                                <Form.Label column sm={4}>
-                                                  Distance{" "}
+                                                <Form.Label style={getLanguageBasedAlignmentTable()} column sm={4}>
+                                                  {translate("Distance")}{" "}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3224,18 +3676,30 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
-                                                    </option>
-                                                    <option>Meters (m)</option>
-                                                    <option>Meters (m)</option>
-                                                    <option>
-                                                      Millimeters (mm)
+                                                      {translate(
+                                                        "Open this select menu"
+                                                      )}
                                                     </option>
                                                     <option>
-                                                      Kilometers (km)
+                                                      {translate("Meters (m)")}
                                                     </option>
                                                     <option>
-                                                      Centimeters (cm)
+                                                      {translate("Meters (m)")}
+                                                    </option>
+                                                    <option>
+                                                      {translate(
+                                                        "Millimeters (mm)"
+                                                      )}
+                                                    </option>
+                                                    <option>
+                                                      {translate(
+                                                        "Kilometers (km)"
+                                                      )}
+                                                    </option>
+                                                    <option>
+                                                      {translate(
+                                                        "Centimeters (cm)"
+                                                      )}
                                                     </option>
                                                   </Form.Select>
                                                 </Col>
@@ -3247,8 +3711,8 @@ function Contracts() {
                                                 className="mb-3"
                                                 controlId="formHorizontalPassword"
                                               >
-                                                <Form.Label column sm={4}>
-                                                  Weight{" "}
+                                                <Form.Label style={getLanguageBasedAlignmentTable()} column sm={4}>
+                                                  {translate("Weight")}{" "}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3263,23 +3727,23 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
+                                                      {translate("Open this select menu")}
                                                     </option>
                                                     <option>
-                                                      Kilograms (Kg)
+                                                      {translate("Kilograms (Kg)")}
                                                     </option>
                                                     <option>
-                                                      Milligram(mg)
+                                                      {translate("Milligram(mg)")}
                                                     </option>
                                                     <option>
-                                                      Centigram(cg)
+                                                      {translate("Centigram(cg)")}
                                                     </option>
-                                                    <option>Gram(g)</option>
+                                                    <option>{translate("Gram(g)")}</option>
                                                     <option>
-                                                      Dekagram (dag)
+                                                      {translate("Dekagram (dag)")}
                                                     </option>
                                                     <option>
-                                                      Hectogram (hg)
+                                                      {translate("Hectogram (hg)")}
                                                     </option>
                                                   </Form.Select>
                                                 </Col>
@@ -3291,8 +3755,8 @@ function Contracts() {
                                                 className="mb-3"
                                                 controlId="formHorizontalPassword"
                                               >
-                                                <Form.Label column sm={4}>
-                                                  Volume{" "}
+                                                <Form.Label style={getLanguageBasedAlignmentTable()} column sm={4}>
+                                                  {translate("Volume")} {" "}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3307,14 +3771,14 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
+                                                      {translate("Open this select menu")}
                                                     </option>
-                                                    <option>Liter (L)</option>
+                                                    <option>{translate("Liter (L)")}</option>
                                                     <option>
-                                                      Gallon (gal)
+                                                      {translate("Gallon (gal)")}
                                                     </option>
-                                                    <option>Quart (qt)</option>
-                                                    <option>Pint (pt)</option>
+                                                    <option>{translate("Quart (qt)")}</option>
+                                                    <option>{translate("Pint (pt)")}</option>
                                                   </Form.Select>
                                                 </Col>
                                               </Form.Group>
@@ -3325,8 +3789,8 @@ function Contracts() {
                                                 className="mb-3"
                                                 controlId="formHorizontalPassword"
                                               >
-                                                <Form.Label column sm={4}>
-                                                  Currency
+                                                <Form.Label style={getLanguageBasedAlignmentTable()} column sm={4}>
+                                                  {translate("Currency")}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3343,7 +3807,7 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
+                                                      {translate("Open this select menu")}
                                                     </option>
                                                     {currencyOptions?.map(
                                                       (currency) => (
@@ -3364,8 +3828,8 @@ function Contracts() {
                                       </Col>
                                       <Col lg={10}>
                                         <Col lg={7}>
-                                          <div className="account-info">
-                                            <h3>Geofence Radius</h3>
+                                          <div className="account-info" style={getLanguageBasedAlignmentTable()}>
+                                            <h3>{translate("Geofence Radius")}</h3>
                                           </div>
                                         </Col>
                                         <Form className="contract-map-coverage-form">
@@ -3374,8 +3838,12 @@ function Contracts() {
                                               className="align-items-center mb-3"
                                               controlId=""
                                             >
-                                              <Form.Label column sm="4">
-                                                Enter Adress
+                                              <Form.Label
+                                                sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+
+                                                column
+                                                style={getLanguageBasedAlignmentTable()} >
+                                                {translate("Enter Adress")}
                                                 <span className="require-star">
                                                   *
                                                 </span>
@@ -3393,8 +3861,12 @@ function Contracts() {
                                               className="mb-3"
                                               controlId=""
                                             >
-                                              <Form.Label>
-                                                Cities and zone coverage{" "}
+                                              <Form.Label
+                                                sm={localStorage.getItem('language') === 'he' ? '12' : "4"}
+
+                                                column
+                                                style={getLanguageBasedAlignmentTable()}>
+                                                {translate("Cities and zone coverage")}{" "}
                                                 <span className="require-star">
                                                   *
                                                 </span>{" "}
@@ -3415,8 +3887,8 @@ function Contracts() {
                                               className="align-items-center"
                                               controlId=""
                                             >
-                                              <Form.Label column sm="3">
-                                                Location on Map
+                                              <Form.Label style={getLanguageBasedAlignmentTable()} column sm="3">
+                                                {translate("Location on Map")}
                                                 <span className="require-star">
                                                   *
                                                 </span>
@@ -3458,12 +3930,12 @@ function Contracts() {
                                                 className="mb-lg-3 align-items-center"
                                                 controlId=""
                                               >
-                                                <Form.Label
+                                                <Form.Label style={getLanguageBasedAlignmentTable()}
                                                   column
                                                   sm="4"
                                                   className="w-100"
                                                 >
-                                                  Geofence Radius
+                                                  {translate("Geofence Radius")}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3474,23 +3946,23 @@ function Contracts() {
                                                   disabled
                                                 >
                                                   <option value={500}>
-                                                    500 meters
+                                                    {translate("500 meters")}
                                                   </option>
                                                   <option value={1000}>
-                                                    1000 meters
+                                                    {translate("1000 meters")}
+
                                                   </option>
                                                   <option value={1500}>
-                                                    1500 meters
+                                                    {translate("1500 meters")}
+
                                                   </option>
                                                 </Form.Select>
                                               </Form.Group>
                                             </Col>
                                             <Col lg={7}>
-                                              <p className="form-sub-text">
-                                                The geofence radius is used to
-                                                determine the location entries
-                                                that are associated to this
-                                                place.
+                                              <p className="form-sub-text" style={getLanguageBasedAlignmentTable()}>
+                                                {translate("The geofence radius is used to determine the location entries that are associated to this place.")}
+
                                               </p>
                                             </Col>
                                           </Row>
@@ -3510,7 +3982,7 @@ function Contracts() {
                                               )
                                             }
                                           >
-                                            Back
+                                            {translate("Back")}
                                           </Button>
                                           <Button
                                             className="btn-null btn pdf-btn mx-sm-3"
@@ -3521,7 +3993,7 @@ function Contracts() {
                                               contractActionType === "view"
                                             }
                                           >
-                                            Download as PDF
+                                            {translate("Download as PDF")}
                                           </Button>
                                           <Button
                                             className="btn-fill btn save-btn"
@@ -3531,7 +4003,7 @@ function Contracts() {
                                               contractActionType === "view"
                                             }
                                           >
-                                            Save
+                                            {translate("Save")}
                                           </Button>
                                         </div>
                                       </Col>

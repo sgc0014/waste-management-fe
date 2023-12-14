@@ -1,13 +1,15 @@
-import CustomCheckbox from "@/Components/CustomCheckbox";
-import { Close, Search } from "@mui/icons-material";
+import CustomCheckbox from '@/Components/CustomCheckbox';
+import { Close, FilterAlt, Search } from '@mui/icons-material';
 import {
   Box,
+  Button,
   Divider,
   FormControlLabel,
   FormGroup,
   IconButton,
   InputAdornment,
   Pagination,
+  Popover,
   Stack,
   Table,
   TableBody,
@@ -15,36 +17,46 @@ import {
   TableHead,
   TableRow,
   TextField,
-} from "@mui/material";
-import Typography from "@mui/material/Typography";
-import moment from "moment";
-import * as React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import Detail from "../../../../Components/ContainerDetail";
+  styled
+} from '@mui/material';
+import Typography from '@mui/material/Typography';
+import moment from 'moment';
+import * as React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import Detail from '../../../../Components/ContainerDetail';
 import {
   onFetchContainerStart,
-  setAllFilter,
-} from "../../../../Redux/Action/mapAction";
-import offlineContainer from "../../../../assets/images/offlineContainer.svg";
-import onlineContainer from "../../../../assets/images/onlineContainer.svg";
-import FilterHeader from "./FilterHeader";
-import FilterCalendar from "./FilterCalendar";
-import CustomSwitch from "@/Pages/Reports/components/CustomSwitch";
-import { translate } from "@/helpers/common";
+  setAllFilter
+} from '../../../../Redux/Action/mapAction';
+import offlineContainer from '../../../../assets/images/offlineContainer.svg';
+import onlineContainer from '../../../../assets/images/onlineContainer.svg';
+import FilterHeader from './FilterHeader';
+import FilterCalendar from './FilterCalendar';
+import CustomSwitch from '@/Pages/Reports/components/CustomSwitch';
+import { translate } from '@/helpers/common';
+import { StyledCheckbox } from '@/Components/StyledCheckbox';
 
 export default function VehicleList({ setZoom }) {
   const {
     container: { total, containerlist: containersList },
+    searchContainer: search,
     searchType,
     containerPageData,
+    containerHeadCells: headCells
   } = useSelector((state) => state.mapReducer);
-
+  console.log('search', search);
   const dispatch = useDispatch();
 
   const [expanded, setExpanded] = React.useState(null);
   const [city, setCity] = React.useState(null);
   const [page, setPage] = React.useState(1);
-  const [search, setSearch] = React.useState("");
+  const setHeadCells = (newheadCells) => {
+    dispatch(
+      setAllFilter({
+        containerHeadCells: newheadCells
+      })
+    );
+  };
 
   const handleFilter = (searchValue) => {
     dispatch(
@@ -52,21 +64,32 @@ export default function VehicleList({ setZoom }) {
     );
   };
 
+  React.useEffect(() => {
+    const delayDebounceFn = setTimeout(() => {
+      dispatch(
+        onFetchContainerStart(undefined, page, (page - 1) * 10, searchType)
+      );
+      // Send Axios request here
+    }, 1000);
+
+    return () => clearTimeout(delayDebounceFn);
+  }, [search]);
+
+  const setSearch = (word) => {
+    dispatch(setAllFilter({ searchContainer: word }));
+  };
+
   return (
     <div>
-      <Box p={"10px"} mb={"10px"}>
-        <Typography fontSize={"14px"}>
-          {translate("Containers List")}
-        </Typography>
-      </Box>
+      <Box p={'10px'} mb={'10px'}></Box>
       <Divider />
 
       <FilterHeader setZoom={setZoom} handleFilter={handleFilter} />
       <Box
-        p={"18px 0"}
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"flex-start"}
+        p={'18px 0'}
+        display={'flex'}
+        alignItems={'center'}
+        justifyContent={'flex-start'}
       >
         <FilterCalendar setZoom={setZoom} />
       </Box>
@@ -81,10 +104,31 @@ export default function VehicleList({ setZoom }) {
         type={searchType}
         search={search}
         setSearch={setSearch}
+        headCells={headCells}
+        setHeadCells={setHeadCells}
       />
     </div>
   );
 }
+
+const Typography5 = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== 'active'
+})(({ theme, active }) => ({
+  fontSize: '12px',
+  fontWeight: 400,
+  lineHeight: '21.45px',
+  color: '#B5B5C3'
+}));
+const CheckboxLabel = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: '14px',
+  lineHeight: '19px',
+  color: '#7E8299',
+  textTransform: 'uppercase'
+}));
 
 export const VehicleCollapse = ({
   data,
@@ -96,40 +140,75 @@ export const VehicleCollapse = ({
   search,
   setSearch,
   pageData,
+  headCells,
+  setHeadCells
 }) => {
   const dispatch = useDispatch();
   const [openDialog, setOpenDialog] = React.useState(false);
   const [pageEvents, setPageEvents] = React.useState(false);
 
   const handlePagination = (e, value) => {
-    console.log("value", value);
+    console.log('value', value);
     dispatch(onFetchContainerStart(city, value, 10, type));
   };
 
-  const filteredData = data.filter((el) =>
-    !!search.length
-      ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-        el?.name?.toLowerCase()?.includes(search?.toLowerCase()) ||
-        el?.container_id?.toLowerCase()?.includes(search?.toLowerCase()) ||
-        el?.sensor_id?.toLowerCase()?.includes(search?.toLowerCase())
-      : true
-  );
+  const filteredData = data;
   const handleClickContainer = (data) => {
+    dispatch(
+      setAllFilter({
+        graphData: []
+      })
+    );
     setOpenDialog(data);
   };
 
   const handleChangeType = (newType) => {
-    console.log("newType", newType);
+    console.log('newType', newType);
     dispatch(
       setAllFilter({
         searchType: newType,
 
-        containerPageData: newType === "All" ? false : pageData,
+        containerPageData: true
       })
     );
 
     dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType));
   };
+
+  const handleSelect = () => {
+    setHeadCells(
+      headCells.map((head) => {
+        return {
+          ...head,
+          visible: !isAllSelected ? false : true
+        };
+      })
+    );
+  };
+  const isAllSelected = headCells?.find((el) => !el?.visible);
+
+  const hideHeader = (selected) => {
+    setHeadCells(
+      headCells.map((head) => {
+        return {
+          ...head,
+          visible:
+            head?.id === selected?.id ? !selected?.visible : head?.visible
+        };
+      })
+    );
+  };
+
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
   return (
     <Box>
       <Detail
@@ -138,20 +217,20 @@ export const VehicleCollapse = ({
         noBtn={true}
       />
       <Box
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"space-around"}
-        pt={"30px"}
+        display={'flex'}
+        alignItems={'center'}
+        justifyContent={'space-around'}
+        pt={'30px'}
       >
         <TextField
           sx={{
-            maxWidth: "160px",
-            mr: "10px",
+            maxWidth: '160px',
+            mr: '10px'
           }}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           variant="outlined"
-          placeholder={translate("Search")}
+          placeholder={translate('Search')}
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
@@ -159,54 +238,54 @@ export const VehicleCollapse = ({
               </InputAdornment>
             ),
             style: {
-              height: "35px",
-              borderRadius: "7px",
-            },
+              height: '35px',
+              borderRadius: '7px'
+            }
           }}
         />
         <Box
-          display={"flex"}
-          alignItems={"center"}
-          justifyContent={"space-around"}
+          display={'flex'}
+          alignItems={'center'}
+          justifyContent={'space-around'}
         >
           <FormGroup>
             <FormControlLabel
-              style={{ marginRight: "7px" }}
+              style={{ marginRight: '7px' }}
               control={
                 <CustomCheckbox
-                  checked={type === "All"}
+                  checked={type === 'All'}
                   onChange={() => {
-                    handleChangeType("All");
+                    handleChangeType('All');
                   }}
                 />
               }
               label={
                 <Typography
-                  sx={{ opacity: true ? 1 : "0.4", fontSize: "12px" }}
+                  sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }}
                 >
-                  {translate("ALL")}
+                  {translate('ALL')}
                 </Typography>
               }
             />
           </FormGroup>
           <FormGroup>
             <FormControlLabel
-              style={{ marginRight: "7px" }}
+              style={{ marginRight: '7px' }}
               control={
                 <CustomCheckbox
-                  checked={type === "online"}
+                  checked={type === 'Online'}
                   onChange={() => {
-                    handleChangeType("online");
+                    handleChangeType('Online');
                   }}
                 />
               }
               label={
-                <Box display={"flex"} gap={"2px"} alignItems={"center"}>
+                <Box display={'flex'} gap={'2px'} alignItems={'center'}>
                   <img src={onlineContainer} alt="logo-img" />
                   <Typography
-                    sx={{ opacity: false ? 1 : "0.4", fontSize: "10px" }}
+                    sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }}
                   >
-                    {translate("ONLINE")}
+                    {translate('ONLINE')}
                   </Typography>
                 </Box>
               }
@@ -214,23 +293,23 @@ export const VehicleCollapse = ({
           </FormGroup>
           <FormGroup>
             <FormControlLabel
-              style={{ marginRight: "7px" }}
+              style={{ marginRight: '7px' }}
               control={
                 <CustomCheckbox
-                  color={"success"}
-                  checked={type === "offline"}
+                  color={'success'}
+                  checked={type === 'Offline'}
                   onChange={() => {
-                    handleChangeType("offline");
+                    handleChangeType('Offline');
                   }}
                 />
               }
               label={
-                <Box display={"flex"} gap={"2px"} alignItems={"center"}>
+                <Box display={'flex'} gap={'2px'} alignItems={'center'}>
                   <img src={offlineContainer} alt="logo-img" />
                   <Typography
-                    sx={{ opacity: false ? 1 : "0.4", fontSize: "10px" }}
+                    sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }}
                   >
-                    {translate("OFFLINE")}
+                    {translate('OFFLINE')}
                   </Typography>
                 </Box>
               }
@@ -238,22 +317,22 @@ export const VehicleCollapse = ({
           </FormGroup>
           <FormGroup>
             <FormControlLabel
-              style={{ marginRight: "7px" }}
+              style={{ marginRight: '7px' }}
               control={
                 <CustomCheckbox
-                  checked={type === "collected"}
+                  checked={type === 'collected'}
                   onChange={() => {
-                    handleChangeType("collected");
+                    handleChangeType('collected');
                   }}
                 />
               }
               label={
-                <Box display={"flex"} gap={"2px"} alignItems={"center"}>
+                <Box display={'flex'} gap={'2px'} alignItems={'center'}>
                   <img src={onlineContainer} alt="logo-img" />
                   <Typography
-                    sx={{ opacity: false ? 1 : "0.4", fontSize: "10px" }}
+                    sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }}
                   >
-                    {translate("Collected")}{" "}
+                    {translate('Collected')}{' '}
                   </Typography>
                 </Box>
               }
@@ -261,23 +340,23 @@ export const VehicleCollapse = ({
           </FormGroup>
           <FormGroup>
             <FormControlLabel
-              style={{ marginRight: "7px" }}
+              style={{ marginRight: '7px' }}
               control={
                 <CustomCheckbox
-                  color={"success"}
-                  checked={type === "notCollected"}
+                  color={'success'}
+                  checked={type === 'notCollected'}
                   onChange={() => {
-                    handleChangeType("notCollected");
+                    handleChangeType('notCollected');
                   }}
                 />
               }
               label={
-                <Box display={"flex"} gap={"2px"} alignItems={"center"}>
+                <Box display={'flex'} gap={'2px'} alignItems={'center'}>
                   <img src={offlineContainer} alt="logo-img" />
                   <Typography
-                    sx={{ opacity: false ? 1 : "0.4", fontSize: "10px" }}
+                    sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }}
                   >
-                    {translate("Not Collected")}{" "}
+                    {translate('Not Collected')}{' '}
                   </Typography>
                 </Box>
               }
@@ -286,13 +365,13 @@ export const VehicleCollapse = ({
         </Box>
       </Box>
       <Box
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"space-between"}
-        pt={"10px"}
+        display={'flex'}
+        alignItems={'center'}
+        justifyContent={'space-between'}
+        pt={'10px'}
       >
         <div />
-        {type !== "All" && (
+        {/* {type !== "All" && (
           <Box
             display={"flex"}
             alignItems={"center"}
@@ -324,98 +403,171 @@ export const VehicleCollapse = ({
               </Stack>
             </FormGroup>
           </Box>
-        )}
+        )} */}
       </Box>
-      <Box maxHeight={"70vh"} sx={{ overflowX: "auto" }}>
+      <div className="filter-box">
+        <Button
+          type="button"
+          className="btn btn-filter btn"
+          onClick={handleClick}
+          style={{ width: '64px' }}
+        >
+          <FilterAlt />
+        </Button>
+      </div>
+
+      <Popover
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'left'
+        }}
+        disableScrollLock={true}
+        PaperProps={{
+          sx: {
+            boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
+            borderRadius: '6px',
+            marginTop: '6px',
+            padding: '24px 2px 2px 19px',
+            width: '209px'
+          }
+        }}
+      >
+        <Box display={'flex'} flexDirection={'column'}>
+          <Box
+            display={'flex'}
+            gap={'10px'}
+            alignItems={'center'}
+            p={'5px 19px 10px 0'}
+          >
+            <Button onClick={handleSelect} fullWidth>
+              <Typography5>
+                {isAllSelected ? translate('Select') : translate('Deselect')}{' '}
+                {translate('all')}
+              </Typography5>
+            </Button>
+          </Box>
+          {headCells?.map((head) => (
+            <FormControlLabel
+              sx={{
+                flexDirection: 'row-reverse',
+                marginRight: 0,
+                marginLeft: '0',
+                justifyContent: 'space-between'
+              }}
+              control={
+                <StyledCheckbox
+                  isActive={head?.visible}
+                  checked={head?.visible}
+                  onClick={() => hideHeader(head)}
+                />
+              }
+              label={<CheckboxLabel>{head?.label}</CheckboxLabel>}
+            />
+          ))}
+        </Box>
+      </Popover>
+      <Box maxHeight={'50vh'} sx={{ overflowX: 'auto' }}>
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell sortDirection={"asc"}>
-                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                  {translate("Container Id")}
-                </Typography>
-              </TableCell>
-              <TableCell sortDirection={"asc"}>
-                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                  {translate("Sensor Id")}
-                </Typography>
-              </TableCell>
-              <TableCell align="left">
-                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                  {translate("Location")}
-                </Typography>
-              </TableCell>
-              <TableCell align="left">
-                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                  {translate("Fulless")} Fulless
-                </Typography>
-              </TableCell>
-              <TableCell align="left">
-                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                  {translate("Last serviced time")}
-                </Typography>
-              </TableCell>
+              {headCells
+                ?.filter((el) => el?.visible)
+                .map((head) => (
+                  <TableCell sortDirection={'asc'}>
+                    <Typography fontSize={'12px'} sx={{ color: '#707070' }}>
+                      {head?.label}
+                    </Typography>
+                  </TableCell>
+                ))}
             </TableRow>
           </TableHead>
           <TableBody>
             {filteredData &&
               filteredData?.map((data) => (
                 <TableRow hover onClick={() => handleClickContainer(data)}>
-                  <TableCell key={data?.container_id}>
-                    <Box display={"flex"} alignItems={"center"} gap={"10px"}>
-                      <img
-                        src={
-                          data?.is_online ? onlineContainer : offlineContainer
-                        }
-                        alt="logo-img"
-                      />
-                      <Typography fontSize={"small"}>
-                        {data?.container_id ?? ""}
-                      </Typography>
-                    </Box>
-                  </TableCell>
-                  <TableCell key={data?.sensor_id}>
-                    <Box display={"flex"} alignItems={"center"} gap={"10px"}>
-                      <img
-                        src={
-                          data?.is_online ? onlineContainer : offlineContainer
-                        }
-                        alt="logo-img"
-                      />
-                      <Typography fontSize={"small"}>
-                        {data?.sensor_id ?? ""}
-                      </Typography>
-                    </Box>
-                  </TableCell>
-                  <TableCell>{data?.CONTAINER_ADDRESS ?? "-"}</TableCell>
-                  <TableCell>
-                    {Math.round(data?.ACTUAL_VOLUME) ?? "-"}%
-                  </TableCell>
-                  <TableCell>
-                    {moment(data?.CREATED_AT_DATE).format("LT ddd, MMM DD") ??
-                      "-"}
-                  </TableCell>
+                  {headCells
+                    .filter((el) => el?.visible)
+                    .map((head) =>
+                      head?.id === 'UPDATED_AT' ? (
+                        <TableCell>
+                          {moment(data?.UPDATED_AT).format('LT ddd, MMM DD') ??
+                            '-'}
+                        </TableCell>
+                      ) : head?.id === 'LAST_PICKUP_DATE' ? (
+                        <TableCell>
+                          {moment(data?.LAST_PICKUP_DATE).format(
+                            'LT ddd, MMM DD'
+                          ) ?? '-'}
+                        </TableCell>
+                      ) : head?.id === 'CUSTOMER_NAME' ? (
+                        <TableCell>{data?.CUSTOMER_NAME ?? '-'}</TableCell>
+                      ) : head?.id === 'ACTUAL_VOLUME' ? (
+                        <TableCell>
+                          {Math.round(data?.ACTUAL_VOLUME) ?? '-'}%
+                        </TableCell>
+                      ) : head?.id === 'address' ? (
+                        <TableCell>{data?.CONTAINER_ADDRESS ?? '-'}</TableCell>
+                      ) : head?.id === 'CONTAINER_TYPE' ? (
+                        <TableCell>{data?.CONTAINER_TYPE ?? '-'}</TableCell>
+                      ) : head?.id === 'container_id' ? (
+                        <TableCell key={data?.container_id}>
+                          <Box
+                            display={'flex'}
+                            alignItems={'center'}
+                            gap={'10px'}
+                          >
+                            <img
+                              src={
+                                data?.is_online
+                                  ? onlineContainer
+                                  : offlineContainer
+                              }
+                              alt="logo-img"
+                            />
+                            <Typography fontSize={'small'}>
+                              {data[head?.id] ?? ''}
+                            </Typography>
+                          </Box>
+                        </TableCell>
+                      ) : (
+                        <TableCell>
+                          <Box
+                            display={'flex'}
+                            alignItems={'center'}
+                            gap={'10px'}
+                          >
+                            {console.log('data', data, data[head?.id], data)}
+                            <Typography fontSize={'small'}>
+                              {data[head?.id] ?? '-'}
+                            </Typography>
+                          </Box>
+                        </TableCell>
+                      )
+                    )}
                 </TableRow>
               ))}
           </TableBody>
         </Table>
       </Box>
-      {pageData && (
+      {
         <Box
-          display={"flex"}
-          justifyContent={"center"}
-          p={"20px 0"}
-          margin={"0 auto"}
+          display={'flex'}
+          justifyContent={'center'}
+          p={'20px 0'}
+          margin={'0 auto'}
         >
           <Pagination
             onChange={handlePagination}
-            size={"small"}
+            size={'small'}
             count={Math.ceil(total / 10)}
             variant="outlined"
             color="primary"
           />
         </Box>
-      )}
+      }
     </Box>
   );
 };

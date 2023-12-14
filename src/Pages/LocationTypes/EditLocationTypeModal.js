@@ -13,7 +13,10 @@ import { CheckIsItAccessible } from '../../Helper';
 import { validateLocationTypeDetails } from '../../helpers/Validation';
 
 import { updateSingleLocationTypeDetails } from './../../Redux/Action/locationAction';
-import { getAllCustomerNamesList, getAllCustomers } from './../../Redux/Action/userAction';
+import {
+  getAllCustomerNamesList,
+  getAllCustomers
+} from './../../Redux/Action/userAction';
 import { EDIT_LOCATION_TYPE_REQUEST } from '../../Redux/Action/types';
 import { translate } from '../../helpers/common';
 
@@ -23,18 +26,21 @@ function EditLocationTypeModal(props) {
   const { locationTypeDetails } = props;
 
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { successUpdateLocationType } = useSelector((state) => state.locationReducer);
+  const { successUpdateLocationType } = useSelector(
+    (state) => state.locationReducer
+  );
 
   const [customersOptions, setCustomersOptions] = useState([]);
 
-  const [locationTypeName, setLocationTypeName] = useState("");
-  const [locationDescription, setLocationDescription] = useState("");
+  const [locationTypeName, setLocationTypeName] = useState('');
+  const [locationDescription, setLocationDescription] = useState('');
   const [locationTypeAttribute, setLocationTypeAttribute] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
-  const [createdBy, setCreatedBy] = useState("");
+  const [createdBy, setCreatedBy] = useState('');
 
   useEffect(() => {
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible('assignCustomer', 'customer') &&
+      dispatch(getAllCustomerNamesList());
   }, []);
 
   // useEffect(() => {
@@ -47,41 +53,44 @@ function EditLocationTypeModal(props) {
   useEffect(() => {
     setLocationTypeName(locationTypeDetails?.name);
     setLocationDescription(locationTypeDetails?.description);
-    setLocationTypeAttribute(locationTypeDetails?.attribute || "");
+    setLocationTypeAttribute(locationTypeDetails?.attribute || '');
     setCustomerGroups(locationTypeDetails?.customer);
-    setCreatedBy(`${locationTypeDetails?.created_by?.username} ${moment(locationTypeDetails?.createdAt).format("DD-MM-YYYY")}`);
+    setCreatedBy(
+      `${locationTypeDetails?.created_by?.username} ${moment(
+        locationTypeDetails?.createdAt
+      ).format('DD-MM-YYYY')}`
+    );
   }, [locationTypeDetails]);
 
   useEffect(() => {
     if (successUpdateLocationType) {
-      toast.success("Location_Type_Updated_Successfully.");
+      toast.success('Location_Type_Updated_Successfully.');
       dispatch({ type: EDIT_LOCATION_TYPE_REQUEST, payload: false });
-      props.onSave()
+      props.onSave();
     }
   }, [successUpdateLocationType]);
 
   function generateLocationTypeDetailsJson(locationTypeDetailsProps = {}) {
-    const {
-      locationTypeName,
-      locationTypeAttribute,
-      locationDescription,
-      customerIds,
-    } = locationTypeDetailsProps;
+    const { locationTypeName, locationDescription, customerIds } =
+      locationTypeDetailsProps;
 
     return {
       name: locationTypeName,
-      attribute: locationTypeAttribute,
       description: locationDescription,
-      customer: customerIds,
-    }
-
+      customer: customerIds
+    };
   }
 
-
   function handleSaveLocationTypeDetails() {
-    const isValidLocationTypeDetails = validateLocationTypeDetails({ locationTypeName, locationTypeAttribute });
+    const isValidLocationTypeDetails = validateLocationTypeDetails({
+      locationTypeName,
+      locationTypeAttribute,
+      customerGroups
+    });
 
-    const customerIds = customerGroups?.map((customerGroup) => customerGroup?.id);
+    const customerIds = customerGroups?.map(
+      (customerGroup) => customerGroup?.id
+    );
     const locationTypeDetailsJson = generateLocationTypeDetailsJson({
       locationTypeName,
       locationTypeAttribute,
@@ -90,16 +99,21 @@ function EditLocationTypeModal(props) {
     });
 
     if (isValidLocationTypeDetails) {
-      dispatch(updateSingleLocationTypeDetails(locationTypeDetails?.id, locationTypeDetailsJson));
+      dispatch(
+        updateSingleLocationTypeDetails(
+          locationTypeDetails?.id,
+          locationTypeDetailsJson
+        )
+      );
     }
   }
 
   function handleDeleteLocationTypeDetails() {
-    props.onDelete()
+    props.onDelete();
   }
 
   function handleCancelLocationTypeDetailsEdit() {
-    props.onCancel()
+    props.onCancel();
   }
 
   return (
@@ -107,18 +121,21 @@ function EditLocationTypeModal(props) {
       className="new-wastemgmt-model"
       show={props.visibility}
       onHide={props.onHide}
+      dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Edit_Location_Type")} </Modal.Title>
+        <Modal.Title>{translate('Edit_Location_Type')} </Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body
+        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      >
         <Form>
           <Row>
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  {translate("Location_Type_Name")}{" "}
-                  <span className="require-star">*</span>{" "}
+                  {translate('Location_Type_Name')}{' '}
+                  <span className="require-star">*</span>{' '}
                 </Form.Label>
                 <Form.Control
                   type="text"
@@ -129,47 +146,26 @@ function EditLocationTypeModal(props) {
                 />
               </Form.Group>
             </Col>
-            <Col lg={6}>
-              <Form.Group className=" " controlId="">
-                <Form.Label>
-                  {translate("Location_Type_Attribute")}{" "}
-                  <span className="require-star">*</span>{" "}
-                </Form.Label>
-                <Form.Select
-                  aria-label="Default select example"
-                  value={locationTypeAttribute}
-                  onChange={(e) => setLocationTypeAttribute(e.target.value)}
-                >
-                  <option>{translate("Select_Attribute")}</option>
 
-                  <option value="STARTING POINT">
-                    {translate("Starting_Point")}
-                  </option>
-                  <option value="ENDING POINT">
-                    {translate("Ending_Point")}
-                  </option>
-                  <option value="DUMPING STATION">
-                    {translate("Dumping_Station")}
-                  </option>
-                </Form.Select>
-              </Form.Group>
-            </Col>
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>{translate("Description")} </Form.Label>
+                <Form.Label>{translate('Description')} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
                     placeholder="Short_Description_Here_(50_words)"
-                    style={{ height: "150px" }}
+                    style={{ height: '150px' }}
                     value={locationDescription}
                     onChange={(e) => setLocationDescription(e.target.value)}
                   />
                 </FloatingLabel>
               </Form.Group>
-              {CheckIsItAccessible("assignCustomer", "customer") && (
+              {CheckIsItAccessible('assignCustomer', 'customer') && (
                 <Col lg={12} className="my-3">
-                  <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                  <Form.Label>
+                    {translate('Assign_Customer(s)')}
+                    <span className="require-star">*</span>
+                  </Form.Label>
                   <CustomMultiSelect
                     options={allCustomerNamesList}
                     displayValue="customer_name"
@@ -182,21 +178,23 @@ function EditLocationTypeModal(props) {
             </Col>
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>{translate("Created_by")}</Form.Label>
+                <Form.Label>{translate('Created_by')}</Form.Label>
                 <Form.Control type="text" value={createdBy} disabled />
               </Form.Group>
             </Col>
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer
+        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      >
         <div className="model-footer-left">
           <Button
             className="btn-null"
             variant=""
             onClick={handleCancelLocationTypeDetailsEdit}
           >
-            {translate("Cancel")}
+            {translate('Cancel')}
           </Button>
         </div>
         <div className="model-footer-right">
@@ -205,14 +203,14 @@ function EditLocationTypeModal(props) {
             variant=""
             onClick={handleDeleteLocationTypeDetails}
           >
-            {translate("Delete")}
+            {translate('Delete')}
           </Button>
           <Button
             className="btn-fill"
             variant=""
             onClick={handleSaveLocationTypeDetails}
           >
-            {translate("Save")}
+            {translate('Save')}
           </Button>
         </div>
       </Modal.Footer>

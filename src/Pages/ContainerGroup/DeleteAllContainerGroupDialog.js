@@ -1,7 +1,7 @@
 import { Button, Modal } from "react-bootstrap";
 import { translate } from "../../helpers/common";
 
-export default function DeleteAllContainerGroupDialog (props) {
+export default function DeleteAllContainerGroupDialog(props) {
   return (
     <Modal
       className="delete-location"
@@ -12,11 +12,13 @@ export default function DeleteAllContainerGroupDialog (props) {
         {" "}
         <Modal.Title>{translate("Delete_Container_Group")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         {" "}
-        {translate("Are_you_sure_you_want_to_delete_all_selected_Container_Groups?")}{" "}
+        {translate(
+          "Are_you_sure_you_want_to_delete_all_selected_Container_Groups?"
+        )}{" "}
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Button
           variant=""
           className="btn-null"

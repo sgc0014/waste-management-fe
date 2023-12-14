@@ -1,5 +1,6 @@
 FROM projaixdev/fe_base_image:latest
 WORKDIR /app
+COPY .env.QA-Prod .env
 COPY package*.json ./   
 
 RUN npm install

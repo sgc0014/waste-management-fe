@@ -58,7 +58,7 @@ export const EditContainerTypeDialog = (props) => {
         collection_cost: form?.collection_cost,
         container_volume: form?.container_volume,
         container_height: form?.container_height,
-        container_weight: form?.container_weight
+        container_weight: form?.container_weight,
       };
       dispatch({
         type: UPDATE_CONATINER_TYPE,
@@ -73,9 +73,9 @@ export const EditContainerTypeDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ": " +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              "Something went wrong. Please try again!!"
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
           );
           dispatch({
             type: UPDATE_CONATINER_TYPE,
@@ -145,7 +145,7 @@ export const EditContainerTypeDialog = (props) => {
         <div className="modal-content">
           <div className="modal-header">
             <div className="modal-title h4">
-              {translate("Edit_Container_Type")}{" "}
+              {translate("Edit Container Type")}{" "}
             </div>
             <button
               type="button"
@@ -154,19 +154,19 @@ export const EditContainerTypeDialog = (props) => {
               onClick={props?.onHide}
             ></button>
           </div>
-          <div className="modal-body">
+          <div className="modal-body" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <form className="">
               <div className="row">
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Container_Type_Name")}{" "}
+                        {translate("Container Type Name")}{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
                         name="name"
-                        placeholder={translate("Name_Here")}
+                        placeholder={translate("Name Here")}
                         type="text"
                         id=""
                         className="form-control"
@@ -180,7 +180,7 @@ export const EditContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <Col lg={12} className="mb-3">
                       <Form.Label>
-                        {translate("Container_Position")}{" "}
+                        {translate("Container Position")}{" "}
                       </Form.Label>
                       <CustomMultiSelect
                         options={getAllContainerPosition}
@@ -197,7 +197,7 @@ export const EditContainerTypeDialog = (props) => {
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <Form.Label>{translate("Container_Shape")}</Form.Label>
+                      <Form.Label>{translate("Container Shape")}</Form.Label>
                       <CustomMultiSelect
                         options={containerShape}
                         displayValue={"title"}
@@ -250,12 +250,12 @@ export const EditContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <Col lg={12} className="my-3">
                       <label className="form-label">
-                        {translate("Container_Height(Meter)")}
+                        {translate("Container Height(Meter)")}
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
                         name="container_height"
-                        placeholder={translate("Container_Height_Here")}
+                        placeholder={translate("Container Height Here")}
                         type="number"
                         id=""
                         className="form-control"
@@ -270,7 +270,7 @@ export const EditContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="my-3">
                       <label className="form-label">
-                        {translate("Collection_Cost")}
+                        {translate("Collection Cost")}
                         <span className="require-star"></span>
                       </label>
                       <div className="d-flex">
@@ -308,11 +308,11 @@ export const EditContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="my-3">
                       <label className="form-label">
-                        {translate("Container_Volume(Liter)")}
+                        {translate("Container Volume(Liter)")}
                       </label>
                       <input
                         name="container_volume"
-                        placeholder={translate("Container_Volume_Here")}
+                        placeholder={translate("Container Volume Here")}
                         type="number"
                         id=""
                         className="form-control"
@@ -326,11 +326,11 @@ export const EditContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="my-3">
                       <label className="form-label">
-                        {translate("Container_Weight(Kilograms)")}
+                        {translate("Container Weight(Kilograms)")}
                       </label>
                       <input
                         name="container_weight"
-                        placeholder={translate("Container_Weight_Here")}
+                        placeholder={translate("Container Weight_Here")}
                         type="number"
                         id=""
                         className="form-control"
@@ -366,7 +366,7 @@ export const EditContainerTypeDialog = (props) => {
                 </div>
                 {CheckIsItAccessible("assignCustomer", "customer") && (
                   <Col lg={12} className="my-3">
-                    <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                    <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
                     <CustomMultiSelect
                       options={AllCustomer?.results}
                       displayValue={"customer_name"}
@@ -379,7 +379,7 @@ export const EditContainerTypeDialog = (props) => {
               </div>
             </form>
           </div>
-          <div className="modal-footer">
+          <div className="modal-footer" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <div className="model-footer-left">
               <button
                 type="button"

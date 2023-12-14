@@ -120,7 +120,7 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Customer");
       return requiredCheck;
     }
-    
+
     return false;
   };
 
@@ -184,11 +184,13 @@ export const AddDriver = ({ setShowPopup }) => {
       onHide={() => {
         setShowPopup(false);
       }}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
     >
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_New_Driver")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Form>
           <Row>
             <Col lg={6}>
@@ -241,7 +243,9 @@ export const AddDriver = ({ setShowPopup }) => {
                   <input type="radio" name="invite" id="email_primary" />
                   <Form.Label
                     style={{
-                      marginLeft: "10px",
+                      marginLeft: localStorage.getItem('language') === 'he' ? '0' : '10px',
+                      paddingRight: localStorage.getItem('language') === 'he' ? '21px' : '0',
+
                       marginBottom: "0px",
                       fontSize: "12px",
                     }}
@@ -261,8 +265,8 @@ export const AddDriver = ({ setShowPopup }) => {
                   >
                     {" "}
                     {DriverData?.login_type === 1
-                      ? "Make Primary Contact"
-                      : "Primary Contact"}
+                      ? translate("Make Primary Contact")
+                      : translate("Primary Contact")}
                   </Form.Label>
                 </div>
               </Form.Group>
@@ -285,7 +289,9 @@ export const AddDriver = ({ setShowPopup }) => {
                   <input type="radio" name="invite" id="phone_primary" />
                   <Form.Label
                     style={{
-                      marginLeft: "10px",
+                      marginLeft: localStorage.getItem('language') === 'he' ? '0' : '10px',
+                      paddingRight: localStorage.getItem('language') === 'he' ? '21px' : '0',
+
                       marginBottom: "0px",
                       fontSize: "12px",
                     }}
@@ -304,8 +310,8 @@ export const AddDriver = ({ setShowPopup }) => {
                     defaultChecked={DriverData?.login_type === 1}
                   >
                     {DriverData?.login_type === 0
-                      ? "Make Primary Contact"
-                      : "Primary Contact"}
+                      ? translate("Make Primary Contact")
+                      : translate("Primary Contact")}
                   </Form.Label>
                 </div>
               </Form.Group>
@@ -391,7 +397,7 @@ export const AddDriver = ({ setShowPopup }) => {
                       selectedValues={Customers}
                       onSelect={(data) => setCustomers(data)}
                       onRemove={(data) => setCustomers(data)}
-                      // disable={ActionType=='view'}
+                    // disable={ActionType=='view'}
                     />
                   </Form.Group>
                 </>
@@ -412,7 +418,7 @@ export const AddDriver = ({ setShowPopup }) => {
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <div className="model-footer-left">
           <Button
             className="btn-null"
@@ -444,7 +450,7 @@ export const AddDriver = ({ setShowPopup }) => {
             variant=""
             onClick={() => createDriver("createAndInvite")}
           >
-            Create & Invite
+            {translate("Create & Invite")}
           </Button>
         </div>
       </Modal.Footer>

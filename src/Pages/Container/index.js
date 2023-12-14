@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Button, Col, Container, Dropdown, Row } from "react-bootstrap";
+
 import { CustomizedButton, Header } from "../../Components/index.js";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomPagination from "../../CustomPagination.js";
@@ -8,6 +9,7 @@ import { ViewContainerDialog } from "./ViewContainerDialog.js";
 import { EditContainerDialog } from "./EditContainerDialog.js";
 import { AddContainerDialog } from "./AddContainerDialog.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import errorPng from "../../assets/images/error.png";
 import csvUpload from "../../assets/images/csv-upload.svg";
 import {
   DeleteSelectedContainer,
@@ -18,13 +20,18 @@ import {
   getAllWasteFractions,
   getAllWorkPlan,
   getContainerDetails,
+  getContainerLocations,
+  getContainerSiteIds,
 } from "../../API/Container/Container.js";
 import { useDispatch, useSelector } from "react-redux";
 import {
+  ALL_CONTAINER_LOCATION,
+  ALL_CONTAINER_SITE_IDS,
   ALL_CONTAINER_TYPE,
   ALL_CONTAINER_USER,
   Add_CONTAINER,
   DELETE_SINGLE_CONTAINER_SUCCESS,
+  GET_ALL_CONTAINER_COUNT_SUCCESS,
   GET_ALL_CONTAINER_SUCCESS,
   GET_ALL_CONTAINER_TYPE_SUCCESS,
   GET_ALL_OPERATIONAL_STATUS_SUCCESS,
@@ -50,12 +57,44 @@ import {
 } from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
-import { translate } from "../../helpers/common.js";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
 import { FilterContainerDialog } from "./FilterContainerDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { isArray } from "lodash";
 import Detail from "../../Components/ContainerDetail/index.js";
+import moment from "moment-timezone";
+import {
+  Button as MuiButton,
+  Box,
+  FormControlLabel,
+  Popover,
+  Typography,
+  styled,
+} from "@mui/material";
+import { FilterAlt } from "@mui/icons-material";
+import { StyledCheckbox } from "@/Components/StyledCheckbox.js";
+import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction.js";
+import { getAllSitesWithLimitedData } from "@/Redux/Action/siteAction.js";
 
+const Typography5 = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== "active",
+})(({ theme, active }) => ({
+  fontSize: "12px",
+  fontWeight: 400,
+  lineHeight: "21.45px",
+  color: "#B5B5C3",
+}));
+
+const CheckboxLabel = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: "14px",
+  lineHeight: "19px",
+  color: "#7E8299",
+  textTransform: "uppercase",
+}));
 const ContainerList = () => {
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const dispatch = useDispatch();
@@ -71,6 +110,7 @@ const ContainerList = () => {
   const [selectedContainer, setSelectedContainer] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalLengthContainer, setTotalLengthContainer] = useState(0);
+
   const {
     allContainers,
     allContainerType,
@@ -78,9 +118,17 @@ const ContainerList = () => {
     allOperationalStatus,
     allWorkPlan,
     allWasteFractions,
+    allContainerLocations,
+    allContainerSiteIds,
   } = useSelector((state) => state.containerReducer);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState([]);
+  const [selectedSiteId, setSelectedSiteId] = useState([]);
+  const [selectedRegion, setSelectedRegion] = useState([]);
+  const [selectedLocation, setSelectedLocation] = useState([]);
+  const [selectedCity, setSelectedCity] = useState([]);
+  const [selectedZone, setSelectedZone] = useState([]);
+
   const [selectedContainerType, setSelectedContainerType] = useState("");
   const [createdBy, setCreatedBy] = useState("");
   const [searchString, setSearchString] = useState("");
@@ -89,6 +137,7 @@ const ContainerList = () => {
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
+  const { AuthData: { user_id } } = useSelector((state) => state.authReducer);
   const debouncedSearch = useDebounce(searchString, 600);
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
@@ -99,46 +148,79 @@ const ContainerList = () => {
     setShowMultipleDeleteModal(false);
   const getAllContainerList = (
     page,
-    customerIds,
+    customerId,
     selectedContainerType,
     createdBy,
-    debouncedSearch
+    debouncedSearch,
+    locationId,
+    siteId
   ) => {
+    const customerIds = selectedCustomer.map((item) => item.id);
+    const locationIds = selectedLocation.map((item) => item?.id);
+    const siteIds = selectedSiteId.map((item) => item?.id);
+    const regionIds = selectedRegion.map((item) => item?.id);
+    const cityIds = selectedCity.map((item) => item?.id);
+    const zoneIds = selectedZone.map((item) => item?.id);
     getAllContainers(
       page ?? currentPage,
       10,
-      customerIds,
+      customerIds.join(","),
       selectedContainerType,
       createdBy,
-      debouncedSearch
+      debouncedSearch,
+      locationIds.join(","),
+      siteIds.join(","),
+      regionIds.join(","),
+      cityIds.join(","),
+      zoneIds.join(",")
+
     )
       .then((response) => {
+        console.log("testContainer", response);
         setInitial(true);
         getContainerDetails(response?.data?.results)
           .then((containerDetails) => {
-            const newContainerData = response?.data?.results.map(el => {
-              const detailedContainerInfo = containerDetails?.data?.find(data => data?.CONTAINER_ID === el?.container_id)
+            console.log("all container --> ", containerDetails);
+            console.log("totalPage", response?.data);
+            const newContainerData = response?.data?.results.map((el) => {
+              const detailedContainerInfo = containerDetails?.data?.find(
+                (data) => data?.CONTAINER_ID === el?.container_id
+              );
               if (detailedContainerInfo) {
                 return {
                   ...el,
-                  ...detailedContainerInfo
-                }
+                  ...detailedContainerInfo,
+                };
               }
-              return el
-            })
+              return el;
+            });
+            console.log("all containers normal====>", response?.data?.results);
+            console.log("all containers all normal====>", newContainerData);
 
             dispatch({
               type: GET_ALL_CONTAINER_SUCCESS,
-              payload: isArray(newContainerData) ? newContainerData : response?.data?.results,
+              payload: isArray(newContainerData)
+                ? newContainerData
+                : response?.data?.results,
+            });
+            dispatch({
+              type: GET_ALL_CONTAINER_COUNT_SUCCESS,
+              payload: response?.data?.total,
             });
             setTotalLengthContainer(response?.data?.total);
-          }).catch((error) => {
+          })
+          .catch((error) => {
             dispatch({
               type: GET_ALL_CONTAINER_SUCCESS,
               payload: response?.data?.results,
             });
+            dispatch({
+              type: GET_ALL_CONTAINER_COUNT_SUCCESS,
+              payload: 0,
+            });
           });
 
+        setTotalLengthContainer(response?.data?.total);
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
@@ -173,9 +255,33 @@ const ContainerList = () => {
           .catch((error) => {
             toast.error("Something went wrong. Please try again!!");
           });
+      allContainerSiteIds.length === 0 &&
+        getContainerSiteIds(user_id)
+          .then((response) => {
+            dispatch({
+              type: ALL_CONTAINER_SITE_IDS,
+              payload: response?.data?.results,
+            });
+          })
+          .catch((error) => {
+            toast.error("Something went wrong. Please try again!!");
+          });
+      allContainerLocations.length === 0 &&
+        getContainerLocations()
+          .then((response) => {
+            dispatch({
+              type: ALL_CONTAINER_LOCATION,
+              payload: response?.data?.results,
+            });
+          })
+          .catch((error) => {
+            toast.error("Something went wrong. Please try again!!");
+          });
       Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
       Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
       Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
+      dispatch(getAllRegionWithLimitedData());
+      dispatch(getAllSitesWithLimitedData());
       allWasteFractions?.length === 0 &&
         getAllWasteFractions()
           .then((response) => {
@@ -237,12 +343,22 @@ const ContainerList = () => {
 
   useEffect(() => {
     const customerIds = selectedCustomer.map((item) => item.id);
+    const locationIds = selectedLocation.map((item) => item?.id);
+    const siteIds = selectedSiteId.map((item) => item?.id);
+    const regionIds = selectedRegion.map((item) => item?.id);
+    const cityIds = selectedCity.map((item) => item?.id);
+    const zoneIds = selectedZone.map((item) => item?.id);
     getAllContainerList(
       1,
       customerIds.join(","),
       selectedContainerType,
       createdBy,
-      debouncedSearch
+      debouncedSearch,
+      locationIds.join(","),
+      siteIds.join(","),
+      regionIds.join(","),
+      cityIds.join(","),
+      zoneIds.join(",")
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
@@ -250,6 +366,8 @@ const ContainerList = () => {
   const handleSearch = (search) => {
     let value = search.toLowerCase();
     setSearchString(value);
+
+    console.log("all container search", value);
   };
 
   const singleDeleteData = () => {
@@ -316,7 +434,7 @@ const ContainerList = () => {
     setCheckboxList([]);
     DeleteSelectedContainer(Ids)
       .then((response) => {
-        getAllContainerList()
+        getAllContainerList();
         dispatch({
           type: DELETE_SINGLE_CONTAINER_SUCCESS,
           payload: response?.data?.results,
@@ -356,26 +474,297 @@ const ContainerList = () => {
     const customerIds = selectedCustomer.map(
       (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
     );
+    const locationIds = selectedLocation.map((item) => item?.id);
+    const siteIds = selectedSiteId.map((item) => item?.id);
+    const regionIds = selectedRegion.map((item) => item?.id);
+    const cityIds = selectedCity.map((item) => item?.id);
+    const zoneIds = selectedZone.map((item) => item?.id);
+
     getAllContainers(
       1,
       10,
       customerIds.join(","),
       selectedContainerType,
       createdBy,
-      debouncedSearch
+      debouncedSearch,
+      locationIds.join(","),
+      siteIds.join(","),
+      regionIds.join(","),
+      cityIds.join(","),
+      zoneIds.join(",")
     )
       .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
-        });
-        setFilterContainerDialogShow(false);
+        console.log("all containers====>", response?.data?.results);
         setTotalLengthContainer(response?.data?.total);
-        setCurrentPage(1);
+        getContainerDetails(response?.data?.results)
+          .then((containerDetails) => {
+            console.log("all container --> ", containerDetails);
+            const newContainerData = response?.data?.results.map((el) => {
+              const detailedContainerInfo = containerDetails?.data?.find(
+                (data) => data?.CONTAINER_ID === el?.container_id
+              );
+              if (detailedContainerInfo) {
+                return {
+                  ...el,
+                  ...detailedContainerInfo,
+                };
+              }
+              return el;
+            });
+            console.log("all containers r normal====>", response?.data?.results, response?.data);
+            console.log("all containers  r all normal====>", newContainerData);
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: isArray(newContainerData)
+                ? newContainerData
+                : response?.data?.results,
+            });
+            dispatch({
+              type: GET_ALL_CONTAINER_COUNT_SUCCESS,
+              payload: response?.data?.total,
+            });
+            setFilterContainerDialogShow(false);
+            // setTotalLengthContainer(response?.data?.total);
+            setCurrentPage(1);
+          })
+          .catch((error) => {
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: response?.data?.results,
+            });
+            dispatch({
+              type: GET_ALL_CONTAINER_COUNT_SUCCESS,
+              payload: response?.data?.total,
+            });
+          });
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
+  };
+
+  const setContainerOnAction = () => {
+    const customerIds = selectedCustomer.map((item) => item.id);
+    const locationIds = selectedLocation.map((item) => item?.id);
+    const siteIds = selectedSiteId.map((item) => item?.id);
+    const regionIds = selectedRegion.map((item) => item?.id);
+    const cityIds = selectedCity.map((item) => item?.id);
+    const zoneIds = selectedZone.map((item) => item?.id);
+    getAllContainerList(
+      currentPage,
+      customerIds.join(","),
+      selectedContainerType,
+      createdBy,
+      debouncedSearch,
+      locationIds.join(","),
+      siteIds.join(","),
+      regionIds.join(","),
+      cityIds.join(","),
+      zoneIds.join(",")
+    );
+  }
+
+  const sensorError = (item) =>
+    Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999 ? true : false;
+
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+
+  const [headCells, setHeadCells] = React.useState([
+    {
+      id: "container_name",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Container Name"),
+      visible: true,
+      sortKey: "container_name",
+    },
+    {
+      id: "container_id",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("CONTAINER_ID"),
+      visible: true,
+      sortKey: "container_id",
+    },
+    {
+      id: "container_type",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("TYPE"),
+      visible: true,
+      sortKey: "container_type",
+    },
+    {
+      id: "address",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("ADDRESS"),
+      visible: true,
+      sortKey: "address",
+    },
+    {
+      id: "sensor_id",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("SENSOR_ID"),
+      visible: true,
+      sortKey: "sensor_id",
+    },
+    {
+      id: "sim_id",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Sim_ID"),
+      visible: true,
+      sortKey: "sim_id",
+    },
+    {
+      id: "code_id",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Code ID"),
+      visible: true,
+      sortKey: "code_id",
+    },
+    {
+      id: "city",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("City"),
+      visible: true,
+      sortKey: "city",
+    },
+    {
+      id: "zone",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Zone"),
+      visible: true,
+      sortKey: "zone",
+    },
+    {
+      id: "region",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Region"),
+      visible: true,
+      sortKey: "region",
+    },
+    {
+      id: "site",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Site"),
+      visible: true,
+      sortKey: "site",
+    },
+    {
+      id: "location",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Location"),
+      visible: true,
+      sortKey: "location",
+    },
+    // {
+    //   id: 'empty_alarm',
+    //   numeric: false,
+    //   disablePadding: true,
+    //   sortable: true,
+    //   label: translate("Empty_alarm"),
+    //   visible: true,
+    //   sortKey: 'empty_alarm'
+    // },
+    // {
+    //   id: 'full_alarm',
+    //   numeric: false,
+    //   disablePadding: true,
+    //   sortable: true,
+    //   label: translate("Full_alarm"),
+    //   visible: true,
+    //   sortKey: 'full_alarm'
+    // },
+    {
+      id: "customer",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Customer"),
+      visible: CheckIsItAccessible("assignCustomer", "customer") && true,
+      sortKey: "customer",
+    },
+    {
+      id: "LAST_COLLECTION",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("LAST_COLLECTION"),
+      visible: true,
+      sortKey: "LAST_COLLECTION",
+    },
+    {
+      id: "status",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("status"),
+      visible: true,
+      sortKey: "status",
+    },
+    {
+      id: "UPDATED_AT",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("LAST_UPDATE"),
+      visible: true,
+      sortKey: "UPDATED_AT",
+    },
+  ]);
+
+  const handleSelect = () => {
+    setHeadCells(
+      headCells.map((head) => {
+        return {
+          ...head,
+          visible: !isAllSelected ? false : true,
+        };
+      })
+    );
+  };
+  const isAllSelected = headCells?.find((el) => !el?.visible);
+
+  const hideHeader = (selected) => {
+    setHeadCells(
+      headCells.map((head) => {
+        return {
+          ...head,
+          visible:
+            head?.id === selected?.id ? !selected?.visible : head?.visible,
+        };
+      })
+    );
   };
 
   return (
@@ -387,6 +776,7 @@ const ContainerList = () => {
               <Header />
             </Col>
           </Row>
+
           <ToastContainer />
           <CSVModule
             visibility={uploadCsvVisible}
@@ -397,8 +787,11 @@ const ContainerList = () => {
           />
           <Row>
             <Col lg={12}>
-              <Detail openDialog={ScheduleDataId} setOpenDialog={setScheduleDataId} noBtn={true} />
-
+              <Detail
+                openDialog={ScheduleDataId}
+                setOpenDialog={setScheduleDataId}
+                noBtn={true}
+              />
 
               <div className="dashboard-table-box">
                 <div className="table-top">
@@ -444,14 +837,24 @@ const ContainerList = () => {
                             clipRule="evenodd"
                           ></path>
                         </svg>{" "}
-                        Filter
+                        {translate("Filter")}
                       </Button>
                       {filterContainerDialogShow && (
                         <FilterContainerDialog
                           onHide={() => setFilterContainerDialogShow(false)}
                           selectedCustomer={selectedCustomer}
                           setSelectedCustomer={setSelectedCustomer}
-                          selectedContainerType={selectedContainerType}
+                          selectedLocation={selectedLocation}
+                          setSelectedLocation={setSelectedLocation}
+                          selectedSiteId={selectedSiteId}
+                          setSelectedSiteId={setSelectedSiteId}
+                          selectedRegion={selectedRegion}
+                          setSelectedZone={setSelectedZone}
+                          selectedZone={selectedZone}
+                          setSelectedCity={setSelectedCity}
+                          selectedCity={selectedCity}
+                          setSelectedRegion={setSelectedRegion}
+                          selectxedContainerType={selectedContainerType}
                           setSelectedContainerType={setSelectedContainerType}
                           createdBy={createdBy}
                           setCreatedBy={setCreatedBy}
@@ -459,6 +862,71 @@ const ContainerList = () => {
                         />
                       )}
                     </div>
+                    <div className="filter-box">
+                      <Button
+                        type="button"
+                        className="btn btn-filter btn"
+                        onClick={handleClick}
+                      >
+                        {translate("Headers")}
+                      </Button>
+                    </div>
+
+                    <Popover
+                      open={open}
+                      anchorEl={anchorEl}
+                      onClose={handleClose}
+                      anchorOrigin={{
+                        vertical: "bottom",
+                        horizontal: "left",
+                      }}
+                      disableScrollLock={true}
+                      PaperProps={{
+                        sx: {
+                          boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                          borderRadius: "6px",
+                          marginTop: "6px",
+                          padding: "24px 2px 2px 19px",
+                          width: "209px",
+                        },
+                      }}
+                    >
+                      <Box display={"flex"} flexDirection={"column"}>
+                        <Box
+                          display={"flex"}
+                          gap={"10px"}
+                          alignItems={"center"}
+                          p={"5px 19px 10px 0"}
+                        >
+                          <MuiButton onClick={handleSelect} fullWidth>
+                            <Typography5>
+                              {isAllSelected
+                                ? translate("Select")
+                                : translate("Deselect")}{" "}
+                              {translate("all")}
+                            </Typography5>
+                          </MuiButton>
+                        </Box>
+                        {headCells?.map((head) => (
+                          <FormControlLabel
+                            sx={{
+                              flexDirection: "row-reverse",
+                              marginRight: 0,
+                              marginLeft: "0",
+                              justifyContent: "space-between",
+                            }}
+                            control={
+                              <StyledCheckbox
+                                isActive={head?.visible}
+                                checked={head?.visible}
+                                onClick={() => hideHeader(head)}
+                              />
+                            }
+                            label={<CheckboxLabel>{head?.label}</CheckboxLabel>}
+                          />
+                        ))}
+                      </Box>
+                    </Popover>
                   </div>
                   {buttonVisible ? (
                     <div className="delete-items">
@@ -506,7 +974,7 @@ const ContainerList = () => {
                     <table className="table">
                       <thead>
                         <tr>
-                          <th>
+                          <th style={getLanguageBasedAlignmentTable()}>
                             <div className="table-check-box">
                               <input
                                 aria-label="option 1"
@@ -516,21 +984,18 @@ const ContainerList = () => {
                               />
                             </div>
                           </th>
-                          <th>{translate("CONTAINER_ID")}</th>
-                          <th>{translate("TYPE")}</th>
-                          <th>{translate("ADDRESS")}</th>
-                          <th className="w-2">{translate("SENSOR_ID")}</th>
-                          <th>{translate("LAST_COLLECTION")}</th>
-                          <th>{translate("status")}</th>
-                          <th>{translate("LAST_UPDATE")}</th>
-                          <th>{translate("Actions")}</th>
+                          {headCells
+                            .filter((el) => el?.visible)
+                            .map((el) => (
+                              <th style={getLanguageBasedAlignmentTable()}>{el?.label}</th>
+                            ))}
                         </tr>
                       </thead>
                       <tbody>
-                        {console.log('allContainers', allContainers)}
+                        {console.log("allContainers", allContainers)}
                         {allContainers?.map((item, index) => (
                           <tr key={index}>
-                            <td>
+                            <td style={getLanguageBasedAlignmentTable()}>
                               <div className="table-check-box">
                                 {item?.disable_action === false && (
                                   <input
@@ -541,30 +1006,97 @@ const ContainerList = () => {
                                       handleSingleChecked(e, item.id)
                                     }
                                     checked={CheckboxList[item.id]}
-                                  />)}
+                                  />
+                                )}
                               </div>
                             </td>
-                            <td>{item?.container_id}</td>
-                            <td>{item?.container_type?.name}</td>
-                            <td>
-                              <p className="address-data">{item?.address}</p>
-                              <span className="tabel-zone">
-                                {item?.zone?.name}, {item?.city?.name}
-                              </span>
-                            </td>
-                            <td>{item?.sensor_id}</td>
-                            <td>
-                              <div className="tableBadge">
-                                <span
-                                  onClick={() => {
-                                    setScheduleData(item);
-                                  }}
-                                  className="tableBadge-schedule badge"
-                                >
-                                  {translate("See_update")}
-                                </span>
-                              </div>
-                              {/* {ScheduleDataId === item?.id &&
+                            {headCells
+                              .filter((el) => el?.visible)
+                              .map((el) =>
+                                el?.id === "city" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>{item?.city ? item?.city.map(e => e?.name).join(',') : '-'}</td>
+                                ) :
+                                el?.id === "zone" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>{item?.zone ? item?.zone.map(e => e?.name).join(',') : '-'}</td>
+                                ) :
+                                el?.id === "region" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>{item?.region ? item?.region.map(e => e?.name).join(',') : '-'}</td>
+                                ) :
+                                  el?.id === "site" ? (
+                                    <td style={getLanguageBasedAlignmentTable()}>{item?.site ? item?.site.map(e => e?.name).join(',') : '-'}</td>
+                                  ) :
+                                    el?.id === "location" ? (
+                                      <td style={getLanguageBasedAlignmentTable()}>{item?.location?.name}</td>
+                                    ) : el?.id === "customer" ? (
+                                      <td style={{ ...getLanguageBasedAlignmentTable(), minWidth: '72px' }}>{item?.customer ? item?.customer?.map(el => el?.customer_name).join(', ') : '-'}</td>
+                                    ) : el?.id === "UPDATED_AT" ? (
+                                      <td style={getLanguageBasedAlignmentTable()}>
+                                        <p style={{ minWidth: '72px' }}>
+                                          {moment
+                                            .utc(item?.UPDATED_AT)
+                                            .tz("Israel")
+                                            .format("LT ddd, MMM DD") ?? "-"}
+                                        </p>
+
+                                      </td>
+                                    ) : el?.id === "status" ? (
+                                      <td style={getLanguageBasedAlignmentTable()}>
+                                        <div className="progress">
+                                          <div
+                                            className={
+                                              sensorError(item)
+                                                ? ""
+                                                : item?.FULL_ALARM === 1
+                                                  ? "bg-danger"
+                                                  : item?.ACTUAL_VOLUME <=
+                                                    item?.EMPTY_ALARM_THRESHOLD
+                                                    ? "bg-success"
+                                                    : "bg-warning"
+                                            }
+                                            style={{
+                                              width: `${item?.ACTUAL_VOLUME ?? 0}%`,
+                                              background: sensorError(item)
+                                                ? "#d7d7d7"
+                                                : "",
+                                            }}
+                                            role="progressbar"
+                                            aria-valuenow={
+                                              item?.ACTUAL_VOLUME ?? "100"
+                                            }
+                                            aria-valuemin="0"
+                                            aria-valuemax="100"
+                                          ></div>
+                                        </div>
+                                        <span className="tabel-zone">
+                                          {item?.ACTUAL_VOLUME
+                                            ? item?.ACTUAL_VOLUME + "%"
+                                            : "0%"}
+                                          {sensorError(item) ? (
+                                            <img
+                                              src={errorPng}
+                                              style={{
+                                                maxWidth: "24px",
+                                                marginLeft: "5px",
+                                              }}
+                                            />
+                                          ) : (
+                                            ""
+                                          )}
+                                        </span>
+                                      </td>
+                                    ) : el?.id === "LAST_COLLECTION" ? (
+                                      <td style={getLanguageBasedAlignmentTable()}>
+                                        <div className="tableBadge">
+                                          <span
+                                            onClick={() => {
+                                              setScheduleData(item);
+                                            }}
+                                            className="tableBadge-schedule badge"
+                                          >
+                                            {translate("See_update")}
+                                          </span>
+                                        </div>
+                                        {/* {ScheduleDataId === item?.id &&
                                 item?.last_collections?.[0] ? (
                                 <div className="schedule-box">
                                   <ul>
@@ -594,30 +1126,24 @@ const ContainerList = () => {
                                   </ul>
                                 </div>
                               ) : null} */}
-                            </td>
-                            <td>
-                              <div className="progress">
-                                <div
-                                  className={
-                                    item?.FULL_ALARM === 1
-                                      ? "bg-danger"
-                                      : item?.ACTUAL_VOLUME <= item?.EMPTY_ALARM_THRESHOLD
-                                        ? "bg-success"
-                                        : "bg-warning"
-                                  }
-                                  style={{ width: `${item?.ACTUAL_VOLUME ?? 0}%` }}
-                                  role="progressbar"
-                                  aria-valuenow={item?.ACTUAL_VOLUME ?? '100'}
-                                  aria-valuemin="0"
-                                  aria-valuemax="100"
-                                ></div>
-                              </div>
-                              <span className="tabel-zone">
-                                {item?.ACTUAL_VOLUME ? item?.ACTUAL_VOLUME + "%" : "0%"}
-                              </span>
-                            </td>
-                            <td>{item?.UPDATED_AT}</td>
-                            <td>
+                                      </td>
+                                    ) : el?.id === "address" ? (
+                                      <td style={getLanguageBasedAlignmentTable()}>
+                                        <p className="address-data">
+                                          {item?.address}
+                                        </p>
+                                        <span className="tabel-zone">
+                                          {item?.zone?.name}, {item?.city?.name}
+                                        </span>
+                                      </td>
+                                    ) : el?.id === "container_type" ? (
+                                      <td style={getLanguageBasedAlignmentTable()}>{item?.container_type?.name}</td>
+                                    ) : (
+                                      <td style={getLanguageBasedAlignmentTable()}>{item[el?.id]}</td>
+                                    )
+                              )}
+
+                            <td style={getLanguageBasedAlignmentTable()}>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
                                   {" "}
@@ -637,6 +1163,7 @@ const ContainerList = () => {
                                   ) : (
                                     ""
                                   )}
+
                                   {item?.disable_action === false &&
                                     CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
@@ -693,6 +1220,7 @@ const ContainerList = () => {
                   onHide={() => setViewContainerDialogShow(false)}
                   data={singleContainer}
                   openEditContainer={() => setEditContainerDialogShow(true)}
+                  setContainerOnAction={setContainerOnAction}
                 />
               )}
               {/* View Container  end*/}
@@ -700,8 +1228,10 @@ const ContainerList = () => {
               {/* Edit Container start */}
               {editContainerDialogShow && (
                 <EditContainerDialog
-                  form={singleContainer}
+                  singleContainer={singleContainer}
                   onHide={() => setEditContainerDialogShow(false)}
+                  setContainerOnAction={setContainerOnAction}
+
                 />
               )}
               {/* Edit Container end */}
@@ -711,6 +1241,8 @@ const ContainerList = () => {
                 <AddContainerDialog
                   onHide={() => setAddContainerDialogShow(false)}
                   setCurrentPage={setCurrentPage}
+                  setContainerOnAction={setContainerOnAction}
+
                 />
               )}
               {/* Add New Container end */}

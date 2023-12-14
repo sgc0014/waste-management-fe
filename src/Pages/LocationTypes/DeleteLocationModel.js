@@ -9,55 +9,57 @@ import { DELETE_LOCATION_TYPE } from './../../Redux/Action/types';
 import { translate } from '../../helpers/common';
 
 function DeleteLocationTypeModel(props) {
-    const { locationTypeDetails } = props;
+  const { locationTypeDetails } = props;
 
-    const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-    const { suceessDeleteLocationType } = useSelector((state) => state.locationReducer);
+  const { suceessDeleteLocationType } = useSelector((state) => state.locationReducer);
 
-    useEffect(() => {
-        if (suceessDeleteLocationType === 204) {
-            toast.success("Location_Type_Deleted_Successfully.");
-            dispatch({ type: DELETE_LOCATION_TYPE, payload: false })
-            props.onDelete();
-        }
-    }, [suceessDeleteLocationType]);
+  useEffect(() => {
+    if (suceessDeleteLocationType === 204) {
+      toast.success("Location_Type_Deleted_Successfully.");
+      dispatch({ type: DELETE_LOCATION_TYPE, payload: false })
+      props.onDelete();
+    }
+  }, [suceessDeleteLocationType]);
 
-    function handleHideViewLocationDetailsModel() { props.onHide() }
-    function handleCancelLocationTypeDetailsView() { props.onCancel() }
-    function handleDeleteLocationTypeDetails() { dispatch(deleteLocationType(locationTypeDetails?.id)); }
+  function handleHideViewLocationDetailsModel() { props.onHide() }
+  function handleCancelLocationTypeDetailsView() { props.onCancel() }
+  function handleDeleteLocationTypeDetails() { dispatch(deleteLocationType(locationTypeDetails?.id)); }
 
-    return (
-      <Modal
-        className="delete-location"
-        show={props?.visibility}
-        onHide={handleHideViewLocationDetailsModel}
-      >
-        <Modal.Header closeButton>
-          <Modal.Title>{translate("Delete_Location_Type")}</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          {translate("Are_you_sure_you_want_to_delete_this_location_type?")}
-        </Modal.Body>
-        <Modal.Footer>
-          <Button
-            variant=""
-            className="btn-null"
-            onClick={handleCancelLocationTypeDetailsView}
-          >
-            {translate("Cancel")}
-          </Button>
+  return (
+    <Modal
+      className="delete-location"
+      show={props?.visibility}
+      onHide={handleHideViewLocationDetailsModel}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
 
-          <Button
-            variant=""
-            className="delete"
-            onClick={handleDeleteLocationTypeDetails}
-          >
-            {translate("Delete")}
-          </Button>
-        </Modal.Footer>
-      </Modal>
-    );
+    >
+      <Modal.Header closeButton>
+        <Modal.Title>{translate("Delete_Location_Type")}</Modal.Title>
+      </Modal.Header>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+        {translate("Are_you_sure_you_want_to_delete_this_location_type?")}
+      </Modal.Body>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+        <Button
+          variant=""
+          className="btn-null"
+          onClick={handleCancelLocationTypeDetailsView}
+        >
+          {translate("Cancel")}
+        </Button>
+
+        <Button
+          variant=""
+          className="delete"
+          onClick={handleDeleteLocationTypeDetails}
+        >
+          {translate("Delete")}
+        </Button>
+      </Modal.Footer>
+    </Modal>
+  );
 }
 
 export default DeleteLocationTypeModel;

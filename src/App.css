@@ -1,6 +1,10 @@
 .App {
   text-align: center;
+  position: relative;
+  scrollbar-width: thin;
+  scroll-behavior: smooth;
 }
+
 /* Chrome, Safari, Edge, Opera */
 .custom-quote::-webkit-outer-spin-button,
 .custom-quote::-webkit-inner-spin-button {
@@ -208,6 +212,10 @@
   padding: 13px 0;
   transition: all 0.5s ease-in-out;
 }
+.user-detail.rtl {
+  right: 20px;
+  left: unset;
+}
 
 .user-detail-box-top {
   padding: 8px 18px;
@@ -351,6 +359,16 @@
   position: absolute;
   top: 50%;
   right: 0;
+  transform: translateY(-50%);
+  opacity: 0;
+  display: none;
+}
+[dir='rtl'] .contract-detail-mouse-icon {
+  display: flex;
+  gap: 20px;
+  position: absolute;
+  top: 50%;
+  left: -190px;
   transform: translateY(-50%);
   opacity: 0;
   display: none;
@@ -618,9 +636,15 @@ a.nav-link.active img {
 .modal {
   z-index: 9998 !important;
 }
+[dir='rtl'] .modal-header .btn-close {
+  margin: 0;
+}
 
 .tool-tip-z-index {
   z-index: 9999 !important;
+}
+[dir='rtl'] .modal-header button {
+  margin: 0;
 }
 
 /* sidebar-view */
@@ -768,19 +792,22 @@ h2.accordion-header .accordion-button:hover {
   font-size: 16px;
   width: 100%;
 }
+.rtl {
+  text-align: right;
+}
 
 .subMenu-List .nav a {
   color: #7e8299;
   position: relative;
 }
 
-.subMenu-List .nav a:after {
-  content: "";
+.subMenu-List .rtl > .nav a:after {
+  content: '';
   position: absolute;
   height: 6px;
   width: 6px;
   background-color: #82828b;
-  left: 0;
+  right: 0;
   top: 43%;
   border-radius: 100px;
 }
@@ -1323,6 +1350,11 @@ p.description-data {
   cursor: pointer;
   text-align: center;
 }
+.user-image.rtl,
+.user-image.rtl > div {
+  right: 0;
+  left: unset;
+}
 
 .user-image img {
   height: 100%;
@@ -1356,6 +1388,23 @@ p.description-data {
   justify-content: center;
   top: 45px;
   transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 2;
+}
+.rtl-back-arrow {
+  background-color: #ffffff;
+  box-shadow: 0px 1.3px 13px rgb(0 0 0 / 5%);
+  border-radius: 5.525px;
+  padding: 13px;
+  position: absolute;
+  left: -20px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 45px;
+  transform: translateY(-50%) rotateZ(180deg);
   cursor: pointer;
   z-index: 2;
 }
@@ -1399,30 +1448,40 @@ img.open-arrow {
   cursor: pointer;
 }
 
-.css-19qh8xo-MuiInputBase-input-MuiOutlinedInput-input {
-  color: grey !important;
-  font-size: 13px !important;
+.fc-prev-button.fc-button.fc-button-primary {
+  background: transparent;
+  border: none;
+  color: black;
+}
+.fc-next-button.fc-button.fc-button-primary {
+  background: transparent;
+  border: none;
+  color: black;
+}
+.fc-today-button.fc-button.fc-button-primary {
+  display: none;
+}
+.fc-col-header-cell-cushion {
+  color: black;
+  text-decoration: none;
+  font-weight: 600;
+}
+.fc-daygrid-day-number {
+  color: black;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 13px;
 }
 
-.css-i4bv87-MuiSvgIcon-root {
-  /* color: grey; */
-  font-size: 18px !important;
+/* For Webkit browsers (Chrome, Safari) */
+::-webkit-scrollbar {
+  width: 8px; /* Set the width of the scrollbar */
 }
 
-.css-zw3mfo-MuiModal-root-MuiDialog-root{
-
-  z-index:99 !important;
+/* For Firefox */
+/* Note: Firefox doesn't support the customization of scrollbar appearance as extensively as Webkit browsers */
+/* You can use the following properties for Firefox, but they have limited effect */
+/* You may need to enable `layout.css.scrollbar-color.enabled` and `layout.css.scrollbar-width.enabled` in Firefox about:config */
+* {
+  scrollbar-width: thin;
 }
-
-.css-advny6-MuiPopper-root   {
-  z-index: 100 !important;
-}
-
-.css-mzpr4u-MuiPaper-root-MuiAppBar-root {
-  z-index: 98 !important;
-}
-
-/* .MuiCalendarPicker-root, .css-10nakn3-MuiModal-root-MuiPopover-root-MuiMenu-root {
-  z-index: 100 !important;
-} */
-

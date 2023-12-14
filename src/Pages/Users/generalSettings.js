@@ -1,12 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Modal,
-} from "react-bootstrap";
+import { Col, Row, Form, Container, Button, Modal } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
 import "../../Css/UserList.css";
@@ -30,6 +23,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { getProfileDetails } from "../../Redux/Action/authAction";
+import { translate } from "@/helpers/common";
 
 const GeneralSettings = () => {
   const {
@@ -72,7 +66,7 @@ const GeneralSettings = () => {
   const [stateOptions, setStateOptions] = useState([]);
   const [cityOptions, setCityOptions] = useState([]);
   const [intial, setInitial] = useState(true);
-  const isAdmin = (localStorage.getItem("role") === 'admin');
+  const isAdmin = localStorage.getItem("role") === "admin";
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
 
@@ -90,7 +84,7 @@ const GeneralSettings = () => {
     if (CompanyCountry) {
       dispatch(getStateByCountryInfo(CompanyCountry));
     }
-  }, [CompanyCountry])
+  }, [CompanyCountry]);
 
   useEffect(() => {
     setCountryOptions(countryData);
@@ -105,24 +99,25 @@ const GeneralSettings = () => {
 
   useEffect(() => {
     if (stateData && stateData.length) {
-      setStateOptions(stateData)
+      setStateOptions(stateData);
     }
-  }, [stateData])
+  }, [stateData]);
 
   useEffect(() => {
     if (cityData && cityData.length) {
-      setCityOptions(cityData)
+      setCityOptions(cityData);
     }
-  }, [cityData])
+  }, [cityData]);
 
   useEffect(() => {
     let selectedCity = countryData?.find((x) => x.name === CompanyCountry);
     if (selectedCity) {
       const timezone = [...selectedCity?.timezones];
-      if(!selectedCity?.timezones?.includes(CompanyTimezone)) timezone.push(CompanyTimezone)
+      if (!selectedCity?.timezones?.includes(CompanyTimezone))
+        timezone.push(CompanyTimezone);
       setTimezoneOptions(timezone);
-    } 
-  }, [CompanyCountry,countryData]);
+    }
+  }, [CompanyCountry, countryData]);
 
   useEffect(() => {
     if (Object.keys(MyContracts).includes("id") && intial) {
@@ -248,7 +243,6 @@ const GeneralSettings = () => {
       user: userId,
     };
 
-
     if (companyDetails?.id) {
       dispatch(UpdateCompanyDetails(apiPayload));
       return;
@@ -285,7 +279,7 @@ const GeneralSettings = () => {
     setCompanyState(state);
     setCompanyTimezone(time_zone);
     setCompanyData(companyDetails);
-  }
+  };
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -297,7 +291,7 @@ const GeneralSettings = () => {
             <Row>
               <Col lg={6}>
                 <div className="add-contact my-4">
-                  <p className="tab-title">Company Details</p>
+                  <p className="tab-title">{translate("Company Details")}</p>
                 </div>
               </Col>
             </Row>
@@ -308,7 +302,7 @@ const GeneralSettings = () => {
                     <Row className="mb-3">
                       <Col lg={6} xs={12}>
                         <Form.Label column sm={4}>
-                          Company Name
+                          {translate("Company Name")}
                         </Form.Label>
                         <Col xl={9} xs={12}>
                           <Form.Control
@@ -328,14 +322,14 @@ const GeneralSettings = () => {
                     >
                       <Col lg={6} xs={12}>
                         <Form.Label column sm={4}>
-                          Country
+                          {translate("Country")}
                         </Form.Label>
                         <Col xl={9} xs={12}>
                           <Form.Select
                             aria-label="Default select example"
                             value={CompanyCountry}
                             onChange={(e) => {
-                              setCompanyCountry(e.target.value)
+                              setCompanyCountry(e.target.value);
                               setCompanyState("");
                               setStateOptions([]);
                               setCompanyCity("");
@@ -363,7 +357,7 @@ const GeneralSettings = () => {
                     >
                       <Col lg={6} xs={12}>
                         <Form.Label column sm={4}>
-                          State/Province
+                          {translate("State/Province")}
                         </Form.Label>
                         <Col xl={9} xs={12}>
                           <Form.Select
@@ -372,7 +366,9 @@ const GeneralSettings = () => {
                             onChange={(e) => setCompanyState(e.target.value)}
                             disabled={!isAdmin}
                           >
-                            <option>Select State/Province</option>
+                            <option>
+                              {translate("Select State/Province")}
+                            </option>
                             {stateOptions?.map((state, index) => (
                               <option
                                 value={state}
@@ -392,7 +388,7 @@ const GeneralSettings = () => {
                     >
                       <Col lg={6} xs={12}>
                         <Form.Label column sm={4}>
-                          City
+                          {translate("City")}
                         </Form.Label>
                         <Col xl={9} xs={12}>
                           <Form.Select
@@ -401,7 +397,7 @@ const GeneralSettings = () => {
                             onChange={(e) => setCompanyCity(e.target.value)}
                             disabled={!isAdmin}
                           >
-                            <option>Select City</option>
+                            <option>{translate("Select City")}</option>
                             {cityOptions?.map((city, index) => (
                               <option
                                 value={city}
@@ -422,7 +418,7 @@ const GeneralSettings = () => {
                     >
                       <Col lg={6} xs={12}>
                         <Form.Label column sm={4}>
-                          Address111
+                          {translate("Address111")}
                         </Form.Label>
                         <Col xl={9} xs={12}>
                           <Form.Control
@@ -442,7 +438,7 @@ const GeneralSettings = () => {
                     >
                       <Col lg={6} xs={12}>
                         <Form.Label column sm={4}>
-                          Time Zone
+                          {translate("Time Zone")}
                         </Form.Label>
                         <Col xl={9} xs={12}>
                           <Form.Select
@@ -467,7 +463,7 @@ const GeneralSettings = () => {
                         className="zone-btn-save btn"
                         onClick={() => handleUpdateCompanyDetails()}
                       >
-                        Save
+                        {translate("Save")}
                       </button>
                       {/* <button type="button" className="delete_profile_button btn" onClick={() => deleteModaSetShow(true)}>Delete</button> */}
                       {/* <Button variant="" className="btn-delete-settings">
@@ -478,7 +474,7 @@ const GeneralSettings = () => {
                         className="btn-null"
                         onClick={() => setInVal()}
                       >
-                        Cancel
+                        {translate("Cancel")}
                       </Button>
                     </div>
                   )}
@@ -494,20 +490,22 @@ const GeneralSettings = () => {
           onHide={deleteModalHandleClose}
         >
           <Modal.Header closeButton>
-            <Modal.Title>Delete User</Modal.Title>
+            <Modal.Title>{translate("Delete User")}</Modal.Title>
           </Modal.Header>
-          <Modal.Body>Are you sure you want to delete this User?</Modal.Body>
+          <Modal.Body>
+            {translate("Are you sure you want to delete this User?")}
+          </Modal.Body>
           <Modal.Footer>
             <Button
               variant=""
               className="btn-null"
               onClick={deleteModalHandleClose}
             >
-              Cancel
+              {translate("Cancel")}
             </Button>
 
             <Button variant="" className="delete" onClick={handleDeleteUser}>
-              Delete
+              {translate("Delete")}
             </Button>
           </Modal.Footer>
         </Modal>

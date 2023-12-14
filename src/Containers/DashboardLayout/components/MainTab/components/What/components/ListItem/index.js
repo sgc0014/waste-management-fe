@@ -14,6 +14,7 @@ import {
   setFilterControl
 } from '../../../../../../../../Redux/Action/filterAction'
 import { translate } from '../../../../../../../../helpers/common'
+import { useLocation } from 'react-router-dom'
 
 
 const Typography3 = styled(MuiTypography, {
@@ -25,6 +26,7 @@ const Typography3 = styled(MuiTypography, {
   color: active ? theme.palette.success.main : 'black'
 }))
 export const AltListItem = ({ value, handleAddFilterType, selected }) => {
+  const location = useLocation()
   return (
     <Box
       width={'100%'}
@@ -33,13 +35,20 @@ export const AltListItem = ({ value, handleAddFilterType, selected }) => {
       justifyContent={'space-between'}
       p={'16px 0'}
       borderBottom={'1px solid #E2E2E2'}
+      flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'}
     >
-      <Typography3>
+      <Typography3
+        sx={{
+          display: 'flex',
+          flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row',
+          gap: '9px'
+        }}
+      >
         {translate(value?.name)}
         {selected?.name === value?.name && (
           <DoneIcon
             fontSize='small'
-            style={{ color: '#41C76D', marginLeft: '9px' }}
+            style={{ color: '#41C76D', marginLeft: '' }}
           />
         )}
       </Typography3>
@@ -60,6 +69,8 @@ export const AltListItem = ({ value, handleAddFilterType, selected }) => {
 }
 export const ListItem = ({ name, value, handleToggle, label }) => {
   const dispatch = useDispatch()
+  const location = useLocation()
+
   return (
     <Box
       width={'100%'}
@@ -68,13 +79,19 @@ export const ListItem = ({ name, value, handleToggle, label }) => {
       justifyContent={'space-between'}
       p={'16px 0'}
       borderBottom={'1px solid #E2E2E2'}
+      flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'}
     >
-      <Typography3>
+      <Typography3 sx={{
+        display: 'flex',
+        flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row',
+        gap: '9px'
+
+      }}>
         {translate(label)}
         {value && (
           <DoneIcon
             fontSize='small'
-            style={{ color: '#41C76D', marginLeft: '9px' }}
+            style={{ color: '#41C76D', marginLeft: '' }}
           />
         )}
       </Typography3>

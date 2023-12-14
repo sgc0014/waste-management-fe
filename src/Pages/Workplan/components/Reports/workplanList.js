@@ -39,7 +39,7 @@ import {
 
 import DownloadIcon from "@mui/icons-material/Download";
 import VisibilityIcon from "@mui/icons-material/Visibility";
-import NoteAddIcon from '@mui/icons-material/NoteAdd';
+import NoteAddIcon from "@mui/icons-material/NoteAdd";
 
 import { isNumber } from "lodash";
 import EditIcon from "@mui/icons-material/Edit";
@@ -50,10 +50,10 @@ import CloseIcon from "@mui/icons-material/Close";
 import { Popper } from "@mui/material";
 import { borderRadius } from "@mui/system";
 
-import axios1, { API } from '../../../../axiosConfig1'
+import axios1, { API } from "../../../../axiosConfig1";
 import { translate } from "@/helpers/common";
-import { ToastContainer, toast } from 'react-toastify';
-import Share from './Share';
+import { ToastContainer, toast } from "react-toastify";
+import Share from "./Share";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -72,10 +72,10 @@ const StyledBox = styled((props) => {
   width: "40px",
   height: "40px",
   border: "1px solid #BFC0CC",
-  cursor: 'pointer',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
+  cursor: "pointer",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
 }));
 const StyledTypo1 = styled((props) => {
   const { ...other } = props;
@@ -92,65 +92,57 @@ const StyledFormControlLabel = styled((props) => {
   justifyContent: "space-between",
 }));
 
-
 function WorkpanReportList({ setWorkplanMode }) {
   const dispatch = useDispatch();
   const {
     compareWorkplan: { compareWorkplanList, totalCount },
   } = useSelector((state) => state.workplanReducer);
   const [loading, setLoading] = React.useState(false);
-  const [pendingTask, setPendingTask] = React.useState(null)
+  const [pendingTask, setPendingTask] = React.useState(null);
 
   const generateDoc = async (data) => {
-    setLoading(true)
-    console.log('summary data', data)
-    const link = document.createElement('a');
-    link.target = '_blank';
-    link.download = 'report_' + new Date().getTime();
-
+    setLoading(true);
+    console.log("summary data", data);
+    const link = document.createElement("a");
+    link.target = "_blank";
+    link.download = "report_" + new Date().getTime();
 
     await axios1
-      .get(`api/work_plan/report/summery/${data?.WORK_PLAN_ID}/download`,
-        {
-          params: {
-            occurence_from: data?.EXECUTION_DATE,
-            occurence_to: data?.EXECUTION_DATE,
-          }
-        }
-      )
-      .then((res) => {
-        setPendingTask(res.data)
-
-        setLoading(false)
-
-      }).catch((err) => {
-        console.log(err)
-        setLoading(false)
-
+      .get(`api/work_plan/report/summery/${data?.WORK_PLAN_ID}/download`, {
+        params: {
+          occurence_from: data?.EXECUTION_DATE,
+          occurence_to: data?.EXECUTION_DATE,
+        },
       })
-      ;
+      .then((res) => {
+        setPendingTask(res.data);
+
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        setLoading(false);
+      });
   };
   React.useEffect(() => {
     if (pendingTask) {
-      toast.info('Please wait preparing your file.')
+      toast.info("Please wait preparing your file.");
 
-      getLinkForPending()
+      getLinkForPending();
     }
-  }, [pendingTask])
+  }, [pendingTask]);
 
   const getLinkForPending = async () => {
-    const status = await axios1
-      .get(`/api/${pendingTask?.task_id}/status`)
-    if (status?.data?.state === 'SUCCESS') {
-      setPendingTask(null)
-      window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
-
+    const status = await axios1.get(`/api/${pendingTask?.task_id}/status`);
+    if (status?.data?.state === "SUCCESS") {
+      setPendingTask(null);
+      window.open(API.slice(0, -1) + pendingTask?.path, "_blank");
     } else {
       setTimeout(() => {
-        getLinkForPending()
+        getLinkForPending();
       }, 5000);
     }
-  }
+  };
   const [page, setPage] = React.useState(1);
   const handleChange = (event, value) => {
     setPage(value);
@@ -158,15 +150,13 @@ function WorkpanReportList({ setWorkplanMode }) {
     dispatch(compareWorkplan(value, 10));
   };
 
-
-
   const handleClickWorkplan = (data) => {
     dispatch(
       setWorkplanAllFilter({
         executedData: data,
       })
     );
-    dispatch(onGetSummaryWorkplan(1, 10, () => { }));
+    dispatch(onGetSummaryWorkplan(1, 10, () => {}));
     dispatch(
       onGetDetailedWorkplan(1, 10, () => {
         setWorkplanMode(false);
@@ -186,6 +176,18 @@ function WorkpanReportList({ setWorkplanMode }) {
     return 0;
   };
 
+  const getActive = (item) => {
+    console.log("item", item);
+    if (item?.IS_ACTIVE === "driver") {
+      return item?.DRIVER && item?.DRIVER?.first_name
+        ? `${item?.DRIVER?.first_name} ${item?.DRIVER?.last_name}`
+        : translate("No active driver/vehicle");
+    }
+    return item?.VEHICLE && item?.VEHICLE?.licence_plate
+      ? `${item?.VEHICLE?.licence_plate}`
+      : translate("No active driver/vehicle");
+  };
+
   return (
     <Box>
       <TableContainer>
@@ -198,25 +200,25 @@ function WorkpanReportList({ setWorkplanMode }) {
           <TableHead>
             <TableRow>
               <TableCell>
-                <StyledTypo> Workplan Name</StyledTypo>
+                <StyledTypo>{translate("Workplan Name")} </StyledTypo>
               </TableCell>
               <TableCell>
-                <StyledTypo> Execution date</StyledTypo>
+                <StyledTypo>{translate("Execution date")}</StyledTypo>
               </TableCell>
               <TableCell>
-                <StyledTypo> Scheduled date</StyledTypo>
+                <StyledTypo>{translate("Scheduled date")} </StyledTypo>
               </TableCell>
               <TableCell>
-                <StyledTypo> ASSIGNED TO</StyledTypo>
+                <StyledTypo> {translate("ASSIGNED TO")}</StyledTypo>
               </TableCell>
               <TableCell>
-                <StyledTypo> Performance</StyledTypo>
+                <StyledTypo>{translate("Performance")} </StyledTypo>
               </TableCell>
               <TableCell>
-                <StyledTypo> Trend</StyledTypo>
+                <StyledTypo> {translate("Trend")}</StyledTypo>
               </TableCell>
               <TableCell>
-                <StyledTypo> Notes</StyledTypo>
+                <StyledTypo> {translate("Notes")}</StyledTypo>
               </TableCell>
               <TableCell>
                 <StyledTypo> </StyledTypo>
@@ -243,17 +245,17 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <TableCell>
                     <StyledTypo1>
                       {" "}
-                      {data?.SCHEDULE_DATE ? (moment(data?.SCHEDULE_DATE).format("MMM DD YYYY, LT") ??
-                        "-") : '-'}
+                      {data?.SCHEDULE_DATE
+                        ? moment(data?.SCHEDULE_DATE).format(
+                            "MMM DD YYYY, LT"
+                          ) ?? "-"
+                        : "-"}
                     </StyledTypo1>
                   </TableCell>
                   <TableCell>
                     <StyledTypo1>
                       {" "}
-                      {(data?.DRIVER?.first_name
-                        ? `${data?.DRIVER?.first_name ?? data?.DRIVER?.last_name
-                        }`
-                        : "-") ?? "DRIVER NAME OR VEHICLE"}{" "}
+                      {getActive(data) ?? "DRIVER NAME OR VEHICLE"}
                     </StyledTypo1>
                   </TableCell>
                   <TableCell>
@@ -264,8 +266,8 @@ function WorkpanReportList({ setWorkplanMode }) {
                             getPercentage(data) < 15
                               ? "error"
                               : getPercentage(data) < 90
-                                ? "inherit"
-                                : "success"
+                              ? "inherit"
+                              : "success"
                           }
                           sx={{ height: "12px", borderRadius: "12px" }}
                           variant="determinate"
@@ -295,16 +297,19 @@ function WorkpanReportList({ setWorkplanMode }) {
                     >
                       <Typography textTransform={"capitalize"}>Show</Typography>
                     </Button> */}
-                    <Box sx={{ display: 'flex', alignItems: "center", gap: '10px' }}>
-                      <StyledBox
-                        onClick={() => handleClickWorkplan(data)}
-                      >
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "10px",
+                      }}
+                    >
+                      <StyledBox onClick={() => handleClickWorkplan(data)}>
                         <VisibilityIcon
                           sx={{ color: "#BFC0CC", fontSize: "2rem" }}
                         />
                       </StyledBox>
-                      <StyledBox
-                      >
+                      <StyledBox>
                         {/* <ShareIcon
                           sx={{ color: "#BFC0CC", fontSize: "2rem" }}
                         /> */}
@@ -330,9 +335,14 @@ function WorkpanReportList({ setWorkplanMode }) {
           </TableBody>
         </Table>
       </TableContainer>
-      <Box pt={"50px"} pb={"10px"} pr={'10px'} display={'flex'} justifyContent={'space-between'}>
+      <Box
+        pt={"50px"}
+        pb={"10px"}
+        pr={"10px"}
+        display={"flex"}
+        justifyContent={"space-between"}
+      >
         <Box>
-
           <Pagination
             onChange={handleChange}
             renderItem={(params) => <PaginationItem {...params} size="small" />}
@@ -344,15 +354,14 @@ function WorkpanReportList({ setWorkplanMode }) {
           <Button variant={'contained'} color="inherit" endIcon={<DownloadIcon />} >Download</Button>
           <Button variant={'contained'} color="success" endIcon={<ShareIcon />} >Share</Button>
         </Box> */}
-
       </Box>
     </Box>
   );
 }
 
 const AddNote = ({ data }) => {
-  const dispatch = useDispatch()
-  const [note, setNote] = useState('')
+  const dispatch = useDispatch();
+  const [note, setNote] = useState("");
 
   const [anchorEl, setAnchorEl] = React.useState(null);
 
@@ -365,21 +374,19 @@ const AddNote = ({ data }) => {
 
   useEffect(() => {
     if (data?.NOTES && !!data?.NOTES.length) {
-      setNote(data?.NOTES)
+      setNote(data?.NOTES);
     } else {
-      setNote("")
+      setNote("");
     }
-  }, [data])
-
+  }, [data]);
 
   const handleAway = (e) => {
-
-    setAnchorEl(null)
-  }
+    setAnchorEl(null);
+  };
 
   const handleSave = () => {
-    dispatch(onSaveNote({ executedData: data, note }))
-  }
+    dispatch(onSaveNote({ executedData: data, note }));
+  };
   return (
     <Box
       sx={{ color: (theme) => theme.palette.success.main }}
@@ -397,14 +404,20 @@ const AddNote = ({ data }) => {
           color: "#fff",
           display: "flex",
           alignItems: "center",
-          justifyContent: 'space-between',
+          justifyContent: "space-between",
           gap: "1rem",
           borderRadius: "10px",
         }}
       >
         <>
-          {console.log('executedData', data, data?.NOTES && !!data?.NOTES.length)}
-          <span>{data?.NOTES && !!data?.NOTES.length ? 'See Note' : 'Add Note'}</span>{" "}
+          {console.log(
+            "executedData",
+            data,
+            data?.NOTES && !!data?.NOTES.length
+          )}
+          <span>
+            {data?.NOTES && !!data?.NOTES.length ? "See Note" : "Add Note"}
+          </span>{" "}
           <EditIcon sx={{ fontSize: "18px" }} />
         </>
 
@@ -413,25 +426,28 @@ const AddNote = ({ data }) => {
       <span>See Note</span>{" "}
       <NoteAddIcon sx={{ fontSize: "18px" }} />
       </> */}
-
-
       </button>
-      <Popover onClose={handleAway} id={data?.WORK_PLAN_SCHEDULE_ID} open={open} anchorEl={anchorEl} transition>
-
+      <Popover
+        onClose={handleAway}
+        id={data?.WORK_PLAN_SCHEDULE_ID}
+        open={open}
+        anchorEl={anchorEl}
+        transition
+      >
         <Box>
-
-          <Card
-            style={{ boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)' }}
-          >
-            <Box p={'10px 15px'}>
-
+          <Card style={{ boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)" }}>
+            <Box p={"10px 15px"}>
               <TextField
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 autoFocus
                 multiline
-                placeholder={'Write your note here and then press save.'}
-                sx={{ border: 'none', "& fieldset": { border: 'none' }, fontSize: '12px' }}
+                placeholder={"Write your note here and then press save."}
+                sx={{
+                  border: "none",
+                  "& fieldset": { border: "none" },
+                  fontSize: "12px",
+                }}
                 minRows={5}
                 InputProps={{
                   disableUnderline: true, // <== added this
@@ -444,31 +460,19 @@ const AddNote = ({ data }) => {
                   margin: "5px",
                 }}
               >
-                <IconButton
-                  onClick={handleSave}
-                >
-
-                  <SaveIcon
-
-                    sx={{ marginRight: "5px", cursor: "pointer" }}
-                  />
+                <IconButton onClick={handleSave}>
+                  <SaveIcon sx={{ marginRight: "5px", cursor: "pointer" }} />
                 </IconButton>
                 <IconButton>
-                  <CloseIcon
-                    onClick={() => setAnchorEl(false)}
-                  />
+                  <CloseIcon onClick={() => setAnchorEl(false)} />
                 </IconButton>
               </Box>
             </Box>
           </Card>
-
         </Box>
-
-
       </Popover>
-
     </Box>
-  )
-}
+  );
+};
 
 export default WorkpanReportList;

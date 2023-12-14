@@ -22,13 +22,19 @@ import {
   UPDATE_CONATINER_GROUP,
   ALL_CONTAINER_GROUP_USER,
   ALL_CONTAINER,
-  GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS
+  GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
+  ALL_CONTAINER_SITE_IDS,
+  ALL_CONTAINER_LOCATION,
+  GET_ALL_CONTAINER_COUNT_SUCCESS,
+  GET_ALL_CONTAINER_LIMITED_SUCCESS
 } from '../Action/types';
 
 const initialState = {
+
   getAllContainerType: [],
   getAllContainerTypePosition: [],
   allContainers: [],
+  allContainersLimited: [],
   allContainerByCustomer: [],
   allWasteFractions: [],
   allOperationalStatus: [],
@@ -42,7 +48,10 @@ const initialState = {
   allContainerTypeUser: [],
   allContainerGroup: [],
   allContainerGroupUser: [],
-  allContainersLimited: []
+  allContainersLimited: [],
+  allContainerLocations: [],
+  allContainerSiteIds: [],
+  totalCount: 0
 };
 
 const containerReducer = (state = initialState, action) => {
@@ -110,6 +119,16 @@ const containerReducer = (state = initialState, action) => {
       return {
         ...state,
         allContainers: action.payload
+      };
+    case GET_ALL_CONTAINER_LIMITED_SUCCESS:
+      return {
+        ...state,
+        allContainersLimited: action.payload
+      };
+    case GET_ALL_CONTAINER_COUNT_SUCCESS:
+      return {
+        ...state,
+        totalCount: action.payload
       };
 
     case GET_ALL_WASTE_FRACTIONS_SUCCESS:
@@ -194,6 +213,16 @@ const containerReducer = (state = initialState, action) => {
       return {
         ...state,
         allContainerUser: action.payload
+      };
+    case ALL_CONTAINER_SITE_IDS:
+      return {
+        ...state,
+        allContainerSiteIds: action.payload
+      };
+    case ALL_CONTAINER_LOCATION:
+      return {
+        ...state,
+        allContainerLocations: action.payload
       };
 
     case ALL_CONTAINER_TYPE_USER:

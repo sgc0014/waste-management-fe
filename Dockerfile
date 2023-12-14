@@ -14,17 +14,17 @@
 
 FROM projaixdev/fe_base_image:latest
 WORKDIR /app
-COPY package*.json ./   
+COPY package*.json ./
 
 RUN npm install
 
 ENV RUN_TIME=123
-ENV REACT_APP_SERVER_URL=https://pre-qa-api-mgmt.projaix.com/
-ENV REACT_APP_BASE_API_URL=https://pre-qa-api-mgmt.projaix.com/api/
-ENV REACT_APP_FILE_URL=https://pre-qa-api-mgmt.projaix.com
+ENV REACT_APP_SERVER_URL=https://api-mgmt.projaix.com/
+ENV REACT_APP_BASE_API_URL=https://api-mgmt.projaix.com/api/
+ENV REACT_APP_FILE_URL=https://api-mgmt.projaix.com
 ENV NEW_BACKEND_URL=https://bi.projaix.com/
-ENV REACT_APP_DWH=https://dwh-pre-qa.projaix.com/
-ENV REACT_APP_WS_URL=wss://dwh-pre-qa.projaix.com/ws/flespi
+ENV REACT_APP_DWH=https://dwh.projaix.com/
+ENV REACT_APP_WS_URL=wss://dwh.projaix.com/ws/flespi
 
 COPY . .
 

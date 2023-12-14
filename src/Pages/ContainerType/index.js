@@ -1,19 +1,19 @@
-import React, { useEffect, useState } from 'react';
-import { Button, Col, Container, Dropdown, Nav, Row } from 'react-bootstrap';
-import { CustomizedButton, Header } from '../../Components/index.js';
-import LayoutContainer from '../../Containers/LayoutContainer/index.js';
-import { CheckIsItAccessible } from '../../Helper.js';
-import { EditContainerTypeDialog } from './EditContainerTypeDialog.js';
-import { ViewContainerTypeDialog } from './ViewContainerTypeDialog.js';
-import addIconColor from '../../assets/images/add-iconColor.svg';
+import React, { useEffect, useState } from "react";
+import { Button, Col, Container, Dropdown, Nav, Row } from "react-bootstrap";
+import { CustomizedButton, Header } from "../../Components/index.js";
+import LayoutContainer from "../../Containers/LayoutContainer/index.js";
+import { CheckIsItAccessible } from "../../Helper.js";
+import { EditContainerTypeDialog } from "./EditContainerTypeDialog.js";
+import { ViewContainerTypeDialog } from "./ViewContainerTypeDialog.js";
+import addIconColor from "../../assets/images/add-iconColor.svg";
 import {
   DeleteSelectedContainerType,
   DeleteSingleContainerType,
   getAllContainer,
-  getContainerTypeLimited
-} from '../../API/Container/ContainerType.js';
-import { useDispatch, useSelector } from 'react-redux';
-import CustomPagination from '../../CustomPagination.js';
+  getContainerTypeLimited,
+} from "../../API/Container/ContainerType.js";
+import { useDispatch, useSelector } from "react-redux";
+import CustomPagination from "../../CustomPagination.js";
 import {
   Add_CONTAINER_TYPE,
   DELETE_SINGLE_CONTAINER_TYPE_SUCCESS,
@@ -23,37 +23,37 @@ import {
   ALL_CONTAINER_TYPE,
   ALL_CONTAINER_USER,
   GET_ALL_OPERATIONAL_STATUS_SUCCESS,
-  GET_ALL_WASTE_FRACTIONS_SUCCESS
-} from '../../Redux/Action/types.js';
-import { ToastContainer, toast } from 'react-toastify';
+  GET_ALL_WASTE_FRACTIONS_SUCCESS,
+} from "../../Redux/Action/types.js";
+import { ToastContainer, toast } from "react-toastify";
 import {
   allCustomersList,
-  getAllCustomerNamesList
-} from '../../Redux/Action/userAction.js';
-import { getAllCitiesWithLimitedData } from '../../Redux/Action/cityAction.js';
-import { getAllZonesWithLimitedData } from '../../Redux/Action/zoneAction.js';
-import { getAllLocationWithLimitedData } from '../../Redux/Action/locationAction.js';
-import { AddContainerTypeDialog } from './AddContainerTypeDialog.js';
-import DeleteAllContainerModal from './DeleteAllContainerModal.js';
+  getAllCustomerNamesList,
+} from "../../Redux/Action/userAction.js";
+import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
+import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
+import { getAllLocationWithLimitedData } from "../../Redux/Action/locationAction.js";
+import { AddContainerTypeDialog } from "./AddContainerTypeDialog.js";
+import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import {
   getAllContainerUser,
   getAllOerationalStatus,
   getAllWasteFractions,
   getAllWorkPlan,
-  getContainerLimited
-} from '../../API/Container/Container.js';
+  getContainerLimited,
+} from "../../API/Container/Container.js";
 import {
   AddContainerType,
-  getAllContainerPostion
-} from '../../API/Container/ContainerType';
+  getAllContainerPostion,
+} from "../../API/Container/ContainerType";
 import {
   getAllVehicleLimited,
-  getAllVehicles
-} from '../../Redux/Action/fleetAction.js';
-import { AddContainerDialog } from '../Container/AddContainerDialog.js';
-import { FilterContainerTypeDialog } from './FilterContainerTypeDialog.js';
-import useDebounce from '../../Components/useDebounce/useDebounce.js';
-import { translate } from '../../helpers/common.js';
+  getAllVehicles,
+} from "../../Redux/Action/fleetAction.js";
+import { AddContainerDialog } from "../Container/AddContainerDialog.js";
+import { FilterContainerTypeDialog } from "./FilterContainerTypeDialog.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
 
 const Test = () => {
   const dispatch = useDispatch();
@@ -75,7 +75,7 @@ const Test = () => {
     allWorkPlan,
     allWasteFractions,
     allContainersLimited,
-    getAllContainerType
+    getAllContainerType,
   } = useSelector((state) => state.containerReducer);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
@@ -94,7 +94,7 @@ const Test = () => {
   const [position, setPosition] = useState([]);
   const [shape, setShape] = useState([]);
   const [manufacture, setManufacture] = useState([]);
-  const [searchString, setSearchString] = useState('');
+  const [searchString, setSearchString] = useState("");
   const debouncedSearch = useDebounce(searchString, 600);
 
   const handleMultipleDeleteModalClose = () =>
@@ -149,12 +149,12 @@ const Test = () => {
     const customerIds = selectedCustomer.map(
       (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
     );
-    const positionId = position.length > 0 ? position[0]?.id : '';
-    const shapeId = shape.length > 0 ? shape[0]?.id : '';
-    const manufactureId = manufacture.length > 0 ? manufacture[0]?.id : '';
+    const positionId = position.length > 0 ? position[0]?.id : "";
+    const shapeId = shape.length > 0 ? shape[0]?.id : "";
+    const manufactureId = manufacture.length > 0 ? manufacture[0]?.id : "";
     getAllContainerTypeList(
       1,
-      customerIds.join(','),
+      customerIds.join(","),
       positionId,
       shapeId,
       manufactureId,
@@ -166,7 +166,7 @@ const Test = () => {
 
   useEffect(() => {
     // getAllContainerTypeList();
-    !Object.keys(AllCustomer)?.includes('results') &&
+    !Object.keys(AllCustomer)?.includes("results") &&
       dispatch(allCustomersList());
   }, []);
 
@@ -192,12 +192,12 @@ const Test = () => {
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_TYPE_SUCCESS,
-          payload: response?.data?.results
+          payload: response?.data?.results,
         });
         setTotalLengthContainer(response?.data?.total);
       })
       .catch((error) => {
-        toast.error('Something went wrong. Please try again!!');
+        toast.error("Something went wrong. Please try again!!");
       });
   };
 
@@ -206,10 +206,10 @@ const Test = () => {
       const response = await getAllContainerPostion();
       dispatch({
         type: GET_ALL_CONTAINER_POSITION,
-        payload: response?.data?.results
+        payload: response?.data?.results,
       });
     } catch (error) {
-      toast.error(error?.detail || 'Something went wrong. Please try again!!');
+      toast.error(error?.detail || "Something went wrong. Please try again!!");
     }
   };
   const singlDeleteContainerType = () => {
@@ -220,16 +220,16 @@ const Test = () => {
       .then((response) => {
         dispatch({
           type: DELETE_SINGLE_CONTAINER_TYPE_SUCCESS,
-          payload: response?.data?.results
+          payload: response?.data?.results,
         });
-        toast.success('Container delete successfully!!');
+        toast.success("Container delete successfully!!");
       })
       .catch((error) => {
         dispatch({
           type: Add_CONTAINER_TYPE,
-          payload: deletedData
+          payload: deletedData,
         });
-        toast.error('Something went wrong. Please try again!!');
+        toast.error("Something went wrong. Please try again!!");
       });
     setDeleteSelectedId(null);
     setShowMultipleDeleteModal(false);
@@ -249,7 +249,7 @@ const Test = () => {
       singlDeleteContainerType();
       return;
     }
-    const Ids = SelectedLocation.join(',');
+    const Ids = SelectedLocation.join(",");
     dispatch({ type: REMOVE_CONTAINER_TYPE, payload: SelectedLocation });
     setShowMultipleDeleteModal(false);
     setbuttonVisible(false);
@@ -258,19 +258,19 @@ const Test = () => {
       .then((response) => {
         dispatch({
           type: DELETE_SINGLE_CONTAINER_TYPE_SUCCESS,
-          payload: response?.data?.results
+          payload: response?.data?.results,
         });
 
-        toast.success('Container delete successfully!!');
+        toast.success("Container delete successfully!!");
       })
       .catch((error) => {
         dispatch({
           type: Add_CONTAINER_TYPE,
           payload: getAllContainerType?.filter((item) =>
             SelectedLocation?.includes(item?.id)
-          )
+          ),
         });
-        toast.error('Something went wrong. Please try again!!');
+        toast.error("Something went wrong. Please try again!!");
       });
   };
 
@@ -280,16 +280,16 @@ const Test = () => {
     setEditContainerTypeDialogShow(true);
   };
   const handleApply = () => {
-    const positionId = position.length > 0 ? position[0]?.id : '';
-    const shapeId = shape.length > 0 ? shape[0]?.id : '';
-    const manufactureId = manufacture.length > 0 ? manufacture[0]?.id : '';
+    const positionId = position.length > 0 ? position[0]?.id : "";
+    const shapeId = shape.length > 0 ? shape[0]?.id : "";
+    const manufactureId = manufacture.length > 0 ? manufacture[0]?.id : "";
     const customerIds = selectedCustomer.map(
       (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
     );
     getAllContainer(
       1,
       10,
-      customerIds.join(','),
+      customerIds.join(","),
       positionId,
       shapeId,
       manufactureId,
@@ -299,37 +299,37 @@ const Test = () => {
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_TYPE_SUCCESS,
-          payload: response?.data?.results
+          payload: response?.data?.results,
         });
         setFilterContainerTypeDialogShow(false);
       })
       .catch((error) => {
-        toast.error('Something went wrong. Please try again!!');
+        toast.error("Something went wrong. Please try again!!");
       });
   };
   const onHandleAddContainerModalShow = () => {
     setAddContainerDialogShow(true);
-    !Object.keys(allContainerType)?.includes('results') &&
+    !Object.keys(allContainerType)?.includes("results") &&
       getContainerTypeLimited()
         .then((response) => {
           dispatch({
             type: ALL_CONTAINER_TYPE,
-            payload: response?.data
+            payload: response?.data,
           });
         })
         .catch((error) => {
-          toast.error('Something went wrong. Please try again!!');
+          toast.error("Something went wrong. Please try again!!");
         });
     allContainerUser.length === 0 &&
       getAllContainerUser()
         .then((response) => {
           dispatch({
             type: ALL_CONTAINER_USER,
-            payload: response?.data?.results
+            payload: response?.data?.results,
           });
         })
         .catch((error) => {
-          toast.error('Something went wrong. Please try again!!');
+          toast.error("Something went wrong. Please try again!!");
         });
     Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
     Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
@@ -339,22 +339,22 @@ const Test = () => {
         .then((response) => {
           dispatch({
             type: GET_ALL_WASTE_FRACTIONS_SUCCESS,
-            payload: response?.data?.results
+            payload: response?.data?.results,
           });
         })
         .catch((error) => {
-          toast.error('Something went wrong. Please try again!!');
+          toast.error("Something went wrong. Please try again!!");
         });
     allOperationalStatus?.length === 0 &&
       getAllOerationalStatus()
         .then((response) => {
           dispatch({
             type: GET_ALL_OPERATIONAL_STATUS_SUCCESS,
-            payload: response?.data?.results
+            payload: response?.data?.results,
           });
         })
         .catch((error) => {
-          toast.error('Something went wrong. Please try again!!');
+          toast.error("Something went wrong. Please try again!!");
         });
     Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
   };
@@ -385,7 +385,7 @@ const Test = () => {
                         <path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.396 1.414-1.414-4.396-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z"></path>
                       </svg>
                       <input
-                        placeholder={translate('Search')}
+                        placeholder={translate("Search")}
                         type="search"
                         className="form-control"
                         value={searchString}
@@ -415,8 +415,8 @@ const Test = () => {
                             d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z"
                             clipRule="evenodd"
                           ></path>
-                        </svg>{' '}
-                        {translate('Filter')}
+                        </svg>{" "}
+                        {translate("Filter")}
                       </button>
                       {filterContainerTypeDialogShow && (
                         <FilterContainerTypeDialog
@@ -439,21 +439,21 @@ const Test = () => {
                   {buttonVisible ? (
                     <div className="delete-items">
                       <div>
-                        <span>{CheckboxListCount}</span> {'Selected'}
+                        <span>{CheckboxListCount}</span> {"Selected"}
                       </div>
-                      {CheckIsItAccessible('delete', 'containertype') && (
+                      {CheckIsItAccessible("delete", "containertype") && (
                         <Button
                           className="btn-delete"
                           variant=""
                           onClick={() => setShowMultipleDeleteModal(true)}
                         >
-                          {translate('Delete_Selected')}
+                          {translate("Delete_Selected")}
                         </Button>
                       )}
                     </div>
                   ) : (
                     <div className="table-top-right">
-                      {CheckIsItAccessible('add', 'container') && (
+                      {CheckIsItAccessible("add", "container") && (
                         <CustomizedButton
                           variant=""
                           className="btn btn-opacity"
@@ -461,10 +461,10 @@ const Test = () => {
                             onHandleAddContainerModalShow();
                           }}
                           icon={addIconColor}
-                          name={translate('Add_Container')}
+                          name={translate("Add_Container")}
                         />
                       )}
-                      {CheckIsItAccessible('add', 'containertype') && (
+                      {CheckIsItAccessible("add", "containertype") && (
                         <CustomizedButton
                           variant=""
                           className="btn btn-opacity"
@@ -473,7 +473,7 @@ const Test = () => {
                             setALLContainerPosition();
                           }}
                           icon={addIconColor}
-                          name={translate('Add_Container_Type')}
+                          name={translate("Add Container Type")}
                         />
                       )}
                     </div>
@@ -484,7 +484,7 @@ const Test = () => {
                     <table className="table">
                       <thead>
                         <tr>
-                          <th>
+                          <th style={getLanguageBasedAlignmentTable()}>
                             <div className="table-check-box">
                               <input
                                 aria-label="option 1"
@@ -494,18 +494,18 @@ const Test = () => {
                               />
                             </div>
                           </th>
-                          <th>{translate('Container_Type_Name')}</th>
-                          <th>{translate('POSITION')}</th>
-                          <th>{translate('VOLUME')}</th>
-                          <th>{translate('description')}</th>
-                          <th>{translate('Created_by')}</th>
-                          <th>{translate('Actions')}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Container Type Name")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("POSITION")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("VOLUME")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Description")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Created_by")}</th>
+                          <th style={getLanguageBasedAlignmentTable()}>{translate("Actions")}</th>
                         </tr>
                       </thead>
                       <tbody>
                         {getAllContainerType?.map((item, index) => (
                           <tr key={index}>
-                            <td>
+                            <td style={getLanguageBasedAlignmentTable()}>
                               <div className="table-check-box">
                                 <input
                                   aria-label="option 1"
@@ -518,24 +518,24 @@ const Test = () => {
                                 />
                               </div>
                             </td>
-                            <td>{item?.name}</td>
-                            <td>{item?.position?.title}</td>
-                            <td>{item?.container_volume} L</td>
-                            <td>
-                              {item?.description ? item?.description : '-'}
+                            <td style={getLanguageBasedAlignmentTable()}>{item?.name}</td>
+                            <td style={getLanguageBasedAlignmentTable()}>{item?.position?.title}</td>
+                            <td style={getLanguageBasedAlignmentTable()}>{item?.container_volume} L</td>
+                            <td style={getLanguageBasedAlignmentTable()}>
+                              {item?.description ? item?.description : "-"}
                             </td>
-                            <td>{item?.created_by?.username}</td>
+                            <td style={getLanguageBasedAlignmentTable()}>{item?.created_by?.username}</td>
 
-                            <td>
+                            <td style={getLanguageBasedAlignmentTable()}>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
-                                  {' '}
-                                  {translate('Action')}{' '}
+                                  {" "}
+                                  {translate("Action")}{" "}
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu>
                                   {CheckIsItAccessible(
-                                    'view',
-                                    'containertype'
+                                    "view",
+                                    "containertype"
                                   ) ? (
                                     <Dropdown.Item
                                       href="#"
@@ -544,14 +544,14 @@ const Test = () => {
                                         setSingleContainerType(item);
                                       }}
                                     >
-                                      {translate('View')}
+                                      {translate("View")}
                                     </Dropdown.Item>
                                   ) : (
-                                    ''
+                                    ""
                                   )}
                                   {CheckIsItAccessible(
-                                    'change',
-                                    'containertype'
+                                    "change",
+                                    "containertype"
                                   ) ? (
                                     <Dropdown.Item
                                       href="#"
@@ -559,14 +559,14 @@ const Test = () => {
                                         openEditContainerTypeModal(item)
                                       }
                                     >
-                                      {translate('Edit')}{' '}
+                                      {translate("Edit")}{" "}
                                     </Dropdown.Item>
                                   ) : (
-                                    ''
+                                    ""
                                   )}
                                   {CheckIsItAccessible(
-                                    'delete',
-                                    'containertype'
+                                    "delete",
+                                    "containertype"
                                   ) ? (
                                     <Dropdown.Item
                                       href="#"
@@ -575,11 +575,11 @@ const Test = () => {
                                         // getAllContainerTypeList();
                                       }}
                                     >
-                                      {' '}
-                                      {translate('Delete')}
+                                      {" "}
+                                      {translate("Delete")}
                                     </Dropdown.Item>
                                   ) : (
-                                    ''
+                                    ""
                                   )}
                                 </Dropdown.Menu>
                               </Dropdown>
@@ -596,7 +596,7 @@ const Test = () => {
                       </tbody>
                     </table>
                   </div>
-                  <Row style={{ display: 'flex-end' }}>
+                  <Row style={{ display: "flex-end" }}>
                     <Col lg={12}>
                       <CustomPagination
                         className="pagination-bar"
@@ -651,8 +651,8 @@ const Test = () => {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    {translate('Created_by')}{' '}
-                    <button>{translate('Projaix')}</button>
+                    {translate("Created_by")}{" "}
+                    <button>{translate("Projaix")}</button>
                   </p>
                 </div>
                 {/* <div className="footer-right">

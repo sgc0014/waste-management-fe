@@ -14,14 +14,10 @@ import { translate } from '@/helpers/common'
 
 
 
-function VehicleRoute({ newVechiles, setPickDate,
-  pickDate,
-  setVechilesList,
+function VehicleRoute({
   vechilesList,
   singleVehicleMode,
   handleVehicleClick,
-  containersList,
-  setContainersList,
   pins, setShowPins,
   route, setShowRoute,
   setZoom
@@ -108,7 +104,7 @@ function VehicleRoute({ newVechiles, setPickDate,
 
 
         <Grid container>
-          <Grid container item xs={6}>
+          <Grid container item xs={12}>
             <Box display={'inline-flex'} alignItems={'start'} gap={'5px'}>
               {/* <FormGroup style={{ transform: 'translateY(-8px) translateX(13px)' }}>
                 <FormControlLabel control={<Checkbox size='small' color={'success'} checked={selectAll} onChange={() => setSelectAll(prev => !prev)} />} />
@@ -117,19 +113,19 @@ function VehicleRoute({ newVechiles, setPickDate,
             </Box>
           </Grid>
 
-          <Grid item xs={3}>
+          {/* <Grid item xs={3}>
             <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time Planned')}</Typography>
 
           </Grid>
           <Grid item xs={3}>
             <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time worked')}</Typography>
 
-          </Grid>
+          </Grid> */}
           <Box pt={'10px'} maxHeight={'450px'} overflow={'auto'}>
             <Grid container spacing={1}>
               {vechilesList && vechilesList?.map(data => (
                 <>
-                  <Grid item xs={6}>
+                  <Grid item xs={12}>
                     <Box display={'flex'} flexDirection={'column'}>
                       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                         <FormGroup style={{ transform: 'translateX(13px)' }}>
@@ -141,12 +137,12 @@ function VehicleRoute({ newVechiles, setPickDate,
                       </Box>
                     </Box>
                   </Grid>
-                  <Grid item xs={3}>
+                  {/* <Grid item xs={3}>
                     <Typography fontSize={'small'} >08:56</Typography>
                   </Grid>
                   <Grid item xs={3}>
                     <Typography fontSize={'small'} >09:56</Typography>
-                  </Grid>
+                  </Grid> */}
                 </>
               ))}
 

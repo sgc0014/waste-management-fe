@@ -2,7 +2,7 @@ import { Col, Form, Row } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { useSelector } from "react-redux";
-import { translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
 
 export const FilterContainerDialog = ({
   onHide,
@@ -13,34 +13,55 @@ export const FilterContainerDialog = ({
   createdBy,
   setCreatedBy,
   handleApply,
+  selectedLocation,
+  setSelectedLocation,
+  selectedSiteId,
+  setSelectedSiteId,
+  selectedRegion,
+  setSelectedRegion,
+  selectedCity,
+  setSelectedCity,
+  selectedZone,
+  setSelectedZone,
 }) => {
   const { AllCustomer } = useSelector((state) => state.userReducer);
-  const { allContainerType, allContainerUser } = useSelector(
-    (state) => state.containerReducer
-  );
+  const {
+    allContainerType,
+    allContainerUser,
+    allContainerLocations,
+    allContainerSiteIds,
+  } = useSelector((state) => state.containerReducer);
+
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
 
   return (
     <div className="filter-model filter-model-detail">
-      <div className="filter-header">
+      <div className="filter-header" style={getLanguageBasedAlignmentTable()}>
         <h3>{translate("Filter_Options")}</h3>
       </div>
-      <div className="filter-body">
+      <div
+        className="filter-body"
+        style={{ maxHeight: "345px", overflow: "scroll" }}
+      >
         <Row>
-          <Col lg={12} className="">
-            <Form.Label>{translate("Container_Type")}</Form.Label>
+          <Col lg={12} style={getLanguageBasedAlignmentTable()} className="">
+            <Form.Label>{translate("Container Type")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               defaultValue={selectedContainerType}
               onChange={(e) => setSelectedContainerType(e.target.value)}
             >
-              <option value="">{translate("Select_Container_Type")}</option>
+              <option value="">{translate("Select Container Type")}</option>
               {allContainerType?.results?.map((data) => (
                 <option value={data?.id}>{data?.name}</option>
               ))}
             </Form.Select>
           </Col>
           {CheckIsItAccessible("assignCustomer", "customer") && (
-            <Col lg={12}>
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
               <Form.Label>{translate("Customer(s)")}</Form.Label>
               <CustomMultiSelect
                 options={AllCustomer?.results}
@@ -48,10 +69,62 @@ export const FilterContainerDialog = ({
                 selectedValues={selectedCustomer}
                 onSelect={(data) => setSelectedCustomer(data)}
                 onRemove={(data) => setSelectedCustomer(data)}
+                onIt={true}
               />
             </Col>
           )}
-          <Col lg={12} className="">
+          {
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
+              <Form.Label>{translate("City")}</Form.Label>
+              <CustomMultiSelect
+                options={Cities}
+                displayValue="name"
+                selectedValues={selectedCity}
+                onSelect={(data) => setSelectedCity(data)}
+                onRemove={(data) => setSelectedCity(data)}
+                onIt={true}
+              />
+            </Col>
+          }
+          {
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
+              <Form.Label>{translate("Zone")}</Form.Label>
+              <CustomMultiSelect
+                options={Zones}
+                displayValue="name"
+                selectedValues={selectedZone}
+                onSelect={(data) => setSelectedZone(data)}
+                onRemove={(data) => setSelectedZone(data)}
+                onIt={true}
+              />
+            </Col>
+          }
+          {
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
+              <Form.Label>{translate("Region")}</Form.Label>
+              <CustomMultiSelect
+                options={Region}
+                displayValue="name"
+                selectedValues={selectedRegion}
+                onSelect={(data) => setSelectedRegion(data)}
+                onRemove={(data) => setSelectedRegion(data)}
+                onIt={true}
+              />
+            </Col>
+          }
+          {
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
+              <Form.Label>{translate("Site")}</Form.Label>
+              <CustomMultiSelect
+                options={Sites}
+                displayValue="name"
+                selectedValues={selectedSiteId}
+                onSelect={(data) => setSelectedSiteId(data)}
+                onRemove={(data) => setSelectedSiteId(data)}
+              />
+            </Col>
+          }
+          <Col lg={12} style={getLanguageBasedAlignmentTable()} className="">
             <Form.Label>{translate("Created_By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
@@ -67,8 +140,7 @@ export const FilterContainerDialog = ({
         </Row>
       </div>
       <div className="filter-footer modal-footer">
-        <div className="model-footer-left"></div>
-        <div className="model-footer-right">
+        <div className="model-footer-left" style={localStorage.getItem('language') === 'he' ? { gap: '10px' } : { width: '100%', justifyContent: 'end', gap: '10px' }}>
           <button type="button" className="btn-null btn" onClick={onHide}>
             {" "}
             {translate("Cancel")}{" "}

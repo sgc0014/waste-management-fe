@@ -13,7 +13,7 @@ const PowerComponent = ({
   stateDashboardType
 }) => {
   const {
-    filterControl: { average, totalVechile, vechilePerformance },
+    filterControl: { average, totalVechile, vechilePerformance, driverPerformance },
     pickupOptions,
     selectPickup,
     pickupReasonChart
@@ -29,6 +29,24 @@ const PowerComponent = ({
       name: 'totalVechile',
       value: totalVechile,
       label: 'Total Vehicle'
+    },
+    {
+      name: 'vechilePerformance',
+      value: vechilePerformance,
+      label: 'Vehicle Performance'
+    }
+  ]
+  const measureOptions1 = [
+    {
+      name: 'average',
+      value: average,
+      label: 'Average'
+    },
+
+    {
+      name: 'driverPerformance',
+      value: driverPerformance,
+      label: 'Driver Performance'
     },
     {
       name: 'vechilePerformance',
@@ -72,7 +90,7 @@ const PowerComponent = ({
     <Box>
 
       <Box display={'flex'} flexDirection={'column'}>
-        {stateDashboardType !== 'truck' && <CollapseList
+        {/* {stateDashboardType !== 'truck' && stateDashboardType !== 'input3' && <CollapseList
           displaySelectedValue
           selectedData={stateSelectedPickup}
           handleAddData={(data) => {
@@ -94,10 +112,16 @@ const PowerComponent = ({
           parentSelected={pickupReasonChart}
           showSelected={false}
           disableMainTab={false}
-        />}
-        {enableTab === null && measureOptions.map(option => (
-          <ListItem {...option} />
-        ))}
+        />} */}
+        {
+          stateDashboardType === 'container' ?
+            measureOptions1.map(option => (
+              <ListItem {...option} />
+            ))
+            :
+            measureOptions.map(option => (
+              <ListItem {...option} />
+            ))}
       </Box>
       <ResetButton handleReset={handleReset} />
 

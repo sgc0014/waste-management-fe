@@ -9,14 +9,17 @@ export const DeleteCityModal = ({ visibility, onHide, ActionId }) => {
     dispatch(deleteCity(ActionId));
   };
   return (
-    <Modal className="delete-location" show={visibility} onHide={onHide}>
+    <Modal className="delete-location" show={visibility} onHide={onHide}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
+    >
       <Modal.Header closeButton>
-        <Modal.Title>{"Delete_City"}</Modal.Title>
+        <Modal.Title>{translate("Delete_City")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         {translate("Are_you_sure_you_want_to_delete_this_City?")}
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Button variant="" className="btn-null" onClick={onHide}>
           {translate("Cancel")}
         </Button>

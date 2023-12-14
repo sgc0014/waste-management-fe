@@ -16,6 +16,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 import { useDispatch, useSelector } from 'react-redux';
 import { setWorkplanAllFilter } from '../Redux/Action/workplanAction';
+import { translate } from '@/helpers/common';
 
 
 
@@ -52,7 +53,8 @@ function SimpleDialog(props) {
           flexDirection={'column'}
           gap={'10px'}
         >
-          <Typography>Workplan Name</Typography>
+          
+          <Typography>{translate("Workplan Name")}</Typography>
           <Box display={'flex'} gap={'10px'}>
             <StyledTextField
               placeholder="Workplan"

@@ -123,11 +123,11 @@ export default function ContainerChartOverview(props) {
 
   const getValue = selectedCatgoryValue ? selectedCatgoryValue.category.map(el => ({ ...el, color: '#49ccff' })) : []
 
-  console.log('categoryMode', categoryMode, 'selectedCategory', selectedCategory, 'groupMode', groupMode, 'selectedGroup', selectedGroup, 'dateMode', dateMode, (dateMode && dateFrom !== dateTo) ? dateRange : groupMode ? getGroupRange() : categoryMode ? getCategory : getValue)
+  console.log('categoryMode', categoryMode, 'selectedCategory', selectedCategory, 'groupMode', groupMode, 'selectedGroup', selectedGroup, 'dateMode', dateMode, groupMode ? getGroupRange() : categoryMode ? getCategory : getValue)
   return (
     <DoughnutChart
       {...props}
-      data={(dateMode && dateFrom !== dateTo) ? dateRange : groupMode ? getGroupRange() : categoryMode ? getCategory : getValue}
+      data={groupMode ? getGroupRange() : categoryMode ? getCategory : getValue}
       selectedCategory={selectedCategory}
       selectedGroup={selectedGroup}
       containerGroupMode={groupMode}

@@ -57,11 +57,10 @@ export const EditCityModal = ({
       city_coordinates: selectedOption,
     };
 
-    if(tempCustomers.length>0)
-    {
+    if (tempCustomers.length > 0) {
       cityData["customer"] = tempCustomers;
     }
-    
+
     validateStatus && dispatch(updateCityDetails(ActionId, cityData));
   };
   const handleCityName = (event) => {
@@ -97,11 +96,13 @@ export const EditCityModal = ({
           className="new-wastemgmt-model"
           show={visibility}
           onHide={onHide}
+          dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
         >
           <Modal.Header closeButton>
             <Modal.Title>{translate("Edit_City")}</Modal.Title>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>

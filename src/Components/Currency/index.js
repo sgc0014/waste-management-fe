@@ -34,7 +34,7 @@ export const CurrencyInput = (props) => {
       onChange={(e) => props?.setCurrency(e.target.name, e.target.value)}
       disabled={props?.disabled}
     >
-      <option>{translate("Select_Currency")}</option>
+      <option>{translate("Select Currency")}</option>
       {currencies?.map((data, index) => {
         return <option key={index}>{data}</option>;
       })}

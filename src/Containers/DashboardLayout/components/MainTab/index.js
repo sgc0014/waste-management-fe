@@ -1,52 +1,42 @@
-import { Button, Tab, Tabs, Typography, styled } from "@mui/material";
-import { Box } from "@mui/system";
-import React, { useState } from "react";
-import Filter from "./components/Filter";
+import { FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
+import { Button, Tab, Tabs, Typography, styled } from '@mui/material';
+import { Box } from '@mui/system';
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useLocation } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
 import {
-  Favorite,
-  FavoriteBorder,
-  FavoriteOutlined,
-} from "@mui/icons-material";
-import { useLocation, useSearchParams } from "react-router-dom";
-import {
-  favoriteDashboard,
-  filterReport,
-  filterStart,
   onSelectFavorite,
   resetFilterAndFilter,
-  setAllFilter,
-  setFilterTabValue,
-} from "../../../../Redux/Action/filterAction";
-import { useDispatch, useSelector } from "react-redux";
-import { ToastContainer, toast } from "react-toastify";
-import FavoriteModal from "../FavoriteModal";
-import moment from "moment";
-import { translate } from "../../../../helpers/common";
-import { Form } from "react-bootstrap";
+  setFilterTabValue
+} from '../../../../Redux/Action/filterAction';
+import { translate } from '../../../../helpers/common';
+import FavoriteModal from '../FavoriteModal';
+import Filter from './components/Filter';
 
 const Typography1 = styled(Typography, {
-  shouldForwardProp: (prop) => prop !== "isFavorite",
+  shouldForwardProp: (prop) => prop !== 'isFavorite'
 })(({ theme, isFavorite }) => ({
-  fontSize: "16px",
+  fontSize: '16px',
   fontWeight: 400,
-  lineHeight: "24px",
-  textTransform: "capitalize",
-  color: isFavorite ? "white" : "black",
-  "&:hover": {
-    color: isFavorite ? "white" : "black",
-  },
+  lineHeight: '24px',
+  textTransform: 'capitalize',
+  color: isFavorite ? 'white' : 'black',
+  '&:hover': {
+    color: isFavorite ? 'white' : 'black'
+  }
 }));
 const FavoriteButton = styled(Button, {
-  shouldForwardProp: (prop) => prop !== "favoriteSelected",
+  shouldForwardProp: (prop) => prop !== 'favoriteSelected'
 })(({ theme, favoriteSelected }) => ({
-  border: "1px solid #EBEBEB",
-  borderRadius: "40px",
-  background: favoriteSelected ? theme.palette.success.main : "#FBFAFA",
-  "&:hover": {
-    borderRadius: "40px",
+  border: '1px solid #EBEBEB',
+  borderRadius: '40px',
+  background: favoriteSelected ? theme.palette.success.main : '#FBFAFA',
+  '&:hover': {
+    borderRadius: '40px',
 
-    background: favoriteSelected ? theme.palette.success.main : "#FBFAFA",
-  },
+    background: favoriteSelected ? theme.palette.success.main : '#FBFAFA'
+  }
 }));
 function MainTab({
   toggleExpand,
@@ -86,6 +76,10 @@ function MainTab({
   setStateVehicleGroup,
   stateContainerGroup,
   setStateContainerGroup,
+  stateSelectedSite,
+  setSelectedSite,
+  stateSelectedRegion,
+  setSelectedRegion
 }) {
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
@@ -96,13 +90,13 @@ function MainTab({
   );
 
   const handleChange = (event, newValue) => {
-    setActiveTab("where");
+    setActiveTab('where');
     dispatch(setFilterTabValue(newValue));
     if (newValue !== 0) {
       const selectedFavorite = favoriteList[newValue - 1] ?? null;
       if (selectedFavorite) {
-        if (!favorite || favorite?._id !== selectedFavorite?._id) {
-          dispatch(onSelectFavorite(selectedFavorite?._id, router));
+        if (!favorite || favorite?._id !== selectedFavorite?.id) {
+          dispatch(onSelectFavorite(selectedFavorite?.id, router));
         }
       }
     } else {
@@ -114,15 +108,20 @@ function MainTab({
     toggleExpand();
   };
 
-  const favoriteSelected = favorite && favorite.type === "filter";
+  const favoriteSelected = favorite && favorite.type === 'filter';
   return (
-    <Box display={"flex"} flexDirection={"column"} gridgap={"26px"}>
-      <Box display={"flex"} justifyContent={"center"} gridgap={"32px"}>
+    <Box display={'flex'} flexDirection={'column'} gridgap={'26px'}>
+      <Box
+        display={'flex'}
+        justifyContent={'center'}
+        gridgap={'32px'}
+        maxWidth={'72%'}
+      >
         <Tabs value={filterTabValue} onChange={handleChange}>
-          <Tab label={translate("Dashboard")} color="black" />
+          <Tab label={translate('Dashboard')} color="black" />
           {favoriteList &&
             favoriteList?.map((favoriteItem) => (
-              <Tab label={favoriteItem?.name ?? "Dashboard"} color="black" />
+              <Tab label={favoriteItem?.name ?? 'Dashboard'} color="black" />
             ))}
         </Tabs>
       </Box>
@@ -135,11 +134,11 @@ function MainTab({
 
       <div role="tabpanel">
         <Box
-          display={"flex"}
-          justifyContent={"center"}
-          alignItems={"center"}
-          mt={"33px"}
-          gap={"25px"}
+          display={'flex'}
+          justifyContent={'center'}
+          alignItems={'center'}
+          mt={'33px'}
+          gap={'25px'}
         >
           <Filter
             activeTab={activeTab}
@@ -181,30 +180,37 @@ function MainTab({
             setStateVehicleGroup={setStateVehicleGroup}
             stateContainerGroup={stateContainerGroup}
             setStateContainerGroup={setStateContainerGroup}
+            stateSelectedRegion={stateSelectedRegion}
+            setSelectedRegion={setSelectedRegion}
+            stateSelectedSite={stateSelectedSite}
+            setSelectedSite={setSelectedSite}
           />
-          {(router.pathname.includes("alerts") || router.pathname.includes('notifications')) ? "": 
-          <FavoriteButton
-            sx={{}}
-            favoriteSelected={favoriteSelected}
-            onClick={handleFavorite}
-            variant={"outlined"}
-            color={"inherit"}
-            startIcon={
-              favoriteSelected ? (
-                <FavoriteOutlined fontSize="small" />
-              ) : (
-                <FavoriteBorder fontSize="small" sx={{ fill: "#000" }} />
-              )
-            }
-          >
-            
-              <Typography1 isFavorite={favoriteSelected}>
-                {favoriteSelected
-                  ? translate("Edit Favorite")
-                  : translate("Add to Favorites")}
-              </Typography1>
-          </FavoriteButton>
-            } 
+          {(router.pathname.includes("alerts") || router.pathname.includes('notifications')) ?
+           ""
+           :
+           <FavoriteButton
+           sx={{}}
+           favoriteSelected={favoriteSelected}
+           onClick={handleFavorite}
+           variant={"outlined"}
+           color={"inherit"}
+           startIcon={
+             favoriteSelected ? (
+               <FavoriteOutlined fontSize="small" />
+             ) : (
+               <FavoriteBorder fontSize="small" sx={{ fill: "#000" }} />
+             )
+           }
+         >
+           
+             <Typography1 isFavorite={favoriteSelected}>
+               {favoriteSelected
+                 ? translate('Edit Favorite')
+                 : translate('Add to Favorites')}
+             </Typography1>
+           </FavoriteButton> 
+          }
+          
           {/* <Form.Select
             onChange={(e) => {
               localStorage.setItem("language", e?.target?.value);

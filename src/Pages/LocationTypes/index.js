@@ -37,7 +37,7 @@ import DeleteLocationTypeModel from './DeleteLocationModel';
 import FilterLocationTypeModel from './FilterLocationTypeModel';
 import { getAllCustomerNamesList } from '../../Redux/Action/userAction';
 import { isEmpty } from 'lodash';
-import { translate } from '../../helpers/common';
+import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
 
 let PageSize = 10;
 function LocationTypes() {
@@ -410,7 +410,7 @@ function LocationTypes() {
                   <Table responsive>
                     <thead>
                       <tr>
-                        <th>
+                        <th style={getLanguageBasedAlignmentTable()}>
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
@@ -419,12 +419,12 @@ function LocationTypes() {
                             }
                           />
                         </th>
-                        <th>{translate('Location_Type_Name')}</th>
-                        <th>{translate('Attribute(opt.)')}</th>
-                        <th>{translate('DESCRIPTION')}</th>
-                        <th>{translate('CREATED_BY')}</th>
-                        <th>{translate('CREATED_AT')}</th>
-                        <th>{translate('Actions')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Location_Type_Name')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Attribute(opt.)')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('DESCRIPTION')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_BY')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_AT')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Actions')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -433,7 +433,7 @@ function LocationTypes() {
                           return (
                             <>
                               <tr key={data.id}>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   {data.disable_action === false && (
                                     <Form.Check
                                       className="table-check-box"
@@ -459,22 +459,22 @@ function LocationTypes() {
                                     />
                                   )}
                                 </td>
-                                <td>{data.name}</td>
-                                <td>{data.attribute}</td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data.name}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data.attribute}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="description-data">
                                     {data.description}
                                   </p>
                                 </td>
-                                <td>{data?.created_by?.username}</td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.username}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="date-data">
                                     {moment(data.updated_at).format(
                                       'DD-MM-YYYY hh:mm:ss'
                                     )}
                                   </p>
                                 </td>
-                                <td>
+                                <td style={getLanguageBasedAlignmentTable()}>
                                   <Dropdown className="action-dropdown">
                                     <Dropdown.Toggle
                                       variant=""
@@ -487,46 +487,46 @@ function LocationTypes() {
                                         'view',
                                         'locationtype'
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            setVisibilityViewLocationTypeModal(
-                                              true
-                                            );
-                                            setLocationTypeDetailsForView(data);
-                                          }}
-                                        >
-                                          {translate('View')}
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              setVisibilityViewLocationTypeModal(
+                                                true
+                                              );
+                                              setLocationTypeDetailsForView(data);
+                                            }}
+                                          >
+                                            {translate('View')}
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         'change',
                                         'locationtype'
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            setLocationTypeDetailsForEdit(data);
-                                            setVisibilityEditLocationTypeModal(
-                                              true
-                                            );
-                                          }}
-                                        >
-                                          {translate('Edit')}
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              setLocationTypeDetailsForEdit(data);
+                                              setVisibilityEditLocationTypeModal(
+                                                true
+                                              );
+                                            }}
+                                          >
+                                            {translate('Edit')}
+                                          </Dropdown.Item>
+                                        )}
                                       {(roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           'delete',
                                           'location'
                                         )) ||
-                                      (AuthData?.role === 'customer' &&
-                                        AuthData?.user_id ===
+                                        (AuthData?.role === 'customer' &&
+                                          AuthData?.user_id ===
                                           data?.created_by?.id &&
-                                        CheckIsItAccessible(
-                                          'delete',
-                                          'location'
-                                        )) ? (
+                                          CheckIsItAccessible(
+                                            'delete',
+                                            'location'
+                                          )) ? (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {

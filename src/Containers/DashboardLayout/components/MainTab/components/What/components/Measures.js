@@ -1,23 +1,27 @@
-import { Box } from '@mui/system'
-import React from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { Box } from "@mui/system";
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
-import ResetButton from '../../ResetButton'
-import { AltListItem, ListItem } from './ListItem'
+import ResetButton from "../../ResetButton";
+import { AltListItem, ListItem } from "./ListItem";
 import {
   setFilter,
   setFilterControl,
-  setAllFilter
-} from '../../../../../../../Redux/Action/filterAction';
+  setAllFilter,
+} from "../../../../../../../Redux/Action/filterAction";
+import { useLocation } from "react-router-dom";
+import CollapseList from "./CollapseList";
 
 const MeasuresComponent = ({
-
   value,
   handleToggle,
   stateGroupBy,
   setStateGroupBy,
-  stateDashboardType
+  stateDashboardType,
 }) => {
+
+  const filterState = useSelector((state) => state.filterReducer);
+
   const {
     filterControl: {
       totalLifts,
@@ -25,67 +29,162 @@ const MeasuresComponent = ({
       binPosition,
       binSize,
       binColor,
-      binCapacity
+      binCapacity,
     },
     filterBy,
     group_by,
-    containerFilterBy
-  } = useSelector(state => state.filterReducer)
+    containerFilterBy,
+    input3FilterBy,
+    vehicleOptions,
+    driverOptions,
+    selectedVechile,
+    selectedDriverClass,
+    truckWeightFilterBy
+  } = useSelector((state) => state.filterReducer);
 
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
   // setFilterControl
   const measureOptions = [
     {
-      name: 'totalLifts',
+      name: "totalLifts",
       value: totalLifts,
-      label: 'Total Lifts'
+      label: "Total Lifts",
     },
     {
-      name: 'totalBins',
+      name: "totalBins",
       value: totalBins,
-      label: 'Total Bins'
+      label: stateDashboardType === 'truck' ? "Total Bins" : "Total Containers",
     },
+  ];
 
-  ]
-
-  const handleAddFilterType = value => {
-    setStateGroupBy(value)
-  }
+  const handleAddFilterType = (value) => {
+    setStateGroupBy(value);
+  };
   const handleReset = () => {
     setStateGroupBy(
-      { name: 'Vehicle', value: 'plate' }
-
-    )
+      { name: 'City', value: 'city' },
+    );
     dispatch(
       setFilterControl({
         totalLifts: true,
-        totalBins: true
+        totalBins: true,
       })
-    )
-  }
-  const filterByList = stateDashboardType === 'truck' ? filterBy : containerFilterBy
+    );
+  };
+  const location = useLocation();
+  const filterByList =
+    stateDashboardType === "truck"
+      ? filterBy
+      : stateDashboardType === "input3"
+        ? input3FilterBy
+        : stateDashboardType === "weightDisposal"
+          ? truckWeightFilterBy
+          : containerFilterBy;
+
+  const handleAddVechile = (option, showOnlyName, single = false) => {
+    if (!single) {
+      dispatch(
+        setFilter({
+          name: showOnlyName,
+          value: [...filterState[showOnlyName], option],
+        })
+      );
+    } else {
+      dispatch(
+        setFilter({
+          name: showOnlyName,
+          value: [option],
+        })
+      );
+    }
+  };
+  const handleRemoveVechile = (option, showOnlyName) => {
+    dispatch(
+      setFilter({
+        name: showOnlyName,
+        value: filterState[showOnlyName].filter((el) => el !== option),
+      })
+    );
+  };
+
+  const [enableTab, setEnableTab] = useState(null);
+
+  const handleSetTab = (value) => {
+    console.log("enableTab", value);
+
+    setEnableTab(value);
+  };
   return (
-    <Box maxHeight={'320px'} overflow={'auto'} pr={'12px'}>
+    <Box maxHeight={"320px"} overflow={"auto"} pr={"12px"}>
       <Box>
-        {filterByList?.map(filter => (
+        {stateDashboardType === 'container' &&
+          <>
+            <CollapseList
+              displaySelectedValue
+              selectedData={selectedDriverClass ? driverOptions.filter(el => selectedDriverClass?.includes(el?.id)).map(el => el?.name) : []}
+              handleAddData={(data, wholeData) =>
+                handleAddVechile(wholeData?.id, 'selectedDriverClass')
+              }
+              handleRemoveData={(data, wholeData) =>
+                handleRemoveVechile(wholeData?.id, 'selectedDriverClass')
+              }
+              enableTab={enableTab}
+              handleReset={handleReset}
+              title={'Driver'}
+              handleSetTab={handleSetTab}
+              data={driverOptions}
+              activeTab={'Driver'}
+              handleAddParentData={() => { setEnableTab('Driver') }}
+              handleRemoveParentData={() => { }}
+              parentSelected={!!selectedDriverClass.length}
+              showSelected={true}
+              customValue={true}
+            />
+            <CollapseList
+              displaySelectedValue
+              selectedData={selectedVechile}
+              handleAddData={(data) =>
+                handleAddVechile(data, 'selectedVechile')
+              }
+              handleRemoveData={(data) =>
+                handleRemoveVechile(data, 'selectedVechile')
+              }
+              enableTab={enableTab}
+              handleReset={handleReset}
+              title={'Vehicle'}
+              handleSetTab={handleSetTab}
+              data={vehicleOptions}
+              activeTab={'Vehicle'}
+              handleAddParentData={() => { setEnableTab('Vehicle') }}
+              handleRemoveParentData={() => { }}
+              parentSelected={!!selectedVechile.length}
+              showSelected={true}
+              customValue={true}
+            />
+          </>
+        }
+        {!enableTab && filterByList?.map((filter) => (
           <AltListItem
             selected={stateGroupBy}
             value={filter}
             handleAddFilterType={handleAddFilterType}
           />
-        ))}
+        )
+        )}
       </Box>
 
-      {stateDashboardType === 'truck' &&
-        <Box display={'flex'} flexDirection={'column'}>
+      {!enableTab && (stateDashboardType === 'truck' || stateDashboardType === 'input3') &&
+        <Box display={'flex'}
+
+          flexDirection={'column'}>
           {measureOptions.map(option => (
             <ListItem {...option} />
           ))}
-        </Box>}
+        </Box>
+      }
       <ResetButton handleReset={handleReset} />
-
     </Box>
-  )
-}
+  );
+};
 
-export default MeasuresComponent
+export default MeasuresComponent;

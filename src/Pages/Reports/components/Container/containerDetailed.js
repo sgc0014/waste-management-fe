@@ -9,9 +9,9 @@ import { filterReport } from '../../../../Redux/Action/filterAction';
 
 function DetailedReport({
   tabValue,
-  setTabValue, }) {
+  setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('EVENT_START');
+  const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -44,26 +44,8 @@ function DetailedReport({
 
   const [headCells, setHeadCells] = React.useState([
     {
-      id: 'LICENCE_PLATE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('LICENCE_PLATE'),
-      visible: true,
-      sortKey: 'LICENCE_PLATE'
-    },
-    {
-      id: 'DRIVER_NAME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DRIVER_NAME'),
-      visible: true,
-      sortKey: 'DRIVER_NAME'
-    },
-    {
       id: 'CITY',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('CITY'),
@@ -73,7 +55,7 @@ function DetailedReport({
     },
     {
       id: 'ZONE',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('ZONE'),
@@ -81,20 +63,42 @@ function DetailedReport({
       sortKey: 'ZONE'
     },
     {
-      id: 'CONTAINER_ADDRESS',
+      id: 'REGION',
       numeric: false,
-      disablePadding: true,
+      disablePadding: false,
       sortable: true,
-      label: translate('CONTAINER_ADDRESS'),
+      label: translate('REGION'),
       visible: true,
-      sortKey: 'CONTAINER_ADDRESS'
+      sortKey: 'REGION'
 
 
     },
     {
+      id: 'SITE',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('SITE'),
+      visible: true,
+      sortKey: 'SITE'
+
+
+    },
+    {
+      id: 'CODE_ID',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('CODE_ID'),
+      visible: true,
+      sortKey: 'CODE_ID'
+    },
+
+
+    {
       id: 'CONTAINER_NAME',
       numeric: false,
-      disablePadding: true,
+      disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_NAME'),
       visible: true,
@@ -104,19 +108,122 @@ function DetailedReport({
     },
 
     {
-      id: 'CONTAINER_ID',
-      numeric: true,
+      id: 'IMEI',
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_ID'),
       visible: true,
-      sortKey: 'CONTAINER_ID'
+      sortKey: 'IMEI'
+
+
+    },
+    {
+      id: 'SENSOR_ID',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('SENSOR_ID'),
+      visible: true,
+      sortKey: 'SENSOR_ID'
+
+
+    },
+
+    {
+      id: 'CONTAINER_ADDRESS',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('ADDRESS'),
+      visible: true,
+      sortKey: 'CONTAINER_ADDRESS'
+    },
+
+
+    // {
+    //   id: 'CONTAINER_TYPE',
+    //   numeric: false,
+    //   disablePadding: false,
+    //   sortable: true,
+    //   label: translate('CONTAINER_TYPE'),
+    //   visible: true,
+    //   sortKey: 'CONTAINER_TYPE'
+
+
+    // },
+    {
+      id: 'SITE_ID',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('SITE_ID'),
+      visible: true,
+      sortKey: 'SITE_ID'
+    },
+
+    {
+      id: 'FIRST_TRANSMISSION_CREATED_AT',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('First daily Update'),
+      visible: true,
+      sortKey: 'FIRST_TRANSMISSION_CREATED_AT'
+
+
+    },
+
+    {
+      id: 'FIRST_TRANSMISSION_ACTUAL_VOLUME',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('ACTUAL_VOLUME (%)'),
+      visible: true,
+      sortKey: 'FIRST_TRANSMISSION_ACTUAL_VOLUME'
+
+
+    },
+
+    {
+      id: 'FIRST_TRANSMISSION_ACTUAL_WEIGHT',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('ACTUAL_WEIGHT (KG)'),
+      visible: true,
+      sortKey: 'FIRST_TRANSMISSION_ACTUAL_WEIGHT'
+
+
+    },
+
+    {
+      id: 'FIRST_TRANSMISSION_ACTUAL_HEIGHT',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('Actual Height'),
+      visible: true,
+      sortKey: 'FIRST_TRANSMISSION_ACTUAL_HEIGHT'
+
+
+    },
+
+    {
+      id: 'TEMPERATURE',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('TEMPERATURE'),
+      visible: true,
+      sortKey: 'TEMPERATURE'
 
 
     },
     {
       id: 'CONTAINER_TYPE',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_TYPE'),
@@ -125,97 +232,34 @@ function DetailedReport({
 
 
     },
-    {
-      id: 'WORK_PLAN_NAME',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('WORK_PLAN_NAME'),
-      visible: true,
-      sortKey: 'WORK_PLAN_NAME'
+
+    // {
+    //   id: 'MAX_WASTE_WEIGHT',
+    //   numeric: false,
+    //   disablePadding: false,
+    //   sortable: false,
+    //   label: translate('Max Weight(KG)'),
+    //   visible: true,
+    //   sortKey: 'MAX_WASTE_WEIGHT'
 
 
-    },
-    {
-      id: 'STATUS',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('STATUS'),
-      visible: true,
-      sortKey: 'STATUS'
+    // },
+    // {
+    //   id: 'FULL_ALARM',
+    //   numeric: false,
+    //   disablePadding: false,
+    //   sortable: false,
+    //   label: translate('FULL_ALARM'),
+    //   visible: true,
+    //   sortKey: 'FULL_ALARM'
 
 
-    },
-    {
-      id: 'CREATED_AT',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('CREATED_AT'),
-      visible: true,
-      sortKey: 'CREATED_AT'
+    // },
 
 
-    },
-    {
-      id: 'PICKUP_REASON',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('PICKUP_REASON'),
-      visible: true,
-      sortKey: 'PICKUP_REASON'
-
-
-    },
-    {
-      id: 'ACTUAL_VOLUME',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('ACTUAL_VOLUME'),
-      visible: true,
-      sortKey: 'ACTUAL_VOLUME'
-
-
-    },
-    {
-      id: 'VOLUME_AFTER_PICKUP',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('VOLUME_AFTER_PICKUP'),
-      visible: true,
-      sortKey: 'VOLUME_AFTER_PICKUP'
-
-
-    },
-    {
-      id: 'ACTUAL_WEIGHT',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('ACTUAL_WEIGHT'),
-      visible: true,
-      sortKey: 'ACTUAL_WEIGHT'
-
-
-    },
-    {
-      id: 'GOOGLE_MAP_LINK',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('GOOGLE_MAP_LINK'),
-      visible: true,
-      sortKey: 'GOOGLE_MAP_LINK'
-
-
-    },
     // {
     //   id: 'actions',
-    //   numeric: true,
+    //   numeric: false,
     //   sortable: false,
     //   disablePadding: false,
     //   label: 'Actions',
@@ -229,85 +273,6 @@ function DetailedReport({
 
 
 
-  const filterParamsData = () => {
-    const finalZone = !!selectedZone.length
-      ? selectedZone.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f}','${s}`)
-      : !!destinations.length
-        ? destinations.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-    const finalVechile = !!selectedVechile.length
-      ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-      : !!vechiles.length
-        ? vechiles.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-    const finalMeasure = !!selectedMeasures.length
-      ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-
-
-    const finalShowColor = !!selectBinColorOptions.length
-      ? selectBinColorOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowSize = !!selectBinSizeOptions.length
-      ? selectBinSizeOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowCapacity = !!selectedCapacityOptions.length
-      ? selectedCapacityOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowPosition = !!selectBinPositionOptions.length
-      ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const params = {
-      bin_type: 'Waste_Bin_Lift',
-      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-      city_list: finalCity ? "'" + finalCity + "'" : undefined,
-      plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-      occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
-      occurence_to: selectedDate?.dateTo ?? '2022-01-01',
-      blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
-      green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
-      orange_count: selectBinColorOptions?.includes('color_orange')
-        ? 1
-        : undefined,
-      unknown_count: selectBinColorOptions?.includes('color_unknown')
-        ? 1
-        : undefined,
-      position_open: selectBinPositionOptions?.includes('position_open')
-        ? 1
-        : undefined,
-      position_close: selectBinPositionOptions?.includes('position_close')
-        ? 1
-        : undefined,
-      size_240_360: selectBinSizeOptions?.includes('size_240_360')
-        ? 1
-        : undefined,
-      size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
-        ? 1
-        : undefined,
-      capacity_0: selectedCapacityOptions?.includes('capacity_0') ? 1 : undefined,
-      capacity_50: selectedCapacityOptions?.includes('capacity_50')
-        ? 1
-        : undefined,
-      capacity_100: selectedCapacityOptions?.includes('capacity_100')
-        ? 1
-        : undefined,
-      measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
-      show_only_color: finalShowColor ? "'" + finalShowColor + "'" : undefined,
-      show_only_position: finalShowPosition ? "'" + finalShowPosition + "'" : undefined,
-
-      show_only_capacity: finalShowCapacity ? "'" + finalShowCapacity + "'" : undefined,
-
-      show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
-
-      group_by: group_by ? group_by?.value : undefined
-    };
-
-    return {};
-
-  };
 
   const handleRequestSort = async (event, property) => {
     const isAsc = orderBy === property && order === 'asc';

@@ -8,16 +8,18 @@ export default function DeleteAllZoneModal(props) {
       className="delete-location"
       show={props?.ShowMultipleDeleteModal}
       onHide={props?.handleMultipleDeleteModalClose}
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
     >
       <Modal.Header closeButton>
         {" "}
         <Modal.Title>{'Delete Zone'}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         {" "}
         {("Are you sure you want to delete this zones?")}
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
         <Button
           variant=""
           className="btn-null"

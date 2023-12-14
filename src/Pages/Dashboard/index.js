@@ -20,7 +20,7 @@ import "../../Css/Dashboard.css";
 import { getPowerAPIToken } from "../../Redux/Action/userAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import LayoutContainer from "../../Containers/LayoutContainer";
-import { translate } from './../../helpers/common';
+import { translate } from "./../../helpers/common";
 
 // const ReportId = "1b0c79ae-35f2-474a-81bb-150bd23b4971";
 
@@ -95,7 +95,7 @@ function Dashboard() {
                 onHide={handleClose}
               >
                 <Modal.Header closeButton>
-                  <Modal.Title>Add New Vehicle</Modal.Title>
+                  <Modal.Title>{translate("Add New Vehicle")}</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                   <Form>
@@ -692,7 +692,7 @@ function Dashboard() {
                         <div className="items-status-box">
                           <div className="items-status-left">
                             <div className="status-view inactive">05</div>
-                            <h6>inactive</h6>
+                            <h6>{translate("inactive")}</h6>
                           </div>
                           <div className="items-status-right">
                             <img src={rightArrow} alt="" />
@@ -703,7 +703,7 @@ function Dashboard() {
                             <div className="status-view under-maintenance">
                               05
                             </div>
-                            <h6>Active</h6>
+                            <h6>{translate("Active")}</h6>
                           </div>
                           <div className="items-status-right">
                             <img src={rightArrow} alt="" />

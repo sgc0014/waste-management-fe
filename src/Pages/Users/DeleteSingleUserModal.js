@@ -1,6 +1,7 @@
 import { Button, Modal } from "react-bootstrap";
 import { useDispatch } from "react-redux";
 import { deleteSingleUser } from "../../Redux/Action/userAction";
+import { translate } from "@/helpers/common";
 
 export const DeleteSingleUserModal = ({ userId, visibility, onHide }) => {
   const dispatch = useDispatch();
@@ -8,18 +9,22 @@ export const DeleteSingleUserModal = ({ userId, visibility, onHide }) => {
     dispatch(deleteSingleUser(userId));
   };
   return (
-    <Modal className="delete-location" show={visibility} onHide={onHide}>
+    <Modal
+      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+
+      className="delete-location" show={visibility} onHide={onHide}>
       <Modal.Header closeButton>
-        <Modal.Title>Delete User</Modal.Title>
+        <Modal.Title>{translate("Delete User")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>Are you sure you want to delete this User?</Modal.Body>
+      <Modal.Body>{translate("Are you sure you want to delete this User?")}</Modal.Body>
       <Modal.Footer>
         <Button variant="" className="btn-null" onClick={onHide}>
-          Cancel
+          {translate("Cancel")}
         </Button>
 
         <Button variant="" className="delete" onClick={handleDeleteUser}>
-          Delete
+          {translate("Delete")}
+          {translate}
         </Button>
       </Modal.Footer>
     </Modal>

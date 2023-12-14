@@ -1,16 +1,14 @@
 import Box from "@mui/material/Box";
+import { Avatar } from "@mui/material";
 import Card from "@mui/material/Card";
-import { styled } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
+import { styled } from "@mui/material/styles";
+import { isArray, isEmpty } from "lodash";
 import * as React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import axios from "../../../../axiosConfig";
+import useWebSocket from "react-use-websocket";
 import axios3 from "../../../../axiosConfig3";
-import axiosConfig from "axios";
-import useWebSocket, { ReadyState } from "react-use-websocket";
-import { isEmpty } from "lodash";
-
-import _ from "lodash";
+import ImageIcon from "@mui/icons-material/Image";
 
 import {
   Circle,
@@ -28,36 +26,32 @@ import axios1 from "../../../../axiosConfig1";
 import "../custom.css";
 
 // import Test from '../../../../assets/images/Marker.png';
-import {
-  Autocomplete,
-  Button,
-  CircularProgress,
-  TextField,
-} from "@mui/material";
+import { translate } from "@/helpers/common";
+import { CircularProgress } from "@mui/material";
 import { orderBy } from "lodash";
 import moment from "moment";
 import momentTz from "moment-timezone";
+import { toast } from "react-toastify";
 import {
-  fetchContainerSuccess,
-  fetchVssPlateDataFail,
-  fetchVssPlateDataStart,
-  fetchVssPlateDataSuccess,
   filterDestinationStart,
+  filterStart,
+  onFetchContainerStart,
   onFetchWorkplanStart,
   setAllFilter,
 } from "../../../../Redux/Action/mapAction";
-import Header from "./Header";
-import { filterStart } from "../../../../Redux/Action/mapAction";
 import {
-  executeWorkplanSave,
   executeWorkplanSuccess,
   saveWorkplanSuccess,
+  setWorkplanAllFilter,
 } from "../../../../Redux/Action/workplanAction";
-import { toast } from "react-toastify";
-import deleteDriver from "../../../../assets/images/deleteDriver.svg";
 import alarmSvg from "../../../../assets/images/alarm.svg";
+import deleteDriver from "../../../../assets/images/deleteDriver.svg";
 import thermostat from "../../../../assets/images/thermostat.svg";
-import { translate } from "@/helpers/common";
+import Header from "./Header";
+import FilterMap from "./FilterMap";
+import ContainerMap from "./ContainerMap";
+import WorkplanMap from "./WorkplanMap";
+import TruckWeightMap from "./TruckWeightMap";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -116,41 +110,140 @@ const Content = styled((props) => {
 }));
 
 const controller = new AbortController();
-
 const CustomMarker = (props) => {
-  const { lat, lng, num, isLast } = props;
-  //const colors =[ '#FFC530','#41C76D','#EF0C1A']
+  const { selectLiftStatusOptions } = useSelector(
+    (state) => state?.filterReducer
+  );
+  const [showInfoWindow, setShowInfoWindow] = React.useState(false);
+  const [finalData, setFinalData] = React.useState(null);
+
+  const {
+    lat,
+    lng,
+    id,
+    selectedMarker,
+    setSelectedMarker,
+    clusterer,
+    mark,
+    num,
+    isLast,
+    visible = true,
+  } = props;
+
+  const [loading, setLoading] = React.useState(false);
+
+  const handleMouseOver = (e) => {
+    setShowInfoWindow(id);
+  };
+  const handleMouseExit = (e) => {
+    setShowInfoWindow(null);
+  };
+
+  React.useEffect(() => {
+    if (!finalData && (showInfoWindow || selectedMarker === id)) {
+      setLoading(true);
+      fetchMarkerData(id);
+    }
+  }, [showInfoWindow, selectedMarker]);
+
+  const formatPopupData = (data) => {
+    if (data) {
+      return {
+        lat: data?.lat,
+        lng: data?.lng,
+        plate_id: data?.PLATE_ID,
+        datetime: data?.EVENT_START,
+        position: data?.POSITION_OPEN
+          ? "Open"
+          : data?.POSITION_CLOSE
+          ? "Close"
+          : "",
+        size: data?.SIZE_240_360
+          ? "240/360"
+          : data?.SIZE_770_1100
+          ? "770/1100"
+          : "",
+        color: data?.COLOR_BLUE
+          ? "BLUE"
+          : data?.COLOR_GREEN
+          ? "GREEN"
+          : data?.COLOR_ORANGE
+          ? "ORANGE"
+          : data?.COLOR_UNKNOWN
+          ? "UNKNOWN"
+          : "",
+        capacity: data?.CAPACITY_0
+          ? "0%"
+          : data?.CAPACITY_50
+          ? "50%"
+          : data?.CAPACITY_100
+          ? "100%"
+          : "",
+        binCount: data?.BIN_UNIQUE,
+
+        img_url: data?.PREVIEW_PIC_URL,
+      };
+    }
+    return null;
+  };
+
+  const fetchMarkerData = async (id, hover) => {
+    try {
+      const liftStatus = !!selectLiftStatusOptions.length
+        ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
+        : "BEGIN";
+      const { data } = await axios1.get(`/api/preview_bin/${id}`, {
+        params: { preview_bin_lift_status: liftStatus },
+      });
+      setLoading(false);
+      if (!isEmpty(data)) {
+        setFinalData(formatPopupData(data[0]));
+      }
+    } catch (error) {
+      setLoading(false);
+
+      console.log(error);
+    }
+  };
+  const color =
+    mark?.FULL_ALARM === 1
+      ? "#EF0C1A"
+      : mark?.ACTUAL_VOLUME <= mark?.EMPTY_ALARM_THRESHOLD
+      ? "#41C76D"
+      : "#FFC530";
   const svg = `
-  <svg width="50" height="50" viewBox="0 0 60 81" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M30.0336 80.2488C29.0354 80.2488 28.124 79.8148 27.473 79.0336C21.0496 71.0043 0 43.7918 0 29.9902C0 13.4544 13.4544 0 29.9902 0C46.5261 0 59.9804 13.4544 59.9804 29.9902C59.9804 43.8352 38.9743 71.0477 32.5075 79.0336C31.9433 79.8148 31.0318 80.2488 30.0336 80.2488ZM30.0336 6.72718C17.2303 6.72718 6.81398 17.1435 6.81398 29.9468C6.81398 42.7502 17.2303 53.1664 30.0336 53.1664C42.837 53.1664 53.2533 42.7502 53.2533 29.9468C53.2533 17.1435 42.837 6.72718 30.0336 6.72718Z" fill="url(#paint0_linear_1097_10904)"/>
-<path d="M30.0331 49.7811C19.096 49.7811 10.2422 40.8839 10.2422 29.9902C10.2422 19.0965 19.1394 10.1992 30.0331 10.1992C40.9702 10.1992 49.8241 19.0965 49.8241 29.9902C49.8241 40.8839 40.9268 49.7811 30.0331 49.7811Z" fill="url(#paint1_linear_1097_10904)"/>
-<path d="M30.0319 0.477051C13.7565 0.477051 0.5625 13.671 0.5625 29.9465C0.5625 43.531 21.1347 70.2662 27.9052 78.686C28.9903 80.0314 31.0735 80.0314 32.1586 78.686C38.9291 70.2662 59.5013 43.5744 59.5013 29.9465C59.5013 13.671 46.3073 0.477051 30.0319 0.477051ZM30.0319 53.7303C16.9247 53.7303 6.29146 43.097 6.29146 29.9899C6.29146 16.8827 16.9247 6.24941 30.0319 6.24941C43.1391 6.24941 53.7724 16.8827 53.7724 29.9899C53.7724 43.097 43.1391 53.7303 30.0319 53.7303Z" fill="#41C76D"/>
-<path d="M30.0318 49.2165C40.6744 49.2165 49.302 40.589 49.302 29.9464C49.302 19.3038 40.6744 10.6763 30.0318 10.6763C19.3892 10.6763 10.7617 19.3038 10.7617 29.9464C10.7617 40.589 19.3892 49.2165 30.0318 49.2165Z" fill="white"/>
-
-<text x="17" y="32" fill="#181C32" font-size="19" font-weight="600" alignment-baseline="middle">${num}</text>
-
-<defs>
-<linearGradient id="paint0_linear_1097_10904" x1="14.139" y1="-7.81286" x2="51.6603" y2="79.4963" gradientUnits="userSpaceOnUse">
-<stop stop-color="white"/>
-<stop offset="1" stop-color="#517536"/>
-</linearGradient>
-<linearGradient id="paint1_linear_1097_10904" x1="13.8377" y1="-7.68381" x2="51.359" y2="79.6254" gradientUnits="userSpaceOnUse">
-<stop stop-color="white"/>
-<stop offset="1" stop-color="#517536"/>
-</linearGradient>
-</defs>
-</svg>
-
-  `;
+      <svg width="50" height="50" viewBox="0 0 60 81" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M30.0336 80.2488C29.0354 80.2488 28.124 79.8148 27.473 79.0336C21.0496 71.0043 0 43.7918 0 29.9902C0 13.4544 13.4544 0 29.9902 0C46.5261 0 59.9804 13.4544 59.9804 29.9902C59.9804 43.8352 38.9743 71.0477 32.5075 79.0336C31.9433 79.8148 31.0318 80.2488 30.0336 80.2488ZM30.0336 6.72718C17.2303 6.72718 6.81398 17.1435 6.81398 29.9468C6.81398 42.7502 17.2303 53.1664 30.0336 53.1664C42.837 53.1664 53.2533 42.7502 53.2533 29.9468C53.2533 17.1435 42.837 6.72718 30.0336 6.72718Z" fill="url(#paint0_linear_1097_10904)"/>
+    <path d="M30.0331 49.7811C19.096 49.7811 10.2422 40.8839 10.2422 29.9902C10.2422 19.0965 19.1394 10.1992 30.0331 10.1992C40.9702 10.1992 49.8241 19.0965 49.8241 29.9902C49.8241 40.8839 40.9268 49.7811 30.0331 49.7811Z" fill="url(#paint1_linear_1097_10904)"/>
+    <path d="M30.0319 0.477051C13.7565 0.477051 0.5625 13.671 0.5625 29.9465C0.5625 43.531 21.1347 70.2662 27.9052 78.686C28.9903 80.0314 31.0735 80.0314 32.1586 78.686C38.9291 70.2662 59.5013 43.5744 59.5013 29.9465C59.5013 13.671 46.3073 0.477051 30.0319 0.477051ZM30.0319 53.7303C16.9247 53.7303 6.29146 43.097 6.29146 29.9899C6.29146 16.8827 16.9247 6.24941 30.0319 6.24941C43.1391 6.24941 53.7724 16.8827 53.7724 29.9899C53.7724 43.097 43.1391 53.7303 30.0319 53.7303Z" fill="#41C76D"/>
+    <path d="M30.0318 49.2165C40.6744 49.2165 49.302 40.589 49.302 29.9464C49.302 19.3038 40.6744 10.6763 30.0318 10.6763C19.3892 10.6763 10.7617 19.3038 10.7617 29.9464C10.7617 40.589 19.3892 49.2165 30.0318 49.2165Z" fill="white"/>
+    
+    <text x="17" y="32" fill="#181C32" font-size="19" font-weight="600" alignment-baseline="middle">${num}</text>
+    
+    <defs>
+    <linearGradient id="paint0_linear_1097_10904" x1="14.139" y1="-7.81286" x2="51.6603" y2="79.4963" gradientUnits="userSpaceOnUse">
+    <stop stop-color="white"/>
+    <stop offset="1" stop-color="#517536"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear_1097_10904" x1="13.8377" y1="-7.68381" x2="51.359" y2="79.6254" gradientUnits="userSpaceOnUse">
+    <stop stop-color="white"/>
+    <stop offset="1" stop-color="#517536"/>
+    </linearGradient>
+    </defs>
+    </svg>
+    
+      `;
   const flagSVG = `
-  <svg width="26" height="26" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.14845 3.11084C3.00325 3.11084 2.02558 3.51675 1.21524 4.32608C0.405344 5.13642 0 6.1142 0 7.25929C0 8.01538 0.188994 8.70688 0.567323 9.33323C0.945083 9.9598 1.44759 10.4566 2.07394 10.8241V51.8522C2.07394 52.1548 2.17099 52.4034 2.36566 52.5976C2.55999 52.7922 2.80824 52.8889 3.11108 52.8889H5.18502C5.48764 52.8889 5.73622 52.7921 5.93044 52.5976C6.12488 52.4034 6.22193 52.1548 6.22193 51.8522V10.8241C6.84851 10.4566 7.35079 9.9598 7.72878 9.33323C8.10699 8.70688 8.29587 8.01504 8.29587 7.25929C8.29587 6.11454 7.89098 5.13688 7.0812 4.32608C6.27097 3.51641 5.29319 3.11084 4.14845 3.11084Z" fill="black"/>
-  <path d="M54.9969 7.55068C54.3268 7.16203 53.6575 7.14069 52.9866 7.48621C52.7929 7.59461 52.4576 7.77793 51.9825 8.03719C47.9209 10.4569 44.5725 11.6669 41.9364 11.6669C40.8344 11.6669 39.8725 11.4616 39.0518 11.0512C36.6326 9.86299 34.3745 8.9338 32.2788 8.26387C30.1831 7.59461 27.9254 7.25953 25.5058 7.25953C23.9287 7.25953 22.2541 7.46487 20.4827 7.87543C18.7111 8.28577 17.0634 8.82052 15.5403 9.4791C14.0173 10.1381 12.7854 10.6998 11.846 11.1644C10.9056 11.629 10.0576 12.0877 9.30178 12.5416C8.63196 12.9736 8.29688 13.5677 8.29688 14.324V38.3702C8.29688 39.1695 8.64263 39.7748 9.3339 40.185C9.67954 40.3582 10.0253 40.444 10.371 40.444C10.7597 40.444 11.1165 40.347 11.4402 40.1531C13.4926 38.9 15.9607 37.7976 18.845 36.847C21.7296 35.8965 24.2737 35.4211 26.4774 35.4211C27.73 35.4211 28.9621 35.5722 30.1718 35.8748C31.3814 36.1771 32.365 36.4909 33.1208 36.8144C33.8763 37.1387 34.9457 37.657 36.3291 38.3702L37.2365 38.8239C38.7483 39.5806 40.4551 39.9589 42.3559 39.9589C45.6188 39.9589 49.6047 38.7057 54.3146 36.1996C54.4661 36.1133 54.6494 36.0162 54.8655 35.9078C55.6214 35.519 56.0001 34.9036 56.0001 34.0608V9.33313C56.0007 8.57704 55.6657 7.98316 54.9969 7.55068ZM12.4445 15.5233C17.025 12.9737 21.1729 11.6127 24.8893 11.4399V17.824C21.2377 17.9755 17.0892 19.25 12.4445 21.6483V15.5233ZM24.8894 31.3704C21.0218 31.6727 16.8733 32.8613 12.4446 34.9356V28.9396C16.8304 26.758 20.9789 25.494 24.8894 25.1482V31.3704ZM51.852 32.8296C48.1143 34.8168 44.9492 35.8104 42.3568 35.8104C41.2987 35.8104 40.3152 35.6263 39.4078 35.2594V29.1673C42.6272 30.1395 46.775 29.3731 51.8521 26.8663V32.8296H51.852ZM51.852 18.9912C46.754 21.8428 42.6054 22.8149 39.4077 21.9081V29.1665C38.9757 29.0375 38.5545 28.8752 38.1436 28.6806C35.832 27.5355 33.6981 26.6495 31.7435 26.0229C29.7879 25.3966 27.7083 25.0831 25.5046 25.0831H24.889V17.8886C25.4505 17.8237 25.9799 17.7915 26.4767 17.7915C26.9517 17.7915 27.4275 17.8135 27.9026 17.8564C28.3781 17.8993 28.8052 17.9426 29.1828 17.9858C29.5603 18.029 29.9868 18.1097 30.4631 18.2288C30.9385 18.3473 31.3168 18.4391 31.5973 18.5039C31.8786 18.5692 32.2673 18.7041 32.7646 18.9093C33.2618 19.115 33.6122 19.2554 33.8176 19.331C34.0228 19.4066 34.3956 19.5739 34.9361 19.8332C35.4756 20.0927 35.8163 20.2548 35.9564 20.3194C36.0975 20.3842 36.4699 20.568 37.0748 20.8708C37.6797 21.173 38.0367 21.3568 38.1443 21.4217C38.5544 21.6163 38.9759 21.7785 39.4079 21.9079V15.5561C40.1211 15.7287 40.9637 15.8156 41.9356 15.8156C44.8955 15.8156 48.2013 14.8322 51.8527 12.8665V18.9913H51.852V18.9912Z" fill="black"/>
-</svg>
-  `;
+      <svg width="26" height="26" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.14845 3.11084C3.00325 3.11084 2.02558 3.51675 1.21524 4.32608C0.405344 5.13642 0 6.1142 0 7.25929C0 8.01538 0.188994 8.70688 0.567323 9.33323C0.945083 9.9598 1.44759 10.4566 2.07394 10.8241V51.8522C2.07394 52.1548 2.17099 52.4034 2.36566 52.5976C2.55999 52.7922 2.80824 52.8889 3.11108 52.8889H5.18502C5.48764 52.8889 5.73622 52.7921 5.93044 52.5976C6.12488 52.4034 6.22193 52.1548 6.22193 51.8522V10.8241C6.84851 10.4566 7.35079 9.9598 7.72878 9.33323C8.10699 8.70688 8.29587 8.01504 8.29587 7.25929C8.29587 6.11454 7.89098 5.13688 7.0812 4.32608C6.27097 3.51641 5.29319 3.11084 4.14845 3.11084Z" fill="black"/>
+      <path d="M54.9969 7.55068C54.3268 7.16203 53.6575 7.14069 52.9866 7.48621C52.7929 7.59461 52.4576 7.77793 51.9825 8.03719C47.9209 10.4569 44.5725 11.6669 41.9364 11.6669C40.8344 11.6669 39.8725 11.4616 39.0518 11.0512C36.6326 9.86299 34.3745 8.9338 32.2788 8.26387C30.1831 7.59461 27.9254 7.25953 25.5058 7.25953C23.9287 7.25953 22.2541 7.46487 20.4827 7.87543C18.7111 8.28577 17.0634 8.82052 15.5403 9.4791C14.0173 10.1381 12.7854 10.6998 11.846 11.1644C10.9056 11.629 10.0576 12.0877 9.30178 12.5416C8.63196 12.9736 8.29688 13.5677 8.29688 14.324V38.3702C8.29688 39.1695 8.64263 39.7748 9.3339 40.185C9.67954 40.3582 10.0253 40.444 10.371 40.444C10.7597 40.444 11.1165 40.347 11.4402 40.1531C13.4926 38.9 15.9607 37.7976 18.845 36.847C21.7296 35.8965 24.2737 35.4211 26.4774 35.4211C27.73 35.4211 28.9621 35.5722 30.1718 35.8748C31.3814 36.1771 32.365 36.4909 33.1208 36.8144C33.8763 37.1387 34.9457 37.657 36.3291 38.3702L37.2365 38.8239C38.7483 39.5806 40.4551 39.9589 42.3559 39.9589C45.6188 39.9589 49.6047 38.7057 54.3146 36.1996C54.4661 36.1133 54.6494 36.0162 54.8655 35.9078C55.6214 35.519 56.0001 34.9036 56.0001 34.0608V9.33313C56.0007 8.57704 55.6657 7.98316 54.9969 7.55068ZM12.4445 15.5233C17.025 12.9737 21.1729 11.6127 24.8893 11.4399V17.824C21.2377 17.9755 17.0892 19.25 12.4445 21.6483V15.5233ZM24.8894 31.3704C21.0218 31.6727 16.8733 32.8613 12.4446 34.9356V28.9396C16.8304 26.758 20.9789 25.494 24.8894 25.1482V31.3704ZM51.852 32.8296C48.1143 34.8168 44.9492 35.8104 42.3568 35.8104C41.2987 35.8104 40.3152 35.6263 39.4078 35.2594V29.1673C42.6272 30.1395 46.775 29.3731 51.8521 26.8663V32.8296H51.852ZM51.852 18.9912C46.754 21.8428 42.6054 22.8149 39.4077 21.9081V29.1665C38.9757 29.0375 38.5545 28.8752 38.1436 28.6806C35.832 27.5355 33.6981 26.6495 31.7435 26.0229C29.7879 25.3966 27.7083 25.0831 25.5046 25.0831H24.889V17.8886C25.4505 17.8237 25.9799 17.7915 26.4767 17.7915C26.9517 17.7915 27.4275 17.8135 27.9026 17.8564C28.3781 17.8993 28.8052 17.9426 29.1828 17.9858C29.5603 18.029 29.9868 18.1097 30.4631 18.2288C30.9385 18.3473 31.3168 18.4391 31.5973 18.5039C31.8786 18.5692 32.2673 18.7041 32.7646 18.9093C33.2618 19.115 33.6122 19.2554 33.8176 19.331C34.0228 19.4066 34.3956 19.5739 34.9361 19.8332C35.4756 20.0927 35.8163 20.2548 35.9564 20.3194C36.0975 20.3842 36.4699 20.568 37.0748 20.8708C37.6797 21.173 38.0367 21.3568 38.1443 21.4217C38.5544 21.6163 38.9759 21.7785 39.4079 21.9079V15.5561C40.1211 15.7287 40.9637 15.8156 41.9356 15.8156C44.8955 15.8156 48.2013 14.8322 51.8527 12.8665V18.9913H51.852V18.9912Z" fill="black"/>
+    </svg>
+      `;
 
   return (
     <Marker
       position={{ lat, lng }}
+      onMouseOver={handleMouseOver}
+      onMouseOut={handleMouseExit}
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
         url:
@@ -158,9 +251,112 @@ const CustomMarker = (props) => {
           encodeURIComponent(isLast ? flagSVG : svg),
         fillColor: "#EB00FF",
       }}
-    ></Marker>
+      onClick={() => {
+        setShowInfoWindow(null);
+        setSelectedMarker(id);
+      }}
+      clusterer={clusterer}
+    >
+      {(showInfoWindow === id || selectedMarker === id) && (
+        <InfoWindow
+          visible={mark && (showInfoWindow === id || selectedMarker === id)}
+          onCloseClick={() => {
+            handleMouseExit();
+            setShowInfoWindow(null);
+            setSelectedMarker(null);
+          }}
+          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
+          position={mark ? { lat, lng } : undefined}
+        >
+          {!finalData ? (
+            <Box>
+              <StyledTypo>Loading</StyledTypo>
+            </Box>
+          ) : (
+            <Box>
+              <Avatar
+                alt={finalData?.plate_id}
+                src={finalData?.img_url}
+                sx={{
+                  width: "100%",
+                  height: 90,
+                  marginTop: "10px",
+                  marginBottom: "10px",
+                }}
+                variant="rounded"
+              >
+                <ImageIcon />
+              </Avatar>
+              <table>
+                <tr>
+                  <th>
+                    <StyledTypo>Truck No</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.plate_id}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Date</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>
+                      {moment(finalData?.datetime).format("YYYY-MM-DD")}
+                    </Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Time</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>
+                      {moment(finalData?.datetime).format("hh:mm:ss")}
+                    </Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Color</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.color}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Size</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.size}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Capacity</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.capcity ?? "-"}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Bin Count</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.binCount}</Content>
+                  </td>
+                </tr>
+              </table>
+            </Box>
+          )}
+        </InfoWindow>
+      )}
+    </Marker>
   );
 };
+
 const ContainerMarker = (props) => {
   const {
     clusterer,
@@ -170,23 +366,24 @@ const ContainerMarker = (props) => {
     handleClickContainer,
     selectedContainer,
     workplanList,
+    containerAllDetails,
     handleSaveExecuteNow,
     handleSaveExecuteNext,
+    visible = true,
   } = props;
+  const sensorError = (item) =>
+    Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999 ? true : false;
 
-  const [selectedWorkplan, setSelectedWorkplan] = React.useState(null);
-  const [showDetail, setShowDetail] = React.useState(null);
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   // const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
   const color =
-    data?.is_online === false ?
-      "#808080"
-      :
-      data?.FULL_ALARM === 1
-        ? "#EF0C1A"
-        : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD
-          ? "#41C76D"
-          : "#FFC530";
+    data?.is_online === false || sensorError(data)
+      ? "#808080"
+      : data?.FULL_ALARM === 1
+      ? "#EF0C1A"
+      : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD
+      ? "#41C76D"
+      : "#FFC530";
 
   console.log("data", data);
 
@@ -211,7 +408,7 @@ const ContainerMarker = (props) => {
   const handleClick = (e) => {
     console.log(" click", e);
 
-    handleClickContainer(data?.container_id);
+    handleClickContainer(data);
   };
 
   return (
@@ -224,246 +421,192 @@ const ContainerMarker = (props) => {
         fillColor: "#EB00FF",
       }}
       onClick={handleClick}
+      visible={visible}
     >
-      {selectedContainer === data?.container_id && (
+      {selectedContainer === data?.CONTAINER_ID && (
         <InfoWindowF
-          visible={selectedContainer === data?.container_id}
+          visible={selectedContainer === data?.CONTAINER_ID}
           onCloseClick={() => {
             handleClickContainer(null);
           }}
           position={{ lat, lng }}
         >
-          {showDetail ? (
-            <Box textAlign={"start"}>
-              <Typography
-                sx={{ fontSize: "15px", fontWeight: 400 }}
-                variant="h5"
-              >
-                Add{" "}
+          <Box>
+            <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
+              <Typography fontSize={"medium"} fontWeight={"300"}>
+                {translate("Container")} :{" "}
                 <Typography
+                  component={"span"}
+                  fontSize={"medium"}
+                  fontWeight={"400"}
                   style={{ cursor: "pointer" }}
-                  onClick={() => {
-                    setShowDetail(null);
-                  }}
-                  component="span"
-                  color="purple"
+                  color={"purple"}
                 >
-                  {" "}
-                  {selectedContainer}
-                </Typography>{" "}
-                <br /> to workplan{" "}
+                  {Number(containerAllDetails?.CONTAINER_NAME)}
+                </Typography>
               </Typography>
-              <Box textAlign="left" mt={"10px"}>
-                <Box pb={"5px"}>
-                  <Typography fontSize="small">Add to Workplan</Typography>
-                </Box>
-                <Autocomplete
-                  id="combo-box-demo"
-                  options={workplanList}
-                  selectedWorkplan={selectedWorkplan}
-                  getOptionLabel={(option) => option.name}
-                  sx={{ width: 200, borderRadius: "7px" }}
-                  onChange={(e, value) => {
-                    console.log("value", value);
-                    setSelectedWorkplan(value);
-                  }}
-                  renderInput={(params) => (
-                    <TextField {...params} placeholder={translate("Search")} size="small" />
-                  )}
-                />
-                <Box mt={"10px"}>
-                  <Button
-                    onClick={() =>
-                      handleSaveExecuteNow(selectedContainer, selectedWorkplan)
-                    }
-                    size="small"
-                    fullWidth
-                    variant="contained"
-                    color="info"
-                  >
-                    {translate("EXECUTE NOW")}
-                  </Button>
-                </Box>
-                <Box mt={"10px"}>
-                  <Button
-                    onClick={() =>
-                      handleSaveExecuteNext(selectedContainer, selectedWorkplan)
-                    }
-                    size="small"
-                    fullWidth
-                    variant="contained"
-                    color="primary"
-                  >
-                    {translate("Execute Next")}
-                  </Button>
-                </Box>
-              </Box>
             </Box>
-          ) : (
             <Box>
-              <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
-                <Typography fontSize={"medium"} fontWeight={"300"}>
-                  {translate("Container")} :{" "}
-                  <Typography
+              <StyledTypo2 fontSize={"small"} fontWeight={"400"}>
+                {containerAllDetails?.CONTAINER_ADDRESS}
+              </StyledTypo2>
+              <Box textAlign={"left"}>
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Container Id")} :{" "}
+                  <StyledTypo2
                     component={"span"}
                     fontSize={"medium"}
                     fontWeight={"400"}
-                    style={{ cursor: "pointer" }}
-                    color={"purple"}
-                    onClick={() => {
-                      setShowDetail(selectedContainer);
-                    }}
                   >
-                    {Number(data?.CONTAINER_ID)}
-                  </Typography>
-                </Typography>
-              </Box>
-              <Box>
-                <StyledTypo2 fontSize={"small"} fontWeight={"400"}>
-                  {data?.address}
+                    {Number(containerAllDetails?.CONTAINER_ID) ?? "-"}
+                  </StyledTypo2>
                 </StyledTypo2>
-                <Box textAlign={"left"}>
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Type")} :{" "}
+                  <StyledTypo2
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
+                  >
+                    {containerAllDetails?.CONTAINER_TYPE ?? "-"}
+                  </StyledTypo2>
+                </StyledTypo2>
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Last updated")}:{" "}
+                  <StyledTypo2
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
+                  >
+                    {containerAllDetails?.UPDATED_AT
+                      ? momentTz(containerAllDetails?.UPDATED_AT)
+                          .tz("Israel")
+                          .format("LT ddd, MMM DD") ?? "-"
+                      : "-"}
+                  </StyledTypo2>
+                </StyledTypo2>
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Code Id")}:{" "}
+                  <StyledTypo2
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
+                  >
+                    {data?.code_id ?? "-"}
+                    {}
+                  </StyledTypo2>
+                </StyledTypo2>
+                <Box pt={"10px"} pb={"10px"}>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    {translate("Type")} :{" "}
+                    {translate("Last Collected")}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
                       fontWeight={"400"}
                     >
-                      {data?.CONTAINER_TYPE ?? "-"}
+                      {containerAllDetails?.LAST_PICKUP_DATE ?? "-"}
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    {translate("Last Updated at")}:{" "}
+                    {translate("Next Collection")} :{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
                       fontWeight={"400"}
                     >
-                      {momentTz(data?.UPDATED_AT)
-                        .tz("Israel")
-                        .format("LT ddd, MMM DD") ?? "-"}
+                      {data?.next_schedule_date
+                        ? moment(data?.next_schedule_date).format(
+                            "YYYY-MM-DD LT"
+                          )
+                        : "- "}
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    {translate("Sensor ID")}{" "}
+                    {translate("Volume")}{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
                       fontWeight={"400"}
                     >
-                      {data?.sensor_id ?? "-"}
-                      { }
+                      {Math.round(containerAllDetails?.ACTUAL_VOLUME)}%
                     </StyledTypo2>
                   </StyledTypo2>
-                  <Box pt={"10px"} pb={"10px"}>
-                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      {translate("Last Collected")}:{" "}
-                      <StyledTypo2
-                        component={"span"}
-                        fontSize={"medium"}
-                        fontWeight={"400"}
-                      >
-                        {data?.LAST_PICKUP_DATE ?? "-"}
-                      </StyledTypo2>
-                    </StyledTypo2>
-                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      {translate("Next Collection")} :{" "}
-                      <StyledTypo2
-                        component={"span"}
-                        fontSize={"medium"}
-                        fontWeight={"400"}
-                      >
-                        {moment(data?.next_schedule_date).format(
-                          "YYYY-MM-DD LT"
-                        )}
-                      </StyledTypo2>
-                    </StyledTypo2>
-                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      {translate("Volume")}{" "}
-                      <StyledTypo2
-                        component={"span"}
-                        fontSize={"medium"}
-                        fontWeight={"400"}
-                      >
-                        {Math.round(data?.ACTUAL_VOLUME)}%
-                      </StyledTypo2>
-                    </StyledTypo2>
-                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      {translate("Weight")} :{" "}
-                      <StyledTypo2
-                        component={"span"}
-                        fontSize={"medium"}
-                        fontWeight={"400"}
-                      >
-                        {Math.round(data?.ACTUAL_WEIGHT)}KG
-                      </StyledTypo2>
-                    </StyledTypo2>
-                  </Box>
-
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    {translate("Visit Frequency")} :{" "}
+                    {translate("Weight")} :{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
                       fontWeight={"400"}
                     >
-                      {translate("Once a week")}
+                      {Math.round(containerAllDetails?.ACTUAL_WEIGHT)}KG
                     </StyledTypo2>
                   </StyledTypo2>
                 </Box>
+
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Visit Frequency")} :{" "}
+                  <StyledTypo2
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
+                  >
+                    {translate("Once a week")}
+                  </StyledTypo2>
+                </StyledTypo2>
+              </Box>
+              <Box
+                pt={"15px"}
+                display={"flex"}
+                alignItems={"center"}
+                gap={"14px"}
+              >
                 <Box
-                  pt={"15px"}
                   display={"flex"}
                   alignItems={"center"}
-                  gap={"14px"}
+                  sx={{
+                    width: "33%",
+                    height: "58px",
+                    borderRadius: "6.18px",
+                    background: "#41C76D",
+                  }}
+                  justifyContent={"center"}
                 >
-                  <Box
-                    display={"flex"}
-                    alignItems={"center"}
-                    sx={{
-                      width: "33%",
-                      height: "58px",
-                      borderRadius: "6.18px",
-                      background: "#41C76D",
-                    }}
-                    justifyContent={"center"}
-                  >
-                    <img src={deleteDriver} alt={"del"} />
-                  </Box>
-                  <Box
-                    display={"flex"}
-                    alignItems={"center"}
-                    flexDirection={"column"}
-                    pt={"14px"}
-                    sx={{
-                      width: "33%",
-                      height: "58px",
-                      borderRadius: "6.18px",
-                      background: "#E2963D",
-                    }}
-                    justifyContent={"center"}
-                  >
-                    <img src={thermostat} alt={"dthermostatel"} />
-                    <p style={{ color: "#fff" }}>{data?.TEMPERATURE}C</p>
-                  </Box>
-                  <Box
-                    display={"flex"}
-                    alignItems={"center"}
-                    sx={{
-                      width: "33%",
-                      height: "58px",
-                      borderRadius: "6.18px",
-                      background: "#FFB9BD",
-                    }}
-                    justifyContent={"center"}
-                  >
-                    <img src={alarmSvg} alt={"alarmSvg"} />
-                  </Box>
+                  <img src={deleteDriver} alt={"del"} />
+                </Box>
+                <Box
+                  display={"flex"}
+                  alignItems={"center"}
+                  flexDirection={"column"}
+                  pt={"14px"}
+                  sx={{
+                    width: "33%",
+                    height: "58px",
+                    borderRadius: "6.18px",
+                    background: "#E2963D",
+                  }}
+                  justifyContent={"center"}
+                >
+                  <img src={thermostat} alt={"dthermostatel"} />
+                  <p style={{ color: "#fff" }}>
+                    {containerAllDetails?.TEMPERATURE}C
+                  </p>
+                </Box>
+                <Box
+                  display={"flex"}
+                  alignItems={"center"}
+                  sx={{
+                    width: "33%",
+                    height: "58px",
+                    borderRadius: "6.18px",
+                    background: "#FFB9BD",
+                  }}
+                  justifyContent={"center"}
+                >
+                  <img src={alarmSvg} alt={"alarmSvg"} />
                 </Box>
               </Box>
             </Box>
-          )}
+          </Box>
         </InfoWindowF>
       )}
     </Marker>
@@ -477,6 +620,7 @@ const TruckWeightMarker = (props) => {
     data,
     handleClickTruckWeight,
     selectedTruckWeight,
+    visible = true,
   } = props;
 
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
@@ -525,94 +669,107 @@ const TruckWeightMarker = (props) => {
         fillColor: "#EB00FF",
       }}
       onClick={handleClick}
+      visible={visible}
     >
       {(data?.id
         ? selectedTruckWeight === data?.id
         : selectedTruckWeight === data?.SENSOR_WEIGHT_ID) && (
-          <InfoWindowF
-            visible={
-              data?.id
-                ? selectedTruckWeight === data?.id
-                : selectedTruckWeight === data?.SENSOR_WEIGHT_ID
-            }
-            onCloseClick={() => {
-              handleClickTruckWeight(null);
-            }}
-            position={{ lat, lng }}
-          >
-            {
+        <InfoWindowF
+          visible={
+            data?.id
+              ? selectedTruckWeight === data?.id
+              : selectedTruckWeight === data?.SENSOR_WEIGHT_ID
+          }
+          onCloseClick={() => {
+            handleClickTruckWeight(null);
+          }}
+          position={{ lat, lng }}
+        >
+          {
+            <Box>
+              <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
+                <Typography fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Truck Weight")} :{" "}
+                  <Typography
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
+                    style={{ cursor: "pointer" }}
+                    color={"purple"}
+                  >
+                    {Number(data?.SENSOR_WEIGHT_ID)}
+                  </Typography>
+                </Typography>
+              </Box>
               <Box>
-                <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
-                  <Typography fontSize={"medium"} fontWeight={"300"}>
-                    {translate("Truck Weight")} :{" "}
-                    <Typography
+                <Box textAlign={"left"}>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Weight Net")} :{" "}
+                    <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
                       fontWeight={"400"}
-                      style={{ cursor: "pointer" }}
-                      color={"purple"}
                     >
-                      {Number(data?.SENSOR_WEIGHT_ID)}
-                    </Typography>
-                  </Typography>
-                </Box>
-                <Box>
-                  <Box textAlign={"left"}>
-                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      {translate("Weight Net")} :{" "}
+                      {data?.WEIGHT_DATA_NET ?? "-"}
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Weight Gross")}:{" "}
+                    <StyledTypo2
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
+                    >
+                      {data?.WEIGHT_DATA_GROSS ?? "-"}
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Updated at:{" "}
+                    {
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
                         fontWeight={"400"}
                       >
-                        {data?.WEIGHT_DATA_NET ?? "-"}
+                        {console.log(
+                          "selectedTruckWeight",
+                          selectedTruckWeight,
+                          data
+                        )}
+
+                        {data?.TRUCK_UPDATE_TIME
+                          ? momentTz
+                              .utc(
+                                data?.TRUCK_UPDATE_TIME,
+                                "YYYY/MM/DD HH:mm:ss"
+                              )
+                              .tz("Israel")
+                              .format("YYYY/MM/DD HH:mm:ss")
+                          : data?.WEIGHT_DATA_TIME
+                          ? momentTz
+                              .utc(data?.WEIGHT_DATA_TIME, "DD/MM/YY HH:mm")
+                              .format("YYYY/MM/DD HH:mm")
+                          : "-"}
                       </StyledTypo2>
+                    }
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("GPS ID")}:{" "}
+                    <StyledTypo2
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
+                    >
+                      {data?.TRUCK_GPS_ID ?? "-"}
+                      {}
                     </StyledTypo2>
-                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      {translate("Weight Gross")}:{" "}
-                      <StyledTypo2
-                        component={"span"}
-                        fontSize={"medium"}
-                        fontWeight={"400"}
-                      >
-                        {data?.WEIGHT_DATA_GROSS ?? "-"}
-                      </StyledTypo2>
-                    </StyledTypo2>
-                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      {data?.TRUCK_UPDATE_TIMESTAMP ? "Date" : "Time"}:{" "}
-                      <StyledTypo2
-                        component={"span"}
-                        fontSize={"medium"}
-                        fontWeight={"400"}
-                      >
-                        {(data?.TRUCK_UPDATE_TIMESTAMP
-                          ? momentTz(data?.TRUCK_UPDATE_TIMESTAMP)
-                            .tz("Israel")
-                            .format("LT ddd, MMM DD")
-                          : data?.WEIGHT_DATA_TIME +
-                          " " +
-                          momentTz(selectedTruckWeight?.TRUCK_UPDATE_TIMESTAMP)
-                            .tz("Israel")
-                            .format("ddd, MMM DD")) ?? "-"}
-                      </StyledTypo2>
-                    </StyledTypo2>
-                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      {translate("GPS ID")}:{" "}
-                      <StyledTypo2
-                        component={"span"}
-                        fontSize={"medium"}
-                        fontWeight={"400"}
-                      >
-                        {data?.TRUCK_GPS_ID ?? "-"}
-                        { }
-                      </StyledTypo2>
-                    </StyledTypo2>
-                  </Box>
+                  </StyledTypo2>
                 </Box>
               </Box>
-            }
-          </InfoWindowF>
-        )}
+            </Box>
+          }
+        </InfoWindowF>
+      )}
     </Marker>
   );
 };
@@ -624,7 +781,7 @@ const CustomMarker1 = (props) => {
 };
 
 const CityMarker = (props) => {
-  const { lat, lng, data, handleClick } = props;
+  const { lat, lng, data, handleClick, visible = true } = props;
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
 
   const handleMouseOver = (e) => {
@@ -654,6 +811,7 @@ const CityMarker = (props) => {
         url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
         fillColor: "#EB00FF",
       }}
+      visible={visible}
     >
       {showInfoWindow === data?.PLATE_ID && (
         <InfoWindow
@@ -685,23 +843,38 @@ const CityMarker = (props) => {
 };
 
 const VechileMarker = (props) => {
-  const {
-    lat,
-    lng,
-    data: { name },
-    handleClick,
-  } = props;
+  const { lat, lng, data, handleClick, visible = true } = props;
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
-
+  console.log("data", data);
   const handleMouseOver = (e) => {
-    setShowInfoWindow(name);
+    setShowInfoWindow(data?.name);
   };
   const handleMouseExit = (e) => {
     setShowInfoWindow(null);
   };
 
-  const svg = `
-  <svg width="24" height="24" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 32C451.3 32 480 60.65 480 96V144H528.8C545.6 144 561.5 151.5 572.2 164.5L630.1 236.4C636.8 243.5 640 252.5 640 261.7V352C640 369.7 625.7 384 608 384H606.4C607.4 389.2 608 394.5 608 400C608 444.2 572.2 480 528 480C483.8 480 448 444.2 448 400C448 394.5 448.6 389.2 449.6 384H286.4C287.4 389.2 288 394.5 288 400C288 444.2 252.2 480 208 480C181.8 480 158.6 467.4 144 448C129.4 467.4 106.2 480 80 480C35.82 480 0 444.2 0 400V96C0 60.65 28.65 32 64 32H416zM535 194.9C533.5 193.1 531.2 192 528.8 192H480V256H584.1L535 194.9zM528 432C545.7 432 560 417.7 560 400C560 382.3 545.7 368 528 368C510.3 368 496 382.3 496 400C496 417.7 510.3 432 528 432zM208 368C190.3 368 176 382.3 176 400C176 417.7 190.3 432 208 432C225.7 432 240 417.7 240 400C240 382.3 225.7 368 208 368zM80 432C97.67 432 112 417.7 112 400C112 382.3 97.67 368 80 368C62.33 368 48 382.3 48 400C48 417.7 62.33 432 80 432z" fill="#1F9978"/></svg>`;
+  const offlineSvg = `
+  <svg width="32" height="42" viewBox="0 0 56 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M56.6199 25.6329C58.5303 47.6121 35.6791 66.5463 29.7517 71.0664C29.3552 71.3711 28.8696 71.5371 28.3696 71.5389C27.8695 71.5407 27.3828 71.3782 26.9841 71.0763C21.2947 66.7683 0 49.2401 0 28.2574C0.0305517 20.9796 2.85622 13.9918 7.89293 8.73834C12.9296 3.48488 19.7923 0.367456 27.0623 0.0304632C34.3324 -0.30653 41.454 2.16267 46.9551 6.92767C52.4562 11.6927 55.9162 18.3891 56.6199 25.6329Z" fill="#E64C3C"/>
+  <path d="M28.366 51.8061C41.3078 51.8061 51.7993 41.3147 51.7993 28.3728C51.7993 15.4309 41.3078 4.93945 28.366 4.93945C15.4241 4.93945 4.93262 15.4309 4.93262 28.3728C4.93262 41.3147 15.4241 51.8061 28.366 51.8061Z" fill="white"/>
+  <path d="M41.1471 33.6084C39.6874 33.6084 38.498 34.7978 38.498 36.2575C38.498 37.7172 39.6874 38.9065 41.1471 38.9065C42.6068 38.9065 43.7962 37.7172 43.7962 36.2575C43.7962 34.7978 42.6068 33.6084 41.1471 33.6084Z" fill="black"/>
+  <path d="M25.4137 33.6084C23.954 33.6084 22.7646 34.7978 22.7646 36.2575C22.7646 37.7172 23.954 38.9065 25.4137 38.9065C26.8734 38.9065 28.0628 37.7172 28.0628 36.2575C28.0628 34.7978 26.8734 33.6084 25.4137 33.6084Z" fill="black"/>
+  <path d="M18.9811 33.6084C17.5214 33.6084 16.332 34.7978 16.332 36.2575C16.332 37.7172 17.5214 38.9065 18.9811 38.9065C20.4408 38.9065 21.6302 37.7172 21.6302 36.2575C21.6302 34.7978 20.4408 33.6084 18.9811 33.6084Z" fill="black"/>
+  <path d="M31.3069 26.2013L28.82 16.5241L30.4419 16.0375C30.7122 15.9835 30.8744 15.6591 30.8203 15.3888C30.7122 15.1185 30.4419 14.9563 30.1715 15.0104C29.6309 15.1725 11.4659 19.876 11.4118 19.876C11.0874 19.9841 10.9252 20.2544 11.0334 20.5248L13.6284 30.7426C13.6824 31.0129 14.0068 31.2292 14.2771 31.121L30.9284 26.8501C31.2528 26.796 31.415 26.4716 31.3069 26.2013ZM17.0884 27.7692C16.4396 27.9313 15.7909 27.5529 15.6287 26.9041L14.6015 22.9576C14.4393 22.3088 14.8177 21.6601 15.4665 21.4979C16.0612 21.3357 16.764 21.7141 16.9262 22.3629L17.9534 26.3095C18.1156 26.9582 17.7371 27.607 17.0884 27.7692ZM21.954 26.5257C21.3053 26.6879 20.6565 26.3095 20.4943 25.6607L19.4671 21.7141C19.3049 21.0654 19.6834 20.4166 20.3321 20.2544C20.9268 20.0923 21.6296 20.4707 21.7918 21.1194L22.819 25.066C22.9812 25.7148 22.6028 26.3635 21.954 26.5257ZM26.8197 25.2282C26.1709 25.3904 25.5222 25.012 25.36 24.3632L24.3868 20.4707C24.2247 19.8219 24.6031 19.1732 25.2518 19.011C25.8465 18.8488 26.5493 19.2272 26.7115 19.876L27.7387 23.8226C27.8469 24.4173 27.4684 25.066 26.8197 25.2282Z" fill="black"/>
+  <path d="M45.5252 25.3912L43.1465 19.9308C43.0383 19.7146 42.8762 19.6064 42.6599 19.6064H34.2261C33.9558 19.6064 33.6855 19.8227 33.6855 20.1471V31.6084H29.847L29.3605 28.3646L28.2792 28.6349L28.7117 31.6084H14.8717C14.5473 31.6084 14.3311 31.8246 14.3311 32.149V36.2578C14.3311 36.5821 14.5473 36.7984 14.8717 36.7984H15.3042C14.9798 34.5818 16.7098 32.5274 18.9804 32.5274C20.332 32.5274 21.5214 33.2843 22.1701 34.3656C22.8189 33.2843 24.0083 32.5274 25.3598 32.5274C27.7386 32.5274 29.4145 34.744 29.0361 36.7984H37.4699C37.0914 34.744 38.7674 32.5274 41.1461 32.5274C43.4708 32.5274 45.1468 34.6359 44.8224 36.6903C45.2549 36.5281 45.5793 36.0956 45.5793 35.5549V32.2031V32.0949V25.6074C45.5793 25.5533 45.5793 25.4993 45.5252 25.3912ZM44.498 27.3915H36.7671V20.6877H42.2815L44.498 25.7155V27.3915Z" fill="black"/>
+  </svg>
+  `;
+  const onlineSvg = `
+  <svg width="32" height="42" viewBox="0 0 56 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M56.6199 25.6329C58.5303 47.6121 35.6791 66.5463 29.7517 71.0664C29.3552 71.3711 28.8696 71.5371 28.3696 71.5389C27.8695 71.5407 27.3828 71.3782 26.9841 71.0763C21.2947 66.7683 0 49.2401 0 28.2574C0.0305517 20.9796 2.85622 13.9918 7.89293 8.73834C12.9296 3.48488 19.7923 0.367456 27.0623 0.0304632C34.3324 -0.30653 41.454 2.16267 46.9551 6.92767C52.4562 11.6927 55.9162 18.3891 56.6199 25.6329Z" fill="#41C76D"/>
+  <path d="M28.366 51.8061C41.3078 51.8061 51.7993 41.3147 51.7993 28.3728C51.7993 15.4309 41.3078 4.93945 28.366 4.93945C15.4241 4.93945 4.93262 15.4309 4.93262 28.3728C4.93262 41.3147 15.4241 51.8061 28.366 51.8061Z" fill="white"/>
+  <path d="M41.1471 33.6084C39.6874 33.6084 38.498 34.7978 38.498 36.2575C38.498 37.7172 39.6874 38.9065 41.1471 38.9065C42.6068 38.9065 43.7962 37.7172 43.7962 36.2575C43.7962 34.7978 42.6068 33.6084 41.1471 33.6084Z" fill="black"/>
+  <path d="M25.4137 33.6084C23.954 33.6084 22.7646 34.7978 22.7646 36.2575C22.7646 37.7172 23.954 38.9065 25.4137 38.9065C26.8734 38.9065 28.0628 37.7172 28.0628 36.2575C28.0628 34.7978 26.8734 33.6084 25.4137 33.6084Z" fill="black"/>
+  <path d="M18.9811 33.6084C17.5214 33.6084 16.332 34.7978 16.332 36.2575C16.332 37.7172 17.5214 38.9065 18.9811 38.9065C20.4408 38.9065 21.6302 37.7172 21.6302 36.2575C21.6302 34.7978 20.4408 33.6084 18.9811 33.6084Z" fill="black"/>
+  <path d="M31.3069 26.2013L28.82 16.5241L30.4419 16.0375C30.7122 15.9835 30.8744 15.6591 30.8203 15.3888C30.7122 15.1185 30.4419 14.9563 30.1715 15.0104C29.6309 15.1725 11.4659 19.876 11.4118 19.876C11.0874 19.9841 10.9252 20.2544 11.0334 20.5248L13.6284 30.7426C13.6824 31.0129 14.0068 31.2292 14.2771 31.121L30.9284 26.8501C31.2528 26.796 31.415 26.4716 31.3069 26.2013ZM17.0884 27.7692C16.4396 27.9313 15.7909 27.5529 15.6287 26.9041L14.6015 22.9576C14.4393 22.3088 14.8177 21.6601 15.4665 21.4979C16.0612 21.3357 16.764 21.7141 16.9262 22.3629L17.9534 26.3095C18.1156 26.9582 17.7371 27.607 17.0884 27.7692ZM21.954 26.5257C21.3053 26.6879 20.6565 26.3095 20.4943 25.6607L19.4671 21.7141C19.3049 21.0654 19.6834 20.4166 20.3321 20.2544C20.9268 20.0923 21.6296 20.4707 21.7918 21.1194L22.819 25.066C22.9812 25.7148 22.6028 26.3635 21.954 26.5257ZM26.8197 25.2282C26.1709 25.3904 25.5222 25.012 25.36 24.3632L24.3868 20.4707C24.2247 19.8219 24.6031 19.1732 25.2518 19.011C25.8465 18.8488 26.5493 19.2272 26.7115 19.876L27.7387 23.8226C27.8469 24.4173 27.4684 25.066 26.8197 25.2282Z" fill="black"/>
+  <path d="M45.5252 25.3912L43.1465 19.9308C43.0383 19.7146 42.8762 19.6064 42.6599 19.6064H34.2261C33.9558 19.6064 33.6855 19.8227 33.6855 20.1471V31.6084H29.847L29.3605 28.3646L28.2792 28.6349L28.7117 31.6084H14.8717C14.5473 31.6084 14.3311 31.8246 14.3311 32.149V36.2578C14.3311 36.5821 14.5473 36.7984 14.8717 36.7984H15.3042C14.9798 34.5818 16.7098 32.5274 18.9804 32.5274C20.332 32.5274 21.5214 33.2843 22.1701 34.3656C22.8189 33.2843 24.0083 32.5274 25.3598 32.5274C27.7386 32.5274 29.4145 34.744 29.0361 36.7984H37.4699C37.0914 34.744 38.7674 32.5274 41.1461 32.5274C43.4708 32.5274 45.1468 34.6359 44.8224 36.6903C45.2549 36.5281 45.5793 36.0956 45.5793 35.5549V32.2031V32.0949V25.6074C45.5793 25.5533 45.5793 25.4993 45.5252 25.3912ZM44.498 27.3915H36.7671V20.6877H42.2815L44.498 25.7155V27.3915Z" fill="black"/>
+  </svg>
+  `;
 
   return (
     <Marker
@@ -709,26 +882,31 @@ const VechileMarker = (props) => {
       onMouseOver={handleMouseOver}
       onMouseOut={handleMouseExit}
       onClick={() => {
-        handleClick(name);
+        handleClick(data?.name);
       }}
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
-        url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
+        url:
+          "data:image/svg+xml;charset=utf-8," +
+          encodeURIComponent(
+            data?.status === "online" ? onlineSvg : offlineSvg
+          ),
         fillColor: "#EB00FF",
       }}
+      visible={visible}
     >
-      {showInfoWindow === name && (
+      {showInfoWindow === data?.name && (
         <InfoWindow
-          visible={showInfoWindow === name}
+          visible={showInfoWindow === data?.name}
           options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
         >
           <table>
             <tr>
               <th>
-                <StyledTypo>{translate('Truck No')}</StyledTypo>
+                <StyledTypo>{translate("Truck No")}</StyledTypo>
               </th>
               <td>
-                <Content>{name}</Content>
+                <Content>{data?.name}</Content>
               </td>
             </tr>
           </table>
@@ -748,8 +926,8 @@ export default function Index() {
   const [showPolygon, setShowPolygon] = React.useState(false);
   const [pins, setShowPins] = React.useState(true);
   const [containerPins, setShowContainerPins] = React.useState(true);
-  const [route, setShowRoute] = React.useState(true);
   const [singleVehicleMode, setSingleVehicleMode] = React.useState(null);
+  const [route, setShowRoute] = React.useState(true);
 
   const [pickDate, setPickDate] = React.useState(moment().format("YYYY-MM-DD"));
 
@@ -766,6 +944,8 @@ export default function Index() {
   const [vechilesList, setVechilesList] = React.useState([]);
   const [truckWeightlist, setTruckWeightList] = React.useState([]);
   const [containersList, setContainersList] = React.useState([]);
+  const [containersLiftsList, setContainersLiftsList] = React.useState([]);
+  const [containersMarkerList, setContainersMarkerList] = React.useState([]);
   const [newVechiles, setNewVechiles] = React.useState([]);
   const [gpsIds, setGpsIds] = React.useState([]);
 
@@ -777,9 +957,9 @@ export default function Index() {
   const intervalRef = React.useRef(null);
 
   const [selectedContainer, setSelectedContainer] = React.useState(null);
+  const [containerAllDetails, setContainerAllDetails] = React.useState(null);
   const [currentLatLng, setCurrentLatLng] = React.useState([]);
 
-  const [activeMapTab, setActiveMapTab] = React.useState("mapFilter");
   const [selectedTruckWeight, setSelectedTruckWeight] = React.useState(null);
 
   const { isLoaded } = useJsApiLoader({
@@ -798,7 +978,8 @@ export default function Index() {
     plate_event,
     selectedDate: { dateFrom },
     cityData,
-    container: { containerlist },
+    container: { containerlist, containerMarker },
+    containerLifts,
     searchMode: dataSearchMode,
     searchValue,
     containersData,
@@ -806,7 +987,120 @@ export default function Index() {
     truckWeight: { truckWeightList: truckWeightListData },
     searchPolygon,
     selectedTruckWeightDetail,
+    activeMapTab,
+    lastOpenActiveMapTab,
+    containerSelectedFill
   } = useSelector((state) => state.mapReducer);
+
+React.useEffect(() => {
+ dispatch(onFetchContainerStart())
+}, [containerSelectedFill])
+
+
+ const setContainerSelectedFill = (value)=>{
+    dispatch(setAllFilter({
+      containerSelectedFill:value
+    }))
+  }
+  const { selectedWorkplanCountainers } = useSelector(
+    (state) => state.workplanReducer
+  );
+  const [workplanRoutePolygon, setWorkplanPolygon] = React.useState([]);
+  const [workplanContainerRoute, setWorkplanContainerRoute] =
+    React.useState(true);
+  const [selectedPoint, setSelectedPoint] = React.useState([]);
+
+  React.useEffect(() => {
+    if (selectedWorkplanCountainers && selectedWorkplanCountainers.length) {
+      let polygonsList = isArray(selectedWorkplanCountainers)
+        ? selectedWorkplanCountainers.map((el) => {
+            return {
+              ...el,
+              longitude: el?.LONGITUDE,
+              latitude: el?.LATITUDE,
+            };
+          })
+        : [];
+
+      // let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
+      console.log("polygonsList", polygonsList);
+      setWorkplanPolygon(polygonsList);
+      const lineCoord1 = getDirectionCoord(
+        polygonsList.map((el) => {
+          return {
+            location: {
+              lat: Number(el?.latitude),
+              lng: Number(el?.longitude),
+            },
+          };
+        })
+      );
+      console.log("lineCoord1==>", lineCoord1);
+    } else {
+      setWorkplanPolygon([]);
+      setWorkplanContainerRoute([]);
+    }
+  }, [selectedWorkplanCountainers]);
+  const getDirectionCoord = (formattedMapRoute, actual) => {
+    var routeCoord = [];
+    //lineCoordinates
+    for (
+      var i = 0, parts = [], max = 15;
+      i < formattedMapRoute.length;
+      i = i + max
+    )
+      parts.push(formattedMapRoute.slice(i, i + max + 1));
+
+    const directionsService = new window.google.maps.DirectionsService();
+
+    for (var i = 0; i < parts.length; i++) {
+      var lastIndex = parts[i].length - 1;
+      var start = parts[i][0].location;
+      var end = parts[i][lastIndex].location;
+      // Waypoints does not include first station (origin) and last station (destination)
+      var waypoints = [];
+      waypoints = parts[i];
+      waypoints = orderBy(parts[i], "EVENT_START");
+
+      waypoints.splice(0, 1);
+      waypoints.splice(waypoints.length - 1, 1);
+
+      // for (var j = 1; j < parts[i].length - 1; j++) {
+      //   waypoints.push({ location: { lat: parts[i][j]?.lat, lng: parts[i][j]?.lng } });
+      // }
+      // Service options
+
+      // Send request
+      directionsService.route(
+        {
+          origin: start,
+          destination: end,
+          waypoints: waypoints,
+          travelMode: window.google.maps.TravelMode.DRIVING,
+          optimizeWaypoints: true,
+        },
+
+        (result, status) => {
+          setZoom(15);
+          setCenter({
+            lat: formattedMapRoute[0]?.location?.lat,
+            lng: formattedMapRoute[0]?.location?.lng,
+          });
+
+          if (status === window.google.maps.DirectionsStatus.OK) {
+            const overViewCoords = result.routes[0].overview_path;
+            console.log("overViewCoords", overViewCoords, route);
+
+            setWorkplanContainerRoute(overViewCoords);
+          } else {
+            console.warn(`error fetching directions ${status}`);
+          }
+        }
+      );
+    }
+    console.log("lineCoord", routeCoord);
+    return routeCoord;
+  };
 
   const { readyState, lastJsonMessage, sendMessage } = useWebSocket(
     process.env.REACT_APP_WS_URL,
@@ -836,13 +1130,13 @@ export default function Index() {
     //collecting the gps ids
     if (vehicleList) {
       let ids = vehicleList
-        ?.filter((el) => el?.status === "online")
+        ?.filter((el) => el?.gps_id && !isNaN(Number(el?.gps_id)))
         .map((el) => el?.gps_id);
       setGpsIds(ids);
     } else {
       setGpsIds([]);
     }
-  }, [vehicleList]);
+  }, [vehicleList,lastOpenActiveMapTab]);
 
   React.useEffect(() => {
     if (truckWeightListData) {
@@ -858,7 +1152,7 @@ export default function Index() {
     } else {
       setTruckWeightList([]);
     }
-  }, [truckWeightListData]);
+  }, [truckWeightListData,lastOpenActiveMapTab]);
 
   /* Sending the message to web socker every 5 sec to get latest lat lng */
   React.useEffect(() => {
@@ -896,7 +1190,7 @@ export default function Index() {
     }
   }, [lastJsonMessage, readyState]);
 
-  console.log("CURRENT LOCATION", currentLatLng);
+  console.log("CURRENT LOCATION", lastJsonMessage);
 
   React.useEffect(() => {
     if (plate_event) {
@@ -907,7 +1201,7 @@ export default function Index() {
             name: el?.PLATE_ID,
             show:
               plate_event.length === 0 ||
-                plate_event.find((data) => data === el)
+              plate_event.find((data) => data === el)
                 ? true
                 : false,
           };
@@ -916,7 +1210,7 @@ export default function Index() {
     } else {
       setVechilesList([]);
     }
-  }, [plate_event]);
+  }, [plate_event,lastOpenActiveMapTab]);
 
   React.useEffect(() => {
     if (searchPolygon) {
@@ -933,20 +1227,11 @@ export default function Index() {
               lng: ring[0],
             }))
           );
+          console.log("collection", collection);
           obj = {
             type: "multi",
             data: collection,
           };
-        }
-        let coordinates =
-          searchPolygon?.city_coordinates?.geojson?.coordinates[0] ?? [];
-        let coordArr = [];
-        if (searchPolygon?.city_coordinates?.geojson) {
-          if (!!coordinates.length) {
-            coordinates.map((coordinate) =>
-              coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
-            );
-          }
         } else {
           let coordinates =
             searchPolygon?.city_coordinates?.geojson?.coordinates[0] ?? [];
@@ -958,14 +1243,25 @@ export default function Index() {
               );
             }
           } else {
-            coordArr = searchPolygon?.city_coordinates?.CITY_POLYGON;
+            let coordinates =
+              searchPolygon?.city_coordinates?.geojson?.coordinates[0] ?? [];
+            let coordArr = [];
+            if (searchPolygon?.city_coordinates?.geojson) {
+              if (!!coordinates.length) {
+                coordinates.map((coordinate) =>
+                  coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+                );
+              }
+            } else {
+              coordArr = searchPolygon?.city_coordinates?.CITY_POLYGON;
+            }
+            return coordArr;
           }
-          return coordArr;
+          obj = {
+            type: "single",
+            data: coordArr,
+          };
         }
-        obj = {
-          type: "single",
-          data: coordArr,
-        };
 
         setPolygonObj(obj);
       } else {
@@ -974,24 +1270,58 @@ export default function Index() {
     } else {
       setPolygonObj([]);
     }
-  }, [searchPolygon]);
+  }, [searchPolygon,lastOpenActiveMapTab]);
 
-  console.log("coordArr", polygons);
+  console.log("coordArr", polygons, polygonObj);
+
+  React.useEffect(() => {
+    if (containerLifts) {
+      setContainersLiftsList(
+        containerLifts?.map((el) => {
+          return {
+            ...el,
+            name: el?.CONTAINER_ID,
+            show: true,
+            latitude: el?.LATITUDE,
+            longitude: el?.LONGITUDE,
+          };
+        })
+      );
+    } else {
+      setContainersLiftsList([]);
+    }
+  }, [containerLifts,lastOpenActiveMapTab]);
+
   React.useEffect(() => {
     if (containerlist) {
       setContainersList(
         containerlist?.map((el) => {
           return {
             ...el,
-            name: el?.container_id,
+            name: el?.CONTAINER_ID,
             show: true,
+            latitude: el?.LATITUDE,
+            longitude: el?.LONGITUDE,
+          };
+        })
+      );
+      setContainersMarkerList(
+        containerMarker?.map((el) => {
+          return {
+            ...el,
+            name: el?.CONTAINER_ID,
+            show: true,
+            latitude: el?.LATITUDE,
+            longitude: el?.LONGITUDE,
           };
         })
       );
     } else {
       setContainersList([]);
+      setContainersMarkerList([]);
     }
-  }, [containerlist]);
+  }, [containerlist,lastOpenActiveMapTab]);
+  console.log("containerMarker", containersMarkerList);
 
   React.useEffect(() => {
     if (zoom < 10) {
@@ -1045,7 +1375,7 @@ export default function Index() {
     setZoom(this.getZoom());
   }
 
-  const onClickMarker = (e) => { };
+  const onClickMarker = (e) => {};
   const authState = useSelector((state) => state.authReducer);
   const filterState = useSelector((state) => state.mapReducer);
 
@@ -1087,6 +1417,7 @@ export default function Index() {
         lat: Number(el?.LAT),
         lng: Number(el?.LNG),
         EVENT_START: new Date(el?.EVENT_START).getTime(),
+        EVENT_ID: el?.EVENT_ID,
       }));
       console.log("newMap", newMap);
 
@@ -1102,6 +1433,7 @@ export default function Index() {
           lat: Number(el?.LAT),
           lng: Number(el?.LNG),
           EVENT_START: new Date(el?.EVENT_START).getTime(),
+          EVENT_ID: el?.EVENT_ID,
         }));
         //markers
         const formattedMapMarkers = orderBy(newMap, "EVENT_START");
@@ -1260,12 +1592,8 @@ export default function Index() {
                 .reduce((f, s) => `${f}','${s}`);
 
               const [containerSensorResponse] = await Promise.all([
-                axios1.get(`/api/container/latest_container_details`, {
-                  params: {
-                    imei: finalContainer
-                      ? "'" + finalContainer + "'"
-                      : undefined,
-                  },
+                axios1.post(`/api/container/latest_container_details`, {
+                  imei: finalContainer ? "'" + finalContainer + "'" : undefined,
                 }),
               ]);
               let containerSensorData = containerSensorResponse?.data ?? [];
@@ -1387,10 +1715,8 @@ export default function Index() {
               data?.results && data?.results?.reduce((f, s) => `${f}','${s}`);
 
             const [containerSensorResponse] = await Promise.all([
-              axios1.get(`/api/container/latest_container_details`, {
-                params: {
-                  imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-                },
+              axios1.post(`/api/container/latest_container_details`, {
+                imei: finalContainer ? "'" + finalContainer + "'" : undefined,
               }),
             ]);
             let containerSensorData = containerSensorResponse?.data ?? [];
@@ -1562,10 +1888,8 @@ export default function Index() {
           .reduce((f, s) => `${f}','${s}`);
 
         const [containerSensorResponse] = await Promise.all([
-          axios1.get(`/api/container/latest_container_details`, {
-            params: {
-              imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-            },
+          axios1.post(`/api/container/latest_container_details`, {
+            imei: finalContainer ? "'" + finalContainer + "'" : undefined,
           }),
         ]);
         let containerSensorData = containerSensorResponse?.data ?? [];
@@ -1637,9 +1961,34 @@ export default function Index() {
     }
   };
 
-  const handleClickContainer = (id) => {
-    setSelectedContainer(id);
+  const handleClickContainer = (cont) => {
+    console.log("cont", cont);
+    if (cont) {
+      setSelectedContainer(
+        cont?.container_id ?? cont?.CONTAINER_ID ?? cont?.IMEI
+      );
+      getContainerDetails(cont);
+    } else {
+      setSelectedContainer(null);
+      setContainerAllDetails(null);
+    }
   };
+
+  const getContainerDetails = async (cont) => {
+    console.log("cont", cont);
+    const { data } = await axios1.post(
+      `/api/container/latest_container_details`,
+      {
+        imei: "'" + (cont?.container_id ?? cont?.CONTAINER_ID) + "'",
+      }
+    );
+    if (data && !!data.length) {
+      setContainerAllDetails(data[0]);
+    } else {
+      setContainerAllDetails(cont);
+    }
+  };
+
   const handleClickTruckWeight = (id) => {
     setSelectedTruckWeight(id);
   };
@@ -1675,7 +2024,7 @@ export default function Index() {
       toast.error("Something went wrong");
     }
   };
-  console.log("searchMode", searchMode);
+  console.log("searchMode", searchMode, isLoaded);
 
   React.useEffect(() => {
     if (filterState?.resetMap) {
@@ -1684,12 +2033,11 @@ export default function Index() {
           resetMap: false,
         })
       );
-    } else {
-      handleResetSearchMode();
+      handleResetSearchMainMode();
     }
   }, [filterState?.resetMap]);
 
-  const handleResetSearchMode = () => {
+  const handleResetSearchMainMode = () => {
     setCityMode(true);
     setSelectedMarker(null);
     setSingleVehicleMode(null);
@@ -1697,28 +2045,44 @@ export default function Index() {
     setMapSelectedCity(null);
     setZoom(6);
     setLineCoord([]);
+    setContainersMarkerList(containersMarkerList.map(d=>({...d,show:true})))
+    setContainersLiftsList(containersLiftsList.map(d=>({...d,show:true})))
+    setTruckWeightList(truckWeightlist.map(d=>({...d,show:true})))
+    setContainerSelectedFill('')
 
-
-    // setContainersList(containerlist?.map(el => {
-
-    //   return {
-    //     ...el,
-    //     name: el?.sensor_id,
-    //     show: true
-
-    //   }
-    // }))
     dispatch(
       setAllFilter({
+        searchPolygon: null,
+        selectedDate: {
+          name: "2023",
+          dateFrom: moment().format("YYYY-MM-DD"),
+          dateTo: moment().format("YYYY-MM-DD"),
+        },
+        workplanSearchType: "All",
+        selectedTruckWeight: null,
+        workplanSearchValue: "",
         searchValue: "Israel",
         searchMode: "country",
-        searchPolygon: null,
-        searchType: 'All',
-        containerPageData: false
+        searchType: "All",
+        containerPageData: false,
+        selectedTruckWeightDetail: [], 
+                                                             
       })
     );
+
+    dispatch(
+      setWorkplanAllFilter({
+        selectedWorkplan: null,
+        selectedWorkplanCountainers: [],
+      })
+    );
+
+    dispatch(onFetchWorkplanStart(undefined, 1, 10, "All"));
+
+    handleVehicleClick(null);
+   
+   
     dispatch(filterDestinationStart());
-    dispatch(filterStart());
   };
 
   {
@@ -1728,8 +2092,12 @@ export default function Index() {
   return (
     <Card>
       <Header
+        containerSelectedFill={containerSelectedFill} 
+        setContainerSelectedFill={setContainerSelectedFill}
         activeMapTab={activeMapTab}
-        setActiveMapTab={setActiveMapTab}
+        setActiveMapTab={()=>{}}
+        setContainersLiftsList={setContainersLiftsList}
+        containersLiftsList={containersLiftsList}
         selectedCity={selectedCity}
         selectedDate={selectedDate}
         selectedMeasures={selectedMeasures}
@@ -1757,295 +2125,125 @@ export default function Index() {
         isLoaded={isLoaded}
         handleCitySearchClick={handleCitySearchClick}
         handleLocationClick={handleLocationClick}
-        handleResetSearchMode={handleResetSearchMode}
+        handleResetSearchMode={handleResetSearchMainMode}
         containersList={containersList}
         setContainersList={setContainersList}
+        containersMarkerList={containersMarkerList}
+        setContainersMarkerList={setContainersMarkerList}
         setTruckWeightList={setTruckWeightList}
         truckWeightList={truckWeightlist}
-        pins={pins} setShowPins={setShowPins}
-        route={route} setShowRoute={setShowRoute}
+        pins={pins}
+        setShowPins={setShowPins}
+        route={route}
+        setShowRoute={setShowRoute}
         containerPins={containerPins}
         setShowContainerPins={setShowContainerPins}
         setZoom={setZoom}
-
       />
 
-      {isLoaded ? (
-        <GoogleMap
-          mapContainerStyle={containerStyle}
+      {(lastOpenActiveMapTab === null || lastOpenActiveMapTab === "mapFilter") && (
+        <FilterMap
           center={center}
           zoom={zoom}
           onLoad={onLoad}
           onUnmount={onUnmount}
-          onZoomChanged={handleZoomChanged}
-        >
-          {mapLoading && (
-            <Box
-              sx={{
-                position: "absolute",
-                inset: 0,
-                background: "#fff",
-                zIndex: 999,
-                background: "rgba(0, 0, 0, 0.5)",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <CircularProgress />
-            </Box>
-          )}
+          handleZoomChanged={handleZoomChanged}
+          mapLoading={mapLoading}
+          singleVehicleMode={singleVehicleMode}
+          searchMode={searchMode}
+          allMarkers={allMarkers}
+          polygons={polygons}
+          containersList={containersList}
+          vechilesList={vechilesList}
+          activeMapTab={lastOpenActiveMapTab}
+          containersLiftsList={containersLiftsList}
+          newVechiles={newVechiles}
+          currentLatLng={currentLatLng}
+          handleVehicleClick={handleVehicleClick}
+          setSingleVehicleMode={setSingleVehicleMode}
+          containerPins={containerPins}
+          containersMarkerList={containersMarkerList}
+          handleClickContainer={handleClickContainer}
+          containerAllDetails={containerAllDetails}
+          selectedContainer={selectedContainer}
+          workplanList={workplanList}
+          handleSaveExecuteNow={handleSaveExecuteNow}
+          handleSaveExecuteNext={handleSaveExecuteNext}
+          polygonObj={polygonObj}
+          radiusCircle={radiusCircle}
+          lineCoord={lineCoord}
+          pins={pins}
+          onClickMarker={onClickMarker}
+          selectedMarker={selectedMarker}
+          setSelectedMarker={setSelectedMarker}
+          route={route}
+        
+        />
+      )}
+      {( lastOpenActiveMapTab === "container") && (
+        <ContainerMap
+        activeMapTab={activeMapTab}
 
-          {singleVehicleMode ? (
-            <>
-              {lineCoord.length &&
-                lineCoord?.map((lineCord) => (
-                  <>
-                    {route &&
-                      lineCord?.lineCoord.map((data) => (
-                        <Polyline
-                          path={data}
-                          geodesic={false}
-                          options={{
-                            strokeColor: "#7854C2",
-                            strokeOpacity: 1,
-                            strokeWeight: 7,
-                          }}
-                        />
-                      ))}
-                    {pins &&
-                      lineCord?.markers.map((mark, i) => (
-                        <CustomMarker
-                          key={mark["EVENT_ID"]}
-                          lat={mark?.lat}
-                          lng={mark?.lng}
-                          onClick={onClickMarker}
-                          id={mark["EVENT_ID"]}
-                          num={i + 1}
-                          isLast={i + 1 === allMarkers.length}
-                          selectedMarker={selectedMarker}
-                          setSelectedMarker={setSelectedMarker}
-                          mark={mark}
-                        />
-                      ))}
-                    {lineCord?.polygon && (
-                      <Polygon
-                        paths={lineCord?.polygon}
-                        options={{
-                          fillColor: "#E4E3E1",
-                          strokeColor: "#228B22",
-                          strokeWeight: 1,
-                        }}
-                      />
-                    )}
-                  </>
-                ))}
-              {console.log(
-                "newVechiles",
-                newVechiles,
-                newVechiles?.filter(
-                  (el) =>
-                    el?.status === "online" &&
-                    el?.status !== "offline" &&
-                    el?.show
-                )
-              )}
-              {newVechiles &&
-                newVechiles
-                  ?.filter(
-                    (el) =>
-                      el?.status === "online" &&
-                      el?.status !== "offline" &&
-                      el?.show
-                  )
-                  .map((mark) => {
-                    return (
-                      <VechileMarker
-                        lat={mark?.latitude}
-                        lng={mark?.longitude}
-                        data={mark}
-                        handleClick={(name) => {
-                          handleVehicleClick(name);
-                        }}
-                        singleVehicleMode={singleVehicleMode}
-                        setSingleVehicleMode={setSingleVehicleMode}
-                      />
-                    );
-                  })}
-            </>
-          ) : searchMode ? (
-            <>
-              {allMarkers &&
-                allMarkers.map((mark, i) => (
-                  <CustomMarker1
-                    key={mark["EVENT_ID"]}
-                    lat={mark?.lat}
-                    lng={mark?.lng}
-                  />
-                ))}
-              {searchMode?.lat && (
-                <Circle center={searchMode} radius={radiusCircle} />
-              )}
+        center={center}
+        zoom={zoom}
+        onLoad={onLoad}
+        onUnmount={onUnmount}
+        handleZoomChanged={handleZoomChanged}
+        mapLoading={mapLoading}
+        searchMode={searchMode}
+        allMarkers={allMarkers}
+        polygons={polygons}
+        containersList={containersList}
+        containerPins={containerPins}
+        containersMarkerList={containersMarkerList}
+        handleClickContainer={handleClickContainer}
+        containerAllDetails={containerAllDetails}
+        selectedContainer={selectedContainer}
+        workplanList={workplanList}
+        handleSaveExecuteNow={handleSaveExecuteNow}
+        handleSaveExecuteNext={handleSaveExecuteNext}
+        radiusCircle={radiusCircle}
+      
+        />
+      )}
+      {console.log('activeMapTab',activeMapTab)}
+        {( lastOpenActiveMapTab === "workplan") && (
+        <WorkplanMap
+        activeMapTab={activeMapTab}
 
-              {polygons && (
-                <Polygon
-                  paths={polygons}
-                  options={{
-                    fillColor: "#E4E3E1",
-                    strokeColor: "#228B22",
-                    strokeWeight: 1,
-                  }}
-                />
-              )}
-              {containersList &&
-                containersList
-                  ?.filter((el) => el?.show)
-                  .map((mark) => {
-                    return (
-                      <ContainerMarker
-                        lat={mark?.latitude}
-                        lng={mark?.longitude}
-                        data={mark}
-                        handleClickContainer={handleClickContainer}
-                        selectedContainer={selectedContainer}
-                        workplanList={workplanList}
-                        handleSaveExecuteNow={handleSaveExecuteNow}
-                        handleSaveExecuteNext={handleSaveExecuteNext}
-                      />
-                    );
-                  })}
-            </>
-          ) : (
-            <>
-              {(activeMapTab === null || activeMapTab === "mapFilter") &&
-                vechilesList &&
-                vechilesList
-                  ?.filter((el) => el?.show)
-                  .map((mark) => (
-                    <CityMarker
-                      lat={Number(mark?.lat)}
-                      lng={Number(mark?.lng)}
-                      data={mark}
-                      handleClick={(data) => handleVehicleClick(data?.PLATE_ID)}
-                    />
-                  ))}
+        center={center}
+        zoom={zoom}
+        onLoad={onLoad}
+        onUnmount={onUnmount}
+        handleZoomChanged={handleZoomChanged}
+        mapLoading={mapLoading}
+        handleClickContainer={handleClickContainer}
+        containerAllDetails={containerAllDetails}
+        selectedContainer={selectedContainer}
+        workplanList={workplanList}
+        handleSaveExecuteNow={handleSaveExecuteNow}
+        handleSaveExecuteNext={handleSaveExecuteNext}
+        workplanContainerRoute={workplanContainerRoute}
+        workplanRoutePolygon={workplanRoutePolygon}
+        selectedPoint={selectedPoint}
+        setSelectedPoint={setSelectedPoint}
+        />
+      )}
+        {( lastOpenActiveMapTab === "truck") && (
+        <TruckWeightMap
+        activeMapTab={activeMapTab}
 
-              {(activeMapTab === null || activeMapTab === "mapFilter") &&
-                newVechiles &&
-                newVechiles
-                  ?.filter((el) => el?.show && el?.gps_id)
-                  .map((mark) => {
-                    const detail = currentLatLng.find(
-                      (data) => String(data?.id) === String(mark?.gps_id)
-                    );
-                    console.log("detail", detail);
-                    return (
-                      <VechileMarker
-                        lat={detail?.latitude}
-                        lng={detail?.longitude}
-                        data={mark}
-                        handleClick={(name) => {
-                          handleVehicleClick(name);
-                        }}
-                        singleVehicleMode={singleVehicleMode}
-                        setSingleVehicleMode={setSingleVehicleMode}
-                      />
-                    );
-                  })}
-              <MarkerClusterer
-                minimumClusterSize={5}
-                gridSize={80}
-                maxZoom={30}
-                zoomOnClick={true}
-              >
-                {/* Child components, such as markers, info windows, etc. */}
-                {(clusterer) =>
-                  (activeMapTab === null || activeMapTab === 'container' || activeMapTab === 'mapFilter') && containerPins &&
-                  containersList &&
-                  containersList
-                    ?.filter((el) => el?.show)
-                    .map((mark) => {
-                      return (
-                        <ContainerMarker
-                          clusterer={clusterer}
-                          lat={mark?.latitude}
-                          lng={mark?.longitude}
-                          data={mark}
-                          handleClickContainer={handleClickContainer}
-                          selectedContainer={selectedContainer}
-                          workplanList={workplanList}
-                          handleSaveExecuteNow={handleSaveExecuteNow}
-                          handleSaveExecuteNext={handleSaveExecuteNext}
-                        />
-                      );
-                    })
-                }
-              </MarkerClusterer>
-              <MarkerClusterer
-                minimumClusterSize={5}
-                gridSize={80}
-                maxZoom={30}
-                zoomOnClick={true}
-              >
-                {/* Child components, such as markers, info windows, etc. */}
-                {(clusterer) =>
-                  (activeMapTab === null ||
-                    activeMapTab === "truck" ||
-                    activeMapTab === "mapFilter") &&
-                  selectedTruckWeightDetail &&
-                  selectedTruckWeightDetail.map((data) => {
-                    return (
-                      <TruckWeightMarker
-                        clusterer={clusterer}
-                        lat={data?.LATITUDE}
-                        lng={data?.LONGITUDE}
-                        data={data}
-                        handleClickTruckWeight={handleClickTruckWeight}
-                        selectedTruckWeight={selectedTruckWeight}
-                      />
-                    );
-                  })
-                }
-              </MarkerClusterer>
-              {(activeMapTab === null ||
-                activeMapTab === "truck" ||
-                activeMapTab === "mapFilter") &&
-                truckWeightlist &&
-                truckWeightlist.map((data) => (
-                  <TruckWeightMarker
-                    lat={data?.LATITUDE}
-                    lng={data?.LONGITUDE}
-                    data={data}
-                    handleClickTruckWeight={handleClickTruckWeight}
-                    selectedTruckWeight={selectedTruckWeight}
-                  />
-                ))}
-              {polygonObj?.type === "multi" ? (
-                polygonObj?.data?.map((poly) => (
-                  <Polygon
-                    paths={poly}
-                    options={{
-                      fillColor: "#E4E3E1",
-                      strokeColor: "#228B22",
-                      strokeWeight: 1,
-                    }}
-                  />
-                ))
-              ) : (
-                <Polygon
-                  paths={polygonObj?.data}
-                  options={{
-                    fillColor: "#E4E3E1",
-                    strokeColor: "#228B22",
-                    strokeWeight: 1,
-                  }}
-                />
-              )}
-            </>
-          )}
-        </GoogleMap>
-      ) : (
-        <Box sx={{ height: 400 }}></Box>
+        center={center}
+        zoom={zoom}
+        onLoad={onLoad}
+        onUnmount={onUnmount}
+        handleZoomChanged={handleZoomChanged}
+        mapLoading={mapLoading}
+        truckWeightlist={truckWeightlist}
+        handleClickTruckWeight={handleClickTruckWeight}
+        selectedTruckWeight={selectedTruckWeight}
+        polygonObj={polygonObj}
+        />
       )}
     </Card>
   );

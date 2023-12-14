@@ -1,0 +1,30 @@
+FROM projaixdev/fe_base_image:latest
+
+# Set the environment variables
+ARG REACT_APP_SERVER_URL=https://dev-api-mgmt.projaix.com/
+ARG REACT_APP_BASE_API_URL=https://dev-api-mgmt.projaix.com/api/
+ARG REACT_APP_FILE_URL=https://dev-api-mgmt.projaix.com
+ARG NEW_BACKEND_URL=https://bi.projaix.com/
+ARG REACT_APP_DWH=https://dwh-pre-qa.projaix.com/
+ARG REACT_APP_WS_URL=wss://dwh-pre-qa.projaix.com/ws/flespi
+
+ENV REACT_APP_SERVER_URL=$REACT_APP_SERVER_URL
+ENV REACT_APP_BASE_API_URL=$REACT_APP_BASE_API_URL
+ENV REACT_APP_FILE_URL=$REACT_APP_FILE_URL
+ENV NEW_BACKEND_URL=$NEW_BACKEND_URL
+ENV REACT_APP_DWH=$REACT_APP_DWH
+ENV REACT_APP_WS_URL=$REACT_APP_WS_URL
+
+WORKDIR /app
+COPY .env.DEV .env
+COPY package*.json ./   
+
+RUN npm install
+
+COPY . .
+
+RUN npm run build
+
+EXPOSE 3000
+
+CMD npm run start

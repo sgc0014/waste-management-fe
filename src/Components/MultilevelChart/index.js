@@ -22,10 +22,15 @@ import Multilevelpie from 'fusioncharts/viz/multilevelpie';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import ReactFC from 'react-fusioncharts';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, onClickChart, onClickChart1, setAllFilter, setFilter } from '../../Redux/Action/filterAction';
+import {
+  filterStart,
+  onClickChart,
+  onClickChart1,
+  setAllFilter,
+  setFilter
+} from '../../Redux/Action/filterAction';
 import { translate } from '../../helpers/common';
 import { isEmpty } from 'lodash';
-
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Multilevelpie, FusionTheme);
@@ -58,7 +63,6 @@ const Typography2 = styled(MuiTypography, {
   margin: '10px'
 }));
 
-
 function getStyles(name, personName, theme) {
   return {
     fontWeight:
@@ -85,18 +89,17 @@ export default function MultilevelPieChart({
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const { group_by, selectedVechile } = useSelector((state) => state.filterReducer);
+  const { group_by, selectedVechile } = useSelector(
+    (state) => state.filterReducer
+  );
   const filterState = useSelector((state) => state.filterReducer);
-
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
 
   React.useEffect(() => {
-    setPersonName(
-      currentFilterStateData
-    )
-  }, [currentFilterStateData])
+    setPersonName(currentFilterStateData);
+  }, [currentFilterStateData]);
 
   const handleChange = (event) => {
     const {
@@ -126,75 +129,104 @@ export default function MultilevelPieChart({
     handleClose();
   };
   const handleSave = () => {
-
     dispatch(setFilter({ name: name, value: personName }));
 
     dispatch(filterStart());
     handleClose();
-
   };
   const chartClickEvent = (eventObj, dataObj, groupBy) => {
+    console.log(
+      'click triggered',
+      'eventObj',
+      eventObj,
+      'dataObj',
+      dataObj,
+      'groupBy',
+      'eventObj?.sender',
+      eventObj?.sender,
+      eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label
+    );
 
-    console.log('click triggered', 'eventObj', eventObj, 'dataObj', dataObj, 'groupBy', 'eventObj?.sender', eventObj?.sender, eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label)
-
-    if (eventObj && eventObj?.data && eventObj?.data?.toolText && eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label) {
-
+    if (
+      eventObj &&
+      eventObj?.data &&
+      eventObj?.data?.toolText &&
+      eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label
+    ) {
       const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
 
       //prevent click on chart center from activating action
-      if (
-        !eventObj?.data?.toolText.toLowerCase().includes('bin')
-
-      ) {
+      if (!eventObj?.data?.toolText.toLowerCase().includes('bin')) {
         //check if category is clicked or outer layer is clicked(vechile,zone,city)
 
-        if (label
-          && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('color') || label.toLowerCase().includes('capacity'))) {
-
+        if (
+          label &&
+          (label.toLowerCase().includes('capacity') ||
+            label.toLowerCase().includes('size') ||
+            label.toLowerCase().includes('position') ||
+            label.toLowerCase().includes('color') ||
+            label.toLowerCase().includes('capacity'))
+        ) {
           dispatch(onClickChart(label, name));
         } else {
-          const getCategoryName = eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label
+          const getCategoryName =
+            eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label;
 
-
-          if (groupBy && (groupBy?.name.toLowerCase().includes('vehicle'))) {
-
+          if (groupBy && groupBy?.name.toLowerCase().includes('vehicle')) {
             dispatch(onClickChart(label, 'selectedVechile', true));
           }
-          if (groupBy && (groupBy?.name.toLowerCase().includes('city'))) {
-
+          if (groupBy && groupBy?.name.toLowerCase().includes('city')) {
             dispatch(onClickChart(label, 'selectedCity', true));
           }
 
-          if (groupBy && (groupBy?.name.toLowerCase().includes('zone'))) {
-
+          if (groupBy && groupBy?.name.toLowerCase().includes('zone')) {
             dispatch(onClickChart(label, 'selectedZone', true));
           }
           //set category
           dispatch(onClickChart(getCategoryName, name));
-
         }
       }
     }
-
-
   };
-  console.log('data', data)
-  const allCategory = data.map(el => el?.category)
-  const allValue = data.map(el => el?.value)
+  console.log('data', data);
+  const allCategory = data.map((el) => el?.category);
+  const allValue = data.map((el) => el?.value);
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative', minHeight: '413px' }
-    } key={data && data[0] && data[0]?.category && `${allCategory[0].length} ${allValue.length} ${data[0]?.category[0]?.value}${data[0]?.category[0]?.label} ${data.length} ${filterState[name]} ${group_by?.name}`}>
+    <Card
+      sx={{ maxWidth: 345, position: 'relative', minHeight: '413px' }}
+      key={
+        data &&
+        data[0] &&
+        data[0]?.category &&
+        `${allCategory[0].length} ${allValue.length} ${data[0]?.category[0]?.value}${data[0]?.category[0]?.label} ${data.length} ${filterState[name]} ${group_by?.name}`
+      }
+    >
       <CardContent>
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
         </MuiTypography>
-        <MuiTypography sx={{ height: '33px' }} variant="h5">{total}</MuiTypography>
+        <MuiTypography sx={{ height: '33px' }} variant="h5">
+          {total}
+        </MuiTypography>
 
-        {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
-        {(average !== null) && (current !== null) && <Typography2>{translate(`Average per day`)}{' : '}<span style={{ fontWeight: 500 }}>{current}</span></Typography2>}
+        {average !== null && (
+          <Typography1 average={average} variant="h5">
+            {'('}
+            {average}
+            {'%)'}
+          </Typography1>
+        )}
+        {average !== null && current !== null && (
+          <Typography2>
+            {translate(`Average per day`)}
+            {' : '}
+            <span style={{ fontWeight: 500 }}>{current}</span>
+          </Typography2>
+        )}
         <MuiTypography variant="body2" color="text.secondary">
-          {filter && !!filter.length ? translate(`From ${filter}`) : ''}
-
+          {translate(filter) && !!filter.length
+            ? translate(`From ${filter}`)
+            : ''}
         </MuiTypography>
 
         <IconButton
@@ -209,31 +241,31 @@ export default function MultilevelPieChart({
         </IconButton>
       </CardContent>
 
-      {!isEmpty(data) && <ReactFC
-        type="multilevelpie"
-        width="100%"
-        height="300"
-        dataFormat="JSON"
-        dataSource={{
-          chart: {
-            ...chartConfig,
-            showValues: '0',
-            plotToolText: '$label, $dataValue <br> $percentValue of total',
-            "showPlotBorder": "1",
-            "pieborderthickness": "2",
-            "hoverfillcolor": "#CCCCCC",
-            "piebordercolor": "#FFFFFF",
-            "labelPosition": "inside",
-            "baseFontSize": "12",
-            "piefillalpha": "100",
+      {!isEmpty(data) && (
+        <ReactFC
+          type="multilevelpie"
+          width="100%"
+          height="300"
+          dataFormat="JSON"
+          dataSource={{
+            chart: {
+              ...chartConfig,
+              showValues: '0',
+              plotToolText: '$label, $dataValue <br> $percentValue of total',
+              showPlotBorder: '1',
+              pieborderthickness: '2',
+              hoverfillcolor: '#CCCCCC',
+              piebordercolor: '#FFFFFF',
+              labelPosition: 'inside',
+              baseFontSize: '12',
+              piefillalpha: '100'
+            },
 
-          },
-
-          "category": data
-        }}
-
-        fcEvent-dataplotClick={(el, d) => chartClickEvent(el, d, group_by)}
-      />}
+            category: data
+          }}
+          fcEvent-dataplotClick={(el, d) => chartClickEvent(el, d, group_by)}
+        />
+      )}
 
       <Popover
         id={id}
@@ -249,10 +281,11 @@ export default function MultilevelPieChart({
           horizontal: 'right'
         }}
         disableScrollLock={true}
-
       >
         <Box sx={{ p: 1 }}>
-          <MuiTypography sx={{ p: 2 }}>{translate("Filter Option")}</MuiTypography>
+          <MuiTypography sx={{ p: 2 }}>
+            {translate('Filter Option')}
+          </MuiTypography>
 
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
             <FormLabel>{filterTitle ?? translate('Select Graph')}</FormLabel>
@@ -264,7 +297,7 @@ export default function MultilevelPieChart({
               input={<OutlinedInput />}
               renderValue={(selected) => {
                 if (selected.length === 0) {
-                  return <em>Placeholder</em>;
+                  return <em>{translate('Placeholder')}</em>;
                 }
 
                 return selected.join('| ');
@@ -273,7 +306,7 @@ export default function MultilevelPieChart({
               inputProps={{ 'aria-label': 'Without label' }}
             >
               <MenuItem disabled value="">
-                <em>Placeholder</em>
+                <em>{translate('Placeholder')}</em>
               </MenuItem>
               {options &&
                 options.map((item) => (
@@ -282,7 +315,7 @@ export default function MultilevelPieChart({
                     value={item?.name}
                     style={getStyles(item?.name, personName, theme)}
                   >
-                    {item?.name}
+                    {translate(item?.name)}
                   </MenuItem>
                 ))}
             </Select>
@@ -298,7 +331,7 @@ export default function MultilevelPieChart({
               sx={{ ml: 'auto' }}
               onClick={handleResetFilter}
             >
-              {translate("Reset")}
+              {translate('Reset')}
             </Button>
             <Button
               variant="contained"
@@ -309,7 +342,7 @@ export default function MultilevelPieChart({
               onClick={handleSave}
               disabled={!!personName.length ? false : true}
             >
-              {translate("Apply")}
+              {translate('Apply')}
             </Button>
           </Box>
         </Box>

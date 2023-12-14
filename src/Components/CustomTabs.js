@@ -6,42 +6,54 @@ export const StyledTabs = styled((props) => (
     {...props}
     TabIndicatorProps={{ children: <span className="MuiTabs-indicatorSpan" /> }}
   />
-))
-  (({ theme, whatSection }) => ({
-    background: '#EBEBEB',
-    borderRadius: '29px',
-    padding: '4px 6px',
-    width: whatSection ? '100%' : '708px',
-    margin: '0 auto',
-    '& .MuiTabs-indicator': {
-      display: 'flex',
-      justifyContent: 'center',
-      backgroundColor: 'transparent',
-      display: 'none'
-    },
-    '& .MuiTabs-indicatorSpan': {
-      maxWidth: 0,
-      width: '100%',
-    },
-  }));
+))(({ theme, whatSection, whomSection, customWidth = false }) => ({
+  background: "#EBEBEB",
+  borderRadius: "29px",
+  padding: "4px 6px",
+  display: "flex",
+
+  width: customWidth
+    ? customWidth
+    : whomSection
+    ? "390px"
+    : whatSection
+    ? "100%"
+    : "708px",
+  margin: "0 auto",
+  "& .MuiTabs-indicator": {
+    display: "flex",
+    justifyContent: "center",
+    backgroundColor: "transparent",
+    display: "none",
+  },
+  "& .MuiTabs-indicatorSpan": {
+    maxWidth: 0,
+    width: "100%",
+  },
+  alignItems: "center",
+  flexDirection:
+    localStorage.getItem("language") === "he" ? "row-reverse" : "row",
+}));
 
 export const StyledTab = styled((props) => <Tab disableRipple {...props} />)(
   ({ theme, whatSection, whereSection }) => ({
-    textTransform: whereSection ? 'capitalize' :'none',
+    textTransform: whereSection ? "capitalize" : "none",
     fontWeight: theme.typography.fontWeightRegular,
     fontSize: theme.typography.pxToRem(15),
     marginRight: theme.spacing(1),
     color: theme.palette.text.primary,
-    paddingTop: '17px',
-    paddingBottom: '17px',
-    borderRadius: '29px',
-    width: whatSection ? '25%' : whereSection ? '33%' : '50%',
-    '&.Mui-selected': {
+    paddingTop: "17px",
+    paddingBottom: "17px",
+    borderRadius: "29px",
+
+
+    width: whatSection ? "25%" : whereSection ? "33%" : "50%",
+    "&.Mui-selected": {
       color: theme.palette.text.primary,
-      background: '#fff'
+      background: "#fff",
     },
-    '&.Mui-focusVisible': {
-      backgroundColor: 'rgba(100, 95, 228, 0.32)',
+    "&.Mui-focusVisible": {
+      backgroundColor: "rgba(100, 95, 228, 0.32)",
     },
-  }),
+  })
 );

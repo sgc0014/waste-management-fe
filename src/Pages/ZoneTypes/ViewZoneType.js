@@ -13,25 +13,27 @@ function ViewZoneTypeModal(props) {
       <Modal.Header closeButton>
         {props.viewAction && (
           <>
-            <Modal.Title>{translate("View_Zone_Type")}</Modal.Title>
+            <Modal.Title>{translate('View_Zone_Type')}</Modal.Title>
           </>
           //
         )}
         {props.editAction && (
           <>
-            <Modal.Title>{translate("Edit_Zone_Type")}</Modal.Title>
+            <Modal.Title>{translate('Edit_Zone_Type')}</Modal.Title>
           </>
           //
         )}
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body
+        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      >
         <Form>
           <Row>
             <Col lg={6}>
               <Form.Group className="zone-type-name" controlId="">
                 <Form.Label>
-                  {translate("Zone_Type_Name")}
-                  <span className="require-star">*</span>{" "}
+                  {translate('Zone_Type_Name')}
+                  <span className="require-star">*</span>{' '}
                 </Form.Label>
                 <Form.Control
                   type="name"
@@ -46,12 +48,12 @@ function ViewZoneTypeModal(props) {
 
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>{translate("Description")} </Form.Label>
+                <Form.Label>{translate('Description')} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
                     placeholder="Short_Description_Here_(50_words)"
-                    style={{ height: "100px" }}
+                    style={{ height: '100px' }}
                     // defaultValue={
                     //   nameDescriptionEdit
                     // }
@@ -62,10 +64,11 @@ function ViewZoneTypeModal(props) {
                 </FloatingLabel>
               </Form.Group>
             </Col>
-            {CheckIsItAccessible("assignCustomer", "customer") && (
+            {CheckIsItAccessible('assignCustomer', 'customer') && (
               <Col lg={12}>
                 <Form.Label>
-                  {translate("Assign_Customer(s)_to_Zone(s)")}
+                  {translate('Assign_Customer(s)_to_Zone(s)')}
+                  <span className="require-star">*</span>
                 </Form.Label>
                 <CustomMultiSelect
                   options={props.allCustomerNamesList}
@@ -78,7 +81,7 @@ function ViewZoneTypeModal(props) {
             )}
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>{translate("Created_by")}</Form.Label>
+                <Form.Label>{translate('Created_by')}</Form.Label>
                 <Form.Control
                   type="text"
                   placeholder="Admin 23-08-2022"
@@ -90,31 +93,33 @@ function ViewZoneTypeModal(props) {
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer
+        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      >
         <div className="model-footer-left">
           <Button
             className="btn-null"
             variant=""
             onClick={props.handleEditClose}
           >
-            {translate("Cancel")}
+            {translate('Cancel')}
           </Button>
         </div>
         <div className="model-footer-right">
           {!props.viewAction && !props.editAction ? (
             <Button className="btn-outline" variant="">
-              {translate("Save_&_Add_Another")}
+              {translate('Save_&_Add_Another')}
             </Button>
           ) : (
-            ""
+            ''
           )}
-          {CheckIsItAccessible("delete", "zonetype") && (
+          {CheckIsItAccessible('delete', 'zonetype') && (
             <Button
               className="btn-outline"
               variant=""
               onClick={() => props.handleLocationTypeDelete(props.editId)}
             >
-              {translate("Delete")}
+              {translate('Delete')}
             </Button>
           )}
           {!props.viewAction ? (
@@ -123,18 +128,18 @@ function ViewZoneTypeModal(props) {
               variant=""
               onClick={props.editZoneType}
             >
-              {translate("Save")}
+              {translate('Save')}
             </Button>
           ) : (
-            CheckIsItAccessible("change", "zonetype") && (
+            CheckIsItAccessible('change', 'zonetype') && (
               <Button
                 className="btn-fill"
                 variant=""
                 onClick={() => {
-                  props.handleLocationEdit(props.editId, "Edit");
+                  props.handleLocationEdit(props.editId, 'Edit');
                 }}
               >
-                {translate("Edit")}
+                {translate('Edit')}
               </Button>
             )
           )}

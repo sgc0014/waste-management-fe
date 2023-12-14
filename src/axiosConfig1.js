@@ -1,9 +1,9 @@
-import axios from 'axios';
+import axios from "axios";
 
 export const API = process.env.REACT_APP_DWH;
 
 const axios1 = axios.create({
-  baseURL: API
+  baseURL: API,
 });
 
 axios1.interceptors.request.use((config) => {

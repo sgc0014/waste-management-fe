@@ -239,7 +239,7 @@ export const getSingleVehicleUpdateResponse = (SingleVehicle) => {
 // Get all vehicle types
 export const getAllVehicleTypes = () => (dispatch) =>
   axios
-    .get("/fleet/VehicleTypes/")
+    .get("/fleet/allVehicleTypes/")
     .then((response) => dispatch(getAllVehicleTypesResponse(response.data)));
 
 export const getAllVehicleTypesResponse = (allVehicles) => {

@@ -82,6 +82,20 @@ export const getCityDetails = (id) => (dispatch) => {
     });
 };
 
+export const getCityLinked = (ids) => (dispatch) => {
+  dispatch(getCityDetailsRequest());
+  axios
+    .get(`city/allPlacesCity/?city_id=${ids.join(',')}`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getCityDetailsResponse(response.data));
+      } else dispatch(getCityDetailsError(response));
+    })
+    .catch((e) => {
+      dispatch(getCityDetailsError(e.response));
+    });
+};
+
 // Update city details
 export const updateCityDetailsRequest = () => ({
   type: GET_UPDATED_CITY_DETAILS_REQUEST,
@@ -178,7 +192,10 @@ export const getAllCitiesByCustomer =
       let baseurl = `/city/allCityByCustomer/${customerIds.join(",")}`;
       axios
         .get(baseurl)
-        .then((response) => ({ type: GET_ALL_CITIES, payload: response.data }))
+        .then((response) => {
+          console.log("response", response)
+          return dispatch({ type: GET_ALL_CITIES, payload: response.data })
+        })
         .catch((error) => ({
           type: GET_ALL_CITY_REQUEST_FAIL,
           payload: error.response,

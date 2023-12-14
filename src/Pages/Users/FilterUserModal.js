@@ -3,18 +3,33 @@ import { Col, Form, Row } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { CheckIsItAccessible } from "../../Helper";
-import { getAllCustomerNamesList, getAllCustomerUsers } from "../../Redux/Action/userAction";
+import {
+  getAllCustomerNamesList,
+  getAllCustomerUsers,
+} from "../../Redux/Action/userAction";
+import { translate } from "@/helpers/common";
 
-export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilter, setCreatedByFilter, setRoleByFilter, CustomersFilter ,setCustomersFilter, queryString, setQueryString }) => {
-
-  const { getAllCreatedByUser, allRoles,allCustomerNamesList } = useSelector(
+export const FilterUserModal = ({
+  onHide,
+  PageSize,
+  CreatedByFilter,
+  RoleByFilter,
+  setCreatedByFilter,
+  setRoleByFilter,
+  CustomersFilter,
+  setCustomersFilter,
+  queryString,
+  setQueryString,
+}) => {
+  const { getAllCreatedByUser, allRoles, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
   const dispatch = useDispatch();
- 
-  useEffect(()=> {
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
-  },[])
+
+  useEffect(() => {
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomerNamesList());
+  }, []);
   const applyFilter = () => {
     let queryString = "";
     if (CreatedByFilter !== "") {
@@ -23,12 +38,12 @@ export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilte
     if (RoleByFilter !== "") {
       queryString += "&role=" + RoleByFilter;
     }
-    let customerIds = '';
-    if(CustomersFilter?.length){
-      CustomersFilter?.forEach((item,index) => {
-        const temp = customerIds + item?.id
-        customerIds = temp + ((CustomersFilter.length - 1 !== index) ? ',' : '' );
-      })
+    let customerIds = "";
+    if (CustomersFilter?.length) {
+      CustomersFilter?.forEach((item, index) => {
+        const temp = customerIds + item?.id;
+        customerIds = temp + (CustomersFilter.length - 1 !== index ? "," : "");
+      });
     }
     if (customerIds !== "") {
       queryString += "&customer=" + customerIds;
@@ -40,14 +55,13 @@ export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilte
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header">
-        <h3>Filter Options</h3>
+        <h3>{translate("Filter Options")}</h3>
       </div>
       <div className="filter-body">
         <Row>
-        {
-            CheckIsItAccessible("assignCustomer", "customer") &&
+          {CheckIsItAccessible("assignCustomer", "customer") && (
             <Col lg={12}>
-              <Form.Label>Customer(s)</Form.Label>
+              <Form.Label>{translate("Customers")}</Form.Label>
               <CustomMultiSelect
                 options={allCustomerNamesList}
                 displayValue="customer_name"
@@ -56,15 +70,15 @@ export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilte
                 onRemove={(data) => setCustomersFilter(data)}
               />
             </Col>
-          }
+          )}
           <Col lg={12} className="">
-            <Form.Label>Created By</Form.Label>
+            <Form.Label>{translate("Created By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               defaultValue={CreatedByFilter}
               onChange={(e) => setCreatedByFilter(e.target.value)}
             >
-              <option value="">Select Created By</option>
+              <option value="">{translate("Select Created By")}</option>
               {getAllCreatedByUser?.map((data) => (
                 <option value={data?.id}>{data?.username}</option>
               ))}
@@ -73,7 +87,7 @@ export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilte
           <Col lg={12}>
             <Form.Group className=" " controlId="">
               <Form.Label>
-                Role
+                {translate("Role")}
                 <span className="require-star">*</span>{" "}
               </Form.Label>
               <Form.Select
@@ -81,9 +95,9 @@ export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilte
                 defaultValue={RoleByFilter}
                 onChange={(e) => setRoleByFilter(e.target.value)}
               >
-                <option value="">Select Role </option>
+                <option value="">{translate("Select Role")} </option>
                 {allRoles?.results?.map((data) => (
-                  <option value={data?.id}>{data?.name}</option>
+                  <option value={data?.id}>{translate(data?.name)}</option>
                 ))}
               </Form.Select>
             </Form.Group>
@@ -94,10 +108,10 @@ export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilte
         <div className="model-footer-left"></div>
         <div className="model-footer-right">
           <button type="button" className="btn-null btn" onClick={onHide}>
-            Cancel
+            {translate("Cancel")}
           </button>
           <button type="button" className="btn-fill btn" onClick={applyFilter}>
-            Save Place
+            {translate("Set Filters")}
           </button>
         </div>
       </div>

@@ -1,23 +1,24 @@
-import { Button, Col, Form, Modal, Row } from "react-bootstrap";
-import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
-import MapboxPolygon from "../../Components/Map/MapboxPolygon";
-import { CheckIsItAccessible } from "../../Helper";
-import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import activityZone from "../../assets/images/zone-polygon.svg";
-import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { getAllCustomers } from "./../../Redux/Action/userAction";
-import { toast } from "react-toastify";
-import { getZoneTypesList, saveZone } from "../../Redux/Action/zoneAction";
+import { Button, Col, Form, Modal, Row } from 'react-bootstrap';
+import GoogleSearchBox from '../../Components/Map/GoogleSearchBox';
+import MapboxPolygon from '../../Components/Map/MapboxPolygon';
+import { CheckIsItAccessible } from '../../Helper';
+import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
+import activityZone from '../../assets/images/zone-polygon.svg';
+import activityZoneDelete from '../../assets/images/zone-delete-polygon.svg';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { getAllCustomers } from './../../Redux/Action/userAction';
+import { toast } from 'react-toastify';
+import { getZoneTypesList, saveZone } from '../../Redux/Action/zoneAction';
 import {
   getAllVehicles,
   getAllVehicleGroups,
   getAllVehicleByCustomer,
-  getAllVehicleGroupByCustomer,
-} from "./../../Redux/Action/fleetAction";
-import { setInitialVal } from "./../../Redux/Action/zoneAction";
-import { translate } from "../../helpers/common";
+  getAllVehicleGroupByCustomer
+} from './../../Redux/Action/fleetAction';
+import { setInitialVal } from './../../Redux/Action/zoneAction';
+import { translate } from '../../helpers/common';
+import { getAllCitiesByCustomer } from '@/Redux/Action/cityAction';
 
 export const AddZoneModal = (props) => {
   const dispatch = useDispatch();
@@ -26,15 +27,19 @@ export const AddZoneModal = (props) => {
     (state) => state.zoneReducer
   );
   const { allCustomer } = useSelector((state) => state.userReducer);
+  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+
   const { Vehicles, allVehicleGroup } = useSelector(
     (state) => state.fleetReducer
   );
 
-  const [zoneName, setZoneName] = useState("");
-  const [selectedZoneType, setSelectedZoneType] = useState("");
-  const [address, setAddress] = useState("");
+  const [zoneName, setZoneName] = useState('');
+  const [selectedZoneType, setSelectedZoneType] = useState('');
+  const [address, setAddress] = useState('');
+  const [cities, setCities] = useState([]);
+
   const [feature, setFeature] = useState({ lat: -34.397, lng: 150.644 });
-  const [markerIcon, setMarkerIcon] = useState("");
+  const [markerIcon, setMarkerIcon] = useState('');
   const [polygonFeature, setPolygonFeature] = useState([]);
 
   const [customersOptions, setCustomersOptions] = useState([]);
@@ -47,11 +52,11 @@ export const AddZoneModal = (props) => {
   const [selectedVehicleGroups, setSelectedVehicleGroups] = useState([]);
 
   const resetForm = () => {
-    setZoneName("");
-    setSelectedZoneType("");
-    setAddress("");
+    setZoneName('');
+    setSelectedZoneType('');
+    setAddress('');
     setFeature({});
-    setMarkerIcon("");
+    setMarkerIcon('');
     setPolygonFeature([]);
     setSelectedCustomer([]);
     setSelectedVehicle([]);
@@ -59,7 +64,7 @@ export const AddZoneModal = (props) => {
   };
 
   useEffect(() => {
-    CheckIsItAccessible("assignCustomer", "customer") &&
+    CheckIsItAccessible('assignCustomer', 'customer') &&
       dispatch(getAllCustomers());
     dispatch(getZoneTypesList());
   }, []);
@@ -69,7 +74,7 @@ export const AddZoneModal = (props) => {
       setCustomersOptions(
         allCustomer?.results?.map((data) => ({
           id: data.id,
-          name: data.customer_name,
+          name: data.customer_name
         }))
       );
     }
@@ -86,7 +91,7 @@ export const AddZoneModal = (props) => {
       setVehicleGroupOptions(
         allVehicleGroup?.results?.map((data) => ({
           id: data.id,
-          name: data.vehicle_group_name,
+          name: data.vehicle_group_name
         }))
       );
     }
@@ -102,7 +107,7 @@ export const AddZoneModal = (props) => {
 
   useEffect(() => {
     if (SuccessAddZone.status === 201) {
-      toast.success("Zone created sucessfully.");
+      toast.success('Zone created sucessfully.');
       props.onSave();
       resetForm();
       dispatch(setInitialVal());
@@ -112,21 +117,34 @@ export const AddZoneModal = (props) => {
   }, [SuccessAddZone]);
 
   const validateZoneDetails = (zoneProps) => {
-    const { address, zoneName, selectedZoneType, polygonFeature } = zoneProps;
-    if (zoneName === "") {
-      toast.error("Please enter zone name");
+    const {
+      address,
+      zoneName,
+      selectedZoneType,
+      polygonFeature,
+      selectedCustomer
+    } = zoneProps;
+    if (zoneName === '') {
+      toast.error('Please enter zone name');
       return false;
     }
-    if (selectedZoneType === "") {
-      toast.error("Please select zone type");
+    if (selectedZoneType === '') {
+      toast.error('Please select zone type');
       return false;
     }
-    if (address === "") {
-      toast.error("Please enter address");
+    if (address === '') {
+      toast.error('Please enter address');
       return false;
     }
     if (polygonFeature <= 0) {
-      toast.error("Please add polygon on map");
+      toast.error('Please add polygon on map');
+      return false;
+    }
+    if (
+      CheckIsItAccessible('assignCustomer', 'customer') &&
+      selectedCustomer.length === 0
+    ) {
+      toast.error('Please select customer');
       return false;
     }
     return true;
@@ -138,11 +156,12 @@ export const AddZoneModal = (props) => {
       zoneName,
       selectedZoneType,
       polygonFeature,
+      selectedCustomer
     });
 
     let cordinates_data = {
       polygon_latlng: polygonFeature,
-      marker_latlng: feature,
+      marker_latlng: feature
     };
 
     const usersData = {
@@ -152,8 +171,25 @@ export const AddZoneModal = (props) => {
       customer: selectedCustomer?.map((data) => data.id),
       vehicles: selectedVehicles?.map((data) => data.id),
       vehicle_groups: selectedVehicleGroups?.map((data) => data.id),
+      link_city: cities.map((el) => el?.id)
     };
     validateStatus && dispatch(saveZone(usersData));
+  };
+
+  const handleAssignCities = (selectedTypeList = []) => {
+    setCities(selectedTypeList);
+  };
+
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    setSelectedCustomer(selectedCustomerList);
+    const customerIds = selectedCustomerList.map((el) => el?.id);
+
+    if (
+      customerIds.length > 0 &&
+      CheckIsItAccessible('assignCustomer', 'customer')
+    ) {
+      dispatch(getAllCitiesByCustomer(customerIds));
+    }
   };
 
   return (
@@ -161,22 +197,25 @@ export const AddZoneModal = (props) => {
       className="new-wastemgmt-model"
       show={props.visibility}
       onHide={props.onHide}
+      dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Add_New_Zone")}</Modal.Title>
+        <Modal.Title>{translate('Add_New_Zone')}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body
+        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      >
         <Form>
           <Row>
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  {translate("Zone_Name")}{" "}
-                  <span className="require-star">*</span>{" "}
+                  {translate('Zone_Name')}{' '}
+                  <span className="require-star">*</span>{' '}
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder={translate("Name_Here")}
+                  placeholder={translate('Name_Here')}
                   onChange={(e) => setZoneName(e.target.value)}
                 />
               </Form.Group>
@@ -185,16 +224,16 @@ export const AddZoneModal = (props) => {
             <Col lg={6}>
               <Form.Group className=" " controlId="">
                 <Form.Label>
-                  {translate("Zone_Type")}{" "}
-                  <span className="require-star">*</span>{" "}
+                  {translate('Zone_Type')}{' '}
+                  <span className="require-star">*</span>{' '}
                 </Form.Label>
                 <Form.Select
                   aria-label="Default select example"
                   onChange={(e) => setSelectedZoneType(e.target.value)}
                   value={selectedZoneType}
-                  placeholder={translate("Select")}
+                  placeholder={translate('Select')}
                 >
-                  <option value="">{translate("Select_Type")}</option>
+                  <option value="">{translate('Select_Type')}</option>
                   {allZoneType?.results?.map((data, index) => {
                     return (
                       <option key={index} value={data.id}>
@@ -209,7 +248,7 @@ export const AddZoneModal = (props) => {
             <Col lg={12}>
               <Form.Group className="location-select">
                 <Form.Label>
-                  {translate("Address")} <span className="require-star">*</span>{" "}
+                  {translate('Address')} <span className="require-star">*</span>{' '}
                 </Form.Label>
                 <GoogleSearchBox
                   handleAddressCoords={(data) => {
@@ -223,7 +262,7 @@ export const AddZoneModal = (props) => {
               </Form.Group>
               <p className="location-sub-text">
                 {translate(
-                  "Drag_the_map_marker_to_point_location._Address_field_given_above_can_be_used_to_search_location."
+                  'Drag_the_map_marker_to_point_location._Address_field_given_above_can_be_used_to_search_location.'
                 )}
               </p>
             </Col>
@@ -236,13 +275,13 @@ export const AddZoneModal = (props) => {
                   onClick={(e) => {
                     document
                       .querySelector(
-                        ".new-zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_polygon"
+                        '.new-zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_polygon'
                       )
                       .click();
                   }}
                 >
-                  <img src={activityZone} alt="" /> {translate("Polygon_Tool")}{" "}
-                  ({translate("P")})
+                  <img src={activityZone} alt="" /> {translate('Polygon_Tool')}{' '}
+                  ({translate('P')})
                 </Button>
                 <Button
                   variant=""
@@ -250,13 +289,13 @@ export const AddZoneModal = (props) => {
                   onClick={(e) => {
                     document
                       .querySelector(
-                        ".new-zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_trash"
+                        '.new-zone-map .mapboxgl-ctrl-group button.mapbox-gl-draw_trash'
                       )
                       .click();
                   }}
                 >
-                  <img src={activityZoneDelete} alt="" />{" "}
-                  {translate("Delete_Polygon")}
+                  <img src={activityZoneDelete} alt="" />{' '}
+                  {translate('Delete_Polygon')}
                 </Button>
               </div>
             </Col>
@@ -273,35 +312,49 @@ export const AddZoneModal = (props) => {
             </Col>
             <Row>
               <Col lg={12}>
-                {CheckIsItAccessible("assignCustomer", "customer") && (
+                {CheckIsItAccessible('assignCustomer', 'customer') && (
                   <Form.Group
                     className="mb-6 zone-type-created add-location-field"
                     controlId=""
                   >
                     <Form.Label>
-                      {translate("Assign_Customer(s)_to_Zone(s)")}
+                      {translate('Assign_Customer(s)_to_Zone(s)')}
+                      <span className="require-star">*</span>
                     </Form.Label>
                     <CustomMultiSelect
                       options={customersOptions}
                       displayValue="name"
                       selectedValues={selectedCustomer}
-                      onSelect={setSelectedCustomer}
-                      onRemove={setSelectedCustomer}
+                      onSelect={handleAssignCustomer}
+                      onRemove={handleAssignCustomer}
                     />
                   </Form.Group>
                 )}
+                <Col lg={12} className="my-3">
+                  <Form.Label>{translate('Link City')}</Form.Label>
+                  <CustomMultiSelect
+                    singleSelect
+                    options={
+                      selectedCustomer.length === 0 ? Cities : allCity?.results
+                    }
+                    displayValue={'name'}
+                    selectedValues={cities}
+                    onSelect={(data) => handleAssignCities(data)}
+                    onRemove={(data) => handleAssignCities(data)}
+                  />
+                </Col>
                 <Form.Group
                   className="mb-3 zone-type-created add-location-field"
                   controlId=""
                 >
-                  <Form.Label>{translate("Add_Vehicles_to_Zone")}</Form.Label>
+                  <Form.Label>{translate('Add_Vehicles_to_Zone')}</Form.Label>
                   <CustomMultiSelect
                     options={vehicleOptions}
                     displayValue="vehicle_name"
                     selectedValues={selectedVehicles}
                     onSelect={setSelectedVehicle}
                     onRemove={setSelectedVehicle}
-                    placeholder={translate("Select")}
+                    placeholder={translate('Select')}
                   />
                 </Form.Group>
                 <Form.Group
@@ -309,7 +362,7 @@ export const AddZoneModal = (props) => {
                   controlId=""
                 >
                   <Form.Label>
-                    {translate("Add_Vehicle_Group(s)_to_Zone")}
+                    {translate('Add_Vehicle_Group(s)_to_Zone')}
                   </Form.Label>
                   <CustomMultiSelect
                     options={vehicleGroupOptions}
@@ -317,7 +370,7 @@ export const AddZoneModal = (props) => {
                     selectedValues={selectedVehicleGroups}
                     onSelect={setSelectedVehicleGroups}
                     onRemove={setSelectedVehicleGroups}
-                    placeholder={translate("Select")}
+                    placeholder={translate('Select')}
                   />
                 </Form.Group>
               </Col>
@@ -325,15 +378,18 @@ export const AddZoneModal = (props) => {
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer className="modelfooter">
+      <Modal.Footer
+        className="modelfooter"
+        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      >
         <div className="model-footer-left"></div>
 
         <div className="model-footer-right">
           <Button className="btn-null" variant="" onClick={props.onCancel}>
-            {translate("Cancel")}
+            {translate('Cancel')}
           </Button>
           <Button className="btn-fill" variant="" onClick={saveZoneDetails}>
-            {translate("Save")}
+            {translate('Save')}
           </Button>
         </div>
       </Modal.Footer>
