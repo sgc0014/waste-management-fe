@@ -23,6 +23,7 @@ import "./custom.css";
 // import Test from '../../../assets/images/Marker.png';
 import PopoverSearch from "@/Components/PopoverSearch";
 import {
+  filterStart,
   resetFilterAndFilter,
   setAllFilter,
   setFilter,
@@ -160,7 +161,6 @@ export default function MapHeader() {
           filterName: "selectLiftTypeOptions",
           singleSelect: true,
         },
-     
       ];
     }
     if (dashboardType === "container") {
@@ -292,7 +292,23 @@ export default function MapHeader() {
             : vechiles.length
         }
         value={dashboardType === "input3" ? inputVechiles : vechiles}
-        onClick={(v) => {}}
+        onClick={(v) => {
+          if (selectedVechile.includes(v)) {
+            dispatch(
+              setAllFilter({
+                selectedVechile: selectedVechile.filter((a) => a !== v),
+              })
+            );
+            dispatch(filterStart());
+            return;
+          }
+          dispatch(
+            setAllFilter({
+              selectedVechile: [...selectedVechile, v],
+            })
+          );
+          dispatch(filterStart());
+        }}
       />
 
       {/* Vehicle Performance */}
@@ -319,11 +335,41 @@ export default function MapHeader() {
             : vechiles
         }
         onClick={(v) => {
-          // if(dashboardType === 'container'){
-          //   dispatch(setAllFilter({
-          //     selectedContainers:se[...selectedContainers,v]
-          //   }))
-          // }
+          if (dashboardType === "container") {
+            if (selectedContainers.includes(v)) {
+              dispatch(
+                setAllFilter({
+                  selectedContainers: selectedContainers.filter((a) => a !== v),
+                })
+              );
+              dispatch(filterStart());
+
+              return;
+            }
+            dispatch(
+              setAllFilter({
+                selectedContainers: [...selectedContainers, v],
+              })
+            );
+            dispatch(filterStart());
+          } else {
+            if (selectedVechile.includes(v)) {
+              dispatch(
+                setAllFilter({
+                  selectedVechile: selectedVechile.filter((a) => a !== v),
+                })
+              );
+              dispatch(filterStart());
+
+              return;
+            }
+            dispatch(
+              setAllFilter({
+                selectedVechile: [...selectedVechile, v],
+              })
+            );
+            dispatch(filterStart());
+          }
         }}
         selected={
           dashboardType === "container" ? selectedContainers : selectedVechile
@@ -353,10 +399,42 @@ export default function MapHeader() {
             ? Region.map((e) => e?.name)
             : Sites.map((e) => e?.name)
         }
-        selected={[group_by?.value]}
+        selected={
+          group_by?.name === "City"
+            ? selectedCity
+            : group_by?.name === "Vehicle"
+            ? selectedVechile
+            : group_by?.name === "Region"
+            ? selectedRegion
+            : selectedSite
+        }
         subtitle={group_by?.name}
         showSubtitle
-        onClick={(v) => {}}
+        onClick={(v) => {
+          let filterKey =  group_by?.name === "City"
+          ? 'selectedCity'
+          : group_by?.name === "Vehicle"
+          ? 'selectedVechile'
+          : group_by?.name === "Region"
+          ? 'selectedRegion'
+          : 'selectedSite'
+            if (filterState[filterKey].includes(v)) {
+              dispatch(
+                setAllFilter({
+                  [filterKey]: filterState[filterKey].filter((a) => a !== v),
+                })
+              );
+              dispatch(filterStart());
+
+              return;
+            }
+            dispatch(
+              setAllFilter({
+                [filterKey]: [...filterState[filterKey], v],
+              })
+            );
+            dispatch(filterStart());
+        }}
       />
 
       <WhatPopover
@@ -520,6 +598,8 @@ export const PopSearch = ({
         })
       );
     }
+    dispatch(filterStart());
+
   };
   const removeValue = (v) => {
     dispatch(
@@ -528,6 +608,8 @@ export const PopSearch = ({
         value: filterState[filterName].filter((el) => el !== v),
       })
     );
+    dispatch(filterStart());
+
   };
 
   const isSelectedAll = selected.length === value.length;
@@ -548,6 +630,8 @@ export const PopSearch = ({
         })
       );
     }
+    dispatch(filterStart());
+
   };
   return (
     <Box p={"10px"}>
