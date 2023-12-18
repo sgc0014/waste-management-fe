@@ -250,10 +250,10 @@ export const AddContainerDialog = (props) => {
     if (validationStatus) {
       setDisableSave(true);
       form.geofence_radius = geofenceRadius;
-      form["city"] = cities && !!cities?.length ? [cities[0]?.id] : []
-      form["zone"] = zones && !!zones?.length ? [zones[0]?.id] : []
-      form["region"] = region && !!region?.length ? [region[0]?.id] : []
-      form["site"] = site && !!site?.length ? [site[0]?.id] : []
+      form["city"] = cities && !!cities?.length ? cities[0]?.id : null
+      form["zone"] = zones && !!zones?.length ? zones[0]?.id : null
+      form["region"] = region && !!region?.length ? region[0]?.id : null
+      form["site"] = site && !!site?.length ? site[0]?.id : null
       form["customer"] = VehicleCustomer?.map((item) => item?.id);
 
       addContainer(form)

@@ -93,10 +93,10 @@ export const EditContainerDialog = (props) => {
       ? props?.singleContainer.customer
       : []
   );
-  const [region, setRegion] = useState(form?.region ?? []);
-  const [site, setSite] = useState(form?.site ?? []);
-  const [cities, setCities] = useState(form?.city ?? []);
-  const [zones, setZones] = useState(form?.zone ?? []);
+  const [region, setRegion] = useState([form?.region] ?? []);
+  const [site, setSite] = useState([form?.site] ?? []);
+  const [cities, setCities] = useState([form?.city] ?? []);
+  const [zones, setZones] = useState([form?.zone] ?? []);
   const [locations, setLocations] = useState([form?.location]);
   const [wasteFractions, setWasteFractions] = useState(
     props?.singleContainer?.waste_fraction
@@ -313,10 +313,10 @@ export const EditContainerDialog = (props) => {
       console.log('before>>>', formData, form);
       console.log('cities>>>', cities, [cities[0]?.id]);
       formData['container_type'] = types[0];
-      formData['city'] = cities && !!cities?.length ? [cities[0]?.id] : [];
-      formData['zone'] = zones && !!zones?.length ? [zones[0]?.id] : [];
-      formData['region'] = region && !!region?.length ? [region[0]?.id] : [];
-      formData['site'] = site && !!site?.length ? [site[0]?.id] : [];
+      formData['city'] = cities && !!cities?.length ? cities[0]?.id : null;
+      formData['zone'] = zones && !!zones?.length ? zones[0]?.id : null;
+      formData['region'] = region && !!region?.length ? region[0]?.id : null;
+      formData['site'] = site && !!site?.length ? site[0]?.id : null;
       formData['location'] = locations.length ? locations[0] : null;
       // formData["waste_fraction"] = wasteFractions.length
       //   ? wasteFractions[0]
