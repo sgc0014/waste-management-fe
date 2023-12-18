@@ -102,6 +102,7 @@ const SetPassword = React.lazy(() => import('../Pages/Users/SetPassword'));
 
 const AdminDash = React.lazy(() => import('@/Pages/AdminDashboard/setup'));
 const AdminGeneral = React.lazy(() => import('@/Pages/AdminDashboard/general'));
+const AdminContract = React.lazy(() => import('@/Pages/AdminDashboard/Contract/AddContract'));
 
 
 export default function RoutesWrapper() {
@@ -216,6 +217,7 @@ export default function RoutesWrapper() {
           <Route path="/notifications" element={<Notifications />} />
           <Route path="/admin/setup" element={<AdminDash />} />
           <Route path="/admin/general" element={<AdminGeneral />} />
+          <Route path="/admin/contract" element={<AdminContract />} />
         </Route>
         <Route
           element={

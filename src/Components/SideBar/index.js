@@ -1115,7 +1115,7 @@ const SideBar = () => {
                     path !== "/roles" &&
                     path !== "/myprofile" &&
                     path !== "/generalSettings" &&
-                    path !== "/admin/setup" &&
+                    !path.includes("/admin") &&
                     path !== "/admin/general" &&
                     path !== "/driver-dashboard" &&
                     path.indexOf("userdetail") === -1 ? (
@@ -1949,7 +1949,7 @@ const SideBar = () => {
                         </div>
                       </>
                     )}
-                    {(path === "/admin/setup" || path === "/admin/general") && (
+                    {(path === "/admin/setup" || path === "/admin/general"|| path === "/admin/contract") && (
                       <>
                         <div
                           className="sidebar-view"
