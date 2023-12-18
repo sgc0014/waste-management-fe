@@ -302,7 +302,8 @@ export const EditContainerDialog = (props) => {
       zones,
       region,
       site,
-      locations
+      locations ,
+      customer:VehicleCustomer
     });
     if (validationStatus) {
       e.preventDefault();
@@ -873,6 +874,8 @@ export const EditContainerDialog = (props) => {
                     >
                       <label className="form-label">
                         {translate('Customer(s)')}
+                    <span className="require-star">*</span>
+
                       </label>
                       <CustomMultiSelect
                         options={CustomersOptions}
