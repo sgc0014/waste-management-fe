@@ -70,11 +70,14 @@ function Vehicles({
   selectedVechile,
   setSelectedVechile,
   stateDashboardType,
-  handleFilter
+  handleFilter,
+  selectedVechileType, setSelectedVechileType
 }) {
   const sliderRef = useRef();
 
   const { inputVechiles } = useSelector((state) => state.filterReducer);
+  const { allVehicleType } = useSelector((state) => state.fleetTypeReducer);
+  
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const [active, setActive] = useState("plate");
@@ -101,12 +104,12 @@ function Vehicles({
         name: translate("Truck Type"),
         value: "type",
 
-        options: [],
-        selected: selectedVechile,
-        setSelected: setSelectedVechile,
+        options: allVehicleType?.results,
+        selected: selectedVechileType,
+        setSelected: setSelectedVechileType,
       },
     ]);
-  }, [selectedVechile, stateDashboardType]);
+  }, [selectedVechile, stateDashboardType,selectedVechileType]);
 
   useEffect(() => {
     setActiveData(options.find((el) => el?.value === active));

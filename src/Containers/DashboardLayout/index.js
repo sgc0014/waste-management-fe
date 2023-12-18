@@ -35,7 +35,7 @@ import {
   getAllRegionWithLimitedData,
   getRegionList,
 } from "@/Redux/Action/regionAction";
-import { getAllVehicleTypes } from "@/Redux/Action/fleetTypeAction";
+import { getAllVehicleTypes, getAllVehiclesTypes } from "@/Redux/Action/fleetTypeAction";
 import {
   GET_ALL_CONTAINER_LIMITED_SUCCESS,
   GET_ALL_CONTAINER_SUCCESS,
@@ -122,6 +122,7 @@ const LayoutContainer = ({ children }) => {
   const [activeTab, setActiveTab] = React.useState(null);
 
   const [stateSelectedCity, setSelectedCity] = useState([]);
+  const [selectedVechileType, setSelectedVechileType] = useState([]);
   const [stateSelectedRegion, setSelectedRegion] = useState([]);
   const [stateSelectedSite, setSelectedSite] = useState([]);
   const [stateSelectedZone, setSelectedZone] = useState([]);
@@ -194,6 +195,7 @@ const LayoutContainer = ({ children }) => {
   const handleFilter = (loading = true) => {
     dispatch(
       setAllFilter({
+        selectedVechileType:selectedVechileType,
         selectedDate: stateSelectedDate,
         selectedRange: stateSelectedRange,
         selectedRegion: stateSelectedRegion,
@@ -249,6 +251,7 @@ const LayoutContainer = ({ children }) => {
     dispatch(getAllCitiesWithLimitedData());
     dispatch(getAllZonesWithLimitedData());
     dispatch(getAllVehicleLimited());
+    dispatch(getAllVehiclesTypes());
   }, []);
 
   useEffect(() => {
@@ -381,6 +384,8 @@ const LayoutContainer = ({ children }) => {
                   setSelectedRegion={setSelectedRegion}
                   stateSelectedSite={stateSelectedSite}
                   setSelectedSite={setSelectedSite}
+                  selectedVechileType={selectedVechileType}
+                  setSelectedVechileType={setSelectedVechileType}
                 />
               </Box>
             </Toolbar>

@@ -604,6 +604,7 @@ const initialState = {
   selectedExitPoint: [],
   truckWeightEntranceMarker: [],
   truckWeightExitMarker: [],
+  selectedVechileType:[]
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -678,6 +679,7 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         selectedMeasures: initialState.selectedMeasures,
         selectedCity: initialState.selectedCity,
+        selectedVechileType: initialState.selectedVechileType,
         selectedSite: initialState.selectedSite,
         selectedRegion: initialState.selectedRegion,
         selectSerial: initialState.selectSerial,

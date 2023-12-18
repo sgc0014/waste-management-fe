@@ -22,10 +22,9 @@ const StyledChip1 = styled((props) => {
   }
 }));
 
-function Vehicles({ selectedVechile, setSelectedVechile, options }) {
+function Vehicles({ selectedVechile, setSelectedVechile, options,search,setSearch }) {
   const sliderRef = useRef();
 
-  const [search, setSearch] = useState('');
 
   const scrollToLeft = () => {
     const sliderElement = sliderRef.current;

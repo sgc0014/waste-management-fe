@@ -42,7 +42,8 @@ function TrashOrigin({
   setStateDashboardType,
   stateGroupBy,
   setStateGroupBy,
-  handleFilter
+  handleFilter,
+  selectedVechileType, setSelectedVechileType
 }) {
   const [search, setSearch] = useState('');
 
@@ -186,6 +187,8 @@ function TrashOrigin({
                 stateDashboardType={stateDashboardType}
                 search={search}
                 handleFilter={handleFilter}
+                selectedVechileType={selectedVechileType}
+                setSelectedVechileType={setSelectedVechileType}
               />
             </Box>
             <Box m={'10px 15px 0 0'}>
