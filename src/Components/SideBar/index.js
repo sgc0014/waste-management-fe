@@ -38,9 +38,9 @@ import interactiveMapInactiveSvg from "../../assets/images/interactiveMapInactiv
 import accountcircle from "../../assets/images/account_circle.svg";
 import workplanSvg from "../../assets/images/workplan.svg";
 import inactiveWorkplanSvg from "../../assets/images/inActivemapFilter.svg";
-import basic_setup from "../../assets/images/basic_setup.png";
+import basic_setup from "../../assets/images/basic_setup.svg";
 import contractsIcon from "../../assets/images/Contracts.svg";
-import tune from "../../assets/images/tune.png";
+import tune from "../../assets/images/tune.svg";
 import settings_sidebar from "../../assets/images/settings-sidebar.svg";
 import delete_sidebar from "../../assets/images/delete-sidebar.svg";
 import userIcon from "../../../src/assets/images/userIcon.svg";
@@ -149,6 +149,9 @@ const SideBar = () => {
   const handleLogout = () => {
     dispatch(logout());
     navigate("/");
+  };
+  const handleAdminDash = () => {
+    navigate("/admin/setup");
   };
 
   const [sidebarShow, setSidebarShow] = useState(false);
@@ -299,12 +302,12 @@ const SideBar = () => {
         style={{
           zIndex:
             path.includes("dashboard") ||
-              path.includes("reports") ||
-              path.includes("workplan") ||
-              path.includes("newWorkplan") ||
-              path.includes("interactivemap") ||
-              path.includes("previewWorkplan") ||
-              path.includes("notifications")
+            path.includes("reports") ||
+            path.includes("workplan") ||
+            path.includes("newWorkplan") ||
+            path.includes("interactivemap") ||
+            path.includes("previewWorkplan") ||
+            path.includes("notifications")
               ? "1100"
               : "",
         }}
@@ -400,36 +403,36 @@ const SideBar = () => {
                           {(localStorage.getItem("role") ===
                             "serviceProvider" ||
                             localStorage.getItem("role") === "admin") && (
-                              // {CheckIsItAccessible("menu", "contract") ? (
-                              <OverlayTrigger
-                                placement={
-                                  localStorage.getItem("language") === "he"
-                                    ? "left"
-                                    : "right"
+                            // {CheckIsItAccessible("menu", "contract") ? (
+                            <OverlayTrigger
+                              placement={
+                                localStorage.getItem("language") === "he"
+                                  ? "left"
+                                  : "right"
+                              }
+                              delay={{ show: 250, hide: 400 }}
+                              overlay={ContractTooltip}
+                            >
+                              <Nav.Link
+                                onClick={() => navigate("/contracts")}
+                                className={
+                                  location.pathname.includes("contracts")
+                                    ? "active"
+                                    : ""
                                 }
-                                delay={{ show: 250, hide: 400 }}
-                                overlay={ContractTooltip}
                               >
-                                <Nav.Link
-                                  onClick={() => navigate("/contracts")}
-                                  className={
+                                <img
+                                  src={
                                     location.pathname.includes("contracts")
-                                      ? "active"
-                                      : ""
+                                      ? listicon1
+                                      : listicon1_inactive
                                   }
-                                >
-                                  <img
-                                    src={
-                                      location.pathname.includes("contracts")
-                                        ? listicon1
-                                        : listicon1_inactive
-                                    }
-                                    alt=""
-                                  />
-                                  {/* <MdDashboard />{" "} */}
-                                </Nav.Link>
-                              </OverlayTrigger>
-                            )}
+                                  alt=""
+                                />
+                                {/* <MdDashboard />{" "} */}
+                              </Nav.Link>
+                            </OverlayTrigger>
+                          )}
                           <OverlayTrigger
                             placement={
                               localStorage.getItem("language") === "he"
@@ -545,8 +548,9 @@ const SideBar = () => {
                                 />
                               </Nav.Link>
                             </OverlayTrigger>
-                          )
-                            : ""}
+                          ) : (
+                            ""
+                          )}
                           <OverlayTrigger
                             placement={
                               localStorage.getItem("language") === "he"
@@ -669,7 +673,10 @@ const SideBar = () => {
                     {path === "/contracts" ? (
                       <div className="sidebar-view myContracts">
                         {allContracts?.results?.length === 0 && (
-                          <div className="sidebar-view-page-title" style={getLanguageBasedAlignmentTable()}>
+                          <div
+                            className="sidebar-view-page-title"
+                            style={getLanguageBasedAlignmentTable()}
+                          >
                             <h6>{translate("My Contracts")}</h6>
                           </div>
                         )}
@@ -703,7 +710,10 @@ const SideBar = () => {
                             {allContracts?.results?.length > 0 && (
                               <>
                                 <div className="my-contracts-stiky-inner">
-                                  <div className="sidebar-view-page-title pt-4 mt-0 txt-left" style={getLanguageBasedAlignmentTable()}>
+                                  <div
+                                    className="sidebar-view-page-title pt-4 mt-0 txt-left"
+                                    style={getLanguageBasedAlignmentTable()}
+                                  >
                                     <h6>{translate("My Contracts")}</h6>
                                   </div>
                                   <div className="table-top-left mt-4 mb-4 justify-content-start">
@@ -746,7 +756,6 @@ const SideBar = () => {
                                           dispatch(ShowCurrentContract(true));
                                         }}
                                         role="button"
-
                                         key={index}
                                         className={`${
                                           showAddNewContract &&
@@ -756,17 +765,15 @@ const SideBar = () => {
                                             : ""
                                         } contract-main d-flex align-items-center`}
                                       >
-                                        <div
-                                          className="d-flex"
-
-                                        >
+                                        <div className="d-flex">
                                           <div className="contract-sidebar-icon">
                                             <img src={contractsIcon} alt="" />
                                           </div>
                                           <div className="contract-detail">
                                             <h5>{data.contract_name}</h5>
                                             <p>
-                                              {translate("By")}  {data?.created_by?.username}
+                                              {translate("By")}{" "}
+                                              {data?.created_by?.username}
                                             </p>
                                           </div>
                                         </div>
@@ -997,7 +1004,7 @@ const SideBar = () => {
                                       style={{
                                         transform:
                                           localStorage.getItem("language") ===
-                                            "he"
+                                          "he"
                                             ? "rotate(180deg)"
                                             : "",
                                       }}
@@ -1010,12 +1017,12 @@ const SideBar = () => {
                                         position: "absolute",
                                         left:
                                           localStorage.getItem("language") ===
-                                            "he"
+                                          "he"
                                             ? undefined
                                             : "100%",
                                         right:
                                           localStorage.getItem("language") ===
-                                            "he"
+                                          "he"
                                             ? "100%"
                                             : undefined,
 
@@ -1081,6 +1088,12 @@ const SideBar = () => {
                                 )}
                                 <li>
                                   <div
+                                    onClick={handleAdminDash}
+                                    style={{ cursor: "pointer" }}
+                                  >
+                                    {translate("Admin Dashboard")}
+                                  </div>
+                                  <div
                                     onClick={handleLogout}
                                     style={{ cursor: "pointer" }}
                                   >
@@ -1109,7 +1122,10 @@ const SideBar = () => {
                       <div>
                         {path !== "/contracts" && (
                           <div className="sidebar-view">
-                            <div className="sidebar-view-page-title" style={getLanguageBasedAlignmentTable()}>
+                            <div
+                              className="sidebar-view-page-title"
+                              style={getLanguageBasedAlignmentTable()}
+                            >
                               <h6
                                 style={{
                                   textAlign:
@@ -1135,10 +1151,11 @@ const SideBar = () => {
                                 </p>
                               )}
                               <div
-                                className={`subMenu-List ${localStorage.getItem("language") === "he"
-                                  ? "rtl"
-                                  : ""
-                                  }`}
+                                className={`subMenu-List ${
+                                  localStorage.getItem("language") === "he"
+                                    ? "rtl"
+                                    : ""
+                                }`}
                               >
                                 <Accordion
                                   defaultActiveKey={getDefaultActiveKey(
@@ -1514,8 +1531,7 @@ const SideBar = () => {
                                                 : ""
                                             }
                                           >
-                                            <li
-                                            >
+                                            <li>
                                               {translate("Vehicles Types")}{" "}
                                             </li>
                                           </Nav.Link>
@@ -1572,77 +1588,77 @@ const SideBar = () => {
                                       "view",
                                       "containertype"
                                     )) && (
-                                      <Accordion.Item eventKey="3">
-                                        <Accordion.Header>
-                                          <img
-                                            src={listicon15}
-                                            style={{ height: "14px" }}
-                                            alt=""
-                                          />
-                                          {translate("Containers")}
-                                        </Accordion.Header>
-                                        <Accordion.Body>
-                                          <Nav className="">
-                                            {CheckIsItAccessible(
-                                              "view",
-                                              "container"
-                                            ) && (
-                                                <Nav.Link
-                                                  onClick={() =>
-                                                    navigate("/container")
-                                                  }
-                                                  className={
-                                                    path === "/container"
-                                                      ? "active"
-                                                      : ""
-                                                  }
-                                                >
-                                                  {translate("Containers_1")}{" "}
-                                                </Nav.Link>
-                                              )}
-                                            {CheckIsItAccessible(
-                                              "view",
-                                              "containertype"
-                                            ) && (
-                                                <Nav.Link
-                                                  onClick={() =>
-                                                    navigate("/containerType")
-                                                  }
-                                                  className={
-                                                    path === "/containerType"
-                                                      ? "active"
-                                                      : ""
-                                                  }
-                                                >
-                                                  {translate("Container Types")}{" "}
-                                                </Nav.Link>
-                                              )}
-                                            {CheckIsItAccessible(
-                                              "view",
-                                              "containergroup"
-                                            ) && (
-                                                <Nav.Link
-                                                  onClick={() =>
-                                                    navigate("/containerGroup")
-                                                  }
-                                                  className={
-                                                    path === "/containerGroup"
-                                                      ? "active"
-                                                      : ""
-                                                  }
-                                                >
-                                                  {translate("Container Groups")}{" "}
-                                                </Nav.Link>
-                                              )}
-                                          </Nav>
-                                        </Accordion.Body>
-                                      </Accordion.Item>
-                                    )}
+                                    <Accordion.Item eventKey="3">
+                                      <Accordion.Header>
+                                        <img
+                                          src={listicon15}
+                                          style={{ height: "14px" }}
+                                          alt=""
+                                        />
+                                        {translate("Containers")}
+                                      </Accordion.Header>
+                                      <Accordion.Body>
+                                        <Nav className="">
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "container"
+                                          ) && (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                navigate("/container")
+                                              }
+                                              className={
+                                                path === "/container"
+                                                  ? "active"
+                                                  : ""
+                                              }
+                                            >
+                                              {translate("Containers_1")}{" "}
+                                            </Nav.Link>
+                                          )}
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "containertype"
+                                          ) && (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                navigate("/containerType")
+                                              }
+                                              className={
+                                                path === "/containerType"
+                                                  ? "active"
+                                                  : ""
+                                              }
+                                            >
+                                              {translate("Container Types")}{" "}
+                                            </Nav.Link>
+                                          )}
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "containergroup"
+                                          ) && (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                navigate("/containerGroup")
+                                              }
+                                              className={
+                                                path === "/containerGroup"
+                                                  ? "active"
+                                                  : ""
+                                              }
+                                            >
+                                              {translate("Container Groups")}{" "}
+                                            </Nav.Link>
+                                          )}
+                                        </Nav>
+                                      </Accordion.Body>
+                                    </Accordion.Item>
+                                  )}
                                 </Accordion>
                               </div>
                               {(CheckIsItAccessible("view", "object") ||
                                 CheckIsItAccessible("view", "city")) &&
-                                localStorage.getItem("role") === "admin" ? (
+                              localStorage.getItem("role") === "admin" ? (
                                 <p
                                   style={{
                                     textAlign:
@@ -1758,8 +1774,14 @@ const SideBar = () => {
                       (path.indexOf("userdetail") !== -1 &&
                         path !== "/driver-dashboard") ? (
                       <>
-                        <div className="sidebar-view" style={getLanguageBasedAlignmentTable()} >
-                          <div className="sidebar-view-page-title" style={getLanguageBasedAlignmentTable()}>
+                        <div
+                          className="sidebar-view"
+                          style={getLanguageBasedAlignmentTable()}
+                        >
+                          <div
+                            className="sidebar-view-page-title"
+                            style={getLanguageBasedAlignmentTable()}
+                          >
                             <h6>{translate("Users Management")}</h6>
                           </div>
                           <div className="sidebar-view-sub-menu">
@@ -1807,7 +1829,10 @@ const SideBar = () => {
                       <>
                         <div
                           className="sidebar-view"
-                          style={{ ...getLanguageBasedAlignmentTable(), padding: "9px 15px" }}
+                          style={{
+                            ...getLanguageBasedAlignmentTable(),
+                            padding: "9px 15px",
+                          }}
                         >
                           <div className="sidebar-view-page-title">
                             <Box
@@ -1879,7 +1904,10 @@ const SideBar = () => {
                     )}
                     {(path === "/myprofile" || path === "/generalSettings") && (
                       <>
-                        <div className="sidebar-view" style={getLanguageBasedAlignmentTable()} >
+                        <div
+                          className="sidebar-view"
+                          style={getLanguageBasedAlignmentTable()}
+                        >
                           <div className="sidebar-view-page-title">
                             <h6>{translate("User Account")}</h6>
                           </div>
@@ -1923,40 +1951,159 @@ const SideBar = () => {
                     )}
                     {(path === "/admin/setup" || path === "/admin/general") && (
                       <>
-                        <div className="sidebar-view" style={getLanguageBasedAlignmentTable()} >
+                        <div
+                          className="sidebar-view"
+                          style={getLanguageBasedAlignmentTable()}
+                        >
                           <div className="sidebar-view-page-title">
                             <h6>{translate("Admin Dashboard")}</h6>
                           </div>
                           <div className="sidebar-view-sub-menu">
-                            <div className="subMenu-List">
-                              <Accordion defaultActiveKey="2">
-                                <Accordion.Item eventKey="1">
-                                  <Nav className="profile-menu">
-                                    <Nav.Link
+                            <div
+                              className="subMenu-List"
+                              style={{ padding: "0 0 0 36px " }}
+                            >
+                              <Accordion
+                                defaultActiveKey={getDefaultActiveKey(
+                                  "MANAGEMENT"
+                                )}
+                              >
+                                {
+                                  <Accordion.Item eventKey="1">
+                                    <Accordion.Header
                                       onClick={() => navigate("/admin/setup")}
-                                      className={
-                                        path === "/admin/setup" ? "active" : ""
-                                      }
                                     >
                                       <img
                                         src={basic_setup}
                                         alt="basic_setup"
                                       />
                                       {translate("Basic Setup")}
-                                    </Nav.Link>
-                                    <Nav.Link
+                                    </Accordion.Header>
+                                    <Accordion.Body>
+                                      <Nav
+                                        className=""
+                                        style={{ textAlign: "left" }}
+                                      >
+                                        <Nav.Link
+                                          onClick={() => navigate("/admin/sla")}
+                                          className={
+                                            path === "/admin/sla"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("SLAs")} {"(3)"}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/contract")
+                                          }
+                                          className={
+                                            path === "/admin/contract"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Contracts")} {"(3)"}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/customfields")
+                                          }
+                                          className={
+                                            path === "/admin/customfields"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Custom Fields")}{" "}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/contract")
+                                          }
+                                          className={
+                                            path === "/admin/contract"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Contract Rates")}{" "}
+                                        </Nav.Link>
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/customers")
+                                          }
+                                          className={
+                                            path === "/admin/customers"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Customers")}{" "}
+                                        </Nav.Link>
+                                      </Nav>
+                                    </Accordion.Body>
+                                  </Accordion.Item>
+                                }
+                                {
+                                  <Accordion.Item eventKey="2">
+                                    <Accordion.Header
                                       onClick={() => navigate("/admin/general")}
-                                      className={
-                                        path === "/admin/general"
-                                          ? "active"
-                                          : ""
-                                      }
                                     >
                                       <img src={tune} alt="tune" />
                                       {translate("General")}
-                                    </Nav.Link>
-                                  </Nav>
-                                </Accordion.Item>
+                                    </Accordion.Header>
+                                    <Accordion.Body>
+                                      <Nav
+                                        className=""
+                                        style={{ textAlign: "left" }}
+                                      >
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/white")
+                                          }
+                                          className={
+                                            path === "/admin/white"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("White label")} {""}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/roles")
+                                          }
+                                          className={
+                                            path === "/admin/roles"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Roles")} {""}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/subscription")
+                                          }
+                                          className={
+                                            path === "/admin/subscription"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Subscription")}{" "}
+                                        </Nav.Link>
+                                      </Nav>
+                                    </Accordion.Body>
+                                  </Accordion.Item>
+                                }
                               </Accordion>
                             </div>
                           </div>

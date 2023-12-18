@@ -100,6 +100,10 @@ const NewWorkplan = React.lazy(() => import('../Pages/newWorkplan'));
 
 const SetPassword = React.lazy(() => import('../Pages/Users/SetPassword'));
 
+const AdminDash = React.lazy(() => import('@/Pages/AdminDashboard/setup'));
+const AdminGeneral = React.lazy(() => import('@/Pages/AdminDashboard/general'));
+
+
 export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
   const dispatch = useDispatch();
@@ -210,6 +214,8 @@ export default function RoutesWrapper() {
 
           <Route path="/alerts" element={<Alerts />} />
           <Route path="/notifications" element={<Notifications />} />
+          <Route path="/admin/setup" element={<AdminDash />} />
+          <Route path="/admin/general" element={<AdminGeneral />} />
         </Route>
         <Route
           element={

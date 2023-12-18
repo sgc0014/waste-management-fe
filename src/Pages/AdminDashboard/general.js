@@ -9,7 +9,7 @@ import subscription from "../../assets/images/subscription.svg";
 import { ToastContainer } from "react-toastify";
 import LayoutContainer from "../../Containers/LayoutContainer";
 
-const Setup = () => {
+const General = () => {
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -74,4 +74,4 @@ const Setup = () => {
   );
 };
 
-export default Setup;
+export default General;
