@@ -61,7 +61,7 @@ const Zones = () => {
     currentAction,
     createdByOfZoneList
   } = useSelector((state) => state.zoneReducer);
-  const { Vehicles, allVehicleGroup } = useSelector(
+  const { Vehicles, allVehicleGroup,allVehicle } = useSelector(
     (state) => state.fleetReducer
   );
   const { total = 0, page = 1 } = allZone;
@@ -96,7 +96,7 @@ const Zones = () => {
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
   const [EditCustomers, setEditCustomers] = useState([]);
-  const [EditCities, setEditCities] = useState([]);
+  const [EditCities, setEditCities] = useState(null);
   const [VehicleGroupOptions, setVehicleGroupOptions] = useState([]);
   const [SelectedVehicleGroups, setSelectedVehicleGroups] = useState([]);
   const [editSelectedVehicleGroups, seteditSelectedVehicleGroups] = useState(
@@ -305,7 +305,8 @@ const Zones = () => {
       vehicles: tempVehicles,
       ...(tempCustomers && tempCustomers.length && { customer: tempCustomers }),
       vehicle_groups: tempVehicleGroups,
-      link_city: EditCities ?EditCities.map((el) => el?.id) : []
+      link_city: EditCities ? EditCities?.id : null,
+
     };
     dispatch(updateSingleZone(EditId, usersData));
   };
@@ -349,13 +350,18 @@ const Zones = () => {
   }, [Vehicles]);
 
   useEffect(() => {
-    if (allVehicleGroup?.results?.length > 0) {
+    setMultipleVehicle(
+      !!EditCustomers.length ? allVehicle?.results ?? [] : Vehicles
+    );
+  }, [Vehicles, EditCustomers, allVehicle]);
+  
+
+  useEffect(() => {
       let temp = [];
-      allVehicleGroup?.results?.forEach((data) => {
+      allVehicleGroup?.results && allVehicleGroup?.results?.forEach((data) => {
         temp.push({ id: data.id, name: data.vehicle_group_name });
       });
       setVehicleGroupOptions(temp);
-    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allVehicleGroup]);
 

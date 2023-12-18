@@ -29,7 +29,7 @@ export const AddZoneModal = (props) => {
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
 
-  const { Vehicles, allVehicleGroup } = useSelector(
+  const { Vehicles, allVehicle, allVehicleGroup } = useSelector(
     (state) => state.fleetReducer
   );
 
@@ -81,20 +81,21 @@ export const AddZoneModal = (props) => {
   }, [allCustomer]);
 
   useEffect(() => {
-    if (Vehicles?.length > 0) {
-      setVehicleOptions(Vehicles);
-    }
-  }, [Vehicles]);
+    setVehicleOptions(
+      !!selectedCustomer.length ? allVehicle?.results ?? [] : Vehicles
+    );
+  }, [Vehicles, selectedCustomer, allVehicle]);
 
   useEffect(() => {
-    if (allVehicleGroup?.results?.length > 0) {
-      setVehicleGroupOptions(
-        allVehicleGroup?.results?.map((data) => ({
-          id: data.id,
-          name: data.vehicle_group_name
-        }))
-      );
-    }
+    setVehicleGroupOptions(
+      allVehicleGroup?.results?.map(
+        (data) =>
+          ({
+            id: data.id,
+            name: data.vehicle_group_name,
+          } ?? [])
+      )
+    );
   }, [allVehicleGroup]);
 
   useEffect(() => {
@@ -122,10 +123,10 @@ export const AddZoneModal = (props) => {
       zoneName,
       selectedZoneType,
       polygonFeature,
-      selectedCustomer
+      selectedCustomer,
     } = zoneProps;
-    if (zoneName === '') {
-      toast.error('Please enter zone name');
+    if (zoneName === "") {
+      toast.error("Please enter zone name");
       return false;
     }
     if (selectedZoneType === '') {
@@ -137,14 +138,14 @@ export const AddZoneModal = (props) => {
       return false;
     }
     if (polygonFeature <= 0) {
-      toast.error('Please add polygon on map');
+      toast.error("Please add polygon on map");
       return false;
     }
     if (
-      CheckIsItAccessible('assignCustomer', 'customer') &&
+      CheckIsItAccessible("assignCustomer", "customer") &&
       selectedCustomer.length === 0
     ) {
-      toast.error('Please select customer');
+      toast.error("Please select customer");
       return false;
     }
     return true;
@@ -156,7 +157,7 @@ export const AddZoneModal = (props) => {
       zoneName,
       selectedZoneType,
       polygonFeature,
-      selectedCustomer
+      selectedCustomer,
     });
 
     let cordinates_data = {
@@ -171,7 +172,7 @@ export const AddZoneModal = (props) => {
       customer: selectedCustomer?.map((data) => data.id),
       vehicles: selectedVehicles?.map((data) => data.id),
       vehicle_groups: selectedVehicleGroups?.map((data) => data.id),
-      link_city: cities.map((el) => el?.id)
+      link_city: !!cities ? cities.map((el) => el?.id)[0] : null,
     };
     validateStatus && dispatch(saveZone(usersData));
   };
@@ -182,6 +183,9 @@ export const AddZoneModal = (props) => {
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setSelectedCustomer(selectedCustomerList);
+    setSelectedVehicle([]);
+    setSelectedVehicleGroups([]);
+    setCities([]);
     const customerIds = selectedCustomerList.map((el) => el?.id);
 
     if (
@@ -197,13 +201,13 @@ export const AddZoneModal = (props) => {
       className="new-wastemgmt-model"
       show={props.visibility}
       onHide={props.onHide}
-      dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
     >
       <Modal.Header closeButton>
         <Modal.Title>{translate('Add_New_Zone')}</Modal.Title>
       </Modal.Header>
       <Modal.Body
-        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+        dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
       >
         <Form>
           <Row>
@@ -318,7 +322,7 @@ export const AddZoneModal = (props) => {
                     controlId=""
                   >
                     <Form.Label>
-                      {translate('Assign_Customer(s)_to_Zone(s)')}
+                      {translate("Assign_Customer(s)_to_Zone(s)")}
                       <span className="require-star">*</span>
                     </Form.Label>
                     <CustomMultiSelect
@@ -337,7 +341,7 @@ export const AddZoneModal = (props) => {
                     options={
                       selectedCustomer.length === 0 ? Cities : allCity?.results
                     }
-                    displayValue={'name'}
+                    displayValue={"name"}
                     selectedValues={cities}
                     onSelect={(data) => handleAssignCities(data)}
                     onRemove={(data) => handleAssignCities(data)}
@@ -380,7 +384,7 @@ export const AddZoneModal = (props) => {
       </Modal.Body>
       <Modal.Footer
         className="modelfooter"
-        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+        dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
       >
         <div className="model-footer-left"></div>
 

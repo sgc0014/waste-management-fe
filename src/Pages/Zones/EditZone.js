@@ -45,6 +45,9 @@ export const EditZone = ({
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setEditCustomers(selectedCustomerList);
+    setEditSelectedVehicle([])
+    seteditSelectedVehicleGroups([])
+    setEditCities([])
     const customerIds = selectedCustomerList.map((el) => el?.id);
 
     if (
