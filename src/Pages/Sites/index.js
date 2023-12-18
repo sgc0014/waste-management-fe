@@ -802,7 +802,8 @@ function Location() {
                               <td style={getLanguageBasedAlignmentTable()}>{data.name}</td>
                               <td style={getLanguageBasedAlignmentTable()}>{data?.type?.['name']}</td>
                               <td style={getLanguageBasedAlignmentTable()}>
-                                <p className="address-data">{data.link_city && data.link_city.map(el => el?.name).join(', ')}</p>
+                                <p className="address-data">{data.link_city ?data.link_city?.name : '-'}</p>
+                            
                               </td>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="address-data">{data.linked_locations && data.linked_locations.map(el => el?.name).join(', ')}</p>

@@ -50,7 +50,8 @@ function Filter({
   stateSelectedSite,
   setSelectedSite,
   stateSelectedRegion,
-  setSelectedRegion
+  setSelectedRegion,
+  selectedVechileType, setSelectedVechileType
 }) {
   const dispatch = useDispatch();
   const {
@@ -69,7 +70,8 @@ function Filter({
     selectedSite,
     selectedRegion,
     selectedContainers,
-    group_by
+    group_by,
+    selectedVechileType:stateSelectedVechileType
   } = useSelector((state) => state.filterReducer);
 
   const router = useLocation();
@@ -77,6 +79,9 @@ function Filter({
   useEffect(() => {
     setSelectedCity(selectedCity);
   }, [selectedCity]);
+  useEffect(() => {
+    setSelectedVechileType(stateSelectedVechileType);
+  }, [stateSelectedVechileType]);
 
   useEffect(() => {
     setSelectedZone(selectedZone);
@@ -190,6 +195,8 @@ function Filter({
         setStateDashboardType={setStateDashboardType}
         stateGroupBy={stateGroupBy}
         setStateGroupBy={setStateGroupBy}
+        selectedVechileType={selectedVechileType}
+        setSelectedVechileType={setSelectedVechileType}
       />
       <Divider className={styles.divider} />
 

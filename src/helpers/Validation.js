@@ -286,7 +286,8 @@ export const validateContainerDetails = (containerProps) => {
     region,
     site,
     locations,
-    sensor_gps
+    sensor_gps,
+    customer,
     // collection_day,
   } = containerProps;
 
@@ -317,6 +318,10 @@ export const validateContainerDetails = (containerProps) => {
   }
   if (!empty_alarm) {
     toast.error('Please enter empty alarm');
+    return false;
+  }
+  if (!customer) {
+    toast.error('Please select customer');
     return false;
   }
 

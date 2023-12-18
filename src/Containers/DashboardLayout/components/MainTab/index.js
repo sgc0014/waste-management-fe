@@ -79,7 +79,8 @@ function MainTab({
   stateSelectedSite,
   setSelectedSite,
   stateSelectedRegion,
-  setSelectedRegion
+  setSelectedRegion,
+  selectedVechileType, setSelectedVechileType
 }) {
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
@@ -184,6 +185,8 @@ function MainTab({
             setSelectedRegion={setSelectedRegion}
             stateSelectedSite={stateSelectedSite}
             setSelectedSite={setSelectedSite}
+            selectedVechileType={selectedVechileType}
+            setSelectedVechileType={setSelectedVechileType}
           />
           {(router.pathname.includes("alerts") || router.pathname.includes('notifications')) ?
            ""

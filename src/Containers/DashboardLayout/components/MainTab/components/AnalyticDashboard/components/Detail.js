@@ -1,6 +1,6 @@
 import { setFilterControl } from '@/Redux/Action/filterAction';
-import { CheckCircle, Close } from '@mui/icons-material';
-import { Box, Chip, IconButton, Tooltip, Typography } from '@mui/material';
+import { CheckCircle, Close,Search } from '@mui/icons-material';
+import { Box, Chip, IconButton, Tooltip, Typography,InputAdornment,TextField, } from '@mui/material';
 import { styled } from '@mui/system';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -41,7 +41,6 @@ const Typography3 = styled(Typography, {
 }));
 function Destinations({
   stateDashboardType,
-  search,
   stateGroupBy,
   setStateGroupBy,
   selectedVechile,
@@ -64,6 +63,8 @@ function Destinations({
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const [active, setActive] = useState('Geographic Analysis');
+  const [search, setSearch] = useState('');
+
 
   const filterByList =
     stateDashboardType === 'truck'
@@ -144,13 +145,20 @@ function Destinations({
         <Typography1>Data View</Typography1>
       </Box>
       <Box
+       display={'flex'}
+       justifyContent={'space-between'}
+       alignItems={'center'}
+       gap={'10px'}
+       mb={'15px'}
+      >
+      <Box
         display="flex"
         alignItems="center"
         gap={'5px'}
         maxWidth={'100%'}
         overflow="auto"
-        paddingBottom={'21px'}
         margin={'12px 0'}
+        flexWrap={'wrap'}
       >
         {options.map((d) => (
           <StyledChip
@@ -162,6 +170,23 @@ function Destinations({
           />
         ))}
       </Box>
+      <TextField
+          sx={{ maxWidth: '160px' }}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Search />
+              </InputAdornment>
+            ),
+            style: {
+              height: '33px'
+            }
+          }}
+          placeholder={translate('Search')}
+        />
+        </Box>
 
       <Box>
         {active === 'Vehicle/Licence Plate' ? (
@@ -169,9 +194,14 @@ function Destinations({
             options={stateDashboardType === 'truck' ? Vehicles : inputVechiles}
             selectedVechile={selectedVechile}
             setSelectedVechile={setSelectedVechile}
+            search={search}
+            setSearch={setSearch}
           />
         ) : active === 'Driver/Name' ? (
-          <DriverName />
+          <DriverName
+          search={search}
+          setSearch={setSearch}
+          />
         ) : (
           <Box
             display={'flex'}

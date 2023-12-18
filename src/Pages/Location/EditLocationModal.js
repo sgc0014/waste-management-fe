@@ -98,10 +98,10 @@ function EditLocationModel(props) {
     setLocationType(locationDetails?.type || '');
     setDescription(locationDetails?.description);
     setAddress(locationDetails?.address);
-    setRegion(locationDetails?.region ?? []);
-    setCities(locationDetails?.city ?? []);
-    setZones(locationDetails?.zone ?? []);
-    setSite(locationDetails?.site ?? []);
+    setRegion(locationDetails?.region ? [locationDetails?.region] : []);
+    setCities(locationDetails?.city ? [locationDetails?.city] : []);
+    setZones(locationDetails?.zone ? [locationDetails?.zone] : []);
+    setSite(locationDetails?.site ? [locationDetails?.site] : []);
     setCreatedBy(
       locationDetails?.created_by?.username +
         ' ' +
@@ -129,6 +129,10 @@ function EditLocationModel(props) {
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
+    setZones([])
+    setCities([])
+    setSite([])
+    setSite([])
     const customerIds = selectedCustomerList.map(
       (selectedCustomerDetails) => selectedCustomerDetails.id
     );
@@ -275,10 +279,10 @@ function EditLocationModel(props) {
         geofenceRadius,
         locationType: locationId,
         customerIds,
-        site: site.map((el) => el?.id),
-        region: region.map((el) => el?.id),
-        zone: zones.map((el) => el?.id),
-        city: cities.map((el) => el?.id)
+        city: cities ? cities[0]?.id : null,
+        zones: zones ? zones[0]?.id : null,
+        region: region ? region[0]?.id : null,
+        site: site ? site[0]?.id : null,
       });
     }
   };

@@ -31,11 +31,11 @@ import {
   UPDATE_ALL_ZONES,
 } from "./types.js";
 
-export const getZoneTypesListByCustomer = (customerIds = []) => {
+export const getZoneTypesListByCustomer = (customerIds = []) =>(dispatch) => {
   axios
-    .get(`/zone/allZoneByCustomer/${customerIds.join(",")}`)
+    .get(`/zone/allZoneTypeByCustomer/${customerIds.join(",")}`)
     .then((response) => {
-      return { type: GET_ALL_ZONE_TYPE_BY_CUSTOMER, payload: response.data };
+      return dispatch({ type: GET_ALL_ZONE_TYPE_BY_CUSTOMER, payload: response.data });
     })
     .catch((error) => ({
       type: GET_ALL_ZONE_TYPE_BY_CUSTOMER,

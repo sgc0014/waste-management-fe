@@ -58,7 +58,7 @@ function AddLocation(props) {
     setName(regionDetails?.name);
     setLocationType(regionDetails?.type?.id || '');
     setDescription(regionDetails?.description);
-    setCities(regionDetails?.link_city ?? []);
+    setCities(regionDetails?.link_city ?[regionDetails?.link_city]:[]);
     setZones(regionDetails?.link_zone ?? []);
     setExit_point([regionDetails?.exit_point] ?? []);
     setEntrance_point([regionDetails?.entrance_point] ?? []);
@@ -87,6 +87,11 @@ function AddLocation(props) {
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
+    setZones([])
+    setCities([])
+    setLocationType([])
+    setEntrance_point([])
+    setExit_point([])
     const customerIds = selectedCustomerList.map((el) => el?.id);
 
     if (
@@ -193,7 +198,7 @@ function AddLocation(props) {
         description,
         locationType,
         customerIds,
-        cities: cities.map((el) => el?.id),
+        cities: cities ? cities[0]?.id :null,
         zones: zones.map((el) => el?.id),
         entrance_point: entrance_point,
         exit_point: exit_point

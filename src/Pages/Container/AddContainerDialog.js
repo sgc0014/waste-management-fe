@@ -246,14 +246,14 @@ export const AddContainerDialog = (props) => {
   };
   const onSubmit = async (e) => {
     e.preventDefault();
-    const validationStatus = await validateContainerDetails({ ...form, cities, zones, region, site, locations });
+    const validationStatus = await validateContainerDetails({ ...form, cities, zones, region, site, locations,customer:VehicleCustomer });
     if (validationStatus) {
       setDisableSave(true);
       form.geofence_radius = geofenceRadius;
-      form["city"] = cities && !!cities?.length ? [cities[0]?.id] : []
-      form["zone"] = zones && !!zones?.length ? [zones[0]?.id] : []
-      form["region"] = region && !!region?.length ? [region[0]?.id] : []
-      form["site"] = site && !!site?.length ? [site[0]?.id] : []
+      form["city"] = cities && !!cities?.length ? cities[0]?.id : null
+      form["zone"] = zones && !!zones?.length ? zones[0]?.id : null
+      form["region"] = region && !!region?.length ? region[0]?.id : null
+      form["site"] = site && !!site?.length ? site[0]?.id : null
       form["customer"] = VehicleCustomer?.map((item) => item?.id);
 
       addContainer(form)
@@ -712,6 +712,8 @@ export const AddContainerDialog = (props) => {
                   <div className="col-lg-12 mb-3" style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label" >
                       {translate("Customer(s)")}
+                    <span className="require-star">*</span>
+
                     </label>
                     <CustomMultiSelect
                       options={CustomersOptions}
