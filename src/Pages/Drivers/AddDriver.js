@@ -120,6 +120,12 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Customer");
       return requiredCheck;
     }
+    if (
+      !DriverVehicle?.length
+    ) {
+      toast.error("Please Select Vehicle");
+      return requiredCheck;
+    }
 
     return false;
   };
@@ -390,7 +396,10 @@ export const AddDriver = ({ setShowPopup }) => {
                 <>
                   <br />
                   <Form.Group className="" controlId="">
-                    <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                    <Form.Label>{translate("Assign_Customer(s)")}
+                    <span className="require-star">*</span>
+                    
+                    </Form.Label>
                     <CustomMultiSelect
                       options={CustomersOptions}
                       displayValue="name"
@@ -403,7 +412,10 @@ export const AddDriver = ({ setShowPopup }) => {
                 </>
               )}
               <Form.Group className="" controlId="">
-                <Form.Label>{translate("Assign_Vehicle(s)")}</Form.Label>
+                <Form.Label>{translate("Assign_Vehicle(s)")}
+                <span className="require-star">*</span>
+                
+                </Form.Label>
                 <div className="custom-search">
                   <CustomMultiSelect
                     options={VehicleData}
