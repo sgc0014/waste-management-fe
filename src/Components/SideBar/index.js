@@ -1949,7 +1949,7 @@ const SideBar = () => {
                         </div>
                       </>
                     )}
-                    {(path === "/admin/setup" || path === "/admin/general"|| path === "/admin/contract") && (
+                    {(path.includes("/admin/")) && (
                       <>
                         <div
                           className="sidebar-view"
@@ -1997,10 +1997,10 @@ const SideBar = () => {
 
                                         <Nav.Link
                                           onClick={() =>
-                                            navigate("/admin/contract")
+                                            navigate("/admin/contract/list")
                                           }
                                           className={
-                                            path === "/admin/contract"
+                                            path === "/admin/contract/list"
                                               ? "active"
                                               : ""
                                           }

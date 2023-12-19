@@ -49,7 +49,7 @@ const AdminContract = () => {
                 <div className="contract-data-box">
                   <div className="contract-box-one">
                     <Row>
-                      <Col lg={8}>
+                      <Col lg={10}>
                         <Formik
                           initialValues={{
                             name: "",

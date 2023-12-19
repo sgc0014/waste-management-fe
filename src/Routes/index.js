@@ -43,6 +43,7 @@ import '../Css/container.css';
 import '../Css/create.css';
 import Loader from '@/Containers/LayoutContainer/loader';
 import Alerts from '@/Pages/Alerts';
+import ContractList from '@/Pages/AdminDashboard/Contract/ListContract';
 
 const PreviewWorkplan = React.lazy(() =>
   import('@/Pages/newWorkplan/components/previewWorkplan')
@@ -217,7 +218,8 @@ export default function RoutesWrapper() {
           <Route path="/notifications" element={<Notifications />} />
           <Route path="/admin/setup" element={<AdminDash />} />
           <Route path="/admin/general" element={<AdminGeneral />} />
-          <Route path="/admin/contract" element={<AdminContract />} />
+          <Route path="/admin/contract/add" element={<AdminContract />} />
+          <Route path="/admin/contract/list" element={<ContractList />} />
         </Route>
         <Route
           element={

@@ -47,8 +47,12 @@ const Setup = () => {
                 <Form.Check
                   type="checkbox"
                   id="Contracts"
+                 
                   label={
-                    <div className="setup-box">
+                    <div  onClick={()=>{
+                      navigate("/admin/contract/list")
+                      
+                    }} className="setup-box">
                       <div className="setup-icon">
                         <img src={Contracts} alt="" />
                       </div>
