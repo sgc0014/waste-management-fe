@@ -71,6 +71,7 @@ import { FilterAlt } from "@mui/icons-material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox.js";
 import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction.js";
 import { getAllSitesWithLimitedData } from "@/Redux/Action/siteAction.js";
+import DeleteAllContractDialog from "./DeleteAllContractDialog";
 
 const Typography5 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -185,6 +186,12 @@ const ContractList = () => {
     );
   };
 
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+
+  const handleMultipleDeleteModalClose = () =>
+  setShowMultipleDeleteModal(false);
+
+  const handleMultipleContainerGroupDelete = ()=>{}
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -256,7 +263,7 @@ const ContractList = () => {
                         <Button
                           className="btn-delete"
                           variant=""
-                          onClick={() => {}}
+                          onClick={() => {setShowMultipleDeleteModal(true)}}
                         >
                           {translate("Delete_Selected")}
                         </Button>
@@ -372,9 +379,8 @@ const ContractList = () => {
                                   CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item
                                       href="#"
-                                      onClick={() => {
-                                        // getAllContainerTypeList();
-                                      }}
+                                      onClick={() => {setShowMultipleDeleteModal(true)}}
+
                                     >
                                       {" "}
                                       {translate("Delete")}
@@ -422,6 +428,11 @@ const ContractList = () => {
               </div>
             </Col>
           </Row>
+          <DeleteAllContractDialog
+        ShowMultipleDeleteModal={ShowMultipleDeleteModal}
+        handleMultipleDeleteModalClose={handleMultipleDeleteModalClose}
+        handleMultipleContainerGroupDelete={handleMultipleContainerGroupDelete}
+      />
         </Container>
       </div>
     </LayoutContainer>

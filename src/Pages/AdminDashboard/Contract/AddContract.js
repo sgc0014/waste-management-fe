@@ -1,25 +1,20 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
+import Header from "@/Components/Header";
+import LayoutContainer from "@/Containers/LayoutContainer";
+import "@/Css/AdminDashboard.css";
+import leftArrow from "@/assets/images/left-arrow-nav.svg";
+import { translate } from "@/helpers/common";
 import {
   Col,
-  Row,
-  Form,
   Container,
-  Nav,
-  Button,
-  Modal,
   FloatingLabel,
+  Form,
+  Nav,
+  Row
 } from "react-bootstrap";
-import Header from "@/Components/Header";
-import "@/Css/AdminDashboard.css";
-import { ToastContainer } from "react-toastify";
-import leftArrow from "@/assets/images/left-arrow-nav.svg";
-import GoogleCityPolygonMap from "@/Components/Map/GoogleCityPolygonMap";
-import serviceIcon from "@/assets/images/service.svg";
-import LayoutContainer from "@/Containers/LayoutContainer";
-import { translate } from "@/helpers/common";
 
-import { Formik, Field } from "formik";
+import { Field, Formik } from "formik";
 
 const AdminContract = () => {
   const [showEditModal, setshowEditModal] = useState(false);
