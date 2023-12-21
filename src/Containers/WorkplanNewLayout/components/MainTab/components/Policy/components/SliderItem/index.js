@@ -43,15 +43,10 @@ function SliderItem({
         key={data?.name}
       >
         <Grid container alignItems={"center"}>
-          <Grid item xs={4}>
+          <Grid item xs={5}>
             <Typography3 active={active}>
               {data?.name}
-              {active && (
-                <Done
-                  fontSize="small"
-                  style={{ color: "#41C76D", marginLeft: "9px" }}
-                />
-              )}
+              
             </Typography3>
           </Grid>
           <Grid item xs={2}>
@@ -92,7 +87,7 @@ function SliderItem({
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={5}
             sx={{
               cursor: active ? "pointer" : "not-allowed",
               pointerEvents: active ? "auto" : "none",
