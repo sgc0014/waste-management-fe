@@ -294,6 +294,14 @@ const initialState = {
       name: "ORANGE",
     },
     {
+      value: "color_black",
+      name: "Black",
+    },
+    {
+      value: "color_gray",
+      name: "Gray",
+    },
+    {
       value: "color_unknown",
       name: "UNKNOWN",
     },
