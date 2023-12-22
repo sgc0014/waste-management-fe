@@ -181,6 +181,40 @@ function Policy({
           dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
         >
           <Box display={"flex"} alignItems={"start"} gap={"10px"}>
+          <Box width={"40%"}>
+              <Box mb={"15px"}>
+                <Box
+                  display={"flex"}
+                  justifyContent={"space-between"}
+                  alignItems={"center"}
+                >
+                  <Typography5>
+                    {translate("My Workplan Policies")}(5)
+                  </Typography5>
+                  <TextField
+                    sx={{ maxWidth: "160px" }}
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    InputProps={{
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <Search />
+                        </InputAdornment>
+                      ),
+                      style: {
+                        height: "33px",
+                      },
+                    }}
+                    placeholder={translate("Search")}
+                  />
+                </Box>
+
+                <Box pt={"20px"}>
+                  <SinglePolicy />
+                  <SinglePolicy />
+                </Box>
+              </Box>
+            </Box>
             <Box width={"60%"} borderRight={"1px solid rgba(235, 235, 235, 1)"}>
               <Box padding={"0 0 0 30px"}>
                 <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
@@ -302,40 +336,7 @@ function Policy({
                 </Box>
               </Box>
             </Box>
-            <Box width={"40%"}>
-              <Box mb={"15px"}>
-                <Box
-                  display={"flex"}
-                  justifyContent={"space-between"}
-                  alignItems={"center"}
-                >
-                  <Typography5>
-                    {translate("My Workplan Policies")}(5)
-                  </Typography5>
-                  <TextField
-                    sx={{ maxWidth: "160px" }}
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <Search />
-                        </InputAdornment>
-                      ),
-                      style: {
-                        height: "33px",
-                      },
-                    }}
-                    placeholder={translate("Search")}
-                  />
-                </Box>
-
-                <Box pt={"20px"}>
-                  <SinglePolicy />
-                  <SinglePolicy />
-                </Box>
-              </Box>
-            </Box>
+           
           </Box>
         </Box>
       </Wrapper>
