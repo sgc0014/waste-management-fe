@@ -224,7 +224,7 @@ const LayoutContainer = ({ children }) => {
 
 
   useEffect(() => {
-    if (expand && activeTab === "where") {
+    if (expand) {
     dispatch(getAllVehicleLimited());
 
 

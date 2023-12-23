@@ -163,40 +163,7 @@ function Target({ setActiveTab }) {
             ))}
         </Box>
       </Box>
-      <Box
-        sx={{
-          justifySelf: "flex-end",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-        paddingBottom={"16px"}
-      >
-        <Button
-          variant="text"
-          size="sm"
-          sx={{ color: "grey", marginRight: "auto" }}
-          aria-label="Explore Bahamas Islands"
-        >
-          {translate("Reset")}
-        </Button>
-        {!previewMode && (
-          <ContainedButton
-            setActiveTab={() => {
-              if (thresholdList && !!thresholdList.length) {
-                setActiveTab("whom")
-                return
-              }
-              toast.error('Please create atleast one collection reason')
-            }}
-            showIcon={false}
-          >
-            {translate("Assign Workplan")}
-
-
-          </ContainedButton>
-        )}
-      </Box>
+     
     </Box>
   );
 }

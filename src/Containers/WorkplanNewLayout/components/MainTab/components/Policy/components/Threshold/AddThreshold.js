@@ -618,34 +618,6 @@ const ThresholdAdd = ({
       
       </Box>
 
-      <Box
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"space-between"}
-        margin={"1rem 0"}
-        bgColor={"#fff"}
-        style={{
-          background: "#fff",
-          flexDirection:
-            localStorage.getItem("language") === "he" ? "row-reverse" : "row",
-        }}
-        position={"absolute"}
-        bottom={"-9px"}
-        width={"96%"}
-      >
-        
-
-        <ContainedButton
-          disabled={ruleLoading}
-          showIcon={false}
-          bgColor="#A1A5B7"
-          onClick={() => {
-            handleSaveThreshold();
-          }}
-        >
-          {translate("Save Reason")}
-        </ContainedButton>
-      </Box>
       {/* <Box
         display={"flex"}
         alignItems={"center"}

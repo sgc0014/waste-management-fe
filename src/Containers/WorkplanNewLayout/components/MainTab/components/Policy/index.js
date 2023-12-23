@@ -6,6 +6,8 @@ import {
   InputAdornment,
   Stack,
   Button,
+  Popover,
+  FormControlLabel,
 } from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
@@ -22,13 +24,26 @@ import Wrapper from "../Wrapper";
 import { toast } from "react-toastify";
 import Logic from "./components/Logic";
 import Target from "./components/Target";
-import { Delete, DeleteOutline, Edit, Search } from "@mui/icons-material";
+import {
+  ArrowForward,
+  Check,
+  Delete,
+  DeleteOutline,
+  Edit,
+  KeyboardArrowRight,
+  Search,
+} from "@mui/icons-material";
 
 import successSvg from "@/assets/images/success.svg";
 import pcSvg from "@/assets/images/pc.svg";
+import pcSuccessSvg from "@/assets/images/pcSuccess.svg";
 import greenSuccessSvg from "@/assets/images/greenSuccess.svg";
 import errorSvg from "@/assets/images/error.svg";
 import ThresholdAdd from "./components/Threshold/AddThreshold";
+import CustomSelect from "@/Components/CustomSelect";
+import { StyledCheckbox } from "@/Components/StyledCheckbox";
+import { isArray } from "lodash";
+import { ContainedButton, FillButton } from "@/Components/Buttons";
 
 const Typography5 = styled((props) => {
   const { ...other } = props;
@@ -97,6 +112,8 @@ function Policy({
   handleFilter,
 }) {
   const dispatch = useDispatch();
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
+  const { driverList } = useSelector((state) => state.workplanReducer);
 
   const { thresholdTab: value, allSelectedRuleList } = useSelector(
     (state) => state.workplanReducer
@@ -137,6 +154,25 @@ function Policy({
   const [enteredName, setEnteredName] = useState("");
   const [name, setName] = useState("");
   const [search, setSearch] = useState("");
+
+  const PolicyIcon = (color = "#7239EA") => {
+    return (
+      <svg
+        width="74"
+        height="79"
+        viewBox="0 0 15 16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M3.55263 7.2H1.97368V12.8H3.55263V7.2ZM8.28947 7.2H6.71053V12.8H8.28947V7.2ZM15 14.4H0V16H15V14.4ZM13.0263 7.2H11.4474V12.8H13.0263V7.2ZM7.5 1.808L11.6132 4H3.38684L7.5 1.808ZM7.5 0L0 4V5.6H15V4L7.5 0Z"
+          fill={color}
+        />
+      </svg>
+    );
+  };
+
+  const [create, setCreate] = useState(false);
 
   return (
     <div ref={anchorRef}>
@@ -181,7 +217,7 @@ function Policy({
           dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
         >
           <Box display={"flex"} alignItems={"start"} gap={"10px"}>
-          <Box width={"40%"}>
+            <Box pr={"12px"} width={"45%"}>
               <Box mb={"15px"}>
                 <Box
                   display={"flex"}
@@ -210,133 +246,197 @@ function Policy({
                 </Box>
 
                 <Box pt={"20px"}>
-                  <SinglePolicy />
-                  <SinglePolicy />
+                  <SinglePolicy Vehicles={Vehicles} driverList={driverList} />
+                  <SinglePolicy Vehicles={Vehicles} driverList={driverList} />
                 </Box>
               </Box>
             </Box>
-            <Box width={"60%"} borderRight={"1px solid rgba(235, 235, 235, 1)"}>
-              <Box padding={"0 0 0 30px"}>
-                <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
-                  {nameMode === "view" ? (
-                    <Typography style={{ fontSize: "16px", fontWeight: 400 }}>
-                      {enteredName?.length > 1
-                        ? enteredName
-                        : `Workplan Policy name `}
-                    </Typography>
-                  ) : nameMode === "edit" ? (
-                    <StyledTextField
-                      placeholder="Set Waste Category Here"
-                      value={enteredName}
-                      onChange={(e) => setEnteredName(e.target.value)}
-                      sx={{
-                        "& fieldset": { border: "none" },
-                      }}
-                      disableUnderline={false}
-                    />
-                  ) : (
-                    <Typography
-                      padding={"5px 10px"}
-                      borderRadius={"7px"}
-                      style={{ fontSize: "16px", fontWeight: 400 }}
-                    >
-                      {name ? name : "Workplan Policy name"}
-                    </Typography>
-                  )}
-
-                  {nameMode === "view" || nameMode === "saved" ? (
-                    <Edit
-                      fontSize="small"
-                      onClick={() => setNameMode("edit")}
-                      style={{ cursor: "pointer" }}
-                    />
-                  ) : (
-                    <Box>
-                      <img
-                        src={name ? greenSuccessSvg : successSvg}
-                        alt="success"
-                        style={{ cursor: "pointer" }}
-                        onClick={() => {
-                          setNameMode("saved");
-                          setName(enteredName);
-                        }}
-                      />
-                      <img
-                        src={errorSvg}
-                        alt="error"
-                        onClick={() => setEnteredName("")}
-                        style={{ cursor: "pointer" }}
-                      />
-                    </Box>
-                  )}
-                </Box>
-                <Typography style={{ fontSize: "12px" }} color={"grey"}>
-                  Created 14/12/2023
-                </Typography>
-              </Box>
-
-              <Box p={"10px"}>
-                <StyledTabs
-                  value={value}
-                  onChange={handleChange}
-                  whatSection={true}
+            <Box
+              borderLeft={"1px solid rgba(235, 235, 235, 1)"}
+              width={"55%"}
+              position={"relative"}
+            >
+              {!create ? (
+                <Box
+                  display={"flex"}
+                  alignItems={"center"}
+                  justifyContent={"center"}
+                  width={"100%"}
+                  height={"100%"}
+                  minHeight={"358px"}
+                  flexDirection={"column"}
+                  gap={"10px"}
                 >
-                  <StyledTab
-                    whereSection={true}
-                    label={
-                      <Typography sx={{ textAlign: "center" }}>
-                        {translate("Workplan")} <br /> {translate("Target")}
-                      </Typography>
-                    }
-                  />
-
-                  <StyledTab
-                    whereSection={true}
-                    label={
-                      <Typography sx={{ textAlign: "center" }}>
-                        {translate("Collection")} <br /> {translate("Reason")}
-                      </Typography>
-                    }
-                  />
-
-                  <StyledTab
-                    whereSection={true}
-                    label={
-                      <Typography sx={{ textAlign: "center" }}>
-                        {translate("Collection")} <br /> {translate("Logic")}
-                      </Typography>
-                    }
-                  />
-                </StyledTabs>
-              </Box>
-
-              <Box maxHeight={"555px"} overflow={"auto"}>
-                <Box p={"0 20px"} height={"44vh"}>
-                  {value === 0 ? (
-                    <Target
-                      handleReset={handleReset}
-                      stateSelectedMeasure={stateSelectedMeasure}
-                      setSelectedMeasure={setSelectedMeasure}
-                      setActiveTab={setActiveTab}
-                    />
-                  ) : value === 1 ? (
-                    <>
-                    <ThresholdAdd />
-                    </>
-                  ) : value === 2 ? (
-                    <Logic
-                      handleReset={handleReset}
-                      stateGroupBy={stateGroupBy}
-                      setStateGroupBy={setStateGroupBy}
-                      setActiveTab={setActiveTab}
-                    />
-                  ) : (
-                    <></>
-                  )}
+                  <Box>{PolicyIcon("#E7E7E7")}</Box>
+                  <Button
+                    onClick={() => {
+                      setCreate((prev) => !prev);
+                    }}
+                    variant="contained"
+                    color="primary"
+                  >
+                    <Typography textTransform={"none"} color="white">
+                      Create New Policy
+                    </Typography>
+                  </Button>
                 </Box>
-              </Box>
+              ) : (
+                <Box>
+                  <Box padding={"0 0 0 30px"}>
+                    <Box
+                      display={"inline-flex"}
+                      alignItems={"center"}
+                      gap={"5px"}
+                    >
+                      {nameMode === "view" ? (
+                        <Typography
+                          style={{ fontSize: "16px", fontWeight: 400 }}
+                        >
+                          {enteredName?.length > 1
+                            ? enteredName
+                            : `Workplan Policy name `}
+                        </Typography>
+                      ) : nameMode === "edit" ? (
+                        <StyledTextField
+                          placeholder="Set Waste Category Here"
+                          value={enteredName}
+                          onChange={(e) => setEnteredName(e.target.value)}
+                          sx={{
+                            "& fieldset": { border: "none" },
+                          }}
+                          disableUnderline={false}
+                        />
+                      ) : (
+                        <Typography
+                          padding={"5px 10px"}
+                          borderRadius={"7px"}
+                          style={{ fontSize: "16px", fontWeight: 400 }}
+                        >
+                          {name ? name : "Workplan Policy name"}
+                        </Typography>
+                      )}
+
+                      {nameMode === "view" || nameMode === "saved" ? (
+                        <Edit
+                          fontSize="small"
+                          onClick={() => setNameMode("edit")}
+                          style={{ cursor: "pointer" }}
+                        />
+                      ) : (
+                        <Box>
+                          <img
+                            src={name ? greenSuccessSvg : successSvg}
+                            alt="success"
+                            style={{ cursor: "pointer" }}
+                            onClick={() => {
+                              setNameMode("saved");
+                              setName(enteredName);
+                            }}
+                          />
+                          <img
+                            src={errorSvg}
+                            alt="error"
+                            onClick={() => setEnteredName("")}
+                            style={{ cursor: "pointer" }}
+                          />
+                        </Box>
+                      )}
+                    </Box>
+                    <Typography style={{ fontSize: "12px" }} color={"grey"}>
+                      Created 14/12/2023
+                    </Typography>
+                  </Box>
+
+                  <Box p={"10px"}>
+                    <StyledTabs
+                      value={value}
+                      onChange={handleChange}
+                      whatSection={true}
+                    >
+                      <StyledTab
+                        whereSection={true}
+                        label={
+                          <Typography sx={{ textAlign: "center" }}>
+                            {translate("Workplan")} <br /> {translate("Target")}
+                          </Typography>
+                        }
+                      />
+
+                      <StyledTab
+                        whereSection={true}
+                        label={
+                          <Typography sx={{ textAlign: "center" }}>
+                            {translate("Collection")} <br />{" "}
+                            {translate("Reason")}
+                          </Typography>
+                        }
+                      />
+
+                      <StyledTab
+                        whereSection={true}
+                        label={
+                          <Typography sx={{ textAlign: "center" }}>
+                            {translate("Collection")} <br />{" "}
+                            {translate("Logic")}
+                          </Typography>
+                        }
+                      />
+                    </StyledTabs>
+                  </Box>
+
+                  <Box height={"40vh"} overflow={"auto"}>
+                    <Box p={"0 20px"}>
+                      {value === 0 ? (
+                        <Target
+                          handleReset={handleReset}
+                          stateSelectedMeasure={stateSelectedMeasure}
+                          setSelectedMeasure={setSelectedMeasure}
+                          setActiveTab={setActiveTab}
+                        />
+                      ) : value === 1 ? (
+                        <>
+                          <ThresholdAdd />
+                        </>
+                      ) : value === 2 ? (
+                        <Logic
+                          handleReset={handleReset}
+                          stateGroupBy={stateGroupBy}
+                          setStateGroupBy={setStateGroupBy}
+                          setActiveTab={setActiveTab}
+                        />
+                      ) : (
+                        <></>
+                      )}
+                      <Box
+                        sx={{
+                          justifySelf: "flex-end",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "right",
+                          gap: "10px",
+                          padding: "11px 0 0 0",
+                          background: "#fff",
+                        }}
+                        position={"absolute"}
+                        bottom={"11px"}
+                        width={"96%"}
+                        left={0}
+                        right={0}
+                      >
+                        <ContainedButton bgColor="#A1A5B7" disabled={true}>
+                          {translate("Save Policy")}
+                        </ContainedButton>
+                        {
+                          <ContainedButton setActiveTab={() => {}}>
+                            {translate("Next Step")}
+                          </ContainedButton>
+                        }
+                      </Box>
+                    </Box>
+                  </Box>
+                </Box>
+              )}
             </Box>
-           
           </Box>
         </Box>
       </Wrapper>
@@ -350,11 +450,13 @@ const StyledButton = styled((props) => {
 })(({ theme }) => ({
   background: "rgba(245, 248, 250, 1)",
   border: "1px solid rgba(214, 214, 214, 1)",
+  width: "100%",
 }));
-export const SinglePolicy = () => {
+export const SinglePolicy = ({ Vehicles, driverList }) => {
   const [nameMode, setNameMode] = useState("view");
   const [enteredName, setEnteredName] = useState("");
   const [name, setName] = useState("");
+  const [selected, setSelected] = useState(false);
 
   const Icon = (color = "#7239EA") => {
     return (
@@ -373,7 +475,7 @@ export const SinglePolicy = () => {
     );
   };
   return (
-    <Stack mt={'15px'} flexDirection={"column"}>
+    <Stack mt={"15px"} flexDirection={"column"}>
       <Stack flexDirection={"row"} gap={"5px"}>
         <Box
           onClick={() => {}}
@@ -385,99 +487,487 @@ export const SinglePolicy = () => {
           sx={{ background: (theme) => theme.palette.grey7.main }}
           borderRadius={"7px"}
         >
-          <img src={pcSvg} alt="charger" />
+          {selected ? (
+            <img src={pcSuccessSvg} alt="charger" />
+          ) : (
+            <img src={pcSvg} alt="charger" />
+          )}
         </Box>
-        <Stack flexDirection={'row'} justifyContent={'space-between'} width={'100%'}>
-
-        <Box>
-          <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
-            {nameMode === "view" ? (
-              <Typography style={{ fontSize: "16px", fontWeight: 400 }}>
-                {enteredName?.length > 1
-                  ? enteredName
-                  : `Policy 1 `}
-              </Typography>
-            ) : nameMode === "edit" ? (
-              <StyledTextField
-                placeholder="Set Name"
-                value={enteredName}
-                onChange={(e) => setEnteredName(e.target.value)}
-                sx={{
-                  "& fieldset": { border: "none" },
-                }}
-                disableUnderline={false}
-              />
-            ) : (
-              <Typography
-                padding={"5px 10px"}
-                borderRadius={"7px"}
-                style={{ fontSize: "16px", fontWeight: 400 }}
-              >
-                {name ? name : "Policy 1"}
-              </Typography>
-            )}
-
-            {nameMode === "view" || nameMode === "saved" ? (
-              <>
-                <Edit
-                  fontSize="small"
-                  onClick={() => setNameMode("edit")}
-                  style={{ cursor: "pointer" }}
-                />
-                <DeleteOutline
-                  fontSize="small"
-                  onClick={() => setNameMode("edit")}
-                  style={{ cursor: "pointer" }}
-                />
-              </>
-            ) : (
-              <Box>
-                <img
-                  src={name ? greenSuccessSvg : successSvg}
-                  alt="success"
-                  style={{ cursor: "pointer" }}
-                  onClick={() => {
-                    setNameMode("saved");
-                    setName(enteredName);
+        <Stack
+          flexDirection={"row"}
+          justifyContent={"space-between"}
+          width={"100%"}
+        >
+          <Box>
+            <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
+              {nameMode === "view" ? (
+                <Typography
+                  sx={{
+                    color: (theme) =>
+                      selected ? theme.palette.success.main : "black",
                   }}
+                  style={{ fontSize: "16px", fontWeight: 400 }}
+                >
+                  {enteredName?.length > 1 ? enteredName : `Policy 1 `}
+                </Typography>
+              ) : nameMode === "edit" ? (
+                <StyledTextField
+                  placeholder="Set Name"
+                  value={enteredName}
+                  onChange={(e) => setEnteredName(e.target.value)}
+                  sx={{
+                    "& fieldset": { border: "none" },
+                  }}
+                  disableUnderline={false}
                 />
-                <img
-                  src={errorSvg}
-                  alt="error"
-                  onClick={() => setEnteredName("")}
-                  style={{ cursor: "pointer" }}
-                />
-              </Box>
-            )}
-          </Box>
-          <Typography style={{ fontSize: "12px" }} color={"grey"}>
-            Created 14/12/2023
-          </Typography>
-        </Box>
-        <Button style={{ flex: 1 ,maxWidth:'134px'}} variant="outlined" color="primary">
-          Select
-        </Button>
-        </Stack>
+              ) : (
+                <Typography
+                  padding={"5px 10px"}
+                  borderRadius={"7px"}
+                  sx={{
+                    color: (theme) =>
+                      selected ? theme.palette.success.main : "black",
+                  }}
+                  style={{ fontSize: "16px", fontWeight: 400 }}
+                >
+                  {name ? name : "Policy 1"}
+                </Typography>
+              )}
 
-      </Stack>
-      <Stack mt={"10px"} flexDirection={"row"} gap={"5px"}>
-        <StyledButton style={{ flex: 0.5 }}>
-          <Typography style={{ fontSize: "13px", textTransform: "none" }}>
-            Vehicle ID +
-          </Typography>
-        </StyledButton>
-        <StyledButton style={{ flex: 0.5 }}>
-          <Typography
-            style={{
-              fontSize: "13px",
-              textTransform: "none",
-              color: "rgba(50, 146, 235, 1)",
+              {nameMode === "view" || nameMode === "saved" ? (
+                <>
+                  {selected && <Check fontSize="small" color="success" />}
+                  <Edit
+                    fontSize="small"
+                    onClick={() => setNameMode("edit")}
+                    style={{ cursor: "pointer" }}
+                  />
+                  <DeleteOutline
+                    fontSize="small"
+                    onClick={() => setNameMode("edit")}
+                    style={{ cursor: "pointer" }}
+                  />
+                </>
+              ) : (
+                <Box>
+                  <img
+                    src={name ? greenSuccessSvg : successSvg}
+                    alt="success"
+                    style={{ cursor: "pointer" }}
+                    onClick={() => {
+                      setNameMode("saved");
+                      setName(enteredName);
+                    }}
+                  />
+                  <img
+                    src={errorSvg}
+                    alt="error"
+                    onClick={() => setEnteredName("")}
+                    style={{ cursor: "pointer" }}
+                  />
+                </Box>
+              )}
+            </Box>
+            <Typography style={{ fontSize: "12px" }} color={"grey"}>
+              Created 14/12/2023
+            </Typography>
+          </Box>
+          <Button
+            style={{ flex: 1, maxWidth: "134px" }}
+            variant="outlined"
+            color={selected ? "success" : "primary"}
+            onClick={() => {
+              setSelected((prev) => !prev);
             }}
           >
-            Driver +
-          </Typography>
-        </StyledButton>
-        <StyledButton startIcon={Icon('black')} style={{ flex: 1 }}>
+            {selected ? "Selected" : "Select"}
+          </Button>
+        </Stack>
+      </Stack>
+      <Stack mt={"10px"} flexDirection={"row"} gap={"5px"}>
+        <AddMoreTypes
+          title={"Add Vehicle Id"}
+          selected={[]}
+          options={
+            Vehicles
+              ? Vehicles.map((d) => ({
+                  ...d,
+                  name: String(d?.vehicle_name),
+                  value: String(d?.vehicle_name),
+                }))
+              : []
+          }
+          handleClickRemove={(head) => {}}
+          handleClickOption={(data) => {}}
+        />
+        <AddMoreTypes
+          title={"Add Driver"}
+          selected={[]}
+          options={
+            driverList
+              ? driverList.map((d) => ({
+                  ...d,
+                  name: String(d?.first_name) + String(d?.last_name),
+                  value: d?.id,
+                }))
+              : []
+          }
+          handleClickRemove={(head) => {}}
+          handleClickOption={(data) => {}}
+          driver={true}
+        />
+        <AddPolicyTo
+          title={"Add Driver"}
+          selected={[]}
+          options={
+            driverList
+              ? driverList.map((d) => ({
+                  ...d,
+                  name: String(d?.first_name) + String(d?.last_name),
+                  value: d?.id,
+                }))
+              : []
+          }
+          handleClickRemove={(head) => {}}
+          handleClickOption={(data) => {}}
+        />
+      </Stack>
+    </Stack>
+  );
+};
+
+const AddMoreTypes = ({
+  options,
+  selected,
+  handleClickOption,
+  plain = false,
+  nestedOptions = true,
+  singleSelect = false,
+  previewMode = false,
+  hideSelectAll,
+  title,
+  driver = false,
+}) => {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  console.log("previewMode", previewMode);
+
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const [selectedOptions, setSelectedOptions] = React.useState([]);
+  React.useEffect(() => {
+    if (selected) {
+      setSelectedOptions(selected);
+    }
+  }, [selected]);
+
+  const handleSelect = (data) => {
+    if (!singleSelect) {
+      if (selectedOptions.find((el) => el === data)) {
+        setSelectedOptions(selectedOptions.filter((el) => el !== data));
+      } else {
+        setSelectedOptions([...selectedOptions, data]);
+      }
+    } else {
+      if (selectedOptions.find((el) => el === data)) {
+        setSelectedOptions([]);
+      } else {
+        setSelectedOptions([data]);
+      }
+    }
+  };
+
+  const handleSelectDeselect = () => {
+    if (selectedOptions.length === options.length) {
+      setSelectedOptions([]);
+    } else {
+      setSelectedOptions(
+        options &&
+          options.map((el) => {
+            return nestedOptions ? el?.value : el;
+          })
+      );
+    }
+  };
+
+  const [search, setSearch] = React.useState("");
+
+  return (
+    <>
+      <Box
+        width={"100%"}
+        justifyContent={"end"}
+        flex={1}
+        display={"flex"}
+        alignItems={"center"}
+        gap={"0"}
+        sx={{ padding: "3px 10px" }}
+      >
+        {driver ? (
+          <StyledButton onClick={handleClick}>
+            <Typography
+              style={{
+                fontSize: "13px",
+                textTransform: "none",
+                color: "rgba(50, 146, 235, 1)",
+              }}
+            >
+              Driver +
+            </Typography>
+          </StyledButton>
+        ) : (
+          <StyledButton onClick={handleClick}>
+            <Typography style={{ fontSize: "13px", textTransform: "none" }}>
+              Vehicle ID +
+            </Typography>
+          </StyledButton>
+        )}
+      </Box>
+      <Popover
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
+        disableScrollLock={true}
+        PaperProps={{
+          sx: {
+            boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+            borderRadius: "6px",
+            marginTop: "6px",
+            padding: "24px 19px 2px 19px",
+            width: "259px",
+          },
+        }}
+      >
+        <Box>
+          <Box
+            overflow={"scroll"}
+            maxHeight={"157px"}
+            display={"flex"}
+            flexDirection={"column"}
+          >
+            <Box padding={"5px 0 10px 0"}>
+              {/* {!hideSelectAll && <Button onClick={handleSelectDeselect}>
+                {selectedOptions.length === options.length
+                  ? translate("DESELECT ALL")
+                  : translate("SELECT ALL")}
+              </Button>} */}
+              <Typography fontSize={"12px"}>{title ?? ""}</Typography>
+            </Box>
+
+            <Box padding={"5px 0 10px 0"}>
+              <TextField
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search />
+                    </InputAdornment>
+                  ),
+                  style: {
+                    borderRadius: "7px",
+                  },
+                }}
+                size="small"
+                placeholder={translate("Search")}
+              />
+            </Box>
+
+            {options &&
+              isArray(options) &&
+              options
+                .filter((el) =>
+                  nestedOptions
+                    ? el?.name.toLowerCase().includes(search.toLowerCase())
+                    : el.toLowerCase().includes(search.toLowerCase())
+                )
+                .map((head) => (
+                  <FormControlLabel
+                    sx={{}}
+                    control={
+                      <StyledCheckbox
+                        color="primary"
+                        isActive={selectedOptions.includes(
+                          nestedOptions ? head?.value : head
+                        )}
+                        checked={selectedOptions.includes(
+                          nestedOptions ? head?.value : head
+                        )}
+                        onClick={() =>
+                          handleSelect(nestedOptions ? head?.value : head)
+                        }
+                      />
+                    }
+                    label={
+                      <CheckboxLabel>
+                        {nestedOptions ? head?.name : head}
+                      </CheckboxLabel>
+                    }
+                  />
+                ))}
+          </Box>
+
+          <Box
+            display={"flex"}
+            gap={"10px"}
+            alignItems={"center"}
+            p={"5px 19px 10px 0"}
+          >
+            <Button
+              fullWidth
+              variant={"contained"}
+              color="info"
+              onClick={() => {
+                handleClose();
+                handleClickOption(selectedOptions);
+              }}
+            >
+              Apply
+            </Button>
+          </Box>
+        </Box>
+      </Popover>
+    </>
+  );
+};
+const AddPolicyTo = ({
+  options,
+  selected,
+  handleClickOption,
+  plain = false,
+  nestedOptions = true,
+  singleSelect = false,
+  previewMode = false,
+  hideSelectAll,
+  title,
+  driver = false,
+}) => {
+  const { containerGroupOptions } = useSelector(
+    (state) => state.workplanReducer
+  );
+
+  const { allContainers } = useSelector((state) => state.containerReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  console.log("previewMode", previewMode);
+
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const [selectedOptions, setSelectedOptions] = React.useState([]);
+  React.useEffect(() => {
+    if (selected) {
+      setSelectedOptions(selected);
+    }
+  }, [selected]);
+
+  const handleSelect = (data) => {
+    if (!singleSelect) {
+      if (selectedOptions.find((el) => el === data)) {
+        setSelectedOptions(selectedOptions.filter((el) => el !== data));
+      } else {
+        setSelectedOptions([...selectedOptions, data]);
+      }
+    } else {
+      if (selectedOptions.find((el) => el === data)) {
+        setSelectedOptions([]);
+      } else {
+        setSelectedOptions([data]);
+      }
+    }
+  };
+
+  const handleSelectDeselect = () => {
+    if (selectedOptions.length === options.length) {
+      setSelectedOptions([]);
+    } else {
+      setSelectedOptions(
+        options &&
+          options.map((el) => {
+            return nestedOptions ? el?.value : el;
+          })
+      );
+    }
+  };
+
+  const [search, setSearch] = React.useState("");
+
+  const PolicyIcon = (color = "#7239EA") => {
+    return (
+      <svg
+        width="15"
+        height="16"
+        viewBox="0 0 15 16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M3.55263 7.2H1.97368V12.8H3.55263V7.2ZM8.28947 7.2H6.71053V12.8H8.28947V7.2ZM15 14.4H0V16H15V14.4ZM13.0263 7.2H11.4474V12.8H13.0263V7.2ZM7.5 1.808L11.6132 4H3.38684L7.5 1.808ZM7.5 0L0 4V5.6H15V4L7.5 0Z"
+          fill={color}
+        />
+      </svg>
+    );
+  };
+
+  const menuItems = [
+    { name: "Container Group", options: containerGroupOptions, selected: [] },
+    {
+      name: "Container Region",
+      options: Region
+        ? Region.map((el) => ({
+            name: el?.name,
+            value: el?.id,
+          }))
+        : [],
+      selected: [],
+    },
+    {
+      name: "Container Site",
+      options: Sites
+        ? Sites.map((el) => ({
+            name: el?.name,
+            value: el?.id,
+          }))
+        : [],
+      selected: [],
+    },
+  ];
+  return (
+    <>
+      <Box
+        width={"100%"}
+        justifyContent={"end"}
+        flex={1}
+        display={"flex"}
+        alignItems={"center"}
+        gap={"0"}
+        sx={{ padding: "3px 10px" }}
+      >
+        <StyledButton
+          onClick={handleClick}
+          startIcon={PolicyIcon("black")}
+          style={{ flex: 1 }}
+        >
           <Typography
             style={{
               fontSize: "13px",
@@ -488,9 +978,260 @@ export const SinglePolicy = () => {
             Apply Policy to..
           </Typography>
         </StyledButton>
-      </Stack>
-    </Stack>
+      </Box>
+      <Popover
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
+        disableScrollLock={true}
+        PaperProps={{
+          sx: {
+            boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+            borderRadius: "6px",
+            marginTop: "6px",
+            padding: "3px 19px 3px 14px",
+            width: "259px",
+            position: "relative",
+          },
+        }}
+      >
+        {menuItems.map((menuData) => {
+          return (
+            <AnchorPopOver
+              title={"Add " + menuData?.name }
+              name={menuData?.name}
+              selected={menuData?.selected}
+              options={
+                menuData?.options
+                  ? menuData?.options.map((d) => ({
+                      ...d,
+                      name: String(d?.first_name) + String(d?.last_name),
+                      value: d?.id,
+                    }))
+                  : []
+              }
+              handleClickRemove={(head) => {}}
+              handleClickOption={(data) => {}}
+            />
+          );
+        })}
+       
+      </Popover>
+    </>
   );
 };
+
+
+const AnchorPopOver = ({
+  options,
+  selected,
+  handleClickOption,
+  plain = false,
+  nestedOptions = true,
+  singleSelect = false,
+  previewMode = false,
+  hideSelectAll,
+  title,
+  driver = false,
+  name,
+}) => {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  console.log("previewMode", previewMode);
+
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const [selectedOptions, setSelectedOptions] = React.useState([]);
+  React.useEffect(() => {
+    if (selected) {
+      setSelectedOptions(selected);
+    }
+  }, [selected]);
+
+  const handleSelect = (data) => {
+    if (!singleSelect) {
+      if (selectedOptions.find((el) => el === data)) {
+        setSelectedOptions(selectedOptions.filter((el) => el !== data));
+      } else {
+        setSelectedOptions([...selectedOptions, data]);
+      }
+    } else {
+      if (selectedOptions.find((el) => el === data)) {
+        setSelectedOptions([]);
+      } else {
+        setSelectedOptions([data]);
+      }
+    }
+  };
+
+  const handleSelectDeselect = () => {
+    if (selectedOptions.length === options.length) {
+      setSelectedOptions([]);
+    } else {
+      setSelectedOptions(
+        options &&
+          options.map((el) => {
+            return nestedOptions ? el?.value : el;
+          })
+      );
+    }
+  };
+
+  const [search, setSearch] = React.useState("");
+
+  return (
+    <>
+      <Box
+        width={"100%"}
+        sx={{ padding: "3px 10px" }}
+      >
+        <Box
+          borderBottom={"1px solid #E2E2E2"}
+          padding={"10px 0"}
+          display={"flex"}
+          alignItems={"center"}
+          justifyContent={"space-between"}
+          onClick={handleClick}
+        >
+          <Typography>{name}</Typography>
+          <KeyboardArrowRight />
+        </Box>
+      </Box>
+      <Popover
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: 'top',
+          horizontal: 'right',
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'left',
+        }}
+        disableScrollLock={true}
+        PaperProps={{
+          sx: {
+            boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+            borderRadius: "6px",
+            marginTop: "6px",
+            padding: "24px 19px 2px 19px",
+            width: "259px",
+          },
+        }}
+      >
+        <Box>
+          <Box
+            overflow={"scroll"}
+            maxHeight={"157px"}
+            display={"flex"}
+            flexDirection={"column"}
+          >
+            <Box padding={"5px 0 10px 0"}>
+              {/* {!hideSelectAll && <Button onClick={handleSelectDeselect}>
+                {selectedOptions.length === options.length
+                  ? translate("DESELECT ALL")
+                  : translate("SELECT ALL")}
+              </Button>} */}
+              <Typography fontSize={"12px"}>{title ?? ""}</Typography>
+            </Box>
+
+            <Box padding={"5px 0 10px 0"}>
+              <TextField
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search />
+                    </InputAdornment>
+                  ),
+                  style: {
+                    borderRadius: "7px",
+                  },
+                }}
+                size="small"
+                placeholder={translate("Search")}
+              />
+            </Box>
+
+            {options &&
+              isArray(options) &&
+              options
+                .filter((el) =>
+                  nestedOptions
+                    ? el?.name.toLowerCase().includes(search.toLowerCase())
+                    : el.toLowerCase().includes(search.toLowerCase())
+                )
+                .map((head) => (
+                  <FormControlLabel
+                    sx={{}}
+                    control={
+                      <StyledCheckbox
+                        color="primary"
+                        isActive={selectedOptions.includes(
+                          nestedOptions ? head?.value : head
+                        )}
+                        checked={selectedOptions.includes(
+                          nestedOptions ? head?.value : head
+                        )}
+                        onClick={() =>
+                          handleSelect(nestedOptions ? head?.value : head)
+                        }
+                      />
+                    }
+                    label={
+                      <CheckboxLabel>
+                        {nestedOptions ? head?.name : head}
+                      </CheckboxLabel>
+                    }
+                  />
+                ))}
+          </Box>
+
+          <Box
+            display={"flex"}
+            gap={"10px"}
+            alignItems={"center"}
+            p={"5px 19px 10px 0"}
+          >
+            <Button
+              fullWidth
+              variant={"contained"}
+              color="info"
+              onClick={() => {
+                handleClose();
+                handleClickOption(selectedOptions);
+              }}
+            >
+              Apply
+            </Button>
+          </Box>
+        </Box>
+      </Popover>
+    </>
+  );
+};
+const CheckboxLabel = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: "14px",
+  lineHeight: "19px",
+  color: "#7E8299",
+  textTransform: "uppercase",
+}));
 
 export default Policy;
