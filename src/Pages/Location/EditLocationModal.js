@@ -107,7 +107,7 @@ function EditLocationModel(props) {
         ' ' +
         moment(locationDetails?.createdAt).format('DD-MM-YYYY')
     );
-    setGeofenceRadius(500);
+    setGeofenceRadius(locationDetails?.geofence_radius ?? 500);
     setCoords({
       lat: locationDetails?.latitude,
       lng: locationDetails?.longitude
@@ -513,15 +513,28 @@ function EditLocationModel(props) {
             </Col>
             <Col lg={6} className="my-3">
               <Form.Label>{translate('Geofence_radius')} </Form.Label>
-              <Form.Select
-                defaultValue={geofenceRadius}
-                value={geofenceRadius}
-                onChange={(e) => setGeofenceRadius(parseInt(e.target.value))}
-              >
-                <option value={500}>{translate('500_meters')}</option>
-                <option value={1000}>{translate('1000_meters')}</option>
-                <option value={1500}>{translate('1500_meters')}</option>
-              </Form.Select>
+              <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                <input
+                  placeholder={translate('Geofence_radius')}
+                  name="geofenceRadius"
+                  type="number"
+                  id=""
+                  className="form-control"
+                  min="0"
+                  value={geofenceRadius}
+                  onChange={(e) => {
+                    const inputValue = parseInt(e.target.value, 10);
+                    if (/^\d+$/.test(inputValue)) {
+                      // Round off the number and set the state
+                      setGeofenceRadius(Math.round(parseInt(inputValue, 10)));
+                    } else {
+                      // If the input is not a valid positive integer without a decimal point, you can handle it accordingly
+                      // Here, I'm setting it to 0 as an example, but you can adjust this based on your requirements.
+                      setGeofenceRadius(0);
+                    }
+                  }}
+                />
+              </div>
             </Col>
             <Col lg={6} className="my-3">
               <p className="model-text-details">
