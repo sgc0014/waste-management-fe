@@ -989,19 +989,20 @@ export default function Index() {
     selectedTruckWeightDetail,
     activeMapTab,
     lastOpenActiveMapTab,
-    containerSelectedFill
+    containerSelectedFill,
   } = useSelector((state) => state.mapReducer);
 
-React.useEffect(() => {
- dispatch(onFetchContainerStart())
-}, [containerSelectedFill])
+  React.useEffect(() => {
+    dispatch(onFetchContainerStart());
+  }, [containerSelectedFill]);
 
-
- const setContainerSelectedFill = (value)=>{
-    dispatch(setAllFilter({
-      containerSelectedFill:value
-    }))
-  }
+  const setContainerSelectedFill = (value) => {
+    dispatch(
+      setAllFilter({
+        containerSelectedFill: value,
+      })
+    );
+  };
   const { selectedWorkplanCountainers } = useSelector(
     (state) => state.workplanReducer
   );
@@ -1136,7 +1137,7 @@ React.useEffect(() => {
     } else {
       setGpsIds([]);
     }
-  }, [vehicleList,lastOpenActiveMapTab]);
+  }, [vehicleList, lastOpenActiveMapTab]);
 
   React.useEffect(() => {
     if (truckWeightListData) {
@@ -1152,7 +1153,7 @@ React.useEffect(() => {
     } else {
       setTruckWeightList([]);
     }
-  }, [truckWeightListData,lastOpenActiveMapTab]);
+  }, [truckWeightListData, lastOpenActiveMapTab]);
 
   /* Sending the message to web socker every 5 sec to get latest lat lng */
   React.useEffect(() => {
@@ -1210,7 +1211,7 @@ React.useEffect(() => {
     } else {
       setVechilesList([]);
     }
-  }, [plate_event,lastOpenActiveMapTab]);
+  }, [plate_event, lastOpenActiveMapTab]);
 
   React.useEffect(() => {
     if (searchPolygon) {
@@ -1270,7 +1271,7 @@ React.useEffect(() => {
     } else {
       setPolygonObj([]);
     }
-  }, [searchPolygon,lastOpenActiveMapTab]);
+  }, [searchPolygon, lastOpenActiveMapTab]);
 
   console.log("coordArr", polygons, polygonObj);
 
@@ -1290,7 +1291,7 @@ React.useEffect(() => {
     } else {
       setContainersLiftsList([]);
     }
-  }, [containerLifts,lastOpenActiveMapTab]);
+  }, [containerLifts, lastOpenActiveMapTab]);
 
   React.useEffect(() => {
     if (containerlist) {
@@ -1320,7 +1321,7 @@ React.useEffect(() => {
       setContainersList([]);
       setContainersMarkerList([]);
     }
-  }, [containerlist,lastOpenActiveMapTab]);
+  }, [containerlist, lastOpenActiveMapTab]);
   console.log("containerMarker", containersMarkerList);
 
   React.useEffect(() => {
@@ -2045,10 +2046,14 @@ React.useEffect(() => {
     setMapSelectedCity(null);
     setZoom(6);
     setLineCoord([]);
-    setContainersMarkerList(containersMarkerList.map(d=>({...d,show:true})))
-    setContainersLiftsList(containersLiftsList.map(d=>({...d,show:true})))
-    setTruckWeightList(truckWeightlist.map(d=>({...d,show:true})))
-    setContainerSelectedFill('')
+    setContainersMarkerList(
+      containersMarkerList.map((d) => ({ ...d, show: true }))
+    );
+    setContainersLiftsList(
+      containersLiftsList.map((d) => ({ ...d, show: true }))
+    );
+    setTruckWeightList(truckWeightlist.map((d) => ({ ...d, show: true })));
+    setContainerSelectedFill("");
 
     dispatch(
       setAllFilter({
@@ -2065,8 +2070,7 @@ React.useEffect(() => {
         searchMode: "country",
         searchType: "All",
         containerPageData: false,
-        selectedTruckWeightDetail: [], 
-                                                             
+        selectedTruckWeightDetail: [],
       })
     );
 
@@ -2080,8 +2084,7 @@ React.useEffect(() => {
     dispatch(onFetchWorkplanStart(undefined, 1, 10, "All"));
 
     handleVehicleClick(null);
-   
-   
+
     dispatch(filterDestinationStart());
   };
 
@@ -2090,12 +2093,12 @@ React.useEffect(() => {
   }
 
   return (
-    <Card>
+    <Card style={{ position: "relative" }}>
       <Header
-        containerSelectedFill={containerSelectedFill} 
+        containerSelectedFill={containerSelectedFill}
         setContainerSelectedFill={setContainerSelectedFill}
         activeMapTab={activeMapTab}
-        setActiveMapTab={()=>{}}
+        setActiveMapTab={() => {}}
         setContainersLiftsList={setContainersLiftsList}
         containersLiftsList={containersLiftsList}
         selectedCity={selectedCity}
@@ -2141,7 +2144,8 @@ React.useEffect(() => {
         setZoom={setZoom}
       />
 
-      {(lastOpenActiveMapTab === null || lastOpenActiveMapTab === "mapFilter") && (
+      {(lastOpenActiveMapTab === null ||
+        lastOpenActiveMapTab === "mapFilter") && (
         <FilterMap
           center={center}
           zoom={zoom}
@@ -2177,72 +2181,67 @@ React.useEffect(() => {
           selectedMarker={selectedMarker}
           setSelectedMarker={setSelectedMarker}
           route={route}
-        
         />
       )}
-      {( lastOpenActiveMapTab === "container") && (
+      {lastOpenActiveMapTab === "container" && (
         <ContainerMap
-        activeMapTab={activeMapTab}
-
-        center={center}
-        zoom={zoom}
-        onLoad={onLoad}
-        onUnmount={onUnmount}
-        handleZoomChanged={handleZoomChanged}
-        mapLoading={mapLoading}
-        searchMode={searchMode}
-        allMarkers={allMarkers}
-        polygons={polygons}
-        containersList={containersList}
-        containerPins={containerPins}
-        containersMarkerList={containersMarkerList}
-        handleClickContainer={handleClickContainer}
-        containerAllDetails={containerAllDetails}
-        selectedContainer={selectedContainer}
-        workplanList={workplanList}
-        handleSaveExecuteNow={handleSaveExecuteNow}
-        handleSaveExecuteNext={handleSaveExecuteNext}
-        radiusCircle={radiusCircle}
-      
+          activeMapTab={activeMapTab}
+          center={center}
+          zoom={zoom}
+          onLoad={onLoad}
+          onUnmount={onUnmount}
+          handleZoomChanged={handleZoomChanged}
+          mapLoading={mapLoading}
+          searchMode={searchMode}
+          allMarkers={allMarkers}
+          polygons={polygons}
+          containersList={containersList}
+          containerPins={containerPins}
+          containersMarkerList={containersMarkerList}
+          handleClickContainer={handleClickContainer}
+          containerAllDetails={containerAllDetails}
+          selectedContainer={selectedContainer}
+          workplanList={workplanList}
+          handleSaveExecuteNow={handleSaveExecuteNow}
+          handleSaveExecuteNext={handleSaveExecuteNext}
+          radiusCircle={radiusCircle}
         />
       )}
-      {console.log('activeMapTab',activeMapTab)}
-        {( lastOpenActiveMapTab === "workplan") && (
+      {console.log("activeMapTab", activeMapTab)}
+      {lastOpenActiveMapTab === "workplan" && (
         <WorkplanMap
-        activeMapTab={activeMapTab}
-
-        center={center}
-        zoom={zoom}
-        onLoad={onLoad}
-        onUnmount={onUnmount}
-        handleZoomChanged={handleZoomChanged}
-        mapLoading={mapLoading}
-        handleClickContainer={handleClickContainer}
-        containerAllDetails={containerAllDetails}
-        selectedContainer={selectedContainer}
-        workplanList={workplanList}
-        handleSaveExecuteNow={handleSaveExecuteNow}
-        handleSaveExecuteNext={handleSaveExecuteNext}
-        workplanContainerRoute={workplanContainerRoute}
-        workplanRoutePolygon={workplanRoutePolygon}
-        selectedPoint={selectedPoint}
-        setSelectedPoint={setSelectedPoint}
+          activeMapTab={activeMapTab}
+          center={center}
+          zoom={zoom}
+          onLoad={onLoad}
+          onUnmount={onUnmount}
+          handleZoomChanged={handleZoomChanged}
+          mapLoading={mapLoading}
+          handleClickContainer={handleClickContainer}
+          containerAllDetails={containerAllDetails}
+          selectedContainer={selectedContainer}
+          workplanList={workplanList}
+          handleSaveExecuteNow={handleSaveExecuteNow}
+          handleSaveExecuteNext={handleSaveExecuteNext}
+          workplanContainerRoute={workplanContainerRoute}
+          workplanRoutePolygon={workplanRoutePolygon}
+          selectedPoint={selectedPoint}
+          setSelectedPoint={setSelectedPoint}
         />
       )}
-        {( lastOpenActiveMapTab === "truck") && (
+      {lastOpenActiveMapTab === "truck" && (
         <TruckWeightMap
-        activeMapTab={activeMapTab}
-
-        center={center}
-        zoom={zoom}
-        onLoad={onLoad}
-        onUnmount={onUnmount}
-        handleZoomChanged={handleZoomChanged}
-        mapLoading={mapLoading}
-        truckWeightlist={truckWeightlist}
-        handleClickTruckWeight={handleClickTruckWeight}
-        selectedTruckWeight={selectedTruckWeight}
-        polygonObj={polygonObj}
+          activeMapTab={activeMapTab}
+          center={center}
+          zoom={zoom}
+          onLoad={onLoad}
+          onUnmount={onUnmount}
+          handleZoomChanged={handleZoomChanged}
+          mapLoading={mapLoading}
+          truckWeightlist={truckWeightlist}
+          handleClickTruckWeight={handleClickTruckWeight}
+          selectedTruckWeight={selectedTruckWeight}
+          polygonObj={polygonObj}
         />
       )}
     </Card>

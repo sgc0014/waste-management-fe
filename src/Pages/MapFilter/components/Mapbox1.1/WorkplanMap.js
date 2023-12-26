@@ -57,8 +57,9 @@ const MenuProps = {
   }
 };
 const containerStyle = {
-  width: '100%',
-  height: '80vh'
+  width: '100%', 
+   height: "calc(100vh - 300px)",
+
 };
 
 const StyledTypo = styled((props) => {

@@ -144,7 +144,9 @@ function Header({
     handleResetSearchMode();
   };
   return (
-    <Box>
+    <Box style={{
+   
+    }}>
       <Box display={"flex"} gap={"85px"}>
         <MapFilter
           setPickDate={setPickDate}
