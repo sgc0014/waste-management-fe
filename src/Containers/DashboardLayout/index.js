@@ -158,7 +158,6 @@ const LayoutContainer = ({ children }) => {
     setOpen(true);
   };
   const toggleExpand = (value) => {
-    setExpand(value);
   };
 
   const handleClickAway = (event) => {
@@ -167,9 +166,7 @@ const LayoutContainer = ({ children }) => {
     }
 
     setActiveTab(null);
-    setTimeout(() => {
-      setExpand(false);
-    }, 200);
+   
   };
   const { loading, favoriteLoading, defaultLoading } = useSelector(
     (state) => state.filterReducer
