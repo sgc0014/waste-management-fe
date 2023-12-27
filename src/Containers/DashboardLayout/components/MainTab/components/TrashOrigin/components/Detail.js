@@ -258,7 +258,7 @@ function Detail({
       }
       return el;
     });
-  const newOptions4 = craneMeasure.map((el) => {
+  const newOptions4 = !craneMeasure ? [] :craneMeasure.map((el) => {
     if (el?.name?.toLowerCase().includes("status")) {
       return {
         ...el,
