@@ -1506,7 +1506,8 @@ function Dashboard() {
                   currentFilterStateData={selectedVechile}
                   average={plannedSource?.average}
                   current={plannedSource?.current}
-                  filterType={'planned'}
+                  filterType={'collected'}
+
                 />
               </Grid>
               <Grid item xs={6} md={2}>

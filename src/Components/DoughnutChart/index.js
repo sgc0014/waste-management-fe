@@ -186,10 +186,12 @@ export default function CardOverview({
   );
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
+    document.body.style.overflow = 'hidden';
   };
 
   const handleClose = () => {
     setAnchorEl(null);
+    document.body.style.overflow = 'auto';
   };
 
   const open = Boolean(anchorEl);
