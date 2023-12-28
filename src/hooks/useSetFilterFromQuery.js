@@ -105,6 +105,10 @@ export default function useSetFilterFromQuery() {
         defaultDateFrom: getDataFromQuery("defaultDateFrom", false),
         selectLiftStatusOptions: getDataFromQuery("selectLiftStatusOptions"),
         dashboardType: getDataFromQuery("dashboardType", false),
+        reportsData_summary_hideHeaders: getDataFromQuery("reportsData_summary_hideHeaders") ? getDataFromQuery("reportsData_summary_hideHeaders")  : [],
+        reportsData_detailed_hideHeaders: getDataFromQuery("reportsData_detailed_hideHeaders") ? getDataFromQuery("reportsData_detailed_hideHeaders")  : [],
+        reportsData_main_hideHeaders: getDataFromQuery("reportsData_main_hideHeaders") ? getDataFromQuery("reportsData_main_hideHeaders")  : [],
+
       };
       if (
         queryParams?.isDynamicDate &&
