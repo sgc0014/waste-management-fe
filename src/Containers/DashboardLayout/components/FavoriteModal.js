@@ -143,7 +143,6 @@ export default function FavoriteModal({ type = "filter", open, setOpen, handleFi
   return (
     <div>
 
-      <ToastContainer />
       <SimpleDialog
         selectedValue={favoriteName}
         setSelectedValue={setFavoriteName}
