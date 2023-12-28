@@ -368,26 +368,7 @@ const initialState = {
     vechileWorkingHours: [],
   },
 
-  reportsData: {
-    detailed: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
-    },
-    summary: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
-    },
-    main: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
-    },
-  },
+ 
   stateMarkers: [],
   stateCluster: [],
   loading: false,
@@ -545,24 +526,58 @@ const initialState = {
   driverAverageBeforeCollected: [],
   driverAverageAfterCollected: [],
   allSelectedRuleList: [],
-  weightReport: {
+  reportsData_summary_hideHeaders:[],
+  reportsData_main_hideHeaders:[],
+  reportsData_detailed_hideHeaders:[],
+  reportsData: {
     detailed: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
-    },
-    main: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
+      
+
     },
     summary: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
+      
+
+    },
+    main: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+  },
+  weightReport: {
+    detailed: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+    },
+    main: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    summary: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
     },
   },
   containerReport: {
@@ -571,24 +586,32 @@ const initialState = {
       data: [],
       page: 1,
       limit: 10,
+      
+
     },
     main: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
+      
+
     },
     summaryCity: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
+      
+
     },
     summaryWorkplan: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
+      
+
     },
   },
   show_only_pickup_reason: [],

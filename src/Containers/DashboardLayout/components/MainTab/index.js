@@ -134,24 +134,6 @@ function MainTab({
 
   const favoriteSelected = favorite && favorite.type === "filter";
 
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const [searchValue, setSearchValue] = React.useState(null);
-
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
-  const open = Boolean(anchorEl);
-  const id = open ? "simple-popover" : undefined;
-
-  const deleteFav = (id) => {
-    dispatch(favoriteDashboardDelete(id));
-  };
-
   return (
     <Box display={"flex"} flexDirection={"column"} gridgap={"26px"}>
       <Box
@@ -230,141 +212,199 @@ function MainTab({
             selectedVechileType={selectedVechileType}
             setSelectedVechileType={setSelectedVechileType}
           />
-          {router.pathname.includes("alerts") ||
-          router.pathname.includes("notifications") ? (
-            ""
-          ) : !!favoriteList.length ? (
-            <FavoriteButton
-              sx={{}}
-              favoriteSelected={favoriteSelected}
-              onClick={handleClick}
-              variant={"outlined"}
-              color={"inherit"}
-              startIcon={<List color="black" style={{ fill: "#000" }} />}
-            >
-              <Typography1 isFavorite={favoriteSelected}>
-                {!!favoriteList.length
-                  ? translate("My Favorites List")
-                  : translate("Add to Favorites")}
-              </Typography1>
-            </FavoriteButton>
-          ) : (
-            <FavoriteButton
-              sx={{}}
-              favoriteSelected={favoriteSelected}
-              onClick={handleFavorite}
-              variant={"outlined"}
-              color={"inherit"}
-              startIcon={
-                favoriteSelected ? (
-                  <FavoriteOutlined fontSize="small" />
-                ) : (
-                  <FavoriteBorder fontSize="small" sx={{ fill: "#000" }} />
-                )
-              }
-            >
-              <Typography1 isFavorite={favoriteSelected}>
-                {favoriteSelected
-                  ? translate("Edit Favorite")
-                  : translate("Add to Favorites")}
-              </Typography1>
-            </FavoriteButton>
-          )}
-          <Popover
-            id={id}
-            open={open}
-            anchorEl={anchorEl}
-            onClose={handleClose}
-            anchorOrigin={{
-              vertical: "bottom",
-              horizontal: "left",
-            }}
-            disableScrollLock={true}
-          >
-            <Box p={"10px"}>
-              <TextField
-                value={searchValue}
-                autoComplete="off"
-                onChange={(e) => {
-                  setSearchValue(e.target.value);
-                }}
-                variant="outlined"
-                placeholder={translate("Search")}
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <Search />
-                    </InputAdornment>
-                  ),
-                  style: {
-                    height: "35px",
-                    borderRadius: "7px",
-                    marginTop: "10px",
-                  },
-                  autoComplete: "off",
-                }}
-                inputProps={{
-                  autoComplete: "off",
-                  id: "newText",
-                }}
-                fullWidth
-              />
-            </Box>
-            <Box>
-              <MuiList style={{ minWidth: "280px" }}>
-                {favoriteList.map((list) => (
-                  <ListItem id={list?.id} disablePadding>
-                    <ListItemButton
-                      onClick={() => {
-                        dispatch(onSelectFavorite(list?.id, router));
-                      }}
-                    >
-                      <ListItemText
-                        primary={
-                          <Typography fontSize={"14px"}>
-                            {list?.name}
-                          </Typography>
-                        }
-                      />
-                      <Box display={"flex"} alignItems={"center"}>
-                        <ListItemButton>
-                          <House fontSize="small" />
-                        </ListItemButton>
-                        <ListItemButton>
-                          <Edit fontSize="small" />
-                        </ListItemButton>
-                        <ListItemButton
-                          disableRipple
-                          focusRipple={false}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            e.preventDefault();
-                            deleteFav(list?.id);
-                          }}
-                        >
-                          <Delete fontSize="small" />
-                        </ListItemButton>
-                      </Box>
-                    </ListItemButton>
-                  </ListItem>
-                ))}
-              </MuiList>
-            </Box>
-            <Box p={"10px"}>
-              <Button
-                onClick={handleFavorite}
-                fullWidth
-                variant={"contained"}
-                color="info"
-              >
-                New Dashboard
-              </Button>
-            </Box>
-          </Popover>
+          <FavoriteSection
+            router={router}
+            dispatch={dispatch}
+            setOpenFavModal={setOpenFavModal}
+          />
         </Box>
       </div>
     </Box>
   );
 }
+
+export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
+  const { favorite, favoriteList, filterTabValue, vechiles } = useSelector(
+    (state) => state.filterReducer
+  );
+
+  const setFav = (fav, set = false) => {
+    if (!set && favorite && favorite?.id === fav?.id) {
+      dispatch(resetFilterAndFilter());
+    } else {
+      dispatch(onSelectFavorite(fav?.id, router));
+    }
+  };
+  const handleFavorite = () => {
+    setOpenFavModal(true);
+  };
+
+  const favoriteSelected = favorite && favorite.type === "filter";
+
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [searchValue, setSearchValue] = React.useState("");
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popover" : undefined;
+
+  const deleteFav = (id) => {
+    dispatch(favoriteDashboardDelete(id));
+  };
+  return (
+    <>
+      {router.pathname.includes("alerts") ||
+      router.pathname.includes("notifications") ? (
+        ""
+      ) : !!favoriteList.length ? (
+        <FavoriteButton
+          sx={{}}
+          favoriteSelected={favoriteSelected}
+          onClick={handleClick}
+          variant={"outlined"}
+          color={"inherit"}
+          startIcon={<List color="black" style={{ fill: "#000" }} />}
+        >
+          <Typography1 isFavorite={favoriteSelected}>
+            {!!favoriteList.length
+              ? translate("My Favorites List")
+              : translate("Add to Favorites")}
+          </Typography1>
+        </FavoriteButton>
+      ) : (
+        <FavoriteButton
+          sx={{}}
+          favoriteSelected={favoriteSelected}
+          onClick={handleFavorite}
+          variant={"outlined"}
+          color={"inherit"}
+          startIcon={
+            favoriteSelected ? (
+              <FavoriteOutlined fontSize="small" />
+            ) : (
+              <FavoriteBorder fontSize="small" sx={{ fill: "#000" }} />
+            )
+          }
+        >
+          <Typography1 isFavorite={favoriteSelected}>
+            {favoriteSelected
+              ? translate("Edit Favorite")
+              : translate("Add to Favorites")}
+          </Typography1>
+        </FavoriteButton>
+      )}
+      <Popover
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
+        disableScrollLock={true}
+      >
+        <Box p={"10px"}>
+          <TextField
+            value={searchValue}
+            autoComplete="off"
+            onChange={(e) => {
+              setSearchValue(e.target.value);
+            }}
+            variant="outlined"
+            placeholder={translate("Search")}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Search />
+                </InputAdornment>
+              ),
+              style: {
+                height: "35px",
+                borderRadius: "7px",
+                marginTop: "10px",
+              },
+              autoComplete: "off",
+            }}
+            inputProps={{
+              autoComplete: "off",
+              id: "newText",
+            }}
+            fullWidth
+          />
+        </Box>
+        <Box>
+          <MuiList
+            style={{ minWidth: "280px", height: "170px", overflow: "auto" }}
+          >
+            {favoriteList
+              .filter((el) =>
+                el?.name?.toLowerCase().includes(searchValue?.toLowerCase())
+              )
+              .map((list) => (
+                <ListItem id={list?.id} disablePadding>
+                  <ListItemButton
+                    onClick={() => {
+                      setFav(list);
+                    }}
+                  >
+                    <ListItemText
+                      primary={
+                        <Typography fontSize={"14px"}>{list?.name}</Typography>
+                      }
+                    />
+                    <Box display={"flex"} alignItems={"center"}>
+                      <ListItemButton>
+                        <House fontSize="small" />
+                      </ListItemButton>
+                      <ListItemButton
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          e.preventDefault();
+                          setFav(list, true);
+
+                          handleFavorite();
+                        }}
+                      >
+                        <Edit fontSize="small" />
+                      </ListItemButton>
+                      <ListItemButton
+                        disableRipple
+                        focusRipple={false}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          e.preventDefault();
+                          deleteFav(list?.id);
+                        }}
+                      >
+                        <Delete fontSize="small" />
+                      </ListItemButton>
+                    </Box>
+                  </ListItemButton>
+                </ListItem>
+              ))}
+          </MuiList>
+        </Box>
+        <Box p={"10px"}>
+          <Button
+            onClick={handleFavorite}
+            fullWidth
+            variant={"contained"}
+            color="info"
+          >
+            New Dashboard
+          </Button>
+        </Box>
+      </Popover>
+    </>
+  );
+};
 
 export default MainTab;
