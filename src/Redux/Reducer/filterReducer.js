@@ -30,6 +30,7 @@ import {
   FETCH_ZONE_POLYGON,
   FILTER_CONTAINER_REPORT_SUCCESS,
   FILTER_FAIL,
+  FILTER_INPUT_REPORT_SUCCESS,
   FILTER_REPORT_FAIL,
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
@@ -555,6 +556,9 @@ const initialState = {
 
     },
   },
+  weightReport_main_hideHeaders:[],
+  weightReport_detailed_hideHeaders:[],
+  weightReport_summary_hideHeaders:[],
   weightReport: {
     detailed: {
       count: 0,
@@ -580,6 +584,10 @@ const initialState = {
 
     },
   },
+  containerReport_main_hideHeaders:[],
+  containerReport_detailed_hideHeaders:[],
+  containerReport_summaryCity_hideHeaders:[],
+  containerReport_summaryWorkplan_hideHeaders:[],
   containerReport: {
     detailed: {
       count: 0,
@@ -682,6 +690,15 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         reportsData: {
           ...state.reportsData,
+          ...action.payload,
+        },
+        loading: false,
+      };
+    case FILTER_INPUT_REPORT_SUCCESS:
+      return {
+        ...state,
+        inputReportsData: {
+          ...state.inputReportsData,
           ...action.payload,
         },
         loading: false,
