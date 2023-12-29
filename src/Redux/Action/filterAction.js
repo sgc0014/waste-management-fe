@@ -32,6 +32,7 @@ import {
   FETCH_ZONE_POLYGON,
   FILTER_CONTAINER_REPORT_SUCCESS,
   FILTER_FAIL,
+  FILTER_INPUT_REPORT_SUCCESS,
   FILTER_REPORT_FAIL,
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
@@ -2819,6 +2820,9 @@ export const filterReportStart = () => {
   return { type: FILTER_REPORT_START, payload: {} };
 };
 
+export const filterInputReportSuccess = (updatedDriver) => {
+  return { type: FILTER_INPUT_REPORT_SUCCESS, payload: updatedDriver };
+};
 export const filterReportSuccess = (updatedDriver) => {
   return { type: FILTER_REPORT_SUCCESS, payload: updatedDriver };
 };
@@ -3161,6 +3165,10 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     reportsData_summary_hideHeaders: getDataFromQuery("reportsData_summary_hideHeaders") ? getDataFromQuery("reportsData_summary_hideHeaders")  : [],
     reportsData_detailed_hideHeaders: getDataFromQuery("reportsData_detailed_hideHeaders") ? getDataFromQuery("reportsData_detailed_hideHeaders")  : [],
     reportsData_main_hideHeaders: getDataFromQuery("reportsData_main_hideHeaders") ? getDataFromQuery("reportsData_main_hideHeaders")  : [],
+
+    weightReport_detailed_hideHeaders: getDataFromQuery("weightReport_detailed_hideHeaders") ? getDataFromQuery("weightReport_detailed_hideHeaders")  : [],
+    weightReport_main_hideHeaders: getDataFromQuery("weightReport_main_hideHeaders") ? getDataFromQuery("weightReport_main_hideHeaders")  : [],
+    weightReport_summary_hideHeaders: getDataFromQuery("weightReport_summary_hideHeaders") ? getDataFromQuery("weightReport_summary_hideHeaders")  : [],
 
   };
   if (
