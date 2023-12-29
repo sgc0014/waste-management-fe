@@ -3,120 +3,156 @@ import {
   Table,
   TableBody,
   TableContainer,
-  TablePagination
-} from '@mui/material';
-import { uniq } from 'lodash';
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { filterReport } from '../../../../Redux/Action/filterAction';
-import { translate } from '../../../../helpers/common';
-import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '.';
+  TablePagination,
+} from "@mui/material";
+import { uniq } from "lodash";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  filterReport,
+  setAllFilter,
+} from "../../../../Redux/Action/filterAction";
+import { translate } from "../../../../helpers/common";
+import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from ".";
 
 function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
-  const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('EVENT_START');
+  const [order, setOrder] = React.useState("desc");
+  const [orderBy, setOrderBy] = React.useState("EVENT_START");
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
   const {
-    zones,
-    destinations,
-    vechiles,
-    selectedDate,
-    selectedCity,
-    selectedZone,
-    selectedVechile,
-    selectBinPosition,
-    selectBinColorOptions,
-    selectBinSizeOptions,
-    selectedCapacityOptions,
-    reportsData: { summary: reportsData },
-    selectedMeasures,
-    selectBinPositionOptions,
-    group_by,
-    dashboardType
+    inputReportsData: { summary: reportsData },
+    inputReportsData_summary_hideHeaders,
+    inputReportsData_main_hideHeaders,
+    inputReportsData_detailed_hideHeaders,
   } = useSelector((state) => state.filterReducer);
   const rows = reportsData?.data ?? [];
 
-  console.log(' SUMMARY row==>>', reportsData);
+  console.log(" SUMMARY row==>>", reportsData);
   const [headCells, setHeadCells] = React.useState([]);
+
+  useEffect(() => {
+    if (headCells && headCells.length) {
+      let filteredCells = headCells
+        .filter((el) => !el?.visible)
+        .map((d) => d?.id);
+
+      console.log("queryString test==>", headCells,filteredCells);
+
+
+      let queryParams = {
+        inputReportsData_summary_hideHeaders: filteredCells,
+        inputReportsData_main_hideHeaders,
+        inputReportsData_detailed_hideHeaders,
+      };
+      dispatch(
+        setAllFilter({
+          inputReportsData_summary_hideHeaders: filteredCells,
+          inputReportsData_main_hideHeaders,
+          inputReportsData_detailed_hideHeaders,
+        })
+      );
+
+      if (!!filteredCells.length) {
+        const queryString = Object.keys(queryParams)
+          .filter((key) => queryParams[key] !== undefined)
+          .map((key) => key + "=" + queryParams[key].join(":"))
+          .join("&");
+        let currentURL =
+          window &&
+            window.location.pathname +
+            `${window.location.search + "&" + queryString}`;
+          console.log('queryString',queryString,window.location.search,currentURL)
+
+        window.history.pushState({ path: currentURL }, "", currentURL);
+      }
+    }
+  }, [headCells, ]);
+  console.log(" queryString inputReportsData_summary_hideHeaders",inputReportsData_summary_hideHeaders)
 
   useEffect(() => {
     setHeadCells([
       {
-        id: 'PLATE_ID',
+        id: "PLATE_ID",
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate('PLATE_ID'),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('PLATE_ID')
-            : true) ?? true,
-        sortKey: 'PLATE_ID'
+        label: translate("PLATE_ID"),
+        visible: inputReportsData_summary_hideHeaders.includes("PLATE_ID")
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("PLATE_ID")
+              : true) ?? true,
+        sortKey: "PLATE_ID",
       },
       {
-        id: 'CITY',
+        id: "CITY",
         numeric: false,
         disablePadding: true,
         sortable: true,
-        label: translate('CITY'),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('CITY')
-            : true) ?? true,
-        sortKey: 'CITY'
+        label: translate("CITY"),
+        visible: inputReportsData_summary_hideHeaders.includes("CITY")
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("CITY")
+              : true) ?? true,
+        sortKey: "CITY",
       },
       {
-        id: 'EVENT_START',
+        id: "EVENT_START",
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate('EVENT_START'),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('EVENT_START')
-            : true) ?? true,
-        sortKey: 'EVENT_START'
+        label: translate("EVENT_START"),
+        visible: inputReportsData_summary_hideHeaders.includes("EVENT_START")
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("EVENT_START")
+              : true) ?? true,
+        sortKey: "EVENT_START",
       },
       {
-        id: 'TOTAL_LIFTS',
+        id: "TOTAL_LIFTS",
         numeric: true,
         disablePadding: false,
         sortable: false,
-        label: translate('TOTAL_LIFTS'),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('TOTAL_LIFTS')
-            : true) ?? true,
-        sortKey: 'TOTAL_LIFTS'
+        label: translate("TOTAL_LIFTS"),
+        visible: inputReportsData_summary_hideHeaders.includes("TOTAL_LIFTS")
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("TOTAL_LIFTS")
+              : true) ?? true,
+        sortKey: "TOTAL_LIFTS",
       },
       {
-        id: 'TOTAL_BINS',
+        id: "TOTAL_BINS",
         numeric: true,
         disablePadding: false,
         sortable: false,
-        label: `${translate('Containers')}`,
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('TOTAL_BINS')
-            : true) ?? true,
-        sortKey: 'TOTAL_BINS'
+        label: `${translate("Containers")}`,
+        visible: inputReportsData_summary_hideHeaders.includes("TOTAL_BINS")
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("TOTAL_BINS")
+              : true) ?? true,
+        sortKey: "TOTAL_BINS",
       },
       {
-        id: 'SERIAL',
+        id: "SERIAL",
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate('Container Serial'),
-        visible:
-          rows && !!rows.length
-            ? Object.keys(rows[0]).includes('SERIAL')
-            : true,
-        sortKey: 'SERIAL'
-      }
+        label: translate("Container Serial"),
+        visible: inputReportsData_summary_hideHeaders.includes("SERIAL")
+          ? false
+          : rows && !!rows.length
+          ? Object.keys(rows[0]).includes("SERIAL")
+          : true,
+        sortKey: "SERIAL",
+      },
     ]);
   }, [reportsData?.data]);
 
@@ -125,19 +161,19 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const dispatch = useDispatch();
 
   const handleRequestSort = async (event, property) => {
-    const isAsc = orderBy === property && order === 'asc';
-    setOrder(isAsc ? 'desc' : 'asc');
+    const isAsc = orderBy === property && order === "asc";
+    setOrder(isAsc ? "desc" : "asc");
     setOrderBy(property);
     setPage(1);
 
     dispatch(
-      filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'summary')
+      filterReport(1, rowsPerPage, isAsc ? "desc" : "asc", property, "summary")
     );
   };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n['LIFT_ID']);
+      const newSelected = rows.map((n) => n["LIFT_ID"]);
 
       setSelected(uniq([...selected, ...newSelected]));
       return;
@@ -167,16 +203,16 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'summary'));
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, "summary"));
   };
 
   const handleChangeRowsPerPage = (event) => {
     const newRowsPerPage = parseInt(event.target.value, 10);
     setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'summary'));
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy, "summary"));
   };
-  console.log('selected', selected);
+  console.log("selected", selected);
   const isSelected = (name) => selected.indexOf(name) !== -1;
 
   return (
@@ -202,7 +238,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
-          size={'medium'}
+          size={"medium"}
           stickyHeader
           key={rows.length}
         >
@@ -220,15 +256,15 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
             page={page}
             noCheckbox={true}
           />
-          {console.log('rows', rows)}
+          {console.log("rows", rows)}
           <TableBody>
             {rows.map((row, index) => {
               return (
                 <TreeTable
-                  key={row['LIFT_ID']}
+                  key={row["LIFT_ID"]}
                   row={row}
                   onClick={handleClick}
-                  isItemSelected={isSelected(row['LIFT_ID'])}
+                  isItemSelected={isSelected(row["LIFT_ID"])}
                   labelId={`enhanced-table-checkbox-${index}`}
                   headCells={headCells}
                   reportsData={reportsData?.data}
@@ -242,7 +278,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       <TablePagination
         rowsPerPageOptions={[10, 25, 50]}
         component="div"
-        count={'many'}
+        count={"many"}
         rowsPerPage={rowsPerPage}
         page={page - 1}
         onPageChange={handleChangePage}

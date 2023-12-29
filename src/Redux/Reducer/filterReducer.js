@@ -548,6 +548,35 @@ const initialState = {
 
     },
   },
+  inputReportsData_summary_hideHeaders:[],
+  inputReportsData_main_hideHeaders:[],
+  inputReportsData_detailed_hideHeaders:[],
+  inputReportsData: {
+    detailed: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    summary: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    main: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+  },
   weightReport_main_hideHeaders:[],
   weightReport_detailed_hideHeaders:[],
   weightReport_summary_hideHeaders:[],
