@@ -176,18 +176,18 @@ const LayoutContainer = ({ children }) => {
   );
   const { allVehicleType } = useSelector((state) => state.fleetTypeReducer);
 
-  useEffect(() => {
-    handleFilter(false);
-  }, [
-    stateSelectedCity,
-    stateSelectedRegion,
-    stateSelectedSite,
-    stateSelectedVechile,
-    stateSelectedLocation,
-    stateSelectedMeasure,
-    stateSelectedContainerMeasures,
-    stateGroupBy,
-  ]);
+  // useEffect(() => {
+  //   handleFilter(false);
+  // }, [
+  //   stateSelectedCity,
+  //   stateSelectedRegion,
+  //   stateSelectedSite,
+  //   stateSelectedVechile,
+  //   stateSelectedLocation,
+  //   stateSelectedMeasure,
+  //   stateSelectedContainerMeasures,
+  //   stateGroupBy,
+  // ]);
 
   const handleFilter = (loading = true) => {
     dispatch(

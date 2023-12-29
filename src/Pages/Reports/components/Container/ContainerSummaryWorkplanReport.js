@@ -378,7 +378,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "LICENSE_PLATE",
       },
     ]);
-  }, [reportsData?.data]);
+  }, [reportsData?.data,]);
 
   const dispatch = useDispatch();
 

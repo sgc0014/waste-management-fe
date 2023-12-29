@@ -286,7 +286,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
 
       // },
     ]);
-  }, [reportsData?.data]);
+  }, [reportsData?.data,]);
 
   const dispatch = useDispatch();
 
