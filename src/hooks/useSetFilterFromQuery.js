@@ -112,12 +112,15 @@ export default function useSetFilterFromQuery() {
         weightReport_detailed_hideHeaders: getDataFromQuery("weightReport_detailed_hideHeaders") ? getDataFromQuery("weightReport_detailed_hideHeaders")  : [],
         weightReport_main_hideHeaders: getDataFromQuery("weightReport_main_hideHeaders") ? getDataFromQuery("weightReport_main_hideHeaders")  : [],
         weightReport_summary_hideHeaders: getDataFromQuery("weightReport_summary_hideHeaders") ? getDataFromQuery("weightReport_summary_hideHeaders")  : [],
-
       
         containerReport_main_hideHeaders: getDataFromQuery("containerReport_main_hideHeaders") ? getDataFromQuery("containerReport_main_hideHeaders")  : [],
         containerReport_detailed_hideHeaders: getDataFromQuery("containerReport_detailed_hideHeaders") ? getDataFromQuery("containerReport_detailed_hideHeaders")  : [],
         containerReport_summaryCity_hideHeaders: getDataFromQuery("containerReport_summaryCity_hideHeaders") ? getDataFromQuery("containerReport_summaryCity_hideHeaders")  : [],
         containerReport_summaryWorkplan_hideHeaders: getDataFromQuery("containerReport_summaryWorkplan_hideHeaders") ? getDataFromQuery("containerReport_summaryWorkplan_hideHeaders")  : [],
+       
+        inputReportsData_summary_hideHeaders: getDataFromQuery("inputReportsData_summary_hideHeaders") ? getDataFromQuery("inputReportsData_summary_hideHeaders")  : [],
+        inputReportsData_main_hideHeaders: getDataFromQuery("inputReportsData_main_hideHeaders") ? getDataFromQuery("inputReportsData_main_hideHeaders")  : [],
+        inputReportsData_detailed_hideHeaders: getDataFromQuery("inputReportsData_detailed_hideHeaders") ? getDataFromQuery("inputReportsData_detailed_hideHeaders")  : [],
 
 
       };

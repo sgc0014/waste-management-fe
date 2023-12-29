@@ -2956,7 +2956,12 @@ export const favoriteDashboard =
       if (filterState?.dashboardType === "truck") {
         queryParams = filterQueryParams(authState, filterState);
       } else if (filterState?.dashboardType === "container") {
-        queryParams = containerFilterQueryParams(authState, filterState,false,getState);
+        queryParams = containerFilterQueryParams(
+          authState,
+          filterState,
+          false,
+          getState
+        );
       } else if (filterState?.dashboardType === "input3") {
         queryParams = filterQueryParams(authState, filterState);
       } else {
@@ -2992,7 +2997,7 @@ export const favoriteDashboard =
           }`;
         body["power_filter_value"] = power_filter_value;
       }
-      console.log('favData',favData,queryParams);
+      console.log("favData", favData, queryParams);
       //if favorite is selected and type is same update it or else create
       if (!favData.update && (!favorite || favorite?.type !== favData?.type)) {
         const { data } = await axios.post(
@@ -3276,6 +3281,22 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
       "containerReport_summaryWorkplan_hideHeaders"
     )
       ? getDataFromQuery("containerReport_summaryWorkplan_hideHeaders")
+      : [],
+
+    inputReportsData_summary_hideHeaders: getDataFromQuery(
+      "inputReportsData_summary_hideHeaders"
+    )
+      ? getDataFromQuery("inputReportsData_summary_hideHeaders")
+      : [],
+    inputReportsData_main_hideHeaders: getDataFromQuery(
+      "inputReportsData_main_hideHeaders"
+    )
+      ? getDataFromQuery("inputReportsData_main_hideHeaders")
+      : [],
+    inputReportsData_detailed_hideHeaders: getDataFromQuery(
+      "inputReportsData_detailed_hideHeaders"
+    )
+      ? getDataFromQuery("inputReportsData_detailed_hideHeaders")
       : [],
   };
   if (
