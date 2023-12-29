@@ -576,6 +576,10 @@ const initialState = {
 
     },
   },
+  containerReport_main_hideHeaders:[],
+  containerReport_detailed_hideHeaders:[],
+  containerReport_summaryCity_hideHeaders:[],
+  containerReport_summaryWorkplan_hideHeaders:[],
   containerReport: {
     detailed: {
       count: 0,

@@ -1,323 +1,407 @@
-import { Headset } from '@mui/icons-material';
-import { Table, TableBody, TableContainer, TablePagination, formLabelClasses } from '@mui/material';
-import { uniq } from 'lodash';
-import React from 'react'
-import { useDispatch, useSelector } from 'react-redux';
-import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from './containerReport';
-import { translate } from '../../../../helpers/common';
-import { filterReport } from '../../../../Redux/Action/filterAction';
+import { Headset } from "@mui/icons-material";
+import {
+  Table,
+  TableBody,
+  TableContainer,
+  TablePagination,
+  formLabelClasses,
+} from "@mui/material";
+import { uniq } from "lodash";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  EnhancedTableHead,
+  EnhancedTableToolbar,
+  TreeTable,
+} from "./containerReport";
+import { translate } from "../../../../helpers/common";
+import {
+  filterReport,
+  setAllFilter,
+} from "../../../../Redux/Action/filterAction";
 
-function SummaryWorkplanReport({
-  tabValue,
-  setTabValue, filterParamsData }) {
-  const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
+function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
+  const [order, setOrder] = React.useState("desc");
+  const [orderBy, setOrderBy] = React.useState("CREATED_AT_DATE");
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
-
-
-
   const {
-
-    containerReport: {
-      summaryWorkplan: reportsData
-    },
-    selectedMeasures,
-    selectBinPositionOptions,
-    group_by
+    containerReport: { summaryWorkplan: reportsData },
+    containerReport_main_hideHeaders,
+    containerReport_detailed_hideHeaders,
+    containerReport_summaryCity_hideHeaders,
+    containerReport_summaryWorkplan_hideHeaders,
   } = useSelector((state) => state.filterReducer);
 
   const rows = reportsData?.data ?? [];
 
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: 'CITY',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CITY'),
-      visible: true,
-      sortKey: 'CITY'
+  const [headCells, setHeadCells] = React.useState([]);
+  useEffect(() => {
+    if (headCells) {
+      console.log("test==>", headCells);
+      let filteredCells = headCells
+        .filter((el) => !el?.visible)
+        .map((d) => d?.id);
 
-    },
-    {
-      id: 'ZONE',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('ZONE'),
-      visible: true,
-      sortKey: 'ZONE'
-    },
-    {
-      id: 'REGION',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('REGION'),
-      visible: true,
-      sortKey: 'REGION'
+      let queryParams = {
+        containerReport_summaryWorkplan_hideHeaders: filteredCells,
+        containerReport_detailed_hideHeaders,
+        containerReport_main_hideHeaders,
+        containerReport_summaryCity_hideHeaders,
+      };
+      dispatch(
+        setAllFilter({
+          containerReport_summaryWorkplan_hideHeaders: filteredCells,
+          containerReport_detailed_hideHeaders,
+          containerReport_main_hideHeaders,
+          containerReport_summaryCity_hideHeaders,
+        })
+      );
 
+      if (!!filteredCells.length) {
+        const queryString = Object.keys(queryParams)
+          .filter((key) => queryParams[key] !== undefined)
+          .map((key) => key + "=" + queryParams[key].join(":"))
+          .join("&");
+        let currentURL =
+          window &&
+          window.location.protocol +
+            "//" +
+            window.location.host +
+            window.location.pathname +
+            `${window.location.search + "&" + queryString}`;
+        window.history.pushState({ path: currentURL }, "", currentURL);
+      }
+    }
+  }, [headCells, reportsData?.data]);
 
-    },
-    {
-      id: 'SITE',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('SITE'),
-      visible: true,
-      sortKey: 'SITE'
+  useEffect(() => {
+    setHeadCells([
+      {
+        id: "CITY",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("CITY"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes("CITY")
+          ? false
+          : true,
+        sortKey: "CITY",
+      },
+      {
+        id: "ZONE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("ZONE"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes("ZONE")
+          ? false
+          : true,
+        sortKey: "ZONE",
+      },
+      {
+        id: "REGION",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("REGION"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes("REGION")
+          ? false
+          : true,
+        sortKey: "REGION",
+      },
+      {
+        id: "SITE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("SITE"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes("SITE")
+          ? false
+          : true,
+        sortKey: "SITE",
+      },
 
+      {
+        id: "CREATED_AT_DATE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("DATE"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "CREATED_AT_DATE"
+        )
+          ? false
+          : true,
+        sortKey: "CREATED_AT_DATE",
+      },
+      {
+        id: "DAY",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("DAY"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes("DAY")
+          ? false
+          : true,
+        sortKey: "DAY",
+      },
 
-    },
+      // {
+      //   id: 'TOTAL_WORKPLAN_CONTAINERS',
+      //   numeric: false,
+      //   disablePadding: false,
+      //   sortable: true,
+      //   label: translate('TOTAL_WORKPLAN_CONTAINERS'),
+      //   visible: containerReport_summaryWorkplan_hideHeaders?.includes(''TOTAL_WORKPLAN_CONTAINERS')?false: true,
+      //   sortKey: 'TOTAL_WORKPLAN_CONTAINERS'
 
+      // },
+      {
+        id: "CODE_ID",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("CODE_ID"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "CODE_ID"
+        )
+          ? false
+          : true,
+        sortKey: "CODE_ID",
+      },
+      {
+        id: "CONTAINER_NAME",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("CONTAINER_NAME"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "CONTAINER_NAME"
+        )
+          ? false
+          : true,
+        sortKey: "CONTAINER_NAME",
+      },
 
+      {
+        id: "CONTAINER_ADDRESS",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("CONTAINER_ADDRESS"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "CONTAINER_ADDRESS"
+        )
+          ? false
+          : true,
+        sortKey: "CONTAINER_ADDRESS",
+      },
+      {
+        id: "IMEI",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("CONTAINER_ID"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes("IMEI")
+          ? false
+          : true,
+        sortKey: "IMEI",
+      },
 
+      {
+        id: "COLLECTED",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("COLLECTED"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "COLLECTED"
+        )
+          ? false
+          : true,
+        sortKey: "COLLECTED",
+      },
+      {
+        id: "NOT_COLLECTED",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("NOT_COLLECTED"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "NOT_COLLECTED"
+        )
+          ? false
+          : true,
+        sortKey: "NOT_COLLECTED",
+      },
 
-    {
-      id: 'CREATED_AT_DATE',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DATE'),
-      visible: true,
-      sortKey: 'CREATED_AT_DATE'
+      {
+        id: "BEFORE_COLLECTED_CAPACITY",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("CAPACITY_BEFORE_COLLECT"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "BEFORE_COLLECTED_CAPACITY"
+        )
+          ? false
+          : true,
+        sortKey: "BEFORE_COLLECTED_CAPACITY",
+      },
+      // {
+      //   id: 'CAPACITY_DURING_COLLECTION',
+      //   numeric: false,
+      //   disablePadding: false,
+      //   sortable: true,
+      //   label: translate('CAPACITY_DURING_COLLECT'),
+      //   visible: containerReport_summaryWorkplan_hideHeaders?.includes(''CAPACITY_DURING_COLLECTION')?false: true,
+      //   sortKey: 'CAPACITY_DURING_COLLECTION'
 
+      // },
+      {
+        id: "AFTER_COLLECTED_CAPACITY",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("CAPACITY_AFTER_COLLECT"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "AFTER_COLLECTED_CAPACITY"
+        )
+          ? false
+          : true,
+        sortKey: "AFTER_COLLECTED_CAPACITY",
+      },
 
-    },
-    {
-      id: 'DAY',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DAY'),
-      visible: true,
-      sortKey: 'DAY'
+      {
+        id: "CONTAINER_TYPE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("CONTAINER_TYPE"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "CONTAINER_TYPE"
+        )
+          ? false
+          : true,
+        sortKey: "CONTAINER_TYPE",
+      },
+      {
+        id: "MAX_WASTE_HEIGHT",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("Max Height (M)"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "MAX_WASTE_HEIGHT"
+        )
+          ? false
+          : true,
+        sortKey: "MAX_WASTE_HEIGHT",
+      },
+      {
+        id: "MAX_WASTE_WEIGHT",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("Max Weight(KG)"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "MAX_WASTE_WEIGHT"
+        )
+          ? false
+          : true,
+        sortKey: "MAX_WASTE_WEIGHT",
+      },
+      // {
+      //   id: 'FULL_ALARM',
+      //   numeric: false,
+      //   disablePadding: false,
+      //   sortable: false,
+      //   label: translate('FULL_ALARM'),
+      //   visible: containerReport_summaryWorkplan_hideHeaders?.includes(''FULL_ALARM')?false: true,
+      //   sortKey: 'FULL_ALARM'
 
-
-    },
-
-    // {
-    //   id: 'TOTAL_WORKPLAN_CONTAINERS',
-    //   numeric: false,
-    //   disablePadding: false,
-    //   sortable: true,
-    //   label: translate('TOTAL_WORKPLAN_CONTAINERS'),
-    //   visible: true,
-    //   sortKey: 'TOTAL_WORKPLAN_CONTAINERS'
-
-
-    // },
-    {
-      id: 'CODE_ID',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CODE_ID'),
-      visible: true,
-      sortKey: 'CODE_ID'
-    },
-    {
-      id: 'CONTAINER_NAME',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CONTAINER_NAME'),
-      visible: true,
-      sortKey: 'CONTAINER_NAME'
-
-
-    },
-
-    {
-      id: 'CONTAINER_ADDRESS',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CONTAINER_ADDRESS'),
-      visible: true,
-      sortKey: 'CONTAINER_ADDRESS'
-
-
-    },
-    {
-      id: 'IMEI',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CONTAINER_ID'),
-      visible: true,
-      sortKey: 'IMEI'
-
-
-    },
-
-    {
-      id: 'COLLECTED',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('COLLECTED'),
-      visible: true,
-      sortKey: 'COLLECTED'
-
-
-    },
-    {
-      id: 'NOT_COLLECTED',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('NOT_COLLECTED'),
-      visible: true,
-      sortKey: 'NOT_COLLECTED'
-
-
-    },
-
-
-    {
-      id: 'BEFORE_COLLECTED_CAPACITY',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CAPACITY_BEFORE_COLLECT'),
-      visible: true,
-      sortKey: 'BEFORE_COLLECTED_CAPACITY'
-
-
-    },
-    // {
-    //   id: 'CAPACITY_DURING_COLLECTION',
-    //   numeric: false,
-    //   disablePadding: false,
-    //   sortable: true,
-    //   label: translate('CAPACITY_DURING_COLLECT'),
-    //   visible: true,
-    //   sortKey: 'CAPACITY_DURING_COLLECTION'
-
-
-    // },
-    {
-      id: 'AFTER_COLLECTED_CAPACITY',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CAPACITY_AFTER_COLLECT'),
-      visible: true,
-      sortKey: 'AFTER_COLLECTED_CAPACITY'
-
-
-    },
-
-    {
-      id: 'CONTAINER_TYPE',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CONTAINER_TYPE'),
-      visible: true,
-      sortKey: 'CONTAINER_TYPE'
-
-
-    },
-    {
-      id: 'MAX_WASTE_HEIGHT',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('Max Height (M)'),
-      visible: true,
-      sortKey: 'MAX_WASTE_HEIGHT'
-
-
-    },
-    {
-      id: 'MAX_WASTE_WEIGHT',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('Max Weight(KG)'),
-      visible: true,
-      sortKey: 'MAX_WASTE_WEIGHT'
-
-
-    },
-    // {
-    //   id: 'FULL_ALARM',
-    //   numeric: false,
-    //   disablePadding: false,
-    //   sortable: false,
-    //   label: translate('FULL_ALARM'),
-    //   visible: true,
-    //   sortKey: 'FULL_ALARM'
-
-
-    // },
-    {
-      id: 'COLLECTION_REASON',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('COLLECTION_REASON'),
-      visible: true,
-      sortKey: 'COLLECTION_REASON'
-
-
-    },
-    {
-      id: 'WORK_PLAN_NAME',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('WORKPLAN_NAME'),
-      visible: true,
-      sortKey: 'WORK_PLAN_NAME'
-    },
-    {
-      id: 'DRIVER_NAME',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DRIVER_NAME'),
-      visible: true,
-      sortKey: 'DRIVER_NAME'
-    },
-    {
-      id: 'LICENSE_PLATE',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('VEHICLE'),
-      visible: true,
-      sortKey: 'LICENSE_PLATE'
-    },
-
-
-  ]
-  )
+      // },
+      {
+        id: "COLLECTION_REASON",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("COLLECTION_REASON"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "COLLECTION_REASON"
+        )
+          ? false
+          : true,
+        sortKey: "COLLECTION_REASON",
+      },
+      {
+        id: "WORK_PLAN_NAME",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("WORKPLAN_NAME"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "WORK_PLAN_NAME"
+        )
+          ? false
+          : true,
+        sortKey: "WORK_PLAN_NAME",
+      },
+      {
+        id: "DRIVER_NAME",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("DRIVER_NAME"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "DRIVER_NAME"
+        )
+          ? false
+          : true,
+        sortKey: "DRIVER_NAME",
+      },
+      {
+        id: "LICENSE_PLATE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("VEHICLE"),
+        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
+          "LICENSE_PLATE"
+        )
+          ? false
+          : true,
+        sortKey: "LICENSE_PLATE",
+      },
+    ]);
+  }, [reportsData?.data]);
 
   const dispatch = useDispatch();
 
-
-
-
   const handleRequestSort = async (event, property) => {
-    const isAsc = orderBy === property && order === 'asc';
-    setOrder(isAsc ? 'desc' : 'asc');
+    const isAsc = orderBy === property && order === "asc";
+    setOrder(isAsc ? "desc" : "asc");
     setOrderBy(property);
     setPage(1);
 
-    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'summaryWorkplan'));
+    dispatch(
+      filterReport(
+        1,
+        rowsPerPage,
+        isAsc ? "desc" : "asc",
+        property,
+        "summaryWorkplan"
+      )
+    );
   };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n['LIFT_ID']);
+      const newSelected = rows.map((n) => n["LIFT_ID"]);
 
       setSelected(uniq([...selected, ...newSelected]));
       return;
@@ -326,7 +410,7 @@ function SummaryWorkplanReport({
   };
 
   const handleClick = (event, LIFT_ID) => {
-    console.log('LIFT_ID', LIFT_ID)
+    console.log("LIFT_ID", LIFT_ID);
     const selectedIndex = selected.indexOf(LIFT_ID);
     let newSelected = [];
     if (selectedIndex === -1) {
@@ -348,14 +432,18 @@ function SummaryWorkplanReport({
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'summaryWorkplan'));
+    dispatch(
+      filterReport(newPage, rowsPerPage, order, orderBy, "summaryWorkplan")
+    );
   };
 
   const handleChangeRowsPerPage = (event) => {
     const newRowsPerPage = parseInt(event.target.value, 10);
     setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'summaryWorkplan'));
+    dispatch(
+      filterReport(1, newRowsPerPage, order, orderBy, "summaryWorkplan")
+    );
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
@@ -376,20 +464,19 @@ function SummaryWorkplanReport({
         tabValue={tabValue}
         setTabValue={setTabValue}
         altEvent={true}
-        headers={headCells.filter(head => head?.visible).map(el => el?.id)}
+        headers={headCells.filter((head) => head?.visible).map((el) => el?.id)}
       />
       <TableContainer>
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
-          size={'medium'}
+          size={"medium"}
           key={rows.length}
         >
           <EnhancedTableHead
             numSelected={selected.length}
             selected={selected}
-            reportsData={rows ? rows?.map(el => el?.LIFT_ID) : []}
-
+            reportsData={rows ? rows?.map((el) => el?.LIFT_ID) : []}
             order={order}
             orderBy={orderBy}
             onSelectAllClick={handleSelectAllClick}
@@ -406,14 +493,13 @@ function SummaryWorkplanReport({
               return (
                 <TreeTable
                   noCheckbox
-                  key={row['LIFT_ID']}
+                  key={row["LIFT_ID"]}
                   row={row}
                   onClick={handleClick}
-                  isItemSelected={isSelected(row['LIFT_ID'])}
+                  isItemSelected={isSelected(row["LIFT_ID"])}
                   labelId={`enhanced-table-checkbox-${index}`}
                   headCells={headCells}
                   reportsData={reportsData?.data}
-
                 />
               );
             })}
@@ -429,8 +515,8 @@ function SummaryWorkplanReport({
         onPageChange={handleChangePage}
         onRowsPerPageChange={handleChangeRowsPerPage}
       />
-    </div >
-  )
+    </div>
+  );
 }
 
-export default SummaryWorkplanReport
+export default SummaryWorkplanReport;

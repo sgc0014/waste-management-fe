@@ -3169,6 +3169,11 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     weightReport_detailed_hideHeaders: getDataFromQuery("weightReport_detailed_hideHeaders") ? getDataFromQuery("weightReport_detailed_hideHeaders")  : [],
     weightReport_main_hideHeaders: getDataFromQuery("weightReport_main_hideHeaders") ? getDataFromQuery("weightReport_main_hideHeaders")  : [],
     weightReport_summary_hideHeaders: getDataFromQuery("weightReport_summary_hideHeaders") ? getDataFromQuery("weightReport_summary_hideHeaders")  : [],
+    
+    containerReport_main_hideHeaders: getDataFromQuery("containerReport_main_hideHeaders") ? getDataFromQuery("containerReport_main_hideHeaders")  : [],
+    containerReport_detailed_hideHeaders: getDataFromQuery("containerReport_detailed_hideHeaders") ? getDataFromQuery("containerReport_detailed_hideHeaders")  : [],
+    containerReport_summaryCity_hideHeaders: getDataFromQuery("containerReport_summaryCity_hideHeaders") ? getDataFromQuery("containerReport_summaryCity_hideHeaders")  : [],
+    containerReport_summaryWorkplan_hideHeaders: getDataFromQuery("containerReport_summaryWorkplan_hideHeaders") ? getDataFromQuery("containerReport_summaryWorkplan_hideHeaders")  : [],
 
   };
   if (
