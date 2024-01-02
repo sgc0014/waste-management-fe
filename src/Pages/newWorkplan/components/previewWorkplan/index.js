@@ -39,7 +39,7 @@ import heartSvg from "@/assets/images/heart.svg";
 import logicSvg from "@/assets/images/logic.svg";
 import thresholdSvg from "@/assets/images/threshold.svg";
 import { ArrowBackIosNew, Close } from "@mui/icons-material";
-import LayoutContainer from "@/Containers/NewWorkplanLayout";
+import LayoutContainer from "@/Containers/WorkplanNewLayout";
 import CustomDialog from "@/Components/CustomDialog";
 
 
