@@ -8,7 +8,7 @@ export const StyledTabs = styled((props) => (
   />
 ))(({ theme, whatSection, whomSection, customWidth = false }) => ({
   background: "#EBEBEB",
-  borderRadius: "29px",
+  borderRadius: "52px",
   padding: "4px 6px",
   display: "flex",
 
@@ -36,7 +36,7 @@ export const StyledTabs = styled((props) => (
 }));
 
 export const StyledTab = styled((props) => <Tab disableRipple {...props} />)(
-  ({ theme, whatSection, whereSection }) => ({
+  ({ theme, whatSection, whereSection,width }) => ({
     textTransform: whereSection ? "capitalize" : "none",
     fontWeight: theme.typography.fontWeightRegular,
     fontSize: theme.typography.pxToRem(15),
@@ -44,10 +44,10 @@ export const StyledTab = styled((props) => <Tab disableRipple {...props} />)(
     color: theme.palette.text.primary,
     paddingTop: "17px",
     paddingBottom: "17px",
-    borderRadius: "29px",
+    borderRadius: "52px",
 
 
-    width: whatSection ? "25%" : whereSection ? "33%" : "50%",
+    width:width ? width: whatSection ? "25%" : whereSection ? "33%" : "50%",
     "&.Mui-selected": {
       color: theme.palette.text.primary,
       background: "#fff",

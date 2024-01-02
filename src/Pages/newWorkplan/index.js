@@ -1,7 +1,7 @@
 import {
   Grid
 } from "@mui/material";
-import LayoutContainer from "../../Containers/NewWorkplanLayout";
+import LayoutContainer from "../../Containers/WorkplanNewLayout";
 import CompareMap from "./components/CompareMap";
 import { PerformanceGraph } from "./components/PerformanceGraph";
 import WorkplanDetails from "./components/WorkplanDetails";
