@@ -52,8 +52,11 @@ function TrashOrigin({
     selectedCity: storeSelectedCity,
     selectedSite: storeSelectedSite,
     selectedRegion: storeSelectedRegion,
-    selectedZone: storeSelectedZone
+    selectedZone: storeSelectedZone,
   } = useSelector((state) => state.filterReducer);
+  const {
+    origin
+  } = useSelector((state) => state.workplanReducer);
 
   const getText = () => {
     const arr = [
@@ -144,6 +147,8 @@ function TrashOrigin({
               setStateDashboardType={setStateDashboardType}
               search={search}
               setSearch={setSearch}
+              origin={origin}
+              
             />
             <Box height={'calc(44vh - 113px)'} overflow={'auto'}>
              

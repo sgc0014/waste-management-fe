@@ -9,6 +9,9 @@ import {
   Popover,
   FormControlLabel,
 } from "@mui/material";
+import 'bootstrap/dist/css/bootstrap.min.css';
+import '@/Css/LocationTable.css';
+
 import { Box } from "@mui/system";
 import clsx from "clsx";
 import React, { useState } from "react";
@@ -18,6 +21,7 @@ import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import { translate } from "@/helpers/common";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "../../../../layout.module.css";
+import {  Form, } from 'react-bootstrap';
 
 import Wrapper from "../Wrapper";
 
@@ -212,44 +216,62 @@ function Policy({
           component={Paper}
           p={"20px"}
           sx={{ borderRadius: "30px" }}
-          width={"1100px"}
+          width={"1200px"}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
           dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
         >
           <Box display={"flex"} alignItems={"start"} gap={"10px"}>
             <Box pr={"12px"} width={"45%"}>
-              <Box mb={"15px"}>
-                <Box
-                  display={"flex"}
-                  justifyContent={"space-between"}
-                  alignItems={"center"}
-                >
-                  <Typography5>
-                    {translate("My Workplan Policies")}(5)
-                  </Typography5>
-                  <TextField
-                    sx={{ maxWidth: "160px" }}
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <Search />
-                        </InputAdornment>
-                      ),
-                      style: {
-                        height: "33px",
-                      },
-                    }}
-                    placeholder={translate("Search")}
-                  />
-                </Box>
+              {!create ? (
+                <Box mb={"15px"}>
+                  <Box
+                    display={"flex"}
+                    justifyContent={"space-between"}
+                    alignItems={"center"}
+                  >
+                    <Typography5>
+                      {translate("My Workplan Policies")}(5)
+                    </Typography5>
+                    <TextField
+                      sx={{ maxWidth: "160px" }}
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      InputProps={{
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <Search />
+                          </InputAdornment>
+                        ),
+                        style: {
+                          height: "33px",
+                        },
+                      }}
+                      placeholder={translate("Search")}
+                    />
+                  </Box>
 
-                <Box pt={"20px"}>
-                  <SinglePolicy Vehicles={Vehicles} driverList={driverList} />
-                  <SinglePolicy Vehicles={Vehicles} driverList={driverList} />
+                  <Box pt={"20px"}>
+                    <SinglePolicy Vehicles={Vehicles} driverList={driverList} />
+                    <SinglePolicy Vehicles={Vehicles} driverList={driverList} />
+                  </Box>
                 </Box>
-              </Box>
+              ) : (
+                <Stack justifyContent={'center'}>
+
+                <Box>
+                  <Typography>Policy Name</Typography>
+                  <Box display={'flex'} gap={'10px'} alignItems={'center'}>
+
+                <TextField InputProps={{
+                  disableUnderline:true,
+                  style:{border:'none'}
+                }} style={{background:'#f5f8fa'}} size="small" placeholder="Policy 01" />
+                <Button variant="contained" color={'success'}>Saved</Button>
+                  </Box>
+                </Box>
+                </Stack>
+
+              )}
             </Box>
             <Box
               borderLeft={"1px solid rgba(235, 235, 235, 1)"}
@@ -1002,7 +1024,7 @@ const AddPolicyTo = ({
         {menuItems.map((menuData) => {
           return (
             <AnchorPopOver
-              title={"Add " + menuData?.name }
+              title={"Add " + menuData?.name}
               name={menuData?.name}
               selected={menuData?.selected}
               options={
@@ -1019,12 +1041,10 @@ const AddPolicyTo = ({
             />
           );
         })}
-       
       </Popover>
     </>
   );
 };
-
 
 const AnchorPopOver = ({
   options,
@@ -1092,10 +1112,7 @@ const AnchorPopOver = ({
 
   return (
     <>
-      <Box
-        width={"100%"}
-        sx={{ padding: "3px 10px" }}
-      >
+      <Box width={"100%"} sx={{ padding: "3px 10px" }}>
         <Box
           borderBottom={"1px solid #E2E2E2"}
           padding={"10px 0"}
@@ -1113,12 +1130,12 @@ const AnchorPopOver = ({
         anchorEl={anchorEl}
         onClose={handleClose}
         anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
+          vertical: "top",
+          horizontal: "right",
         }}
         transformOrigin={{
-          vertical: 'top',
-          horizontal: 'left',
+          vertical: "top",
+          horizontal: "left",
         }}
         disableScrollLock={true}
         PaperProps={{

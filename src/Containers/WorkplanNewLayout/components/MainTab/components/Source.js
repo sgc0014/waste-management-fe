@@ -1,11 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Typography, TextField, InputAdornment } from '@mui/material';
 import { styled } from '@mui/system';
-import regular from '@/assets/images/regular.png';
-import crane from '@/assets/images/crane.png';
-import largeContainer from '@/assets/images/largeContainer.png';
-import weight from '@/assets/images/weight.png';
-import container from '@/assets/images/container.png';
+
 import { Search } from '@mui/icons-material';
 import { translate } from '@/helpers/common';
 
@@ -23,43 +19,10 @@ const SourceOrigin = ({
   stateDashboardType,
   setStateDashboardType,
   search,
-  setSearch
+  setSearch,
+  origin
 }) => {
-  const origin = [
-    {
-      title: ('Residential Containers'),
-      name: 'Residential Containers',
-      img: regular,
-      type: 'truck'
-    },
-    {
-      title: 'Smart Dumpsters',
-      name: 'Smart Dumpsters',
-      img: container,
-      type: 'container'
-    },
-    {
-      title: 'Commercial Dumpster',
-      name: 'Commercial Dumpster',
-      img: largeContainer,
-      type: 'input3'
-    },
-    {
-      title: (
-        "Weight-Monitor Trucks"
-      ),
-      name: 'Weight-Monitor Trucks',
-      img: weight,
-      type: 'weightDisposal'
-    },
-    {
-      title: 'Crane Truck',
-      name: 'Crane Truck',
 
-      img: crane,
-      type: 'crane'
-    }
-  ];
 
   const onSetDashboard = (data) => {
     setStateDashboardType(data);
