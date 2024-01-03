@@ -55,7 +55,7 @@ function TrashOrigin({
     selectedZone: storeSelectedZone,
   } = useSelector((state) => state.filterReducer);
   const {
-    origin
+    wasteOrigin
   } = useSelector((state) => state.workplanReducer);
 
   const getText = () => {
@@ -147,7 +147,7 @@ function TrashOrigin({
               setStateDashboardType={setStateDashboardType}
               search={search}
               setSearch={setSearch}
-              origin={origin}
+              origin={wasteOrigin}
               
             />
             <Box height={'calc(44vh - 113px)'} overflow={'auto'}>
