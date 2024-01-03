@@ -78,7 +78,7 @@ module.exports = {
                 use: ['style-loader', 'css-loader'],
             },
             {
-                test: /\.(svg|png|ico)$/,
+                test: /\.(svg|png|ico|jpe?g))$/,
                 use: ['file-loader'],
             },
             {
