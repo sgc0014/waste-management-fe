@@ -49,7 +49,7 @@ const SourceOrigin = ({
         />
       </Box>
       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-        {origin.map((data) => (
+        { origin && origin.map((data) => (
           <ParentCard
             title={translate(data?.title)}
             img={data?.img}

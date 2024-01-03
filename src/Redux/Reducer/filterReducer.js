@@ -1,9 +1,4 @@
 import moment from "moment";
-import regular from '@/assets/images/regular.png';
-import crane from '@/assets/images/crane.png';
-import largeContainer from '@/assets/images/largeContainer.png';
-import weight from '@/assets/images/weight.png';
-import container from '@/assets/images/container.png';
 import {
   FAVORITE_DASHBOARD_DELETE_FAIL,
   FAVORITE_DASHBOARD_DELETE_START,
@@ -678,41 +673,7 @@ const initialState = {
   truckWeightEntranceMarker: [],
   truckWeightExitMarker: [],
   selectedVechileType:[],
-   origin : [
-    {
-      title: ('Residential Containers'),
-      name: 'Residential Containers',
-      img: regular,
-      type: 'truck'
-    },
-    {
-      title: 'Smart Dumpsters',
-      name: 'Smart Dumpsters',
-      img: container,
-      type: 'container'
-    },
-    {
-      title: 'Commercial Dumpster',
-      name: 'Commercial Dumpster',
-      img: largeContainer,
-      type: 'input3'
-    },
-    {
-      title: (
-        "Weight-Monitor Trucks"
-      ),
-      name: 'Weight-Monitor Trucks',
-      img: weight,
-      type: 'weightDisposal'
-    },
-    {
-      title: 'Crane Truck',
-      name: 'Crane Truck',
-
-      img: crane,
-      type: 'crane'
-    }
-  ]
+  
 };
 
 const filterReducer = (state = initialState, action) => {
