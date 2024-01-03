@@ -43,7 +43,7 @@ import pcSvg from "@/assets/images/pc.svg";
 import pcSuccessSvg from "@/assets/images/pcSuccess.svg";
 import errorSvg from "@/assets/images/error.svg";
 import greenSuccessSvg from "@/assets/images/greenSuccess.svg";
-import policyImg from "@/assets/images/policy.jpg";
+import policyImg from "@/assets/images/policy.png";
 import ThresholdAdd from "./components/Threshold/AddThreshold";
 import CustomSelect from "@/Components/CustomSelect";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
