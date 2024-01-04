@@ -169,7 +169,7 @@ function TrashOrigin({
                 search={search}
                 handleFilter={handleFilter}
               />
-              <Vehicles
+              {/* <Vehicles
                 selectedCity={selectedCity}
                 selectedZone={selectedZone}
                 selectedVechile={selectedVechile}
@@ -185,8 +185,8 @@ function TrashOrigin({
                 stateDashboardType={stateDashboardType}
                 search={search}
                 handleFilter={handleFilter}
-              />
-              <Rules />
+              /> */}
+              {/* <Rules /> */}
             </Box>
             <Box m={'10px 15px 0 0'}>
               <ContainedButton

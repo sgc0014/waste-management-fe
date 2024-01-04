@@ -56,13 +56,13 @@ function Target({ setActiveTab }) {
       customMinValue: 0,
       customMaxValue: total_planned,
     },
-    {
-      name: "Collected Containers (%)",
-      range: collectedContainerPercentage,
-      id: "collectedContainerPercentage",
-      customMinValue: 0,
-      customMaxValue: 100,
-    },
+    // {
+    //   name: "Collected Containers (%)",
+    //   range: collectedContainerPercentage,
+    //   id: "collectedContainerPercentage",
+    //   customMinValue: 0,
+    //   customMaxValue: 100,
+    // },
     {
       name: "Collected Weight(Tn)",
       range: collectedWeight,

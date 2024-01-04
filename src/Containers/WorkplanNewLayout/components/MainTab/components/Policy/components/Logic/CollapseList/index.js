@@ -99,7 +99,6 @@ const CollapseList = ({
           <Box
             display={"flex"}
             flexDirection={"column"}
-            maxHeight={"250px"}
             overflow={noOverflow ? "unset" : "auto"}
           >
             {children}
