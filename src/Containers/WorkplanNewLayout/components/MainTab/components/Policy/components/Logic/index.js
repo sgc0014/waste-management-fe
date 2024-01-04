@@ -66,13 +66,14 @@ const StyledTextField = styled((props) => {
   return <TextField {...other} />;
 })(({ theme }) => ({
   disableUnderline: false,
-  border: "1px solid grey",
+  border: "1px solid #E1E3EA",
   borderRadius: "7px",
   "& label": {
     left: "unset",
     top: ".7rem",
     transformOrigin: "left",
     fontSize: ".8rem",
+    color:'#B5B5C3'
   },
 
   "& fieldset": { border: "none", outline: "none" },
@@ -453,13 +454,10 @@ export const Priority = ({
           "dustbins.map(d => d.lastDroppedItem)",
           dustbins.map((d) => d.lastDroppedItem),
           boxes,
-          boxes
-            .filter(
-              (el) =>
-                !dustbins
-                  .map((d) => d?.lastDroppedItem?.name)
-                  .includes(el?.name)
-            )
+          boxes.filter(
+            (el) =>
+              !dustbins.map((d) => d?.lastDroppedItem?.name).includes(el?.name)
+          )
         )}
         <Box mt={"20px"} display={"flex"} gap={"11px"} alignItems={"center"}>
           {boxes
@@ -1005,7 +1003,6 @@ export const ManagedRoute = ({
                 </Box>
               </Box>
               <Divider />
-             
             </Box>
           ) : (
             <Box
@@ -1204,7 +1201,6 @@ export const ManagedRoute = ({
                   </Typography>
                 </Box>
               </Box>
-            
             </Box>
           )
         ) : (
@@ -1289,15 +1285,15 @@ export const ManagedRoute = ({
                     onClick={handleClick}
                   />
                 </Box>
-                <RouteList  setAddRouteStatus={setAddRouteStatus}/>
+                <RouteList setAddRouteStatus={setAddRouteStatus} />
 
                 <Box display={"flex"} gap={"4px"} alignItems={"center"}>
-                <ContainedButton showIcon={false} bgColor={'#7C7C7E'}>Save</ContainedButton>
-
+                  <ContainedButton showIcon={false} bgColor={"#7C7C7E"}>
+                    Save
+                  </ContainedButton>
                 </Box>
               </Box>
               <Divider />
-            
             </Box>
           </Box>
         )}
@@ -1306,7 +1302,7 @@ export const ManagedRoute = ({
   );
 };
 
-const RouteList = ({setAddRouteStatus}) => {
+const RouteList = ({ setAddRouteStatus }) => {
   const anchorElRouteList = React.useRef(null);
   const anchorElRouteList1 = React.useRef(null);
 
@@ -1397,6 +1393,7 @@ const RouteList = ({setAddRouteStatus}) => {
                     position: "relative",
                     gap: "10px",
                     alignItems: "flex-start",
+                    boxShadow:'0px 3px 6px 0px #00000029',
                     "&::-webkit-scrollbar": {
                       width: "4px",
                       height: "10px",
@@ -1455,21 +1452,165 @@ const RouteList = ({setAddRouteStatus}) => {
                     <ContainedButton showIcon={false}>Save</ContainedButton>
                   </Box>
                   <Box margin={"0 auto"}>
-                  <Typography
-                      sx={{
-                        color: "#7239EA",
-                        textDecoration: "underline",
-                        fontSize: "13px",
-                        lineHeight: "18px",
+                    <AddNewRoute />
+                  </Box>
+                </Box>
+              </Grow>
+            )}
+          </Popper>
+        </ClickAwayListener>
+      </Box>
+    </Box>
+  );
+};
+const AddNewRoute = () => {
+  const anchorElRouteList = React.useRef(null);
 
-                        margin: "1rem 0 5px 0",
-                        whiteSpace: "nowWrap",
+  const [openRouteList, setOpenRouteList] = React.useState(false);
+
+  const handleClickRouteList = (event) => {
+    setOpenRouteList(true);
+  };
+
+  const handleCloseRoute = (event) => {
+    if (
+      anchorElRouteList.current &&
+      event &&
+      anchorElRouteList.current.contains(event.target)
+    ) {
+      return;
+    }
+
+    setOpenRouteList(false);
+  };
+
+  return (
+    <Box sx={{ display: "flex", alignItems: "center" }}>
+      <Box display={"flex"} alignItems={"center"}>
+        <Button ref={anchorElRouteList} onClick={handleClickRouteList}>
+          <Typography
+            sx={{
+              color: "#7239EA",
+              textDecoration: "underline",
+              fontSize: "13px",
+              lineHeight: "18px",
+
+              margin: "1rem 0 5px 0",
+              whiteSpace: "nowWrap",
+              cursor: "pointer",
+            }}
+          >
+            {"+ Add New"}
+          </Typography>
+        </Button>
+
+        <ClickAwayListener onClickAway={handleCloseRoute}>
+          <Popper
+            open={openRouteList}
+            anchorEl={anchorElRouteList?.current}
+            transition
+            placement="bottom-start"
+            sx={{ zIndex: 1700 }}
+          >
+            {({ TransitionProps }) => (
+              <Grow {...TransitionProps} timeout={350}>
+                <Box
+                  sx={{
+                    borderRadius: "10px",
+                    backgroundColor: "#fff",
+                    padding: "1rem",
+                    maxWidth: "255px",
+                    boxShadow: "0px 3px 6px 0px #00000029",
+                  }}
+                >
+                  <Box sx={{ marginBottom: "1rem", position: "relative" }}>
+                    <Typography
+                      sx={{
+                        fontSize: "16px",
+                        fontWeight: 600,
+                        lineHeight: "24px",
+                      }}
+                    >
+                      {translate("Add New Route Point")}
+                    </Typography>
+                    <img
+                      src={closeSvg}
+                      alt="close"
+                      style={{
+                        position: "absolute",
+                        top: "1rem",
+                        right: "1rem",
                         cursor: "pointer",
                       }}
-                      onClick={() => setAddRouteStatus("create")}
-                    >
-                      {"+ Add New"}
+                    />
+                  </Box>
+                  <Box textAlign={"center"}>
+                    <StyledTextField
+                      label="Address"
+                      defaultValue="Address Here"
+                      InputProps={{
+                        endAdornment: (
+                          <InputAdornment position="start">
+                            <img src={locationSvg} alt="location" />
+                          </InputAdornment>
+                        ),
+                      }}
+                      fullWidth
+                    />
+                    <Typography sx={{ whiteSpace: "noWrap", margin: "5px 0" }}>
+                      {" "}
+                      -or-{" "}
                     </Typography>
+                    <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+                      <StyledTextField
+                        id="filled-required"
+                        label="Latitude"
+                        defaultValue="00.00000"
+                        InputProps={{}}
+                      />
+                      <StyledTextField
+                        id="filled-required"
+                        label="Latitude"
+                        defaultValue="00.00000"
+                        InputProps={{}}
+                        disableUnderline={false}
+                        sx={{
+                          borderRadius: "7px",
+                          "& label": {
+                            left: "unset",
+                            top: ".7rem",
+                            transformOrigin: "left",
+                            fontSize: ".8rem",
+                          },
+
+                          "& fieldset": { border: "none", outline: "none" },
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginTop: "1.5rem",
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        textDecoration: "underline",
+                        fontWeight: "500",
+                        color: "#181C32",
+                        lineHeight: "23.4px",
+                        margin: "0 1.2rem",
+                        fontSize: "15px",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {translate("Cancel")}
+                    </Typography>
+                    <ContainedButton showIcon={false}>Save</ContainedButton>
+                  
                   </Box>
                 </Box>
               </Grow>

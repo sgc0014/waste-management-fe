@@ -84,8 +84,8 @@ const CollapseList = ({
                 border={"1px solid #DDDDDD"}
                 borderRadius={"40px"}
                 onClick={() => {
-                  setAddRoute("add");
-                  setAddRouteStatus("choose");
+                  // setAddRoute("add");
+                  // setAddRouteStatus("choose");
                 }}
               >
                 
