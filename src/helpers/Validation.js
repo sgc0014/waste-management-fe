@@ -398,7 +398,8 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
     collection_cost,
     currency,
     full_alarm,
-    empty_alarm
+    empty_alarm,
+    customer
   } = containerGroupProps;
 
   if (name === '') {
@@ -418,6 +419,10 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
 
   if (!empty_alarm) {
     toast.error('Please enter empty alarm');
+    return false;
+  }
+  if (!customer) {
+    toast.error('Please select customer');
     return false;
   }
 
