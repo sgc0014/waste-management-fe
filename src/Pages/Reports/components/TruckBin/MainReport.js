@@ -70,7 +70,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "EVENT_ID",
         numeric: false,
         disablePadding: true,
-        sortable: true,
+        sortable: false,
         label: translate("EVENT_ID"),
         visible: reportsData_main_hideHeaders.includes("EVENT_ID")
           ? false
@@ -81,7 +81,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "PLATE_ID",
         numeric: true,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("LICENSE_PLATE_ID"),
         visible: reportsData_main_hideHeaders.includes("PLATE_ID")
           ? false
@@ -115,7 +115,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CITY",
         numeric: false,
         disablePadding: true,
-        sortable: true,
+        sortable: false,
         label: translate("City"),
         visible: reportsData_main_hideHeaders.includes("CITY") ? false : true,
         sortKey: "CITY",
@@ -124,7 +124,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "ZONE",
         numeric: false,
         disablePadding: true,
-        sortable: true,
+        sortable: false,
         label: translate("ZONE"),
         visible: reportsData_main_hideHeaders.includes("ZONE") ? false : true,
         sortKey: "ZONE",
@@ -134,7 +134,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "TOTAL_BINS",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
         label: translate("TOTAL_BINS"),
         visible: reportsData_main_hideHeaders.includes("TOTAL_BINS") ? false : true,
         sortKey: "TOTAL_BINS",

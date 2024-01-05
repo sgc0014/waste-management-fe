@@ -91,7 +91,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "SERIAL",
         numeric: true,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("CONTAINER_SERIAL"),
         visible: inputReportsData_detailed_hideHeaders?.includes("SERIAL")
           ? false
@@ -102,7 +102,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CITY",
         numeric: false,
         disablePadding: true,
-        sortable: true,
+        sortable: false,
         label: translate("CITY"),
         visible: inputReportsData_detailed_hideHeaders?.includes("CITY")
           ? false
@@ -116,7 +116,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "ZONE",
         numeric: false,
         disablePadding: true,
-        sortable: true,
+        sortable: false,
         label: translate("ZONE"),
         visible: inputReportsData_detailed_hideHeaders?.includes("ZONE")
           ? false
@@ -130,7 +130,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "LICENSE_PLATE_ID",
         numeric: true,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("LICENSE_PLATE_ID"),
         visible: inputReportsData_detailed_hideHeaders?.includes(
           "LICENSE_PLATE_ID"
