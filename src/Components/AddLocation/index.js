@@ -37,6 +37,7 @@ function AddLocation(props) {
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
   const { allRegion, Region } = useSelector((state) => state.regionReducer);
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
+  
 
   const [locationName, setLocationName] = useState("");
   const [locationType, setLocationType] = useState("");
