@@ -10,16 +10,36 @@ import {
   getContainerDetails,
 } from "../../API/Container/Container";
 import { toast } from "react-toastify";
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import {
+  getLanguageBasedAlignmentTable,
+  translate,
+} from "../../helpers/common";
 import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
 import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
-import { Box, Checkbox, Divider, FormControlLabel, Typography } from "@mui/material";
-import { allZoneByCustomer, getLinkedZone, getSingleZone } from "./../../Redux/Action/zoneAction";
+import {
+  Box,
+  Checkbox,
+  Divider,
+  FormControlLabel,
+  Typography,
+} from "@mui/material";
+import {
+  allZoneByCustomer,
+  getLinkedZone,
+  getSingleZone,
+} from "./../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../Redux/Action/locationAction";
-import { getAllCitiesByCustomer, getCityDetails, getCityLinked } from "../../Redux/Action/cityAction.js";
-import { allRegionByCustomer, getRegionLinked } from "@/Redux/Action/regionAction";
+import {
+  getAllCitiesByCustomer,
+  getCityDetails,
+  getCityLinked,
+} from "../../Redux/Action/cityAction.js";
+import {
+  allRegionByCustomer,
+  getRegionLinked,
+} from "@/Redux/Action/regionAction";
 import { allSiteByCustomer, getSiteLinked } from "@/Redux/Action/siteAction";
 
 export const AddContainerDialog = (props) => {
@@ -65,14 +85,19 @@ export const AddContainerDialog = (props) => {
   const [locationBy, setLocationBy] = useState("");
   const [region, setRegion] = useState([]);
   const [site, setSite] = useState([]);
-  const { allRegion, Region, selectedRegionDetails } = useSelector((state) => state.regionReducer);
-  const { allSite, Sites, selectedSiteDetails } = useSelector((state) => state.siteReducer);
-
+  const { allRegion, Region, selectedRegionDetails } = useSelector(
+    (state) => state.regionReducer
+  );
+  const { allSite, Sites, selectedSiteDetails } = useSelector(
+    (state) => state.siteReducer
+  );
 
   const { allContainerType } = useSelector((state) => state.containerReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
-  const { Cities, allCity, selectedCityDetails } = useSelector((state) => state.cityReducer);
+  const { Cities, allCity, selectedCityDetails } = useSelector(
+    (state) => state.cityReducer
+  );
   const { Locations, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
@@ -128,18 +153,16 @@ export const AddContainerDialog = (props) => {
   };
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
-    setZones([])
-    setRegion([])
-    setSite([])
-    setLocations([])
+    setZones([]);
+    setRegion([]);
+    setSite([]);
+    setLocations([]);
     setForm({ ...form, ["region"]: [], ["site"]: [], ["zone"]: [] });
-
 
     setForm({ ...form, ["city"]: selectedTypeList });
   };
   const handleAssignZones = (selectedZoneList = []) => {
     setZones(selectedZoneList);
-
 
     setForm({ ...form, ["zone"]: selectedZoneList });
   };
@@ -162,19 +185,16 @@ export const AddContainerDialog = (props) => {
   };
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList);
-    setSite([])
-    setLocations([])
+    setSite([]);
+    setLocations([]);
 
     setForm({ ...form, ["region"]: selectedZoneList });
-
   };
   const handleAssignSite = (selectedZoneList = []) => {
     setSite(selectedZoneList);
-    setLocations([])
-
+    setLocations([]);
 
     setForm({ ...form, ["site"]: selectedZoneList });
-
   };
 
   const handleAssignOperationalStatus = (
@@ -241,19 +261,26 @@ export const AddContainerDialog = (props) => {
     });
   };
   const setAllConatinersData = () => {
-    props.setContainerOnAction()
-
+    props.setContainerOnAction();
   };
   const onSubmit = async (e) => {
     e.preventDefault();
-    const validationStatus = await validateContainerDetails({ ...form, cities, zones, region, site, locations,customer:VehicleCustomer });
+    const validationStatus = await validateContainerDetails({
+      ...form,
+      cities,
+      zones,
+      region,
+      site,
+      locations,
+      customer: VehicleCustomer,
+    });
     if (validationStatus) {
       setDisableSave(true);
       form.geofence_radius = geofenceRadius;
-      form["city"] = cities && !!cities?.length ? cities[0]?.id : null
-      form["zone"] = zones && !!zones?.length ? zones[0]?.id : null
-      form["region"] = region && !!region?.length ? region[0]?.id : null
-      form["site"] = site && !!site?.length ? site[0]?.id : null
+      form["city"] = cities && !!cities?.length ? cities[0]?.id : null;
+      form["zone"] = zones && !!zones?.length ? zones[0]?.id : null;
+      form["region"] = region && !!region?.length ? region[0]?.id : null;
+      form["site"] = site && !!site?.length ? site[0]?.id : null;
       form["customer"] = VehicleCustomer?.map((item) => item?.id);
 
       addContainer(form)
@@ -268,9 +295,9 @@ export const AddContainerDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-              ": " +
-              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-            "Something went wrong. Please try again!!"
+                ": " +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              "Something went wrong. Please try again!!"
           );
         });
     }
@@ -347,15 +374,23 @@ export const AddContainerDialog = (props) => {
               type="button"
               className="btn-close"
               aria-label="Close"
-              style={localStorage.getItem('language') === "he" ? { margin: '0' } : {}}
+              style={
+                localStorage.getItem("language") === "he" ? { margin: "0" } : {}
+              }
               onClick={props?.onHide}
             ></button>
           </div>
-          <div className="modal-body" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+          <div
+            className="modal-body"
+            dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+          >
             <form className="">
               <div className="row">
                 <div className="col-lg-6">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <label className="form-label">
                       {translate("Container Name")}
                       <span className="require-star">*</span>
@@ -375,7 +410,10 @@ export const AddContainerDialog = (props) => {
                 </div>
 
                 <div className="col-lg-6">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <Form.Label>
                       {translate("Type")}
                       <span className="require-star">*</span>
@@ -391,7 +429,10 @@ export const AddContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-6">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <Form.Label>{translate("Waste_Fraction")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
@@ -405,7 +446,10 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-6"></div>
                 <div className="col-lg-6">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <label className="form-label">
                       {translate("Container_ID")}
                       <span className="require-star">*</span>
@@ -425,7 +469,10 @@ export const AddContainerDialog = (props) => {
                 </div>
 
                 <div className="col-lg-6">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <label className="form-label">
                       {translate("Sensor_ID")}
                       <span className="require-star">*</span>
@@ -444,7 +491,10 @@ export const AddContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-6">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <label className="form-label">{translate("Code ID")}</label>
                     <input
                       placeholder=""
@@ -461,7 +511,10 @@ export const AddContainerDialog = (props) => {
                 </div>
 
                 <div className="col-lg-6">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <label className="form-label">{translate("Sim_ID")}</label>
                     <input
                       placeholder=""
@@ -478,7 +531,10 @@ export const AddContainerDialog = (props) => {
                 </div>
 
                 <div className="col-lg-6">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <label className="form-label">
                       {translate("Collection Cost")}
                       <span className="require-star"></span>
@@ -514,7 +570,10 @@ export const AddContainerDialog = (props) => {
                 </div>
 
                 <div className="col-lg-3">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <label className="form-label">
                       {translate("Full Alarm")}
                       <span className="require-star">*</span>
@@ -541,7 +600,10 @@ export const AddContainerDialog = (props) => {
                 </div>
 
                 <div className="col-lg-3">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <label className="form-label">
                       {translate("Empty Alarm")}
                       <span className="require-star">*</span>
@@ -568,8 +630,18 @@ export const AddContainerDialog = (props) => {
                 </div>
 
                 <div className="col-lg-12">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
-                    <label className="form-label gps" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
+                    <label
+                      className="form-label gps"
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "10px",
+                      }}
+                    >
                       <>
                         {translate("Container_Geolocation")}
                         <span className="require-star">*</span>
@@ -577,9 +649,11 @@ export const AddContainerDialog = (props) => {
 
                       <Box>
                         <FormControlLabel
-                          label={<Typography fontSize={'14px'} fontWeight={'500'}>{translate("Sensor GPS")}</Typography>}
-
-
+                          label={
+                            <Typography fontSize={"14px"} fontWeight={"500"}>
+                              {translate("Sensor GPS")}
+                            </Typography>
+                          }
                           control={
                             <Checkbox
                               color="primary"
@@ -587,10 +661,9 @@ export const AddContainerDialog = (props) => {
                               name="sensor_gps"
                               checked={form.sensor_gps}
                               onChange={(e) => {
-                                onHandleChange('sensor_gps', !form.sensor_gps);
-
+                                onHandleChange("sensor_gps", !form.sensor_gps);
                               }}
-                              inputProps={{ 'aria-label': 'controlled' }}
+                              inputProps={{ "aria-label": "controlled" }}
                             />
                           }
                         />
@@ -598,7 +671,10 @@ export const AddContainerDialog = (props) => {
                     </label>
                     <div className="row">
                       <div className="col-lg-6">
-                        <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                        <div
+                          className="mb-3"
+                          style={getLanguageBasedAlignmentTable()}
+                        >
                           <input
                             placeholder={translate("Container Lat")}
                             name="latitude"
@@ -620,7 +696,10 @@ export const AddContainerDialog = (props) => {
                         </div>
                       </div>
                       <div className="col-lg-6">
-                        <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                        <div
+                          className="mb-3"
+                          style={getLanguageBasedAlignmentTable()}
+                        >
                           <input
                             placeholder={translate("Container Lng")}
                             name="longitude"
@@ -645,7 +724,10 @@ export const AddContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-12">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <label className="form-label">
                       {translate("Container_Map_Address")}
                       <span className="require-star">*</span>
@@ -661,30 +743,38 @@ export const AddContainerDialog = (props) => {
                     </div>
                   </div>
                 </div>
-                {/* <Col lg={6} className="my-3">
-                  <Form.Label>{translate("Geofence_radius")}</Form.Label>
-                  <Form.Select
+                <Col lg={12} className="my-3">
+                  <label className="form-label">
+                    {translate("Geofence_radius Alarm")}
+                  </label>
+                  <input
+                    placeholder={translate("Geofence_radius")}
+                    name="geofenceRadius"
+                    type="number"
+                    id=""
+                    min="0"
+                    className="form-control"
                     value={geofenceRadius}
                     onChange={(e) => {
-                      setGeofenceRadius(parseInt(e.target.value));
-                      setForm({
-                        ...form,
-                        geofence_radius: parseInt(e.target.value),
-                      });
+                      const inputValue = parseInt(e.target.value, 10);
+                      if (/^\d+$/.test(inputValue)) {
+                        // Round off the number and set the state
+                        setGeofenceRadius(Math.round(parseInt(inputValue, 10)));
+                      } else {
+                        // If the input is not a valid positive integer without a decimal point, you can handle it accordingly
+                        // Here, I'm setting it to 0 as an example, but you can adjust this based on your requirements.
+                        setGeofenceRadius(0);
+                      }
                     }}
-                  >
-                    <option value={500}>{translate("500_meters")}</option>
-                    <option value={1000}>{translate("1000_meters")}</option>
-                    <option value={1500}>{translate("1500_meters")}</option>
-                  </Form.Select>
-                </Col> */}
-                {/* <Col lg={6} className="my-3">
+                  />
+                </Col>
+                <Col lg={6} className="my-3">
                   <p className="model-text-details">
                     {translate(
                       `The_geofence_radius_is_used_to_determine_the_location_entries_that_are_associated_to_this_place.`
                     )}
                   </p>
-                </Col> */}
+                </Col>
                 {/* <p className="map-container">
                   Drag n’ drop the pin on map to select address
                 </p> */}
@@ -703,17 +793,24 @@ export const AddContainerDialog = (props) => {
                   <Divider />
                 </div>
                 <div className="col-lg-12">
-                  <div className="working-schedule-text mt-3" style={getLanguageBasedAlignmentTable()}>
-                    <label className="form-label">{translate("WORKING_AREA")}</label>
+                  <div
+                    className="working-schedule-text mt-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
+                    <label className="form-label">
+                      {translate("WORKING_AREA")}
+                    </label>
                   </div>
                 </div>
 
                 {CheckIsItAccessible("assignCustomer", "customer") && (
-                  <div className="col-lg-12 mb-3" style={getLanguageBasedAlignmentTable()}>
-                    <label className="form-label" >
+                  <div
+                    className="col-lg-12 mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
+                    <label className="form-label">
                       {translate("Customer(s)")}
-                    <span className="require-star">*</span>
-
+                      <span className="require-star">*</span>
                     </label>
                     <CustomMultiSelect
                       options={CustomersOptions}
@@ -725,11 +822,16 @@ export const AddContainerDialog = (props) => {
                   </div>
                 )}
                 <div className="col-lg-6">
-                  <div className="mb-3 " style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3 "
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <Form.Label>{translate("City")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={VehicleCustomer.length === 0 ? Cities : allCity?.results}
+                      options={
+                        VehicleCustomer.length === 0 ? Cities : allCity?.results
+                      }
                       displayValue={"name"}
                       selectedValues={cities}
                       onSelect={(data) => handleAssignCities(data)}
@@ -739,62 +841,69 @@ export const AddContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-6">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <Form.Label>{translate("Zone")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        cities.length !== 0 ?
-                          selectedCityDetails?.results?.linked_zones
-                          :
-                          VehicleCustomer.length === 0 ? Zones : allZone}
+                        cities.length !== 0
+                          ? selectedCityDetails?.results?.linked_zones
+                          : VehicleCustomer.length === 0
+                          ? Zones
+                          : allZone
+                      }
                       displayValue={"name"}
                       selectedValues={zones}
                       onSelect={(data) => handleAssignZones(data)}
                       onRemove={(data) => handleAssignZones(data)}
                       onIt={true}
-
                     />
                   </div>
                 </div>
                 <div className="col-lg-6">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
-
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <Form.Label>{translate("Link Region")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        cities.length !== 0 ?
-                          selectedCityDetails?.results?.linked_regions
-                          :
-                          customerGroups.length === 0 ? Region : allRegion?.results}
+                        cities.length !== 0
+                          ? selectedCityDetails?.results?.linked_regions
+                          : customerGroups.length === 0
+                          ? Region
+                          : allRegion?.results
+                      }
                       displayValue={"name"}
                       selectedValues={region}
                       onSelect={(data) => handleAssignRegion(data)}
                       onRemove={(data) => handleAssignRegion(data)}
                       onIt={true}
-
                     />
                   </div>
                 </div>
                 <div className="col-lg-3">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
-
-                    <Form.Label>{translate('Link Site')}</Form.Label>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
+                    <Form.Label>{translate("Link Site")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        region.length !== 0 ?
-                          selectedRegionDetails?.results?.linked_sites
-                          :
-                          cities.length !== 0 ?
-                            selectedCityDetails?.results?.linked_sites
-                            :
-                            customerGroups.length === 0
-                              ? Sites
-                              : allSite?.results
+                        region.length !== 0
+                          ? selectedRegionDetails?.results?.linked_sites
+                          : cities.length !== 0
+                          ? selectedCityDetails?.results?.linked_sites
+                          : customerGroups.length === 0
+                          ? Sites
+                          : allSite?.results
                       }
-                      displayValue={'name'}
+                      displayValue={"name"}
                       selectedValues={site}
                       onSelect={(data) => handleAssignSite(data)}
                       onIt={true}
@@ -803,35 +912,32 @@ export const AddContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-3">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <Form.Label>{translate("Location")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        site.length !== 0 ?
-                          selectedSiteDetails?.results?.linked_locations
-                          :
-                          region.length !== 0 ?
-                            selectedRegionDetails?.results?.linked_locations
-                            :
-                            cities.length !== 0 ?
-                              selectedCityDetails?.results?.linked_locations
-                              :
-
-                              VehicleCustomer.length === 0
-                                ? Locations
-                                : allLocationByCustomer
+                        site.length !== 0
+                          ? selectedSiteDetails?.results?.linked_locations
+                          : region.length !== 0
+                          ? selectedRegionDetails?.results?.linked_locations
+                          : cities.length !== 0
+                          ? selectedCityDetails?.results?.linked_locations
+                          : VehicleCustomer.length === 0
+                          ? Locations
+                          : allLocationByCustomer
                       }
                       displayValue={"name"}
                       selectedValues={locations}
                       onSelect={(data) => handleAssignLocations(data)}
                       onRemove={(data) => handleAssignLocations(data)}
                       onIt={true}
-
                     />
                   </div>
                 </div>
-
 
                 {/* <div className="form-floating col-lg-12">
                   <textarea
@@ -998,7 +1104,10 @@ export const AddContainerDialog = (props) => {
                   </div>
                 </div> */}
                 <div className="col-lg-12">
-                  <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                  <div
+                    className="mb-3"
+                    style={getLanguageBasedAlignmentTable()}
+                  >
                     <label className="form-label">
                       {translate("Description")}
                       {/* <span className="require-star">*</span> */}
@@ -1022,10 +1131,8 @@ export const AddContainerDialog = (props) => {
               </div>
             </form>
           </div>
-          <div className="modal-footer"
-
-          >
-            <div className="model-footer-left" >
+          <div className="modal-footer">
+            <div className="model-footer-left">
               <button
                 type="button"
                 onClick={props?.onHide}
