@@ -84,7 +84,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CITY",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("CITY"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes("CITY")
           ? false
@@ -95,7 +95,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "ZONE",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("ZONE"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes("ZONE")
           ? false
@@ -106,7 +106,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "REGION",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("REGION"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes("REGION")
           ? false
@@ -117,7 +117,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "SITE",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("SITE"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes("SITE")
           ? false
@@ -142,7 +142,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "DAY",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("DAY"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes("DAY")
           ? false
@@ -164,7 +164,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CODE_ID",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("CODE_ID"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes(
           "CODE_ID"
@@ -177,7 +177,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CONTAINER_NAME",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("CONTAINER_NAME"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes(
           "CONTAINER_NAME"
@@ -191,7 +191,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CONTAINER_ADDRESS",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("CONTAINER_ADDRESS"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes(
           "CONTAINER_ADDRESS"
@@ -204,7 +204,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "IMEI",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("CONTAINER_ID"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes("IMEI")
           ? false
@@ -280,7 +280,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CONTAINER_TYPE",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("CONTAINER_TYPE"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes(
           "CONTAINER_TYPE"
@@ -329,7 +329,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "COLLECTION_REASON",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("COLLECTION_REASON"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes(
           "COLLECTION_REASON"
@@ -342,7 +342,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "WORK_PLAN_NAME",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("WORKPLAN_NAME"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes(
           "WORK_PLAN_NAME"
@@ -355,7 +355,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "DRIVER_NAME",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("DRIVER_NAME"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes(
           "DRIVER_NAME"
@@ -368,7 +368,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         id: "LICENSE_PLATE",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("VEHICLE"),
         visible: containerReport_summaryWorkplan_hideHeaders?.includes(
           "LICENSE_PLATE"

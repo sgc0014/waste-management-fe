@@ -73,7 +73,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "LIFT_ID",
         numeric: false,
         disablePadding: true,
-        sortable: true,
+        sortable: false,
         label: inputReportsData_main_hideHeaders.includes("LIFT_ID")
           ? false
           : dashboardType === "input3"
@@ -86,7 +86,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "PLATE_ID",
         numeric: true,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("LICENSE_PLATE_ID"),
         visible: inputReportsData_main_hideHeaders.includes("PLATE_ID")
           ? false
@@ -97,7 +97,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "SERIAL",
         numeric: true,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("CONTAINER_SERIAL"),
         visible: inputReportsData_main_hideHeaders.includes("SERIAL")
           ? false
@@ -132,7 +132,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CITY",
         numeric: false,
         disablePadding: true,
-        sortable: true,
+        sortable: false,
         label: translate("City"),
         visible: inputReportsData_main_hideHeaders.includes("CITY")
           ? false
@@ -143,7 +143,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "ZONE",
         numeric: false,
         disablePadding: true,
-        sortable: true,
+        sortable: false,
         label: translate("ZONE"),
         visible: inputReportsData_main_hideHeaders.includes("ZONE")
           ? false
@@ -155,7 +155,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: dashboardType === "input3" ? "TOTAL_BINS" : "TOTAL_BINS",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
         label:
           dashboardType === "input3"
             ? translate("Containers")

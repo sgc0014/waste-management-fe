@@ -79,7 +79,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "PLATE_ID",
         numeric: true,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("PLATE_ID"),
         visible: inputReportsData_summary_hideHeaders.includes("PLATE_ID")
           ? false
@@ -92,7 +92,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CITY",
         numeric: false,
         disablePadding: true,
-        sortable: true,
+        sortable: false,
         label: translate("CITY"),
         visible: inputReportsData_summary_hideHeaders.includes("CITY")
           ? false
@@ -118,7 +118,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "TOTAL_LIFTS",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
         label: translate("TOTAL_LIFTS"),
         visible: inputReportsData_summary_hideHeaders.includes("TOTAL_LIFTS")
           ? false
@@ -131,7 +131,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "TOTAL_BINS",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
         label: `${translate("Containers")}`,
         visible: inputReportsData_summary_hideHeaders.includes("TOTAL_BINS")
           ? false
@@ -144,7 +144,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "SERIAL",
         numeric: true,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("Container Serial"),
         visible: inputReportsData_summary_hideHeaders.includes("SERIAL")
           ? false

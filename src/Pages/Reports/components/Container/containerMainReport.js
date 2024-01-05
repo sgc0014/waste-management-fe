@@ -95,7 +95,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CITY",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("CITY"),
         visible: containerReport_main_hideHeaders?.includes("CITY")
           ? false
@@ -106,7 +106,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "ZONE",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("ZONE"),
         visible: containerReport_main_hideHeaders?.includes("ZONE")
           ? false
@@ -117,7 +117,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "REGION",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("REGION"),
         visible: containerReport_main_hideHeaders?.includes("REGION")
           ? false
@@ -128,7 +128,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         id: "SITE",
         numeric: false,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("SITE"),
         visible: containerReport_main_hideHeaders?.includes("SITE")
           ? false

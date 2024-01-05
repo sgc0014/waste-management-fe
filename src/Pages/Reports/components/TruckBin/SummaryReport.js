@@ -75,7 +75,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "PLATE_ID",
         numeric: true,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("PLATE_ID"),
         visible: reportsData_summary_hideHeaders.includes("PLATE_ID")
           ? false
@@ -89,7 +89,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CITY",
         numeric: true,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("City"),
         visible: reportsData_summary_hideHeaders.includes("CITY")
           ? false
@@ -168,7 +168,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "POSITION_OPEN",
         numeric: true,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("POSITION_OPEN"),
         visible: reportsData_summary_hideHeaders.includes("POSITION_OPEN")
           ? false
@@ -194,7 +194,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "POSITION_CLOSE",
         numeric: true,
         disablePadding: false,
-        sortable: true,
+        sortable: false,
         label: translate("POSITION_CLOSE"),
         visible: reportsData_summary_hideHeaders.includes("POSITION_CLOSE")
           ? false
