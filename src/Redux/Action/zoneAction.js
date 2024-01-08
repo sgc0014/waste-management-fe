@@ -134,9 +134,9 @@ export const getSingleZone = (id) => (dispatch) =>
     .get(`zone/accessSingleZone/${id}/`)
     .then((response) => dispatch(getSingleZoneResponse(response.data)));
 
-export const getLinkedZone = (ids) => (dispatch) =>
+export const getLinkedZone = (ids,cutomer_ids) => (dispatch) =>
   axios
-    .get(`zone/allPlacesZone/?zone_id=${ids.join(',')}`)
+    .get(`zone/allPlacesZone/?zone_id=${ids.join(',')}&customer_id=${cutomer_ids.join(',')}`)
     .then((response) => dispatch(getSingleZoneResponse(response.data)));
 
 export const getSingleZoneResponse = (singleZone) => {

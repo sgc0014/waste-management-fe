@@ -252,9 +252,10 @@ export const AddContainerGroupDialog = (props) => {
     if (selectedCity && selectedCity.length) {
       const cityIds = selectedCity.map((v) => v.id);
       const zoneIds = selectedZone.map((v) => v.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
 
-      dispatch(getCityLinked(cityIds));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds));
+      dispatch(getCityLinked(cityIds, customerIds));
+      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
     }
   }, [selectedCity]);
 
@@ -262,22 +263,28 @@ export const AddContainerGroupDialog = (props) => {
     if (selectedZone && selectedZone.length) {
       const cityIds = selectedCity.map((v) => v.id);
       const zoneIds = selectedZone.map((v) => v.id);
-      !!cityIds.length && dispatch(getCityLinked(cityIds));
-      dispatch(getLinkedZone(zoneIds));
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
+      dispatch(getLinkedZone(zoneIds, customerIds));
     }
   }, [selectedZone]);
 
   useEffect(() => {
     if (selectedSiteId && selectedSiteId.length) {
       const siteIds = selectedSiteId.map((v) => v.id);
-      !!siteIds.length && dispatch(getSiteLinked(siteIds));
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
     }
   }, [selectedSiteId]);
 
   useEffect(() => {
     if (selectedRegion && selectedRegion.length) {
       const regionIds = selectedRegion.map((v) => v.id);
-      !!regionIds.length && dispatch(getRegionLinked(regionIds));
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
     }
   }, [selectedRegion]);
 
@@ -522,7 +529,6 @@ export const AddContainerGroupDialog = (props) => {
                     <label className="form-label">
                       {translate("Assign_Customer(s)")}
                       <span className="require-star">*</span>
-
                     </label>
                     <CustomMultiSelect
                       options={AllCustomer?.results}
@@ -593,9 +599,16 @@ export const AddContainerGroupDialog = (props) => {
                         title={"City"}
                         selectedValues={selectedCity}
                         onSelect={(data) => {
+                          if (VehicleCustomer.length === 0) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
+
                           handleAddOption(data, "city");
                         }}
                         onRemove={(data) => {
+                          
+
                           handleRemoveOption(data, "city");
                         }}
                         onIt={true}
@@ -617,9 +630,16 @@ export const AddContainerGroupDialog = (props) => {
                         title={"Zone"}
                         selectedValues={selectedZone}
                         onSelect={(data) => {
+                          if (VehicleCustomer.length === 0) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
+
                           handleAddOption(data, "zone");
                         }}
                         onRemove={(data) => {
+                          
+
                           handleRemoveOption(data, "zone");
                         }}
                         onIt={true}
@@ -641,9 +661,16 @@ export const AddContainerGroupDialog = (props) => {
                         title={"Reason"}
                         selectedValues={selectedRegion}
                         onSelect={(data) => {
+                          if (VehicleCustomer.length === 0) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
+
                           handleAddOption(data, "region");
                         }}
                         onRemove={(data) => {
+                          
+
                           handleRemoveOption(data, "region");
                         }}
                         onIt={true}
@@ -667,9 +694,16 @@ export const AddContainerGroupDialog = (props) => {
                         title={"Site ID"}
                         selectedValues={selectedSiteId}
                         onSelect={(data) => {
+                          if (VehicleCustomer.length === 0) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
+
                           handleAddOption(data, "site_id");
                         }}
                         onRemove={(data) => {
+                          
+
                           handleRemoveOption(data, "site_id");
                         }}
                         onIt={true}

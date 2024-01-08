@@ -74,9 +74,9 @@ export const getRegionList =
       axios.get(baseurl).then((response) => dispatch(getAllRegion(response.data)));
     };
 
-export const getRegionLinked = (ids) => (dispatch) => {
+export const getRegionLinked = (ids,cutomer_ids) => (dispatch) => {
   axios
-    .get(`/region/allPlacesRegion/?region_id=${ids.join(',')}`)
+    .get(`/region/allPlacesRegion/?region_id=${ids.join(',')}&customer_id=${cutomer_ids.join(',')}`)
     .then((response) => {
       if (response.status === 200) {
         dispatch(getRegionDetailsResponse(response.data));

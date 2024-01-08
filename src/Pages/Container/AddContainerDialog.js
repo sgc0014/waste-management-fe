@@ -328,9 +328,10 @@ export const AddContainerDialog = (props) => {
     if (cities && cities.length) {
       const cityIds = cities.map((v) => v.id);
       const zoneIds = zones.map((v) => v.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
 
-      dispatch(getCityLinked(cityIds));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds));
+      dispatch(getCityLinked(cityIds, customerIds));
+      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
     }
   }, [cities]);
 
@@ -338,22 +339,28 @@ export const AddContainerDialog = (props) => {
     if (zones && zones.length) {
       const cityIds = cities.map((v) => v.id);
       const zoneIds = zones.map((v) => v.id);
-      !!cityIds.length && dispatch(getCityLinked(cityIds));
-      dispatch(getLinkedZone(zoneIds));
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
+      dispatch(getLinkedZone(zoneIds, customerIds));
     }
   }, [zones]);
 
   useEffect(() => {
     if (site && site.length) {
       const siteIds = site.map((v) => v.id);
-      !!siteIds.length && dispatch(getSiteLinked(siteIds));
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
     }
   }, [site]);
 
   useEffect(() => {
     if (region && region.length) {
       const regionIds = region.map((v) => v.id);
-      !!regionIds.length && dispatch(getRegionLinked(regionIds));
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
     }
   }, [region]);
 
@@ -834,8 +841,18 @@ export const AddContainerDialog = (props) => {
                       }
                       displayValue={"name"}
                       selectedValues={cities}
-                      onSelect={(data) => handleAssignCities(data)}
-                      onRemove={(data) => handleAssignCities(data)}
+                      onSelect={(data) => {
+                        if (VehicleCustomer.length === 0) {
+                          toast.error("Please select a customer.");
+                          return;
+                        }
+
+                        handleAssignCities(data);
+                      }}
+                      onRemove={(data) => {
+                        
+                        handleAssignCities(data);
+                      }}
                       onIt={true}
                     />
                   </div>
@@ -857,8 +874,17 @@ export const AddContainerDialog = (props) => {
                       }
                       displayValue={"name"}
                       selectedValues={zones}
-                      onSelect={(data) => handleAssignZones(data)}
-                      onRemove={(data) => handleAssignZones(data)}
+                      onSelect={(data) => {
+                        if (VehicleCustomer.length === 0) {
+                          toast.error("Please select a customer.");
+                          return;
+                        }
+                        handleAssignZones(data);
+                      }}
+                      onRemove={(data) => {
+                        
+                        handleAssignZones(data);
+                      }}
                       onIt={true}
                     />
                   </div>
@@ -880,8 +906,17 @@ export const AddContainerDialog = (props) => {
                       }
                       displayValue={"name"}
                       selectedValues={region}
-                      onSelect={(data) => handleAssignRegion(data)}
-                      onRemove={(data) => handleAssignRegion(data)}
+                      onSelect={(data) => {
+                        if (VehicleCustomer.length === 0) {
+                          toast.error("Please select a customer.");
+                          return;
+                        }
+                        handleAssignRegion(data);
+                      }}
+                      onRemove={(data) => {
+                        
+                        handleAssignRegion(data);
+                      }}
                       onIt={true}
                     />
                   </div>
@@ -905,9 +940,18 @@ export const AddContainerDialog = (props) => {
                       }
                       displayValue={"name"}
                       selectedValues={site}
-                      onSelect={(data) => handleAssignSite(data)}
+                      onSelect={(data) => {
+                        if (VehicleCustomer.length === 0) {
+                          toast.error("Please select a customer.");
+                          return;
+                        }
+                        handleAssignSite(data);
+                      }}
                       onIt={true}
-                      onRemove={(data) => handleAssignSite(data)}
+                      onRemove={(data) => {
+                        
+                        handleAssignSite(data);
+                      }}
                     />
                   </div>
                 </div>
