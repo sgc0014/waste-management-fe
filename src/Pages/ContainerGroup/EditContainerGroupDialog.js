@@ -236,9 +236,10 @@ export const EditContainerGroupDialog = (props) => {
     if (selectedCity && selectedCity.length) {
       const cityIds = selectedCity.map((v) => v.id);
       const zoneIds = selectedZone.map((v) => v.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
 
-      dispatch(getCityLinked(cityIds));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds));
+      dispatch(getCityLinked(cityIds, customerIds));
+      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
     }
   }, [selectedCity]);
 
@@ -246,22 +247,28 @@ export const EditContainerGroupDialog = (props) => {
     if (selectedZone && selectedZone.length) {
       const cityIds = selectedCity.map((v) => v.id);
       const zoneIds = selectedZone.map((v) => v.id);
-      !!cityIds.length && dispatch(getCityLinked(cityIds));
-      dispatch(getLinkedZone(zoneIds));
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
+      dispatch(getLinkedZone(zoneIds, customerIds));
     }
   }, [selectedZone]);
 
   useEffect(() => {
     if (selectedSiteId && selectedSiteId.length) {
       const siteIds = selectedSiteId.map((v) => v.id);
-      !!siteIds.length && dispatch(getSiteLinked(siteIds));
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
     }
   }, [selectedSiteId]);
 
   useEffect(() => {
     if (selectedRegion && selectedRegion.length) {
       const regionIds = selectedRegion.map((v) => v.id);
-      !!regionIds.length && dispatch(getRegionLinked(regionIds));
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
     }
   }, [selectedRegion]);
 
@@ -549,6 +556,35 @@ export const EditContainerGroupDialog = (props) => {
                     <div>
                       <CustomMultiSelect
                         options={
+                          VehicleCustomer.length === 0
+                            ? Cities
+                            : allCity?.results
+                        }
+                        displayValue="name"
+                        placeholder={"City"}
+                        title={"City"}
+                        selectedValues={selectedCity}
+                        onSelect={(data) => {
+                          if (VehicleCustomer.length === 0) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
+
+                          handleAddOption(data, "city");
+                        }}
+                        onRemove={(data) => {
+                          
+
+                          handleRemoveOption(data, "city");
+                        }}
+                        onIt={true}
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
+                    <div>
+                      <CustomMultiSelect
+                        options={
                           selectedCity.length !== 0
                             ? selectedCityDetails?.results?.linked_zones
                             : VehicleCustomer.length === 0
@@ -560,39 +596,21 @@ export const EditContainerGroupDialog = (props) => {
                         title={"Zone"}
                         selectedValues={selectedZone}
                         onSelect={(data) => {
+                          if (VehicleCustomer.length === 0) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
                           handleAddOption(data, "zone");
                         }}
                         onRemove={(data) => {
+                          
                           handleRemoveOption(data, "zone");
                         }}
                         onIt={true}
                       />
                     </div>
                   </div>
-                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
-                    <div>
-                      <CustomMultiSelect
-                        options={
-                          selectedCity.length !== 0
-                            ? selectedCityDetails?.results?.linked_regions
-                            : customerGroups.length === 0
-                            ? Region
-                            : allRegion?.results
-                        }
-                        displayValue="name"
-                        placeholder={"Region"}
-                        title={"Reason"}
-                        selectedValues={selectedRegion}
-                        onSelect={(data) => {
-                          handleAddOption(data, "region");
-                        }}
-                        onRemove={(data) => {
-                          handleRemoveOption(data, "region");
-                        }}
-                        onIt={true}
-                      />
-                    </div>
-                  </div>
+                 
 
                   <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div>
@@ -627,9 +645,14 @@ export const EditContainerGroupDialog = (props) => {
                         title={"Site ID"}
                         selectedValues={selectedSiteId}
                         onSelect={(data) => {
+                          if (VehicleCustomer.length === 0) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
                           handleAddOption(data, "site_id");
                         }}
                         onRemove={(data) => {
+                          
                           handleRemoveOption(data, "site_id");
                         }}
                         onIt={true}

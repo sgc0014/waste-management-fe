@@ -199,7 +199,7 @@ function AddLocation(props) {
         locationType,
         customerIds,
         cities: cities ? cities[0]?.id :null,
-        zones: zones.map((el) => el?.id),
+        zones: zones ? zones[0]?.id : null,
         entrance_point: entrance_point,
         exit_point: exit_point
       });
