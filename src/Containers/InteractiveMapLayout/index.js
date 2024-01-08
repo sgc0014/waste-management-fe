@@ -115,6 +115,7 @@ const LayoutContainer = ({ children }) => {
               display={'flex'}
               justifyContent={'center'}
               alignItems={'center'}
+              pl={'73px'}
             >
               {
                 <Box
