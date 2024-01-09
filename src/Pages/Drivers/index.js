@@ -257,7 +257,7 @@ function Drivers(props) {
       toast.error("Please select currency!");
       return;
     }
-    if ( !DriverVehicle) {
+    if (!DriverVehicle) {
       toast.error("Please select vehicle!");
       return;
     }
@@ -384,19 +384,15 @@ function Drivers(props) {
         });
       DriverData.vehicles = temp;
       setDriverVehicle(temp);
-      let tempcustomers = [];
-      singleDriver?.customer &&
-        singleDriver?.customer.forEach((vehicledata) => {
-          allCustomer?.results?.forEach((data) => {
-            if (data.id === vehicledata.id) {
-              tempcustomers.push({
-                id: data?.id,
-                name: data?.customer_name,
-              });
-            }
-          });
-        });
-      DriverData.customer = [singleDriver?.customer];
+
+      DriverData.customer = singleDriver?.customer
+        ? [
+            {
+              id: singleDriver?.customer?.id,
+              name: singleDriver?.customer?.customer_name,
+            },
+          ]
+        : [];
       DriverData.currency = singleDriver?.currency;
       DriverData.hourly_cost = singleDriver?.hourly_cost;
       DriverData.created_by = singleDriver?.created_by;

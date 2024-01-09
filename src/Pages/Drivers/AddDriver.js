@@ -140,7 +140,7 @@ export const AddDriver = ({ setShowPopup }) => {
     DriverData.vehicles = vehicalId;
     const customerId = [];
     Customers && Customers?.map((data) => customerId.push(data.id));
-    DriverData.customer = customerId;
+    DriverData.customer = customerId[0];
     DriverData.is_invited = false;
     dispatch(saveDriver(DriverData, type));
   };
@@ -401,6 +401,7 @@ export const AddDriver = ({ setShowPopup }) => {
                     
                     </Form.Label>
                     <CustomMultiSelect
+                    singleSelect
                       options={CustomersOptions}
                       displayValue="name"
                       selectedValues={Customers}
