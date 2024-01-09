@@ -846,6 +846,10 @@ export const AddContainerDialog = (props) => {
                           toast.error("Please select a customer.");
                           return;
                         }
+                        if (zones.length !== 0 || region.length !== 0 || site.length !== 0) {
+                          toast.error("You can either select city or region or site.");
+                          return;
+                        }
 
                         handleAssignCities(data);
                       }}
@@ -877,6 +881,10 @@ export const AddContainerDialog = (props) => {
                       onSelect={(data) => {
                         if (VehicleCustomer.length === 0) {
                           toast.error("Please select a customer.");
+                          return;
+                        }
+                        if (cities.length !== 0 || region.length !== 0 || site.length !== 0) {
+                          toast.error("You can either select city or region or site.");
                           return;
                         }
                         handleAssignZones(data);
@@ -911,6 +919,10 @@ export const AddContainerDialog = (props) => {
                           toast.error("Please select a customer.");
                           return;
                         }
+                        if (region.length !== 0 || zones.length !== 0 || site.length !== 0) {
+                          toast.error("You can either select city or region or site.");
+                          return;
+                        }
                         handleAssignRegion(data);
                       }}
                       onRemove={(data) => {
@@ -943,6 +955,10 @@ export const AddContainerDialog = (props) => {
                       onSelect={(data) => {
                         if (VehicleCustomer.length === 0) {
                           toast.error("Please select a customer.");
+                          return;
+                        }
+                        if (zones.length !== 0 || region.length !== 0 || cities.length !== 0) {
+                          toast.error("You can either select city or region or site.");
                           return;
                         }
                         handleAssignSite(data);
