@@ -265,7 +265,7 @@ export default function VehicleList({
       <VehicleCollapse
         handleChangeType={handleChangeVehicleType}
         listType={'vehicle'}
-        name={'Waste Truck'}
+        name={translate('Waste Truck')}
         data={newVechiles}
         onShowAll={handleShowAllList}
         onHideAll={handleHideAllList}
@@ -281,7 +281,7 @@ export default function VehicleList({
         noFilter={true}
         listType={'lift'}
         handleChangeType={handleChangeVehicleType}
-        name={'Waste Collection'}
+        name={translate('Waste Collection')}
         data={vechilesList}
         onShowAll={handleShowAll}
         onHideAll={handleHideAll}

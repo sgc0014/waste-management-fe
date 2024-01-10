@@ -23,6 +23,7 @@ import {
 import { fetchGroupData } from '../../Redux/Action/workplanAction';
 import Loader from "../LayoutContainer/loader";
 import styles from "./layout.module.css";
+import { translate } from "@/helpers/common";
 
 
 const drawerWidth = 100;
@@ -241,7 +242,7 @@ const LayoutContainer = ({ children }) => {
                   >
                     <Typography color={"text.primary"}>
                       {router.pathname.includes("interactivemap") && (
-                        <h5>Interactive Map Filter</h5>
+                        <h5>{translate("Interactive Map Filter")}</h5>
                       )}
                     </Typography>
                   </Box>

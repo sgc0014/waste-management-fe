@@ -176,7 +176,16 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
           onClick={handleClick}
           variant={"outlined"}
           color={"inherit"}
-          startIcon={<List color="black" style={{ fill: "#000" }} />}
+          startIcon={
+            <List
+              color="black"
+              style={{
+                fill: "#000",
+                marginLeft:
+                  localStorage.getItem("language") === "he" ? "5px" : 0,
+              }}
+            />
+          }
         >
           <Typography1 isFavorite={favoriteSelected}>
             {!!favoriteList.length
@@ -191,11 +200,24 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
           onClick={handleFavorite}
           variant={"outlined"}
           color={"inherit"}
+          style={{}}
           startIcon={
             favoriteSelected ? (
-              <FavoriteOutlined fontSize="small" />
+              <FavoriteOutlined fontSize="small" 
+              sx={{
+                marginLeft:
+                  localStorage.getItem("language") === "he" ? "5px" : 0,
+              }}
+              />
             ) : (
-              <FavoriteBorder fontSize="small" sx={{ fill: "#000" }} />
+              <FavoriteBorder
+                fontSize="small"
+                sx={{
+                  fill: "#000",
+                  marginLeft:
+                    localStorage.getItem("language") === "he" ? "5px" : 0,
+                }}
+              />
             )
           }
         >
