@@ -50,6 +50,7 @@ const PopoverSearch = ({
   onClick,
   selected,
   handleSearch,
+  noSearch=false
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [searchValue, setSearchValue] = useState("");
@@ -74,7 +75,7 @@ const PopoverSearch = ({
         label={
           <Box display={"inline-flex"} gap={"5px"} pt={"4px"}>
             <StyledTypo variant="body2" color="text.secondary">
-              {translate(`${title}`)}
+              {(`${title}`)}
             </StyledTypo>
             {
               <StyledTypo
@@ -125,7 +126,7 @@ const PopoverSearch = ({
             </Typography>
           </Box>
           <Divider />
-          <TextField
+        {!noSearch &&  <TextField
             value={searchValue}
             autoComplete="off"
             onChange={(e) => {
@@ -154,7 +155,7 @@ const PopoverSearch = ({
               id: "newText",
             }}
             fullWidth
-          />
+          />}
           <List
             style={{ padding: "5px", maxHeight: "200px", overflow: "auto" }}
           >
