@@ -144,9 +144,7 @@ function Header({
     handleResetSearchMode();
   };
   return (
-    <Box style={{
-   
-    }}>
+    <Box style={{}}>
       <Box display={"flex"} gap={"85px"}>
         <MapFilter
           setPickDate={setPickDate}
@@ -242,22 +240,22 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5,margin:'0 5px' }}>
                     {lastOpenActiveMapTab === "mapFilter"
-                      ? "Map Filter"
+                      ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
-                      ? "Containers"
+                      ? translate("Containers")
                       : lastOpenActiveMapTab === "workplan"
-                      ? "Workplan"
+                      ? translate("Workplan")
                       : lastOpenActiveMapTab === "truck"
-                      ? "Truck Weight"
-                      : "Map Filter"}
+                      ? translate("Truck Weight")
+                      : translate("Map Filter")}
                   </Typography>
                 </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={"Containers"}
+                  title={translate("Containers")}
                   data={containersMarkerList}
                   showAll={() => {
                     setContainersMarkerList((prev) =>
@@ -324,7 +322,7 @@ function Header({
                   }
                 />
                 <WhatPopover
-                  title={"Collected Containers"}
+                  title={translate("Collected Containers")}
                   data={containersMarkerList}
                   showAll={() => {
                     setContainersMarkerList(
@@ -415,7 +413,7 @@ function Header({
                 />
 
                 <WhatPopover
-                  title={"Containers Route"}
+                  title={translate("Containers Route")}
                   data={containersList}
                   subtitle={
                     !!containersList.length
@@ -431,7 +429,7 @@ function Header({
                   selected={null}
                 />
                 <WhatPopover
-                  title={"Container Fill"}
+                  title={translate("Container Fill")}
                   subtitle={""}
                   value={["Empty", "Partial", "Full"]}
                   onClick={(v) => {
@@ -444,7 +442,7 @@ function Header({
                   selected={[containerSelectedFill]}
                 />
                 <WhatPopover
-                  title={"Container Status"}
+                  title={translate("Container Status")}
                   subtitle={""}
                   value={["Online", "Offline", "collected", "notCollected"]}
                   onClick={(v) => {
@@ -478,7 +476,9 @@ function Header({
                     color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={"12px"}>Clear Filters</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate("Clear Filters")}
+                  </Typography>
                   <Button
                     disableRipple
                     sx={{ background: "#F5F8FA", minWidth: "35px" }}
@@ -502,16 +502,16 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 ,margin:'0 5px'}}>
                     {lastOpenActiveMapTab === "mapFilter"
-                      ? "Map Filter"
+                      ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
-                      ? "Containers"
+                      ? translate("Containers")
                       : lastOpenActiveMapTab === "workplan"
-                      ? "Workplan"
+                      ? translate("Workplan")
                       : lastOpenActiveMapTab === "truck"
-                      ? "Truck Weight"
-                      : "Map Filter"}
+                      ? translate("Truck Weight")
+                      : translate("Map Filter")}
                   </Typography>
                 </Box>
                 <FilterCalendar headerDesign={true} />
@@ -553,7 +553,7 @@ function Header({
                   selected={selectedWorkplan?.name ?? null}
                 />
                 <WhatPopover
-                  title={"Workplan Status"}
+                  title={translate("Workplan Status")}
                   data={workplanType}
                   subtitle={
                     !!workplanType.length
@@ -586,7 +586,9 @@ function Header({
                     color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={"12px"}>Clear Filters</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate("Clear Filters")}
+                  </Typography>
                   <Button
                     disableRipple
                     sx={{ background: "#F5F8FA", minWidth: "35px" }}
@@ -610,22 +612,22 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 ,margin:'0 5px'}}>
                     {lastOpenActiveMapTab === "mapFilter"
-                      ? "Map Filter"
+                      ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
-                      ? "Containers"
+                      ? translate("Containers")
                       : lastOpenActiveMapTab === "workplan"
-                      ? "Workplan"
+                      ? translate("Workplan")
                       : lastOpenActiveMapTab === "truck"
-                      ? "Truck Weight"
-                      : "Map Filter"}
+                      ? translate("Truck Weight")
+                      : translate("Map Filter")}
                   </Typography>
                 </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={"Truck Weight List"}
+                  title={translate("Truck Weight List")}
                   data={truckWeightList}
                   subtitle={
                     !!truckWeightList.length
@@ -671,7 +673,9 @@ function Header({
                     color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={"12px"}>Clear Filters</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate("Clear Filters")}
+                  </Typography>
                   <Button
                     disableRipple
                     sx={{ background: "#F5F8FA", minWidth: "35px" }}
@@ -695,22 +699,22 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 ,margin:'0 5px'}}>
                     {lastOpenActiveMapTab === "mapFilter"
-                      ? "Map Filter"
+                      ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
-                      ? "Containers"
+                      ? translate("Containers")
                       : lastOpenActiveMapTab === "workplan"
-                      ? "Workplan"
+                      ? translate("Workplan")
                       : lastOpenActiveMapTab === "truck"
-                      ? "Truck Weight"
-                      : "Map Filter"}
+                      ? translate("Truck Weight")
+                      : translate("Map Filter")}
                   </Typography>
                 </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={"Waste Truck"}
+                  title={translate("Waste Truck")}
                   data={newVechiles}
                   subtitle={
                     !!newVechiles.length
@@ -801,7 +805,7 @@ function Header({
                   }
                 />
                 <WhatPopover
-                  title={"Waste Collection"}
+                  title={translate("Waste Collection")}
                   data={vechilesList}
                   subtitle={
                     !!vechilesList.length
@@ -829,7 +833,7 @@ function Header({
                   }}
                 />
                 <WhatPopover
-                  title={"Container lift"}
+                  title={translate("Container lift")}
                   data={containersLiftsList}
                   showAll={() => {
                     setContainersLiftsList(
@@ -908,7 +912,9 @@ function Header({
                     color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={"12px"}>Clear Filters</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate("Clear Filters")}
+                  </Typography>
                   <Button
                     disableRipple
                     sx={{ background: "#F5F8FA", minWidth: "35px" }}
@@ -987,6 +993,9 @@ export const WhatPopover = memo(
         alignItems={"center"}
         gap={"2px"}
         flexDirection={"row"}
+        style={{
+          direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        }}
       >
         <StyledChip
           onClick={handleClick}
@@ -1169,7 +1178,15 @@ export const WhatPopover = memo(
                       : true
                   )
                   .map((d) => (
-                    <ListItemButton onClick={() => selectVehicle(d)}>
+                    <ListItemButton
+                      style={{
+                        textAlign:
+                          localStorage.getItem("language") === "he"
+                            ? "right"
+                            : "left",
+                      }}
+                      onClick={() => selectVehicle(d)}
+                    >
                       <ListItemText
                         sx={{
                           padding: "2px 0",
@@ -1500,7 +1517,7 @@ export const MapFilter = memo(
             },
           }}
         >
-          <Box width={"465px"} p={2}>
+          <Box style={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'}} width={"465px"} p={2}>
             <Box
               display={"flex"}
               alignItems={"center"}
@@ -1698,6 +1715,7 @@ export const MapSearch = memo(
           gap={"5px"}
           justifyContent={"space-between"}
           alignItems={"center"}
+          style={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'}}
         >
           <Box>
             <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
@@ -2012,7 +2030,9 @@ export const ContainerFilter = memo(
             },
           }}
         >
-          <Box width={"585px"} p={2}>
+          <Box
+          style={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'}}
+          width={"585px"} p={2}>
             <Box
               display={"flex"}
               alignItems={"center"}
@@ -2299,7 +2319,9 @@ export const WorkplanFilter = memo(
             },
           }}
         >
-          <Box width={"585px"} p={2}>
+          <Box 
+          style={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'}}
+          width={"585px"} p={2}>
             <Box
               display={"flex"}
               alignItems={"center"}
@@ -2541,7 +2563,9 @@ export const TruckWeight = memo(
             },
           }}
         >
-          <Box width={"585px"} p={2}>
+          <Box
+          style={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'}}
+          width={"585px"} p={2}>
             <Box
               display={"flex"}
               alignItems={"center"}

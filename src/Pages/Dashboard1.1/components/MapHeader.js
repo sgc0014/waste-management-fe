@@ -113,7 +113,7 @@ export default function MapHeader() {
     liftStatusOptions,
     liftTypeOptions,
     vehicleTypeWeightOptions,
-    activeDataView
+    activeDataView,
   } = useSelector((state) => state.filterReducer);
   const filterState = useSelector((state) => state.filterReducer);
 
@@ -277,7 +277,10 @@ export default function MapHeader() {
       flexWrap={"wrap"}
       alignItems={"center"}
       gap={"5px"}
-      sx={{}}
+      style={{
+        direction:
+          localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+      }}
     >
       {/* Average */}
       {/* Total Vehicle */}
@@ -507,7 +510,12 @@ export const MultiTabPopover = ({
   };
 
   return (
-    <Box display="flex" alignItems={"center"} gap={"2px"} flexDirection={"row"}>
+    <Box display="flex"
+    style={{
+      direction:
+        localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+    }}
+    alignItems={"center"} gap={"2px"} flexDirection={"row"}>
       <StyledChip
         onClick={handleClick}
         label={
@@ -557,7 +565,12 @@ export const MultiTabPopover = ({
         }}
         disableScrollLock={true}
       >
-        <Box p={"10px"} maxWidth={"290px"} minWidth={"233px"}>
+        <Box
+         style={{
+          direction:
+            localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        }}
+        p={"10px"} maxWidth={"290px"} minWidth={"233px"}>
           {
             <>
               <Tabs
@@ -644,7 +657,12 @@ export const PopSearch = ({
     dispatch(filterStart());
   };
   return (
-    <Box p={"10px"}>
+    <Box
+    style={{
+      direction:
+        localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+    }}
+    p={"10px"}>
       <Divider />
       <TextField
         value={searchValue}
@@ -720,7 +738,9 @@ export const PopSearch = ({
         <Box width={"100%"} textAlign={"right"}>
           <Button onClick={handleSelectAll}>
             <Typography textTransform={"none"} color="primary">
-              {isSelectedAll ? translate("Deselect All") : translate("Select All")}
+              {isSelectedAll
+                ? translate("Deselect All")
+                : translate("Select All")}
             </Typography>
           </Button>
         </Box>
@@ -751,7 +771,12 @@ export const WhatPopover = ({
   const id = open ? "simple-popover" : undefined;
 
   return (
-    <Box display="flex" alignItems={"center"} gap={"2px"} flexDirection={"row"}>
+    <Box display="flex" 
+    style={{
+      direction:
+        localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+    }}
+    alignItems={"center"} gap={"2px"} flexDirection={"row"}>
       <StyledChip
         onClick={handleClick}
         label={
@@ -801,7 +826,14 @@ export const WhatPopover = ({
         }}
         disableScrollLock={true}
       >
-        <Box p={"10px"} minWidth={"233px"}>
+        <Box
+          p={"10px"}
+          style={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          }}
+          minWidth={"233px"}
+        >
           {!multiple ? (
             <>
               <Box p={"5px 0"}>

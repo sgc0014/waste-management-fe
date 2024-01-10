@@ -161,7 +161,7 @@ const SourceComponent = ({
         handleRemoveData={(data) => handleRemoveVechile(data, "vehicle")}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={"Truck Weight"}
+        title={translate("Truck Weight")}
         handleSetTab={handleSetTab}
         data={vechiles}
         handleAddParentData={() => {

@@ -15,6 +15,7 @@ import { ToastContainer } from 'react-toastify';
 import Loader from '../LayoutContainer/loader';
 import styles from './layout.module.css';
 import { setAllFilter } from '@/Redux/Action/mapAction';
+import { translate } from '@/helpers/common';
 
 const drawerWidth = 100;
 
@@ -128,7 +129,8 @@ const LayoutContainer = ({ children }) => {
                   alignItems={expand ? 'initial' : 'center'}
                 >
                   <Typography color={'text.primary'}>
-                    <h5>Interactive Map Filter</h5>
+                    <h5>{translate("Interactive Map Filter")}</h5>
+
                   </Typography>
                 </Box>
               }

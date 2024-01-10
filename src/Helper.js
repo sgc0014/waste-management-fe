@@ -8,6 +8,7 @@ export const thresholdType = [
   // { label: 'Pickup', value: 'SINCE_LAST_PICKUP' }
 ];
 
+
 export const pickUpRepeat = [
   { label: 'Day', value: 'DAY' },
   { label: 'Week', value: 'WEEK' },
@@ -40,6 +41,7 @@ export function CheckIsItAccessible(type, module) {
   //   if (type === "menu" && permissions?.[module]) {
   if (type === 'menu' && permissions?.view) {
     res = true;
+    
   } else if (type === 'add' && permissions?.add) {
     res = true;
   } else if (type === 'change' && permissions?.change) {
@@ -178,7 +180,9 @@ export const MenuProps = {
   PaperProps: {
     style: {
       maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250
+      width: 250,
+      direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'
+
     }
   }
 };
