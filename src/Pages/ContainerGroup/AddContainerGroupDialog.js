@@ -599,7 +599,7 @@ export const AddContainerGroupDialog = (props) => {
                         title={"City"}
                         selectedValues={selectedCity}
                         onSelect={(data) => {
-                          if (VehicleCustomer.length === 0) {
+                          if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                             toast.error("Please select a customer.");
                             return;
                           }
@@ -630,7 +630,7 @@ export const AddContainerGroupDialog = (props) => {
                         title={"Zone"}
                         selectedValues={selectedZone}
                         onSelect={(data) => {
-                          if (VehicleCustomer.length === 0) {
+                          if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                             toast.error("Please select a customer.");
                             return;
                           }
@@ -661,7 +661,7 @@ export const AddContainerGroupDialog = (props) => {
                         title={"Reason"}
                         selectedValues={selectedRegion}
                         onSelect={(data) => {
-                          if (VehicleCustomer.length === 0) {
+                          if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                             toast.error("Please select a customer.");
                             return;
                           }
@@ -694,7 +694,7 @@ export const AddContainerGroupDialog = (props) => {
                         title={"Site ID"}
                         selectedValues={selectedSiteId}
                         onSelect={(data) => {
-                          if (VehicleCustomer.length === 0) {
+                          if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                             toast.error("Please select a customer.");
                             return;
                           }

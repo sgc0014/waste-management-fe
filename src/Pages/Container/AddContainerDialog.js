@@ -842,7 +842,7 @@ export const AddContainerDialog = (props) => {
                       displayValue={"name"}
                       selectedValues={cities}
                       onSelect={(data) => {
-                        if (VehicleCustomer.length === 0) {
+                        if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                           toast.error("Please select a customer.");
                           return;
                         }
@@ -879,7 +879,7 @@ export const AddContainerDialog = (props) => {
                       displayValue={"name"}
                       selectedValues={zones}
                       onSelect={(data) => {
-                        if (VehicleCustomer.length === 0) {
+                        if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                           toast.error("Please select a customer.");
                           return;
                         }
@@ -915,7 +915,7 @@ export const AddContainerDialog = (props) => {
                       displayValue={"name"}
                       selectedValues={region}
                       onSelect={(data) => {
-                        if (VehicleCustomer.length === 0) {
+                        if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                           toast.error("Please select a customer.");
                           return;
                         }
@@ -953,7 +953,7 @@ export const AddContainerDialog = (props) => {
                       displayValue={"name"}
                       selectedValues={site}
                       onSelect={(data) => {
-                        if (VehicleCustomer.length === 0) {
+                        if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                           toast.error("Please select a customer.");
                           return;
                         }

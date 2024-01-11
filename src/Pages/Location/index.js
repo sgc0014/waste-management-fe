@@ -375,8 +375,6 @@ function Location() {
 
   // Start Edit Location function
   function editLocation(locationDetails) {
-    const isValidLocationDetails = validateLocationDetails(locationDetails);
-    if (isValidLocationDetails) {
       const locationDetailsJson = generateLocationDetailsJson(locationDetails);
       dispatch(
         updateLocationDetail(locationDetailsForEdit?.id, locationDetailsJson)
@@ -387,7 +385,6 @@ function Location() {
       //   dispatch(getLocationDetail(1, PageSize, "", ""));
 
       // }
-    }
   }
   // End Edit Location function
 
