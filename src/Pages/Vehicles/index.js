@@ -1256,7 +1256,7 @@ function Vehicles() {
                             displayValue="name"
                             selectedValues={VehicleCity}
                             onSelect={(data) => {
-                              if (VehicleCustomer.length === 0) {
+                              if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                                 toast.error("Please select a customer.");
                                 return;
                               }
@@ -1290,7 +1290,7 @@ function Vehicles() {
                             displayValue="name"
                             selectedValues={VehicleZone}
                             onSelect={(data) => {
-                              if (VehicleCustomer.length === 0) {
+                              if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                                 toast.error("Please select a customer.");
                                 return;
                               }
@@ -1319,14 +1319,14 @@ function Vehicles() {
                           displayValue={"name"}
                           selectedValues={region}
                           onSelect={(data) => {
-                            if (VehicleCustomer.length === 0) {
+                            if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                               toast.error("Please select a customer.");
                               return;
                             }
                             handleAssignRegion(data);
                           }}
                           onRemove={(data) => {
-                            if (VehicleCustomer.length === 0) {
+                            if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                               toast.error("Please select a customer.");
                               return;
                             }
@@ -1350,14 +1350,14 @@ function Vehicles() {
                           displayValue={"name"}
                           selectedValues={site}
                           onSelect={(data) => {
-                            if (VehicleCustomer.length === 0) {
+                            if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                               toast.error("Please select a customer.");
                               return;
                             }
                             handleAssignSite(data);
                           }}
                           onRemove={(data) => {
-                            if (VehicleCustomer.length === 0) {
+                            if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
                               toast.error("Please select a customer.");
                               return;
                             }
