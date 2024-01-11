@@ -1046,13 +1046,18 @@ export const WhatPopover = memo(
           }}
           disableScrollLock={true}
         >
-          <Box p={"10px"} minWidth={"340px"}>
+          <Box 
+            style={{
+              direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+            }}
+          p={"10px"} minWidth={"340px"}>
             <Box
               p={"5px 0"}
               display={"flex"}
               alignItems={"center"}
               justifyContent={"space-between"}
               style={{ gap: "30px" }}
+              
             >
               <Typography level="h2" fontSize="md">
                 {showSubtitle ? subtitle : title}

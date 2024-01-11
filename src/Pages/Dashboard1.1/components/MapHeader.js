@@ -278,8 +278,9 @@ export default function MapHeader() {
       alignItems={"center"}
       gap={"5px"}
       style={{
-        direction:
-          localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
       }}
     >
       {/* Average */}
@@ -510,12 +511,17 @@ export const MultiTabPopover = ({
   };
 
   return (
-    <Box display="flex"
-    style={{
-      direction:
-        localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-    }}
-    alignItems={"center"} gap={"2px"} flexDirection={"row"}>
+    <Box
+      display="flex"
+      style={{
+        direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+      }}
+      alignItems={"center"}
+      gap={"2px"}
+      flexDirection={"row"}
+    >
       <StyledChip
         onClick={handleClick}
         label={
@@ -566,11 +572,16 @@ export const MultiTabPopover = ({
         disableScrollLock={true}
       >
         <Box
-         style={{
-          direction:
-            localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-        }}
-        p={"10px"} maxWidth={"290px"} minWidth={"233px"}>
+          style={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+              textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+          }}
+          p={"10px"}
+          maxWidth={"290px"}
+          minWidth={"233px"}
+        >
           {
             <>
               <Tabs
@@ -658,11 +669,13 @@ export const PopSearch = ({
   };
   return (
     <Box
-    style={{
-      direction:
-        localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-    }}
-    p={"10px"}>
+      style={{
+        direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+      }}
+      p={"10px"}
+    >
       <Divider />
       <TextField
         value={searchValue}
@@ -691,7 +704,16 @@ export const PopSearch = ({
         }}
         fullWidth
       />
-      <List style={{ padding: "5px", maxHeight: "200px", overflow: "auto" }}>
+      <List
+        style={{
+          padding: "5px",
+          maxHeight: "200px",
+          overflow: "auto",
+          direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+        }}
+      >
         {value &&
           value
             .filter((e) =>
@@ -711,6 +733,11 @@ export const PopSearch = ({
                     } else {
                       addValue(d?.value ?? d?.name ?? d, singleSelect);
                     }
+                  }}
+                  style={{
+                    direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
                   }}
                 >
                   <ListItemText
@@ -771,12 +798,17 @@ export const WhatPopover = ({
   const id = open ? "simple-popover" : undefined;
 
   return (
-    <Box display="flex" 
-    style={{
-      direction:
-        localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-    }}
-    alignItems={"center"} gap={"2px"} flexDirection={"row"}>
+    <Box
+      display="flex"
+      style={{
+        direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+      }}
+      alignItems={"center"}
+      gap={"2px"}
+      flexDirection={"row"}
+    >
       <StyledChip
         onClick={handleClick}
         label={
@@ -831,19 +863,33 @@ export const WhatPopover = ({
           style={{
             direction:
               localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+              textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
           }}
           minWidth={"233px"}
         >
           {!multiple ? (
             <>
-              <Box p={"5px 0"}>
+              <Box
+                style={{
+                  direction:
+                    localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+                }}
+                p={"5px 0"}
+              >
                 <Typography level="h2" fontSize="md">
                   {showSubtitle ? subtitle : title}
                 </Typography>
               </Box>
               <Divider />
               <List
-                style={{ padding: "5px", maxHeight: "200px", overflow: "a" }}
+                style={{ padding: "5px", maxHeight: "200px", overflow: "a" ,
+                direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+              
+              }}
               >
                 {value &&
                   value.map((d) => (
@@ -868,6 +914,10 @@ export const WhatPopover = ({
                     maxHeight: "200px",
                     overflow: "a",
                     listStyle: "disc",
+                    direction:
+                      localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
                   }}
                 >
                   {data?.value &&
