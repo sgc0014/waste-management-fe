@@ -98,10 +98,10 @@ function EditLocationModel(props) {
     setLocationType(locationDetails?.type || '');
     setDescription(locationDetails?.description);
     setAddress(locationDetails?.address);
-    setRegion(locationDetails?.region ? [locationDetails?.region] : []);
-    setCities(locationDetails?.city ? [locationDetails?.city] : []);
-    setZones(locationDetails?.zone ? [locationDetails?.zone] : []);
-    setSite(locationDetails?.site ? [locationDetails?.site] : []);
+    setRegion(locationDetails?.link_region ? [locationDetails?.link_region] : []);
+    setCities(locationDetails?.link_city ? [locationDetails?.link_city] : []);
+    setZones(locationDetails?.link_zone ? [locationDetails?.link_zone] : []);
+    setSite(locationDetails?.link_site ? [locationDetails?.link_site] : []);
     setCreatedBy(
       locationDetails?.created_by?.username +
         ' ' +
@@ -115,15 +115,8 @@ function EditLocationModel(props) {
     setLatitude(locationDetails?.latitude);
     setLongitude(locationDetails?.longitude);
     setCustomerGroups(
-      customer_ids?.map((customerId) => {
-        let result = allCustomerNamesList?.find(
-          (data) => data.id === customerId
-        );
-        return {
-          id: result?.id,
-          customer_name: result?.customer_name
-        };
-      })
+      locationDetails?.customer ?locationDetails?.customer : [] 
+      
     );
   }, [locationDetails]);
 

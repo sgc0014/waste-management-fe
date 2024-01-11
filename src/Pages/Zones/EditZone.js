@@ -84,6 +84,7 @@ export const EditZone = ({
             aria-label="Default select example"
             onChange={(e) => setEditZoneType(e.target.value)}
             disabled={!MapEditMode}
+            value={EditZoneType}
           >
             <option>{translate('Select_Zone_Type')}</option>
             {

@@ -59,7 +59,7 @@ function AddLocation(props) {
     setLocationType(regionDetails?.type?.id || '');
     setDescription(regionDetails?.description);
     setCities(regionDetails?.link_city ?[regionDetails?.link_city]:[]);
-    setZones(regionDetails?.link_zone ?? []);
+    setZones(regionDetails?.link_zone ?[regionDetails?.link_zone] : []);
     setExit_point([regionDetails?.exit_point] ?? []);
     setEntrance_point([regionDetails?.entrance_point] ?? []);
     const customerIds =
