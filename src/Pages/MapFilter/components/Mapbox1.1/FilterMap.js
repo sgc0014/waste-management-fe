@@ -283,7 +283,7 @@ const CustomMarker = (props) => {
               <table>
                 <tr>
                   <th>
-                    <StyledTypo>Truck No</StyledTypo>
+                    <StyledTypo>{translate("Truck No")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.plate_id}</Content>
@@ -291,7 +291,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Date</StyledTypo>
+                    <StyledTypo>{translate("Date")}</StyledTypo>
                   </th>
                   <td>
                     <Content>
@@ -301,7 +301,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Time</StyledTypo>
+                    <StyledTypo>{translate("Time")}</StyledTypo>
                   </th>
                   <td>
                     <Content>
@@ -311,7 +311,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Color</StyledTypo>
+                    <StyledTypo>{translate("Color")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.color}</Content>
@@ -319,7 +319,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Size</StyledTypo>
+                    <StyledTypo>{translate("Size")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.size}</Content>
@@ -327,7 +327,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Capacity</StyledTypo>
+                    <StyledTypo>{translate("Capacity")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.capcity ?? "-"}</Content>
@@ -335,7 +335,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Bin Count</StyledTypo>
+                    <StyledTypo>{translate("Bin Count")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.binCount}</Content>

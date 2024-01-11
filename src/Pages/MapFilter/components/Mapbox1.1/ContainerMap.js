@@ -284,7 +284,7 @@ const CustomMarker = (props) => {
               <table>
                 <tr>
                   <th>
-                    <StyledTypo>Truck No</StyledTypo>
+                    <StyledTypo>{translate("Truck No")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.plate_id}</Content>
@@ -292,7 +292,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Date</StyledTypo>
+                    <StyledTypo>{translate("Date")}</StyledTypo>
                   </th>
                   <td>
                     <Content>
@@ -302,7 +302,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Time</StyledTypo>
+                    <StyledTypo>{translate("Time")}</StyledTypo>
                   </th>
                   <td>
                     <Content>
@@ -312,7 +312,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Color</StyledTypo>
+                    <StyledTypo>{translate("Color")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.color}</Content>
@@ -320,7 +320,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Size</StyledTypo>
+                    <StyledTypo>{translate("Size")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.size}</Content>
@@ -328,7 +328,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Capacity</StyledTypo>
+                    <StyledTypo>{translate("Capacity")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.capcity ?? '-'}</Content>
@@ -336,7 +336,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Bin Count</StyledTypo>
+                    <StyledTypo>{translate("Bin Count")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.binCount}</Content>
@@ -607,167 +607,7 @@ const ContainerMarker = (props) => {
     </Marker>
   );
 };
-const TruckWeightMarker = (props) => {
-  const {
-    clusterer,
-    lat,
-    lng,
-    data,
-    handleClickTruckWeight,
-    selectedTruckWeight,
-    visible = true
-  } = props;
 
-  //const colors =[ '#FFC530','#41C76D','#EF0C1A']
-  // const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
-
-  console.log('data', data);
-
-  const svg = `
-  <svg width="34" height="47" viewBox="0 0 34 47" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_315_13163)">
-<path d="M16.9824 0C7.60332 0 0 7.75148 0 17.3133C0 25.2942 11.8552 41.0011 15.7568 45.9477C16.3821 46.7382 17.5826 46.7382 18.2079 45.9477C22.1096 41.0011 33.9647 25.3197 33.9647 17.3133C33.9647 7.75148 26.3614 0 16.9824 0ZM16.9824 31.2863C9.42906 31.2863 3.30143 25.0393 3.30143 17.3388C3.30143 9.63829 9.42906 3.39126 16.9824 3.39126C24.5357 3.39126 30.6633 9.63829 30.6633 17.3388C30.6633 25.0393 24.5357 31.2863 16.9824 31.2863Z" fill="#41C76D"/>
-<mask id="mask0_315_13163" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="9" y="9" width="16" height="17">
-<path d="M24.7798 9.3999H9.22046V25.2624H24.7798V9.3999Z" fill="white"/>
-</mask>
-<g mask="url(#mask0_315_13163)">
-<path d="M14.7132 16.5563C14.5397 17.8528 15.4334 19.0511 16.7055 19.2282C17.9773 19.4053 19.1538 18.4942 19.3272 17.1976C19.5007 15.9011 18.6073 14.7019 17.3352 14.5251C16.0628 14.3483 14.8869 15.2591 14.7132 16.5563Z" fill="black"/>
-<path d="M12.1909 17.0854C12.2033 18.3964 12.7144 19.6232 13.6302 20.5388C13.6995 20.6076 13.7865 20.6509 13.8821 20.6645C14.021 20.6837 14.1617 20.6344 14.2596 20.5331C14.431 20.3545 14.4283 20.0667 14.2528 19.8911C12.7094 18.3473 12.6852 15.812 14.1994 14.2382C15.0615 13.3421 16.3079 12.9088 17.5337 13.0793C18.3746 13.1962 19.1388 13.5781 19.7449 14.1843C21.288 15.7275 21.3122 18.2631 19.7986 19.8376C19.7154 19.9236 19.67 20.0382 19.6712 20.159C19.6723 20.2796 19.7198 20.3929 19.8042 20.4774C19.9723 20.6464 20.2673 20.6431 20.4327 20.4711C22.2896 18.541 22.2602 15.4301 20.3673 13.5369C19.6237 12.7933 18.6855 12.3246 17.6543 12.1812C16.1514 11.9722 14.6233 12.5044 13.565 13.604C12.6669 14.5379 12.1788 15.7744 12.1909 17.0854Z" fill="black"/>
-<path d="M21.4076 12.4468C21.2273 12.2663 20.9097 12.2702 20.7333 12.4536C20.6445 12.5463 20.5962 12.6687 20.5976 12.7988C20.5991 12.9287 20.6501 13.0496 20.7407 13.1407C22.8433 15.2431 22.8754 18.6975 20.8135 20.8414C19.6388 22.0624 17.9411 22.6524 16.2714 22.4209C15.1265 22.2621 14.0844 21.741 13.2592 20.9156C11.1566 18.8132 11.1238 15.3586 13.1861 13.2144C13.3695 13.0237 13.3671 12.7161 13.1798 12.5279C12.9985 12.3475 12.6841 12.3508 12.5074 12.5345C10.0774 15.0609 10.1154 19.1316 12.5923 21.6087C13.5647 22.5808 14.7917 23.1942 16.1414 23.3818C18.1077 23.6552 20.1083 22.9597 21.4931 21.5206C23.9228 18.9948 23.8848 14.9244 21.4076 12.4468Z" fill="black"/>
-<path d="M22.4512 11.3625C22.2589 11.171 21.9241 11.1755 21.7377 11.3695C21.5439 11.5715 21.5472 11.8972 21.7451 12.0953C24.4131 14.7627 24.4547 19.1465 21.8374 21.8656C21.7436 21.9633 21.692 22.0926 21.6934 22.2297C21.6949 22.3668 21.7486 22.4952 21.8445 22.5908C21.9223 22.669 22.0208 22.7175 22.1285 22.7325C22.2845 22.7541 22.4447 22.6994 22.5553 22.5842C25.5613 19.4601 25.5141 14.4262 22.4512 11.3625Z" fill="black"/>
-<path d="M12.2542 21.9599C9.58651 19.2928 9.54554 14.9096 12.1619 12.1896C12.256 12.0921 12.3076 11.9623 12.3062 11.8255C12.3047 11.6881 12.251 11.5599 12.1551 11.4638C11.964 11.2734 11.6314 11.2776 11.4441 11.4713C8.43887 14.5954 8.48578 19.6292 11.5485 22.6932C11.6269 22.7711 11.7254 22.8195 11.8334 22.8349C11.9906 22.8565 12.1507 22.8015 12.2622 22.6857C12.456 22.484 12.4524 22.1583 12.2542 21.9599Z" fill="black"/>
-</g>
-</g>
-<defs>
-<clipPath id="clip0_315_13163">
-<rect width="34" height="47" fill="white"/>
-</clipPath>
-</defs>
-</svg>
-
-  
-
-  `;
-
-  const handleClick = (e) => {
-    console.log(' click', e);
-
-    handleClickTruckWeight(data?.id ?? data?.SENSOR_WEIGHT_ID);
-  };
-  return (
-    <Marker
-      clusterer={clusterer}
-      position={{ lat, lng }}
-      icon={{
-        // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF'
-      }}
-      onClick={handleClick}
-      visible={visible}
-    >
-      {(data?.id
-        ? selectedTruckWeight === data?.id
-        : selectedTruckWeight === data?.SENSOR_WEIGHT_ID) && (
-        <InfoWindowF
-          visible={
-            data?.id
-              ? selectedTruckWeight === data?.id
-              : selectedTruckWeight === data?.SENSOR_WEIGHT_ID
-          }
-          onCloseClick={() => {
-            handleClickTruckWeight(null);
-          }}
-          position={{ lat, lng }}
-        >
-          {
-            <Box>
-              <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
-                <Typography fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Truck Weight')} :{' '}
-                  <Typography
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
-                    style={{ cursor: 'pointer' }}
-                    color={'purple'}
-                  >
-                    {Number(data?.SENSOR_WEIGHT_ID)}
-                  </Typography>
-                </Typography>
-              </Box>
-              <Box>
-                <Box textAlign={'left'}>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Weight Net')} :{' '}
-                    <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
-                    >
-                      {data?.WEIGHT_DATA_NET ?? '-'}
-                    </StyledTypo2>
-                  </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Weight Gross')}:{' '}
-                    <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
-                    >
-                      {data?.WEIGHT_DATA_GROSS ?? '-'}
-                    </StyledTypo2>
-                  </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Updated at:{' '}
-                    {
-                      <StyledTypo2
-                        component={'span'}
-                        fontSize={'medium'}
-                        fontWeight={'400'}
-                      >
-                        {console.log(
-                          'selectedTruckWeight',
-                          selectedTruckWeight,
-                          data
-                        )}
-
-                        {data?.TRUCK_UPDATE_TIME
-                          ? momentTz
-                              .utc(
-                                data?.TRUCK_UPDATE_TIME,
-                                'YYYY/MM/DD HH:mm:ss'
-                              )
-                              .tz('Israel')
-                              .format('YYYY/MM/DD HH:mm:ss')
-                          : data?.WEIGHT_DATA_TIME
-                          ? momentTz
-                              .utc(data?.WEIGHT_DATA_TIME, 'DD/MM/YY HH:mm')
-                              .format('YYYY/MM/DD HH:mm')
-                          : '-'}
-                      </StyledTypo2>
-                    }
-                  </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('GPS ID')}:{' '}
-                    <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
-                    >
-                      {data?.TRUCK_GPS_ID ?? '-'}
-                      {}
-                    </StyledTypo2>
-                  </StyledTypo2>
-                </Box>
-              </Box>
-            </Box>
-          }
-        </InfoWindowF>
-      )}
-    </Marker>
-  );
-};
 
 const CustomMarker1 = (props) => {
   const { lat, lng } = props;
@@ -775,67 +615,7 @@ const CustomMarker1 = (props) => {
   return <Marker position={{ lat, lng }}></Marker>;
 };
 
-const CityMarker = (props) => {
-  const { lat, lng, data, handleClick, visible = true } = props;
-  const [showInfoWindow, setShowInfoWindow] = React.useState(false);
 
-  const handleMouseOver = (e) => {
-    setShowInfoWindow(data?.PLATE_ID);
-  };
-  const handleMouseExit = (e) => {
-    setShowInfoWindow(null);
-  };
-
-  const svg = `
-  <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M25 1.19922C29.5301 1.19922 34.0601 3.25853 37.3547 6.5531C40.6492 10.2595 42.7083 14.3776 42.7083 19.3195C42.7083 24.2613 40.6492 29.6149 37.3547 32.9095L25 45.6761L12.6454 32.9095C9.3508 29.6149 7.29175 24.6731 7.29175 19.3195C7.29175 14.3776 8.93898 10.2595 12.6454 6.5531C15.9399 3.25853 20.47 1.19922 25 1.19922Z" fill="#EF5411"/>
-  <path d="M25 36.4584C33.9169 36.4584 41.1457 29.2297 41.1457 20.3127C41.1457 11.3957 33.9169 4.16699 25 4.16699C16.083 4.16699 8.85425 11.3957 8.85425 20.3127C8.85425 29.2297 16.083 36.4584 25 36.4584Z" fill="white"/>
-  <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${data?.LIFT_COUNT}</text>
-  </svg>`;
-
-  return (
-    <Marker
-      position={{ lat, lng }}
-      onMouseOver={handleMouseOver}
-      onMouseOut={handleMouseExit}
-      onClick={() => {
-        handleClick(data);
-      }}
-      icon={{
-        // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF'
-      }}
-      visible={visible}
-    >
-      {showInfoWindow === data?.PLATE_ID && (
-        <InfoWindow
-          visible={showInfoWindow === data?.PLATE_ID}
-          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
-        >
-          <table>
-            <tr>
-              <th>
-                <StyledTypo>Truck No</StyledTypo>
-              </th>
-              <td>
-                <Content>{data?.PLATE_ID}</Content>
-              </td>
-            </tr>
-            <tr>
-              <th>
-                <StyledTypo>Lift Count</StyledTypo>
-              </th>
-              <td>
-                <Content>{data?.LIFT_COUNT}</Content>
-              </td>
-            </tr>
-          </table>
-        </InfoWindow>
-      )}
-    </Marker>
-  );
-};
 
  function ContainerMap({
   center,

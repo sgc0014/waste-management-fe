@@ -1017,8 +1017,8 @@
   "Timezone": "אזור זמן",
   "Hour Format": "פורמט שעות",
   "Distance": "מרחק'",
-  "Weight": "משקל",
-  "Volume": "נפח",
+  "Weight": "משקל מעורך",
+  "Volume": "רמת מילוי",
   "Currency": "מטבע",
   "Open this select menu": "פתח תפריט לבחירה",
   "24-hour clock": "שעון 24 שעות",
@@ -1643,6 +1643,12 @@
   "Ended":"הסתיים",
   "Workplan name":"שם תוכנית העבודה",
   "Workplan Status":"סטטוס תוכניות עבודה",
-  "IN_PROGRESS":"בתהליך"
-
+  "IN_PROGRESS":"בתהליך",
+  "Something went wrong":"משהו השתבש",
+"Sensor ID":" מספר חיישן",
+"Instant":"חד פעמי",
+"Set Instant WorkPlan":" הגדר תוכנית עבודה חד פעמית",
+"Set Work Days":"הגדר ימי עבודה",
+"Set Start & End Date for the Workplan":"הגדר תאריך התחלה וסיום עבור תוכנית העבודה",
+"Containers Route":"מסלול פינויים"
 }
