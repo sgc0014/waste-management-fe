@@ -83,7 +83,7 @@ export const getSiteList =
     };
 export const getSiteLinked = (ids,cutomer_ids) => (dispatch) => {
   axios
-    .get(`/site_area/allPlacesSite/?site_id=${ids.join(',')}&customer_id=${cutomer_ids.join(',')}`)
+    .get(`/site_area/allPlacesSite/?site_id=${ids.join(',')}&customer_id=${cutomer_ids && cutomer_ids.length ? cutomer_ids.join(','):undefined}`)
     .then((response) => {
       if (response.status === 200) {
         dispatch(getSiteDetailsResponse(response.data));

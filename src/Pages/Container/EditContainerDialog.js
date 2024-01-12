@@ -461,7 +461,7 @@ export const EditContainerDialog = (props) => {
       const zoneIds = zones.map((v) => v.id);
       const customerIds = VehicleCustomer.map((customer) => customer.id);
 
-      dispatch(getCityLinked(cityIds));
+      dispatch(getCityLinked(cityIds,customerIds));
       !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
     }
   }, [cities]);
@@ -471,7 +471,7 @@ export const EditContainerDialog = (props) => {
       const cityIds = cities.map((v) => v.id);
       const zoneIds = zones.map((v) => v.id);
       const customerIds = VehicleCustomer.map((customer) => customer.id);
-
+console.log('customerIds',VehicleCustomer)
       !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
       dispatch(getLinkedZone(zoneIds, customerIds));
     }
