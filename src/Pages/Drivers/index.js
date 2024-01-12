@@ -265,13 +265,16 @@ function Drivers(props) {
     DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
     DriverData.vehicles = tempVehicle;
 
-    let tempCusomer = [];
+    let tempCusomer = null;
     if (!CheckIsItAccessible("assignCustomer", "customer")) {
-      singleDriver?.customer?.map((data) => tempCusomer.push(data.id));
+      singleDriver?.customer ? tempCusomer = singleDriver?.customer?.id :tempCusomer = null;
     } else {
       EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
     }
-    DriverData["customer"] = tempCusomer;
+    if(tempCusomer){
+
+      DriverData["customer"] = tempCusomer;
+    }
     DriverData["login_type"] = singleDriver?.login_type;
     // if (tempCusomer.length) {
     //   DriverData.customer = tempCusomer;
