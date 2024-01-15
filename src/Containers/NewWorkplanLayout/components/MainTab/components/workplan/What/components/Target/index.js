@@ -50,7 +50,7 @@ function Target({ setActiveTab }) {
 
   const taskList = [
     {
-      name: "Collected Containers (num)",
+      name: translate("Collected Containers (num)"),
       range: collectedContainerNumber,
       id: "collectedContainerNumber",
       customMinValue: 0,
