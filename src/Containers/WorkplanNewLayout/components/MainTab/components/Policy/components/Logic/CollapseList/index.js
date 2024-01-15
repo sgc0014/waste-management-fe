@@ -65,9 +65,16 @@ const CollapseList = ({
                 addRoute === "add" ? setAddRoute("list") : handleSetTab(null);
               }}
             >
-              <ArrowBackIosNewIcon
+             {
+               localStorage.getItem('language') === 'he'
+               ?
+              <ArrowForwardIos
+              sx={{ width: "10px", height: "10px", marginRight: "7px" }}
+            />
+            :
+             <ArrowBackIosNewIcon
                 sx={{ width: "10px", height: "10px", marginRight: "7px" }}
-              />
+              />}
               <Typography3
                 sx={{ fontWeight: 400, textTransform: "capitalize" }}
               >

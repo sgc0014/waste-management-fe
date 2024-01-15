@@ -175,7 +175,7 @@ const Logic = ({
             <ListItem
               handleAdd={handleAdd}
               handleRemove={handleRemove}
-              label={"Fastest Route"}
+              label={translate("Fastest Route")}
               name={"Best Route"}
               value={parentSelected.includes("Fastest")}
             />
@@ -202,7 +202,7 @@ const Logic = ({
           handleRemoveData={(data) => {}}
           enableTab={enableTab}
           handleReset={handleReset}
-          title={"Limitation"}
+          title={translate("Limitation")}
           handleSetTab={handleSetTab}
           activeTab={"Limitation"}
           handleAddParentData={() => {
@@ -421,7 +421,7 @@ export const Priority = ({
         handleRemoveData={(data) => {}}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={"Priority"}
+        title={translate("Priority")}
         handleSetTab={handleSetTab}
         activeTab={"priority"}
         handleAddParentData={() => {
@@ -653,7 +653,7 @@ export const ManagedRoute = ({
         handleRemoveData={(data) => {}}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={"Managed Route"}
+        title={translate("Managed Route")}
         handleSetTab={handleSetTab}
         activeTab={"Managed Route"}
         handleAddParentData={() => {

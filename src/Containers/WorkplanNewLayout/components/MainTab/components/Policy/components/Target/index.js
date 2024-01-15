@@ -50,7 +50,7 @@ function Target({ setActiveTab }) {
 
   const taskList = [
     {
-      name: "Collected Containers (num)",
+      name:translate("Collected Containers (num)"),
       range: collectedContainerNumber,
       id: "collectedContainerNumber",
       customMinValue: 0,
@@ -64,14 +64,14 @@ function Target({ setActiveTab }) {
     //   customMaxValue: 100,
     // },
     {
-      name: "Collected Weight(Tn)",
+      name: translate("Collected Weight(Tn)"),
       range: collectedWeight,
       id: "collectedWeight",
       customMinValue: 0,
       customMaxValue: 30,
     },
     {
-      name: "Working Hours (Hr)",
+      name: translate("Working Hours (Hr)"),
       range: workingHours,
       id: "workingHours",
       customMinValue: 0,
