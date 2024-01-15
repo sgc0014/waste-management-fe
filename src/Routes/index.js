@@ -1,104 +1,105 @@
-import { isEmpty } from 'lodash';
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { isEmpty } from "lodash";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Route, Routes, useLocation } from "react-router-dom";
 import {
   fetchDefaultData,
-  fetchFavoriteDashboard
-} from '../Redux/Action/filterAction';
-import { fetchDefaultData as fetchMapDefaultData } from '../Redux/Action/mapAction';
-import { fetchDefaultData as fetchWorkplanDefaultData } from '../Redux/Action/workplanAction';
+  fetchFavoriteDashboard,
+} from "../Redux/Action/filterAction";
+import { fetchDefaultData as fetchMapDefaultData } from "../Redux/Action/mapAction";
+import { fetchDefaultData as fetchWorkplanDefaultData } from "../Redux/Action/workplanAction";
 
-import 'react-toastify/dist/ReactToastify.css';
-import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
-import { PrivateRoute } from './PrivateRoutes';
-import { PublicRoute } from './PublicRoutes';
+import "react-toastify/dist/ReactToastify.css";
+import useSetFilterFromQuery from "../hooks/useSetFilterFromQuery";
+import { PrivateRoute } from "./PrivateRoutes";
+import { PublicRoute } from "./PublicRoutes";
 
-import '../Css/AdminDashboard.css';
-import '../Css/Bins.css';
-import '../Css/Cities.css';
-import '../Css/Contracts.css';
-import '../Css/Customers.css';
-import '../Css/Customertypes.css';
-import '../Css/Dashboard.css';
-import '../Css/Drivers.css';
-import '../Css/HomeScreen.css';
-import '../Css/LocationTable.css';
-import '../Css/LocationTypeGroup.css';
-import '../Css/LocationTypes.css';
-import '../Css/Login.css';
-import '../Css/Mapboxmap.css';
-import '../Css/Mapboxviewmap.css';
-import '../Css/Objects.css';
-import '../Css/PolygonGoogleMap.css';
-import '../Css/Roles.css';
-import '../Css/UserList.css';
-import '../Css/UserVerify.css';
-import '../Css/VehicleGroups.css';
-import '../Css/Vehicles.css';
-import '../Css/ZoneTypes.css';
-import '../Css/Zones.css';
-import '../Css/ZonesGroups.css';
-import '../Css/container.css';
-import '../Css/create.css';
-import Loader from '@/Containers/LayoutContainer/loader';
-import Alerts from '@/Pages/Alerts';
+import "../Css/AdminDashboard.css";
+import "../Css/Bins.css";
+import "../Css/Cities.css";
+import "../Css/Contracts.css";
+import "../Css/Customers.css";
+import "../Css/Customertypes.css";
+import "../Css/Dashboard.css";
+import "../Css/Drivers.css";
+import "../Css/HomeScreen.css";
+import "../Css/LocationTable.css";
+import "../Css/LocationTypeGroup.css";
+import "../Css/LocationTypes.css";
+import "../Css/Login.css";
+import "../Css/Mapboxmap.css";
+import "../Css/Mapboxviewmap.css";
+import "../Css/Objects.css";
+import "../Css/PolygonGoogleMap.css";
+import "../Css/Roles.css";
+import "../Css/UserList.css";
+import "../Css/UserVerify.css";
+import "../Css/VehicleGroups.css";
+import "../Css/Vehicles.css";
+import "../Css/ZoneTypes.css";
+import "../Css/Zones.css";
+import "../Css/ZonesGroups.css";
+import "../Css/container.css";
+import "../Css/create.css";
+import Loader from "@/Containers/LayoutContainer/loader";
+import Alerts from "@/Pages/Alerts";
+import { getProfileDetails } from "@/Redux/Action/authAction";
 
 const PreviewWorkplan = React.lazy(() =>
-  import('@/Pages/newWorkplan/components/previewWorkplan')
+  import("@/Pages/newWorkplan/components/previewWorkplan")
 );
 
-const Dashboard = React.lazy(() => import('../Pages/Dashboard1.1'));
+const Dashboard = React.lazy(() => import("../Pages/Dashboard1.1"));
 
-const Notifications = React.lazy(() => import('@/Pages/Notifications'));
-const Bins = React.lazy(() => import('../Pages/Bins'));
-const Cities = React.lazy(() => import('../Pages/Cities'));
-const Container = React.lazy(() => import('../Pages/Container'));
-const ContainerGroup = React.lazy(() => import('../Pages/ContainerGroup'));
-const ContainerType = React.lazy(() => import('../Pages/ContainerType'));
-const Contracts = React.lazy(() => import('../Pages/Contracts'));
-const Customers = React.lazy(() => import('../Pages/Customers'));
-const Customertypes = React.lazy(() => import('../Pages/Customertypes'));
-const DriverDashboard = React.lazy(() => import('../Pages/DriverDashboard'));
-const DriverLogin = React.lazy(() => import('../Pages/DriverLogin'));
-const Drivers = React.lazy(() => import('../Pages/Drivers'));
-const InteractiveMap = React.lazy(() => import('../Pages/InteractiveMap'));
-const Location = React.lazy(() => import('../Pages/Location'));
+const Notifications = React.lazy(() => import("@/Pages/Notifications"));
+const Bins = React.lazy(() => import("../Pages/Bins"));
+const Cities = React.lazy(() => import("../Pages/Cities"));
+const Container = React.lazy(() => import("../Pages/Container"));
+const ContainerGroup = React.lazy(() => import("../Pages/ContainerGroup"));
+const ContainerType = React.lazy(() => import("../Pages/ContainerType"));
+const Contracts = React.lazy(() => import("../Pages/Contracts"));
+const Customers = React.lazy(() => import("../Pages/Customers"));
+const Customertypes = React.lazy(() => import("../Pages/Customertypes"));
+const DriverDashboard = React.lazy(() => import("../Pages/DriverDashboard"));
+const DriverLogin = React.lazy(() => import("../Pages/DriverLogin"));
+const Drivers = React.lazy(() => import("../Pages/Drivers"));
+const InteractiveMap = React.lazy(() => import("../Pages/InteractiveMap"));
+const Location = React.lazy(() => import("../Pages/Location"));
 const LocationTypeGroup = React.lazy(() =>
-  import('../Pages/LocationTypeGroup')
+  import("../Pages/LocationTypeGroup")
 );
-const LocationTypes = React.lazy(() => import('../Pages/LocationTypes'));
-const Login = React.lazy(() => import('../Pages/Login'));
-const Objects = React.lazy(() => import('../Pages/Objects'));
+const LocationTypes = React.lazy(() => import("../Pages/LocationTypes"));
+const Login = React.lazy(() => import("../Pages/Login"));
+const Objects = React.lazy(() => import("../Pages/Objects"));
 const ObjectsProperties = React.lazy(() =>
-  import('../Pages/Objects/ObjectsProperties')
+  import("../Pages/Objects/ObjectsProperties")
 );
-const ObjectsTypes = React.lazy(() => import('../Pages/Objects/ObjectsTypes'));
-const Places = React.lazy(() => import('../Pages/Places'));
-const Region = React.lazy(() => import('../Pages/Region'));
-const RegionTypes = React.lazy(() => import('../Pages/RegionTypes'));
-const Register = React.lazy(() => import('../Pages/Register'));
-const Reports = React.lazy(() => import('../Pages/Reports'));
-const Roles = React.lazy(() => import('../Pages/Roles'));
-const Sites = React.lazy(() => import('../Pages/Sites'));
-const SitesTypes = React.lazy(() => import('../Pages/SitesTypes'));
-const UserVerify = React.lazy(() => import('../Pages/UserVerify'));
-const Users = React.lazy(() => import('../Pages/Users'));
+const ObjectsTypes = React.lazy(() => import("../Pages/Objects/ObjectsTypes"));
+const Places = React.lazy(() => import("../Pages/Places"));
+const Region = React.lazy(() => import("../Pages/Region"));
+const RegionTypes = React.lazy(() => import("../Pages/RegionTypes"));
+const Register = React.lazy(() => import("../Pages/Register"));
+const Reports = React.lazy(() => import("../Pages/Reports"));
+const Roles = React.lazy(() => import("../Pages/Roles"));
+const Sites = React.lazy(() => import("../Pages/Sites"));
+const SitesTypes = React.lazy(() => import("../Pages/SitesTypes"));
+const UserVerify = React.lazy(() => import("../Pages/UserVerify"));
+const Users = React.lazy(() => import("../Pages/Users"));
 const GeneralSettings = React.lazy(() =>
-  import('../Pages/Users/generalSettings')
+  import("../Pages/Users/generalSettings")
 );
-const Profile = React.lazy(() => import('../Pages/Users/profile'));
-const UserDetails = React.lazy(() => import('../Pages/Users/userdetails'));
-const VehicleGroups = React.lazy(() => import('../Pages/VehicleGroups'));
-const Vehicles = React.lazy(() => import('../Pages/Vehicles'));
-const VehiclesTypes = React.lazy(() => import('../Pages/VehicleTypes'));
-const Workplan = React.lazy(() => import('../Pages/Workplan'));
-const ZoneGroups = React.lazy(() => import('../Pages/ZoneGroups'));
-const ZoneTypes = React.lazy(() => import('../Pages/ZoneTypes'));
-const Zones = React.lazy(() => import('../Pages/Zones'));
-const NewWorkplan = React.lazy(() => import('../Pages/newWorkplan'));
+const Profile = React.lazy(() => import("../Pages/Users/profile"));
+const UserDetails = React.lazy(() => import("../Pages/Users/userdetails"));
+const VehicleGroups = React.lazy(() => import("../Pages/VehicleGroups"));
+const Vehicles = React.lazy(() => import("../Pages/Vehicles"));
+const VehiclesTypes = React.lazy(() => import("../Pages/VehicleTypes"));
+const Workplan = React.lazy(() => import("../Pages/Workplan"));
+const ZoneGroups = React.lazy(() => import("../Pages/ZoneGroups"));
+const ZoneTypes = React.lazy(() => import("../Pages/ZoneTypes"));
+const Zones = React.lazy(() => import("../Pages/Zones"));
+const NewWorkplan = React.lazy(() => import("../Pages/newWorkplan"));
 
-const SetPassword = React.lazy(() => import('../Pages/Users/SetPassword'));
+const SetPassword = React.lazy(() => import("../Pages/Users/SetPassword"));
 
 export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
@@ -109,6 +110,11 @@ export default function RoutesWrapper() {
   const { vechiles, destinations, loading } = useSelector(
     (state) => state.filterReducer
   );
+  const { AuthData, userProfile, successUpdateProfile } = useSelector(
+    (state) => state.authReducer
+  );
+
+  const { user_id, country } = AuthData || {};
 
   const {
     vechiles: mapVechiles,
@@ -117,29 +123,33 @@ export default function RoutesWrapper() {
   } = useSelector((state) => state.mapReducer);
 
   useEffect(() => {
+      dispatch(getProfileDetails(user_id));
+  }, [user_id]);
+
+  useEffect(() => {
     if (
-      router.pathname.includes('/newWorkplan') ||
-      router.pathname.includes('/previewWorkplan')
+      router.pathname.includes("/newWorkplan") ||
+      router.pathname.includes("/previewWorkplan")
     ) {
       if (isLoggedIn) {
         dispatch(fetchWorkplanDefaultData());
       }
     }
-    if (router.pathname.includes('/interactivemap')) {
+    if (router.pathname.includes("/interactivemap")) {
       if (
         isEmpty(mapDestinations) &&
         isEmpty(mapVechiles) &&
         !mapLoading &&
         isLoggedIn
       ) {
-        console.log('router.pathname', router.pathname.includes('/workplan'));
+        console.log("router.pathname", router.pathname.includes("/workplan"));
         dispatch(fetchMapDefaultData());
-        console.log('testing');
+        console.log("testing");
       }
     }
     if (
-      router.pathname.includes('/dashboard') ||
-      router.pathname.includes('/reports')
+      router.pathname.includes("/dashboard") ||
+      router.pathname.includes("/reports")
     ) {
       if (
         isEmpty(destinations) &&
@@ -147,17 +157,17 @@ export default function RoutesWrapper() {
         !loading &&
         isLoggedIn
       ) {
-        console.log('router.pathname1', router.pathname.includes('/workplan'));
+        console.log("router.pathname1", router.pathname.includes("/workplan"));
         dispatch(fetchDefaultData());
         dispatch(fetchFavoriteDashboard());
       }
     }
   }, [router.pathname]);
 
-  const language = localStorage.getItem('language') ?? 'en';
+  const language = localStorage.getItem("language") ?? "en";
 
   return (
-    <div className="App" dir={language.includes('he') ? 'rtl' : 'ltl'}>
+    <div className="App" dir={language.includes("he") ? "rtl" : "ltl"}>
       <Routes>
         <Route
           element={
