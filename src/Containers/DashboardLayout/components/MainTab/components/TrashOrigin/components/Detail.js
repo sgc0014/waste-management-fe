@@ -193,7 +193,7 @@ function Detail({
     });
 
   const newOptions1 = containerMeasureOptions?.map((el) => {
-    if (el?.name?.toLowerCase().includes("fullness")) {
+    if (el?.name?.toLowerCase().includes("fill")) {
       return {
         ...el,
         options: containerFullnessOptions,
@@ -201,7 +201,7 @@ function Detail({
       };
     }
 
-    if (el?.name?.toLowerCase().includes("type")) {
+    if (el?.name?.toLowerCase().includes("containerType")) {
       return {
         ...el,
         options: containerTypeOptions,
@@ -355,7 +355,7 @@ function Detail({
     setActiveData(opt.find((el) => el?.name === active) ?? defaultValue);
   }, [stateDashboardType, active]);
 
-  console.log("activeData", activeData, stateDashboardType);
+  console.log("activeData", activeData, stateDashboardType,newOptions1,newOptions2);
 
   return (
     <Box>
@@ -489,9 +489,9 @@ function Detail({
                         variant="body1"
                         style={{ wordBreak: "break-word" }}
                       >
-                        {item?.value
-                          ? translate(item?.value).toUpperCase()
-                          : translate(item?.name)}
+                        {item?.name
+                          ? translate(item?.name).toUpperCase()
+                          : translate(item?.value)}
                       </Typography3>
                       {selected && (
                         <CheckCircle
@@ -530,12 +530,12 @@ function Detail({
                           margin: "0 auto",
                         }}
                       >
-                        {translate(item?.value ?? item?.name).slice(0, 12)}{" "}
-                        {item?.value
-                          ? item?.value.length >= 12
+                        {translate(item?.name ?? item?.value).slice(0, 12)}{" "}
+                        {item?.name
+                          ? item?.name.length >= 12
                             ? "..."
                             : ""
-                          : item?.name.length >= 12
+                          : item?.value.length >= 12
                           ? "..."
                           : ""}
                       </Typography>

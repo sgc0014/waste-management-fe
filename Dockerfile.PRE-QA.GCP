@@ -1,0 +1,15 @@
+FROM projaixdev/fe_base_image:latest
+
+WORKDIR /app
+COPY .env.PRE-QA.GCP .env
+COPY package*.json ./   
+
+RUN npm install
+
+COPY . .
+
+RUN npm run build
+
+EXPOSE 3000
+
+CMD npm run start

@@ -113,6 +113,7 @@ export default function MapHeader() {
     liftStatusOptions,
     liftTypeOptions,
     vehicleTypeWeightOptions,
+    activeDataView,
   } = useSelector((state) => state.filterReducer);
   const filterState = useSelector((state) => state.filterReducer);
 
@@ -172,7 +173,7 @@ export default function MapHeader() {
           filterName: "selectContainerTypeOptions",
         },
         {
-          title: translate("Fullness"),
+          title: translate("Fill level"),
           selected: selectedContainerFullnessOptions,
           value: containerFullnessOptions,
           filterName: "selectedContainerFullnessOptions",
@@ -276,7 +277,11 @@ export default function MapHeader() {
       flexWrap={"wrap"}
       alignItems={"center"}
       gap={"5px"}
-      sx={{}}
+      style={{
+        direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+      }}
     >
       {/* Average */}
       {/* Total Vehicle */}
@@ -314,18 +319,19 @@ export default function MapHeader() {
       {/* Vehicle Performance */}
 
       <PopoverSearch
-        title={translate("Source")}
+        title={translate("Waste Origin")}
         subtitle={
           dashboardType === "truck"
-            ? "Residential Containers"
+            ? translate("Residential Containers")
             : dashboardType === "container"
-            ? "Smart Dumpsters"
+            ? translate("Smart Dumpsters")
             : dashboardType === "input3"
-            ? "Commercial Dumpster"
+            ? translate("Commercial Dumpster")
             : dashboardType === "weightDisposal"
-            ? "Weight-Monitor Trucks"
+            ? translate("Weight-Monitor Trucks")
             : ""
         }
+        noSearch={dashboardType === "truck" ? true : false}
         showSubtitle
         value={
           dashboardType === "container"
@@ -377,7 +383,17 @@ export default function MapHeader() {
       />
 
       <MultiTabPopover
-        title={translate("Class")}
+        title={
+          dashboardType === "truck"
+            ? translate("Residential Containers")
+            : dashboardType === "container"
+            ? translate("Smart Dumpsters")
+            : dashboardType === "input3"
+            ? translate("Commercial Dumpster")
+            : dashboardType === "weightDisposal"
+            ? translate("Weight-Monitor Trucks")
+            : ""
+        }
         subtitle={getClassBasedOnDashboardType()
           .map((el) => el?.title)
           .join(" | ")}
@@ -389,7 +405,7 @@ export default function MapHeader() {
       />
 
       <PopoverSearch
-        title={translate("Measures")}
+        title={translate(activeDataView) ?? ""}
         value={
           group_by?.name === "City"
             ? Cities.map((e) => e?.name)
@@ -411,36 +427,37 @@ export default function MapHeader() {
         subtitle={group_by?.name}
         showSubtitle
         onClick={(v) => {
-          let filterKey =  group_by?.name === "City"
-          ? 'selectedCity'
-          : group_by?.name === "Vehicle"
-          ? 'selectedVechile'
-          : group_by?.name === "Region"
-          ? 'selectedRegion'
-          : 'selectedSite'
-            if (filterState[filterKey].includes(v)) {
-              dispatch(
-                setAllFilter({
-                  [filterKey]: filterState[filterKey].filter((a) => a !== v),
-                })
-              );
-              dispatch(filterStart());
-
-              return;
-            }
+          let filterKey =
+            group_by?.name === "City"
+              ? "selectedCity"
+              : group_by?.name === "Vehicle"
+              ? "selectedVechile"
+              : group_by?.name === "Region"
+              ? "selectedRegion"
+              : "selectedSite";
+          if (filterState[filterKey].includes(v)) {
             dispatch(
               setAllFilter({
-                [filterKey]: [...filterState[filterKey], v],
+                [filterKey]: filterState[filterKey].filter((a) => a !== v),
               })
             );
             dispatch(filterStart());
+
+            return;
+          }
+          dispatch(
+            setAllFilter({
+              [filterKey]: [...filterState[filterKey], v],
+            })
+          );
+          dispatch(filterStart());
         }}
       />
 
       <WhatPopover
-        title={translate("Power Analytic")}
+        title={translate("Statistics Trend")}
         subtitle={getPerformance()
-          .map((el) => el?.title)
+          .map((el) => translate(el?.title))
           .join(" | ")}
         value={selectedVechile}
         multiple
@@ -494,7 +511,17 @@ export const MultiTabPopover = ({
   };
 
   return (
-    <Box display="flex" alignItems={"center"} gap={"2px"} flexDirection={"row"}>
+    <Box
+      display="flex"
+      style={{
+        direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+      }}
+      alignItems={"center"}
+      gap={"2px"}
+      flexDirection={"row"}
+    >
       <StyledChip
         onClick={handleClick}
         label={
@@ -544,7 +571,17 @@ export const MultiTabPopover = ({
         }}
         disableScrollLock={true}
       >
-        <Box p={"10px"} maxWidth={"290px"} minWidth={"233px"}>
+        <Box
+          style={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+              textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+          }}
+          p={"10px"}
+          maxWidth={"290px"}
+          minWidth={"233px"}
+        >
           {
             <>
               <Tabs
@@ -599,7 +636,6 @@ export const PopSearch = ({
       );
     }
     dispatch(filterStart());
-
   };
   const removeValue = (v) => {
     dispatch(
@@ -609,7 +645,6 @@ export const PopSearch = ({
       })
     );
     dispatch(filterStart());
-
   };
 
   const isSelectedAll = selected.length === value.length;
@@ -631,10 +666,16 @@ export const PopSearch = ({
       );
     }
     dispatch(filterStart());
-
   };
   return (
-    <Box p={"10px"}>
+    <Box
+      style={{
+        direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+      }}
+      p={"10px"}
+    >
       <Divider />
       <TextField
         value={searchValue}
@@ -663,7 +704,16 @@ export const PopSearch = ({
         }}
         fullWidth
       />
-      <List style={{ padding: "5px", maxHeight: "200px", overflow: "auto" }}>
+      <List
+        style={{
+          padding: "5px",
+          maxHeight: "200px",
+          overflow: "auto",
+          direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+        }}
+      >
         {value &&
           value
             .filter((e) =>
@@ -684,6 +734,11 @@ export const PopSearch = ({
                       addValue(d?.value ?? d?.name ?? d, singleSelect);
                     }
                   }}
+                  style={{
+                    direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+                  }}
                 >
                   <ListItemText
                     sx={{
@@ -695,7 +750,7 @@ export const PopSearch = ({
                           : theme.palette.text.primary,
                     }}
                   >
-                    {d?.name ?? d}
+                    {d?.name ? translate(d?.name) : translate(d)}
                   </ListItemText>
                   {isSelected && (
                     <ListItemIcon>
@@ -710,7 +765,9 @@ export const PopSearch = ({
         <Box width={"100%"} textAlign={"right"}>
           <Button onClick={handleSelectAll}>
             <Typography textTransform={"none"} color="primary">
-              {isSelectedAll ? "Deselect All" : "Select All"}
+              {isSelectedAll
+                ? translate("Deselect All")
+                : translate("Select All")}
             </Typography>
           </Button>
         </Box>
@@ -741,7 +798,17 @@ export const WhatPopover = ({
   const id = open ? "simple-popover" : undefined;
 
   return (
-    <Box display="flex" alignItems={"center"} gap={"2px"} flexDirection={"row"}>
+    <Box
+      display="flex"
+      style={{
+        direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+      }}
+      alignItems={"center"}
+      gap={"2px"}
+      flexDirection={"row"}
+    >
       <StyledChip
         onClick={handleClick}
         label={
@@ -791,17 +858,38 @@ export const WhatPopover = ({
         }}
         disableScrollLock={true}
       >
-        <Box p={"10px"} minWidth={"233px"}>
+        <Box
+          p={"10px"}
+          style={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+              textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+          }}
+          minWidth={"233px"}
+        >
           {!multiple ? (
             <>
-              <Box p={"5px 0"}>
+              <Box
+                style={{
+                  direction:
+                    localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
+                }}
+                p={"5px 0"}
+              >
                 <Typography level="h2" fontSize="md">
                   {showSubtitle ? subtitle : title}
                 </Typography>
               </Box>
               <Divider />
               <List
-                style={{ padding: "5px", maxHeight: "200px", overflow: "a" }}
+                style={{ padding: "5px", maxHeight: "200px", overflow: "a" ,
+                direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+              
+              }}
               >
                 {value &&
                   value.map((d) => (
@@ -816,7 +904,7 @@ export const WhatPopover = ({
               <>
                 <Box key={data?.value} p={"5px 0"}>
                   <Typography level="h2" fontSize="md">
-                    {data?.title}
+                    {translate(data?.title)}
                   </Typography>
                 </Box>
                 <Divider />
@@ -826,13 +914,17 @@ export const WhatPopover = ({
                     maxHeight: "200px",
                     overflow: "a",
                     listStyle: "disc",
+                    direction:
+                      localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
+
                   }}
                 >
                   {data?.value &&
                     data?.value.map((d) => (
                       <li>
                         <ListItemText style={{ padding: "2px 0" }}>
-                          {d}
+                          {translate(d)}
                         </ListItemText>
                       </li>
                     ))}

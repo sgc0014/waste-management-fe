@@ -144,7 +144,7 @@ const initialState = {
   ],
   containerMeasureOptions: [
     {
-      name: "Fullness",
+      name: "Fill level",
       value: "containerFullness",
     },
 
@@ -284,15 +284,15 @@ const initialState = {
   binColorOptions: [
     {
       value: "color_green",
-      name: "GREEN",
+      name: "Green",
     },
     {
       value: "color_blue",
-      name: "BLUE",
+      name: "Blue",
     },
     {
       value: "color_orange",
-      name: "ORANGE",
+      name: "Orange",
     },
     {
       value: "color_black",
@@ -304,7 +304,7 @@ const initialState = {
     },
     {
       value: "color_unknown",
-      name: "UNKNOWN",
+      name: "Unknown",
     },
   ],
   binSizeOptions: [
@@ -321,25 +321,25 @@ const initialState = {
   binPositionOptions: [
     {
       value: "position_open",
-      name: "OPEN",
+      name: "Open",
     },
     {
       value: "position_close",
-      name: "CLOSE",
+      name: "Close",
     },
   ],
   liftStatusOptions: [
     {
       value: "BEGIN",
-      name: "BEGIN",
+      name: "Begin",
     },
     {
       value: "MIDDLE",
-      name: "MIDDLE",
+      name: "Middle",
     },
     {
       value: "END",
-      name: "END",
+      name: "End",
     },
   ],
 
@@ -450,15 +450,15 @@ const initialState = {
   ],
   containerFullnessOptions: [
     {
-      name: "EMPTY",
+      name: "Empty",
       value: "EMPTY",
     },
     {
-      name: "PARTIAL",
+      name: "Partial",
       value: "PARTIAL",
     },
     {
-      name: "FULL",
+      name: "Full",
       value: "FULL",
     },
   ],
@@ -673,7 +673,7 @@ const initialState = {
   truckWeightEntranceMarker: [],
   truckWeightExitMarker: [],
   selectedVechileType:[],
-  
+  activeDataView:'Geographic Analysis'
 };
 
 const filterReducer = (state = initialState, action) => {

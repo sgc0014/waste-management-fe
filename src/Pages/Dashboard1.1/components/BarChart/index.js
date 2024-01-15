@@ -50,6 +50,8 @@ function getStyles(name, personName, theme) {
       personName.indexOf(name) === -1
         ? theme.typography.fontWeightRegular
         : theme.typography.fontWeightMedium,
+    direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+
   };
 }
 
@@ -124,7 +126,10 @@ export default function CardOverview({
       sx={{ position: "relative" }}
       key={data && data[0] && `${data[0].value} ${name} ${selectedSort}`}
     >
-      <CardContent>
+      <CardContent style={{
+    direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+
+      }}>
         <Box sx={{ display: "flex" }}>
           <div>
             <Typography level="h2" fontSize="md" sx={{ mt: 1, mb: 0.5 }}>

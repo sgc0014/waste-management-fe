@@ -50,6 +50,7 @@ const PopoverSearch = ({
   onClick,
   selected,
   handleSearch,
+  noSearch = false,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [searchValue, setSearchValue] = useState("");
@@ -68,13 +69,23 @@ const PopoverSearch = ({
     onClick(value);
   };
   return (
-    <Box display="flex" alignItems={"center"} gap={"2px"} flexDirection={"row"}>
+    <Box
+      display="flex"
+      alignItems={"center"}
+      gap={"2px"}
+      flexDirection={"row"}
+      style={{
+        direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        textAlign:
+          localStorage.getItem("language") === "he" ? "right" : "unset",
+      }}
+    >
       <StyledChip
         onClick={handleClick}
         label={
           <Box display={"inline-flex"} gap={"5px"} pt={"4px"}>
             <StyledTypo variant="body2" color="text.secondary">
-              {translate(`${title}`)}
+              {`${title}`}
             </StyledTypo>
             {
               <StyledTypo
@@ -118,45 +129,61 @@ const PopoverSearch = ({
         }}
         disableScrollLock={true}
       >
-        <Box p={"10px"} maxWidth={"290px"} minWidth={"233px"}>
+        <Box p={"10px"}
+         style={{
+          direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          textAlign:
+            localStorage.getItem("language") === "he" ? "right" : "unset",
+        }}
+        maxWidth={"290px"} minWidth={"233px"}>
           <Box p={"5px 0"}>
             <Typography level="h2" fontSize="md">
-              {showSubtitle ? subtitle : title}
+              {showSubtitle ? translate(subtitle) : translate(title)}
             </Typography>
           </Box>
           <Divider />
-          <TextField
-            value={searchValue}
-            autoComplete="off"
-            onChange={(e) => {
-              setSearchValue(e.target.value);
-              if (handleSearch) {
-                handleSearch(e.target.value);
-              }
-            }}
-            variant="outlined"
-            placeholder={translate("Search")}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Search />
-                </InputAdornment>
-              ),
-              style: {
-                height: "35px",
-                borderRadius: "7px",
-                marginTop: "10px",
-              },
-              autoComplete: "off",
-            }}
-            inputProps={{
-              autoComplete: "off",
-              id: "newText",
-            }}
-            fullWidth
-          />
+          {!noSearch && (
+            <TextField
+              value={searchValue}
+              autoComplete="off"
+              onChange={(e) => {
+                setSearchValue(e.target.value);
+                if (handleSearch) {
+                  handleSearch(e.target.value);
+                }
+              }}
+              variant="outlined"
+              placeholder={translate("Search")}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Search />
+                  </InputAdornment>
+                ),
+                style: {
+                  height: "35px",
+                  borderRadius: "7px",
+                  marginTop: "10px",
+                },
+                autoComplete: "off",
+              }}
+              inputProps={{
+                autoComplete: "off",
+                id: "newText",
+              }}
+              fullWidth
+            />
+          )}
           <List
-            style={{ padding: "5px", maxHeight: "200px", overflow: "auto" }}
+            style={{
+              padding: "5px",
+              maxHeight: "200px",
+              overflow: "auto",
+              direction:
+                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+              textAlign:
+                localStorage.getItem("language") === "he" ? "right" : "unset",
+            }}
           >
             {value &&
               value
@@ -172,7 +199,13 @@ const PopoverSearch = ({
                     d?.name ?? d?.value ?? d
                   );
                   return (
-                    <ListItemButton>
+                    <ListItemButton
+                    style={{
+                      direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                      textAlign:
+                        localStorage.getItem("language") === "he" ? "right" : "unset",
+                    }}
+                    >
                       <ListItemText
                         onClick={() => selectVehicle(d)}
                         sx={{

@@ -1439,5 +1439,6 @@
   "Are_you_sure_you_want_to_delete_all_selected_Site_types?":"Are you sure you want to delete all selected Site Types?",
   "Are_you_sure_you_want_to_delete_all_selected_Region?":"Are you sure you want to delete all selected Region?",
   "Delete_Site":"Delete Site",
-  "notCollected":"Not Collected"
+  "notCollected":"Not Collected",
+  "IN_PROGRESS":"IN PROGRESS"
 }
