@@ -148,10 +148,10 @@ function TrashOrigin({
               search={search}
               setSearch={setSearch}
               origin={wasteOrigin}
-              
+
             />
             <Box height={'calc(44vh - 113px)'} overflow={'auto'}>
-             
+
               <Destination
                 selectedCity={selectedCity}
                 selectedZone={selectedZone}
