@@ -109,11 +109,12 @@ function LocationTypes() {
 
   useEffect(() => {
     const selectedItem = {};
-    allLocationType?.results?.forEach((locationTypeDetails) => {
+    allVehicleType?.results?.forEach((locationTypeDetails) => {
       if (locationTypeDetails.disable_action === false) {
         selectedItem[locationTypeDetails.id] = selectAllLocationType;
       }
     });
+  
     setSelectedLocationTypeCount(0);
     setSelectedLocationTypeList(selectedItem);
   }, [selectAllLocationType]);
