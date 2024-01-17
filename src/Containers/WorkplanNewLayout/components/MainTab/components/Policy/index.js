@@ -118,11 +118,12 @@ function Policy({
   handleFilter,
   stateDashboardType,
   setStateDashboardType,
-
 }) {
   const dispatch = useDispatch();
   const { Vehicles } = useSelector((state) => state.fleetReducer);
-  const { driverList,wasteOrigin } = useSelector((state) => state.workplanReducer);
+  const { driverList, wasteOrigin } = useSelector(
+    (state) => state.workplanReducer
+  );
 
   const { thresholdTab: value, allSelectedRuleList } = useSelector(
     (state) => state.workplanReducer
@@ -160,6 +161,7 @@ function Policy({
   };
 
   const [nameMode, setNameMode] = useState("view");
+  const [policyMode, setPolicyMode] = useState("edit");
   const [enteredName, setEnteredName] = useState("");
   const [name, setName] = useState("");
   const [search, setSearch] = useState("");
@@ -262,55 +264,171 @@ function Policy({
                 </Box>
               ) : (
                 <Box padding={"21px"}>
-                  <Stack justifyContent={"center"}>
-                    <Box display={"flex"} flexDirection={"column"} gap={"17px"}>
-                      <img
-                        src={policyImg}
-                        alt="policyLogo"
-                        style={{ maxWidth: "41px" }}
-                      />
-                      <Typography style={{ fontWeight: 600 }}>
-                        Start creating <br /> a New Policy
-                      </Typography>
-                      <Typography>Policy Name</Typography>
-                    </Box>
-
-                    <Box
-                      display={"flex"}
-                      m={"5px 0"}
-                      gap={"6px"}
-                      alignItems={"center"}
-                    >
-                      <TextField
-                        InputProps={{
-                          disableUnderline: true,
-                          style: { border: "none" },
-                        }}
-                        variant="standard"
-                        style={{ background: "#f5f8fa", padding: "7px" }}
-                        placeholder="Policy 01"
-                        fullWidth
-                        value={enteredName}
-                        onChange={(e) => setEnteredName(e.target.value)}
-                      />
-                      <Button
-                        onClick={() => {
-                          setNameMode("saved");
-                          setName(enteredName);
-                        }}
-                        variant="contained"
-                        color={"success"}
+                  {policyMode === "edit" ? (
+                    <Stack justifyContent={"center"}>
+                      <Box
+                        display={"flex"}
+                        flexDirection={"column"}
+                        gap={"17px"}
                       >
-                        {name && !!name.length ? "Saved" : "Save"}
-                      </Button>
-                    </Box>
-                    <ContainedButton
-                      bgColor="#7239EA"
-                      disabled={!!name.length ? false : true}
-                    >
-                      {translate("Set Rules")}
-                    </ContainedButton>
-                  </Stack>
+                        <img
+                          src={policyImg}
+                          alt="policyLogo"
+                          style={{ maxWidth: "41px" }}
+                        />
+                        <Typography style={{ fontWeight: 600 }}>
+                          Start creating <br /> a New Policy
+                        </Typography>
+                        <Typography>Policy Name</Typography>
+                      </Box>
+
+                      <Box
+                        display={"flex"}
+                        m={"5px 0"}
+                        gap={"6px"}
+                        alignItems={"center"}
+                      >
+                        <TextField
+                          InputProps={{
+                            disableUnderline: true,
+                            style: { border: "none" },
+                          }}
+                          variant="standard"
+                          style={{ background: "#f5f8fa", padding: "7px" }}
+                          placeholder="Policy 01"
+                          fullWidth
+                          value={enteredName}
+                          onChange={(e) => setEnteredName(e.target.value)}
+                        />
+                        <Button
+                          onClick={() => {
+                            setNameMode("saved");
+                            setName(enteredName);
+                            setPolicyMode("view");
+                          }}
+                          variant="contained"
+                          color={"success"}
+                        >
+                          {name && !!name.length ? "Saved" : "Save"}
+                        </Button>
+                      </Box>
+                      <ContainedButton
+                        bgColor="#7239EA"
+                        disabled={!!name.length ? false : true}
+                      >
+                        {translate("Set Rules")}
+                      </ContainedButton>
+                    </Stack>
+                  ) : (
+                    <Stack justifyContent={"center"}>
+                      <Stack flexDirection={"row"} gap={"5px"}>
+                        <Box
+                          onClick={() => {}}
+                          display={"flex"}
+                          alignItems={"center"}
+                          justifyContent={"center"}
+                          width={"48px"}
+                          height={"48px"}
+                          sx={{
+                            background: (theme) => theme.palette.grey7.main,
+                          }}
+                          borderRadius={"7px"}
+                        >
+                          <img src={pcSuccessSvg} alt="charger" />
+                        </Box>
+                        <Stack
+                          flexDirection={"row"}
+                          justifyContent={"space-between"}
+                          width={"100%"}
+                        >
+                          <Box>
+                            <Box
+                              display={"inline-flex"}
+                              alignItems={"center"}
+                              gap={"5px"}
+                            >
+                              {nameMode === "view" ? (
+                                <Typography
+                                  sx={{
+                                    color: (theme) =>
+                                      theme.palette.success.main,
+                                      padding:0
+                                  }}
+                                  style={{ fontSize: "16px", fontWeight: 400 }}
+                                >
+                                  {name?.length > 1 ? name : `Policy 1 `}
+                                </Typography>
+                              ) : nameMode === "edit" ? (
+                                <StyledTextField
+                                  placeholder="Set Name"
+                                  value={enteredName}
+                                  onChange={(e) =>
+                                    setEnteredName(e.target.value)
+                                  }
+                                  sx={{
+                                    "& fieldset": { border: "none" },
+                                  }}
+                                  disableUnderline={false}
+                                />
+                              ) : (
+                                <Typography
+                                  padding={"0"}
+                                  borderRadius={"7px"}
+                                  sx={{
+                                    color: (theme) =>
+                                      theme.palette.success.main,
+                                  }}
+                                  style={{ fontSize: "16px", fontWeight: 400 }}
+                                >
+                                  {name ? name : "Policy 1"}
+                                </Typography>
+                              )}
+
+                              {nameMode === "view" || nameMode === "saved" ? (
+                                <>
+                                  {<Check fontSize="small" color="success" />}
+                                  <Edit
+                                    fontSize="small"
+                                    onClick={() => setPolicyMode("edit")}
+                                    style={{ cursor: "pointer" }}
+                                  />
+                                  <DeleteOutline
+                                    fontSize="small"
+                                    onClick={() => setPolicyMode("edit")}
+                                    style={{ cursor: "pointer" }}
+                                  />
+                                </>
+                              ) : (
+                                <Box>
+                                  <img
+                                    src={name ? greenSuccessSvg : successSvg}
+                                    alt="success"
+                                    style={{ cursor: "pointer" }}
+                                    onClick={() => {
+                                      setNameMode("saved");
+                                      setName(enteredName);
+                                    }}
+                                  />
+                                  <img
+                                    src={errorSvg}
+                                    alt="error"
+                                    onClick={() => setEnteredName("")}
+                                    style={{ cursor: "pointer" }}
+                                  />
+                                </Box>
+                              )}
+                            </Box>
+                            <Typography
+                              style={{ fontSize: "12px" }}
+                              color={"grey"}
+                            >
+                              Created 14/12/2023
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      </Stack>
+                    </Stack>
+                  )}
                 </Box>
               )}
             </Box>
@@ -344,185 +462,193 @@ function Policy({
                   </Button>
                 </Box>
               ) : (
-                name && (
-                  <Box>
-                    <Box padding={"0 0 0 30px"}>
-                      <Box
-                        display={"inline-flex"}
-                        alignItems={"center"}
-                        gap={"5px"}
-                      >
-                        {nameMode === "view" ? (
-                          <Typography
-                            style={{ fontSize: "16px", fontWeight: 400 }}
-                          >
-                            {enteredName?.length > 1
-                              ? enteredName
-                              : `Workplan Policy name `}
-                          </Typography>
-                        ) : nameMode === "edit" ? (
-                          <StyledTextField
-                            placeholder="Set Waste Category Here"
-                            value={enteredName}
-                            onChange={(e) => setEnteredName(e.target.value)}
-                            sx={{
-                              "& fieldset": { border: "none" },
-                            }}
-                            disableUnderline={false}
-                          />
-                        ) : (
-                          <Typography
-                            padding={"5px 10px"}
-                            borderRadius={"7px"}
-                            style={{ fontSize: "16px", fontWeight: 400 }}
-                          >
-                            {name ? name : "Workplan Policy name"}
-                          </Typography>
-                        )}
+                <Box position={"relative"}>
+                  {!name && (
+                    <Box
+                      sx={{
+                        inset: 0,
+                        background: "#fff",
+                        opacity: 0.5,
+                        zIndex: 9999,
+                      }}
+                      position={"absolute"}
+                    ></Box>
+                  )}
+                  <Box padding={"0 0 0 30px"}>
+                    <Box
+                      display={"inline-flex"}
+                      alignItems={"center"}
+                      gap={"5px"}
+                    >
+                      {nameMode === "view" ? (
+                        <Typography
+                          style={{ fontSize: "16px", fontWeight: 400 }}
+                        >
+                          {enteredName?.length > 1
+                            ? enteredName
+                            : `Workplan Policy name `}
+                        </Typography>
+                      ) : nameMode === "edit" ? (
+                        <StyledTextField
+                          placeholder="Set Waste Category Here"
+                          value={enteredName}
+                          onChange={(e) => setEnteredName(e.target.value)}
+                          sx={{
+                            "& fieldset": { border: "none" },
+                          }}
+                          disableUnderline={false}
+                        />
+                      ) : (
+                        <Typography
+                          padding={"5px 10px"}
+                          borderRadius={"7px"}
+                          style={{ fontSize: "16px", fontWeight: 400 }}
+                        >
+                          {name ? name : "Workplan Policy name"}
+                        </Typography>
+                      )}
 
-                        {nameMode === "view" || nameMode === "saved" ? (
-                          <Edit
-                            fontSize="small"
-                            onClick={() => setNameMode("edit")}
+                      {nameMode === "view" || nameMode === "saved" ? (
+                        <Edit
+                          fontSize="small"
+                          onClick={() => setNameMode("edit")}
+                          style={{ cursor: "pointer" }}
+                        />
+                      ) : (
+                        <Box>
+                          <img
+                            src={name ? greenSuccessSvg : successSvg}
+                            alt="success"
+                            style={{ cursor: "pointer" }}
+                            onClick={() => {
+                              setNameMode("saved");
+                              setName(enteredName);
+                            }}
+                          />
+                          <img
+                            src={errorSvg}
+                            alt="error"
+                            onClick={() => setEnteredName("")}
                             style={{ cursor: "pointer" }}
                           />
-                        ) : (
-                          <Box>
-                            <img
-                              src={name ? greenSuccessSvg : successSvg}
-                              alt="success"
-                              style={{ cursor: "pointer" }}
-                              onClick={() => {
-                                setNameMode("saved");
-                                setName(enteredName);
-                              }}
-                            />
-                            <img
-                              src={errorSvg}
-                              alt="error"
-                              onClick={() => setEnteredName("")}
-                              style={{ cursor: "pointer" }}
-                            />
-                          </Box>
-                        )}
-                      </Box>
-                      <Typography style={{ fontSize: "12px" }} color={"grey"}>
-                        Created 14/12/2023
-                      </Typography>
+                        </Box>
+                      )}
                     </Box>
+                    <Typography style={{ fontSize: "12px" }} color={"grey"}>
+                      Created 14/12/2023
+                    </Typography>
+                  </Box>
 
-                    <Box p={"10px"}>
-                      <StyledTabs
-                        value={value}
-                        onChange={handleChange}
-                        whatSection={true}
-                      >
-                        <StyledTab
-                          whereSection={true}
-                          label={
-                            <Typography sx={{ textAlign: "center" }}>
-                              {translate("Collection")} <br />{" "}
-                              {translate("Reason")}
-                            </Typography>
-                          }
-                        />
-                        <StyledTab
-                          whereSection={true}
-                          label={
-                            <Typography sx={{ textAlign: "center" }}>
-                              {translate("Workplan")} <br />{" "}
-                              {translate("Target")}
-                            </Typography>
-                          }
-                        />
+                  <Box p={"10px"}>
+                    <StyledTabs
+                      value={value}
+                      onChange={handleChange}
+                      whatSection={true}
+                    >
+                      <StyledTab
+                        whereSection={true}
+                        label={
+                          <Typography sx={{ textAlign: "center" }}>
+                            {translate("Collection")} <br />{" "}
+                            {translate("Reason")}
+                          </Typography>
+                        }
+                      />
+                      <StyledTab
+                        whereSection={true}
+                        label={
+                          <Typography sx={{ textAlign: "center" }}>
+                            {translate("Workplan")} <br /> {translate("Target")}
+                          </Typography>
+                        }
+                      />
 
-                        <StyledTab
-                          whereSection={true}
-                          label={
-                            <Typography sx={{ textAlign: "center" }}>
-                              {translate("Collection")} <br />{" "}
-                              {translate("Logic")}
-                            </Typography>
-                          }
-                        />
-                      </StyledTabs>
-                    </Box>
+                      <StyledTab
+                        whereSection={true}
+                        label={
+                          <Typography sx={{ textAlign: "center" }}>
+                            {translate("Collection")} <br />{" "}
+                            {translate("Logic")}
+                          </Typography>
+                        }
+                      />
+                    </StyledTabs>
+                  </Box>
 
-                    <Box height={"40vh"} paddingBottom={'45px'} overflow={"auto"}>
-                      <Box p={"0 20px"}>
-                        {value === 0 ? (
-                          <ThresholdAdd />
-                        ) : value === 1 ? (
-                          <>
-                            <Target
-                              handleReset={handleReset}
-                              stateSelectedMeasure={stateSelectedMeasure}
-                              setSelectedMeasure={setSelectedMeasure}
-                              setActiveTab={setActiveTab}
-                            />
-                          </>
-                        ) : value === 2 ? (
-                          <Logic
+                  <Box height={"40vh"} paddingBottom={"45px"} overflow={"auto"}>
+                    <Box p={"0 20px"}>
+                      {value === 0 ? (
+                        <ThresholdAdd />
+                      ) : value === 1 ? (
+                        <>
+                          <Target
                             handleReset={handleReset}
-                            stateGroupBy={stateGroupBy}
-                            setStateGroupBy={setStateGroupBy}
+                            stateSelectedMeasure={stateSelectedMeasure}
+                            setSelectedMeasure={setSelectedMeasure}
                             setActiveTab={setActiveTab}
                           />
-                        ) : (
-                          <></>
-                        )}
-                        <Box>
-                          <SelectedSource origin={wasteOrigin}
-                            stateDashboardType={stateDashboardType}
-                            setStateDashboardType={setStateDashboardType}
-                          
-                          />
-                        </Box>
-                        <Box
-                          sx={{
-                            justifySelf: "flex-end",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "right",
-                            gap: "10px",
-                            padding: "11px 0 0 0",
-                            background: "#fff",
-                          }}
-                          position={"absolute"}
-                          bottom={"1px"}
-                          width={"96%"}
-                          left={0}
-                          right={0}
-                        >
-                          {
-                            <ContainedButton
-                              bgColor={value === 2 ? "#5E5E5E" : undefined}
-                              onClick={() => {
-                                if (value !== 2) {
-                                  dispatch(
-                                    setWorkplanAllFilter({
-                                      thresholdTab: value + 1,
-                                    })
-                                  );
-                                } else {
-                                  setCreate((prev) => !prev);
-                                }
-                              }}
-                            >
-                              {value === 2
-                                ? translate("Save Policy")
-                                : value === 0
-                                ? translate("Set Target")
-                                : value === 1
-                                ? translate("Set Logic")
-                                : translate("Next Step")}
-                            </ContainedButton>
-                          }
-                        </Box>
+                        </>
+                      ) : value === 2 ? (
+                        <Logic
+                          handleReset={handleReset}
+                          stateGroupBy={stateGroupBy}
+                          setStateGroupBy={setStateGroupBy}
+                          setActiveTab={setActiveTab}
+                        />
+                      ) : (
+                        <></>
+                      )}
+                      <Box>
+                        <SelectedSource
+                          origin={wasteOrigin}
+                          stateDashboardType={stateDashboardType}
+                          setStateDashboardType={setStateDashboardType}
+                        />
+                      </Box>
+                      <Box
+                        sx={{
+                          justifySelf: "flex-end",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "right",
+                          gap: "10px",
+                          padding: "11px 0 0 0",
+                          background: "#fff",
+                        }}
+                        position={"absolute"}
+                        bottom={"1px"}
+                        width={"96%"}
+                        left={0}
+                        right={0}
+                      >
+                        {
+                          <ContainedButton
+                            bgColor={value === 2 ? "#5E5E5E" : undefined}
+                            onClick={() => {
+                              if (value !== 2) {
+                                dispatch(
+                                  setWorkplanAllFilter({
+                                    thresholdTab: value + 1,
+                                  })
+                                );
+                              } else {
+                                setCreate((prev) => !prev);
+                              }
+                            }}
+                          >
+                            {value === 2
+                              ? translate("Save Policy")
+                              : value === 0
+                              ? translate("Set Target")
+                              : value === 1
+                              ? translate("Set Logic")
+                              : translate("Next Step")}
+                          </ContainedButton>
+                        }
                       </Box>
                     </Box>
                   </Box>
-                )
+                </Box>
               )}
             </Box>
           </Box>
