@@ -6,7 +6,7 @@ import {
   Typography as MuiTypography,
   Grid,
 } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import CustomSlider from "../Threshold/CustomSlider";
 import { useSelector } from "react-redux";
 
@@ -31,6 +31,7 @@ function SliderItem({
   onValueChange,
   currentValue = null,
 }) {
+  const [activeText, setActiveText] = useState('num')
   return (
     <div>
       <Box
@@ -43,11 +44,19 @@ function SliderItem({
         key={data?.name}
       >
         <Grid container alignItems={"center"}>
-          <Grid item xs={5}>
+          <Grid item xs={12}>
+            <Box display={'flex'} alignItems={'center'} pb={'10px'}>
+
             <Typography3 active={active}>
               {data?.name}
               
             </Typography3>
+            <Box display={'flex'} marginLeft={'17px'} alignItems={'center'} gap={'7px'}>  
+              <MuiTypography onClick={()=>setActiveText('num')} style={{cursor:'pointer', opacity: activeText === 'num' ? '1' : '0.5'}} fontSize={'11px'}>Numbers</MuiTypography>
+              <MuiTypography onClick={()=>setActiveText('perc')} style={{cursor:'pointer', opacity: activeText === 'perc' ? '1' : '0.5'}}  fontSize={'11px'}>Percentage(%)</MuiTypography>
+            </Box>
+            </Box>
+
           </Grid>
           <Grid item xs={2}>
             <Box
