@@ -16,8 +16,10 @@ import Calendar from './Calendar';
 import ResetButton from './ResetButton';
 import Wrapper from './Wrapper';
 import moment from 'moment';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import charger from '@/assets/images/charger.svg';
+import { useLocation, useNavigate } from "react-router-dom";
+import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
 
 
 const Typography = styled(MuiTypography, {
@@ -59,6 +61,9 @@ function When({
   stateDashboardType,
   handleFilter,
 }) {
+  const navigate = useNavigate()
+  const dispatch = useDispatch()
+
   const anchorRef = React.useRef(null);
   const { selectedDate } = useSelector((state) => state.filterReducer);
 
@@ -70,6 +75,28 @@ function When({
       ).format('DD/MM/YY')}`;
     }
     return '';
+  };
+
+  const handleShow = () => {
+    navigate(`/previewWorkplan/new`)
+
+    dispatch(
+      setWorkplanAllFilter({
+        previewMode: true,
+      })
+    );
+    setActiveTab(null);
+    toggleExpand();
+  };
+  const handleHide = () => {
+    dispatch(
+      setWorkplanAllFilter({
+        previewMode: false,
+      })
+    );
+    handleReset();
+    // toggleExpand()
+    setActiveTab(null);
   };
 
   const Icon = (color = '#7239EA') => {
@@ -137,7 +164,7 @@ function When({
           <IconButton
             onClick={(e)=>{
               e.stopPropagation()
-              handleReset(e)} }
+              handleHide(e)} }
             sx={{
               background:
                 'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
@@ -161,7 +188,7 @@ function When({
               onClick={(e)=>{
               e.stopPropagation()
 
-                handleFilter(e)
+              handleShow(e)
               }
                 }
             >

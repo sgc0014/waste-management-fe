@@ -12,7 +12,9 @@ import {
   Select,
   TextField,
   Typography,
-  styled
+  styled,
+  FormControlLabel,
+  Collapse,
 } from "@mui/material";
 import { Box } from "@mui/system";
 import React, { useEffect, useRef, useState } from "react";
@@ -21,7 +23,7 @@ import { ContainedButton } from "@/Components/Buttons";
 import { pickUpRepeat, thresholdType } from "@/Helper";
 import {
   saveWorkplanRuleSave,
-  setWorkplanAllFilter
+  setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import errorSvg from "@/assets/images/error.svg";
 import greenSuccessSvg from "@/assets/images/greenSuccess.svg";
@@ -32,11 +34,13 @@ import {
   Done,
   Edit,
   KeyboardArrowDown,
-  Remove
+  KeyboardArrowUp,
+  Remove,
 } from "@mui/icons-material";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import CustomSlider from "./CustomSlider";
+import { StyledCheckbox } from "@/Components/StyledCheckbox";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
@@ -102,9 +106,7 @@ const CheckboxLabel = styled((props) => {
   color: "#7E8299",
   textTransform: "uppercase",
 }));
-const ThresholdAdd = ({
-
-}) => {
+const ThresholdAdd = ({}) => {
   const dispatch = useDispatch();
   const sliderRef = useRef();
 
@@ -188,9 +190,7 @@ const ThresholdAdd = ({
       toast.error("Please select atleast one waste category");
     }
 
-
     setThresholdName(null);
-
   };
 
   const handleSaveRule = () => {
@@ -291,6 +291,16 @@ const ThresholdAdd = ({
     sliderRef.current.scrollLeft += -100;
   };
 
+  const [enableOrride, setEnableOrride] = useState(false);
+
+  const finalMin = 0;
+  const finaltMax = 100;
+  const [value, setValue] = React.useState([finalMin, finaltMax]);
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
+
   return (
     <Box>
       <Box
@@ -299,10 +309,7 @@ const ThresholdAdd = ({
         justifyContent={"space-between"}
       >
         <Box display={"inline-flex"} alignItems={"center"} gap={"10px"}>
-          <Typography
-            onClick={() => {}}
-            sx={{ cursor: "pointer" }}
-          >
+          <Typography onClick={() => {}} sx={{ cursor: "pointer" }}>
             {"<"}
           </Typography>
 
@@ -378,42 +385,45 @@ const ThresholdAdd = ({
 
       <Box mt={"22px"}>
         <Box
-          height={"58px"}
-          justifyContent={"start"}
+          justifyContent={"space-between"}
           display={"flex"}
-          alignItems={"center"}
+          alignItems={"start"}
           pl={"10px"}
         >
-          {thresholdType.map((type, index) => (
-            <Box>
-              {console.log("threshold_type==>", threshold_type, type)}
+          <Box
+            justifyContent={"start"}
+            display={"flex"}
+            alignItems={"center"}
+            pl={"10px"}
+          >
+            {thresholdType.map((type, index) => (
+              <Box>
+                {console.log("threshold_type==>", threshold_type, type)}
 
-              <TypeButton
-                getColor={getColor}
-                first={
-                  localStorage.getItem("language") === "he"
-                    ? !!thresholdType.length - 1
-                    : index === 0
-                }
-                last={
-                  localStorage.getItem("language") === "he"
-                    ? index === 0
-                    : thresholdType.length === index + 1
-                }
-                onClick={(e) =>
-                  handleThresholdChange(type?.value, "threshold_type")
-                }
-                title={type?.label}
-                active={threshold_type.includes(type?.value)}
-              />
-            </Box>
-          ))}
+                <TypeButton
+                  getColor={getColor}
+                  first={
+                    localStorage.getItem("language") === "he"
+                      ? !!thresholdType.length - 1
+                      : index === 0
+                  }
+                  last={
+                    localStorage.getItem("language") === "he"
+                      ? index === 0
+                      : thresholdType.length === index + 1
+                  }
+                  onClick={(e) =>
+                    handleThresholdChange(type?.value, "threshold_type")
+                  }
+                  title={type?.label}
+                  active={threshold_type.includes(type?.value)}
+                />
+              </Box>
+            ))}
 
-          {
             <Box
-            
-            mr={localStorage.getItem('language') === 'he' ?'25px' :"0"}
-            ml={localStorage.getItem('language') === 'he' ?'0' :"25px"}
+              mr={localStorage.getItem("language") === "he" ? "25px" : "0"}
+              ml={localStorage.getItem("language") === "he" ? "0" : "25px"}
             >
               <Box
                 display={"flex"}
@@ -437,7 +447,89 @@ const ThresholdAdd = ({
                 />
               </Box>
             </Box>
-          }
+          </Box>
+
+          <Box>
+            <FormControlLabel
+              sx={{}}
+              control={
+                <input
+                  aria-label="option 1"
+                  type="checkbox"
+                  className="form-check-input"
+                  onChange={(e) => {
+                    setEnableOrride((prev) => !prev);
+                  }}
+                  style={{
+                    margin: "-8px 9px 9px 9px",
+                    padding: 0,
+                  }}
+                />
+              }
+              label={
+                <Typography>
+                  Overwrite Container <br /> Setting Full Alarm
+                </Typography>
+              }
+            />
+            <Box>
+              <Collapse in={enableOrride}>
+                <Box
+                  display={"flex"}
+                  alignItems={"center"}
+                  maxWidth={"80%"}
+                  margin={"9px auto"}
+                  justifyContent={"center"}
+                  gap={"17px"}
+                >
+                  <Box
+                    width={"55px"}
+                    padding={"5px"}
+                    display={"inline-flex"}
+                    alignItems={"center"}
+                    border={"1px solid #E1E3EA"}
+                    borderRadius={"10px"}
+                  >
+                    <Box
+                      width={"100%"}
+                      textAlign={"center"}
+                      display={"flex"}
+                      flexDirection={"column"}
+                    >
+                      <Typography fontSize={"10px"} sx={{ color: "#222222" }}>
+                        Min
+                      </Typography>
+                      <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
+                        {finaltMax}
+                      </Typography>
+                    </Box>
+                  </Box>
+                  <Box
+                    width={"55px"}
+                    padding={"5px"}
+                    display={"inline-flex"}
+                    alignItems={"center"}
+                    border={"1px solid #E1E3EA"}
+                    borderRadius={"10px"}
+                  >
+                    <Box
+                      width={"100%"}
+                      textAlign={"center"}
+                      display={"flex"}
+                      flexDirection={"column"}
+                    >
+                      <Typography fontSize={"10px"} sx={{ color: "#222222" }}>
+                        Max
+                      </Typography>
+                      <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
+                        {finaltMax}
+                      </Typography>
+                    </Box>
+                  </Box>
+                </Box>
+              </Collapse>
+            </Box>
+          </Box>
         </Box>
       </Box>
       <Box p={"20px 0 20px 15px"} sx={{ height: "290px" }}>
@@ -614,8 +706,6 @@ const ThresholdAdd = ({
         <Box mt={"10px"}>
           <Divider />
         </Box>
-      
-      
       </Box>
 
       {/* <Box
@@ -681,17 +771,16 @@ export const TypeButton = ({
       sx={{
         borderRadius:
           localStorage.getItem("language") === "he"
-            ? (first
+            ? first
               ? "12px 0 0 12px"
               : last
               ? "0 12px 12px 0"
-              : "12px 0 0 12px")
-            :
-           (  first
+              : "12px 0 0 12px"
+            : first
             ? "12px 0px 0px 12px"
             : last
             ? "0px 12px 12px 0px"
-            : undefined),
+            : undefined,
         cursor: "pointer",
       }}
       bgcolor={active ? getColor : undefined}

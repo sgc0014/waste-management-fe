@@ -54,100 +54,10 @@ function Filter({
   setSelectedRegion
 }) {
   const dispatch = useDispatch();
-  const {
-    selectedCity,
-    selectedZone,
-    selectedVechile,
-    selectedRange,
-    selectedDate,
-    selectedMeasures,
-    isFlexible,
-    isDynamicDate,
-    dashboardType,
-    selectedContainerMeasures,
-    selectPickup,
-    selectedContainerGroup,
-    selectedSite,
-    selectedRegion,
-    selectedContainers,
-    group_by
-  } = useSelector((state) => state.filterReducer);
+
 
   const router = useLocation();
 
-  useEffect(() => {
-    setSelectedCity(selectedCity);
-  }, [selectedCity]);
-
-  useEffect(() => {
-    setSelectedZone(selectedZone);
-  }, [selectedZone]);
-
-  useEffect(() => {
-    setSelectedVechile(selectedVechile);
-  }, [selectedVechile]);
-
-  useEffect(() => {
-    setStateSelectedRange(selectedRange);
-  }, [selectedRange]);
-
-  useEffect(() => {
-    setStateSelectedDate(selectedDate);
-  }, [selectedDate]);
-
-  useEffect(() => {
-    setSelectedMeasure(selectedMeasures);
-  }, [selectedMeasures]);
-
-  useEffect(() => {
-    setStateIsFlexible(isFlexible);
-  }, [isFlexible]);
-
-  useEffect(() => {
-    setStateIsDynamicDate(isDynamicDate);
-  }, [isDynamicDate]);
-
-  useEffect(() => {
-    setStateDashboardType(dashboardType);
-  }, [dashboardType]);
-
-  useEffect(() => {
-    setStateSelectedContainerMeasures(selectedContainerMeasures ?? []);
-  }, [selectedContainerMeasures]);
-
-  useEffect(() => {
-    setSelectedPickup(selectPickup);
-  }, [selectPickup]);
-
-  useEffect(() => {
-    setSelectedPickup(selectPickup);
-  }, [selectPickup]);
-
-  useEffect(() => {
-    setStateContainerGroup(selectedContainerGroup);
-  }, [selectedContainerGroup]);
-
-  useEffect(() => {
-    setSelectedSite(selectedSite);
-  }, [selectedSite]);
-
-  useEffect(() => {
-    setSelectedRegion(selectedRegion);
-  }, [selectedRegion]);
-
-  useEffect(() => {
-    setSelectedContainer(selectedContainers);
-  }, [selectedContainers]);
-
-  useEffect(() => {
-    setStateGroupBy(group_by);
-  }, [group_by]);
-
-  console.log(
-    'stateSelectedContainer',
-    stateSelectedContainer,
-    selectedContainers
-  );
 
   const handleReset = () => {
     setSelectedCity([]);
