@@ -549,7 +549,6 @@ function Policy({
                         whereSection={true}
                         label={
                           <Typography sx={{ textAlign: "center" }}>
-                            {translate("Collection")} <br />{" "}
                             {translate("Reason")}
                           </Typography>
                         }
@@ -558,7 +557,7 @@ function Policy({
                         whereSection={true}
                         label={
                           <Typography sx={{ textAlign: "center" }}>
-                            {translate("Workplan")} <br /> {translate("Target")}
+                            {translate("Target")}
                           </Typography>
                         }
                       />
@@ -567,7 +566,6 @@ function Policy({
                         whereSection={true}
                         label={
                           <Typography sx={{ textAlign: "center" }}>
-                            {translate("Collection")} <br />{" "}
                             {translate("Logic")}
                           </Typography>
                         }

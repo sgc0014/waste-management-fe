@@ -49,7 +49,7 @@ import { getAllCitiesWithLimitedData } from '@/Redux/Action/cityAction';
 import { getAllZonesWithLimitedData } from '@/Redux/Action/zoneAction';
 import { getAllVehicleLimited } from '@/Redux/Action/fleetAction';
 import { getAllCustomers } from '@/Redux/Action/userAction';
-import { fetchDriverList, fetchGroupData, fetchWorkplan } from '@/Redux/Action/workplanAction';
+import { fetchDriverList, fetchGroupData, fetchWorkplan, setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
 import { fetchDefaultData } from '@/Redux/Action/mapAction';
 
 const drawerWidth = 100;
@@ -188,7 +188,7 @@ const LayoutContainer = ({ children }) => {
 
   const handleFilter = (loading=true) => {
     dispatch(
-      setAllFilter({
+      setWorkplanAllFilter({
         selectedDate: stateSelectedDate,
         selectedRange: stateSelectedRange,
         selectedRegion: stateSelectedRegion,
@@ -270,7 +270,9 @@ const LayoutContainer = ({ children }) => {
 
   return (
     <Box>
-      {(mapLoading || loading || defaultLoading ) &&  !router.pathname.includes("notifications")&&  !router.pathname.includes("newWorkplan")  && <Loader />}
+      {(mapLoading || loading || defaultLoading ) &&  !router.pathname.includes("notifications")&&  !router.pathname.includes("newWorkplan")  &&
+      !router.pathname.includes("previewWorkplan")  &&
+      <Loader />}
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
