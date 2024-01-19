@@ -351,6 +351,7 @@ const initialState = {
   editWorkplanPressed: true,
   completedDetails: null,
   activeWorkplanResult: null,
+  activeTab: null,
   wasteOrigin : [
     {
       title: ('Residential Containers'),
