@@ -1,9 +1,4 @@
-import {
-  Box,
-  Grid,
-  IconButton,
-  TextField
-} from "@mui/material";
+import { Box, Grid, IconButton, TextField, List } from "@mui/material";
 import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -35,13 +30,13 @@ import arrowBigSvg from "@/assets/images/arrowBig.svg";
 import calSvg from "@/assets/images/cal.svg";
 import chargerSvg from "@/assets/images/charger.svg";
 import clockSvg from "@/assets/images/clock.svg";
+import listIcon from "@/assets/images/listIcon.svg";
 import heartSvg from "@/assets/images/heart.svg";
 import logicSvg from "@/assets/images/logic.svg";
 import thresholdSvg from "@/assets/images/threshold.svg";
 import { ArrowBackIosNew, Close } from "@mui/icons-material";
 import LayoutContainer from "@/Containers/WorkplanNewLayout";
 import CustomDialog from "@/Components/CustomDialog";
-
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -155,7 +150,6 @@ const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
   padding: theme.spacing(2),
 }));
 
-
 function PreviewWorkplan() {
   const [open, setOpen] = React.useState(false);
   const [enable, setEnable] = React.useState(false);
@@ -165,7 +159,7 @@ function PreviewWorkplan() {
   const [openWarning, setOpenWarning] = useState(false);
 
   const dispatch = useDispatch();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   let { id } = useParams();
 
   const handleClickOpen = () => {
@@ -175,9 +169,14 @@ function PreviewWorkplan() {
     setOpen(false);
   };
 
-  const { editWorkplan, previewMode, workplanName, FromInteractivePage } = useSelector(
-    (state) => state.workplanReducer
-  );
+  const {
+    editWorkplan,
+    previewMode,
+    workplanName,
+    FromInteractivePage,
+    wasteOrigin,
+    dashboardType,
+  } = useSelector((state) => state.workplanReducer);
 
   const { expandStatus } = useSelector((state) => state.newWorkplanReducer);
   console.log("editWorkplan", editWorkplan);
@@ -207,8 +206,9 @@ function PreviewWorkplan() {
   };
 
   const handleEdit = (value) => {
-    setEnable((prev) => !prev);
-    setExpand(value);
+   
+    dispatch(setWorkplanAllFilter({ activeTab: value }));
+
   };
   // const handleClickAway = (event) => {
   //   console.log("eee", event.target);
@@ -238,26 +238,20 @@ function PreviewWorkplan() {
     }
   }, [expandStatus]);
 
-
-
-
   const { selectedZone, selectedCity } = useSelector(
     (state) => state.workplanReducer
   );
 
   React.useEffect(() => {
-    if (id && id !== 'new') {
+    if (id && id !== "new") {
       dispatch(onSelectCurrentWorkplan({ id: id }, true));
-
     }
     dispatch(
       setWorkplanAllFilter({
         previewMode: true,
-        editWorkplanPressed: false
+        editWorkplanPressed: false,
       })
     );
-
-
   }, [id]);
 
   const {
@@ -276,7 +270,7 @@ function PreviewWorkplan() {
     selectedSite,
     end_date,
     selectWorkplanForEditLoading,
-    editWorkplanPressed
+    editWorkplanPressed,
   } = useSelector((state) => state.workplanReducer);
 
   const saveWorkplanStart = () => {
@@ -288,15 +282,12 @@ function PreviewWorkplan() {
     dispatch(
       saveWorkplanSave(() => {
         if (!editWorkplan) {
-          navigate(
-            '/newWorkplan'
-          )
+          navigate("/newWorkplan");
           dispatch(
             setWorkplanAllFilter({
               previewMode: false,
             })
           );
-
         }
 
         handleClose();
@@ -321,16 +312,15 @@ function PreviewWorkplan() {
         })
       );
 
-      navigate('/interactivemap')
+      navigate("/interactivemap");
     } else {
       dispatch(
         setWorkplanAllFilter({
-          selectWorkplanLoading: true
+          selectWorkplanLoading: true,
         })
       );
       dispatch(onSelectCurrentWorkplan({ id: id }, false));
       dispatch(fetchWorkplanPerformance());
-
 
       dispatch(
         setWorkplanAllFilter({
@@ -340,33 +330,26 @@ function PreviewWorkplan() {
       );
       dispatch(resetWorkplan());
 
-      navigate('/newWorkplan')
-
+      navigate("/newWorkplan");
     }
     setOpenWarning(false);
-
-  }
-
+  };
 
   const handleCloseExecuteModal = (e) => {
-    e?.stopPropagation()
+    e?.stopPropagation();
 
     setOpenExecute(false);
   };
-
 
   const handleConfirmExecute = () => {
     dispatch(executeWorkplanSave(editWorkplan));
     setOpenExecute(false);
-
   };
   const handleCloseWarningModal = (e) => {
-    e?.stopPropagation()
+    e?.stopPropagation();
 
     setOpenWarning(false);
   };
-
-
 
   return (
     <div>
@@ -376,12 +359,16 @@ function PreviewWorkplan() {
             onClose={handleCloseExecuteModal}
             open={openExecute}
             onConfirm={handleConfirmExecute}
-            title={"Are you sure you want to execute the workplan?"} />
+            title={"Are you sure you want to execute the workplan?"}
+          />
           <CustomDialog
             onClose={handleCloseWarningModal}
             open={openWarning}
             onConfirm={handleClosePreview}
-            title={"Are you sure you want to go back? Any changes made will be discarded."} />
+            title={
+              "Are you sure you want to go back? Any changes made will be discarded."
+            }
+          />
           <Box
             sx={{
               backgroundColor: "#ffffff",
@@ -409,13 +396,10 @@ function PreviewWorkplan() {
                 <IconButton
                   disableRipple
                   onClick={() => {
-                    setOpenWarning(true)
+                    setOpenWarning(true);
                   }}
                 >
-                  <ArrowBackIosNew
-                    sx={{ width: "16px" }}
-                    fontSize="small"
-                  />
+                  <ArrowBackIosNew sx={{ width: "16px" }} fontSize="small" />
                 </IconButton>
                 <>
                   <Typography sx={{ fontSize: "24px" }}>
@@ -445,35 +429,33 @@ function PreviewWorkplan() {
               <Box sx={{ display: "flex" }}>
                 <StyledTypo
                   sx={
-                    localStorage.getItem('language') === 'he' ?
-                      {
-                        borderTopRightRadius: "30px 30px",
-                        borderBottomRightRadius: "30px 30px",
-                      }
-                      :
-                      {
-                        borderTopLeftRadius: "30px 30px",
-                        borderBottomLeftRadius: "30px 30px",
-                      }}
-                  onClick={() => setPanel("panel1")}
+                    localStorage.getItem("language") === "he"
+                      ? {
+                          borderTopRightRadius: "30px 30px",
+                          borderBottomRightRadius: "30px 30px",
+                        }
+                      : {
+                          borderTopLeftRadius: "30px 30px",
+                          borderBottomLeftRadius: "30px 30px",
+                        }
+                  }
+                  onClick={() => {
+                    setPanel("panel1");
+                  }}
                   selected={expanded.includes("panel1") ? true : false}
                 >
-                  {translate("Where")}
+                  {translate("Trash Origin")}
                 </StyledTypo>
                 <StyledTypo
                   sx={{}}
-                  onClick={() => setPanel("panel2")}
+                  onClick={() => {
+                    setPanel("panel2");
+                  }}
                   selected={expanded.includes("panel2") ? true : false}
                 >
-                  {translate("When")}
+                  {translate("Workplan Policy")}
                 </StyledTypo>
-                <StyledTypo
-                  sx={{}}
-                  onClick={() => setPanel("panel3")}
-                  selected={expanded.includes("panel3") ? true : false}
-                >
-                  {translate("What")}
-                </StyledTypo>
+               
                 <StyledTypo
                   sx={
                     localStorage.getItem('language') === 'he' ?
@@ -487,11 +469,12 @@ function PreviewWorkplan() {
                         borderTopRightRadius: "30px 30px",
                         borderBottomRightRadius: "30px 30px",
                       }}
-                  onClick={() => setPanel("panel4")}
-                  selected={expanded.includes("panel4") ? true : false}
+                  onClick={() => setPanel("panel3")}
+                  selected={expanded.includes("panel3") ? true : false}
                 >
-                  {translate("Whom")}
+                  {translate("Scheduler")}
                 </StyledTypo>
+             
               </Box>
             </Box>
 
@@ -513,13 +496,10 @@ function PreviewWorkplan() {
                     }}
                   >
                     <img src={calSvg} alt="calendar" />
-                    {translate("Last Execution")} :{
-                      editWorkplan?.last_executed ?
-                        moment(editWorkplan?.last_executed).format(
-                          "LLLL"
-                        )
-                        : "-"
-                    }
+                    {translate("Last Execution")} :
+                    {editWorkplan?.last_executed
+                      ? moment(editWorkplan?.last_executed).format("LLLL")
+                      : "-"}
                   </Typography>
                 </AccordionSummary>
                 <AccordionDetails>
@@ -535,110 +515,56 @@ function PreviewWorkplan() {
                       xs={5}
                     >
                       <Box>
-                        <Typography
-                          sx={{ fontSize: "15px", marginBottom: "7px" }}
-                        >
-                          {translate("Cities")}{" "}
-                          <span style={{ fontSize: "11px" }}>
-                            {selectedCity &&
-                              selectedCity?.length + "  selected"}
-                          </span>
-                        </Typography>
-                        <Typography
-                          sx={{
-                            fontSize: "14px",
-                            color: "lightgray",
-                            marignLeft: "7px",
-                          }}
-                        >
-                          {selectedCity &&
-                            selectedCity.length &&
-                            selectedCity.join(", ")}
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <Typography
-                          sx={{ fontSize: "15px", marginBottom: "7px" }}
-                        >
-                          {translate("Zones")}{" "}
-                          <span style={{ fontSize: "11px" }}>
-                            (
-                            {selectedZone &&
-                              selectedZone?.length + "  selected"}
-                            )
-                          </span>
-                        </Typography>
-                        <Typography
-                          sx={{
-                            fontSize: "14px",
-                            color: "lightgray",
-                            marignLeft: "7px",
-                          }}
-                        >
-                          {selectedZone &&
-                            selectedZone.length &&
-                            selectedZone
-                              ?.map((el) =>
-                                typeof el === "object" ? el?.name : el
-                              )
-                              .join(", ")}
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <Typography
-                          sx={{ fontSize: "15px", marginBottom: "7px" }}
-                        >
-                          {translate("Sites")}{" "}
-                          <span style={{ fontSize: "11px" }}>
-                            (
-                            {selectedSite &&
-                              selectedSite?.length + "  selected"}
-                            )
-                          </span>
-                        </Typography>
-                        <Typography
-                          sx={{
-                            fontSize: "14px",
-                            color: "lightgray",
-                            marignLeft: "7px",
-                          }}
-                        >
-                          {selectedSite &&
-                            selectedSite.length &&
-                            selectedSite
-                              ?.map((el) =>
-                                typeof el === "object" ? el?.name : el
-                              )
-                              .join(", ")}
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <Typography
-                          sx={{ fontSize: "15px", marginBottom: "7px" }}
-                        >
-                          {translate("Region")}{" "}
-                          <span style={{ fontSize: "11px" }}>
-                            (
-                            {selectedRegion &&
-                              selectedRegion?.length + "  selected"}
-                            )
-                          </span>
-                        </Typography>
-                        <Typography
-                          sx={{
-                            fontSize: "14px",
-                            color: "lightgray",
-                            marignLeft: "7px",
-                          }}
-                        >
-                          {selectedRegion &&
-                            selectedRegion.length &&
-                            selectedRegion
-                              ?.map((el) =>
-                                typeof el === "object" ? el?.name : el
-                              )
-                              .join(", ")}
-                        </Typography>
+                        <Box>
+                          <Typography
+                            sx={{ fontSize: "15px", marginBottom: "7px" }}
+                          >
+                            {translate("Select Waste Category")}{" "}
+                          </Typography>
+                        </Box>
+                        <Box display={"flex"} gap={"8px"}>
+                          <Box
+                            display={"flex"}
+                            alignItems={"end"}
+                            justifyContent={"center"}
+                            width={"56px"}
+                            height={"56px"}
+                            bgcolor={"#EEEEEE"}
+                            position={"relative"}
+                            borderRadius={"8px"}
+                            sx={{
+                              cursor: "pointer",
+                              border: "1px solid #DDDDDD",
+                            }}
+                          >
+                            <img
+                              style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "cover",
+                              }}
+                              src={
+                                wasteOrigin.find(
+                                  (d) => d?.type === dashboardType
+                                )?.img
+                              }
+                              alt={"source"}
+                            />
+                          </Box>
+                          <Typography
+                            style={{
+                              fontSize: "14px",
+                              marginBottom: "7px",
+                              color: "#7E8299",
+                              paddingTop: "10px",
+                            }}
+                          >
+                            {
+                              wasteOrigin.find((d) => d?.type === dashboardType)
+                                ?.title
+                            }
+                          </Typography>
+                        </Box>
                       </Box>
                     </Grid>
                     <Grid item margin={"1rem"} xs={5}>
@@ -647,6 +573,175 @@ function PreviewWorkplan() {
                           textDecoration: "underline",
                           cursor: "pointer",
                         }}
+                        id="edit"
+
+                        onClick={() => handleEdit("where")}
+                      >
+                        {translate("Edit")}
+                      </Typography>
+                    </Grid>
+                  </Grid>
+                  <Grid container sx={{ textAlign: "left" }}>
+                    <Grid
+                      item
+                      sx={{
+                        margin: "1rem ",
+                        gap: "1.3rem",
+                        display: "flex",
+                        flexDirection: "column",
+                      }}
+                      xs={5}
+                    >
+                      <Box>
+                        <Typography
+                          sx={{ fontSize: "15px", marginBottom: "16px" }}
+                        >
+                          {translate("Working Area")}{" "}
+                        </Typography>
+                        <Grid container>
+                          <Grid item xs={6}>
+                            <Box
+                              display={"flex"}
+                              gap={"5px"}
+                              alignItems={"center"}
+                              mb={"10px"}
+                            >
+                              <img src={listIcon} alt="list" />
+                              <Typography sx={{ fontSize: "15px" }}>
+                                {translate("Cities")}{" "}
+                                {/* <span style={{ fontSize: "11px" }}>
+                              {selectedCity &&
+                                selectedCity?.length + "  selected"}
+                            </span> */}
+                              </Typography>
+                            </Box>
+                            <ul style={{ color: "#7E8299" }}>
+                              {!!selectedCity.length &&
+                                selectedCity.map((d) => (
+                                  <li>
+                                    <Typography
+                                      sx={{
+                                        fontSize: "15px",
+                                        color: "#7E8299",
+                                        paddingBottom: "5px",
+                                      }}
+                                    >
+                                      {d}
+                                    </Typography>
+                                  </li>
+                                ))}
+                            </ul>
+                          </Grid>
+                          <Grid item xs={6}>
+                            <Box
+                              display={"flex"}
+                              gap={"5px"}
+                              alignItems={"center"}
+                              mb={"10px"}
+                            >
+                              <img src={listIcon} alt="list" />
+                              <Typography sx={{ fontSize: "15px" }}>
+                                {translate("Region")}{" "}
+                                {/* <span style={{ fontSize: "11px" }}>
+                              {selectedCity &&
+                                selectedCity?.length + "  selected"}
+                            </span> */}
+                              </Typography>
+                            </Box>
+                            <ul style={{ color: "#7E8299" }}>
+                              {!!selectedRegion.length &&
+                                selectedRegion.map((d) => (
+                                  <li>
+                                    <Typography
+                                      sx={{
+                                        fontSize: "15px",
+                                        color: "#7E8299",
+                                        paddingBottom: "5px",
+                                      }}
+                                    >
+                                      {d}
+                                    </Typography>
+                                  </li>
+                                ))}
+                            </ul>
+                          </Grid>
+                          <Grid item xs={6}>
+                            <Box
+                              display={"flex"}
+                              gap={"5px"}
+                              alignItems={"center"}
+                              mb={"10px"}
+                            >
+                              <img src={listIcon} alt="list" />
+                              <Typography sx={{ fontSize: "15px" }}>
+                                {translate("Zone")}{" "}
+                                {/* <span style={{ fontSize: "11px" }}>
+                              {selectedCity &&
+                                selectedCity?.length + "  selected"}
+                            </span> */}
+                              </Typography>
+                            </Box>
+                            <ul style={{ color: "#7E8299" }}>
+                              {!!selectedZone.length &&
+                                selectedZone.map((d) => (
+                                  <li>
+                                    <Typography
+                                      sx={{
+                                        fontSize: "15px",
+                                        color: "#7E8299",
+                                        paddingBottom: "5px",
+                                      }}
+                                    >
+                                      {d}
+                                    </Typography>
+                                  </li>
+                                ))}
+                            </ul>
+                          </Grid>
+                          <Grid item xs={6}>
+                            <Box
+                              display={"flex"}
+                              gap={"5px"}
+                              alignItems={"center"}
+                              mb={"10px"}
+                            >
+                              <img src={listIcon} alt="list" />
+                              <Typography sx={{ fontSize: "15px" }}>
+                                {translate("Site")}{" "}
+                                {/* <span style={{ fontSize: "11px" }}>
+                              {selectedCity &&
+                                selectedCity?.length + "  selected"}
+                            </span> */}
+                              </Typography>
+                            </Box>
+                            <ul style={{ color: "#7E8299" }}>
+                              {!!selectedSite.length &&
+                                selectedSite.map((d) => (
+                                  <li>
+                                    <Typography
+                                      sx={{
+                                        fontSize: "15px",
+                                        color: "#7E8299",
+                                        paddingBottom: "5px",
+                                      }}
+                                    >
+                                      {d}
+                                    </Typography>
+                                  </li>
+                                ))}
+                            </ul>
+                          </Grid>
+                        </Grid>
+                      </Box>
+                    </Grid>
+                    <Grid item margin={"1rem"} xs={5}>
+                      <Typography
+                        sx={{
+                          textDecoration: "underline",
+                          cursor: "pointer",
+                        }}
+                        id="edit"
+
                         onClick={() => handleEdit("where")}
                       >
                         {translate("Edit")}
@@ -663,7 +758,7 @@ function PreviewWorkplan() {
                   aria-controls="panel2d-content"
                   id="panel2d-header"
                 >
-                  <Typography>{translate("When")}</Typography>
+                  <Typography>{translate("Scheduler")}</Typography>
                 </AccordionSummary>
                 <AccordionDetails>
                   <Grid container sx={{ textAlign: "left" }}>
@@ -677,7 +772,7 @@ function PreviewWorkplan() {
                       }}
                       xs={5}
                     >
-                      {repeat !== 'INSTANT' ?
+                      {repeat !== "INSTANT" ? (
                         <>
                           <Box>
                             <Typography
@@ -697,23 +792,21 @@ function PreviewWorkplan() {
                                 marignLeft: "7px",
                               }}
                             >
-
-                              {
-                                repeat === 'DAY'
-                                  ?
-
-                                  ('Daily' + " " +
-                                    `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`)
-                                  :
-                                  repeat === 'WEEK' ?
-                                    ('Weekly' + " " + ((day_week_month && !!day_week_month.length) ?
-                                      day_week_month.join(', ') : '') + " " + `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`)
-                                    :
-                                    repeat === 'INSTANT' ?
-                                      'Instant'
-                                      : '-'
-
-                              }
+                              {repeat === "DAY"
+                                ? "Daily" +
+                                  " " +
+                                  `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`
+                                : repeat === "WEEK"
+                                ? "Weekly" +
+                                  " " +
+                                  (day_week_month && !!day_week_month.length
+                                    ? day_week_month.join(", ")
+                                    : "") +
+                                  " " +
+                                  `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`
+                                : repeat === "INSTANT"
+                                ? "Instant"
+                                : "-"}
                             </Typography>
                           </Box>
                           <Box>
@@ -738,7 +831,6 @@ function PreviewWorkplan() {
                                 moment(start_date).format(
                                   "dddd, DD MMM YYYY"
                                 )}{" "}
-
                             </Typography>
                           </Box>
                           <Box>
@@ -763,13 +855,10 @@ function PreviewWorkplan() {
                                 moment(end_date).format(
                                   "dddd, DD MMM YYYY"
                                 )}{" "}
-
                             </Typography>
                           </Box>
-
                         </>
-
-                        :
+                      ) : (
                         <Box>
                           <Typography
                             sx={{ fontSize: "15px", marginBottom: "7px" }}
@@ -787,13 +876,9 @@ function PreviewWorkplan() {
                               color: "lightgray",
                               marignLeft: "7px",
                             }}
-                          >
-
-                          </Typography>
+                          ></Typography>
                         </Box>
-
-                      }
-
+                      )}
                     </Grid>
                     <Grid item margin={"1rem"} xs={5}>
                       <Typography
@@ -801,6 +886,8 @@ function PreviewWorkplan() {
                           textDecoration: "underline",
                           cursor: "pointer",
                         }}
+                        id="edit"
+
                         onClick={() => handleEdit("when")}
                       >
                         {translate("Edit")}
@@ -907,8 +994,8 @@ function PreviewWorkplan() {
                                         )}{" "}
                                       {threshold?.rules[index]
                                         ?.container_sites &&
-                                        threshold?.rules[index]
-                                          ?.container_sites?.length > 0 && (
+                                        threshold?.rules[index]?.container_sites
+                                          ?.length > 0 && (
                                           <li>
                                             {threshold?.rules[
                                               index
@@ -921,7 +1008,7 @@ function PreviewWorkplan() {
                                         ?.regular_bin_vehicles &&
                                         threshold?.rules[index]
                                           ?.regular_bin_vehicles?.length >
-                                        0 && (
+                                          0 && (
                                           <li>
                                             {threshold?.rules[
                                               index
@@ -933,8 +1020,8 @@ function PreviewWorkplan() {
                                       {threshold?.rules[index]
                                         ?.larger_container_vehicles &&
                                         threshold?.rules[index]
-                                          ?.larger_container_vehicles
-                                          ?.length > 0 && (
+                                          ?.larger_container_vehicles?.length >
+                                          0 && (
                                           <li>
                                             {threshold?.rules[
                                               index
@@ -957,6 +1044,7 @@ function PreviewWorkplan() {
                             cursor: "pointer",
                             textAlign: "right",
                           }}
+                          id="edit"
                           onClick={() => {
                             handleEdit("what");
                             dispatch(
@@ -1038,6 +1126,8 @@ function PreviewWorkplan() {
                             cursor: "pointer",
                             textAlign: "right",
                           }}
+                          id="edit"
+
                           onClick={() => {
                             handleEdit("what");
                             dispatch(
@@ -1117,6 +1207,8 @@ function PreviewWorkplan() {
                               textDecoration: "underline",
                               cursor: "pointer",
                             }}
+                          id="edit"
+
                             onClick={() => {
                               handleEdit("what");
                               dispatch(
@@ -1156,15 +1248,13 @@ function PreviewWorkplan() {
                           }}
                         >
                           {Object.entries(target)
-                            ?.filter((el) =>
-                              stateActiveTasks?.includes(el[0])
-                            )
+                            ?.filter((el) => stateActiveTasks?.includes(el[0]))
                             ?.map((el) => (
                               <li>
-                                {console.log('el', el)}
+                                {console.log("el", el)}
                                 Collected Containers Number:
                                 <span style={{ color: "lightgrey" }}>
-                                  {(el[1][1])}
+                                  {el[1][1]}
                                 </span>
                               </li>
                             ))}
@@ -1178,6 +1268,8 @@ function PreviewWorkplan() {
                             cursor: "pointer",
                             textAlign: "right",
                           }}
+                          id="edit"
+
                           onClick={() => {
                             handleEdit("what");
                             dispatch(
@@ -1272,6 +1364,8 @@ function PreviewWorkplan() {
                             cursor: "pointer",
                             textAlign: "right",
                           }}
+                          id="edit"
+
                           onClick={() => {
                             handleEdit("whom");
                             dispatch(
@@ -1351,6 +1445,8 @@ function PreviewWorkplan() {
                             cursor: "pointer",
                             textAlign: "right",
                           }}
+                          id="edit"
+
                           onClick={() => {
                             handleEdit("whom");
                             dispatch(
@@ -1380,10 +1476,9 @@ function PreviewWorkplan() {
               <Box
                 onClick={() => {
                   if (!editWorkplanPressed) {
-
-                    setOpenWarning(true)
+                    setOpenWarning(true);
                   } else {
-                    handleClosePreview()
+                    handleClosePreview();
                   }
                 }}
               >
@@ -1403,12 +1498,12 @@ function PreviewWorkplan() {
                       <ArrowBackIosNewIcon style={{ width: "12px" }} />
                     </IconButton>
                   )}
-                  {!editWorkplanPressed ? translate("Cancel") : translate("Back to List")}
+                  {!editWorkplanPressed
+                    ? translate("Cancel")
+                    : translate("Back to List")}
                 </Typography>
               </Box>
-              <Box
-                sx={{ display: "flex", alignItems: "center", gap: "10px" }}
-              >
+              <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
                 <Typography
                   sx={{
                     height: "40px",
@@ -1445,9 +1540,8 @@ function PreviewWorkplan() {
                     color: "white",
                   }}
                   onClick={() => {
-                    setOpenExecute(true)
+                    setOpenExecute(true);
                   }}
-
                 >
                   {" "}
                   <img src={chargerSvg} alt="charger" />
@@ -1521,7 +1615,7 @@ function PreviewWorkplan() {
         </>
       </LayoutContainer>
     </div>
-  )
+  );
 }
 
-export default PreviewWorkplan
+export default PreviewWorkplan;

@@ -134,7 +134,9 @@ function When({
     
       <Box
         onClick={() => {
-          setActiveTab((prev) => (prev === 'when' ? null : 'when'));
+          setActiveTab(activeTab === 'when' ? null : 'when')
+
+          
           setTimeout(() => {
             toggleExpand(activeTab ? false : true);
           }, 600);

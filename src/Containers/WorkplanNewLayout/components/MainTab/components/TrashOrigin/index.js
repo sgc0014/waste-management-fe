@@ -102,7 +102,7 @@ function TrashOrigin ({
       <Box>
         <Box
           onClick={() => {
-            setActiveTab(prev => (prev === 'where' ? null : 'where'))
+            setActiveTab(activeTab === 'where' ? null : 'where')
             setTimeout(() => {
               toggleExpand(activeTab ? false : true)
             }, 600)
