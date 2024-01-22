@@ -24,8 +24,14 @@ export const getAllContainer = async (
   return response;
 };
 
-export const getContainerTypeLimited = async (page, pageSize) => {
-  return await axios.get(`container/allContainerTypeLimited`);
+export const getContainerTypeLimited = async (customerIds) => {
+  let url = `container/allContainerTypeLimited/?`;
+console.log('customerIds',customerIds)
+  if (customerIds) url += `customer=${customerIds}&`;
+console.log('url',url)
+
+
+  return await axios.get(url);
 }
 
 export const DeleteSingleContainerType = async (id) => {

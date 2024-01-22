@@ -14,7 +14,10 @@ import {
   getLanguageBasedAlignmentTable,
   translate,
 } from "../../helpers/common";
-import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
+import {
+  ALL_CONTAINER_TYPE,
+  GET_ALL_CONTAINER_SUCCESS,
+} from "../../Redux/Action/types";
 import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
@@ -41,6 +44,7 @@ import {
   getRegionLinked,
 } from "@/Redux/Action/regionAction";
 import { allSiteByCustomer, getSiteLinked } from "@/Redux/Action/siteAction";
+import { getContainerTypeLimited } from "@/API/Container/ContainerType";
 
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
@@ -60,8 +64,8 @@ export const AddContainerDialog = (props) => {
     waste_fraction: null,
     address: "",
     collection_day: [],
-    latitude: "",
-    longitude: "",
+    latitude: null,
+    longitude: null,
     currency: "",
     full_alarm: "",
     empty_alarm: "",
@@ -316,12 +320,38 @@ export const AddContainerDialog = (props) => {
   useEffect(() => {
     if (VehicleCustomer && VehicleCustomer.length) {
       const customerIds = VehicleCustomer.map((customer) => customer.id);
+      setZones([]);
+      setCities([]);
+      setSite([]);
+      setRegion([]);
+      setTypes([]);
+      setForm({
+        ...form,
+        ["region"]: [],
+        ["site"]: [],
+        ["zone"]: [],
+        ["city"]: [],
+        ["container_type"]: [],
+      });
+
       dispatch(allZoneByCustomer(customerIds));
       dispatch(getLocationByCustomer(customerIds.join(",")));
       dispatch(getAllCitiesByCustomer(customerIds));
       dispatch(allRegionByCustomer(customerIds));
       dispatch(allSiteByCustomer(customerIds));
+      dispatch(allSiteByCustomer(customerIds));
+     
     }
+    const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+    getContainerTypeLimited(customerIds ? customerIds.join(",") : null)
+    .then((response) => {
+      dispatch({
+        type: ALL_CONTAINER_TYPE,
+        payload: response?.data,
+      });
+    })
+    .catch((error) => {});
   }, [VehicleCustomer]);
 
   useEffect(() => {
@@ -842,19 +872,27 @@ export const AddContainerDialog = (props) => {
                       displayValue={"name"}
                       selectedValues={cities}
                       onSelect={(data) => {
-                        if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                        if (
+                          CheckIsItAccessible("assignCustomer", "customer") &&
+                          VehicleCustomer.length === 0
+                        ) {
                           toast.error("Please select a customer.");
                           return;
                         }
-                        if (zones.length !== 0 || region.length !== 0 || site.length !== 0) {
-                          toast.error("You can either select city or region or site.");
+                        if (
+                          zones.length !== 0 ||
+                          region.length !== 0 ||
+                          site.length !== 0
+                        ) {
+                          toast.error(
+                            "You can either select city or region or site."
+                          );
                           return;
                         }
 
                         handleAssignCities(data);
                       }}
                       onRemove={(data) => {
-                        
                         handleAssignCities(data);
                       }}
                       onIt={true}
@@ -879,18 +917,26 @@ export const AddContainerDialog = (props) => {
                       displayValue={"name"}
                       selectedValues={zones}
                       onSelect={(data) => {
-                        if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                        if (
+                          CheckIsItAccessible("assignCustomer", "customer") &&
+                          VehicleCustomer.length === 0
+                        ) {
                           toast.error("Please select a customer.");
                           return;
                         }
-                        if (cities.length !== 0 || region.length !== 0 || site.length !== 0) {
-                          toast.error("You can either select city or region or site.");
+                        if (
+                          cities.length !== 0 ||
+                          region.length !== 0 ||
+                          site.length !== 0
+                        ) {
+                          toast.error(
+                            "You can either select city or region or site."
+                          );
                           return;
                         }
                         handleAssignZones(data);
                       }}
                       onRemove={(data) => {
-                        
                         handleAssignZones(data);
                       }}
                       onIt={true}
@@ -915,18 +961,26 @@ export const AddContainerDialog = (props) => {
                       displayValue={"name"}
                       selectedValues={region}
                       onSelect={(data) => {
-                        if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                        if (
+                          CheckIsItAccessible("assignCustomer", "customer") &&
+                          VehicleCustomer.length === 0
+                        ) {
                           toast.error("Please select a customer.");
                           return;
                         }
-                        if (region.length !== 0 || zones.length !== 0 || site.length !== 0) {
-                          toast.error("You can either select city or region or site.");
+                        if (
+                          region.length !== 0 ||
+                          zones.length !== 0 ||
+                          site.length !== 0
+                        ) {
+                          toast.error(
+                            "You can either select city or region or site."
+                          );
                           return;
                         }
                         handleAssignRegion(data);
                       }}
                       onRemove={(data) => {
-                        
                         handleAssignRegion(data);
                       }}
                       onIt={true}
@@ -953,19 +1007,27 @@ export const AddContainerDialog = (props) => {
                       displayValue={"name"}
                       selectedValues={site}
                       onSelect={(data) => {
-                        if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                        if (
+                          CheckIsItAccessible("assignCustomer", "customer") &&
+                          VehicleCustomer.length === 0
+                        ) {
                           toast.error("Please select a customer.");
                           return;
                         }
-                        if (zones.length !== 0 || region.length !== 0 || cities.length !== 0) {
-                          toast.error("You can either select city or region or site.");
+                        if (
+                          zones.length !== 0 ||
+                          region.length !== 0 ||
+                          cities.length !== 0
+                        ) {
+                          toast.error(
+                            "You can either select city or region or site."
+                          );
                           return;
                         }
                         handleAssignSite(data);
                       }}
                       onIt={true}
                       onRemove={(data) => {
-                        
                         handleAssignSite(data);
                       }}
                     />
