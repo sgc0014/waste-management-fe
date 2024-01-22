@@ -663,9 +663,10 @@ function Location() {
           <CSVModule
             visibility={uploadCsvVisible}
             setVisibility={setUploadCsvVisible}
-            onSuccess={() => dispatch(getLocationDetail(1, PageSize))}
-            uploadURL={'/location/uploadLocationCSV/'}
-            downloadURL={'/location/getSampleCSVFileForLocation/'}
+            onSuccess={() => dispatch(getRegionList(1, PageSize))}
+            uploadURL={'/region/uploadRegionCSV/'}
+            downloadURL={"region/download_file/region_template.csv"}
+
           />
           <Row>
             <Col lg={12}>
@@ -735,6 +736,15 @@ function Location() {
                         {!isExpired &&
                           CheckIsItAccessible('add', 'region') && (
                             <>
+                              <CustomizedButton
+                              variant=""
+                              className="btn btn-opacity"
+                              onClick={() => {
+                                setUploadCsvVisible(true);
+                              }}
+                              icon={csvUpload}
+                              name={translate("Import_from_CSV")}
+                            />
                               <CustomizedButton
                                 variant=""
                                 className="btn btn-fill"
