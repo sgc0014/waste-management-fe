@@ -3,24 +3,12 @@ import axios from "./../axiosConfig";
 import ReactDOMServer from "react-dom/server";
 
 export const downloadFileFrom = (baseUrl) => {
-  axios
-    .get(baseUrl)
-    .then((data) => {
-      axios.get(data.data.file).then((response) => {
-        const type = response.headers["content-type"];
-        const blob = new Blob([response.data], {
-          type: type,
-          encoding: "UTF-8",
-        });
-        const link = document.createElement("a");
-        link.href = window.URL.createObjectURL(blob);
-        link.download = `${data?.data?.file_name}.csv`;
-        link.click();
-      });
-    })
-    .catch((error) => {
-      console.log(error);
-    });
+  const link = document.createElement("a");
+  link.href = process.env.REACT_APP_BASE_API_URL + baseUrl;
+  link.target = "_blank";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 };
 
 export const getTranslate = (text) => {
@@ -70,9 +58,8 @@ export const dateConversion = (dateStr) => {
   return formattedDate;
 };
 
-
-
 export const getLanguageBasedAlignmentTable = () => {
-  return localStorage.getItem('language') === 'he' ?
-    { textAlign: 'right' } : { textAlign: 'unset' }
-}
+  return localStorage.getItem("language") === "he"
+    ? { textAlign: "right" }
+    : { textAlign: "unset" };
+};

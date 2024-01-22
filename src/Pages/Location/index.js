@@ -587,7 +587,7 @@ function Location() {
             setVisibility={setUploadCsvVisible}
             onSuccess={() => dispatch(getLocationDetail(1, PageSize))}
             uploadURL={'/location/uploadLocationCSV/'}
-            downloadURL={'/location/getSampleCSVFileForLocation/'}
+            downloadURL={'location/download_file/location_template.csv'}
           />
           <Row>
             <Col lg={12}>
