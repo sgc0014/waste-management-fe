@@ -228,6 +228,9 @@ function When({
             setStateIsDynamicDate={setStateIsDynamicDate}
             stateIsDynamicDate={stateIsDynamicDate}
             stateDashboardType={stateDashboardType}
+            handleFilter={handleFilter}
+              handleShow={handleShow}
+
           />
         </Box>
       </Wrapper>

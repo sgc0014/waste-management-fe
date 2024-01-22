@@ -153,6 +153,7 @@ function Filter({
         setStateIsDynamicDate={setStateIsDynamicDate}
         stateIsDynamicDate={stateIsDynamicDate}
         stateDashboardType={stateDashboardType}
+        handleFilter={handleFilter}
       />
 
      

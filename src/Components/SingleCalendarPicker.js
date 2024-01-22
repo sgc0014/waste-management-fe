@@ -157,8 +157,8 @@ function SingleCalendarPicker({
     <Box position={'relative'} sx={{ maxWidth: '220px' }}>
       <Box ref={anchorRef} display={'inline-flex'}>
         <Box display={'flex'} flexDirection={'column'} gap={'5px'}>
-          {!location.pathname.includes('newWorkplan') && !headerDesign && (
-            <Typography fontSize={'small'} color={'grey'}>
+          { !headerDesign && (
+            <Typography fontSize={'small'} color={'black'}>
               {label ? label : `${translate('Select Date')}:`}
             </Typography>
           )}
