@@ -60,6 +60,19 @@ function When({
   setStateIsDynamicDate,
   stateDashboardType,
   handleFilter,
+  stateSelectedRegion,
+  stateSelectedSite,
+  stateSelectedCity,
+  stateSelectedZone,
+  stateSelectedVechile,
+  stateSelectedLocation,
+  stateSelectedMeasure,
+  stateGroupBy,
+  stateSelectedContainer,
+  stateSelectedContainerMeasures,
+  stateSelectedPickup,
+  stateVehicleGroup,
+  stateContainerGroup
 }) {
   const navigate = useNavigate()
   const dispatch = useDispatch()
@@ -79,6 +92,28 @@ function When({
 
   const handleShow = () => {
     navigate(`/previewWorkplan/new`)
+    dispatch(
+      setWorkplanAllFilter({
+        selectedDate: stateSelectedDate,
+        selectedRange: stateSelectedRange,
+        selectedRegion: stateSelectedRegion,
+        selectedSite: stateSelectedSite,
+        selectedCity: stateSelectedCity,
+        selectedZone: stateSelectedZone,
+        selectedVechile: stateSelectedVechile,
+        selectedLocation: stateSelectedLocation,
+        selectedMeasures: stateSelectedMeasure,
+        isFlexible: stateIsFlexible,
+        isDynamicDate: stateIsDynamicDate,
+        group_by: stateGroupBy,
+        dashboardType: stateDashboardType,
+        selectedContainers: stateSelectedContainer,
+        selectedContainerMeasures: stateSelectedContainerMeasures,
+        selectPickup: stateSelectedPickup,
+        selectedContainerGroup: stateContainerGroup,
+        selectedVehicleGroup: stateVehicleGroup,
+      })
+    );
 
     dispatch(
       setWorkplanAllFilter({
@@ -228,6 +263,9 @@ function When({
             setStateIsDynamicDate={setStateIsDynamicDate}
             stateIsDynamicDate={stateIsDynamicDate}
             stateDashboardType={stateDashboardType}
+            handleFilter={handleFilter}
+              handleShow={handleShow}
+
           />
         </Box>
       </Wrapper>
