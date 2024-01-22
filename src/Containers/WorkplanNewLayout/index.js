@@ -190,19 +190,19 @@ const LayoutContainer = ({ children }) => {
   );
   const { allVehicleType } = useSelector((state) => state.fleetTypeReducer);
 
-  useEffect(() => {
-    handleFilter(false);
-  }, [
-    stateDashboardType,
-    stateSelectedCity,
-    stateSelectedRegion,
-    stateSelectedSite,
-    stateSelectedVechile,
-    stateSelectedLocation,
-    stateSelectedMeasure,
-    stateSelectedContainerMeasures,
-    stateGroupBy,
-  ]);
+  // useEffect(() => {
+  //   handleFilter(false);
+  // }, [
+  //   stateDashboardType,
+  //   stateSelectedCity,
+  //   stateSelectedRegion,
+  //   stateSelectedSite,
+  //   stateSelectedVechile,
+  //   stateSelectedLocation,
+  //   stateSelectedMeasure,
+  //   stateSelectedContainerMeasures,
+  //   stateGroupBy,
+  // ]);
 
   const setActiveTab = (value) => {
     dispatch(setWorkplanAllFilter({ activeTab: value ?? null }));

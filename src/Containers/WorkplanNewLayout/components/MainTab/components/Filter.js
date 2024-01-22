@@ -154,6 +154,20 @@ function Filter({
         stateIsDynamicDate={stateIsDynamicDate}
         stateDashboardType={stateDashboardType}
         handleFilter={handleFilter}
+
+        stateSelectedRegion={stateSelectedRegion}
+        stateSelectedSite={stateSelectedSite}
+        stateSelectedCity={stateSelectedCity}
+        stateSelectedZone={stateSelectedZone}
+        stateSelectedVechile={stateSelectedVechile}
+        stateSelectedLocation={stateSelectedLocation}
+        stateSelectedMeasure={stateSelectedMeasure}
+        stateGroupBy={stateGroupBy}
+         stateSelectedContainer={stateSelectedContainer}
+         stateSelectedContainerMeasures={stateSelectedContainerMeasures}
+         stateSelectedPickup={stateSelectedPickup}
+         stateContainerGroup={stateContainerGroup}
+         stateVehicleGroup={stateVehicleGroup}
       />
 
      
