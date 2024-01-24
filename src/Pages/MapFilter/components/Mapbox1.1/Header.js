@@ -37,6 +37,7 @@ import {
   Check,
   Close,
   FilterAlt,
+  FormatListBulleted,
   KeyboardArrowDown,
   KeyboardArrowRight,
   KeyboardArrowUp,
@@ -240,7 +241,11 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5,margin:'0 5px' }}>
+                  <Typography
+                    level="h2"
+                    fontSize="lg"
+                    sx={{ mb: 0.5, margin: "0 5px" }}
+                  >
                     {lastOpenActiveMapTab === "mapFilter"
                       ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
@@ -502,7 +507,11 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 ,margin:'0 5px'}}>
+                  <Typography
+                    level="h2"
+                    fontSize="lg"
+                    sx={{ mb: 0.5, margin: "0 5px" }}
+                  >
                     {lastOpenActiveMapTab === "mapFilter"
                       ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
@@ -612,7 +621,11 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 ,margin:'0 5px'}}>
+                  <Typography
+                    level="h2"
+                    fontSize="lg"
+                    sx={{ mb: 0.5, margin: "0 5px" }}
+                  >
                     {lastOpenActiveMapTab === "mapFilter"
                       ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
@@ -699,7 +712,11 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 ,margin:'0 5px'}}>
+                  <Typography
+                    level="h2"
+                    fontSize="lg"
+                    sx={{ mb: 0.5, margin: "0 5px" }}
+                  >
                     {lastOpenActiveMapTab === "mapFilter"
                       ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
@@ -1046,18 +1063,20 @@ export const WhatPopover = memo(
           }}
           disableScrollLock={true}
         >
-          <Box 
+          <Box
             style={{
-              direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+              direction:
+                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
             }}
-          p={"10px"} minWidth={"340px"}>
+            p={"10px"}
+            minWidth={"340px"}
+          >
             <Box
               p={"5px 0"}
               display={"flex"}
               alignItems={"center"}
               justifyContent={"space-between"}
               style={{ gap: "30px" }}
-              
             >
               <Typography level="h2" fontSize="md">
                 {showSubtitle ? subtitle : title}
@@ -1224,6 +1243,7 @@ const StyledTab = styled(Tab, {
 })(({ theme }) => ({
   color: "#181c3270",
   padding: "12px 8px",
+  width: "50%",
   "&.Mui-selected": {
     color: theme.palette.text.primary,
   },
@@ -1522,7 +1542,14 @@ export const MapFilter = memo(
             },
           }}
         >
-          <Box style={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'}} width={"465px"} p={2}>
+          <Box
+            style={{
+              direction:
+                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+            }}
+            width={"465px"}
+            p={2}
+          >
             <Box
               display={"flex"}
               alignItems={"center"}
@@ -1720,7 +1747,10 @@ export const MapSearch = memo(
           gap={"5px"}
           justifyContent={"space-between"}
           alignItems={"center"}
-          style={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'}}
+          style={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          }}
         >
           <Box>
             <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
@@ -2036,56 +2066,67 @@ export const ContainerFilter = memo(
           }}
         >
           <Box
-          style={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'}}
-          width={"585px"} p={2}>
+            style={{
+              direction:
+                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+            }}
+            width={"585px"}
+          >
+          
             <Box
               display={"flex"}
               alignItems={"center"}
               justifyContent={"space-between"}
             >
-              <Box
-                display={"flex"}
-                alignItems={"center"}
-                gap={"10px"}
-                p={"10px 0"}
+              <Tabs
+                indicatorColor="primary"
+                value={value}
+                onChange={handleChangeTab}
+                aria-label="basic tabs example"
+                style={{flex:'90%'}}
               >
-                <img src={containerFilter} alt={"map"} />
-
-                <Typography fontSize={"19px"} fontWeight={500}>
-                  {translate("Containers")}
-                </Typography>
-              </Box>
+                {" "}
+                <StyledTab
+                  icon={<FormatListBulleted />}
+                  iconPosition="start"
+                  label={
+                    <Typography textTransform={"capitalize"} fontSize={"13px"}>
+                      {translate("Container List")}
+                    </Typography>
+                  }
+                />
+                <StyledTab
+                  icon={
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 22 22"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M5.91004 4.5L8.21004 6.79L6.79004 8.21L4.50004 5.91L2.21004 8.21L0.790039 6.79L3.09004 4.5L0.790039 2.21L2.21004 0.790001L4.50004 3.09L6.79004 0.790001L8.21004 2.21M21.21 15.21L19.79 13.79L17.5 16.09L15.21 13.79L13.79 15.21L16.09 17.5L13.79 19.79L15.21 21.21L17.5 18.91L19.79 21.21L21.21 19.79L18.91 17.5M19.4 5.83L16.18 10L14.6 8.73L15.77 7.23C14.2777 7.53314 12.8856 8.20675 11.7218 9.18882C10.558 10.1709 9.65984 11.4299 9.11004 12.85C9.98043 13.4777 10.5979 14.3957 10.851 15.4385C11.1041 16.4814 10.9762 17.5803 10.4904 18.5371C10.0046 19.494 9.19286 20.2457 8.2016 20.6568C7.21034 21.0678 6.10482 21.1111 5.08447 20.7788C4.06411 20.4465 3.1961 19.7605 2.63699 18.8445C2.07789 17.9286 1.86451 16.843 2.03534 15.7836C2.20617 14.7242 2.74996 13.7607 3.56863 13.0669C4.3873 12.3731 5.42695 11.9947 6.50004 12C6.76203 12.0011 7.02329 12.0279 7.28004 12.08C7.97286 10.3606 9.07909 8.8387 10.5007 7.64907C11.9223 6.45944 13.6155 5.63885 15.43 5.26L14 4.18L15.27 2.6M9.00004 16.5C9.00004 16.0055 8.85342 15.5222 8.57871 15.1111C8.30401 14.7 7.91356 14.3795 7.45675 14.1903C6.99993 14.0011 6.49727 13.9516 6.01231 14.048C5.52736 14.1445 5.0819 14.3826 4.73227 14.7322C4.38264 15.0819 4.14454 15.5273 4.04808 16.0123C3.95161 16.4972 4.00112 16.9999 4.19034 17.4567C4.37956 17.9135 4.69999 18.304 5.11111 18.5787C5.52224 18.8534 6.00559 19 6.50004 19C7.16308 19 7.79896 18.7366 8.26781 18.2678C8.73665 17.7989 9.00004 17.163 9.00004 16.5Z"
+                        fill="inherit"
+                      />
+                    </svg>
+                  }
+                  iconPosition="start"
+                  label={
+                    <Typography textTransform={"capitalize"} fontSize={"13px"}>
+                      {translate("Container Route")}
+                    </Typography>
+                  }
+                />
+              </Tabs>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize="small" sx={{ fill: "#000" }} />
               </IconButton>
             </Box>
             <Divider />
 
-            <Tabs
-              indicatorColor="white"
-              value={value}
-              onChange={handleChangeTab}
-              aria-label="basic tabs example"
+            <Box 
+            p={2}
             >
-              {" "}
-              <StyledTab
-                label={
-                  <Typography textTransform={"capitalize"} fontSize={"13px"}>
-                    {translate("Container List")}
-                  </Typography>
-                }
-              />
-              <StyledTab
-                label={
-                  <Typography textTransform={"capitalize"} fontSize={"13px"}>
-                    {translate("Container Route")}
-                  </Typography>
-                }
-              />
-            </Tabs>
-            <Divider />
-
-            <Box>
               <TabPanel value={value} index={0}>
                 <ContainerList
                   newVechiles={newVechiles}
@@ -2324,9 +2365,14 @@ export const WorkplanFilter = memo(
             },
           }}
         >
-          <Box 
-          style={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'}}
-          width={"585px"} p={2}>
+          <Box
+            style={{
+              direction:
+                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+            }}
+            width={"585px"}
+            p={2}
+          >
             <Box
               display={"flex"}
               alignItems={"center"}
@@ -2569,8 +2615,13 @@ export const TruckWeight = memo(
           }}
         >
           <Box
-          style={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'}}
-          width={"585px"} p={2}>
+            style={{
+              direction:
+                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+            }}
+            width={"585px"}
+            p={2}
+          >
             <Box
               display={"flex"}
               alignItems={"center"}

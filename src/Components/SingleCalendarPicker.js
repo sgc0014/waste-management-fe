@@ -55,17 +55,37 @@ const CustomTextField = styled((props) => (
               }
             }
           }
-        : {}
+        : {
+          width:'314px',
+            '& .MuiOutlinedInput-root': {
+          borderRadius:'23px',
+
+              // - The Input-root, inside the TextField-root
+              '& fieldset': {
+                // - The <fieldset> inside the Input-root
+                border: '1px solid rgba(24, 28, 50, 1)' // - Set the Input border
+              },
+              '&:hover fieldset': {
+                border: '1px solid rgba(24, 28, 50, 1)' // - Set the Input border when parent has :hover
+              },
+              '&.Mui-focused fieldset': {
+                // - Set the Input border when parent is focused
+                border: '1px solid rgba(24, 28, 50, 1)'
+              }
+            }
+        }
     }
     InputProps={{
-      endAdornment: <InsertInvitation style={{ fill: '#82859B' }} />,
+      endAdornment: <InsertInvitation style={{ fill:props.headerDesign ?'#82859B': 'rgba(24, 28, 50, 1)' }} />,
       style: props.headerDesign
         ? {
             borderRadius: '50px',
             background: '#F8F8F8',
             maxWidth: '170px'
           }
-        : {}
+        : {
+          color:'#717171'
+        }
     }}
   />
 ))(({ theme }) => ({
@@ -154,14 +174,10 @@ function SingleCalendarPicker({
     return moment(date).format('YYYY-MM-DD');
   }
   return (
-    <Box position={'relative'} sx={{ maxWidth: '220px' }}>
+    <Box position={'relative'} sx={{ maxWidth:headerDesign ?  '220px' : 'auto' }}>
       <Box ref={anchorRef} display={'inline-flex'}>
         <Box display={'flex'} flexDirection={'column'} gap={'5px'}>
-          { !headerDesign && (
-            <Typography fontSize={'small'} color={'black'}>
-              {label ? label : `${translate('Select Date')}:`}
-            </Typography>
-          )}
+        
 
           <CustomTextField
             onClick={() => {

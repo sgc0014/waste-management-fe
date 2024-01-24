@@ -28,6 +28,7 @@ import CustomCheckbox from "@/Components/CustomCheckbox";
 import offlineContainer from "../../../../assets/images/offlineContainer.svg";
 import onlineContainer from "../../../../assets/images/onlineContainer.svg";
 import { translate } from "@/helpers/common";
+import FilterDestinations from "./FilterDestination";
 
 function VehicleRoute({
   containersList,
@@ -108,13 +109,15 @@ function VehicleRoute({
       <Box p={"15px"}>
         
         <Box display={"flex"} alignItems={"center"}></Box>
-        <FilterHeader setZoom={setZoom} />
+        <FilterDestinations setZoom={setZoom} />
+        <Divider />
 
         <Box
           p={"18px 0"}
           display={"flex"}
           alignItems={"center"}
           justifyContent={"flex-start"}
+        
         >
           <FilterCalendar setZoom={setZoom} />
         </Box>
