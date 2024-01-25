@@ -204,14 +204,14 @@ function FilterDestinations({ setZoom }) {
         </Box>
       </Box>
       <Box position={"relative"}>
-        <Box position={"absolute"} left={"-15px"} top={"30px"}>
+        <Box position={"absolute"} left={"-15px"} top={"21px"}>
           {/* {isScrollable && ( */}
           <IconButton onClick={scrollToRight}>
             <KeyboardArrowLeft />
           </IconButton>
           {/* )} */}
         </Box>
-        <Box position={"absolute"} right={"-15px"} top={"30px"}>
+        <Box position={"absolute"} right={"-15px"} top={"21px"}>
           {/* {isScrollable && ( */}
           <IconButton onClick={scrollToLeft}>
             <KeyboardArrowRight />
@@ -220,12 +220,12 @@ function FilterDestinations({ setZoom }) {
         </Box>
         {console.log("activeData", activeData)}
         <Box
-          ml={"51px"}
+          ml={"35px"}
           mr={"51px"}
           pb={"25px"}
           display={"flex"}
           alignItems={"center"}
-          gap={"8px"}
+          gap={"25px"}
           maxHeight={"189px"}
           overflow={"auto"}
           maxWidth={"820px"}
@@ -245,9 +245,9 @@ function FilterDestinations({ setZoom }) {
                       display="flex"
                       justifyContent={"center"}
                       alignItems="center"
-                      width="94px"
+                      width="72px"
                       borderRadius={"12px"}
-                      height="94px"
+                      height="72px"
                       bgcolor="#F8F8F8"
                       position="relative"
                       margin={"0 auto"}
@@ -300,12 +300,13 @@ function FilterDestinations({ setZoom }) {
                             top: "2px",
                             right: "2px",
                             bgcolor: "#E6E6E6",
+                            padding:'4px'
                           }}
                         >
                           <Close
                             sx={{
                               color: "text.primary",
-                              fontSize: "12px",
+                              fontSize: "8px",
                             }}
                           />
                         </IconButton>
@@ -323,10 +324,11 @@ function FilterDestinations({ setZoom }) {
                           maxWidth: "97px",
                           margin: "0 auto",
                           fontWeight: 500,
+                          paddingLeft:'4px'
                         }}
                       >
-                        {translate(item?.name)?.slice(0, 12)}{" "}
-                        {item?.name.length >= 12 ? "..." : ""}
+                        {translate(item?.name)?.slice(0, 8)}{" "}
+                        {item?.name.length >= 8 ? "..." : ""}
                       </Typography>
                     </Tooltip>
                   </Box>
