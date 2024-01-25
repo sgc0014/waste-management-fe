@@ -106,7 +106,7 @@ function VehicleRoute({
   };
   return (
     <Box>
-      <Box p={"15px"}>
+      <Box>
         
         <Box display={"flex"} alignItems={"center"}></Box>
         <FilterDestinations setZoom={setZoom} />

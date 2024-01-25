@@ -89,9 +89,19 @@ function FilterDestinations({ setZoom }) {
   const { Region } = useSelector((state) => state.regionReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
 
-  const [active, setActive] = useState('country');
+  const [active, setActive] = useState("country");
   const [options, setOptions] = useState([]);
-  const [activeData, setActiveData] = useState(null);
+  const [activeData, setActiveData] = useState( {
+    id: "Country",
+    name: translate("Country"),
+    options: [
+      {
+        id: "Israel",
+        name: "Israel",
+        value: "Israel",
+      },
+    ],
+  });
   const [search, setSearch] = useState("");
 
   useEffect(() => {
@@ -113,12 +123,12 @@ function FilterDestinations({ setZoom }) {
         name: translate("City"),
         options: Cities,
       },
-      // {
-      //   id: "Zone",
+      {
+        id: "Zone",
 
-      //   name: translate("Zone"),
-      //   options: Zones,
-      // },
+        name: translate("Zone"),
+        options: Zones,
+      },
       {
         id: "Region",
 
@@ -135,9 +145,11 @@ function FilterDestinations({ setZoom }) {
   }, [Cities, Zones, Sites, Region]);
 
   useEffect(() => {
-    setActiveData(options.find((el) => el?.id?.toLowerCase() === active?.toLowerCase()));
+    setActiveData(
+      options.find((el) => el?.id?.toLowerCase() === active?.toLowerCase())
+    );
   }, [active, options]);
-  console.log("sliderRef", active,searchMode,activeData);
+  console.log("sliderRef", active, searchMode, activeData);
 
   const scrollToLeft = () => {
     const sliderElement = sliderRef.current;
@@ -162,8 +174,7 @@ function FilterDestinations({ setZoom }) {
   };
 
   return (
-    <Box>
-     
+    <Box ml={"8px"}>
       <Box
         display={"flex"}
         justifyContent={"space-between"}
@@ -182,7 +193,7 @@ function FilterDestinations({ setZoom }) {
           {options.map((d) => (
             <StyledChip
               label={d?.name}
-              style={{fontSize:'15px'}}
+              style={{ fontSize: "1rem" }}
               active={active.toLowerCase() === d?.id?.toLowerCase()}
               onClick={() => {
                 setActive(d?.name);
@@ -193,14 +204,14 @@ function FilterDestinations({ setZoom }) {
         </Box>
       </Box>
       <Box position={"relative"}>
-        <Box position={"absolute"} left={"1px"} top={"30px"}>
+        <Box position={"absolute"} left={"-15px"} top={"30px"}>
           {/* {isScrollable && ( */}
           <IconButton onClick={scrollToRight}>
             <KeyboardArrowLeft />
           </IconButton>
           {/* )} */}
         </Box>
-        <Box position={"absolute"} right={"1px"} top={"30px"}>
+        <Box position={"absolute"} right={"-15px"} top={"30px"}>
           {/* {isScrollable && ( */}
           <IconButton onClick={scrollToLeft}>
             <KeyboardArrowRight />
@@ -268,6 +279,7 @@ function FilterDestinations({ setZoom }) {
                             : "black"
                         }
                         variant="body1"
+                        sx={{fontSize:'1.5rem'}}
                       >
                         {translate(item?.name).slice(0, 2).toUpperCase()}
                       </Typography3>
@@ -302,17 +314,19 @@ function FilterDestinations({ setZoom }) {
                     <Tooltip title={translate(item.name)}>
                       <Typography
                         color={
-                          selected?.includes(item) ? "success.main" : "black"
+                          selected?.includes(item?.name)
+                            ? "success.main"
+                            : "black"
                         }
                         sx={{
-                          fontSize: "14px",
+                          fontSize: "12px",
                           maxWidth: "97px",
                           margin: "0 auto",
-                          fontWeight:500
+                          fontWeight: 500,
                         }}
                       >
-                        {translate(item?.name)?.slice(0, 8)}{" "}
-                        {item?.name.length >= 8 ? "..." : ""}
+                        {translate(item?.name)?.slice(0, 12)}{" "}
+                        {item?.name.length >= 12 ? "..." : ""}
                       </Typography>
                     </Tooltip>
                   </Box>
