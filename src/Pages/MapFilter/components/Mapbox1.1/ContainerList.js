@@ -95,7 +95,6 @@ export default function VehicleList({ setZoom }) {
   };
   return (
     <div>
-
       <FilterDestinations setZoom={setZoom} handleFilter={handleFilter} />
       <Divider />
 
@@ -104,7 +103,6 @@ export default function VehicleList({ setZoom }) {
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-around"}
-
       >
         <FilterCalendar setZoom={setZoom} />
         <Box
@@ -112,9 +110,8 @@ export default function VehicleList({ setZoom }) {
           alignItems={"center"}
           justifyContent={"center"}
           width={"100%"}
-          gap={'26px'}
+          gap={"26px"}
         >
-        
           <FormGroup>
             <FormControlLabel
               style={{
@@ -136,7 +133,7 @@ export default function VehicleList({ setZoom }) {
               }
               label={
                 <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                  {translate("Online")}
+                  {searchType === "Online" ? translate("Online"): translate("Offline")}
                 </Typography>
               }
             />
@@ -162,7 +159,7 @@ export default function VehicleList({ setZoom }) {
               }
               label={
                 <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                  {translate("Collected")}
+                  {searchType === "collected" ? translate("Collected") : translate("Uncollected")}
                 </Typography>
               }
             />
@@ -307,7 +304,9 @@ export const VehicleCollapse = ({
             style={{ width: "100px" }}
             startIcon={<FilterAlt />}
           >
-            <Typography fontSize={'14px'} textTransform={'none'}>Filter</Typography>
+            <Typography fontSize={"14px"} textTransform={"none"}>
+              Filter
+            </Typography>
           </Button>
         </div>
         <TextField
@@ -381,7 +380,8 @@ export const VehicleCollapse = ({
               }
               label={
                 <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                  {translate("Online")}
+                  {type === "Online" ? translate("Online") : translate("Offline")}
+
                 </Typography>
               }
             />
@@ -407,7 +407,8 @@ export const VehicleCollapse = ({
               }
               label={
                 <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                  {translate("Collected")}
+                  {type === "collected" ? translate("Collected") : translate("Uncollected")}
+
                 </Typography>
               }
             />
@@ -422,7 +423,6 @@ export const VehicleCollapse = ({
       >
         <div />
       </Box>
-  
 
       <Popover
         open={open}
@@ -483,13 +483,21 @@ export const VehicleCollapse = ({
             <TableRow>
               {headCells
                 ?.filter((el) => el?.visible)
-                .map((head) => (
-                  <TableCell sortDirection={"asc"}>
-                    <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                      {head?.label}
-                    </Typography>
-                  </TableCell>
-                ))}
+                .map((head) =>
+                  head?.id === "ACTUAL_VOLUME" ? (
+                    <TableCell sortDirection={"asc"}>
+                      <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
+                        {head?.label}
+                      </Typography>
+                    </TableCell>
+                  ) : (
+                    <TableCell sortDirection={"asc"}>
+                      <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
+                        {head?.label}
+                      </Typography>
+                    </TableCell>
+                  )
+                )}
             </TableRow>
           </TableHead>
           <TableBody>
