@@ -18,6 +18,7 @@ import {
   IconButton,
   styled,
   Popover,
+
 } from "@mui/material";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import moment from "moment";
@@ -41,8 +42,17 @@ import onlineContainer from "../../../../assets/images/onlineContainer.svg";
 import { translate } from "@/helpers/common";
 import FilterDestinations from "./FilterDestination";
 import { IOSSwitch } from "@/Components/StyledSwitch";
-import { FilterAlt, OpenInNew, Search } from "@mui/icons-material";
+import {
+  Done,
+  Filter,
+  FilterAlt,
+  KeyboardArrowDown,
+  KeyboardArrowRight,
+  OpenInNew,
+  Search,
+} from "@mui/icons-material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
+import { isArray } from "lodash";
 
 const Typography5 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -139,7 +149,7 @@ function VehicleRoute({
   const [search, setSearch] = useState("");
 
   const [anchorEl, setAnchorEl] = React.useState(null);
-
+ 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -210,6 +220,7 @@ function VehicleRoute({
       })
     );
   };
+
 
   return (
     <Box>
@@ -410,7 +421,10 @@ function VehicleRoute({
                 }
                 label={
                   <Box>
-                    <Typography sx={{ color: "grey3.main",padding:'1px' }} fontSize={"13px"}>
+                    <Typography
+                      sx={{ color: "grey3.main", padding: "1px" }}
+                      fontSize={"13px"}
+                    >
                       {translate("Pins")}
                     </Typography>
                   </Box>
@@ -433,7 +447,10 @@ function VehicleRoute({
                 }
                 label={
                   <Box>
-                    <Typography sx={{ color: "grey3.main",padding:'1px' }} fontSize={"13px"}>
+                    <Typography
+                      sx={{ color: "grey3.main", padding: "1px" }}
+                      fontSize={"13px"}
+                    >
                       {translate("Collected")}
                     </Typography>
                   </Box>
@@ -455,7 +472,10 @@ function VehicleRoute({
                 }
                 label={
                   <Box>
-                    <Typography sx={{ color: "grey3.main",padding:'1px' }} fontSize={"13px"}>
+                    <Typography
+                      sx={{ color: "grey3.main", padding: "1px" }}
+                      fontSize={"13px"}
+                    >
                       {translate(" Uncollected")}
                     </Typography>
                   </Box>
@@ -465,12 +485,13 @@ function VehicleRoute({
           </Box>
         </Box>
       </Box>
+     
       <Box maxHeight={"calc(100vh - 518px)"} sx={{ overflowX: "auto" }}>
         <Table stickyHeader>
           <TableHead>
             <TableRow>
               {headCells
-                ?.filter((el) => el?.visible )
+                ?.filter((el) => el?.visible)
                 .map((head) =>
                   head?.id === "action" ? (
                     <TableCell></TableCell>
@@ -491,9 +512,7 @@ function VehicleRoute({
           <TableBody>
             {containersList &&
               containersList
-                ?.filter((d) =>
-                 d?.name.includes(search)
-                )
+                ?.filter((d) => d?.name.includes(search))
                 .map((data) => (
                   <TableRow hover onClick={() => {}}>
                     {headCells
@@ -576,5 +595,6 @@ function VehicleRoute({
     </Box>
   );
 }
+
 
 export default VehicleRoute;
