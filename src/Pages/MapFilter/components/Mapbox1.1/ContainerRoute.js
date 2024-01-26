@@ -410,7 +410,7 @@ function VehicleRoute({
                 }
                 label={
                   <Box>
-                    <Typography sx={{ color: "grey3.main" }} fontSize={"13px"}>
+                    <Typography sx={{ color: "grey3.main",padding:'1px' }} fontSize={"13px"}>
                       {translate("Pins")}
                     </Typography>
                   </Box>
@@ -433,7 +433,7 @@ function VehicleRoute({
                 }
                 label={
                   <Box>
-                    <Typography sx={{ color: "grey3.main" }} fontSize={"13px"}>
+                    <Typography sx={{ color: "grey3.main",padding:'1px' }} fontSize={"13px"}>
                       {translate("Collected")}
                     </Typography>
                   </Box>
@@ -455,7 +455,7 @@ function VehicleRoute({
                 }
                 label={
                   <Box>
-                    <Typography sx={{ color: "grey3.main" }} fontSize={"13px"}>
+                    <Typography sx={{ color: "grey3.main",padding:'1px' }} fontSize={"13px"}>
                       {translate(" Uncollected")}
                     </Typography>
                   </Box>
@@ -465,12 +465,12 @@ function VehicleRoute({
           </Box>
         </Box>
       </Box>
-      <Box maxHeight={"50vh"} sx={{ overflowX: "auto" }}>
-        <Table>
+      <Box maxHeight={"calc(100vh - 518px)"} sx={{ overflowX: "auto" }}>
+        <Table stickyHeader>
           <TableHead>
             <TableRow>
               {headCells
-                ?.filter((el) => el?.visible && el?.id === 'action')
+                ?.filter((el) => el?.visible )
                 .map((head) =>
                   head?.id === "action" ? (
                     <TableCell></TableCell>

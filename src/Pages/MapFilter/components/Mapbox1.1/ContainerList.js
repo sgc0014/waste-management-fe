@@ -483,8 +483,8 @@ export const VehicleCollapse = ({
           ))}
         </Box>
       </Popover>
-      <Box maxHeight={'50vh'} sx={{ overflowX: 'auto' }}>
-        <Table>
+      <Box maxHeight={'calc(100vh - 520px)'} sx={{ overflowX: 'auto' }}>
+        <Table stickyHeader>
           <TableHead>
             <TableRow>
               {headCells

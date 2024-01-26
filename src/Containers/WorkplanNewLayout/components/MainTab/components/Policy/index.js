@@ -1143,7 +1143,7 @@ const AddPolicyTo = ({
   };
 
   const menuItems = [
-    { name: "Container Group", options: containerGroupOptions, selected: [] },
+    { name: "Container Group", options: containerGroupOptions, selected: [],nestedOptions:true },
     {
       name: "Container Region",
       options: Region
@@ -1153,6 +1153,7 @@ const AddPolicyTo = ({
           }))
         : [],
       selected: [],
+      nestedOptions:true
     },
     {
       name: "Container Site",
@@ -1163,6 +1164,7 @@ const AddPolicyTo = ({
           }))
         : [],
       selected: [],
+      nestedOptions:true
     },
   ];
   return (
@@ -1220,12 +1222,8 @@ const AddPolicyTo = ({
               selected={menuData?.selected}
               options={
                 menuData?.options
-                  ? menuData?.options.map((d) => ({
-                      ...d,
-                      name: String(d?.first_name) + String(d?.last_name),
-                      value: d?.id,
-                    }))
-                  : []
+                  ? 
+                  menuData?.options : []
               }
               handleClickRemove={(head) => {}}
               handleClickOption={(data) => {}}
