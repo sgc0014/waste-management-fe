@@ -250,12 +250,12 @@ const initialState = {
       value: 'ORANGE'
     },
     {
-      value: "color_black", 
-      name: "Black",
+      value: "BLACK", 
+      name: "color_black",
     },
     {
-      value: "color_gray", 
-      name: "Gray",
+      value: "GRAY", 
+      name: "color_gray",
     },
      {
       value: "color_unknown", 
