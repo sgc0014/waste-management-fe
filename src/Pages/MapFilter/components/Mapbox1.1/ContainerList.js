@@ -38,7 +38,6 @@ import {
 } from "../../../../Redux/Action/mapAction";
 import offlineContainer from "../../../../assets/images/offlineContainer.svg";
 import onlineContainer from "../../../../assets/images/onlineContainer.svg";
-import FilterHeader from "./FilterHeader";
 import FilterCalendar from "./FilterCalendar";
 import CustomSwitch from "@/Pages/Reports/components/CustomSwitch";
 import { translate } from "@/helpers/common";
