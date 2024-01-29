@@ -283,28 +283,28 @@ const initialState = {
   ],
   binColorOptions: [
     {
-      value: "color_green",
-      name: "Green",
+      name: 'color_green',
+      value: 'color_green' 
     },
     {
-      value: "color_blue",
-      name: "Blue",
+      name: 'color_blue',
+      value: 'color_blue'
     },
     {
-      value: "color_orange",
-      name: "Orange",
+      name: 'color_orange',
+      value: 'color_orange'
     },
     {
-      value: "BLACK", 
+      value: "color_black", 
       name: "color_black",
     },
     {
-      value: "GRAY", 
+      value: "color_gray", 
       name: "color_gray",
     },
-    {
-      value: "color_unknown",
-      name: "Unknown",
+     {
+      value: "color_unknown", 
+      name: "color_unknown",
     },
   ],
   binSizeOptions: [
