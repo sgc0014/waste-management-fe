@@ -247,7 +247,7 @@ const LayoutContainer = ({ children }) => {
   }, [activeTab]);
 
   useEffect(() => {
-    if (expand && activeTab === "where") {
+    if ((expand && activeTab === "where") || router.pathname.includes('previewWorkplan') ) {
 
       dispatch(getAllSitesWithLimitedData());
       dispatch(getAllRegionWithLimitedData());
@@ -265,7 +265,7 @@ const LayoutContainer = ({ children }) => {
     }
 
 
-  }, [expand, activeTab]);
+  }, [expand, activeTab,router.pathname]);
 
   console.log("eee", visited);
   return (
