@@ -948,6 +948,8 @@ export default function Index() {
   const [containersMarkerList, setContainersMarkerList] = React.useState([]);
   const [newVechiles, setNewVechiles] = React.useState([]);
   const [gpsIds, setGpsIds] = React.useState([]);
+  const [expandedTab, setExpandedTab] = React.useState([]);
+
 
   const [polygons, setPolygon] = React.useState([]);
   const [polygonObj, setPolygonObj] = React.useState(null);
@@ -1182,11 +1184,16 @@ export default function Index() {
       !isEmpty(lastJsonMessage?.result[0]?.telemetry)
     ) {
       setCurrentLatLng(
-        lastJsonMessage?.result.map((el) => ({
+        lastJsonMessage?.result.map((el) => (
+          el?.telemetry["position.latitude"] ?
+          {
           id: el?.id,
           latitude: el?.telemetry["position.latitude"]?.value,
           longitude: el?.telemetry["position.longitude"]?.value,
-        }))
+        }
+        :el
+        
+        ))
       );
     }
   }, [lastJsonMessage, readyState]);
@@ -2095,6 +2102,7 @@ export default function Index() {
   return (
     <Card style={{ position: "relative" }}>
       <Header
+        expanded={expandedTab} setExpanded={setExpandedTab}
         containerSelectedFill={containerSelectedFill}
         setContainerSelectedFill={setContainerSelectedFill}
         activeMapTab={activeMapTab}

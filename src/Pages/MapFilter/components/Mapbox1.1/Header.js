@@ -117,6 +117,8 @@ function Header({
   containersMarkerList,
   containerSelectedFill,
   setContainerSelectedFill,
+  expanded, setExpanded,
+
 }) {
   const dispatch = useDispatch();
   const {
@@ -148,6 +150,8 @@ function Header({
     <Box style={{}}>
       <Box display={"flex"} gap={"85px"}>
         <MapFilter
+  expanded={expanded} setExpanded={setExpanded}
+
           setPickDate={setPickDate}
           pickDate={pickDate}
           setNewVechiles={setNewVechiles}
@@ -1281,6 +1285,8 @@ export const MapFilter = memo(
     setContainersLiftsList,
     containersLiftsList,
     containersMarkerList,
+  expanded, setExpanded,
+
   }) => {
     const dispatch = useDispatch();
     const {
@@ -1319,13 +1325,6 @@ export const MapFilter = memo(
       setActiveMapTab(!open ? "mapFilter" : null);
     };
 
-    const handleChange = (value, city = false) => {
-      if (!city) {
-        setSelectedStateVechile(value);
-      } else {
-        setStateSelectedCity(value);
-      }
-    };
 
     const handleCloseFilter = (event) => {
       if (
@@ -1362,18 +1361,10 @@ export const MapFilter = memo(
     const openSetting = Boolean(anchorEl);
     const id = openSetting ? "simple-popper" : undefined;
 
-    const searchSetting = [
-      { name: translate("All"), selected: true },
-      { name: translate("City"), selected: false },
-      { name: translate("Zone"), selected: false },
-      { name: translate("Location"), selected: false },
-    ];
 
-    const [checked, setChecked] = useState(false);
 
-    const handleChangeCollapse = () => {
-      setChecked((prev) => !prev);
-    };
+  
+  
 
     const [allList, setAllList] = useState([]);
 
@@ -1411,29 +1402,7 @@ export const MapFilter = memo(
       ]);
     }, [cityData, vechiles, zonesData, locationsData]);
 
-    const [filteredList, setFilteredList] = useState([]);
-    const [groubByData, setGroubByData] = useState([]);
-    useEffect(() => {
-      if (mapSearch && allList) {
-        const data = allList?.filter((el) =>
-          mapSearchType === "All"
-            ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-            : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-              el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-        );
-        console.log("allList", data, mapSearchType, allList);
 
-        var debounce_fun = _.debounce(function () {
-          setFilteredList(data);
-          setGroubByData(groupBy(data, "type"));
-        }, 2000);
-
-        debounce_fun();
-      } else {
-        setFilteredList([]);
-        setGroubByData(groupBy([], "type"));
-      }
-    }, [mapSearch, allList]);
 
     // useEffect(() => {
     //   if (!!filteredList.length) {
@@ -1735,6 +1704,7 @@ export const MapFilter = memo(
                       containersLiftsList={containersLiftsList}
                       setZoom={setZoom}
                       containersMarkerList={containersMarkerList}
+                      expanded={expanded} setExpanded={setExpanded}
                     />
                   </TabPanel>
                   <TabPanel value={value} index={1}>

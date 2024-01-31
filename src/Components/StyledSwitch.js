@@ -6,7 +6,7 @@ import { Switch } from '@mui/material';
 
 export const IOSSwitch = styled((props) => (
     <Switch focusVisibleClassName=".Mui-focusVisible" disableRipple {...props} />
-  ))(({ theme }) => ({
+  ))(({ theme,disableColor }) => ({
     width: 42,
     height: 26,
     padding: 0,
@@ -47,7 +47,7 @@ export const IOSSwitch = styled((props) => (
     },
     '& .MuiSwitch-track': {
       borderRadius: 26 / 2,
-      backgroundColor: '#EF0C1A',
+      backgroundColor:disableColor ? disableColor : '#EF0C1A',
       opacity: 1,
       transition: theme.transitions.create(['background-color'], {
         duration: 500,
