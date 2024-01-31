@@ -63,13 +63,13 @@ function VehicleRoute({
           marginLeft={"18px"}
           display={"flex"}
           alignItems={"center"}
+          gap={'35px'}
           justifyContent={"flex-start"}
         >
           <FormGroup>
             <FormControlLabel
               style={{
                 marginRight: "7px",
-                flexDirection: "column",
                 gap: "3px",
               }}
               control={
@@ -81,9 +81,20 @@ function VehicleRoute({
                 />
               }
               label={
+                <Box
+                display="inline-flex"
+                alignItems={"center"}
+                textAlign={"center"}
+                gap={"10px"}
+              >
+                <Box display="inline-flex" flexDirection={"column"}>
+                
+                </Box>
                 <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                  {translate("Pins")}
+                  {translate('Pins')}
                 </Typography>
+              </Box>
+              
               }
             />
           </FormGroup>
@@ -91,7 +102,6 @@ function VehicleRoute({
             <FormControlLabel
               style={{
                 marginRight: "7px",
-                flexDirection: "column",
                 gap: "3px",
               }}
               control={
@@ -101,9 +111,19 @@ function VehicleRoute({
                 />
               }
               label={
+                <Box
+                display="inline-flex"
+                alignItems={"center"}
+                textAlign={"center"}
+                gap={"10px"}
+              >
+                <Box display="inline-flex" flexDirection={"column"}>
+                
+                </Box>
                 <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                  {translate("Route")}
+                  {translate('Route')}
                 </Typography>
+              </Box>
               }
             />
           </FormGroup>
