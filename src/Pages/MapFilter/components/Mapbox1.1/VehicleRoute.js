@@ -14,6 +14,7 @@ import pinDrop from "../../../../assets/images/pin.svg";
 import routeImg from "../../../../assets/images/route.svg";
 import FilterCalendar from "./FilterCalendar";
 import FilterDestinations from "./FilterDestination";
+import { IOSSwitch } from "@/Components/StyledSwitch";
 
 function VehicleRoute({
   vechilesList,
@@ -62,54 +63,67 @@ function VehicleRoute({
           marginLeft={"18px"}
           display={"flex"}
           alignItems={"center"}
+          gap={'35px'}
           justifyContent={"flex-start"}
         >
           <FormGroup>
             <FormControlLabel
-              sx={{ flexDirection: "row-reverse" }}
+              style={{
+                marginRight: "7px",
+                gap: "3px",
+              }}
               control={
-                <Checkbox
-                  size={"small"}
-                  color={"success"}
+                <IOSSwitch
                   checked={pins}
-                  onChange={() => setShowPins(!pins)}
+                  onChange={(e) => {
+                    setShowPins(!pins);
+                  }}
                 />
               }
               label={
-                <Box display={"flex"} alignItems={"center"} gap={"7px"}>
-                  <img src={pinDrop} alt={"route"} />
-                  <Typography
-                    sx={{ color: "grey4.main", opacity: !checked2 ? 0.4 : 1 }}
-                    fontSize={"13px"}
-                  >
-                    {translate("Pins")}
-                  </Typography>
+                <Box
+                display="inline-flex"
+                alignItems={"center"}
+                textAlign={"center"}
+                gap={"10px"}
+              >
+                <Box display="inline-flex" flexDirection={"column"}>
+                
                 </Box>
+                <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                  {translate('Pins')}
+                </Typography>
+              </Box>
+              
               }
             />
           </FormGroup>
-
           <FormGroup>
             <FormControlLabel
-              sx={{ flexDirection: "row-reverse" }}
+              style={{
+                marginRight: "7px",
+                gap: "3px",
+              }}
               control={
-                <Checkbox
-                  size={"small"}
-                  color={"success"}
+                <IOSSwitch
                   checked={route}
                   onChange={() => setShowRoute(!route)}
                 />
               }
               label={
-                <Box display={"flex"} alignItems={"center"} gap={"7px"}>
-                  <img src={routeImg} alt={"route"} />
-                  <Typography
-                    sx={{ color: "grey4.main", opacity: !checked2 ? 0.4 : 1 }}
-                    fontSize={"13px"}
-                  >
-                    {translate("Route")}
-                  </Typography>
+                <Box
+                display="inline-flex"
+                alignItems={"center"}
+                textAlign={"center"}
+                gap={"10px"}
+              >
+                <Box display="inline-flex" flexDirection={"column"}>
+                
                 </Box>
+                <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                  {translate('Route')}
+                </Typography>
+              </Box>
               }
             />
           </FormGroup>

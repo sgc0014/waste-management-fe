@@ -147,7 +147,7 @@ export default function MultilevelPieChart({
       "groupBy",
       "eventObj?.sender",
       eventObj?.sender,
-      eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label
+      eventObj?.sender?.args?.dataSource
     );
 
     if (
@@ -157,7 +157,7 @@ export default function MultilevelPieChart({
       eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label
     ) {
       const label = eventObj?.data?.toolText?.split(",")[0] ?? "";
-
+      const actualValue = eventObj?.data?.toolText?.split(",")[1] ?? "";
       //prevent click on chart center from activating action
       if (!eventObj?.data?.toolText.toLowerCase().includes("bin")) {
         //check if category is clicked or outer layer is clicked(vechile,zone,city)
@@ -172,8 +172,8 @@ export default function MultilevelPieChart({
         ) {
           dispatch(onClickChart(label, name));
         } else {
-          const getCategoryName =
-            eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label;
+          let categoryList =
+            eventObj?.sender?.args?.dataSource?.category[0]?.category;
 
           if (groupBy && groupBy?.name.toLowerCase().includes("vehicle")) {
             dispatch(onClickChart(label, "selectedVechile", true));
@@ -185,8 +185,15 @@ export default function MultilevelPieChart({
           if (groupBy && groupBy?.name.toLowerCase().includes("zone")) {
             dispatch(onClickChart(label, "selectedZone", true));
           }
+          let selectedCat = categoryList.find(
+            (cat) => String(cat?.value) === String(actualValue)
+          );
+
+          console.log("selectedCategory", categoryList, selectedCat, label);
+          if (selectedCat) {
+            dispatch(onClickChart(selectedCat?.label, name));
+          }
           //set category
-          dispatch(onClickChart(getCategoryName, name));
         }
       }
     }
@@ -258,7 +265,7 @@ export default function MultilevelPieChart({
             chart: {
               ...chartConfig,
               showValues: "0",
-              plotToolText: "$label, $dataValue <br> $percentValue of total",
+              plotToolText: "$label,$value, <br> $percentValue of total",
               showPlotBorder: "1",
               pieborderthickness: "2",
               hoverfillcolor: "#CCCCCC",
