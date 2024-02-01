@@ -7,6 +7,8 @@ import {
   FormGroup,
   Grid,
   Typography,
+  TextField,
+  InputAdornment
 } from "@mui/material";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -15,6 +17,7 @@ import routeImg from "../../../../assets/images/route.svg";
 import FilterCalendar from "./FilterCalendar";
 import FilterDestinations from "./FilterDestination";
 import { IOSSwitch } from "@/Components/StyledSwitch";
+import { Search } from "@mui/icons-material";
 
 function VehicleRoute({
   vechilesList,
@@ -30,12 +33,22 @@ function VehicleRoute({
   const [checked1, setchecked1] = useState(false);
   const [checked2, setchecked2] = useState(true);
   const [selectAll, setSelectAll] = useState(true);
+  const [search, setSearch] = useState("");
+
 
   const {
     selectedVechile,
     vechiles,
     selectedDate: { dateFrom },
   } = useSelector((state) => state.mapReducer);
+
+  const filteredData = vechilesList.filter((el) =>
+  !!search.length
+    ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+      el?.name?.toLowerCase()?.includes(search?.toLowerCase())
+    : true
+);
+
 
   return (
     <Box>
@@ -137,9 +150,33 @@ function VehicleRoute({
               {/* <FormGroup style={{ transform: 'translateY(-8px) translateX(13px)' }}>
                 <FormControlLabel control={<Checkbox size='small' color={'success'} checked={selectAll} onChange={() => setSelectAll(prev => !prev)} />} />
               </FormGroup> */}
+            <Box display={"flex"} gap={"10px"} alignItems={"center"}>
+
               <Typography fontSize={"13px"}>
                 {translate("Vehicle Route Duration")}
               </Typography>
+              <TextField
+                sx={{
+                  maxWidth: "160px",
+                  mr: "10px",
+                }}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                variant="outlined"
+                placeholder={translate("Search")}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search />
+                    </InputAdornment>
+                  ),
+                  style: {
+                    height: "35px",
+                    borderRadius: "6px",
+                  },
+                }}
+              />
+              </Box>
             </Box>
           </Grid>
 
@@ -153,8 +190,8 @@ function VehicleRoute({
           </Grid> */}
           <Box pt={"10px"} maxHeight={"450px"} overflow={"auto"}>
             <Grid container spacing={1}>
-              {vechilesList &&
-                vechilesList?.map((data) => (
+              {filteredData &&
+                filteredData?.map((data) => (
                   <>
                     <Grid item xs={12}>
                       <Box display={"flex"} flexDirection={"column"}>
