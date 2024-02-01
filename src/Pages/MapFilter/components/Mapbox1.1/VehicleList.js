@@ -378,6 +378,7 @@ function VehicleList({
           selectedVechile={selectedVechile}
           Icon={<img src={wasteTruck} />}
         />
+        {console.log('newVechiles',newVechiles,'vechilesList',vechilesList)}
 
         <VehicleCollapse
           noFilter={true}
@@ -520,7 +521,7 @@ const VehicleCollapse = ({
         </Box>
 
      
-        <Box maxHeight={"400px"} sx={{ overflowX: "auto" }}>
+        <Box maxHeight={"400px"} pb={'20px'} sx={{ overflowX: "auto" }}>
           {data &&
             filteredData?.map((data) => (
               <VehicleShow
