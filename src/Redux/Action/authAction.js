@@ -2,6 +2,7 @@ import axios1 from "axios";
 import { Buffer } from "buffer";
 import axios from "../../axiosConfig.js";
 import {
+  CHECK_TOKEN_VALIDITY,
   GET_PROFILE_DETAILS,
   LOGIN,
   LOGIN_FAIL,
@@ -21,6 +22,7 @@ export const login = (data) => (dispatch) => {
       try {
         const { data: resData } = await axios1.get(
           process.env.REACT_APP_BASE_API_URL + `user/user_details/`,
+
           {
             headers: {
               Authorization: "Bearer " + response.data.token.access,
@@ -31,7 +33,6 @@ export const login = (data) => (dispatch) => {
       } catch (error) {
         console.log("error", error);
       }
-
       dispatch(getLoginResponse(response, userDetails));
     })
     .catch((e) => {
@@ -126,13 +127,32 @@ export const logoutAction = () => {
 export const getProfileDetails = (id) => (dispatch) =>
   axios
     .get(`user/getProfile/${id}/`)
-    .then((response) =>{
-      dispatch(getProfileDetailsResponse(response.data))
+    .then((response) => {
+      dispatch(getProfileDetailsResponse(response.data));
     })
     .catch((err) => {
       dispatch(logout());
     });
+export const checkIfTokenExpired = (id) => (dispatch) => {
+  dispatch(validityStart());
+  axios
+    .get("site_area/allSitesLimited/")
+    .then((response) => {
+      console.log("valid token");
+      return {
+        type: CHECK_TOKEN_VALIDITY,
+      };
+    })
+    .catch((err) => {
+      dispatch(logout());
+    });
+};
 
+export const validityStart = () => {
+  return {
+    type: CHECK_TOKEN_VALIDITY,
+  };
+};
 export const getProfileDetailsResponse = (profile) => {
   return { type: GET_PROFILE_DETAILS, payload: profile };
 };
