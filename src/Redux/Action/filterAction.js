@@ -1473,7 +1473,7 @@ export const filterStart = () => async (dispatch, getState) => {
     
 
   try {
-    const queryParams = filterQueryParams(authState, filterState);
+    const queryParams = filterQueryParams(authState, filterState,false,getState);
 
     const { selectedRange, isFlexible, dashboardType } = filterState;
     if (dashboardType === 'truck') {
