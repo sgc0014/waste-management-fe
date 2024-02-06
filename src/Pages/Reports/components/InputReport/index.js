@@ -131,8 +131,16 @@ export default function Input3Report() {
     serialsList,
     selectSerial,
     inputVechiles,
-    dashboardType
+    dashboardType,
+    selectedSite,
+    selectedRegion,
   } = useSelector((state) => state.filterReducer);
+
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const authState = useSelector((state) => state.authReducer);
   const userCountry = authState?.AuthData?.country;
@@ -148,12 +156,44 @@ export default function Input3Report() {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
+      const finalZoneId =
+      !!selectedZone.length && !!Zones.length
+        ? Zones.filter((d) => selectedZone?.includes(d?.name))
+            .map((el) => el?.id)
+            .reduce((f, s) => `${f}','${s}`)
+        : undefined;
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
       : undefined;
+      const finalCityId =
+      !!selectedCity.length && !!Cities.length
+        ? Cities.filter((d) => selectedCity?.includes(d?.name))
+            .map((el) => el?.id)
+            .reduce((f, s) => `${f}','${s}`)
+        : undefined;
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
+      const finalRegion = !!selectedRegion.length
+      ? selectedRegion.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalRegionId =
+      !!selectedRegion.length && !!Region.length
+        ? Region.filter((d) => selectedRegion?.includes(d?.name))
+            .map((el) => el?.id)
+            .reduce((f, s) => `${f}','${s}`)
+        : undefined;
+
+        const finalSite = !!selectedSite.length
+        ? selectedSite.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+  
+      const finalSiteId =
+        !!selectedSite.length && !!Sites.length
+          ? Sites.filter((d) => selectedSite?.includes(d?.name))
+              .map((el) => el?.id)
+              .reduce((f, s) => `${f}','${s}`)
+          : undefined;
 
     const finalMeasure = !!selectedMeasures.length
       ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
@@ -186,7 +226,15 @@ export default function Input3Report() {
       serial: finalSerial ? "'" + finalSerial + "'" : undefined,
 
       // zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+      zone_id_list: finalZoneId ? "'" + finalZoneId + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
+      city_id_list: finalCityId ? "'" + finalCityId + "'" : undefined,
+      site: finalSite ? "'" + finalSite + "'" : undefined,
+      site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
+      region: finalRegion ? "'" + finalRegion + "'" : undefined,
+      region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
+    
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
