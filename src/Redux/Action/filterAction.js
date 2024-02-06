@@ -120,7 +120,7 @@ export const setFilter = (data) => {
     const authState = getState().authReducer;
     const filterState = getState().filterReducer;
     //add filter data to url
-    filterQueryParams(authState, filterState);
+    filterQueryParams(authState, filterState, false, getState);
   };
 };
 
@@ -133,7 +133,7 @@ export const setAllFilter = (data) => {
     const authState = getState().authReducer;
     const filterState = getState().filterReducer;
     //add filter data to url
-    filterQueryParams(authState, filterState);
+    filterQueryParams(authState, filterState, false, getState);
   };
 };
 
@@ -146,7 +146,7 @@ export const setFilterControl = (data) => {
     const authState = getState().authReducer;
     const filterState = getState().filterReducer;
     //add filter control data to url
-    filterQueryParams(authState, filterState);
+    filterQueryParams(authState, filterState, false, getState);
   };
 };
 export const reset = () => ({
@@ -171,8 +171,13 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
   try {
     dispatch(fetchMarkerStart());
-    const queryParams = filterQueryParams(authState, filterState);
-    if (filterState.dashboardType === 'truck') {
+    const queryParams = filterQueryParams(
+      authState,
+      filterState,
+      false,
+      getState
+    );
+    if (filterState.dashboardType === "truck") {
       const { data } = await axios.get(`api/map_list`, {
         params: {
           ...queryParams,
@@ -529,7 +534,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   }
 };
 
-export const filterQueryParams = (authState, filterState, noQuery = false) => {
+export const filterQueryParams = (
+  authState,
+  filterState,
+  noQuery = false,
+  getState
+) => {
   const {
     zones,
     destinations,
@@ -573,6 +583,12 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     selectedRegion
   } = filterState;
   const userCountry = authState?.AuthData?.country;
+
+  const { Cities } = getState().cityReducer;
+  const { Sites } = getState().siteReducer;
+  const { Region } = getState().regionReducer;
+  const { Zones } = getState().zoneReducer;
+  const { Vehicles } = getState().fleetReducer;
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
@@ -647,16 +663,36 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
-  console.log('selectSerial===>', selectSerial);
+
+  const finalZoneId =
+    !!selectedZone.length && !!Zones.length
+      ? Zones.filter((d) => selectedZone?.includes(d?.name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : undefined;
+
+  const finalCityId =
+    !!selectedCity.length && !!Cities.length
+      ? Cities.filter((d) => selectedCity?.includes(d?.name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : undefined;
+  const finalVehicleId =
+    !!selectedVechile.length && !!Vehicles.length
+      ? Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
+          (el) => el?.id
+        )
+      : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -687,25 +723,43 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const finalSite = !!selectedSite.length
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
     : undefined;
+
+  const finalSiteId =
+    !!selectedSite.length && !!Sites.length
+      ? Sites.filter((d) => selectedSite?.includes(d?.name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalRegion = !!selectedRegion.length
     ? selectedRegion.reduce((f, s) => `${f}','${s}`)
     : undefined;
+  const finalRegionId =
+    !!selectedRegion.length && !!Region.length
+      ? Region.filter((d) => selectedRegion?.includes(d?.name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+    zone_id_list: finalZoneId ? "'" + finalZoneId + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    city_id_list: finalCityId ? "'" + finalCityId + "'" : undefined,
     site: finalSite ? "'" + finalSite + "'" : undefined,
+    site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
     region: finalRegion ? "'" + finalRegion + "'" : undefined,
+    region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
     serial:
       finalSerial && dashboardType === 'input3'
         ? "'" + finalSerial + "'"
         : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-    occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
-    occurence_to: selectedDate?.dateTo ?? '2022-01-01',
-    blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
-    green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
-    orange_count: selectBinColorOptions?.includes('color_orange')
+    vehicle_ids: finalVehicleId ? finalVehicleId : undefined,
+    occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
+    occurence_to: selectedDate?.dateTo ?? "2022-01-01",
+    blue_count: selectBinColorOptions?.includes("color_blue") ? 1 : undefined,
+    green_count: selectBinColorOptions?.includes("color_green") ? 1 : undefined,
+    orange_count: selectBinColorOptions?.includes("color_orange")
       ? 1
       : undefined,
     unknown_count: selectBinColorOptions?.includes('color_unknown')
@@ -753,7 +807,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
 export const filterWeightQueryParams = (
   authState,
   filterState,
-  noQuery = false
+  noQuery = false,
+  getState
 ) => {
   const {
     zones,
@@ -800,6 +855,13 @@ export const filterWeightQueryParams = (
     selectedExitPoint
   } = filterState;
   const userCountry = authState?.AuthData?.country;
+
+  const { Cities } = getState().cityReducer;
+  const { Sites } = getState().siteReducer;
+  const { Region } = getState().regionReducer;
+  const { Zones } = getState().zoneReducer;
+  const { Vehicles } = getState().fleetReducer;
+
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
@@ -879,16 +941,36 @@ export const filterWeightQueryParams = (
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
-  console.log('selectSerial===>', selectSerial);
+
+  const finalZoneId =
+    !!selectedZone.length && !!Zones.length
+      ? Zones.filter((d) => selectedZone?.includes(d?.name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : undefined;
+
+  const finalCityId =
+    !!selectedCity.length && !!Cities.length
+      ? Cities.filter((d) => selectedCity?.includes(d?.name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : undefined;
+  const finalVehicleId =
+    !!selectedVechile.length && !!Vehicles.length
+      ? Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
+          (el) => el?.id
+        )
+      : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -909,9 +991,22 @@ export const filterWeightQueryParams = (
   const finalSite = !!selectedSite.length
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
     : undefined;
+
+  const finalSiteId =
+    !!selectedSite.length && !!Sites.length
+      ? Sites.filter((d) => selectedSite?.includes(d?.name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalRegion = !!selectedRegion.length
     ? selectedRegion.reduce((f, s) => `${f}','${s}`)
     : undefined;
+  const finalRegionId =
+    !!selectedRegion.length && !!Region.length
+      ? Region.filter((d) => selectedRegion?.includes(d?.name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalEntrance = !!selectedEntrancePoint.length
     ? selectedEntrancePoint.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -919,10 +1014,14 @@ export const filterWeightQueryParams = (
     ? selectedExitPoint.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const params = {
-    zones: finalZone ? "'" + finalZone + "'" : undefined,
+    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+    zone_id_list: finalZoneId ? "'" + finalZoneId + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
-    sites: finalSite ? "'" + finalSite + "'" : undefined,
-    regions: finalRegion ? "'" + finalRegion + "'" : undefined,
+    city_id_list: finalCityId ? "'" + finalCityId + "'" : undefined,
+    site: finalSite ? "'" + finalSite + "'" : undefined,
+    site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
+    region: finalRegion ? "'" + finalRegion + "'" : undefined,
+    region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
     entrance_locations: finalEntrance ? "'" + finalEntrance + "'" : undefined,
     exit_locations: finalExit ? "'" + finalExit + "'" : undefined,
     serial:
@@ -1045,8 +1144,12 @@ export const containerFilterQueryParams = (
     selectedRegion,
     selectedSite
   } = filterState;
-  const { allSite } = getState().siteReducer;
-  const { allRegion } = getState().regionReducer;
+
+  const { Cities } = getState().cityReducer;
+  const { Sites } = getState().siteReducer;
+  const { Region } = getState().regionReducer;
+  const { Zones } = getState().zoneReducer;
+  const { Vehicles } = getState().fleetReducer;
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
@@ -1135,6 +1238,12 @@ export const containerFilterQueryParams = (
     !selectedZone.includes("'all'")
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
+  const finalZoneId =
+    !!selectedZone.length && !!Zones.length
+      ? Zones.filter((d) => selectedZone?.includes(d?.name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
   const finalCity =
     !!selectedCity.length &&
@@ -1142,18 +1251,42 @@ export const containerFilterQueryParams = (
     !selectedCity.includes("'all'")
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
       : undefined;
+  const finalCityId =
+    !!selectedCity.length && !!Cities.length
+      ? Cities.filter((d) => selectedCity?.includes(d?.name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalRegion = !!selectedRegion.length
     ? selectedRegion.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalSite = !!selectedSite.length
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
     : undefined;
+  const finalSiteId =
+    !!selectedSite.length && !!Sites.length
+      ? Sites.filter((d) => selectedSite?.includes(d?.name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalRegionId =
+    !!selectedRegion.length && !!Region.length
+      ? Region.filter((d) => selectedRegion?.includes(d?.name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
   const finalVechile =
     !!selectedVechile.length &&
     !selectedVechile.includes('all') &&
     !selectedVechile.includes("'all'")
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalVehicleId =
+    !!selectedVechile.length && !!Vehicles.length
+      ? Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
+          (el) => el?.id
+        )
       : undefined;
   const finalDriverClass = !!selectedDriverClass.length
     ? selectedDriverClass.reduce((f, s) => `${f}','${s}`)
@@ -1246,9 +1379,13 @@ export const containerFilterQueryParams = (
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+    zone_id_list: finalZoneId ? "'" + finalZoneId + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    city_id_list: finalCityId ? "'" + finalCityId + "'" : undefined,
     site: finalSite ? "'" + finalSite + "'" : undefined,
+    site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
     region: finalRegion ? "'" + finalRegion + "'" : undefined,
+    region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
     // city_list: finalType ? "'" + finalType + "'" : "all",
     imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
 
@@ -1333,6 +1470,7 @@ export const filterStart = () => async (dispatch, getState) => {
   const authState = getState().authReducer;
 
   dispatch(filterBegin());
+    
 
   try {
     const queryParams = filterQueryParams(authState, filterState);
@@ -2064,9 +2202,14 @@ export const fetchAverageFilterData = () => async (dispatch, getState) => {
           .endOf('week')
           .format('YYYY-MM-DD')
       : moment(filterState?.selectedDate?.dateFrom)
-          .endOf('quarter')
-          .format('YYYY-MM-DD');
-    const queryParams1 = filterQueryParams(authState, filterState, true);
+          .endOf("quarter")
+          .format("YYYY-MM-DD");
+    const queryParams1 = filterQueryParams(
+      authState,
+      filterState,
+      true,
+      getState
+    );
 
     const [averageResponse] = await Promise.all([
       axios.get(`api/get_average`, {
@@ -2202,8 +2345,13 @@ export const filterReport =
     } = filterState;
 
     try {
-      const queryParams = filterQueryParams(authState, filterState);
-      if (dashboardType === 'truck') {
+      const queryParams = filterQueryParams(
+        authState,
+        filterState,
+        false,
+        getState
+      );
+      if (dashboardType === "truck") {
         let detailedResponse = {},
           summaryResponse = {},
           mainResponse = {};
@@ -2896,7 +3044,36 @@ export const favoriteDashboard =
 
     try {
       const power_filter_value = window.location.search.slice(1); //remove ? at begining
-      const queryParams = filterQueryParams(authState, filterState);
+      let queryParams = filterQueryParams(
+        authState,
+        filterState,
+        false,
+        getState
+      );
+      if (filterState?.dashboardType === "truck") {
+        queryParams = filterQueryParams(
+          authState,
+          filterState,
+          false,
+          getState
+        );
+      } else if (filterState?.dashboardType === "container") {
+        queryParams = containerFilterQueryParams(
+          authState,
+          filterState,
+          false,
+          getState
+        );
+      } else if (filterState?.dashboardType === "input3") {
+        queryParams = filterQueryParams(
+          authState,
+          filterState,
+          false,
+          getState
+        );
+      } else {
+        queryParams = filterWeightQueryParams(authState, filterState);
+      }
 
       let body = {};
       let edit = false;
@@ -3227,7 +3404,12 @@ export const fetchWasteBinMore = () => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
 
   try {
-    const queryParams = filterQueryParams(authState, filterState);
+    const queryParams = filterQueryParams(
+      authState,
+      filterState,
+      false,
+      getState
+    );
 
     const { data } = await axios.get(`api/map_list`, {
       params: {
