@@ -17,7 +17,7 @@ import clsx from "clsx";
 import React, { useState } from "react";
 
 import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
-import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import { saveWorkplanPolicySave, saveWorkplanSave, setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import { translate } from "@/helpers/common";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "../../../../layout.module.css";
@@ -306,6 +306,9 @@ function Policy({
                             setNameMode("saved");
                             setName(enteredName);
                             setPolicyMode("view");
+                            dispatch(setWorkplanAllFilter({
+                              policyName:enteredName
+                            }))
                           }}
                           variant="contained"
                           color={"success"}
@@ -631,7 +634,10 @@ function Policy({
                                   })
                                 );
                               } else {
+                                dispatch(saveWorkplanPolicySave(()=>{
                                 setCreate((prev) => !prev);
+
+                                }))
                               }
                             }}
                           >

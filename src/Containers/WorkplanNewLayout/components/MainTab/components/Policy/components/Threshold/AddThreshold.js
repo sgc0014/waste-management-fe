@@ -119,6 +119,7 @@ const ThresholdAdd = ({}) => {
     selectedRuleList,
     thresholdList,
     target,
+    is_overwrite_container_full_alarm
   } = useSelector((state) => state.workplanReducer);
   const {
     name,
@@ -155,12 +156,7 @@ const ThresholdAdd = ({}) => {
 
   const [thresholdName, setThresholdName] = useState(null);
 
-  const [repeat, setRepeat] = useState("daily");
-  const [period, setPeriod] = useState(1);
 
-  const [modeRule, setModeRule] = useState("");
-
-  const [enableTab, setEnableTab] = useState(null);
 
   const handleNameChange = (value) => {
     setThresholdName(value);
@@ -175,80 +171,16 @@ const ThresholdAdd = ({}) => {
       })
     );
   };
-
-  const handleSaveThreshold = () => {
-    if (selectedRuleList && selectedRuleList.length > 0) {
-      dispatch(
-        setWorkplanAllFilter({
-          thresholdList: [
-            ...thresholdList?.filter((el) => el?.id !== threshold?.id),
-            threshold,
-          ],
-        })
-      );
-    } else {
-      toast.error("Please select atleast one waste category");
-    }
-
-    setThresholdName(null);
-  };
-
-  const handleSaveRule = () => {
+  const handleOverrite = (value) => {
     dispatch(
-      saveWorkplanRuleSave(() => {
-        dispatch(
-          setWorkplanAllFilter({
-            newRule: null,
-          })
-        );
+      setWorkplanAllFilter({
+        is_overwrite_container_full_alarm: value,
       })
     );
   };
+
 
   const [open, setOpen] = React.useState(false);
-
-  const handleClick = (event) => {
-    event.stopPropagation();
-    console.log("parent clck ");
-
-    setOpen((prev) => !prev);
-  };
-
-  const [checkedRuleList, setCheckedRuleList] = useState([]);
-
-  const handleClose = () => {
-    console.log("handleClose");
-    setOpen(false);
-  };
-
-  const handleAddRule = (data) => {
-    dispatch(
-      setWorkplanAllFilter({
-        selectedRuleList: [...selectedRuleList, data?.id],
-      })
-    );
-  };
-  const handleRemoveRule = (data) => {
-    dispatch(
-      setWorkplanAllFilter({
-        selectedRuleList: selectedRuleList?.filter((el) => el !== data?.id),
-      })
-    );
-  };
-
-  const handleSelect = (e) => {
-    console.log("checklist", e.target.value, checkedRuleList, selectedRuleList);
-    if (e.target.checked) {
-      setCheckedRuleList([...checkedRuleList, Number(e.target.value)]);
-    } else {
-      setCheckedRuleList(
-        checkedRuleList.filter((el) => el !== Number(e.target.value))
-      );
-    }
-  };
-  React.useEffect(() => {
-    setCheckedRuleList(selectedRuleList);
-  }, []);
 
   React.useEffect(() => {
     dispatch(
@@ -266,7 +198,6 @@ const ThresholdAdd = ({}) => {
     }
   }, []);
 
-  console.log("checkrulelist", checkedRuleList);
 
   const [search, setSearch] = useState("");
   const [filtered, setfiltered] = useState([]);
@@ -459,6 +390,7 @@ const ThresholdAdd = ({}) => {
                   className="form-check-input"
                   onChange={(e) => {
                     setEnableOrride((prev) => !prev);
+                    handleOverrite(!enableOrride)
                   }}
                   style={{
                     margin: "-8px 9px 9px 9px",

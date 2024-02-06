@@ -66,7 +66,7 @@ function Target({ setActiveTab }) {
     {
       name: translate("Collected Weight(Tn)"),
       range: collectedWeight,
-      id: "collectedWeight",
+      id: "collection_container_weight",
       customMinValue: 0,
       customMaxValue: 30,
     },
