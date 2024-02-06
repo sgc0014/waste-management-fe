@@ -679,7 +679,8 @@ export const filterQueryParams = (
 
   const finalZoneId =
     !!selectedZone.length && !!Zones.length
-      ? Zones.filter((d) => selectedZone?.includes(d?.name))
+      ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length &&
+        Zones.filter((d) => selectedZone?.includes(d?.name))
           .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -690,7 +691,8 @@ export const filterQueryParams = (
 
   const finalCityId =
     !!selectedCity.length && !!Cities.length
-      ? Cities.filter((d) => selectedCity?.includes(d?.name))
+      ? !!Cities.filter((d) => selectedCity?.includes(d?.name)).length &&
+        Cities.filter((d) => selectedCity?.includes(d?.name))
           .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -702,7 +704,9 @@ export const filterQueryParams = (
     : undefined;
   const finalVehicleId =
     !!selectedVechile.length && !!Vehicles.length
-      ? Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
+      ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+          .length &&
+        Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
           (el) => el?.id
         )
       : undefined;
@@ -739,7 +743,8 @@ export const filterQueryParams = (
 
   const finalSiteId =
     !!selectedSite.length && !!Sites.length
-      ? Sites.filter((d) => selectedSite?.includes(d?.name))
+      ? !!Sites.filter((d) => selectedSite?.includes(d?.name)).length &&
+        Sites.filter((d) => selectedSite?.includes(d?.name))
           .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -748,7 +753,8 @@ export const filterQueryParams = (
     : undefined;
   const finalRegionId =
     !!selectedRegion.length && !!Region.length
-      ? Region.filter((d) => selectedRegion?.includes(d?.name))
+      ? !!Region.filter((d) => selectedRegion?.includes(d?.name)).length &&
+        Region.filter((d) => selectedRegion?.includes(d?.name))
           .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -960,7 +966,8 @@ export const filterWeightQueryParams = (
 
   const finalZoneId =
     !!selectedZone.length && !!Zones.length
-      ? Zones.filter((d) => selectedZone?.includes(d?.name))
+      ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length &&
+        Zones.filter((d) => selectedZone?.includes(d?.name))
           .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -971,7 +978,8 @@ export const filterWeightQueryParams = (
 
   const finalCityId =
     !!selectedCity.length && !!Cities.length
-      ? Cities.filter((d) => selectedCity?.includes(d?.name))
+      ? !!Cities.filter((d) => selectedCity?.includes(d?.name)).length &&
+        Cities.filter((d) => selectedCity?.includes(d?.name))
           .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -983,7 +991,9 @@ export const filterWeightQueryParams = (
     : undefined;
   const finalVehicleId =
     !!selectedVechile.length && !!Vehicles.length
-      ? Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
+      ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+          .length &&
+        Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
           (el) => el?.id
         )
       : undefined;
@@ -1010,7 +1020,8 @@ export const filterWeightQueryParams = (
 
   const finalSiteId =
     !!selectedSite.length && !!Sites.length
-      ? Sites.filter((d) => selectedSite?.includes(d?.name))
+      ? !!Sites.filter((d) => selectedSite?.includes(d?.name)).length &&
+        Sites.filter((d) => selectedSite?.includes(d?.name))
           .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -1019,7 +1030,8 @@ export const filterWeightQueryParams = (
     : undefined;
   const finalRegionId =
     !!selectedRegion.length && !!Region.length
-      ? Region.filter((d) => selectedRegion?.includes(d?.name))
+      ? !!Region.filter((d) => selectedRegion?.includes(d?.name)).length &&
+        Region.filter((d) => selectedRegion?.includes(d?.name))
           .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -1283,7 +1295,8 @@ export const containerFilterQueryParams = (
       : undefined;
   const finalZoneId =
     !!selectedZone.length && !!Zones.length
-      ? Zones.filter((d) => selectedZone?.includes(d?.name))
+      ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length &&
+        Zones.filter((d) => selectedZone?.includes(d?.name))
           .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -1296,7 +1309,8 @@ export const containerFilterQueryParams = (
       : undefined;
   const finalCityId =
     !!selectedCity.length && !!Cities.length
-      ? Cities.filter((d) => selectedCity?.includes(d?.name))
+      ? !!Cities.filter((d) => selectedCity?.includes(d?.name)).length &&
+        Cities.filter((d) => selectedCity?.includes(d?.name))
           .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -1308,13 +1322,15 @@ export const containerFilterQueryParams = (
     : undefined;
   const finalSiteId =
     !!selectedSite.length && !!Sites.length
-      ? Sites.filter((d) => selectedSite?.includes(d?.name))
+      ? !!Sites.filter((d) => selectedSite?.includes(d?.name)).length &&
+        Sites.filter((d) => selectedSite?.includes(d?.name))
           .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
       : undefined;
   const finalRegionId =
     !!selectedRegion.length && !!Region.length
-      ? Region.filter((d) => selectedRegion?.includes(d?.name))
+      ? !!Region.filter((d) => selectedRegion?.includes(d?.name)).length &&
+        Region.filter((d) => selectedRegion?.includes(d?.name))
           .map((el) => el?.id)
           .reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -1327,7 +1343,9 @@ export const containerFilterQueryParams = (
       : undefined;
   const finalVehicleId =
     !!selectedVechile.length && !!Vehicles.length
-      ? Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
+      ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+          .length &&
+        Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
           (el) => el?.id
         )
       : undefined;
