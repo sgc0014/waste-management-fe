@@ -167,7 +167,8 @@ export default function ContainerReport() {
       : undefined;
     const finalZoneId =
       !!selectedZone.length && !!Zones.length
-        ? Zones.filter((d) => selectedZone?.includes(d?.name))
+        ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length &&
+          Zones.filter((d) => selectedZone?.includes(d?.name))
             .map((el) => el?.id)
             .reduce((f, s) => `${f}','${s}`)
         : undefined;
@@ -178,7 +179,8 @@ export default function ContainerReport() {
         : undefined;
     const finalCityId =
       !!selectedCity.length && !!Cities.length
-        ? Cities.filter((d) => selectedCity?.includes(d?.name))
+        ? !!Cities.filter((d) => selectedCity?.includes(d?.name)).length &&
+          Cities.filter((d) => selectedCity?.includes(d?.name))
             .map((el) => el?.id)
             .reduce((f, s) => `${f}','${s}`)
         : undefined;
@@ -190,7 +192,8 @@ export default function ContainerReport() {
       : undefined;
     const finalRegionId =
       !!selectedRegion.length && !!Region.length
-        ? Region.filter((d) => selectedRegion?.includes(d?.name))
+        ? !!Region.filter((d) => selectedRegion?.includes(d?.name)).length &&
+          Region.filter((d) => selectedRegion?.includes(d?.name))
             .map((el) => el?.id)
             .reduce((f, s) => `${f}','${s}`)
         : undefined;
@@ -199,13 +202,15 @@ export default function ContainerReport() {
       : undefined;
     const finalSiteId =
       !!selectedSite.length && !!Sites.length
-        ? Sites.filter((d) => selectedSite?.includes(d?.name))
+        ? !!Sites.filter((d) => selectedSite?.includes(d?.name)).length &&
+          Sites.filter((d) => selectedSite?.includes(d?.name))
             .map((el) => el?.id)
             .reduce((f, s) => `${f}','${s}`)
         : undefined;
     const finalVechile =
       !!selectedVechile.length && !selectedVechile.includes("all")
-        ? selectedVechile.reduce((f, s) => `${f}','${s}`)
+        ? !!selectedVechile.reduce((f, s) => `${f}','${s}`).length &&
+          selectedVechile.reduce((f, s) => `${f}','${s}`)
         : undefined;
     const finalVehicleId =
       !!selectedVechile.length && !!Vehicles.length
