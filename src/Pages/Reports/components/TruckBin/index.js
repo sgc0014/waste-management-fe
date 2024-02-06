@@ -152,9 +152,9 @@ export default function TruckReport() {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalZoneId =
+      const finalZoneId =
       !!selectedZone.length && !!Zones.length
-        ? Zones.filter((d) => selectedZone?.includes(d?.name))
+        ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length && Zones.filter((d) => selectedZone?.includes(d?.name))
             .map((el) => el?.id)
             .reduce((f, s) => `${f}','${s}`)
         : undefined;
@@ -163,7 +163,8 @@ export default function TruckReport() {
       : undefined;
     const finalCityId =
       !!selectedCity.length && !!Cities.length
-        ? Cities.filter((d) => selectedCity?.includes(d?.name))
+        ? !!Cities.filter((d) => selectedCity?.includes(d?.name)).length &&
+          Cities.filter((d) => selectedCity?.includes(d?.name))
             .map((el) => el?.id)
             .reduce((f, s) => `${f}','${s}`)
         : undefined;
@@ -171,27 +172,34 @@ export default function TruckReport() {
       ? selectedSite.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
-    const finalSiteId =
-      !!selectedSite.length && !!Sites.length
-        ? Sites.filter((d) => selectedSite?.includes(d?.name))
+    const finalRegionId =
+      !!selectedRegion.length && !!Region.length
+        ? !!Region.filter((d) => selectedRegion?.includes(d?.name)).length &&
+          Region.filter((d) => selectedRegion?.includes(d?.name))
             .map((el) => el?.id)
             .reduce((f, s) => `${f}','${s}`)
         : undefined;
+
+    const finalSiteId =
+      !!selectedSite.length && !!Sites.length
+        ? !!Sites.filter((d) => selectedSite?.includes(d?.name)).length &&
+          Sites.filter((d) => selectedSite?.includes(d?.name))
+            .map((el) => el?.id)
+            .reduce((f, s) => `${f}','${s}`)
+        : undefined;
+
     const finalRegion = !!selectedRegion.length
       ? selectedRegion.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalRegionId =
-      !!selectedRegion.length && !!Region.length
-        ? Region.filter((d) => selectedRegion?.includes(d?.name))
-            .map((el) => el?.id)
-            .reduce((f, s) => `${f}','${s}`)
-        : undefined;
+
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
     const finalVehicleId =
       !!selectedVechile.length && !!Vehicles.length
-        ? Vehicles.filter((d) =>
+        ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+            .length &&
+          Vehicles.filter((d) =>
             selectedVechile?.includes(d?.vehicle_name)
           ).map((el) => el?.id)
         : undefined;
