@@ -1025,6 +1025,8 @@ export const saveWorkplanPolicySave = (cb) => async (dispatch, getState) => {
             workplanState?.target?.collectedContainerNumber[1],
 
           working_hour: workplanState?.target?.workingHours[1],
+          managed_routes:[],
+          priority:1
         }
       );
 
