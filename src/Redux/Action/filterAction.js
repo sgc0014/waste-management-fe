@@ -74,12 +74,12 @@ const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
 };
 
 export const onClickChart =
-  (label, name, dontAllowDeselection = false, checkForFavorite = false) =>
+  (label, name, dontAllowDeselection = false, checkForFavorite = false,allowFilter=true) =>
   async (dispatch, getState) => {
     const filterState = getState().filterReducer;
     if (filterState[name].includes(label)) {
       //if filterState[name] === 1 it means solo vechile is selected so reset it
-      if (filterState[name].length > 1) {
+      if (filterState[name].length > 1  ) {
         dispatch(setFilter({ name: name, value: [label] }));
       } else {
         //if true dont allow reseting state. This is used in multilevel chart
@@ -106,7 +106,7 @@ export const onClickChart =
     } else {
       dispatch(setFilter({ name: name, value: [label] }));
     }
-    if (!dontAllowDeselection) {
+    if (!dontAllowDeselection && allowFilter) {
       dispatch(filterStart());
     }
   };
