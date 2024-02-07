@@ -188,7 +188,7 @@ const Logic = ({
           enableTab={enableTab}
           handleSetTab={handleSetTab}
         />
-        <Priority
+        {/* <Priority
           setEnableTab={setEnableTab}
           setParentSelected={setParentSelected}
           parentSelected={parentSelected}
@@ -280,7 +280,7 @@ const Logic = ({
                 </Box>
               ))}
           </Box>
-        </CollapseList>
+        </CollapseList> */}
       </Box>
     </Box>
   );

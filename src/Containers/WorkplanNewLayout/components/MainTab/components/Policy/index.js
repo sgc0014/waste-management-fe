@@ -14,10 +14,17 @@ import "@/Css/LocationTable.css";
 
 import { Box } from "@mui/system";
 import clsx from "clsx";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
-import { saveWorkplanPolicySave, saveWorkplanSave, setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import {
+  deleteWorkplanPolicySave,
+  fetchWorkplanPolicySave,
+  fetchWorkplanPolicyStart,
+  saveWorkplanPolicySave,
+  saveWorkplanSave,
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
 import { translate } from "@/helpers/common";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "../../../../layout.module.css";
@@ -50,6 +57,8 @@ import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { isArray } from "lodash";
 import { ContainedButton, FillButton } from "@/Components/Buttons";
 import SelectedSource from "./components/SelectedSource";
+import moment from "moment";
+import CustomDialog from "@/Components/CustomDialog";
 
 const Typography5 = styled((props) => {
   const { ...other } = props;
@@ -110,20 +119,15 @@ function Policy({
   setSelectedMeasure,
   stateGroupBy,
   setStateGroupBy,
-  newWorkplanMode,
-  selectedVechile,
-  setSelectedVechile,
-  enableEdit,
-  visited,
-  handleFilter,
+ 
   stateDashboardType,
   setStateDashboardType,
 }) {
   const dispatch = useDispatch();
   const { Vehicles } = useSelector((state) => state.fleetReducer);
-  const { driverList, wasteOrigin } = useSelector(
-    (state) => state.workplanReducer
-  );
+  const { driverList, wasteOrigin, workplanPolicyLoading, workplanPolicy } =
+    useSelector((state) => state.workplanReducer);
+    console.log('workplanPolicy',workplanPolicy)
 
   const { thresholdTab: value, allSelectedRuleList } = useSelector(
     (state) => state.workplanReducer
@@ -142,6 +146,12 @@ function Policy({
       })
     );
   };
+
+  useEffect(() => {
+    dispatch(fetchWorkplanPolicySave())
+   
+  }, [])
+  
 
   const Icon = (color = "#7239EA") => {
     return (
@@ -190,7 +200,7 @@ function Policy({
       <Box>
         <Box
           onClick={() => {
-            setActiveTab(activeTab === 'analytic' ? null : 'analytic')
+            setActiveTab(activeTab === "analytic" ? null : "analytic");
 
             setTimeout(() => {
               toggleExpand(activeTab ? false : true);
@@ -228,8 +238,8 @@ function Policy({
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
           dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
         >
-          <Box display={"flex"} alignItems={"start"} gap={"10px"}>
-            <Box pr={"12px"} width={create ? "33%" : "45%"} minHeight={"405px"}>
+          <Box display={"flex"} alignItems={"start"} pr={'10px'}>
+            <Box width={create ? "33%" : "45%"} minHeight={"405px"}>
               {!create ? (
                 <Box mb={"15px"}>
                   <Box
@@ -258,8 +268,17 @@ function Policy({
                     />
                   </Box>
 
-                  <Box pt={"20px"}>
-                    <SinglePolicy Vehicles={Vehicles} driverList={driverList} />
+                  <Box pt={"20px"} maxHeight={'337px'} overflow={'auto'} pr={'26px'}>
+                    {workplanPolicy &&
+                      workplanPolicy.map((policy) => (
+                        <SinglePolicy
+                          policy={policy}
+                          Vehicles={Vehicles}
+                          driverList={driverList}
+                          create={create}
+                          setCreate={setCreate}
+                        />
+                      ))}
                     <SinglePolicy Vehicles={Vehicles} driverList={driverList} />
                   </Box>
                 </Box>
@@ -306,9 +325,11 @@ function Policy({
                             setNameMode("saved");
                             setName(enteredName);
                             setPolicyMode("view");
-                            dispatch(setWorkplanAllFilter({
-                              policyName:enteredName
-                            }))
+                            dispatch(
+                              setWorkplanAllFilter({
+                                policyName: enteredName,
+                              })
+                            );
                           }}
                           variant="contained"
                           color={"success"}
@@ -356,7 +377,7 @@ function Policy({
                                   sx={{
                                     color: (theme) =>
                                       theme.palette.success.main,
-                                      padding:0
+                                    padding: 0,
                                   }}
                                   style={{ fontSize: "16px", fontWeight: 400 }}
                                 >
@@ -634,15 +655,20 @@ function Policy({
                                   })
                                 );
                               } else {
-                                dispatch(saveWorkplanPolicySave(()=>{
-                                setCreate((prev) => !prev);
-
-                                }))
+                                if (!workplanPolicyLoading) {
+                                  dispatch(
+                                    saveWorkplanPolicySave(() => {
+                                      setCreate((prev) => !prev);
+                                    })
+                                  );
+                                }
                               }
                             }}
                           >
                             {value === 2
-                              ? translate("Save Policy")
+                              ? workplanPolicyLoading
+                                ? "Saving"
+                                : translate("Save Policy")
                               : value === 0
                               ? translate("Set Target")
                               : value === 1
@@ -671,31 +697,46 @@ const StyledButton = styled((props) => {
   border: "1px solid rgba(214, 214, 214, 1)",
   width: "100%",
 }));
-export const SinglePolicy = ({ Vehicles, driverList }) => {
+export const SinglePolicy = ({
+  Vehicles,
+  driverList,
+  policy,
+  create,
+  setCreate,
+  workplanPolicyLoading
+}) => {
+  const dispatch = useDispatch();
   const [nameMode, setNameMode] = useState("view");
   const [enteredName, setEnteredName] = useState("");
   const [name, setName] = useState("");
   const [selected, setSelected] = useState(false);
+  const [openDelete, setOpenDelete] = useState(false);
 
-  const Icon = (color = "#7239EA") => {
-    return (
-      <svg
-        width="15"
-        height="16"
-        viewBox="0 0 15 16"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M3.55263 7.2H1.97368V12.8H3.55263V7.2ZM8.28947 7.2H6.71053V12.8H8.28947V7.2ZM15 14.4H0V16H15V14.4ZM13.0263 7.2H11.4474V12.8H13.0263V7.2ZM7.5 1.808L11.6132 4H3.38684L7.5 1.808ZM7.5 0L0 4V5.6H15V4L7.5 0Z"
-          fill={color}
-        />
-      </svg>
-    );
+
+  useEffect(() => {
+    setName(policy?.name);
+  }, [policy]);
+
+  const handleCloseDeleteModal = (value) => {
+    setOpenDelete(false);
   };
+
+  const handleConfirmDelete = () => {
+    dispatch(
+      deleteWorkplanPolicySave()
+    );
+    setOpenDelete(false);
+  };
+
   return (
     <Stack mt={"15px"} flexDirection={"column"}>
       <Stack flexDirection={"row"} gap={"5px"}>
+      <CustomDialog
+        onClose={handleCloseDeleteModal}
+        open={openDelete}
+        onConfirm={handleConfirmDelete}
+        title={'Are you sure you want to delete the policy?'}
+      />
         <Box
           onClick={() => {}}
           display={"flex"}
@@ -719,27 +760,7 @@ export const SinglePolicy = ({ Vehicles, driverList }) => {
         >
           <Box>
             <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
-              {nameMode === "view" ? (
-                <Typography
-                  sx={{
-                    color: (theme) =>
-                      selected ? theme.palette.success.main : "black",
-                  }}
-                  style={{ fontSize: "16px", fontWeight: 400 }}
-                >
-                  {enteredName?.length > 1 ? enteredName : `Policy 1 `}
-                </Typography>
-              ) : nameMode === "edit" ? (
-                <StyledTextField
-                  placeholder="Set Name"
-                  value={enteredName}
-                  onChange={(e) => setEnteredName(e.target.value)}
-                  sx={{
-                    "& fieldset": { border: "none" },
-                  }}
-                  disableUnderline={false}
-                />
-              ) : (
+              {
                 <Typography
                   padding={"5px 10px"}
                   borderRadius={"7px"}
@@ -751,44 +772,37 @@ export const SinglePolicy = ({ Vehicles, driverList }) => {
                 >
                   {name ? name : "Policy 1"}
                 </Typography>
-              )}
-
-              {nameMode === "view" || nameMode === "saved" ? (
-                <>
-                  {selected && <Check fontSize="small" color="success" />}
-                  <Edit
-                    fontSize="small"
-                    onClick={() => setNameMode("edit")}
-                    style={{ cursor: "pointer" }}
-                  />
-                  <DeleteOutline
-                    fontSize="small"
-                    onClick={() => setNameMode("edit")}
-                    style={{ cursor: "pointer" }}
-                  />
-                </>
-              ) : (
-                <Box>
-                  <img
-                    src={name ? greenSuccessSvg : successSvg}
-                    alt="success"
-                    style={{ cursor: "pointer" }}
-                    onClick={() => {
-                      setNameMode("saved");
-                      setName(enteredName);
-                    }}
-                  />
-                  <img
-                    src={errorSvg}
-                    alt="error"
-                    onClick={() => setEnteredName("")}
-                    style={{ cursor: "pointer" }}
-                  />
-                </Box>
-              )}
+              }
+              <>
+                <Edit
+                  fontSize="small"
+                  onClick={() => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        editWorkplanPolicy: policy,
+                      })
+                    );
+                    setCreate(true)
+                  }}
+                  style={{ cursor: "pointer" }}
+                />
+                <DeleteOutline
+                  fontSize="small"
+                  
+                  onClick={() => {
+                    if(!workplanPolicyLoading){
+                      setOpenDelete(true)
+                      return
+                    }
+                    toast.info('Please wait')
+                   
+                  }}
+                  style={{ cursor: "pointer" }}
+                />
+              </>
             </Box>
             <Typography style={{ fontSize: "12px" }} color={"grey"}>
-              Created 14/12/2023
+              Created {moment(policy?.created_at).format("DD/MM/YYYY")}
             </Typography>
           </Box>
           <Button
@@ -806,7 +820,7 @@ export const SinglePolicy = ({ Vehicles, driverList }) => {
       <Stack mt={"10px"} flexDirection={"row"} gap={"5px"}>
         <AddMoreTypes
           title={"Add Vehicle Id"}
-          selected={[]}
+          selected={policy?.assigned_vehicles}
           options={
             Vehicles
               ? Vehicles.map((d) => ({
@@ -821,7 +835,7 @@ export const SinglePolicy = ({ Vehicles, driverList }) => {
         />
         <AddMoreTypes
           title={"Add Driver"}
-          selected={[]}
+          selected={policy?.assigned_drivers}
           options={
             driverList
               ? driverList.map((d) => ({
@@ -836,8 +850,8 @@ export const SinglePolicy = ({ Vehicles, driverList }) => {
           driver={true}
         />
         <AddPolicyTo
-          title={"Add Driver"}
-          selected={[]}
+          selected={policy?.assigned_drivers}
+          policy={policy}
           options={
             driverList
               ? driverList.map((d) => ({
@@ -1060,18 +1074,7 @@ const AddMoreTypes = ({
     </>
   );
 };
-const AddPolicyTo = ({
-  options,
-  selected,
-  handleClickOption,
-  plain = false,
-  nestedOptions = true,
-  singleSelect = false,
-  previewMode = false,
-  hideSelectAll,
-  title,
-  driver = false,
-}) => {
+const AddPolicyTo = ({ policy, previewMode = false }) => {
   const { containerGroupOptions } = useSelector(
     (state) => state.workplanReducer
   );
@@ -1091,42 +1094,6 @@ const AddPolicyTo = ({
 
   const handleClose = () => {
     setAnchorEl(null);
-  };
-
-  const [selectedOptions, setSelectedOptions] = React.useState([]);
-  React.useEffect(() => {
-    if (selected) {
-      setSelectedOptions(selected);
-    }
-  }, [selected]);
-
-  const handleSelect = (data) => {
-    if (!singleSelect) {
-      if (selectedOptions.find((el) => el === data)) {
-        setSelectedOptions(selectedOptions.filter((el) => el !== data));
-      } else {
-        setSelectedOptions([...selectedOptions, data]);
-      }
-    } else {
-      if (selectedOptions.find((el) => el === data)) {
-        setSelectedOptions([]);
-      } else {
-        setSelectedOptions([data]);
-      }
-    }
-  };
-
-  const handleSelectDeselect = () => {
-    if (selectedOptions.length === options.length) {
-      setSelectedOptions([]);
-    } else {
-      setSelectedOptions(
-        options &&
-          options.map((el) => {
-            return nestedOptions ? el?.value : el;
-          })
-      );
-    }
   };
 
   const [search, setSearch] = React.useState("");
@@ -1149,7 +1116,11 @@ const AddPolicyTo = ({
   };
 
   const menuItems = [
-    { name: "Container Group", options: containerGroupOptions, selected: [] },
+    {
+      name: "Container Group",
+      options: containerGroupOptions,
+      selected: policy?.container_groups ?? [],
+    },
     {
       name: "Container Region",
       options: Region
