@@ -89,6 +89,16 @@ const getLoginResponse = (res, userDetails) => {
     localStorage.setItem("role", role);
     localStorage.setItem("userrole", res.data.role);
     localStorage.setItem("permissions", JSON.stringify(res.data.permissions));
+    localStorage.setItem(
+      "language",
+      (userDetails?.default_language
+        ? userDetails?.default_language === "Hebrew"
+          ? "he"
+          : "en"
+        : "en") ?? "en"
+    );
+    window.location.reload();
+
     return {
       type: LOGIN,
       payload: { ...res.data, user_id, role, userDetails },
@@ -162,6 +172,12 @@ export const postUpdateProfileDetails = (data) => (dispatch) =>
   axios
     .post(`user/updateProfile/`, data)
     .then((response) => dispatch(postUpdateProfileDetailsResponse(response)));
+export const postLanguage = (data, cb) => (dispatch) =>
+  axios.put(`user/set_default_language/`, data).then((response) => {
+    if (cb) {
+      cb();
+    }
+  });
 
 export const postUpdateProfileDetailsResponse = (profile) => {
   return {
