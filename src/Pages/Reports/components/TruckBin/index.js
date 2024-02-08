@@ -195,14 +195,17 @@ export default function TruckReport() {
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalVehicleId =
-      !!selectedVechile.length && !!Vehicles.length
-        ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
-            .length &&
-          Vehicles.filter((d) =>
-            selectedVechile?.includes(d?.vehicle_name)
-          ).map((el) => el?.id)
-        : undefined;
+   
+        const finalVehicleId =
+        !!selectedVechile.length && !!Vehicles.length
+          ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+              .length &&
+            Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
+              (el) => el?.id
+            )
+            .reduce((f, s) => `${f}','${s}`)
+    
+          : undefined;
     const finalMeasure = !!selectedMeasures.length
       ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -240,7 +243,9 @@ export default function TruckReport() {
       region: finalRegion ? "'" + finalRegion + "'" : undefined,
       region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-      vehicle_ids: finalVehicleId ? finalVehicleId : undefined,
+    vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
+
+
 
       occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
       occurence_to: selectedDate?.dateTo ?? "2022-01-01",
