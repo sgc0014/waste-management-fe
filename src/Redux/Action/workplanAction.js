@@ -13,6 +13,9 @@ import {
   DELETE_WORKPLAN_POLICY_FAIL,
   DELETE_WORKPLAN_POLICY_START,
   DELETE_WORKPLAN_POLICY_SUCCESS,
+  DELETE_WORKPLAN_ROUTES_FAIL,
+  DELETE_WORKPLAN_ROUTES_START,
+  DELETE_WORKPLAN_ROUTES_SUCCESS,
   DELETE_WORKPLAN_RULE_FAIL,
   DELETE_WORKPLAN_RULE_START,
   DELETE_WORKPLAN_RULE_SUCCESS,
@@ -46,6 +49,9 @@ import {
   FETCH_WORKPLAN_POLICY_FAIL,
   FETCH_WORKPLAN_POLICY_START,
   FETCH_WORKPLAN_POLICY_SUCCESS,
+  FETCH_WORKPLAN_ROUTES_FAIL,
+  FETCH_WORKPLAN_ROUTES_START,
+  FETCH_WORKPLAN_ROUTES_SUCCESS,
   FETCH_WORKPLAN_START,
   FETCH_WORKPLAN_SUCCESS,
   FETCH_WORKPLAN_VEHICLE_DATA_SUCCESS,
@@ -64,6 +70,9 @@ import {
   SAVE_WORKPLAN_POLICY_FAIL,
   SAVE_WORKPLAN_POLICY_START,
   SAVE_WORKPLAN_POLICY_SUCCESS,
+  SAVE_WORKPLAN_ROUTES_FAIL,
+  SAVE_WORKPLAN_ROUTES_START,
+  SAVE_WORKPLAN_ROUTES_SUCCESS,
   SAVE_WORKPLAN_RULE_FAIL,
   SAVE_WORKPLAN_RULE_START,
   SAVE_WORKPLAN_RULE_SUCCESS,
@@ -922,6 +931,153 @@ export const saveWorkplanFail = (value) => {
     payload: value,
   };
 };
+export const saveWorkplanRoutesSave = (route,cb) => async (dispatch, getState) => {
+  try {
+    dispatch(saveWorkplanRoutesStart());
+
+    const workplanState = getState().workplanReducer;
+    const authState = getState().authReducer;
+
+    if (route && route?.id) {
+      const { data } = await axios3.patch(
+        `/workplan/managed_route/${route?.id}`,
+        {
+          "name":route?.name ?? "managed route 3",
+          "start_point_address":route?.start_point_address?.id,
+          "end_point_address": route?.end_point_address?.id
+      }
+      );
+
+      if (cb) {
+        cb();
+      }
+    } else {
+      const { data } = await axios3.post(
+        `/workplan/managed_route/`,
+        {
+          "name":route?.name ?? "managed route 3",
+          "start_point_address":route?.start_point_address?.id,
+          "end_point_address": route?.end_point_address?.id
+      }
+      );
+
+      dispatch(saveWorkplanRoutesSuccess(data));
+      toast.success("Route created");
+
+      if (cb) {
+        cb();
+      }
+    }
+  } catch (error) {
+    console.log("workplan save error", error);
+    if (error && error?.response && error?.response?.status === 403) {
+      toast.error("You do not have permission to perform this action.");
+    }
+    dispatch(saveWorkplanRoutesFail(error));
+  }
+};
+
+export const saveWorkplanRoutesStart = (value) => {
+  return {
+    type: SAVE_WORKPLAN_ROUTES_START,
+  };
+};
+
+export const saveWorkplanRoutesSuccess = (value, edit = false) => {
+  return {
+    type: SAVE_WORKPLAN_ROUTES_SUCCESS,
+    payload: value,
+  };
+};
+export const saveWorkplanRoutesFail = (value) => {
+  return {
+    type: SAVE_WORKPLAN_ROUTES_FAIL,
+    payload: value,
+  };
+};
+export const fetchWorkplanRoutesSave = (cb) => async (dispatch, getState) => {
+  try {
+    dispatch(fetchWorkplanRoutesStart());
+
+    const { data } = await axios3.get(`/workplan/managed_route/`);
+
+    dispatch(fetchWorkplanRoutesSuccess(data));
+
+    if (cb) {
+      cb();
+    }
+  } catch (error) {
+    console.log("workplan save error", error);
+    if (error && error?.response && error?.response?.status === 403) {
+      toast.error("You do not have permission to perform this action.");
+    }
+    dispatch(fetchWorkplanRoutesFail(error));
+  }
+};
+
+export const fetchWorkplanRoutesStart = (value) => {
+  return {
+    type: FETCH_WORKPLAN_ROUTES_START,
+  };
+};
+
+export const fetchWorkplanRoutesSuccess = (value, edit = false) => {
+  return {
+    type: FETCH_WORKPLAN_ROUTES_SUCCESS,
+    payload: value,
+  };
+};
+export const fetchWorkplanRoutesFail = (value) => {
+  return {
+    type: FETCH_WORKPLAN_ROUTES_FAIL,
+    payload: value,
+  };
+};
+
+export const deleteWorkplanRoutesSave = (route,cb) => async (dispatch, getState) => {
+  try {
+    dispatch(deleteWorkplanRoutesStart());
+    const workplanState = getState().workplanReducer;
+
+    const { data } = await axios3.delete(
+      `/workplan/managed_route/${route?.id}`
+    );
+
+    dispatch(deleteWorkplanRoutesSuccess(workplanState?.editWorkplanPolicy));
+    toast.success("Policy Deleted");
+
+    if (cb) {
+      cb();
+    }
+  } catch (error) {
+    console.log("workplan save error", error);
+    if (error && error?.response && error?.response?.status === 403) {
+      toast.error("You do not have permission to perform this action.");
+    }
+    toast.error(translate("Something went wrong"));
+
+    dispatch(deleteWorkplanRoutesFail(error));
+  }
+};
+
+export const deleteWorkplanRoutesStart = (value) => {
+  return {
+    type: DELETE_WORKPLAN_ROUTES_START,
+  };
+};
+
+export const deleteWorkplanRoutesSuccess = (value, edit = false) => {
+  return {
+    type: DELETE_WORKPLAN_ROUTES_SUCCESS,
+    payload: { ...value, edit },
+  };
+};
+export const deleteWorkplanRoutesFail = (value) => {
+  return {
+    type: DELETE_WORKPLAN_ROUTES_FAIL,
+    payload: value,
+  };
+};
 export const saveWorkplanPolicySave = (cb) => async (dispatch, getState) => {
   try {
     dispatch(saveWorkplanPolicyStart());
@@ -1199,6 +1355,7 @@ export const exportWorkplanSummary =
       console.log("error execute", error);
     }
   };
+  
 export const deactivateWorkplanSave =
   (workplan, autoSelect, preSelectedWorkplan = false, cb) =>
   async (dispatch, getState) => {
