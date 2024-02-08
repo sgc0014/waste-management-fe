@@ -74,12 +74,18 @@ const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
 };
 
 export const onClickChart =
-  (label, name, dontAllowDeselection = false, checkForFavorite = false,allowFilter=true) =>
+  (
+    label,
+    name,
+    dontAllowDeselection = false,
+    checkForFavorite = false,
+    allowFilter = true
+  ) =>
   async (dispatch, getState) => {
     const filterState = getState().filterReducer;
     if (filterState[name].includes(label)) {
       //if filterState[name] === 1 it means solo vechile is selected so reset it
-      if (filterState[name].length > 1  ) {
+      if (filterState[name].length > 1) {
         dispatch(setFilter({ name: name, value: [label] }));
       } else {
         //if true dont allow reseting state. This is used in multilevel chart
@@ -693,10 +699,11 @@ export const filterQueryParams = (
     !!selectedVechile.length && !!Vehicles.length
       ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
           .length &&
-        Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
-          (el) => el?.id
-        )
+        Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
       : undefined;
+
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -760,7 +767,8 @@ export const filterQueryParams = (
         ? "'" + finalSerial + "'"
         : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-    vehicle_ids: finalVehicleId ? finalVehicleId : undefined,
+    vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
+
     occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
     occurence_to: selectedDate?.dateTo ?? "2022-01-01",
     blue_count: selectBinColorOptions?.includes("color_blue") ? 1 : undefined,
@@ -980,6 +988,8 @@ export const filterWeightQueryParams = (
         Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
           (el) => el?.id
         )
+        .reduce((f, s) => `${f}','${s}`)
+
       : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
@@ -1041,6 +1051,8 @@ export const filterWeightQueryParams = (
         ? "'" + finalSerial + "'"
         : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
+    vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
+
     occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
     occurence_to: selectedDate?.dateTo ?? "2022-01-01",
     blue_count: selectBinColorOptions?.includes("color_blue") ? 1 : undefined,
@@ -1305,6 +1317,8 @@ export const containerFilterQueryParams = (
         Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
           (el) => el?.id
         )
+        .reduce((f, s) => `${f}','${s}`)
+
       : undefined;
   const finalDriverClass = !!selectedDriverClass.length
     ? selectedDriverClass.reduce((f, s) => `${f}','${s}`)

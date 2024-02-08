@@ -176,6 +176,16 @@ export default function Input3Report() {
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
+      const finalVehicleId =
+      !!selectedVechile.length && !!Vehicles.length
+        ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+            .length &&
+          Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
+            (el) => el?.id
+          )
+          .reduce((f, s) => `${f}','${s}`)
+  
+        : undefined;
     const finalRegion = !!selectedRegion.length
       ? selectedRegion.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -234,6 +244,8 @@ export default function Input3Report() {
       zone_id_list: finalZoneId ? "'" + finalZoneId + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
       city_id_list: finalCityId ? "'" + finalCityId + "'" : undefined,
+    vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
+
       site: finalSite ? "'" + finalSite + "'" : undefined,
       site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
       region: finalRegion ? "'" + finalRegion + "'" : undefined,
