@@ -929,7 +929,6 @@ export const saveWorkplanPolicySave = (cb) => async (dispatch, getState) => {
     const workplanState = getState().workplanReducer;
     const authState = getState().authReducer;
 
- 
     if (workplanState?.editWorkplanPolicy) {
       console.log("workState", workplanState?.day_week_month);
       const { data } = await axios3.patch(
@@ -1119,8 +1118,9 @@ export const deleteWorkplanPolicySave = (cb) => async (dispatch, getState) => {
     dispatch(deleteWorkplanPolicyStart());
     const workplanState = getState().workplanReducer;
 
-
-    const { data } = await axios3.delete(`/workplan/policy/${workplanState?.editWorkplanPolicy?.id}`);
+    const { data } = await axios3.delete(
+      `/workplan/policy/${workplanState?.editWorkplanPolicy?.id}`
+    );
 
     dispatch(deleteWorkplanPolicySuccess(workplanState?.editWorkplanPolicy));
     toast.success("Policy Deleted");
