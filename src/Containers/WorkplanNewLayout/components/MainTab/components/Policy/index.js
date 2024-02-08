@@ -786,7 +786,7 @@ export const SinglePolicy = ({
                     let newStateActiveTasks = []
                     let newCollectedContainerNumber = [0,100]
                     let newCollectedWeight = [0,100]
-                    let newWorkingHr = [0,18]
+                    let newWorkingHr = [0,24]
                     if(policy?.collection_container_number !== null){
                       newStateActiveTasks.push('collectedContainerNumber')
                       newCollectedContainerNumber[1] = policy?.collection_container_number
@@ -807,7 +807,7 @@ export const SinglePolicy = ({
                         is_overwrite_container_full_alarm:policy?.is_overwrite_container_full_alarm,
                         selectedDriver:policy?.assigned_drivers ?? [],
                         selectedVechile:policy?.assigned_vehicles ?? [],
-                        thresholdList:policy?.thresholdList[0]?.threshold_type === 'FULL' && !isEmpty(policy?.full_range)
+                        thresholdList:policy?.reason_choice && !isEmpty(policy?.full_range)
                           ? [
                               {
                                 threshold_value: [0, policy?.full_range],
