@@ -806,7 +806,7 @@ const VechileMarker = (props) => {
   } = useSelector((state) => state.mapReducer);
   const { isLoaded } = useJsApiLoader({
     id: "google-map-script",
-    googleMapsApiKey: "AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU",
+    googleMapsApiKey: "AIzaSyCV5mF-zT8IYNoloaQLUEUpIYJd908SCgU",
   });
 
   return (
