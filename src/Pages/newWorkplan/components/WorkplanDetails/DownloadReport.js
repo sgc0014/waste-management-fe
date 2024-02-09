@@ -92,6 +92,7 @@ function DownloadReport() {
     activeWorkplanResult,
     selectedWorkplan,
     selectedWorkplanCountainers,
+    plannedContainerCount,
     workplanType,
     completedDetails,
     currentWpReportDate
@@ -174,7 +175,7 @@ function DownloadReport() {
             isHebrew: localStorage.getItem('language') === 'he' ? true : false,
             email: email,
             file_format: 'xls',
-            total_containers: selectedWorkplanCountainers.length,
+            total_containers: plannedContainerCount.length,
             date: currentWpReportDate
           },
           { responseType: 'json' }

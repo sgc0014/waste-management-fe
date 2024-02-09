@@ -152,7 +152,8 @@ function Header({
     dispatch(
       setWorkplanAllFilter({
         selectedWorkplan: null,
-        selectedWorkplanCountainers: []
+        selectedWorkplanCountainers: [],
+        plannedContainerCount:0
       })
     );
 
@@ -373,7 +374,8 @@ function Header({
                       dispatch(
                         setWorkplanAllFilter({
                           selectedWorkplan: null,
-                          selectedWorkplanCountainers: []
+                          selectedWorkplanCountainers: [],
+                          plannedContainerCount:0
                         })
                       );
                     } else {

@@ -293,7 +293,8 @@ const WorkplanListTable = ({
                       dispatch(
                         setWorkplanAllFilter({
                           selectedWorkplan: null,
-                          selectedWorkplanCountainers: []
+                          selectedWorkplanCountainers: [],
+                          plannedContainerCount:0
                         })
                       );
                     } else {

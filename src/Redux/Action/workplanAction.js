@@ -1279,6 +1279,7 @@ export const onSelectCurrentWorkplan =
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
+              plannedContainerCount: data?.data?.containers?.length ?? 0,
               selectWorkplanLoading: false,
               searchWorkplanList: searchWorkplanList
                 ? searchWorkplanList.map((el) =>
@@ -1294,6 +1295,8 @@ export const onSelectCurrentWorkplan =
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
+              plannedContainerCount:0,
+
               selectWorkplanLoading: false,
               searchWorkplanList: searchWorkplanList
                 ? searchWorkplanList.map((el) =>
@@ -1534,6 +1537,7 @@ export const onSelectCurrentWorkplan =
               )
             : [],
           selectedWorkplanCountainers: [],
+          plannedContainerCount:0,
           selectWorkplanLoading: false
         })
       );

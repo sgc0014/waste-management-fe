@@ -345,6 +345,7 @@ const initialState = {
   editWorkplanPressed: true,
   completedDetails: null,
   activeWorkplanResult: null,
+  plannedContainerCount:0
 };
 
 const workplanReducer = (state = initialState, action) => {
