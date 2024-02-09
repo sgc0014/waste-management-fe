@@ -275,7 +275,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
     if (groupResponse?.data) {
       containerGroupOptions = groupResponse?.data?.container_groups.map(
-        (elem) => ({ name: elem?.name, value: elem?.id })
+        (elem) => ({ name: elem?.name, id: elem?.id })
       );
     }
     console.log("vehicleListResponse", vehicleListResponse);
@@ -284,36 +284,27 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       ruleList = ruleListResponse?.data.map((data) => ({
         ...data,
         containers: !!data?.containers.length
-          ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
+          ? data?.containers.map((el) => ({ name: el?.name, id: el?.id }))
           : [],
         container_groups: !!data?.container_groups.length
-          ? data?.container_groups.map((el) => ({
-              name: el?.name,
-              value: el?.id,
-            }))
+          ? data?.container_groups
           : [],
         container_regions: !!data?.container_regions.length
-          ? data?.container_regions.map((el) => ({
-              name: el?.name,
-              value: el?.id,
-            }))
+          ? data?.container_regions
           : [],
         container_sites: !!data?.container_sites.length
-          ? data?.container_sites.map((el) => ({
-              name: el?.name,
-              value: el?.id,
-            }))
+          ? data?.container_sites
           : [],
         larger_container_vehicles: !!data?.larger_container_vehicles.length
           ? data?.larger_container_vehicles.map((el) => ({
               name: el?.vehicle_name,
-              value: el?.id,
+              id: el?.id,
             }))
           : [],
         regular_bin_vehicles: !!data?.regular_bin_vehicles.length
           ? data?.regular_bin_vehicles.map((el) => ({
               name: el?.vehicle_name,
-              value: el?.id,
+              id: el?.id,
             }))
           : [],
       }));
@@ -371,7 +362,7 @@ export const fetchGroupData = () => async (dispatch, getState) => {
     let containerGroupOptions = [];
     if (groupResponse?.data) {
       containerGroupOptions = groupResponse?.data?.container_groups.map(
-        (elem) => ({ name: elem?.name, value: elem?.id })
+        (elem) => ({ name: elem?.name, id: elem?.id })
       );
     }
 
@@ -1025,18 +1016,18 @@ export const saveWorkplanPolicySave =
             assigned_vehicles: quickEditPolicy?.assigned_vehicles.map(
               (d) => d?.id
             ),
-            container:quickEditPolicy?.container.map(
-              (d) => d?.id
-            ),
-            container_groups:quickEditPolicy?.container_groups.map(
-              (d) => d?.id
-            ),
-            container_regions:quickEditPolicy?.container_regions.map(
-              (d) => d?.id
-            ),
-            container_sites:quickEditPolicy?.container_sites.map(
-              (d) => d?.id
-            ),
+            containers: quickEditPolicy?.container
+              ? quickEditPolicy?.container.map((d) => d?.id)
+              : [],
+            container_groups: quickEditPolicy?.container_groups
+              ? quickEditPolicy?.container_groups.map((d) => d?.id )
+              : [],
+            container_regions: quickEditPolicy?.container_regions
+              ? quickEditPolicy?.container_regions.map((d) => d?.id)
+              : [],
+            container_sites: quickEditPolicy?.container_sites
+              ? quickEditPolicy?.container_sites.map((d) => d?.id)
+              : [],
           }
         : {
             customer: authState?.AuthData?.userDetails?.customer_id,
