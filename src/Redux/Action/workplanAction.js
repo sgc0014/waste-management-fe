@@ -725,75 +725,64 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         )?.map((el) => el?.id)
       : [];
 
+    let finalBody = {
+      customer: authState?.AuthData?.userDetails?.customer_id,
+      contract: authState?.AuthData?.userDetails?.contract_id,
+      name: workplanState?.workplanName,
+      cities: finalCityIds,
+      sites: finalSiteIds,
+      regions: finalRegionIds,
+      zones: finalZoneIds,
+      total_planned: workplanState?.target?.total_planned ?? 100,
+      custom_collected_container_number:
+        workplanState?.target.stateActiveTasks.includes(
+          "collectedContainerNumber"
+        ),
+      reason_choice: workplanState?.thresholdList[0]?.threshold_type,
+      full_range:
+        workplanState?.thresholdList[0]?.threshold_type === "FULL"
+          ? workplanState?.thresholdList[0]?.threshold_value[1]
+          : null,
+
+      //  managed_route:[1],
+      assigned_drivers: workplanState?.selectedDriver?.map((el) => el?.value),
+      assigned_vehicles: workplanState?.selectedVechile?.map((el) => el?.value),
+
+      start_time_type: workplanState?.start_time?.type,
+      start_date_gmt: "UTC",
+
+      end_date:
+        workplanState?.repeat === "INSTANT" || workplanState?.end_date === null
+          ? null
+          : `${workplanState?.end_date} 12:00`,
+      schedule_date:
+        workplanState?.start_date +
+        " " +
+        `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+      start_date:
+        workplanState?.start_date +
+        " " +
+        `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+      day_week_month: workplanState?.repeat,
+
+      month_type_date: null,
+
+      // work_plan_threshold: workplanState?.selectedThresholdList,
+      week_days: workplanState?.day_week_month,
+      vehicle: workplanState?.selectedVehicle,
+      period: workplanState?.period,
+      fastest_route: workplanState?.bestRoute, //false
+
+      collection_container_number:
+        workplanState?.target?.collectedContainerNumber[1],
+
+      working_hour: workplanState?.target?.workingHours[1],
+    };
     if (workplanState?.editWorkplan) {
       console.log("workState", workplanState?.day_week_month);
       const { data } = await axios3.patch(
         `/workplan/work_plan_update/${workplanState?.editWorkplan?.id}/`,
-        {
-          name: workplanState?.workplanName,
-          cities: finalCityIds,
-          sites: finalSiteIds,
-          regions: finalRegionIds,
-          total_planned: workplanState?.target?.total_planned ?? 100,
-
-          custom_collected_container_number:
-            workplanState?.target.stateActiveTasks.includes(
-              "collectedContainerNumber"
-            ),
-
-          thresholds: workplanState?.thresholdList?.map((el) => ({
-            id: el?.id && typeof el?.id === "number" ? el?.id : undefined,
-            name: el?.name,
-            threshold_type: el?.threshold_type,
-            waste_categories: el?.rules?.map((d) => d?.id),
-            threshold_value: el?.thresholdValue[1],
-            threshold_unit: el?.threshold_type === "FULL" ? "%" : null,
-            custom_fullness: el?.customFullness,
-          })),
-          week_days: workplanState?.day_week_month,
-          removed_threshold: differenceBy(
-            workplanState?.editWorkplan?.thresholds?.map((el) => el?.id),
-            workplanState?.thresholdList
-              .filter((d) => d?.id && typeof d?.id === "number")
-              .map((el) => el?.id)
-          ),
-          //  managed_route:[1],
-          assigned_drivers: workplanState?.selectedDriver?.map(
-            (el) => el?.value
-          ),
-          assigned_vehicles: workplanState?.selectedVechile?.map(
-            (el) => el?.value
-          ),
-
-          start_time_type: workplanState?.start_time?.type,
-          start_date_gmt: "UTC",
-          end_date:
-            workplanState?.repeat === "INSTANT" ||
-            workplanState?.end_date === null
-              ? null
-              : `${workplanState?.end_date} 12:00`,
-          schedule_date:
-            workplanState?.start_date +
-            " " +
-            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-          start_date:
-            workplanState?.start_date +
-            " " +
-            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-          day_week_month: workplanState?.repeat,
-          month_type_date: null,
-          customer: workplanState?.editWorkplan?.customer?.id ?? null,
-          contract: workplanState?.editWorkplan?.contract?.id ?? null,
-          zones: finalZoneIds,
-          // work_plan_threshold: workplanState?.selectedThresholdList,
-
-          period: workplanState?.period,
-
-          collection_container_number:
-            workplanState?.target?.collectedContainerNumber[1],
-
-          working_hour: workplanState?.target?.workingHours[1],
-        }
+        finalBody
       );
       dispatch(
         setWorkplanAllFilter({
@@ -837,64 +826,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       const { data } = await axios3.post(
         `/workplan/policy/`,
 
-        {
-          customer: authState?.AuthData?.userDetails?.customer_id,
-          contract: authState?.AuthData?.userDetails?.contract_id,
-          name: workplanState?.workplanName,
-          cities: finalCityIds,
-          sites: finalSiteIds,
-          regions: finalRegionIds,
-          zones: finalZoneIds,
-          total_planned: workplanState?.target?.total_planned ?? 100,
-          custom_collected_container_number:
-            workplanState?.target.stateActiveTasks.includes(
-              "collectedContainerNumber"
-            ),
-          reason_choice: workplanState?.thresholdList[0]?.threshold_type,
-          full_range:
-            workplanState?.thresholdList[0]?.threshold_type === "FULL"
-              ? workplanState?.thresholdList[0]?.threshold_value[1]
-              : undefined,
-
-          //  managed_route:[1],
-          assigned_drivers: workplanState?.selectedDriver?.map(
-            (el) => el?.value
-          ),
-          assigned_vehicles: workplanState?.selectedVechile?.map(
-            (el) => el?.value
-          ),
-
-          start_time_type: workplanState?.start_time?.type,
-          start_date_gmt: "UTC",
-
-          end_date:
-            workplanState?.repeat === "INSTANT" ||
-            workplanState?.end_date === null
-              ? null
-              : `${workplanState?.end_date} 12:00`,
-          schedule_date:
-            workplanState?.start_date +
-            " " +
-            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-          start_date:
-            workplanState?.start_date +
-            " " +
-            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-          day_week_month: workplanState?.repeat,
-
-          month_type_date: null,
-
-          // work_plan_threshold: workplanState?.selectedThresholdList,
-          week_days: workplanState?.day_week_month,
-          vehicle: workplanState?.selectedVehicle,
-          period: workplanState?.period,
-          fastest_route: workplanState?.bestRoute, //false
-
-          collection_container_number:
-            workplanState?.target?.collectedContainerNumber[1],
-
-          working_hour: workplanState?.target?.workingHours[1],
-        }
+        finalBody
       );
       dispatch(resetWorkplan());
 
@@ -931,51 +863,49 @@ export const saveWorkplanFail = (value) => {
     payload: value,
   };
 };
-export const saveWorkplanRoutesSave = (route,cb) => async (dispatch, getState) => {
-  try {
-    dispatch(saveWorkplanRoutesStart());
+export const saveWorkplanRoutesSave =
+  (route, cb) => async (dispatch, getState) => {
+    try {
+      dispatch(saveWorkplanRoutesStart());
 
-    const workplanState = getState().workplanReducer;
-    const authState = getState().authReducer;
+      const workplanState = getState().workplanReducer;
+      const authState = getState().authReducer;
 
-    if (route && route?.id) {
-      const { data } = await axios3.patch(
-        `/workplan/managed_route/${route?.id}`,
-        {
-          "name":route?.name ?? "managed route 3",
-          "start_point_address":route?.start_point_address?.id,
-          "end_point_address": route?.end_point_address?.id
+      if (route && route?.id) {
+        const { data } = await axios3.patch(
+          `/workplan/managed_route/${route?.id}`,
+          {
+            name: route?.name ?? "managed route 3",
+            start_point_address: route?.start_point_address?.id,
+            end_point_address: route?.end_point_address?.id,
+          }
+        );
+
+        if (cb) {
+          cb();
+        }
+      } else {
+        const { data } = await axios3.post(`/workplan/managed_route/`, {
+          name: route?.name ?? "managed route 3",
+          start_point_address: route?.start_point_address?.id,
+          end_point_address: route?.end_point_address?.id,
+        });
+
+        dispatch(saveWorkplanRoutesSuccess(data));
+        toast.success("Route created");
+
+        if (cb) {
+          cb();
+        }
       }
-      );
-
-      if (cb) {
-        cb();
+    } catch (error) {
+      console.log("workplan save error", error);
+      if (error && error?.response && error?.response?.status === 403) {
+        toast.error("You do not have permission to perform this action.");
       }
-    } else {
-      const { data } = await axios3.post(
-        `/workplan/managed_route/`,
-        {
-          "name":route?.name ?? "managed route 3",
-          "start_point_address":route?.start_point_address?.id,
-          "end_point_address": route?.end_point_address?.id
-      }
-      );
-
-      dispatch(saveWorkplanRoutesSuccess(data));
-      toast.success("Route created");
-
-      if (cb) {
-        cb();
-      }
+      dispatch(saveWorkplanRoutesFail(error));
     }
-  } catch (error) {
-    console.log("workplan save error", error);
-    if (error && error?.response && error?.response?.status === 403) {
-      toast.error("You do not have permission to perform this action.");
-    }
-    dispatch(saveWorkplanRoutesFail(error));
-  }
-};
+  };
 
 export const saveWorkplanRoutesStart = (value) => {
   return {
@@ -1034,31 +964,32 @@ export const fetchWorkplanRoutesFail = (value) => {
   };
 };
 
-export const deleteWorkplanRoutesSave = (route,cb) => async (dispatch, getState) => {
-  try {
-    dispatch(deleteWorkplanRoutesStart());
-    const workplanState = getState().workplanReducer;
+export const deleteWorkplanRoutesSave =
+  (route, cb) => async (dispatch, getState) => {
+    try {
+      dispatch(deleteWorkplanRoutesStart());
+      const workplanState = getState().workplanReducer;
 
-    const { data } = await axios3.delete(
-      `/workplan/managed_route/${route?.id}`
-    );
+      const { data } = await axios3.delete(
+        `/workplan/managed_route/${route?.id}`
+      );
 
-    dispatch(deleteWorkplanRoutesSuccess(workplanState?.editWorkplanPolicy));
-    toast.success("Policy Deleted");
+      dispatch(deleteWorkplanRoutesSuccess(workplanState?.editWorkplanPolicy));
+      toast.success("Policy Deleted");
 
-    if (cb) {
-      cb();
+      if (cb) {
+        cb();
+      }
+    } catch (error) {
+      console.log("workplan save error", error);
+      if (error && error?.response && error?.response?.status === 403) {
+        toast.error("You do not have permission to perform this action.");
+      }
+      toast.error(translate("Something went wrong"));
+
+      dispatch(deleteWorkplanRoutesFail(error));
     }
-  } catch (error) {
-    console.log("workplan save error", error);
-    if (error && error?.response && error?.response?.status === 403) {
-      toast.error("You do not have permission to perform this action.");
-    }
-    toast.error(translate("Something went wrong"));
-
-    dispatch(deleteWorkplanRoutesFail(error));
-  }
-};
+  };
 
 export const deleteWorkplanRoutesStart = (value) => {
   return {
@@ -1084,118 +1015,66 @@ export const saveWorkplanPolicySave = (cb) => async (dispatch, getState) => {
 
     const workplanState = getState().workplanReducer;
     const authState = getState().authReducer;
+    let finalBody = {
+      customer: authState?.AuthData?.userDetails?.customer_id,
+      contract: authState?.AuthData?.userDetails?.contract_id,
+      name: workplanState?.policyName,
+
+      total_planned: workplanState?.target?.total_planned ?? 100,
+      custom_collected_container_number:
+        workplanState?.target.stateActiveTasks.includes(
+          "collectedContainerNumber"
+        ),
+      reason_choice: workplanState?.thresholdList[0]?.threshold_type,
+      full_range:
+        workplanState?.thresholdList[0]?.threshold_type === "FULL"
+          ? workplanState?.thresholdList[0]?.threshold_value[1]
+          : null,
+
+      //  managed_route:[1],
+      assigned_drivers: workplanState?.selectedDriver?.map((el) => el?.value),
+      assigned_vehicles: workplanState?.selectedVechile?.map((el) => el?.value),
+
+      fastest_route: workplanState?.bestRoute, //false
+
+      collection_container_number:
+        workplanState?.target?.stateActiveTasks?.includes(
+          "collectedContainerNumber"
+        )
+          ? workplanState?.target?.collectedContainerNumber[1]
+          : null,
+      collection_container_weight:
+        workplanState?.target?.stateActiveTasks?.includes(
+          "collection_container_weight"
+        )
+          ? workplanState?.target?.collection_container_weight[1]
+          : null,
+
+      working_hour: workplanState?.target?.workingHours[1],
+      managed_routes: [],
+      priority: null,
+      limitation: null,
+      is_overwrite_container_full_alarm:
+        workplanState?.is_overwrite_container_full_alarm,
+      containers: [],
+      container_groups: [],
+    };
 
     if (workplanState?.editWorkplanPolicy) {
       console.log("workState", workplanState?.day_week_month);
       const { data } = await axios3.patch(
         `/workplan/policy/${workplanState?.editWorkplanPolicy?.id}`,
 
-        {
-          customer: authState?.AuthData?.userDetails?.customer_id,
-          contract: authState?.AuthData?.userDetails?.contract_id,
-          name: workplanState?.policyName,
-
-          total_planned: workplanState?.target?.total_planned ?? 100,
-          custom_collected_container_number:
-            workplanState?.target.stateActiveTasks.includes(
-              "collectedContainerNumber"
-            ),
-          reason_choice: workplanState?.thresholdList[0]?.threshold_type,
-          full_range:
-            workplanState?.thresholdList[0]?.threshold_type === "FULL"
-              ? workplanState?.thresholdList[0]?.threshold_value[1]
-              : undefined,
-
-          //  managed_route:[1],
-          assigned_drivers: workplanState?.selectedDriver?.map(
-            (el) => el?.value
-          ),
-          assigned_vehicles: workplanState?.selectedVechile?.map(
-            (el) => el?.value
-          ),
-
-          fastest_route: workplanState?.bestRoute, //false
-
-          collection_container_number:
-            workplanState?.target?.stateActiveTasks?.includes(
-              "collectedContainerNumber"
-            )
-              ? workplanState?.target?.collectedContainerNumber[1]
-              : null,
-          collection_container_weight:
-            workplanState?.target?.stateActiveTasks?.includes(
-              "collection_container_weight"
-            )
-              ? workplanState?.target?.collection_container_weight[1]
-              : null,
-
-          working_hour: workplanState?.target?.workingHours[1],
-          managed_routes: [],
-          priority: null,
-          limitation: null,
-          is_overwrite_container_full_alarm:
-            workplanState?.is_overwrite_container_full_alarm,
-          containers: [],
-          container_groups: [],
-        }
+        finalBody
       );
+      dispatch(saveWorkplanPolicySuccess(data));
+      toast.success("Policy edited");
 
       if (cb) {
         cb();
       }
     } else {
-      const { data } = await axios3.post(
-        `/workplan/policy/`,
-
-        {
-          customer: authState?.AuthData?.userDetails?.customer_id,
-          contract: authState?.AuthData?.userDetails?.contract_id,
-          name: workplanState?.policyName,
-
-          total_planned: workplanState?.target?.total_planned ?? 100,
-          custom_collected_container_number:
-            workplanState?.target.stateActiveTasks.includes(
-              "collectedContainerNumber"
-            ),
-          reason_choice: workplanState?.thresholdList[0]?.threshold_type,
-          full_range:
-            workplanState?.thresholdList[0]?.threshold_type === "FULL"
-              ? workplanState?.thresholdList[0]?.threshold_value[1]
-              : undefined,
-
-          //  managed_route:[1],
-          assigned_drivers: workplanState?.selectedDriver?.map(
-            (el) => el?.value
-          ),
-          assigned_vehicles: workplanState?.selectedVechile?.map(
-            (el) => el?.value
-          ),
-
-          fastest_route: workplanState?.bestRoute, //false
-
-          collection_container_number:
-            workplanState?.target?.stateActiveTasks?.includes(
-              "collectedContainerNumber"
-            )
-              ? workplanState?.target?.collectedContainerNumber[1]
-              : null,
-          collection_container_weight:
-            workplanState?.target?.stateActiveTasks?.includes(
-              "collection_container_weight"
-            )
-              ? workplanState?.target?.collection_container_weight[1]
-              : null,
-
-          working_hour: workplanState?.target?.workingHours[1],
-          managed_routes: [],
-          priority: null,
-          limitation: null,
-          is_overwrite_container_full_alarm:
-            workplanState?.is_overwrite_container_full_alarm,
-          containers: [],
-          container_groups: [],
-        }
-      );
+      const { data } = await axios3.post(`/workplan/policy/`, finalBody);
 
       dispatch(saveWorkplanPolicySuccess(data));
       toast.success("Policy created");
@@ -1269,16 +1148,16 @@ export const fetchWorkplanPolicyFail = (value) => {
     payload: value,
   };
 };
-export const deleteWorkplanPolicySave = (cb) => async (dispatch, getState) => {
+export const deleteWorkplanPolicySave = (policy,cb) => async (dispatch, getState) => {
   try {
     dispatch(deleteWorkplanPolicyStart());
     const workplanState = getState().workplanReducer;
 
     const { data } = await axios3.delete(
-      `/workplan/policy/${workplanState?.editWorkplanPolicy?.id}`
+      `/workplan/policy/${policy?.id}`
     );
 
-    dispatch(deleteWorkplanPolicySuccess(workplanState?.editWorkplanPolicy));
+    dispatch(deleteWorkplanPolicySuccess(policy));
     toast.success("Policy Deleted");
 
     if (cb) {
@@ -1355,7 +1234,7 @@ export const exportWorkplanSummary =
       console.log("error execute", error);
     }
   };
-  
+
 export const deactivateWorkplanSave =
   (workplan, autoSelect, preSelectedWorkplan = false, cb) =>
   async (dispatch, getState) => {

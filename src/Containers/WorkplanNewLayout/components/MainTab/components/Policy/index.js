@@ -125,7 +125,7 @@ function Policy({
 }) {
   const dispatch = useDispatch();
   const { Vehicles } = useSelector((state) => state.fleetReducer);
-  const { driverList, wasteOrigin, workplanPolicyLoading, workplanPolicy } =
+  const { driverList, wasteOrigin, workplanPolicyLoading, workplanPolicy ,selectedPolicy} =
     useSelector((state) => state.workplanReducer);
   console.log("workplanPolicy", workplanPolicy);
 
@@ -246,7 +246,8 @@ function Policy({
                     alignItems={"center"}
                   >
                     <Typography5>
-                      {translate("My Workplan Policies")}(5)
+                      {translate("My Workplan Policies")}(
+                      {workplanPolicy.length})
                     </Typography5>
                     <TextField
                       sx={{ maxWidth: "160px" }}
@@ -283,9 +284,10 @@ function Policy({
                           setNameMode={setNameMode}
                           setName={setName}
                           setPolicyMode={setPolicyMode}
+                          selectedPolicy={selectedPolicy}
                         />
                       ))}
-                    <SinglePolicy Vehicles={Vehicles} driverList={driverList} />
+                    <SinglePolicy Vehicles={Vehicles} driverList={driverList} selectedPolicy={selectedPolicy} />
                   </Box>
                 </Box>
               ) : (
@@ -713,9 +715,9 @@ export const SinglePolicy = ({
   setPolicyMode,
   setNameMode,
   setName,
+  selectedPolicy
 }) => {
   const dispatch = useDispatch();
-  const [selected, setSelected] = useState(false);
   const [openDelete, setOpenDelete] = useState(false);
 
   const handleCloseDeleteModal = (value) => {
@@ -723,7 +725,7 @@ export const SinglePolicy = ({
   };
 
   const handleConfirmDelete = () => {
-    dispatch(deleteWorkplanPolicySave());
+    dispatch(deleteWorkplanPolicySave(openDelete));
     setOpenDelete(false);
   };
 
@@ -746,7 +748,7 @@ export const SinglePolicy = ({
           sx={{ background: (theme) => theme.palette.grey7.main }}
           borderRadius={"7px"}
         >
-          {selected ? (
+          {selectedPolicy?.includes(policy?.id) ? (
             <img src={pcSuccessSvg} alt="charger" />
           ) : (
             <img src={pcSvg} alt="charger" />
@@ -764,7 +766,7 @@ export const SinglePolicy = ({
                 borderRadius={"7px"}
                 sx={{
                   color: (theme) =>
-                    selected ? theme.palette.success.main : "black",
+                  selectedPolicy?.includes(policy?.id) ? theme.palette.success.main : "black",
                 }}
                 style={{ fontSize: "16px", fontWeight: 400 }}
               >
@@ -783,54 +785,56 @@ export const SinglePolicy = ({
                     setNameMode("saved");
                     setName(policy?.name);
                     setPolicyMode("view");
-                    let newStateActiveTasks = []
-                    let newCollectedContainerNumber = [0,100]
-                    let newCollectedWeight = [0,100]
-                    let newWorkingHr = [0,24]
-                    if(policy?.collection_container_number !== null){
-                      newStateActiveTasks.push('collectedContainerNumber')
-                      newCollectedContainerNumber[1] = policy?.collection_container_number
+                    let newStateActiveTasks = [];
+                    let newCollectedContainerNumber = [0, 100];
+                    let newCollectedWeight = [0, 100];
+                    let newWorkingHr = [0, 24];
+                    if (policy?.collection_container_number !== null) {
+                      newStateActiveTasks.push("collectedContainerNumber");
+                      newCollectedContainerNumber[1] =
+                        policy?.collection_container_number;
                     }
-                    if(policy?.collection_container_weight !== null){
-                      newStateActiveTasks.push('collection_container_weight')
-                      newCollectedWeight[1] = policy?.collection_container_weight
-
+                    if (policy?.collection_container_weight !== null) {
+                      newStateActiveTasks.push("collection_container_weight");
+                      newCollectedWeight[1] =
+                        policy?.collection_container_weight;
                     }
-                    if(policy?.working_hour !== null){
-                      newStateActiveTasks.push('workingHours')
-                      newWorkingHr[1] = policy?.working_hour
-
+                    if (policy?.working_hour !== null) {
+                      newStateActiveTasks.push("workingHours");
+                      newWorkingHr[1] = policy?.working_hour;
                     }
                     dispatch(
                       setWorkplanAllFilter({
                         policyName: policy?.name,
-                        is_overwrite_container_full_alarm:policy?.is_overwrite_container_full_alarm,
-                        selectedDriver:policy?.assigned_drivers ?? [],
-                        selectedVechile:policy?.assigned_vehicles ?? [],
-                        thresholdList:policy?.reason_choice && !isEmpty(policy?.full_range)
-                          ? [
-                              {
-                                threshold_value: [0, policy?.full_range],
-                                threshold_type: "FULL",
-                              },
-                            ]
-                          : [
-                              {
-                                threshold_value: [0, policy?.full_range],
-                                threshold_type: "MUST_COLLECTED",
-                              },
-                            ],
-                            bestRoute:policy?.collection_container_number,
-                            target:{
-                              stateActiveTasks:newStateActiveTasks,
-                              collectedContainerNumber: newCollectedContainerNumber,
-                              collectedContainerPercentage: [0, 100],
-                              collectedWeight: newCollectedWeight,
-                              workingHours:newWorkingHr,
-                              total_planned:policy?.total_planned ?? 100
-                            },
-                            containers:policy?.containers,
-                            container_groups:policy?.container_groups,
+                        is_overwrite_container_full_alarm:
+                          policy?.is_overwrite_container_full_alarm,
+                        selectedDriver: policy?.assigned_drivers ?? [],
+                        selectedVechile: policy?.assigned_vehicles ?? [],
+                        thresholdList:
+                          policy?.reason_choice && !isEmpty(policy?.full_range)
+                            ? [
+                                {
+                                  threshold_value: [0, policy?.full_range],
+                                  threshold_type: "FULL",
+                                },
+                              ]
+                            : [
+                                {
+                                  threshold_value: [0, policy?.full_range],
+                                  threshold_type: "MUST_COLLECTED",
+                                },
+                              ],
+                        bestRoute: policy?.collection_container_number,
+                        target: {
+                          stateActiveTasks: newStateActiveTasks,
+                          collectedContainerNumber: newCollectedContainerNumber,
+                          collectedContainerPercentage: [0, 100],
+                          collectedWeight: newCollectedWeight,
+                          workingHours: newWorkingHr,
+                          total_planned: policy?.total_planned ?? 100,
+                        },
+                        containers: policy?.containers,
+                        container_groups: policy?.container_groups,
                       })
                     );
                   }}
@@ -840,7 +844,7 @@ export const SinglePolicy = ({
                   fontSize="small"
                   onClick={() => {
                     if (!workplanPolicyLoading) {
-                      setOpenDelete(true);
+                      setOpenDelete(policy);
                       return;
                     }
                     toast.info("Please wait");
@@ -856,12 +860,18 @@ export const SinglePolicy = ({
           <Button
             style={{ flex: 1, maxWidth: "134px" }}
             variant="outlined"
-            color={selected ? "success" : "primary"}
+            color={selectedPolicy?.includes(policy?.id) ? "success" : "primary"}
             onClick={() => {
-              setSelected((prev) => !prev);
+              dispatch(
+                setWorkplanAllFilter({
+                  selectedPolicy: selectedPolicy?.includes(policy?.id)
+                    ? selectedPolicy.filter((d) => d !== policy?.id)
+                    : [...selectedPolicy,policy?.id],
+                })
+              );
             }}
           >
-            {selected ? "Selected" : "Select"}
+            {selectedPolicy?.includes(policy?.id) ? "Selected" : "Select"}
           </Button>
         </Stack>
       </Stack>
@@ -1243,15 +1253,7 @@ const AddPolicyTo = ({ policy, previewMode = false }) => {
               title={"Add " + menuData?.name}
               name={menuData?.name}
               selected={menuData?.selected}
-              options={
-                menuData?.options
-                  ? menuData?.options.map((d) => ({
-                      ...d,
-                      name: String(d?.first_name) + String(d?.last_name),
-                      value: d?.id,
-                    }))
-                  : []
-              }
+              options={menuData?.options}
               handleClickRemove={(head) => {}}
               handleClickOption={(data) => {}}
             />

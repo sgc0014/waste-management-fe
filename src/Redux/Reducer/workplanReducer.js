@@ -398,7 +398,7 @@ const initialState = {
   policyName: "",
   workplanPolicy: [],
   editWorkplanPolicy: null,
-  selectedWorkplanPolicy: [],
+  selectedPolicy:[]
 };
 
 const workplanReducer = (state = initialState, action) => {
@@ -928,12 +928,16 @@ const workplanReducer = (state = initialState, action) => {
       let policyIndex = state.workplanPolicy?.findIndex(
         (d) => d?.id === action.payload?.id
       );
+      let oldPolicy = state.workplanPolicy
+      if(policyIndex !== -1){
+        oldPolicy[policyIndex] = action?.payload
+      }
       return {
         ...state,
         workplanPolicyLoading: false,
         workplanPolicy:
           policyIndex !== -1
-            ? state.workplanPolicy[policyIndex] === action?.payload
+            ? oldPolicy
             : [action.payload, ...state.workplanPolicy],
       };
     case SAVE_WORKPLAN_POLICY_FAIL:

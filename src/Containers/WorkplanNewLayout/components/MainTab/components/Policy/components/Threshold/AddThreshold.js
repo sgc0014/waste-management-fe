@@ -386,11 +386,11 @@ const ThresholdAdd = ({}) => {
               control={
                 <input
                   aria-label="option 1"
+                  checked={is_overwrite_container_full_alarm}
                   type="checkbox"
                   className="form-check-input"
                   onChange={(e) => {
-                    setEnableOrride((prev) => !prev);
-                    handleOverrite(!enableOrride)
+                    handleOverrite(!is_overwrite_container_full_alarm)
                   }}
                   style={{
                     margin: "-8px 9px 9px 9px",
