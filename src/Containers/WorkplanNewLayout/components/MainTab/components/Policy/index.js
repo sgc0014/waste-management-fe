@@ -104,7 +104,6 @@ function Policy({
   setSelectedMeasure,
   stateGroupBy,
   setStateGroupBy,
-
   stateDashboardType,
   setStateDashboardType,
 }) {

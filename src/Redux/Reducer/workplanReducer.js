@@ -932,12 +932,14 @@ const workplanReducer = (state = initialState, action) => {
       if(policyIndex !== -1){
         oldPolicy[policyIndex] = action?.payload
       }
+      console.log('policyIndex',policyIndex,action.payload,oldPolicy)
+
       return {
         ...state,
         workplanPolicyLoading: false,
         workplanPolicy:
           policyIndex !== -1
-            ? oldPolicy
+            ? [...oldPolicy]
             : [action.payload, ...state.workplanPolicy],
       };
     case SAVE_WORKPLAN_POLICY_FAIL:

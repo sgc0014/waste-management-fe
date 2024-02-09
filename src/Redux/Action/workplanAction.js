@@ -1012,56 +1012,80 @@ export const deleteWorkplanRoutesFail = (value) => {
 export const saveWorkplanPolicySave =
   (quickEditPolicy, cb) => async (dispatch, getState) => {
     try {
-      dispatch(saveWorkplanPolicyStart());
+      dispatch(saveWorkplanPolicyStart(quickEditPolicy));
 
       const workplanState = getState().workplanReducer;
       const authState = getState().authReducer;
-      let finalBody = {
-        customer: authState?.AuthData?.userDetails?.customer_id,
-        contract: authState?.AuthData?.userDetails?.contract_id,
-        name: workplanState?.policyName,
+      let finalBody = quickEditPolicy
+        ? {
+            ...quickEditPolicy,
+            assigned_drivers: quickEditPolicy?.assigned_drivers.map(
+              (d) => d?.id
+            ),
+            assigned_vehicles: quickEditPolicy?.assigned_vehicles.map(
+              (d) => d?.id
+            ),
+            container:quickEditPolicy?.container.map(
+              (d) => d?.id
+            ),
+            container_groups:quickEditPolicy?.container_groups.map(
+              (d) => d?.id
+            ),
+            container_regions:quickEditPolicy?.container_regions.map(
+              (d) => d?.id
+            ),
+            container_sites:quickEditPolicy?.container_sites.map(
+              (d) => d?.id
+            ),
+          }
+        : {
+            customer: authState?.AuthData?.userDetails?.customer_id,
+            contract: authState?.AuthData?.userDetails?.contract_id,
+            name: workplanState?.policyName,
 
-        total_planned: workplanState?.target?.total_planned ?? 100,
-        custom_collected_container_number:
-          workplanState?.target.stateActiveTasks.includes(
-            "collectedContainerNumber"
-          ),
-        reason_choice: workplanState?.thresholdList[0]?.threshold_type,
-        full_range:
-          workplanState?.thresholdList[0]?.threshold_type === "FULL"
-            ? workplanState?.thresholdList[0]?.threshold_value[1]
-            : null,
+            total_planned: workplanState?.target?.total_planned ?? 100,
+            custom_collected_container_number:
+              workplanState?.target.stateActiveTasks.includes(
+                "collectedContainerNumber"
+              ),
+            reason_choice: workplanState?.thresholdList[0]?.threshold_type,
+            full_range:
+              workplanState?.thresholdList[0]?.threshold_type === "FULL"
+                ? workplanState?.thresholdList[0]?.threshold_value[1]
+                : null,
 
-        //  managed_route:[1],
-        assigned_drivers: workplanState?.selectedDriver?.map((el) => el?.value),
-        assigned_vehicles: workplanState?.selectedVechile?.map(
-          (el) => el?.value
-        ),
+            //  managed_route:[1],
+            assigned_drivers: workplanState?.selectedDriver?.map(
+              (el) => el?.id
+            ),
+            assigned_vehicles: workplanState?.selectedVechile?.map(
+              (el) => el?.id
+            ),
 
-        fastest_route: workplanState?.bestRoute, //false
+            fastest_route: workplanState?.bestRoute, //false
 
-        collection_container_number:
-          workplanState?.target?.stateActiveTasks?.includes(
-            "collectedContainerNumber"
-          )
-            ? workplanState?.target?.collectedContainerNumber[1]
-            : null,
-        collection_container_weight:
-          workplanState?.target?.stateActiveTasks?.includes(
-            "collection_container_weight"
-          )
-            ? workplanState?.target?.collection_container_weight[1]
-            : null,
+            collection_container_number:
+              workplanState?.target?.stateActiveTasks?.includes(
+                "collectedContainerNumber"
+              )
+                ? workplanState?.target?.collectedContainerNumber[1]
+                : null,
+            collection_container_weight:
+              workplanState?.target?.stateActiveTasks?.includes(
+                "collection_container_weight"
+              )
+                ? workplanState?.target?.collection_container_weight[1]
+                : null,
 
-        working_hour: workplanState?.target?.workingHours[1],
-        managed_routes: [],
-        priority: null,
-        limitation: null,
-        is_overwrite_container_full_alarm:
-          workplanState?.is_overwrite_container_full_alarm,
-        containers: [],
-        container_groups: [],
-      };
+            working_hour: workplanState?.target?.workingHours[1],
+            managed_routes: [],
+            priority: null,
+            limitation: null,
+            is_overwrite_container_full_alarm:
+              workplanState?.is_overwrite_container_full_alarm,
+            containers: [],
+            container_groups: [],
+          };
 
       if (workplanState?.editWorkplanPolicy ?? quickEditPolicy) {
         console.log("workState", workplanState?.day_week_month);
@@ -1100,6 +1124,7 @@ export const saveWorkplanPolicySave =
 export const saveWorkplanPolicyStart = (value) => {
   return {
     type: SAVE_WORKPLAN_POLICY_START,
+    payload: value,
   };
 };
 

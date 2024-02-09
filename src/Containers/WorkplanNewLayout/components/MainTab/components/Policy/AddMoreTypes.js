@@ -7,14 +7,14 @@ import {
   Typography,
 } from "@mui/material";
 import { Box } from "@mui/system";
-import React from "react";
+import React, { memo } from "react";
 import { Search } from "@mui/icons-material";
 import { isArray } from "lodash";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { translate } from "@/helpers/common";
 import { StyledButton, CheckboxLabel } from "./SinglePolicy";
 
-export const AddMoreTypes = ({
+export const AddMoreTypes = memo(({
   options,
   selected,
   handleClickOption,
@@ -39,15 +39,19 @@ export const AddMoreTypes = ({
 
   const [selectedOptions, setSelectedOptions] = React.useState([]);
   React.useEffect(() => {
+  console.log('vehicle 11',selected)
+
     if (selected) {
       setSelectedOptions(selected);
     }
   }, [selected]);
 
+  console.log('vehicle selectedOptions',selectedOptions,options)
+
   const handleSelect = (data) => {
     if (!singleSelect) {
-      if (selectedOptions.find((el) => el === data)) {
-        setSelectedOptions(selectedOptions.filter((el) => el !== data));
+      if (selectedOptions.find((el) => String(el?.id) === String(data?.id))) {
+        setSelectedOptions(selectedOptions.filter((el) => String(el?.id) !== String(data?.id)));
       } else {
         setSelectedOptions([...selectedOptions, data]);
       }
@@ -169,10 +173,10 @@ export const AddMoreTypes = ({
                       control={
                         <StyledCheckbox
                           color="primary"
-                          isActive={selectedOptions.find(d=> d?.id === head?.id
+                          isActive={selectedOptions.find(d=> String(d?.id) === String(head?.id)
                             
                           )}
-                          checked={selectedOptions.find(d=> d?.id === head?.id
+                          checked={selectedOptions.find(d=> String(d?.id) === String(head?.id)
                             
                           )}
                           onClick={() =>
@@ -212,4 +216,4 @@ export const AddMoreTypes = ({
       </Popover>
     </>
   );
-};
+});
