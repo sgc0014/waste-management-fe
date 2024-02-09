@@ -179,7 +179,7 @@ function WorkplanDetails() {
   const {
     activeWorkplanResult,
     selectedWorkplan,
-    selectedWorkplanCountainers,
+    plannedContainerCount,
     workplanType,
     completedDetails,
     currentWpReportDate,
@@ -812,8 +812,8 @@ function WorkplanDetails() {
                 {translate("Total number of Planned Container")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-                {plannedContainerCount  ??
-                  "-"}
+                {(plannedContainerCount) ??
+                  '-'}
               </StyledTypo2>
             </StyledBox1>
             <StyledBox1>

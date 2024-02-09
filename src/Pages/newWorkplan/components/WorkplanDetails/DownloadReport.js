@@ -92,6 +92,7 @@ function DownloadReport () {
     activeWorkplanResult,
     selectedWorkplan,
     selectedWorkplanCountainers,
+    plannedContainerCount,
     workplanType,
     completedDetails,
     currentWpReportDate
@@ -179,7 +180,7 @@ function DownloadReport () {
             isHebrew: localStorage.getItem('language') === 'he' ? true : false,
             email: email,
             file_format: 'xls',
-            total_containers: selectedWorkplanCountainers.length,
+            total_containers: plannedContainerCount,
             date: currentWpReportDate,
             cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
             country: authState?.userProfile?.country ?? undefined
