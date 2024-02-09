@@ -1891,7 +1891,8 @@ console.log('searchWorkplanList==>',searchWorkplanList,getState())
               )
             : [],
           selectedWorkplanCountainers: [],
-          selectWorkplanLoading: false,
+          plannedContainerCount:0,
+          selectWorkplanLoading: false
         })
       );
       dispatch(fetchWorkplanActualRoute());

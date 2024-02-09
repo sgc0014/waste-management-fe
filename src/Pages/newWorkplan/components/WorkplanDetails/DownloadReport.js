@@ -180,8 +180,8 @@ function DownloadReport () {
             isHebrew: localStorage.getItem('language') === 'he' ? true : false,
             email: email,
             file_format: 'xls',
-total_containers: plannedContainerCount.length,
-date: currentWpReportDate,
+            total_containers: plannedContainerCount,
+            date: currentWpReportDate,
             cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
             country: authState?.userProfile?.country ?? undefined
 

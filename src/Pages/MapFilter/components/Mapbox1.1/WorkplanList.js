@@ -323,6 +323,7 @@ const WorkplanListTable = ({
                         setWorkplanAllFilter({
                           selectedWorkplan: null,
                           selectedWorkplanCountainers: [],
+                          plannedContainerCount:0
                         })
                       );
                     } else {
