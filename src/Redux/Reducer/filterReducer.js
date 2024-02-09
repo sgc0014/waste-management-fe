@@ -257,10 +257,15 @@ const initialState = {
       value: "color_gray", 
       name: "color_gray",
     },
+    {
+      value: "color_brown", 
+      name: "color_brown",
+    },
      {
       value: "color_unknown", 
       name: "color_unknown",
     },
+    
   ],
   binSizeOptions: [
     {

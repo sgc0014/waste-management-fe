@@ -322,6 +322,29 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         ]
       },
       {
+        id: 'COLOR_BROWN',
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate('Color Brown'),
+        visible: true,
+        sortKey: 'COLOR_BROWN',
+        nestedLayout: [
+          {
+            id: 'COLOR_BROWN_240_360',
+            sortKey: 'COLOR_BROWN_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'COLOR_BROWN_770_1100',
+            sortKey: 'COLOR_BROWN_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
+      },
+      {
         id: "COLOR_UNKNOWN",
         numeric: true,
         disablePadding: false,
