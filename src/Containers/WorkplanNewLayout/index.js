@@ -244,6 +244,7 @@ const LayoutContainer = ({ children }) => {
   useEffect(() => {
     if (expand) {
       dispatch(getAllVehicleLimited());
+      dispatch(getAllLocationWithLimitedData());
 
       dispatch(getAllSitesWithLimitedData());
       dispatch(getAllRegionWithLimitedData());

@@ -1,12 +1,21 @@
 import { Box } from "@mui/system";
-import React from "react";
+import React, { useEffect } from "react";
 import {
   ClickAwayListener,
   Divider,
   Grow,
   Typography,
   Button,
+  TextField,
+  styled,
+  Popover,
+  FormControlLabel,
+  InputAdornment,
+  Tooltip,
+  IconButton,
 } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
+
 import Popper from "@mui/material/Popper";
 import Fade from "@mui/material/Fade";
 import dotsSvg from "@/assets/images/dots-vertical.svg";
@@ -18,18 +27,348 @@ import { ContainedButton } from "@/Components/Buttons";
 import { translate } from "@/helpers/common";
 import { StyledBox, Typography3 } from ".";
 import checkmarkSvg from "@/assets/images/checkmark.svg";
-import { Edit } from "@mui/icons-material";
+import { Add, Edit, Remove, Search } from "@mui/icons-material";
 import { AddNewRoute } from ".";
+import {
+  saveWorkplanRoutesSave,
+  saveWorkplanRuleStart,
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
+import { StyledCheckbox } from "@/Components/StyledCheckbox";
 
-export const SingleRoute = () => {
+const StyledTextField = styled((props) => {
+  const { ...other } = props;
+  return <TextField {...other} />;
+})(({ theme }) => ({
+  size: "small",
+
+  maxWidth: "300px",
+  width: "max-content",
+  backgroundColor: "transparent",
+  border: "none",
+  outline: "none",
+
+  "& .css-1t8l2tu-MuiInputBase-input-MuiOutlinedInput-input": {
+    padding: "7px 10px",
+  },
+
+  "&:hover": {
+    border: "none",
+    outline: "none",
+  },
+}));
+
+export const SingleRoute = ({ route }) => {
+  const { start_point_address, end_point_address, name, id: routeId } = route;
+  const { selectedManagedRoute, managedRouteLoading } = useSelector(
+    (state) => state.workplanReducer
+  );
+
+  const dispatch = useDispatch();
+  const [editMode, setEditMode] = React.useState(false);
+  const [routeName, setRouteName] = React.useState("Managed Route");
+  const [startAddress, setStartAddress] = React.useState(null);
+  const [endAddress, setEndAddress] = React.useState(null);
+  console.log("routeList", route, startAddress, endAddress);
+
+  useEffect(() => {
+    setRouteName(name);
+    setStartAddress(start_point_address);
+    setEndAddress(end_point_address);
+  }, [route]);
+
+  const saveRoute = () => {
+    dispatch(
+      saveWorkplanRoutesSave(
+        {
+          name: routeName,
+          start_point_address: startAddress?.id,
+          end_point_address: endAddress?.id,
+          id: String(routeId)?.includes("new") ? null : routeId,
+        },
+        () => {
+          setEditMode(false);
+        }
+      )
+    );
+  };
+
+  const handleAdd = () => {
+    dispatch(
+      setWorkplanAllFilter({
+        selectedManagedRoute: [...selectedManagedRoute, route],
+      })
+    );
+  };
+  const handleRemove = () => {
+    dispatch(
+      setWorkplanAllFilter({
+        selectedManagedRoute: selectedManagedRoute.filter(
+          (d) => d?.id !== route?.id
+        ),
+      })
+    );
+  };
+  return (
+    <Box>
+      <Box
+        width={"100%"}
+        display={"flex"}
+        flexDirection={"column"}
+        alignItems={"space-between"}
+        p={"16px 0 "}
+      >
+        <Divider />
+        <Box
+          display={"flex"}
+          alignItems={"center"}
+          justifyContent={"space-between"}
+          width={"100%"}
+          gap={"5px"}
+          p={"16px 0"}
+        >
+          <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+            {editMode ? (
+              <StyledTextField
+                placeholder="Set Route Name"
+                value={routeName}
+                onChange={(e) => setRouteName(e.target.value)}
+                sx={{
+                  "& fieldset": { border: "none" },
+                }}
+                disableUnderline={false}
+              />
+            ) : (
+              <Typography3
+                active={selectedManagedRoute.find((d) => d?.id === route?.id)}
+              >
+                {routeName}
+              </Typography3>
+            )}
+            <DotPopper setEditMode={setEditMode} />
+          </Box>
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <Box display={"flex"} alignItems={"center"}>
+              <RoutePopper
+                address={startAddress}
+                setAddress={setStartAddress}
+                setEditMode={setEditMode}
+              />
+
+              <RoutePopper
+                start={false}
+                address={endAddress}
+                setAddress={setEndAddress}
+                setEditMode={setEditMode}
+              />
+            </Box>
+          </Box>
+
+          {String(routeId)?.includes("new")  || editMode ? (
+            <Box display={"flex"} gap={"4px"} alignItems={"center"}>
+              <ContainedButton
+                onClick={() => {
+                  saveRoute();
+                }}
+                showIcon={false}
+                bgColor={"#7C7C7E"}
+                disabled={managedRouteLoading}
+              >
+                {managedRouteLoading ? "Saving" : "Save"}
+              </ContainedButton>
+            </Box>
+          ) : (
+            <Box display={"flex"} gap={"4px"}>
+              <IconButton
+                disabled={selectedManagedRoute.find((d) => d?.id === route?.id)}
+                onClick={() => handleAdd()}
+                sx={{
+                  border: "1px solid #5E5E5E",
+                  width: "32px",
+                  height: "32px",
+                }}
+              >
+                <Add />
+              </IconButton>
+              <IconButton
+                disabled={
+                  !selectedManagedRoute.find((d) => d?.id === route?.id)
+                }
+                onClick={() => handleRemove()}
+                sx={{
+                  border: "1px solid #5E5E5E",
+                  width: "32px",
+                  height: "32px",
+                }}
+              >
+                <Remove />
+              </IconButton>
+            </Box>
+          )}
+        </Box>
+        <Divider />
+      </Box>
+    </Box>
+  );
+};
+
+export const RoutePopper = ({
+  start = true,
+  address,
+  setAddress,
+  setEditMode,
+}) => {
+  const { Locations } = useSelector((state) => state.locationReducer);
+
+  const [route, setRoute] = React.useState(null);
+
+  useEffect(() => {
+    setRoute(address);
+  }, [address]);
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [search, setSearch] = React.useState("");
+
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const selectRoute = () => {
+    setAddress(route);
+    setEditMode(true);
+    handleClose();
+  };
+
+  return (
+    <>
+      <Button
+        onClick={handleClick}
+        endIcon={<Edit fontSize="small" sx={{ fill: "black" }} />}
+      >
+        <Typography
+          sx={{
+            color: "#B5B5C3",
+            textTransform: "none",
+            display: "flex",
+          }}
+        >
+          {start ? "" : "|"} {start ? "start" : "end"}:{" "}
+          <Tooltip title={route ? route?.name : ""}>
+            <Typography
+              component={"span"}
+              sx={{ color: "black", display: "flex" }}
+            >
+              {route
+                ? route?.name.slice(0, 8)
+                : start
+                ? `Address 1`
+                : `Address 2`}
+            </Typography>
+          </Tooltip>
+        </Typography>
+      </Button>
+      <Popover
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
+        disableScrollLock={true}
+        PaperProps={{
+          sx: {
+            boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+            borderRadius: "6px",
+            marginTop: "6px",
+            padding: "24px 19px 2px 19px",
+            width: "259px",
+          },
+        }}
+      >
+        <Box>
+          <Box display={"flex"} flexDirection={"column"}>
+            <Box padding={"5px 0 10px 0"}>
+              <TextField
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search />
+                    </InputAdornment>
+                  ),
+                  style: {
+                    borderRadius: "7px",
+                  },
+                }}
+                size="small"
+                placeholder={translate("Search")}
+              />
+            </Box>
+            <Box
+              overflow={"scroll"}
+              maxHeight={"157px"}
+              display={"flex"}
+              flexDirection={"column"}
+            >
+              {Locations &&
+                Locations.filter((el) =>
+                  el?.name.toLowerCase().includes(search.toLowerCase())
+                ).map((head) => (
+                  <FormControlLabel
+                    sx={{}}
+                    control={
+                      <StyledCheckbox
+                        color="primary"
+                        isActive={route?.id === head?.id}
+                        checked={route?.id === head?.id}
+                        onClick={() => {
+                          setRoute(head);
+                          setAddress(head);
+                          setEditMode(true);
+                          handleClose();
+                        }}
+                      />
+                    }
+                    label={<CheckboxLabel>{head?.name}</CheckboxLabel>}
+                  />
+                ))}
+            </Box>
+          </Box>
+
+          <Box
+            display={"flex"}
+            gap={"10px"}
+            alignItems={"center"}
+            p={"5px 19px 10px 0"}
+          >
+            <Button
+              fullWidth
+              variant={"contained"}
+              color="info"
+              onClick={() => {
+                selectRoute();
+              }}
+            >
+              Apply
+            </Button>
+          </Box>
+        </Box>
+      </Popover>
+    </>
+  );
+};
+export const DotPopper = ({ setEditMode }) => {
   const anchorElRouteList = React.useRef(null);
-  const anchorElRouteList1 = React.useRef(null);
 
   const [openRouteList, setOpenRouteList] = React.useState(false);
-
-  const handleClickRouteList = (event) => {
-    setOpenRouteList(true);
-  };
+  const [route, setRoute] = React.useState(null);
 
   const handleCloseRoute = (event) => {
     if (
@@ -42,35 +381,31 @@ export const SingleRoute = () => {
 
     setOpenRouteList(false);
   };
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const [open, setOpen] = React.useState(false);
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-    setOpen((previousOpen) => !previousOpen);
+
+  const handleClickRouteList = (event) => {
+    setOpenRouteList(true);
   };
 
-  const canBeOpen = open && Boolean(anchorEl);
-  const id = canBeOpen ? "transition-popper" : undefined;
-  const handleClose = () => {
-    setOpen(false);
-  };
   return (
-    <Box>
-      <ClickAwayListener onClickAway={handleClose}>
-        {/* popper */}
+    <>
+      <Box ref={anchorElRouteList} onClick={handleClickRouteList}>
+        <img
+          src={dotsSvg}
+          alt="dots"
+          style={{ marginLeft: "10px" }}
+          type="button"
+        />
+      </Box>
+      <ClickAwayListener onClickAway={handleCloseRoute}>
         <Popper
-          id={id}
-          open={open}
-          anchorEl={anchorEl}
+          open={openRouteList}
+          anchorEl={anchorElRouteList?.current}
           transition
-          placement="right"
-          style={{
-            zIndex: "1800",
-            marginLeft: "1rem",
-          }}
+          placement="bottom-start"
+          sx={{ zIndex: 1700 }}
         >
           {({ TransitionProps }) => (
-            <Fade {...TransitionProps} timeout={350}>
+            <Grow {...TransitionProps} timeout={350}>
               <Box
                 sx={{
                   p: 3,
@@ -89,12 +424,8 @@ export const SingleRoute = () => {
                   <img src={refreshSvg} alt="icon" />{" "}
                   <Typography>{translate("Duplicate")}</Typography>
                 </StyledBox>
-                <StyledBox>
-                  {" "}
-                  <img src={eyeOutlineSvg} alt="icon" />{" "}
-                  <Typography>V{translate("View")}</Typography>
-                </StyledBox>
-                <StyledBox>
+
+                <StyledBox onClick={() => setEditMode(true)}>
                   {" "}
                   <img src={pencilSvg} alt="icon" />{" "}
                   <Typography>{translate("Edit")}</Typography>
@@ -105,192 +436,21 @@ export const SingleRoute = () => {
                   <Typography>{translate("Delete")}</Typography>
                 </StyledBox>
               </Box>
-            </Fade>
+            </Grow>
           )}
         </Popper>
       </ClickAwayListener>
-      <Box
-        width={"100%"}
-        display={"flex"}
-        flexDirection={"column"}
-        alignItems={"space-between"}
-        p={"16px 0 "}
-      >
-        <Divider />
-        <Box
-          display={"flex"}
-          alignItems={"center"}
-          justifyContent={"space-between"}
-          width={"100%"}
-          gap={"5px"}
-          p={"16px 0"}
-        >
-          <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-            <Typography3>Managed Route 1</Typography3>
-            <img
-              src={dotsSvg}
-              alt="dots"
-              style={{ marginLeft: "10px" }}
-              aria-describedby={id}
-              type="button"
-              onClick={handleClick}
-            />
-          </Box>
-          <Box sx={{ display: "flex", alignItems: "center" }}>
-            <Box display={"flex"} alignItems={"center"}>
-              <Button
-                ref={anchorElRouteList}
-                onClick={handleClickRouteList}
-                endIcon={<Edit fontSize="small" sx={{ fill: "black" }} />}
-              >
-                <Typography
-                  sx={{
-                    color: "#B5B5C3",
-                    textTransform: "none",
-                    display: "flex",
-                  }}
-                >
-                  start:{" "}
-                  <Typography
-                    component={"span"}
-                    sx={{ color: "black", display: "flex" }}
-                  >
-                    Address 1
-                  </Typography>
-                </Typography>
-              </Button>
-              <Button
-                ref={anchorElRouteList1}
-                onClick={handleClickRouteList}
-                endIcon={<Edit fontSize="small" sx={{ fill: "black" }} />}
-              >
-                <Typography
-                  sx={{
-                    color: "#B5B5C3",
-                    textTransform: "none",
-                    display: "flex",
-                  }}
-                >
-                  | end:{" "}
-                  <Typography
-                    component={"span"}
-                    sx={{ color: "black", display: "flex" }}
-                  >
-                    Address 2
-                  </Typography>
-                </Typography>
-              </Button>
-              <ClickAwayListener onClickAway={handleCloseRoute}>
-                <Popper
-                  open={openRouteList}
-                  anchorEl={
-                    anchorElRouteList?.current ?? anchorElRouteList1?.current
-                  }
-                  transition
-                  placement="bottom-start"
-                  sx={{ zIndex: 1700 }}
-                >
-                  {({ TransitionProps }) => (
-                    <Grow {...TransitionProps} timeout={350}>
-                      <Box
-                        sx={{
-                          background: "#fff",
-                          border: "1px solid #E1E3EA",
-                          borderRadius: "6px",
-                          height: "231px",
-                          width: "200px",
-                          overflow: "auto",
-                          padding: "12px",
-                          display: "flex",
-                          flexDirection: "column",
-                          position: "relative",
-                          gap: "10px",
-                          alignItems: "flex-start",
-                          boxShadow: "0px 3px 6px 0px #00000029",
-                          "&::-webkit-scrollbar": {
-                            width: "4px",
-                            height: "10px",
-                          },
-                          "&::-webkit-scrollbar-thumb": {
-                            background: "#B5B5C3",
-                            borderRadius: "5px",
-                          },
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            fontSize: "13px",
-                            display: "flex",
-                            justifyContent: "start",
-                            alignItems: "center",
-                            padding: "7px",
-                            height: "27px",
-                            width: "100%",
-                            borderRadius: "6px",
-                          }}
-                        >
-                          <Typography sx={{ color: "19AEFF" }}>
-                            Address 1
-                          </Typography>{" "}
-                        </Box>
-                        <Box
-                          sx={{
-                            fontSize: "13px",
-                            display: "flex",
-                            justifyContent: "start",
-                            alignItems: "center",
-                            padding: "7px",
-                            height: "27px",
-                            width: "100%",
-                            borderRadius: "6px",
-                          }}
-                        >
-                          <Typography sx={{ color: "19AEFF" }}>
-                            Address 1
-                          </Typography>{" "}
-                        </Box>
-                        <Box
-                          sx={{
-                            fontSize: "13px",
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            backgroundColor: "#D1EFFF",
-                            padding: "7px",
-                            height: "27px",
-                            width: "100%",
-                            borderRadius: "6px",
-                          }}
-                        >
-                          <Typography sx={{ color: "#19AEFF" }}>
-                            Address 1
-                          </Typography>{" "}
-                          <img src={checkmarkSvg} alt="checkmark" />
-                        </Box>
-                        <Box margin={"0 auto"}>
-                          <ContainedButton showIcon={false}>
-                            Save
-                          </ContainedButton>
-                        </Box>
-                        <Box margin={"0 auto"}>
-                          <AddNewRoute />
-                        </Box>
-                      </Box>
-                    </Grow>
-                  )}
-                </Popper>
-              </ClickAwayListener>
-            </Box>
-          </Box>
-
-          <Box display={"flex"} gap={"4px"} alignItems={"center"}>
-            <ContainedButton showIcon={false} bgColor={"#7C7C7E"}>
-              Save
-            </ContainedButton>
-          </Box>
-        </Box>
-        <Divider />
-      </Box>
-    </Box>
+    </>
   );
 };
+
+export const CheckboxLabel = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: "14px",
+  lineHeight: "19px",
+  color: "#7E8299",
+  textTransform: "uppercase",
+}));

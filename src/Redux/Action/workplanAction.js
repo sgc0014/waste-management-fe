@@ -867,10 +867,13 @@ export const saveWorkplanRoutesSave =
           `/workplan/managed_route/${route?.id}`,
           {
             name: route?.name ?? "managed route 3",
-            start_point_address: route?.start_point_address?.id,
-            end_point_address: route?.end_point_address?.id,
+            start_point_address: route?.start_point_address,
+            end_point_address: route?.end_point_address,
           }
         );
+        toast.success("Route edited");
+
+        dispatch(saveWorkplanRoutesSuccess(data));
 
         if (cb) {
           cb();
@@ -878,8 +881,8 @@ export const saveWorkplanRoutesSave =
       } else {
         const { data } = await axios3.post(`/workplan/managed_route/`, {
           name: route?.name ?? "managed route 3",
-          start_point_address: route?.start_point_address?.id,
-          end_point_address: route?.end_point_address?.id,
+          start_point_address: route?.start_point_address,
+          end_point_address: route?.end_point_address,
         });
 
         dispatch(saveWorkplanRoutesSuccess(data));
