@@ -1,183 +1,158 @@
-import { Box } from "@mui/system";
-import { useCallback, useState } from "react";
-import React from "react";
+import { Box } from '@mui/system'
+import React, { useCallback, useState } from 'react'
 
+import closeSvg from '@/assets/images/closeSvg.svg'
+import locationSvg from '@/assets/images/location-outline.svg'
+import { MoreVert } from '@mui/icons-material'
 import {
+  Button,
   ClickAwayListener,
   Divider,
-  IconButton,
+  Grow,
+  InputAdornment,
   Typography as MuiTypography,
   Typography,
-  styled,
-  Grid,
-  Button,
-  Grow,
-} from "@mui/material";
-import { InputAdornment } from "@mui/material";
-import TextField from "@mui/material/TextField";
-import Popper from "@mui/material/Popper";
-import Fade from "@mui/material/Fade";
-import CollapseList from "./CollapseList";
-import {
-  Add,
-  ContactlessOutlined,
-  Edit,
-  MoreVert,
-  Remove,
-} from "@mui/icons-material";
-import CustomSlider from "../Threshold/CustomSlider";
-import { ListItem } from "../ListItem";
-import { useDrop, useDrag } from "react-dnd";
-import SliderItem from "../SliderItem";
-import dotsSvg from "@/assets/images/dots-vertical.svg";
-import closeSvg from "@/assets/images/closeSvg.svg";
-import checkmarkSvg from "@/assets/images/checkmark.svg";
-import mapMarkerSvg from "@/assets/images/map-marker-path.svg";
-import refreshSvg from "@/assets/images/refresh.svg";
-import pencilSvg from "@/assets/images/pencil-outline.svg";
-import deleteSvg from "@/assets/images/delete-outline.svg";
-import eyeOutlineSvg from "@/assets/images/eye-outline.svg";
-import locationSvg from "@/assets/images/location-outline.svg";
+  styled
+} from '@mui/material'
+import Popper from '@mui/material/Popper'
+import TextField from '@mui/material/TextField'
+import { useDrag, useDrop } from 'react-dnd'
+import { ListItem } from '../ListItem'
+import SliderItem from '../SliderItem'
+import CollapseList from './CollapseList'
 
-import chevRightSvg from "@/assets/images/chevRight.svg";
-import mapMarkersSvg from "@/assets/images/mapMarker.svg";
-import intermediateSvg from "@/assets/images/intermediate.svg";
-import endPointSvg from "@/assets/images/endPoint.svg";
-import homeSvg from "@/assets/images/home.svg";
-import dragIndicatorSvg from "@/assets/images/dragIndicator.svg";
+import { BackButton, ContainedButton } from '@/Components/Buttons'
+import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction'
+import { translate } from '@/helpers/common'
+import { useDispatch, useSelector } from 'react-redux'
+import { ManagedRoute } from './ManagedRoute'
 
-import { BackButton, ContainedButton } from "@/Components/Buttons";
-import { useDispatch, useSelector } from "react-redux";
-import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
-import { translate } from "@/helpers/common";
-import { toast } from "react-toastify";
-
-const StyledBox = styled((props) => {
-  const { ...other } = props;
-  return <Box {...other} />;
+export const StyledBox = styled(props => {
+  const { ...other } = props
+  return <Box {...other} />
 })(({ theme }) => ({
-  display: "flex",
-  alignItems: "center",
-  gap: "10px",
-  cursor: "pointer",
-}));
-const StyledTextField = styled((props) => {
-  const { ...other } = props;
-  return <TextField {...other} />;
+  display: 'flex',
+  alignItems: 'center',
+  gap: '10px',
+  cursor: 'pointer'
+}))
+const StyledTextField = styled(props => {
+  const { ...other } = props
+  return <TextField {...other} />
 })(({ theme }) => ({
   disableUnderline: false,
-  border: "1px solid #E1E3EA",
-  borderRadius: "7px",
-  "& label": {
-    left: "unset",
-    top: ".7rem",
-    transformOrigin: "left",
-    fontSize: ".8rem",
-    color:'#B5B5C3'
+  border: '1px solid #E1E3EA',
+  borderRadius: '7px',
+  '& label': {
+    left: 'unset',
+    top: '.7rem',
+    transformOrigin: 'left',
+    fontSize: '.8rem',
+    color: '#B5B5C3'
   },
 
-  "& fieldset": { border: "none", outline: "none" },
-}));
+  '& fieldset': { border: 'none', outline: 'none' }
+}))
 
-const Typography3 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== "active",
+export const Typography3 = styled(MuiTypography, {
+  shouldForwardProp: prop => prop !== 'active'
 })(({ theme, active }) => ({
-  fontSize: "16px",
+  fontSize: '16px',
   fontWeight: 500,
-  lineHeight: "18.72px",
-  color: active ? theme.palette.success.main : "black",
-  whiteSpace: "nowrap",
-}));
+  lineHeight: '18.72px',
+  color: active ? theme.palette.success.main : 'black',
+  whiteSpace: 'nowrap'
+}))
 const Typography4 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== "active",
+  shouldForwardProp: prop => prop !== 'active'
 })(({ theme, active }) => ({
-  fontSize: "13px",
+  fontSize: '13px',
   fontWeight: 400,
-  lineHeight: "18.72px",
-  color: active ? theme.palette.success.main : "black",
-}));
+  lineHeight: '18.72px',
+  color: active ? theme.palette.success.main : 'black'
+}))
 const Logic = ({
   handleReset,
   value,
   handleToggle,
   stateGroupBy,
   setStateGroupBy,
-  setActiveTab,
+  setActiveTab
 }) => {
-  const { thresholdList } = useSelector((state) => state.workplanReducer);
-  const [enableTab, setEnableTab] = useState(null);
+  const { thresholdList } = useSelector(state => state.workplanReducer)
+  const [enableTab, setEnableTab] = useState(null)
 
-  const [activeTasks, setActiveTasks] = useState([]);
-  const [parentSelected, setParentSelected] = useState(["Fastest"]);
+  const [activeTasks, setActiveTasks] = useState([])
+  const [parentSelected, setParentSelected] = useState(['Fastest'])
 
-  const handleSetTab = (value) => {
-    setEnableTab(value);
-  };
+  const handleSetTab = value => {
+    setEnableTab(value)
+  }
 
-  const handleAdd = (value) => {
-    setParentSelected([...parentSelected, "Fastest"]);
-  };
-  const handleRemove = (value) => {
-    setParentSelected((prev) => prev.filter((el) => el !== "Fastest"));
-  };
+  const handleAdd = value => {
+    setParentSelected([...parentSelected, 'Fastest'])
+  }
+  const handleRemove = value => {
+    setParentSelected(prev => prev.filter(el => el !== 'Fastest'))
+  }
 
   React.useEffect(() => {
-    if (parentSelected?.includes("Fastest")) {
+    if (parentSelected?.includes('Fastest')) {
       dispatch(
         setWorkplanAllFilter({
-          bestRoute: true,
+          bestRoute: true
         })
-      );
+      )
     } else {
       dispatch(
         setWorkplanAllFilter({
-          bestRoute: false,
+          bestRoute: false
         })
-      );
+      )
     }
-  }, [parentSelected]);
-  const { limitation } = useSelector((state) => state.workplanReducer);
+  }, [parentSelected])
+  const { limitation } = useSelector(state => state.workplanReducer)
 
-  const { time, weight, stateActiveTasks } = limitation;
+  const { time, weight, stateActiveTasks } = limitation
   const taskList = [
     {
-      name: "Time (Hr)",
-      id: "time",
+      name: 'Time (Hr)',
+      id: 'time',
       range: time,
       customMinValue: 0,
-      customMaxValue: 24,
+      customMaxValue: 24
     },
     {
-      name: "Truck Weight(Tn)",
-      id: "weight",
+      name: 'Truck Weight(Tn)',
+      id: 'weight',
       range: weight,
       customMinValue: 0,
-      customMaxValue: 30,
-    },
-  ];
-  const dispatch = useDispatch();
+      customMaxValue: 30
+    }
+  ]
+  const dispatch = useDispatch()
   const handleValueChange = (value, field) => {
     dispatch(
       setWorkplanAllFilter({
         limitation: {
           ...limitation,
-          [`${field}`]: value,
-        },
+          [`${field}`]: value
+        }
       })
-    );
-  };
+    )
+  }
 
   return (
-    <Box height={"100%"} pr={"12px"} sx={{ position: "relative" }}>
-      <Box pb={"50px"} display={"flex"} flexDirection={"column"}>
+    <Box height={'100%'} pr={'12px'} sx={{ position: 'relative' }}>
+      <Box pb={'50px'} display={'flex'} flexDirection={'column'}>
         {enableTab === null && (
-          <Box pl={"8px"}>
+          <Box pl={'8px'}>
             <ListItem
               handleAdd={handleAdd}
               handleRemove={handleRemove}
-              label={translate("Fastest Route")}
-              name={"Best Route"}
-              value={parentSelected.includes("Fastest")}
+              label={translate('Fastest Route')}
+              name={'Best Route'}
+              value={parentSelected.includes('Fastest')}
             />
           </Box>
         )}
@@ -188,7 +163,7 @@ const Logic = ({
           enableTab={enableTab}
           handleSetTab={handleSetTab}
         />
-        <Priority
+        {/* <Priority
           setEnableTab={setEnableTab}
           setParentSelected={setParentSelected}
           parentSelected={parentSelected}
@@ -280,11 +255,11 @@ const Logic = ({
                 </Box>
               ))}
           </Box>
-        </CollapseList>
+        </CollapseList> */}
       </Box>
     </Box>
-  );
-};
+  )
+}
 
 export const Priority = ({
   setEnableTab,
@@ -292,44 +267,44 @@ export const Priority = ({
   handleReset,
   handleSetTab,
   setParentSelected,
-  parentSelected,
+  parentSelected
 }) => {
   const { selectedThresholdList, thresholdList } = useSelector(
-    (state) => state.workplanReducer
-  );
+    state => state.workplanReducer
+  )
   const [dustbins, setDustbins] = useState([
     {
-      accepts: ["Box"],
+      accepts: ['Box'],
       lastDroppedItem: null,
-      name: "High Priority",
-      color: "#E25842",
+      name: 'High Priority',
+      color: '#E25842'
     },
     {
-      accepts: ["Box"],
+      accepts: ['Box'],
       lastDroppedItem: null,
-      name: "Medium Priority",
-      color: "#F8AA40",
+      name: 'Medium Priority',
+      color: '#F8AA40'
     },
     {
-      accepts: ["Box"],
+      accepts: ['Box'],
       lastDroppedItem: null,
-      name: "Moderate Priority",
-      color: "#EFD500",
+      name: 'Moderate Priority',
+      color: '#EFD500'
     },
     {
-      accepts: ["Box"],
+      accepts: ['Box'],
       lastDroppedItem: null,
-      name: "Low Priority",
-      color: "#6CBD48",
-    },
-  ]);
+      name: 'Low Priority',
+      color: '#6CBD48'
+    }
+  ])
 
   const [boxes, setBoxes] = useState([
-    { name: "Full", type: "Box" },
-    { name: "Must", type: "Box" },
-    { name: "Offline", type: "Box" },
-    { name: "Last", type: "Box" },
-  ]);
+    { name: 'Full', type: 'Box' },
+    { name: 'Must', type: 'Box' },
+    { name: 'Offline', type: 'Box' },
+    { name: 'Last', type: 'Box' }
+  ])
 
   // generate  unique thresholdtype to have only max of 4 types
   // React.useEffect(() => {
@@ -355,158 +330,156 @@ export const Priority = ({
       setWorkplanAllFilter({
         priority: {
           ...priority,
-          dustbins: dustbins?.map((d) => d.lastDroppedItem),
-        },
+          dustbins: dustbins?.map(d => d.lastDroppedItem)
+        }
       })
-    );
-  }, [dustbins]);
+    )
+  }, [dustbins])
 
   const handleDrop = useCallback(
     (parentName, item) => {
-      console.log(item, parentName);
+      console.log(item, parentName)
       setDustbins(
         dustbins.map((data, i) => {
           if (parentName === data?.name) {
-            return { ...data, lastDroppedItem: item };
+            return { ...data, lastDroppedItem: item }
           }
           if (
             data?.lastDroppedItem &&
             data?.lastDroppedItem?.name === item?.name
           ) {
-            return { ...data, lastDroppedItem: null };
+            return { ...data, lastDroppedItem: null }
           }
-          return { ...data };
+          return { ...data }
         })
-      );
+      )
     },
     [dustbins]
-  );
+  )
 
-  const { priority } = useSelector((state) => state.workplanReducer);
+  const { priority } = useSelector(state => state.workplanReducer)
 
-  const { abovePercentage, aboveTon, stateActiveTasks } = priority;
+  const { abovePercentage, aboveTon, stateActiveTasks } = priority
 
   const taskList = [
     {
-      name: "Above %",
-      id: "abovePercentage",
+      name: 'Above %',
+      id: 'abovePercentage',
       range: abovePercentage,
       customMinValue: 0,
-      customMaxValue: 70,
+      customMaxValue: 70
     },
     {
-      name: "Above KG/Ton",
-      id: "aboveTon",
+      name: 'Above KG/Ton',
+      id: 'aboveTon',
       range: aboveTon,
       customMinValue: 0,
-      customMaxValue: 600,
-    },
-  ];
+      customMaxValue: 600
+    }
+  ]
 
-  const dispatch = useDispatch();
+  const dispatch = useDispatch()
   const handleValueChange = (value, field) => {
     dispatch(
       setWorkplanAllFilter({
-        [`${field}`]: value,
+        [`${field}`]: value
       })
-    );
-  };
+    )
+  }
 
   return (
     <Box>
       <CollapseList
         displaySelectedValue
         selectedData={[]}
-        handleAddData={(data) => {}}
-        handleRemoveData={(data) => {}}
+        handleAddData={data => {}}
+        handleRemoveData={data => {}}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={translate("Priority")}
+        title={translate('Priority')}
         handleSetTab={handleSetTab}
-        activeTab={"priority"}
+        activeTab={'priority'}
         handleAddParentData={() => {
-          setParentSelected([...parentSelected, "priority"]);
+          setParentSelected([...parentSelected, 'priority'])
         }}
         handleRemoveParentData={() => {
-          setParentSelected((prev) => prev.filter((el) => el !== "priority"));
+          setParentSelected(prev => prev.filter(el => el !== 'priority'))
         }}
-        parentSelected={parentSelected.includes("priority")}
+        parentSelected={parentSelected.includes('priority')}
         showSelected={true}
         disableMainTab={true}
         customValue={true}
         activeTasks={stateActiveTasks}
         noOverflow
       >
-        <Box display={"flex"} gap={"11px"} alignItems={"center"}>
+        <Box display={'flex'} gap={'11px'} alignItems={'center'}>
           {dustbins.map((el, i) => (
             <Droppable
               key={el?.name}
               lastDroppedItem={el?.lastDroppedItem}
               color={el?.color}
               name={el?.name}
-              onDrop={(name) => {
-                handleDrop(el?.name, name);
+              onDrop={name => {
+                handleDrop(el?.name, name)
               }}
             />
           ))}
         </Box>
         {console.log(
-          "dustbins.map(d => d.lastDroppedItem)",
-          dustbins.map((d) => d.lastDroppedItem),
+          'dustbins.map(d => d.lastDroppedItem)',
+          dustbins.map(d => d.lastDroppedItem),
           boxes,
           boxes.filter(
-            (el) =>
-              !dustbins.map((d) => d?.lastDroppedItem?.name).includes(el?.name)
+            el =>
+              !dustbins.map(d => d?.lastDroppedItem?.name).includes(el?.name)
           )
         )}
-        <Box mt={"20px"} display={"flex"} gap={"11px"} alignItems={"center"}>
+        <Box mt={'20px'} display={'flex'} gap={'11px'} alignItems={'center'}>
           {boxes
             .filter(
-              (el) =>
-                !dustbins
-                  .map((d) => d?.lastDroppedItem?.name)
-                  .includes(el?.name)
+              el =>
+                !dustbins.map(d => d?.lastDroppedItem?.name).includes(el?.name)
             )
-            .map((el) => (
+            .map(el => (
               <Draggable key={el?.name} name={el?.name} />
             ))}
         </Box>
-        <Box pb={"11px"} mt={"30px"}>
-          <Typography3>{translate("Container Fullness")}</Typography3>
+        <Box pb={'11px'} mt={'30px'}>
+          <Typography3>{translate('Container Fullness')}</Typography3>
         </Box>
         <Divider />
-        {taskList.map((data) => (
+        {taskList.map(data => (
           <SliderItem
             key={data?.id}
             data={data}
             customMaxValue={data?.customMaxValue}
             customMinValue={data?.customMinValue}
             active={stateActiveTasks.includes(data?.id)}
-            onValueChange={(value) => {
-              handleValueChange(value, data?.id);
+            onValueChange={value => {
+              handleValueChange(value, data?.id)
             }}
             currentValue={data?.range}
-            handleAdd={(data) => {
+            handleAdd={data => {
               dispatch(
                 setWorkplanAllFilter({
                   priority: {
                     ...priority,
-                    stateActiveTasks: [...stateActiveTasks, data?.id],
-                  },
+                    stateActiveTasks: [...stateActiveTasks, data?.id]
+                  }
                 })
-              );
+              )
             }}
-            handleRemove={(data) => {
+            handleRemove={data => {
               dispatch(
                 setWorkplanAllFilter({
                   priority: {
                     ...priority,
                     stateActiveTasks: stateActiveTasks?.filter(
-                      (el) => el !== data?.id
-                    ),
-                  },
+                      el => el !== data?.id
+                    )
+                  }
                 })
-              );
+              )
             }}
           />
         ))}
@@ -514,60 +487,60 @@ export const Priority = ({
         <Divider />
         <Box
           sx={{
-            justifySelf: "flex-end",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
+            justifySelf: 'flex-end',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between'
           }}
-          pt={"30px"}
+          pt={'30px'}
         >
           <BackButton
             onClick={() => {
-              setEnableTab(null);
+              setEnableTab(null)
             }}
           />
         </Box>
       </CollapseList>
     </Box>
-  );
-};
+  )
+}
 
 //if there is color that means it is already a dropped item in a feild
 export const Draggable = ({ name, key, color = null }) => {
   const [{ isDragging }, drag] = useDrag(() => ({
-    type: "Box",
+    type: 'Box',
     item: { name },
     end: (item, monitor) => {
-      const dropResult = monitor.getDropResult();
+      const dropResult = monitor.getDropResult()
     },
-    collect: (monitor) => ({
+    collect: monitor => ({
       isDragging: monitor.isDragging(),
-      handlerId: monitor.getHandlerId(),
-    }),
-  }));
+      handlerId: monitor.getHandlerId()
+    })
+  }))
   return (
     <Box
       key={key}
-      textAlign={"center"}
-      display={"flex"}
-      flexDirection={"column"}
+      textAlign={'center'}
+      display={'flex'}
+      flexDirection={'column'}
     >
       <Box
         ref={drag}
         bgcolor={color ? color : undefined}
-        width={color ? "150px" : "160px"}
-        height={color ? "43px" : "51px"}
-        border={color ? `1px solid ${color}` : "1px solid #0F91D2B2"}
-        borderRadius={"10px"}
+        width={color ? '150px' : '160px'}
+        height={color ? '43px' : '51px'}
+        border={color ? `1px solid ${color}` : '1px solid #0F91D2B2'}
+        borderRadius={'10px'}
       >
-        <Box display={"flex"} alignItems={"center"} height={"100%"}>
-          <MoreVert size="small" sx={{ fill: color ? "#fff" : "#0F91D2" }} />
+        <Box display={'flex'} alignItems={'center'} height={'100%'}>
+          <MoreVert size='small' sx={{ fill: color ? '#fff' : '#0F91D2' }} />
           <Typography
-            fontSize={"10px"}
+            fontSize={'10px'}
             sx={{
-              color: color ? "#fff" : "#0F91D2",
+              color: color ? '#fff' : '#0F91D2',
               flex: 1,
-              paddingRight: "16px",
+              paddingRight: '16px'
             }}
           >
             {name}
@@ -575,37 +548,37 @@ export const Draggable = ({ name, key, color = null }) => {
         </Box>
       </Box>
     </Box>
-  );
-};
+  )
+}
 
 export const Droppable = ({ name, onDrop, lastDroppedItem, color, key }) => {
   const [{ isOver, canDrop }, drop] = useDrop({
-    accept: "Box",
+    accept: 'Box',
     drop: onDrop,
-    collect: (monitor) => ({
+    collect: monitor => ({
       isOver: monitor.isOver(),
-      canDrop: monitor.canDrop(),
-    }),
-  });
+      canDrop: monitor.canDrop()
+    })
+  })
 
-  console.log("lastDroppedItem", lastDroppedItem);
+  console.log('lastDroppedItem', lastDroppedItem)
 
   return (
     <Box
       key={key}
       ref={drop}
-      textAlign={"center"}
-      display={"flex"}
-      flexDirection={"column"}
+      textAlign={'center'}
+      display={'flex'}
+      flexDirection={'column'}
     >
       <Box
-        display={"flex"}
-        justifyContent={"center"}
-        alignItems={"center"}
-        width={"160px"}
-        height={"51px"}
-        border={"1px dotted #CECCDBB2"}
-        borderRadius={"10px"}
+        display={'flex'}
+        justifyContent={'center'}
+        alignItems={'center'}
+        width={'160px'}
+        height={'51px'}
+        border={'1px dotted #CECCDBB2'}
+        borderRadius={'10px'}
       >
         {lastDroppedItem ? (
           <Draggable
@@ -614,893 +587,51 @@ export const Droppable = ({ name, onDrop, lastDroppedItem, color, key }) => {
             color={color}
           />
         ) : (
-          ""
+          ''
         )}
       </Box>
-      <Typography sx={{ color: "#CECCDBB2" }}>{name}</Typography>
+      <Typography sx={{ color: '#CECCDBB2' }}>{name}</Typography>
     </Box>
-  );
-};
-export const ManagedRoute = ({
-  enableTab,
-  handleReset,
-  handleSetTab,
-  setParentSelected,
-  parentSelected,
-  setEnableTab,
-}) => {
-  const [open, setOpen] = React.useState(false);
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const [addRoute, setAddRoute] = React.useState("list");
-  const [addRouteStatus, setAddRouteStatus] = React.useState("choose");
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-    setOpen((previousOpen) => !previousOpen);
-  };
+  )
+}
+export const AddNewRoute = () => {
+  const anchorElRouteList = React.useRef(null)
 
-  const canBeOpen = open && Boolean(anchorEl);
-  const id = canBeOpen ? "transition-popper" : undefined;
-  const handleClose = () => {
-    setOpen(false);
-  };
+  const [openRouteList, setOpenRouteList] = React.useState(false)
 
-  return (
-    <Box>
-      <CollapseList
-        displaySelectedValue
-        selectedData={[]}
-        handleAddData={(data) => {}}
-        handleRemoveData={(data) => {}}
-        enableTab={enableTab}
-        handleReset={handleReset}
-        title={translate("Managed Route")}
-        handleSetTab={handleSetTab}
-        activeTab={"Managed Route"}
-        handleAddParentData={() => {
-          setParentSelected([...parentSelected, "Managed Route"]);
-        }}
-        handleRemoveParentData={() => {
-          setParentSelected((prev) =>
-            prev.filter((el) => el !== "Managed Route")
-          );
-        }}
-        parentSelected={parentSelected.includes("Managed Route")}
-        showSelected={true}
-        disableMainTab={true}
-        customValue={true}
-        setAddRoute={setAddRoute}
-        addRoute={addRoute}
-        setAddRouteStatus={setAddRouteStatus}
-        noOverflow
-      >
-        {addRoute === "add" ? (
-          addRouteStatus === "choose" ? (
-            <Box style={{ height: "100%" }}>
-              <Box
-                sx={{
-                  margin: "1rem 0",
-                }}
-              >
-                <Box sx={{ width: "100%" }}>
-                  <Typography
-                    sx={{
-                      color: "#7E8299",
-                      fontSize: "15px",
-                      fontWeight: 400,
-                      lineHeight: "23.4px",
-                      margin: "1rem 0",
-                      textAlign: "center",
-                    }}
-                  >
-                    {translate(
-                      "Drag n Drop the address you want to move to the Route List on the right."
-                    )}
-                  </Typography>
-                </Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    justifyContent: "space-between",
-                    gap: "1rem",
-                  }}
-                >
-                  <Box sx={{}}>
-                    <Typography
-                      sx={{
-                        color: "#7239EA",
-                        textDecoration: "underline",
-                        fontSize: "13px",
-                        lineHeight: "18px",
+  const handleClickRouteList = event => {
+    setOpenRouteList(true)
+  }
 
-                        margin: "1rem 0 5px 0",
-                        whiteSpace: "nowWrap",
-                        cursor: "pointer",
-                      }}
-                      onClick={() => setAddRouteStatus("create")}
-                    >
-                      {"+ Add New"}
-                    </Typography>
-                    <Box
-                      sx={{
-                        border: "1px solid #E1E3EA",
-                        borderRadius: "6px",
-                        height: "209px",
-                        width: "200px",
-                        overflow: "auto",
-                        padding: "12px",
-                        display: "flex",
-                        flexDirection: "column",
-                        position: "relative",
-                        gap: "10px",
-                        alignItems: "flex-start",
-                        "&::-webkit-scrollbar": {
-                          width: "4px",
-                          height: "10px",
-                        },
-                        "&::-webkit-scrollbar-thumb": {
-                          background: "#B5B5C3",
-                          borderRadius: "5px",
-                        },
-                      }}
-                    >
-                      <img
-                        src={dragIndicatorSvg}
-                        alt="drag Indicator"
-                        style={{
-                          position: "absolute",
-                          top: "1rem",
-                          right: "1rem",
-                        }}
-                      />
-                      <Box
-                        sx={{
-                          fontSize: "13px",
-                          display: "flex",
-                          justifyContent: "start",
-                          alignItems: "center",
-                          padding: "7px",
-                          height: "27px",
-                          width: "100%",
-                          borderRadius: "6px",
-                        }}
-                      >
-                        <Typography sx={{ color: "19AEFF" }}>
-                          Address 1
-                        </Typography>{" "}
-                      </Box>
-                      <Box
-                        sx={{
-                          fontSize: "13px",
-                          display: "flex",
-                          justifyContent: "start",
-                          alignItems: "center",
-                          padding: "7px",
-                          height: "27px",
-                          width: "100%",
-                          borderRadius: "6px",
-                        }}
-                      >
-                        <Typography sx={{ color: "19AEFF" }}>
-                          Address 1
-                        </Typography>{" "}
-                      </Box>
-                      <Box
-                        sx={{
-                          fontSize: "13px",
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          backgroundColor: "#D1EFFF",
-                          padding: "7px",
-                          height: "27px",
-                          width: "100%",
-                          borderRadius: "6px",
-                        }}
-                      >
-                        <Typography sx={{ color: "#19AEFF" }}>
-                          Address 1
-                        </Typography>{" "}
-                        <img src={checkmarkSvg} alt="checkmark" />
-                      </Box>
-                      <Box
-                        sx={{
-                          fontSize: "13px",
-                          display: "flex",
-                          justifyContent: "start",
-                          alignItems: "center",
-                          padding: "7px",
-                          height: "27px",
-                          width: "100%",
-                          borderRadius: "6px",
-                        }}
-                      >
-                        <Typography sx={{ color: "19AEFF" }}>
-                          Address 1
-                        </Typography>{" "}
-                      </Box>
-                      <Box
-                        sx={{
-                          fontSize: "13px",
-                          display: "flex",
-                          justifyContent: "start",
-                          alignItems: "center",
-                          padding: "7px",
-                          height: "27px",
-                          width: "100%",
-                          borderRadius: "6px",
-                        }}
-                      >
-                        <Typography sx={{ color: "19AEFF" }}>
-                          Address 1
-                        </Typography>{" "}
-                      </Box>
-                      <Box
-                        sx={{
-                          fontSize: "13px",
-                          display: "flex",
-                          justifyContent: "start",
-                          alignItems: "center",
-                          padding: "7px",
-                          height: "27px",
-                          width: "100%",
-                        }}
-                      >
-                        <Typography sx={{ color: "19AEFF" }}>
-                          Address 1
-                        </Typography>{" "}
-                      </Box>
-                    </Box>
-                  </Box>
-
-                  <Box
-                    sx={{
-                      marginTop: "3rem",
-                      display: "flex",
-                      alignItems: "center",
-                      flexDirection: "column",
-                    }}
-                  >
-                    <img src={mapMarkersSvg} alt="map marker" />
-
-                    <img
-                      src={chevRightSvg}
-                      alt="chevright"
-                      style={{ marginTop: "3rem" }}
-                    />
-                  </Box>
-                  <Box sx={{ flexGrow: "1" }}>
-                    <Typography>{translate("Route List")}</Typography>
-                    <Box
-                      sx={{
-                        border: "1px solid #E1E3EA",
-                        borderRadius: "6px",
-                        height: "215px",
-
-                        overflow: "auto",
-                        padding: "15px",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "10px",
-                        alignItems: "flex-start",
-                        "&::-webkit-scrollbar": {
-                          width: "4px",
-                          height: "10px",
-                        },
-                        "&::-webkit-scrollbar-thumb": {
-                          background: "#B5B5C3",
-                          borderRadius: "5px",
-                        },
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          fontSize: "13px",
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          backgroundColor: "#E9E9ED",
-                          padding: "7px 1rem 7px 7px",
-                          width: "100%",
-                          borderRadius: "6px",
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: ".7rem",
-                          }}
-                        >
-                          <img src={homeSvg} alt="home" />{" "}
-                          <Typography>{translate("Start Point")}</Typography>
-                        </Box>
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: ".7rem",
-                          }}
-                        >
-                          <Typography sx={{}}>
-                            {translate("Address 1")}
-                          </Typography>{" "}
-                          <img src={closeSvg} alt="close" />
-                        </Box>
-                      </Box>
-                      <Box
-                        sx={{
-                          fontSize: "13px",
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          backgroundColor: "#DED5F1",
-                          padding: "7px 1rem 7px 7px",
-
-                          width: "100%",
-                          borderRadius: "6px",
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: ".7rem",
-                          }}
-                        >
-                          <img src={intermediateSvg} alt="home" />{" "}
-                          <Typography>
-                            {translate("Intermediate Point")}:
-                          </Typography>
-                        </Box>
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: ".7rem",
-                          }}
-                        >
-                          <Typography sx={{}}>Address 1</Typography>{" "}
-                          <img src={closeSvg} alt="close" />
-                        </Box>
-                      </Box>
-                      <Box
-                        sx={{
-                          fontSize: "13px",
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          backgroundColor: "#EFEAF8",
-                          padding: "7px 1rem 7px 7px",
-
-                          width: "100%",
-                          borderRadius: "6px",
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: ".7rem",
-                          }}
-                        >
-                          <img src={endPointSvg} alt="home" />{" "}
-                          <Typography>{translate("End Point")}:</Typography>
-                        </Box>
-                        <Box
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: ".7rem",
-                          }}
-                        >
-                          <Typography sx={{}}>Address 1</Typography>{" "}
-                          <img src={closeSvg} alt="close" />
-                        </Box>
-                      </Box>
-                    </Box>
-                  </Box>
-                </Box>
-              </Box>
-              <Divider />
-            </Box>
-          ) : (
-            <Box
-              width={"100%"}
-              display={"flex"}
-              flexDirection={"column"}
-              justifyContent={"center"}
-              pt={"16px"}
-            >
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "13px",
-                  alignItems: "flex-start",
-                  margin: "2rem 0",
-                }}
-              >
-                <Box
-                  sx={{
-                    borderRadius: "10px",
-                    backgroundColor: "#EFEAF8",
-                    padding: "1rem",
-                  }}
-                >
-                  <Box sx={{ marginBottom: "1rem", position: "relative" }}>
-                    <Typography
-                      sx={{
-                        fontSize: "16px",
-                        fontWeight: 400,
-                        lineHeight: "24px",
-                      }}
-                    >
-                      {translate("Add New")}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        fontSize: "16px",
-                        fontWeight: 600,
-                        lineHeight: "24px",
-                      }}
-                    >
-                      {translate("Route Point")}
-                    </Typography>
-                    <img
-                      src={closeSvg}
-                      alt="close"
-                      style={{
-                        position: "absolute",
-                        top: "1rem",
-                        right: "1rem",
-                        cursor: "pointer",
-                      }}
-                    />
-                  </Box>
-                  <Box
-                    sx={{ display: "flex", alignItems: "center", gap: "10px" }}
-                  >
-                    <StyledTextField
-                      label="Address"
-                      defaultValue="Address Here"
-                      InputProps={{
-                        endAdornment: (
-                          <InputAdornment position="start">
-                            <img src={locationSvg} alt="location" />
-                          </InputAdornment>
-                        ),
-                      }}
-                    />
-                    <Typography sx={{ whiteSpace: "noWrap" }}>
-                      {" "}
-                      -or-{" "}
-                    </Typography>
-                    <StyledTextField
-                      id="filled-required"
-                      label="Latitude"
-                      defaultValue="00.00000"
-                      InputProps={{}}
-                    />
-                    <StyledTextField
-                      id="filled-required"
-                      label="Latitude"
-                      defaultValue="00.00000"
-                      InputProps={{}}
-                      disableUnderline={false}
-                      sx={{
-                        border: "1px solid grey",
-                        borderRadius: "7px",
-                        "& label": {
-                          left: "unset",
-                          top: ".7rem",
-                          transformOrigin: "left",
-                          fontSize: ".8rem",
-                        },
-
-                        "& fieldset": { border: "none", outline: "none" },
-                      }}
-                    />
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      justifyContent: "flex-end",
-                      alignItems: "center",
-                      marginTop: "1.5rem",
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        textDecoration: "underline",
-                        fontWeight: "500",
-                        color: "#181C32",
-                        lineHeight: "23.4px",
-                        margin: "0 1.2rem",
-                        fontSize: "15px",
-                        cursor: "pointer",
-                      }}
-                    >
-                      {translate("Cancel")}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        fontWeight: "400",
-                        color: "#fff",
-                        lineHeight: "22.4px",
-                        fontSize: "15px",
-                        backgroundColor: "#A1A5B7",
-                        padding: "8px 16px 8px 22px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        borderRadius: "40px",
-                        width: "95px",
-                        height: "31px",
-                        cursor: "pointer",
-                      }}
-                    >
-                      {translate("Save")}
-                    </Typography>
-                  </Box>
-                </Box>
-              </Box>
-
-              <Divider />
-              <Box
-                sx={{
-                  margin: "2rem 0 3rem 0",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "13px",
-                  alignItems: "flex-start",
-                }}
-              >
-                <Box
-                  sx={{
-                    display: "flex",
-                    gap: "10px",
-                    alignItems: "center",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      color: "#7D82A3",
-                    }}
-                  >
-                    {translate("Start Point")}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      color: "#181C32",
-                    }}
-                  >
-                    {translate("Address or Lat/Lng")}
-                  </Typography>
-                </Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    gap: "10px",
-                    alignItems: "center",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      color: "#7D82A3",
-                    }}
-                  >
-                    {translate("Start Point")}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      color: "#181C32",
-                    }}
-                  >
-                    {translate("Address or Lat/Lng")}
-                  </Typography>
-                </Box>
-              </Box>
-            </Box>
-          )
-        ) : (
-          <Box>
-            <ClickAwayListener onClickAway={handleClose}>
-              {/* popper */}
-              <Popper
-                id={id}
-                open={open}
-                anchorEl={anchorEl}
-                transition
-                placement="right"
-                style={{
-                  zIndex: "1800",
-                  marginLeft: "1rem",
-                }}
-              >
-                {({ TransitionProps }) => (
-                  <Fade {...TransitionProps} timeout={350}>
-                    <Box
-                      sx={{
-                        p: 3,
-                        bgcolor: "background.paper",
-                        boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
-                        borderRadius: "10px",
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "flex-start",
-                        gap: "1.3rem",
-                        width: "170px",
-                      }}
-                    >
-                      <StyledBox>
-                        {" "}
-                        <img src={refreshSvg} alt="icon" />{" "}
-                        <Typography>{translate("Duplicate")}</Typography>
-                      </StyledBox>
-                      <StyledBox>
-                        {" "}
-                        <img src={eyeOutlineSvg} alt="icon" />{" "}
-                        <Typography>V{translate("View")}</Typography>
-                      </StyledBox>
-                      <StyledBox>
-                        {" "}
-                        <img src={pencilSvg} alt="icon" />{" "}
-                        <Typography>{translate("Edit")}</Typography>
-                      </StyledBox>
-                      <StyledBox>
-                        {" "}
-                        <img src={deleteSvg} alt="icon" />{" "}
-                        <Typography>{translate("Delete")}</Typography>
-                      </StyledBox>
-                    </Box>
-                  </Fade>
-                )}
-              </Popper>
-            </ClickAwayListener>
-            <Box
-              width={"100%"}
-              display={"flex"}
-              flexDirection={"column"}
-              alignItems={"space-between"}
-              p={"16px 0 "}
-            >
-              <Divider />
-              <Box
-                display={"flex"}
-                alignItems={"center"}
-                justifyContent={"space-between"}
-                width={"100%"}
-                gap={"5px"}
-                p={"16px 0"}
-              >
-                <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                  <Typography3>Managed Route 1</Typography3>
-                  <img
-                    src={dotsSvg}
-                    alt="dots"
-                    style={{ marginLeft: "10px" }}
-                    aria-describedby={id}
-                    type="button"
-                    onClick={handleClick}
-                  />
-                </Box>
-                <RouteList setAddRouteStatus={setAddRouteStatus} />
-
-                <Box display={"flex"} gap={"4px"} alignItems={"center"}>
-                  <ContainedButton showIcon={false} bgColor={"#7C7C7E"}>
-                    Save
-                  </ContainedButton>
-                </Box>
-              </Box>
-              <Divider />
-            </Box>
-          </Box>
-        )}
-      </CollapseList>
-    </Box>
-  );
-};
-
-const RouteList = ({ setAddRouteStatus }) => {
-  const anchorElRouteList = React.useRef(null);
-  const anchorElRouteList1 = React.useRef(null);
-
-  const [openRouteList, setOpenRouteList] = React.useState(false);
-
-  const handleClickRouteList = (event) => {
-    setOpenRouteList(true);
-  };
-
-  const handleCloseRoute = (event) => {
+  const handleCloseRoute = event => {
     if (
       anchorElRouteList.current &&
       event &&
       anchorElRouteList.current.contains(event.target)
     ) {
-      return;
+      return
     }
 
-    setOpenRouteList(false);
-  };
+    setOpenRouteList(false)
+  }
 
   return (
-    <Box sx={{ display: "flex", alignItems: "center" }}>
-      <Box display={"flex"} alignItems={"center"}>
-        <Button
-          ref={anchorElRouteList}
-          onClick={handleClickRouteList}
-          endIcon={<Edit fontSize="small" sx={{ fill: "black" }} />}
-        >
-          <Typography
-            sx={{
-              color: "#B5B5C3",
-              textTransform: "none",
-              display: "flex",
-            }}
-          >
-            start:{" "}
-            <Typography
-              component={"span"}
-              sx={{ color: "black", display: "flex" }}
-            >
-              Address 1
-            </Typography>
-          </Typography>
-        </Button>
-        <Button
-          ref={anchorElRouteList1}
-          onClick={handleClickRouteList}
-          endIcon={<Edit fontSize="small" sx={{ fill: "black" }} />}
-        >
-          <Typography
-            sx={{
-              color: "#B5B5C3",
-              textTransform: "none",
-              display: "flex",
-            }}
-          >
-            | end:{" "}
-            <Typography
-              component={"span"}
-              sx={{ color: "black", display: "flex" }}
-            >
-              Address 2
-            </Typography>
-          </Typography>
-        </Button>
-        <ClickAwayListener onClickAway={handleCloseRoute}>
-          <Popper
-            open={openRouteList}
-            anchorEl={anchorElRouteList?.current ?? anchorElRouteList1?.current}
-            transition
-            placement="bottom-start"
-            sx={{ zIndex: 1700 }}
-          >
-            {({ TransitionProps }) => (
-              <Grow {...TransitionProps} timeout={350}>
-                <Box
-                  sx={{
-                    background: "#fff",
-                    border: "1px solid #E1E3EA",
-                    borderRadius: "6px",
-                    height: "231px",
-                    width: "200px",
-                    overflow: "auto",
-                    padding: "12px",
-                    display: "flex",
-                    flexDirection: "column",
-                    position: "relative",
-                    gap: "10px",
-                    alignItems: "flex-start",
-                    boxShadow:'0px 3px 6px 0px #00000029',
-                    "&::-webkit-scrollbar": {
-                      width: "4px",
-                      height: "10px",
-                    },
-                    "&::-webkit-scrollbar-thumb": {
-                      background: "#B5B5C3",
-                      borderRadius: "5px",
-                    },
-                  }}
-                >
-                  <Box
-                    sx={{
-                      fontSize: "13px",
-                      display: "flex",
-                      justifyContent: "start",
-                      alignItems: "center",
-                      padding: "7px",
-                      height: "27px",
-                      width: "100%",
-                      borderRadius: "6px",
-                    }}
-                  >
-                    <Typography sx={{ color: "19AEFF" }}>Address 1</Typography>{" "}
-                  </Box>
-                  <Box
-                    sx={{
-                      fontSize: "13px",
-                      display: "flex",
-                      justifyContent: "start",
-                      alignItems: "center",
-                      padding: "7px",
-                      height: "27px",
-                      width: "100%",
-                      borderRadius: "6px",
-                    }}
-                  >
-                    <Typography sx={{ color: "19AEFF" }}>Address 1</Typography>{" "}
-                  </Box>
-                  <Box
-                    sx={{
-                      fontSize: "13px",
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      backgroundColor: "#D1EFFF",
-                      padding: "7px",
-                      height: "27px",
-                      width: "100%",
-                      borderRadius: "6px",
-                    }}
-                  >
-                    <Typography sx={{ color: "#19AEFF" }}>Address 1</Typography>{" "}
-                    <img src={checkmarkSvg} alt="checkmark" />
-                  </Box>
-                  <Box margin={"0 auto"}>
-                    <ContainedButton showIcon={false}>Save</ContainedButton>
-                  </Box>
-                  <Box margin={"0 auto"}>
-                    <AddNewRoute />
-                  </Box>
-                </Box>
-              </Grow>
-            )}
-          </Popper>
-        </ClickAwayListener>
-      </Box>
-    </Box>
-  );
-};
-const AddNewRoute = () => {
-  const anchorElRouteList = React.useRef(null);
-
-  const [openRouteList, setOpenRouteList] = React.useState(false);
-
-  const handleClickRouteList = (event) => {
-    setOpenRouteList(true);
-  };
-
-  const handleCloseRoute = (event) => {
-    if (
-      anchorElRouteList.current &&
-      event &&
-      anchorElRouteList.current.contains(event.target)
-    ) {
-      return;
-    }
-
-    setOpenRouteList(false);
-  };
-
-  return (
-    <Box sx={{ display: "flex", alignItems: "center" }}>
-      <Box display={"flex"} alignItems={"center"}>
+    <Box sx={{ display: 'flex', alignItems: 'center' }}>
+      <Box display={'flex'} alignItems={'center'}>
         <Button ref={anchorElRouteList} onClick={handleClickRouteList}>
           <Typography
             sx={{
-              color: "#7239EA",
-              textDecoration: "underline",
-              fontSize: "13px",
-              lineHeight: "18px",
+              color: '#7239EA',
+              textDecoration: 'underline',
+              fontSize: '13px',
+              lineHeight: '18px',
 
-              margin: "1rem 0 5px 0",
-              whiteSpace: "nowWrap",
-              cursor: "pointer",
+              margin: '1rem 0 5px 0',
+              whiteSpace: 'nowWrap',
+              cursor: 'pointer'
             }}
           >
-            {"+ Add New"}
+            {'+ Add New'}
           </Typography>
         </Button>
 
@@ -1509,108 +640,107 @@ const AddNewRoute = () => {
             open={openRouteList}
             anchorEl={anchorElRouteList?.current}
             transition
-            placement="bottom-start"
+            placement='bottom-start'
             sx={{ zIndex: 1700 }}
           >
             {({ TransitionProps }) => (
               <Grow {...TransitionProps} timeout={350}>
                 <Box
                   sx={{
-                    borderRadius: "10px",
-                    backgroundColor: "#fff",
-                    padding: "1rem",
-                    maxWidth: "255px",
-                    boxShadow: "0px 3px 6px 0px #00000029",
+                    borderRadius: '10px',
+                    backgroundColor: '#fff',
+                    padding: '1rem',
+                    maxWidth: '255px',
+                    boxShadow: '0px 3px 6px 0px #00000029'
                   }}
                 >
-                  <Box sx={{ marginBottom: "1rem", position: "relative" }}>
+                  <Box sx={{ marginBottom: '1rem', position: 'relative' }}>
                     <Typography
                       sx={{
-                        fontSize: "16px",
+                        fontSize: '16px',
                         fontWeight: 600,
-                        lineHeight: "24px",
+                        lineHeight: '24px'
                       }}
                     >
-                      {translate("Add New Route Point")}
+                      {translate('Add New Route Point')}
                     </Typography>
                     <img
                       src={closeSvg}
-                      alt="close"
+                      alt='close'
                       style={{
-                        position: "absolute",
-                        top: "1rem",
-                        right: "1rem",
-                        cursor: "pointer",
+                        position: 'absolute',
+                        top: '1rem',
+                        right: '1rem',
+                        cursor: 'pointer'
                       }}
                     />
                   </Box>
-                  <Box textAlign={"center"}>
+                  <Box textAlign={'center'}>
                     <StyledTextField
-                      label="Address"
-                      defaultValue="Address Here"
+                      label='Address'
+                      defaultValue='Address Here'
                       InputProps={{
                         endAdornment: (
-                          <InputAdornment position="start">
-                            <img src={locationSvg} alt="location" />
+                          <InputAdornment position='start'>
+                            <img src={locationSvg} alt='location' />
                           </InputAdornment>
-                        ),
+                        )
                       }}
                       fullWidth
                     />
-                    <Typography sx={{ whiteSpace: "noWrap", margin: "5px 0" }}>
-                      {" "}
-                      -or-{" "}
+                    <Typography sx={{ whiteSpace: 'noWrap', margin: '5px 0' }}>
+                      {' '}
+                      -or-{' '}
                     </Typography>
-                    <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+                    <Box display={'flex'} alignItems={'center'} gap={'5px'}>
                       <StyledTextField
-                        id="filled-required"
-                        label="Latitude"
-                        defaultValue="00.00000"
+                        id='filled-required'
+                        label='Latitude'
+                        defaultValue='00.00000'
                         InputProps={{}}
                       />
                       <StyledTextField
-                        id="filled-required"
-                        label="Latitude"
-                        defaultValue="00.00000"
+                        id='filled-required'
+                        label='Latitude'
+                        defaultValue='00.00000'
                         InputProps={{}}
                         disableUnderline={false}
                         sx={{
-                          borderRadius: "7px",
-                          "& label": {
-                            left: "unset",
-                            top: ".7rem",
-                            transformOrigin: "left",
-                            fontSize: ".8rem",
+                          borderRadius: '7px',
+                          '& label': {
+                            left: 'unset',
+                            top: '.7rem',
+                            transformOrigin: 'left',
+                            fontSize: '.8rem'
                           },
 
-                          "& fieldset": { border: "none", outline: "none" },
+                          '& fieldset': { border: 'none', outline: 'none' }
                         }}
                       />
                     </Box>
                   </Box>
                   <Box
                     sx={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      marginTop: "1.5rem",
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      marginTop: '1.5rem'
                     }}
                   >
                     <Typography
                       sx={{
-                        textDecoration: "underline",
-                        fontWeight: "500",
-                        color: "#181C32",
-                        lineHeight: "23.4px",
-                        margin: "0 1.2rem",
-                        fontSize: "15px",
-                        cursor: "pointer",
+                        textDecoration: 'underline',
+                        fontWeight: '500',
+                        color: '#181C32',
+                        lineHeight: '23.4px',
+                        margin: '0 1.2rem',
+                        fontSize: '15px',
+                        cursor: 'pointer'
                       }}
                     >
-                      {translate("Cancel")}
+                      {translate('Cancel')}
                     </Typography>
                     <ContainedButton showIcon={false}>Save</ContainedButton>
-                  
                   </Box>
                 </Box>
               </Grow>
@@ -1619,7 +749,7 @@ const AddNewRoute = () => {
         </ClickAwayListener>
       </Box>
     </Box>
-  );
-};
+  )
+}
 
-export default Logic;
+export default Logic
