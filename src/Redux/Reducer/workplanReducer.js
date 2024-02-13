@@ -18,6 +18,9 @@ import {
   DELETE_WORKPLAN_POLICY_FAIL,
   DELETE_WORKPLAN_POLICY_START,
   DELETE_WORKPLAN_POLICY_SUCCESS,
+  DELETE_WORKPLAN_ROUTES_FAIL,
+  DELETE_WORKPLAN_ROUTES_START,
+  DELETE_WORKPLAN_ROUTES_SUCCESS,
   DELETE_WORKPLAN_RULE_FAIL,
   DELETE_WORKPLAN_RULE_START,
   DELETE_WORKPLAN_RULE_SUCCESS,
@@ -938,6 +941,29 @@ const workplanReducer = (state = initialState, action) => {
         managedRoute:action.payload
       };
    case FETCH_WORKPLAN_ROUTES_FAIL:
+      return {
+        ...state,
+        managedRouteLoading: false,
+      };
+      case SAVE_WORKPLAN_ROUTES_START:
+        return {
+          ...state,
+          managedRouteLoading: true,
+        };
+    case DELETE_WORKPLAN_ROUTES_START:
+      return {
+        ...state,
+        managedRouteLoading: true,
+      };
+    case DELETE_WORKPLAN_ROUTES_SUCCESS:
+      return {
+        ...state,
+        managedRouteLoading: false,
+        managedRoute: state.managedRoute.filter(
+          (el) => el?.id !== action?.payload?.id
+        ),
+      };
+   case DELETE_WORKPLAN_ROUTES_FAIL:
       return {
         ...state,
         managedRouteLoading: false,

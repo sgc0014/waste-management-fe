@@ -968,7 +968,7 @@ export const deleteWorkplanRoutesSave =
         `/workplan/managed_route/${route?.id}`
       );
 
-      dispatch(deleteWorkplanRoutesSuccess(workplanState?.editWorkplanPolicy));
+      dispatch(deleteWorkplanRoutesSuccess(route));
       toast.success("Policy Deleted");
 
       if (cb) {
@@ -991,10 +991,10 @@ export const deleteWorkplanRoutesStart = (value) => {
   };
 };
 
-export const deleteWorkplanRoutesSuccess = (value, edit = false) => {
+export const deleteWorkplanRoutesSuccess = (value) => {
   return {
     type: DELETE_WORKPLAN_ROUTES_SUCCESS,
-    payload: { ...value, edit },
+    payload: { ...value },
   };
 };
 export const deleteWorkplanRoutesFail = (value) => {
@@ -1031,6 +1031,7 @@ export const saveWorkplanPolicySave =
             container_sites: quickEditPolicy?.container_sites
               ? quickEditPolicy?.container_sites.map((d) => d?.id)
               : [],
+              managed_routes:workplanState?.selectedManagedRoute ?? []
           }
         : {
             customer: authState?.AuthData?.userDetails?.customer_id,
@@ -1072,13 +1073,14 @@ export const saveWorkplanPolicySave =
                 : null,
 
             working_hour: workplanState?.target?.workingHours[1],
-            managed_routes: [],
             priority: null,
             limitation: null,
             is_overwrite_container_full_alarm:
               workplanState?.is_overwrite_container_full_alarm,
             containers: [],
             container_groups: [],
+            managed_routes:workplanState?.selectedManagedRoute ?? []
+
           };
 
       if (workplanState?.editWorkplanPolicy ?? quickEditPolicy) {

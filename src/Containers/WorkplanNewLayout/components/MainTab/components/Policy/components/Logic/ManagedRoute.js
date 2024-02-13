@@ -78,6 +78,8 @@ export const ManagedRoute = ({
               route={route}
               key={route?.id}
               addNewRoute={addNewRoute}
+              setRouteList={setRouteList}
+            
             />
           ))}
       </CollapseList>

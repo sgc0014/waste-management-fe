@@ -239,74 +239,7 @@ const ThresholdAdd = ({}) => {
         alignItems={"center"}
         justifyContent={"space-between"}
       >
-        <Box display={"inline-flex"} alignItems={"center"} gap={"10px"}>
-          <Typography onClick={() => {}} sx={{ cursor: "pointer" }}>
-            {"<"}
-          </Typography>
-
-          <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
-            {nameMode === "view" ? (
-              <Typography fontSize={"15px"} sx={{ fontWeight: "500" }}>
-                {name}
-              </Typography>
-            ) : nameMode === "edit" ? (
-              <StyledTextField
-                placeholder="Set threshold name here"
-                value={thresholdName}
-                onChange={(e) => handleNameChange(e.target.value)}
-                sx={{
-                  "& fieldset": { border: "none" },
-                  fontWeight: "500",
-                }}
-                disableUnderline={false}
-              />
-            ) : (
-              <Typography
-                fontSize={"15px"}
-                backgroundColor={"#E3E6E9"}
-                padding={"5px 10px"}
-                borderRadius={"7px"}
-              >
-                {name && name}
-              </Typography>
-            )}
-
-            {nameMode === "view" || nameMode === "saved" ? (
-              <Edit
-                fontSize="small"
-                onClick={() => setNameMode("edit")}
-                style={{ cursor: "pointer" }}
-              />
-            ) : (
-              <Box>
-                <img
-                  src={name ? greenSuccessSvg : successSvg}
-                  alt="success"
-                  style={{ cursor: "pointer" }}
-                  onClick={() => {
-                    setNameMode("saved");
-                    if (thresholdName) {
-                      dispatch(
-                        setWorkplanAllFilter({
-                          threshold: {
-                            ...threshold,
-                            name: thresholdName,
-                          },
-                        })
-                      );
-                    }
-                  }}
-                />
-                <img
-                  src={errorSvg}
-                  alt="error"
-                  onChange={(e) => handleNameChange(null)}
-                  style={{ cursor: "pointer" }}
-                />
-              </Box>
-            )}
-          </Box>
-        </Box>
+       
         <Box pr={"15px"}>
           <Typography fontSize={"12px"}>
             {translate("Last Updated")} : Monday 24 May 2023, 22:00

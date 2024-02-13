@@ -1,5 +1,5 @@
 import { Box } from "@mui/system";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ClickAwayListener,
   Divider,
@@ -30,11 +30,13 @@ import checkmarkSvg from "@/assets/images/checkmark.svg";
 import { Add, Edit, Remove, Search } from "@mui/icons-material";
 import { AddNewRoute } from ".";
 import {
+  deleteWorkplanRoutesSave,
   saveWorkplanRoutesSave,
   saveWorkplanRuleStart,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
+import CustomDialog from "@/Components/CustomDialog";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -58,7 +60,7 @@ const StyledTextField = styled((props) => {
   },
 }));
 
-export const SingleRoute = ({ route }) => {
+export const SingleRoute = ({ route, setRouteList }) => {
   const { start_point_address, end_point_address, name, id: routeId } = route;
   const { selectedManagedRoute, managedRouteLoading } = useSelector(
     (state) => state.workplanReducer
@@ -109,6 +111,10 @@ export const SingleRoute = ({ route }) => {
       })
     );
   };
+
+  const handleDeleteNew = (data) => {
+    setRouteList((prev) => prev.filter((d) => d?.id !== data?.id));
+  };
   return (
     <Box>
       <Box
@@ -145,7 +151,11 @@ export const SingleRoute = ({ route }) => {
                 {routeName}
               </Typography3>
             )}
-            <DotPopper setEditMode={setEditMode} />
+            <DotPopper
+              setEditMode={setEditMode}
+              managed_route={route}
+              handleDeleteNew={handleDeleteNew}
+            />
           </Box>
           <Box sx={{ display: "flex", alignItems: "center" }}>
             <Box display={"flex"} alignItems={"center"}>
@@ -164,7 +174,7 @@ export const SingleRoute = ({ route }) => {
             </Box>
           </Box>
 
-          {String(routeId)?.includes("new")  || editMode ? (
+          {String(routeId)?.includes("new") || editMode ? (
             <Box display={"flex"} gap={"4px"} alignItems={"center"}>
               <ContainedButton
                 onClick={() => {
@@ -364,8 +374,9 @@ export const RoutePopper = ({
     </>
   );
 };
-export const DotPopper = ({ setEditMode }) => {
+export const DotPopper = ({ setEditMode, managed_route, handleDeleteNew }) => {
   const anchorElRouteList = React.useRef(null);
+  const dispatch = useDispatch();
 
   const [openRouteList, setOpenRouteList] = React.useState(false);
   const [route, setRoute] = React.useState(null);
@@ -386,9 +397,31 @@ export const DotPopper = ({ setEditMode }) => {
     setOpenRouteList(true);
   };
 
+  const [openDelete, setOpenDelete] = useState(false);
+
+  const handleCloseDeleteModal = (value) => {
+    setOpenDelete(false);
+  };
+
+  const handleConfirmDelete = () => {
+    if (String(managed_route?.id)?.includes("new")) {
+      handleDeleteNew(managed_route);
+      return;
+    }
+    dispatch(deleteWorkplanRoutesSave(openDelete));
+    setOpenDelete(false);
+    handleCloseRoute();
+  };
+
   return (
     <>
       <Box ref={anchorElRouteList} onClick={handleClickRouteList}>
+        <CustomDialog
+          onClose={handleCloseDeleteModal}
+          open={openDelete}
+          onConfirm={handleConfirmDelete}
+          title={"Are you sure you want to delete the policy?"}
+        />
         <img
           src={dotsSvg}
           alt="dots"
@@ -396,6 +429,7 @@ export const DotPopper = ({ setEditMode }) => {
           type="button"
         />
       </Box>
+
       <ClickAwayListener onClickAway={handleCloseRoute}>
         <Popper
           open={openRouteList}
@@ -419,18 +453,23 @@ export const DotPopper = ({ setEditMode }) => {
                   width: "170px",
                 }}
               >
-                <StyledBox>
-                  {" "}
-                  <img src={refreshSvg} alt="icon" />{" "}
-                  <Typography>{translate("Duplicate")}</Typography>
-                </StyledBox>
-
-                <StyledBox onClick={() => setEditMode(true)}>
+                <StyledBox
+                  onClick={() => {
+                    setEditMode(true);
+                    handleCloseRoute();
+                  }}
+                >
                   {" "}
                   <img src={pencilSvg} alt="icon" />{" "}
                   <Typography>{translate("Edit")}</Typography>
                 </StyledBox>
-                <StyledBox>
+                <StyledBox
+                  onClick={() => {
+                    setOpenDelete(managed_route);
+                    handleCloseRoute();
+
+                  }}
+                >
                   {" "}
                   <img src={deleteSvg} alt="icon" />{" "}
                   <Typography>{translate("Delete")}</Typography>
