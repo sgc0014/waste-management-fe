@@ -18,6 +18,9 @@ import {
   DELETE_WORKPLAN_POLICY_FAIL,
   DELETE_WORKPLAN_POLICY_START,
   DELETE_WORKPLAN_POLICY_SUCCESS,
+  DELETE_WORKPLAN_ROUTES_FAIL,
+  DELETE_WORKPLAN_ROUTES_START,
+  DELETE_WORKPLAN_ROUTES_SUCCESS,
   DELETE_WORKPLAN_RULE_FAIL,
   DELETE_WORKPLAN_RULE_START,
   DELETE_WORKPLAN_RULE_SUCCESS,
@@ -50,6 +53,9 @@ import {
   FETCH_WORKPLAN_POLICY_FAIL,
   FETCH_WORKPLAN_POLICY_START,
   FETCH_WORKPLAN_POLICY_SUCCESS,
+  FETCH_WORKPLAN_ROUTES_FAIL,
+  FETCH_WORKPLAN_ROUTES_START,
+  FETCH_WORKPLAN_ROUTES_SUCCESS,
   FETCH_WORKPLAN_RULE_FAIL,
   FETCH_WORKPLAN_RULE_START,
   FETCH_WORKPLAN_RULE_SUCCESS,
@@ -73,6 +79,9 @@ import {
   SAVE_WORKPLAN_POLICY_FAIL,
   SAVE_WORKPLAN_POLICY_START,
   SAVE_WORKPLAN_POLICY_SUCCESS,
+  SAVE_WORKPLAN_ROUTES_FAIL,
+  SAVE_WORKPLAN_ROUTES_START,
+  SAVE_WORKPLAN_ROUTES_SUCCESS,
   SAVE_WORKPLAN_RULE_FAIL,
   SAVE_WORKPLAN_RULE_START,
   SAVE_WORKPLAN_RULE_SUCCESS,
@@ -398,7 +407,9 @@ const initialState = {
   policyName: "",
   workplanPolicy: [],
   editWorkplanPolicy: null,
-  selectedPolicy:[]
+  selectedPolicy: [],
+  managedRoute: [],
+  selectedManagedRoute: [],
 };
 
 const workplanReducer = (state = initialState, action) => {
@@ -918,6 +929,73 @@ const workplanReducer = (state = initialState, action) => {
         thresholdLoading: false,
       };
 
+    case FETCH_WORKPLAN_ROUTES_START:
+      return {
+        ...state,
+        managedRouteLoading: true,
+      };
+    case FETCH_WORKPLAN_ROUTES_SUCCESS:
+      return {
+        ...state,
+        managedRouteLoading: false,
+        managedRoute:action.payload
+      };
+   case FETCH_WORKPLAN_ROUTES_FAIL:
+      return {
+        ...state,
+        managedRouteLoading: false,
+      };
+      case SAVE_WORKPLAN_ROUTES_START:
+        return {
+          ...state,
+          managedRouteLoading: true,
+        };
+    case DELETE_WORKPLAN_ROUTES_START:
+      return {
+        ...state,
+        managedRouteLoading: true,
+      };
+    case DELETE_WORKPLAN_ROUTES_SUCCESS:
+      return {
+        ...state,
+        managedRouteLoading: false,
+        managedRoute: state.managedRoute.filter(
+          (el) => el?.id !== action?.payload?.id
+        ),
+      };
+   case DELETE_WORKPLAN_ROUTES_FAIL:
+      return {
+        ...state,
+        managedRouteLoading: false,
+      };
+      case SAVE_WORKPLAN_ROUTES_START:
+        return {
+          ...state,
+          managedRouteLoading: true,
+        };
+    case SAVE_WORKPLAN_ROUTES_SUCCESS:
+      let routeIndex = state.managedRoute?.findIndex(
+        (d) => d?.id === action.payload?.id
+      );
+      let oldRoute = state.managedRoute;
+      if (routeIndex !== -1) {
+        oldRoute[routeIndex] = action?.payload;
+      }
+
+      return {
+        ...state,
+        managedRouteLoading: false,
+        managedRoute:
+          routeIndex !== -1
+            ? [...oldRoute]
+            : [action.payload, ...state.managedRoute],
+      };
+
+    case SAVE_WORKPLAN_ROUTES_FAIL:
+      return {
+        ...state,
+        managedRouteLoading: false,
+      };
     case SAVE_WORKPLAN_POLICY_START:
       return {
         ...state,
@@ -928,11 +1006,11 @@ const workplanReducer = (state = initialState, action) => {
       let policyIndex = state.workplanPolicy?.findIndex(
         (d) => d?.id === action.payload?.id
       );
-      let oldPolicy = state.workplanPolicy
-      if(policyIndex !== -1){
-        oldPolicy[policyIndex] = action?.payload
+      let oldPolicy = state.workplanPolicy;
+      if (policyIndex !== -1) {
+        oldPolicy[policyIndex] = action?.payload;
       }
-      console.log('policyIndex',policyIndex,action.payload,oldPolicy)
+      console.log("policyIndex", policyIndex, action.payload, oldPolicy);
 
       return {
         ...state,

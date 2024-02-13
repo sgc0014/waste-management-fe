@@ -112,6 +112,8 @@ export const SinglePolicy = ({
                     dispatch(
                       setWorkplanAllFilter({
                         editWorkplanPolicy: policy,
+                        selectedManagedRoute:[]
+
                       })
                     );
                     setCreate(true);

@@ -18,7 +18,7 @@ import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
 import {
   fetchWorkplanPolicySave,
   saveWorkplanPolicySave,
-  setWorkplanAllFilter
+  setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import { translate } from "@/helpers/common";
 import { useDispatch, useSelector } from "react-redux";
@@ -26,12 +26,7 @@ import styles from "../../../../layout.module.css";
 
 import Wrapper from "../Wrapper";
 
-import {
-  Check,
-  DeleteOutline,
-  Edit,
-  Search
-} from "@mui/icons-material";
+import { Check, DeleteOutline, Edit, Search } from "@mui/icons-material";
 import Logic from "./components/Logic";
 import Target from "./components/Target";
 
@@ -44,6 +39,7 @@ import successSvg from "@/assets/images/success.svg";
 import { SinglePolicy } from "./SinglePolicy";
 import SelectedSource from "./components/SelectedSource";
 import ThresholdAdd from "./components/Threshold/AddThreshold";
+import moment from "moment";
 
 const Typography5 = styled((props) => {
   const { ...other } = props;
@@ -109,8 +105,14 @@ function Policy({
 }) {
   const dispatch = useDispatch();
   const { Vehicles } = useSelector((state) => state.fleetReducer);
-  const { driverList, wasteOrigin, workplanPolicyLoading, workplanPolicy ,selectedPolicy} =
-    useSelector((state) => state.workplanReducer);
+  const {
+    driverList,
+    wasteOrigin,
+    workplanPolicyLoading,
+    workplanPolicy,
+    selectedPolicy,
+    editWorkplanPolicy
+  } = useSelector((state) => state.workplanReducer);
 
   const { thresholdTab: value, allSelectedRuleList } = useSelector(
     (state) => state.workplanReducer
@@ -226,14 +228,14 @@ function Policy({
                     display={"flex"}
                     justifyContent={"start"}
                     alignItems={"center"}
-                    pb={'8px'}
+                    pb={"8px"}
                   >
                     <Typography5>
                       {translate("My Workplan Policies")}(
                       {workplanPolicy.length})
                     </Typography5>
                     <TextField
-                      sx={{ maxWidth: "160px",paddingLeft:'10px' }}
+                      sx={{ maxWidth: "160px", paddingLeft: "10px" }}
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       InputProps={{
@@ -270,7 +272,6 @@ function Policy({
                           selectedPolicy={selectedPolicy}
                         />
                       ))}
-                    <SinglePolicy Vehicles={Vehicles} driverList={driverList} selectedPolicy={selectedPolicy} />
                   </Box>
                 </Box>
               ) : (
@@ -438,7 +439,11 @@ function Policy({
                               style={{ fontSize: "12px" }}
                               color={"grey"}
                             >
-                              Created 14/12/2023
+                              {editWorkplanPolicy?.created_at
+                                ? moment(editWorkplanPolicy?.created_at).format(
+                                    "YYYY-MM-DD"
+                                  )
+                                : ""}
                             </Typography>
                           </Box>
                         </Stack>
@@ -479,82 +484,6 @@ function Policy({
                 </Box>
               ) : (
                 <Box position={"relative"}>
-                  {!name && (
-                    <Box
-                      sx={{
-                        inset: 0,
-                        background: "#fff",
-                        opacity: 0.5,
-                        zIndex: 9999,
-                      }}
-                      position={"absolute"}
-                    ></Box>
-                  )}
-                  <Box padding={"0 0 0 30px"}>
-                    <Box
-                      display={"inline-flex"}
-                      alignItems={"center"}
-                      gap={"5px"}
-                    >
-                      {nameMode === "view" ? (
-                        <Typography
-                          style={{ fontSize: "16px", fontWeight: 400 }}
-                        >
-                          {enteredName?.length > 1
-                            ? enteredName
-                            : `Workplan Policy name `}
-                        </Typography>
-                      ) : nameMode === "edit" ? (
-                        <StyledTextField
-                          placeholder="Set Waste Category Here"
-                          value={enteredName}
-                          onChange={(e) => setEnteredName(e.target.value)}
-                          sx={{
-                            "& fieldset": { border: "none" },
-                          }}
-                          disableUnderline={false}
-                        />
-                      ) : (
-                        <Typography
-                          padding={"5px 10px"}
-                          borderRadius={"7px"}
-                          style={{ fontSize: "16px", fontWeight: 400 }}
-                        >
-                          {name ? name : "Workplan Policy name"}
-                        </Typography>
-                      )}
-
-                      {nameMode === "view" || nameMode === "saved" ? (
-                        <Edit
-                          fontSize="small"
-                          onClick={() => setNameMode("edit")}
-                          style={{ cursor: "pointer" }}
-                        />
-                      ) : (
-                        <Box>
-                          <img
-                            src={name ? greenSuccessSvg : successSvg}
-                            alt="success"
-                            style={{ cursor: "pointer" }}
-                            onClick={() => {
-                              setNameMode("saved");
-                              setName(enteredName);
-                            }}
-                          />
-                          <img
-                            src={errorSvg}
-                            alt="error"
-                            onClick={() => setEnteredName("")}
-                            style={{ cursor: "pointer" }}
-                          />
-                        </Box>
-                      )}
-                    </Box>
-                    <Typography style={{ fontSize: "12px" }} color={"grey"}>
-                      Created 14/12/2023
-                    </Typography>
-                  </Box>
-
                   <Box p={"10px"}>
                     <StyledTabs
                       value={value}
@@ -679,7 +608,5 @@ function Policy({
     </div>
   );
 }
-
-
 
 export default Policy;

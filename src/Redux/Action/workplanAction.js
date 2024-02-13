@@ -867,10 +867,13 @@ export const saveWorkplanRoutesSave =
           `/workplan/managed_route/${route?.id}`,
           {
             name: route?.name ?? "managed route 3",
-            start_point_address: route?.start_point_address?.id,
-            end_point_address: route?.end_point_address?.id,
+            start_point_address: route?.start_point_address,
+            end_point_address: route?.end_point_address,
           }
         );
+        toast.success("Route edited");
+
+        dispatch(saveWorkplanRoutesSuccess(data));
 
         if (cb) {
           cb();
@@ -878,8 +881,8 @@ export const saveWorkplanRoutesSave =
       } else {
         const { data } = await axios3.post(`/workplan/managed_route/`, {
           name: route?.name ?? "managed route 3",
-          start_point_address: route?.start_point_address?.id,
-          end_point_address: route?.end_point_address?.id,
+          start_point_address: route?.start_point_address,
+          end_point_address: route?.end_point_address,
         });
 
         dispatch(saveWorkplanRoutesSuccess(data));
@@ -965,7 +968,7 @@ export const deleteWorkplanRoutesSave =
         `/workplan/managed_route/${route?.id}`
       );
 
-      dispatch(deleteWorkplanRoutesSuccess(workplanState?.editWorkplanPolicy));
+      dispatch(deleteWorkplanRoutesSuccess(route));
       toast.success("Policy Deleted");
 
       if (cb) {
@@ -988,10 +991,10 @@ export const deleteWorkplanRoutesStart = (value) => {
   };
 };
 
-export const deleteWorkplanRoutesSuccess = (value, edit = false) => {
+export const deleteWorkplanRoutesSuccess = (value) => {
   return {
     type: DELETE_WORKPLAN_ROUTES_SUCCESS,
-    payload: { ...value, edit },
+    payload: { ...value },
   };
 };
 export const deleteWorkplanRoutesFail = (value) => {
@@ -1028,6 +1031,7 @@ export const saveWorkplanPolicySave =
             container_sites: quickEditPolicy?.container_sites
               ? quickEditPolicy?.container_sites.map((d) => d?.id)
               : [],
+              managed_routes:workplanState?.selectedManagedRoute ?? []
           }
         : {
             customer: authState?.AuthData?.userDetails?.customer_id,
@@ -1069,13 +1073,14 @@ export const saveWorkplanPolicySave =
                 : null,
 
             working_hour: workplanState?.target?.workingHours[1],
-            managed_routes: [],
             priority: null,
             limitation: null,
             is_overwrite_container_full_alarm:
               workplanState?.is_overwrite_container_full_alarm,
             containers: [],
             container_groups: [],
+            managed_routes:workplanState?.selectedManagedRoute ?? []
+
           };
 
       if (workplanState?.editWorkplanPolicy ?? quickEditPolicy) {

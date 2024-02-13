@@ -46,7 +46,8 @@ const CollapseList = ({
   children,
   noOverflow = false,
   setAddRouteStatus,
-  activeTasks
+  activeTasks,
+  addNewRoute
 }) => {
   const [search, setSearch] = useState("");
   return (
@@ -93,6 +94,7 @@ const CollapseList = ({
                 onClick={() => {
                   // setAddRoute("add");
                   // setAddRouteStatus("choose");
+                  addNewRoute()
                 }}
               >
                 
