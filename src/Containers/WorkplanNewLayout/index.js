@@ -251,12 +251,12 @@ const LayoutContainer = ({ children }) => {
       dispatch(getAllCitiesWithLimitedData());
       dispatch(getAllZonesWithLimitedData());
       dispatch(getAllCustomers());
-      getAllContainers(1, 99999999999).then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
-        });
-      });
+      // getAllContainers(1, 99999999999).then((response) => {
+      //   dispatch({
+      //     type: GET_ALL_CONTAINER_SUCCESS,
+      //     payload: response?.data?.results,
+      //   });
+      // });
     }
   }, [expand, activeTab]);
 
