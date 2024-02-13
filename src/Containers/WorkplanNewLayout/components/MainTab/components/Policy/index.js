@@ -577,7 +577,7 @@ function Policy({
                               } else {
                                 if (!workplanPolicyLoading) {
                                   dispatch(
-                                    saveWorkplanPolicySave(() => {
+                                    saveWorkplanPolicySave(null,() => {
                                       setCreate((prev) => !prev);
                                     })
                                   );

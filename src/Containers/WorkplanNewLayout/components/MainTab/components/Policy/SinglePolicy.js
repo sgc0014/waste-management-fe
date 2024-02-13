@@ -170,6 +170,7 @@ export const SinglePolicy = ({
                         },
                         containers: policy?.containers,
                         container_groups: policy?.container_groups,
+                        selectedManagedRoute:policy?.managed_routes ?? []
                       })
                     );
                   }}
