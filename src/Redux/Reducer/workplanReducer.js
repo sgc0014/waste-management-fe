@@ -322,7 +322,7 @@ const initialState = {
     threshold_type: "FULL", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
     active: false,
     work_plan: null,
-    thresholdValue: [50, 100],
+    threshold_value: [0, 100],
     since_last_pickup_repeat_type: "DAY", // "WEEK"/"MONTH"
     since_last_pickup_repeat: 1,
     thresholdUnit: "null",
@@ -938,18 +938,18 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         managedRouteLoading: false,
-        managedRoute:action.payload
+        managedRoute: action.payload,
       };
-   case FETCH_WORKPLAN_ROUTES_FAIL:
+    case FETCH_WORKPLAN_ROUTES_FAIL:
       return {
         ...state,
         managedRouteLoading: false,
       };
-      case SAVE_WORKPLAN_ROUTES_START:
-        return {
-          ...state,
-          managedRouteLoading: true,
-        };
+    case SAVE_WORKPLAN_ROUTES_START:
+      return {
+        ...state,
+        managedRouteLoading: true,
+      };
     case DELETE_WORKPLAN_ROUTES_START:
       return {
         ...state,
@@ -963,16 +963,16 @@ const workplanReducer = (state = initialState, action) => {
           (el) => el?.id !== action?.payload?.id
         ),
       };
-   case DELETE_WORKPLAN_ROUTES_FAIL:
+    case DELETE_WORKPLAN_ROUTES_FAIL:
       return {
         ...state,
         managedRouteLoading: false,
       };
-      case SAVE_WORKPLAN_ROUTES_START:
-        return {
-          ...state,
-          managedRouteLoading: true,
-        };
+    case SAVE_WORKPLAN_ROUTES_START:
+      return {
+        ...state,
+        managedRouteLoading: true,
+      };
     case SAVE_WORKPLAN_ROUTES_SUCCESS:
       let routeIndex = state.managedRoute?.findIndex(
         (d) => d?.id === action.payload?.id
@@ -1019,6 +1019,18 @@ const workplanReducer = (state = initialState, action) => {
           policyIndex !== -1
             ? [...oldPolicy]
             : [action.payload, ...state.workplanPolicy],
+        editWorkplanPolicy: null,
+        selectedManagedRoute: [],
+        policyName: initialState?.name,
+        is_overwrite_container_full_alarm:
+          initialState?.is_overwrite_container_full_alarm,
+        selectedDriver: initialState?.selectedDriver ?? [],
+        selectedVechile: initialState?.selectedVechile ?? [],
+        threshold: initialState.threshold,
+        bestRoute: initialState?.collection_container_number,
+        target: initialState.target,
+        containers: initialState?.containers,
+        container_groups: initialState?.container_groups,
       };
     case SAVE_WORKPLAN_POLICY_FAIL:
       return {

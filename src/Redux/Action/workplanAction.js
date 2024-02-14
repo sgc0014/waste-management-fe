@@ -1043,10 +1043,10 @@ export const saveWorkplanPolicySave =
               workplanState?.target.stateActiveTasks.includes(
                 "collectedContainerNumber"
               ),
-            reason_choice: workplanState?.thresholdList[0]?.threshold_type,
+            reason_choice: workplanState?.threshold?.threshold_type,
             full_range:
-              workplanState?.thresholdList[0]?.threshold_type === "FULL"
-                ? workplanState?.thresholdList[0]?.threshold_value[1]
+              workplanState?.threshold?.threshold_type === "FULL"
+                ? workplanState?.threshold?.threshold_value[1]
                 : null,
 
             //  managed_route:[1],

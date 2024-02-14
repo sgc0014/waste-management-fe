@@ -111,7 +111,7 @@ function Policy({
     workplanPolicyLoading,
     workplanPolicy,
     selectedPolicy,
-    editWorkplanPolicy
+    editWorkplanPolicy,
   } = useSelector((state) => state.workplanReducer);
 
   const { thresholdTab: value, allSelectedRuleList } = useSelector(
@@ -373,7 +373,7 @@ function Policy({
                                   }}
                                   style={{ fontSize: "16px", fontWeight: 400 }}
                                 >
-                                  {name?.length > 1 ? name : `Policy 1 `}
+                                  {name?.length > 1 ? name : ` `}
                                 </Typography>
                               ) : nameMode === "edit" ? (
                                 <StyledTextField
@@ -472,7 +472,11 @@ function Policy({
                   <Box>{PolicyIcon("#E7E7E7")}</Box>
                   <Button
                     onClick={() => {
-                      setCreate((prev) => !prev);
+                      setCreate(true);
+                      setName("");
+                      setNameMode("view");
+                      setPolicyMode("edit");
+                      setEnteredName("");
                     }}
                     variant="contained"
                     color="primary"
@@ -577,7 +581,7 @@ function Policy({
                               } else {
                                 if (!workplanPolicyLoading) {
                                   dispatch(
-                                    saveWorkplanPolicySave(null,() => {
+                                    saveWorkplanPolicySave(null, () => {
                                       setCreate((prev) => !prev);
                                     })
                                   );

@@ -124,7 +124,7 @@ const ThresholdAdd = ({}) => {
   const {
     name,
     threshold_type,
-    thresholdValue,
+    threshold_value,
     since_last_pickup_repeat_type,
     since_last_pickup_repeat,
     rules,
@@ -509,7 +509,7 @@ const ThresholdAdd = ({}) => {
                   sx={{ color: "#181C32" }}
                 >
                   {translate("Set")} {threshold_type} {translate("Range")} (
-                  {` ${thresholdValue[1]} `}%)
+                  {` ${threshold_value[1]} `}%)
                 </Typography>
                 <Box
                   justifyContent={"center"}
@@ -538,7 +538,7 @@ const ThresholdAdd = ({}) => {
                           threshold: {
                             ...threshold,
                             customFullness: false,
-                            thresholdValue: [0, 0],
+                            threshold_value: [0, 0],
                           },
                         })
                       );
@@ -556,9 +556,9 @@ const ThresholdAdd = ({}) => {
 
               <Box mt={"22px"}>
                 <CustomSlider
-                  currentValue={thresholdValue}
+                  currentValue={threshold_value}
                   onValueChange={(value) =>
-                    handleThresholdChange(value, "thresholdValue")
+                    handleThresholdChange(value, "threshold_value")
                   }
                   customMinValue={50}
                   customMaxValue={100}
