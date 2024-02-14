@@ -768,6 +768,14 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         workplanState?.target?.collectedContainerNumber[1],
 
       working_hour: workplanState?.target?.workingHours[1],
+
+      waste_origin: workplanState?.wasteOrigin.find(
+        (d) => d?.type === workplanState?.dashboardType
+      )?.id,
+      policies: workplanState?.selectedPolicy
+        ? workplanState?.selectedPolicy.map((d) => d?.id)
+        : [],
+
     };
     if (workplanState?.editWorkplan) {
       console.log("workState", workplanState?.day_week_month);
@@ -815,7 +823,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       }
     } else {
       const { data } = await axios3.post(
-        `/workplan/policy/`,
+        `/workplan/work_plan/`,
 
         finalBody
       );
@@ -1029,9 +1037,10 @@ export const saveWorkplanPolicySave =
             container_sites: quickEditPolicy?.container_sites
               ? quickEditPolicy?.container_sites.map((d) => d?.id)
               : [],
-            managed_routes: (workplanState?.selectedManagedRoute
-              ? workplanState?.selectedManagedRoute.map((d) => d?.id)
-              : [] )?? [],
+            managed_routes:
+              (workplanState?.selectedManagedRoute
+                ? workplanState?.selectedManagedRoute.map((d) => d?.id)
+                : []) ?? [],
           }
         : {
             customer: authState?.AuthData?.userDetails?.customer_id,
@@ -1079,9 +1088,10 @@ export const saveWorkplanPolicySave =
               workplanState?.is_overwrite_container_full_alarm,
             containers: [],
             container_groups: [],
-            managed_routes: (workplanState?.selectedManagedRoute
-              ? workplanState?.selectedManagedRoute.map((d) => d?.id)
-              : [] )?? [],
+            managed_routes:
+              (workplanState?.selectedManagedRoute
+                ? workplanState?.selectedManagedRoute.map((d) => d?.id)
+                : []) ?? [],
           };
 
       if (workplanState?.editWorkplanPolicy ?? quickEditPolicy) {
@@ -1141,7 +1151,7 @@ export const fetchWorkplanPolicySave = (cb) => async (dispatch, getState) => {
   try {
     dispatch(fetchWorkplanPolicyStart());
 
-    const { data } = await axios3.get(`/workplan/policy/`,);
+    const { data } = await axios3.get(`/workplan/policy/`);
 
     dispatch(fetchWorkplanPolicySuccess(data));
 

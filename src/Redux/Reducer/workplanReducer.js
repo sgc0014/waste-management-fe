@@ -374,24 +374,28 @@ const initialState = {
     {
       title: "Residential Containers",
       name: "Residential Containers",
+      id:'RESIDENTIAL_CONTAINERS',
       img: regular,
       type: "truck",
     },
     {
       title: "Smart Dumpsters",
       name: "Smart Dumpsters",
+      id:'SMART_DUMPSTERS',
       img: container,
       type: "container",
     },
     {
       title: "Commercial Dumpster",
       name: "Commercial Dumpster",
+      id:'COMMERCIAL_DUMPSTER',
       img: largeContainer,
       type: "input3",
     },
     {
       title: "Weight-Monitor Trucks",
       name: "Weight-Monitor Trucks",
+      id:'WEIGHT_MONITOR_TRUCKS',
       img: weight,
       type: "weightDisposal",
     },
