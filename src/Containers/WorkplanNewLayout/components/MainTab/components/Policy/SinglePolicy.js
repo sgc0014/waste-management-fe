@@ -34,20 +34,12 @@ export const SinglePolicy = ({
   const [vehicle, setVehicle] = useState([]);
   const [driver, setDriver] = useState([]);
 
-
-  console.log(
-    "vehicle",
-    vehicle,
-    "driver",
-    driver,
-   
-  );
+  console.log("vehicle", vehicle, "driver", driver);
 
   useEffect(() => {
     if (policy) {
       setVehicle(policy?.assigned_vehicles);
       setDriver(policy?.assigned_drivers);
-  
     }
   }, [policy]);
 
@@ -79,7 +71,7 @@ export const SinglePolicy = ({
           sx={{ background: (theme) => theme.palette.grey7.main }}
           borderRadius={"7px"}
         >
-          {selectedPolicy?.includes(policy?.id) ? (
+          {selectedPolicy?.find((d) => d?.id === policy?.id) ? (
             <img src={pcSuccessSvg} alt="charger" />
           ) : (
             <img src={pcSvg} alt="charger" />
@@ -97,7 +89,7 @@ export const SinglePolicy = ({
                 borderRadius={"7px"}
                 sx={{
                   color: (theme) =>
-                    selectedPolicy?.includes(policy?.id)
+                    selectedPolicy?.find((d) => d?.id === policy?.id)
                       ? theme.palette.success.main
                       : "black",
                 }}
@@ -112,8 +104,7 @@ export const SinglePolicy = ({
                     dispatch(
                       setWorkplanAllFilter({
                         editWorkplanPolicy: policy,
-                        selectedManagedRoute:[]
-
+                        selectedManagedRoute: [],
                       })
                     );
                     setCreate(true);
@@ -145,20 +136,20 @@ export const SinglePolicy = ({
                           policy?.is_overwrite_container_full_alarm,
                         selectedDriver: policy?.assigned_drivers ?? [],
                         selectedVechile: policy?.assigned_vehicles ?? [],
-                        thresholdList:
-                          policy?.reason_choice && !isEmpty(policy?.full_range)
-                            ? [
-                                {
-                                  threshold_value: [0, policy?.full_range],
-                                  threshold_type: "FULL",
-                                },
-                              ]
-                            : [
-                                {
-                                  threshold_value: [0, policy?.full_range],
-                                  threshold_type: "MUST_COLLECTED",
-                                },
-                              ],
+                        threshold:
+                          policy?.reason_choice &&
+                          policy?.reason_choice?.includes("MUST")
+                            ? {
+                                threshold_value: [0, 100],
+                                threshold_type: "MUST_COLLECTED",
+                              }
+                            : {
+                                threshold_value: [
+                                  0,
+                                  policy?.full_range ? policy?.full_range : 100,
+                                ],
+                                threshold_type: "FULL",
+                              },
                         bestRoute: policy?.collection_container_number,
                         target: {
                           stateActiveTasks: newStateActiveTasks,
@@ -170,7 +161,7 @@ export const SinglePolicy = ({
                         },
                         containers: policy?.containers,
                         container_groups: policy?.container_groups,
-                        selectedManagedRoute:policy?.managed_routes ?? []
+                        selectedManagedRoute: policy?.managed_routes ?? [],
                       })
                     );
                   }}
@@ -196,18 +187,26 @@ export const SinglePolicy = ({
           <Button
             style={{ flex: 1, maxWidth: "134px" }}
             variant="outlined"
-            color={selectedPolicy?.includes(policy?.id) ? "success" : "primary"}
+            color={
+              selectedPolicy?.find((d) => d?.id === policy?.id)
+                ? "success"
+                : "primary"
+            }
             onClick={() => {
               dispatch(
                 setWorkplanAllFilter({
-                  selectedPolicy: selectedPolicy?.includes(policy?.id)
-                    ? selectedPolicy.filter((d) => d !== policy?.id)
-                    : [...selectedPolicy, policy?.id],
+                  selectedPolicy: selectedPolicy?.find(
+                    (d) => d?.id === policy?.id
+                  )
+                    ? selectedPolicy.filter((d) => d?.id !== policy?.id)
+                    : [...selectedPolicy, policy],
                 })
               );
             }}
           >
-            {selectedPolicy?.includes(policy?.id) ? "Selected" : "Select"}
+            {selectedPolicy?.find((d) => d?.id === policy?.id)
+              ? "Selected"
+              : "Select"}
           </Button>
         </Stack>
       </Stack>
@@ -253,15 +252,12 @@ export const SinglePolicy = ({
             };
             console.log("vehicle driver 1", data);
             setDriver(data);
-            dispatch(
-              saveWorkplanPolicySave(finlalPolicy)
-            );
+            dispatch(saveWorkplanPolicySave(finlalPolicy));
           }}
           driver={true}
         />
         <AddPolicyTo
           policy={policy}
-       
           options={
             driverList
               ? driverList.map((d) => ({
