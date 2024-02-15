@@ -1,19 +1,7 @@
-import "@/Css/LocationTable.css";
-import {
-  Button,
-  InputAdornment,
-  Typography as MuiTypography,
-  Paper,
-  Stack,
-  TextField,
-  styled,
-} from "@mui/material";
-import "bootstrap/dist/css/bootstrap.min.css";
-
+import { Button, InputAdornment, Paper, Stack, TextField,styled ,Typography as MuiTypography} from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
 import React, { useEffect, useState } from "react";
-
 import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
 import {
   fetchWorkplanPolicySave,
@@ -24,14 +12,11 @@ import {
 import { translate } from "@/helpers/common";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "../../../../layout.module.css";
-
 import Wrapper from "../Wrapper";
-
 import { Check, DeleteOutline, Edit, Search } from "@mui/icons-material";
 import Logic from "./components/Logic";
 import Target from "./components/Target";
-
-import { ContainedButton } from "@/Components/Buttons";
+import { BackButton, ContainedButton } from "@/Components/Buttons";
 import errorSvg from "@/assets/images/error.svg";
 import greenSuccessSvg from "@/assets/images/greenSuccess.svg";
 import pcSuccessSvg from "@/assets/images/pcSuccess.svg";
@@ -41,6 +26,7 @@ import { SinglePolicy } from "./SinglePolicy";
 import SelectedSource from "./components/SelectedSource";
 import ThresholdAdd from "./components/Threshold/AddThreshold";
 import moment from "moment";
+
 
 const Typography5 = styled((props) => {
   const { ...other } = props;
@@ -91,7 +77,8 @@ const Typography2 = styled(MuiTypography, {
   lineHeight: "18px",
 }));
 
-function Policy({
+
+ function Policy({
   toggleExpand,
   expand,
   activeTab,
@@ -113,8 +100,8 @@ function Policy({
     workplanPolicy,
     selectedPolicy,
     editWorkplanPolicy,
-    createPolicy:create, 
-    policyName:name
+    createPolicy: create,
+    policyName: name,
   } = useSelector((state) => state.workplanReducer);
 
   const { thresholdTab: value, allSelectedRuleList } = useSelector(
@@ -123,10 +110,8 @@ function Policy({
   const anchorRef = React.useRef(null);
 
   // const [value, setValue] = useState(0);
-
   const handleChange = (event, newValue) => {
     // setValue(newValue);
-
     dispatch(
       setWorkplanAllFilter({
         thresholdTab: newValue,
@@ -135,7 +120,6 @@ function Policy({
   };
   const setCreate = (value) => {
     // setValue(newValue);
-
     dispatch(
       setWorkplanAllFilter({
         createPolicy: value,
@@ -144,7 +128,6 @@ function Policy({
   };
   const setName = (value) => {
     // setValue(newValue);
-
     dispatch(
       setWorkplanAllFilter({
         policyName: value,
@@ -179,11 +162,8 @@ function Policy({
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    setEnteredName(name)
-  }, [name])
-  
-
-
+    setEnteredName(name);
+  }, [name]);
 
   const PolicyIcon = (color = "#7239EA") => {
     return (
@@ -201,7 +181,6 @@ function Policy({
       </svg>
     );
   };
-
 
   return (
     <div ref={anchorRef}>
@@ -302,8 +281,17 @@ function Policy({
                 </Box>
               ) : (
                 <Box padding={"21px"}>
+                  <BackButton
+                    bgColor="#7239EA"
+                    onClick={() => {
+                      dispatch(resetWorkplanPolicy());
+                      setCreate(false);
+                    }}
+                  >
+                    {translate("Back")}
+                  </BackButton>
                   {policyMode === "edit" ? (
-                    <Stack justifyContent={"center"}>
+                    <Stack mt={'15px'} justifyContent={"center"}>
                       <Box
                         display={"flex"}
                         flexDirection={"column"}
@@ -355,15 +343,6 @@ function Policy({
                           {name && !!name.length ? "Saved" : "Save"}
                         </Button>
                       </Box>
-                      <ContainedButton
-                        bgColor="#7239EA"
-                        onClick={()=>{
-                          dispatch(resetWorkplanPolicy())
-                          setCreate(false)
-                        }}
-                      >
-                        {translate("Back")}
-                      </ContainedButton>
                     </Stack>
                   ) : (
                     <Stack justifyContent={"center"}>
@@ -641,5 +620,4 @@ function Policy({
     </div>
   );
 }
-
 export default Policy;

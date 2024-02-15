@@ -21,6 +21,7 @@ import {
   fetchWorkplanPerformance,
   onSelectCurrentWorkplan,
   resetWorkplan,
+  saveWorkplanPolicySave,
   saveWorkplanSave,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
@@ -56,6 +57,8 @@ import LayoutContainer from "@/Containers/WorkplanNewLayout";
 import CustomDialog from "@/Components/CustomDialog";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { isArray } from "lodash";
+import { AddMoreTypes } from "@/Containers/WorkplanNewLayout/components/MainTab/components/Policy/AddMoreTypes";
+import { AddPolicyTo } from "@/Containers/WorkplanNewLayout/components/MainTab/components/Policy/AddPolicyTo";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -241,14 +244,11 @@ function PreviewWorkplan() {
     FromInteractivePage,
     wasteOrigin,
     dashboardType,
-    
   } = useSelector((state) => state.workplanReducer);
-
-
 
   const { expandStatus } = useSelector((state) => state.newWorkplanReducer);
   console.log("editWorkplan", editWorkplan);
-  const [expanded, setExpanded] = React.useState(["panel1","panel2"]);
+  const [expanded, setExpanded] = React.useState(["panel1", "panel2"]);
   const [wpName, setWPName] = useState(workplanName);
 
   useEffect(() => {
@@ -509,6 +509,7 @@ function PreviewWorkplan() {
       value: "working_hour",
     },
   ];
+
 
   return (
     <div>
@@ -972,7 +973,7 @@ function PreviewWorkplan() {
                                   }}
                                   id="edit"
                                   onClick={() => {
-                                    handleWorkplanPolicy(policy)
+                                    handleWorkplanPolicy(policy);
                                     handleEdit("analytic");
                                     dispatch(
                                       setWorkplanAllFilter({
@@ -1073,13 +1074,12 @@ function PreviewWorkplan() {
                                     id="edit"
                                     onClick={() => {
                                       handleEdit("analytic");
-                                    handleWorkplanPolicy(policy)
-                                    dispatch(
-                                      setWorkplanAllFilter({
-                                        thresholdTab: 1,
-                                      })
-                                    );
-
+                                      handleWorkplanPolicy(policy);
+                                      dispatch(
+                                        setWorkplanAllFilter({
+                                          thresholdTab: 1,
+                                        })
+                                      );
                                     }}
                                   >
                                     {translate("Edit")}
@@ -1150,13 +1150,12 @@ function PreviewWorkplan() {
                                     id="edit"
                                     onClick={() => {
                                       handleEdit("analytic");
-                                    handleWorkplanPolicy(policy)
-                                    dispatch(
-                                      setWorkplanAllFilter({
-                                        thresholdTab: 2,
-                                      })
-                                    );
-
+                                      handleWorkplanPolicy(policy);
+                                      dispatch(
+                                        setWorkplanAllFilter({
+                                          thresholdTab: 2,
+                                        })
+                                      );
                                     }}
                                   >
                                     {translate("Edit")}
@@ -1280,8 +1279,6 @@ function PreviewWorkplan() {
                           <Grid item container xs={4}>
                             <Box width={"100%"}>
                               <AddMoreTypes
-                                title={"Add Vehicle Id"}
-                                selected={[]}
                                 options={
                                   Vehicles
                                     ? Vehicles.map((d) => ({
@@ -1291,12 +1288,25 @@ function PreviewWorkplan() {
                                       }))
                                     : []
                                 }
-                                handleClickRemove={(head) => {}}
-                                handleClickOption={(data) => {}}
+                                altDesign={true}
+                                policy={policy}
+                                title={"Add Vehicle Id"}
+                                selected={policy?.assigned_vehicles}
+                                handleClickOption={(data) => {
+                                  let finlalPolicy = {
+                                    ...policy,
+                                    assigned_vehicles: data,
+                                  };
+                                  console.log("vehicle 1", data, finlalPolicy);
+                                  dispatch(
+                                    saveWorkplanPolicySave(finlalPolicy)
+                                  );
+                                }}
                               />
                               <AddMoreTypes
                                 title={"Add Driver"}
-                                selected={[]}
+                                selected={policy?.assigned_drivers}
+
                                 options={
                                   driverList
                                     ? driverList.map((d) => ({
@@ -1304,15 +1314,27 @@ function PreviewWorkplan() {
                                         name:
                                           String(d?.first_name) +
                                           String(d?.last_name),
-                                        value: d?.id,
+                                        id: d?.id,
                                       }))
                                     : []
                                 }
-                                handleClickRemove={(head) => {}}
-                                handleClickOption={(data) => {}}
+                                handleClickOption={(data) => {
+                                  let finlalPolicy = {
+                                    ...policy,
+                                    assigned_drivers: data,
+                                  };
+                                  console.log("vehicle driver 1", data);
+                                  dispatch(
+                                    saveWorkplanPolicySave(finlalPolicy)
+                                  );
+                                }}
                                 driver={true}
+                                altDesign={true}
+                                policy={policy}
                               />
                               <AddPolicyTo
+                                altDesign={true}
+                                policy={policy}
                                 title={"Add Driver"}
                                 selected={[]}
                                 options={
@@ -1655,7 +1677,7 @@ function CustomTabPanel(props) {
   );
 }
 
-const AddMoreTypes = ({
+const AddMoreTypes1 = ({
   options,
   selected,
   handleClickOption,
@@ -1896,7 +1918,7 @@ const AddMoreTypes = ({
   );
 };
 
-const AddPolicyTo = ({
+const AddPolicyTo1 = ({
   options,
   selected,
   handleClickOption,

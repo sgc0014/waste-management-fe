@@ -267,8 +267,7 @@ export const SinglePolicy = ({
                 }))
               : []
           }
-          handleClickRemove={(head) => {}}
-          handleClickOption={(data) => {}}
+       
         />
       </Stack>
     </Stack>

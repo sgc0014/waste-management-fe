@@ -8,7 +8,7 @@ import styles from '../../../layout.module.css';
 import AnalyticDashboard from './AnalyticDashboard';
 import Where from './TrashOrigin';
 import When from './When';
-import Policy from './Policy';
+import Policy from "./Policy";
 
 function Filter({
   expand,

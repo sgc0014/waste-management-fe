@@ -280,7 +280,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     }
     console.log("vehicleListResponse", vehicleListResponse);
 
-
     if (vehicleListResponse?.data?.results) {
       vehicleListing = vehicleListResponse?.data?.results;
     }
@@ -992,9 +991,14 @@ export const saveWorkplanPolicySave =
         ? {
             ...quickEditPolicy,
             assigned_drivers:
-              quickEditPolicy?.assigned_drivers.map((d) => d?.id) ?? [],
+              (quickEditPolicy?.assigned_drivers
+                ? quickEditPolicy?.assigned_drivers.map((d) => d?.id)
+                : []) ?? [],
             assigned_vehicles:
-              quickEditPolicy?.assigned_vehicles.map((d) => d?.id) ?? [],
+              (quickEditPolicy?.assigned_vehicles
+                ? quickEditPolicy?.assigned_vehicles.map((d) => d?.id)
+                : []) ?? [],
+
             containers: quickEditPolicy?.container
               ? quickEditPolicy?.container.map((d) => d?.id)
               : [],
