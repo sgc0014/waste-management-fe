@@ -1,4 +1,12 @@
-import { Button, InputAdornment, Paper, Stack, TextField,styled ,Typography as MuiTypography} from "@mui/material";
+import {
+  Button,
+  InputAdornment,
+  Paper,
+  Stack,
+  TextField,
+  styled,
+  Typography as MuiTypography,
+} from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
 import React, { useEffect, useState } from "react";
@@ -26,7 +34,6 @@ import { SinglePolicy } from "./SinglePolicy";
 import SelectedSource from "./components/SelectedSource";
 import ThresholdAdd from "./components/Threshold/AddThreshold";
 import moment from "moment";
-
 
 const Typography5 = styled((props) => {
   const { ...other } = props;
@@ -77,8 +84,7 @@ const Typography2 = styled(MuiTypography, {
   lineHeight: "18px",
 }));
 
-
- function Policy({
+function Policy({
   toggleExpand,
   expand,
   activeTab,
@@ -90,6 +96,10 @@ const Typography2 = styled(MuiTypography, {
   setStateGroupBy,
   stateDashboardType,
   setStateDashboardType,
+  selectedCity,
+  stateSelectedRegion,
+  stateSelectedSite,
+  selectedZone,
 }) {
   const dispatch = useDispatch();
   const { Vehicles } = useSelector((state) => state.fleetReducer);
@@ -275,6 +285,10 @@ const Typography2 = styled(MuiTypography, {
                           setName={setName}
                           setPolicyMode={setPolicyMode}
                           selectedPolicy={selectedPolicy}
+                          selectedCity={selectedCity}
+                          stateSelectedRegion={stateSelectedRegion}
+                          stateSelectedSite={stateSelectedSite}
+                          selectedZone={selectedZone}
                         />
                       ))}
                   </Box>
@@ -291,7 +305,7 @@ const Typography2 = styled(MuiTypography, {
                     {translate("Back")}
                   </BackButton>
                   {policyMode === "edit" ? (
-                    <Stack mt={'15px'} justifyContent={"center"}>
+                    <Stack mt={"15px"} justifyContent={"center"}>
                       <Box
                         display={"flex"}
                         flexDirection={"column"}

@@ -7,7 +7,15 @@ import { AnchorPopOver } from "./AnchorPopOver";
 import { saveWorkplanPolicySave } from "@/Redux/Action/workplanAction";
 
 export const AddPolicyTo = memo(
-  ({ policy, previewMode = false, altDesign = false }) => {
+  ({
+    policy,
+    previewMode = false,
+    altDesign = false,
+    selectedCity,
+    stateSelectedRegion,
+    stateSelectedSite,
+    selectedZone,
+  }) => {
     const dispatch = useDispatch();
     const { containerGroupOptions } = useSelector(
       (state) => state.workplanReducer
@@ -85,22 +93,40 @@ export const AddPolicyTo = memo(
       },
       {
         name: "Container City",
-        options: Cities ? Cities : [],
+        options: Cities
+          ? Cities.filter((d) =>
+              selectedCity ? selectedCity.includes(d?.name) : true
+            )
+          : [],
         selected: containerCities ?? [],
       },
       {
         name: "Container Zone",
-        options: Zones ? Zones : [],
+        options: Zones
+          ? Zones.filter((d) =>
+              selectedZone ? selectedZone.includes(d?.name) : true
+            )
+          : [],
         selected: containerZones ?? [],
       },
       {
         name: "Container Region",
-        options: Region ? Region : [],
+        options: Region
+          ? Region.filter((d) =>
+              stateSelectedRegion
+                ? stateSelectedRegion?.includes(d?.name)
+                : true
+            )
+          : [],
         selected: containerRegion ?? [],
       },
       {
         name: "Container Site",
-        options: Sites ? Sites : [],
+        options: Sites
+          ? Sites.filter((d) =>
+              stateSelectedSite ? stateSelectedSite.includes(d?.name) : true
+            )
+          : [],
         selected: containerSite ?? [],
       },
     ];

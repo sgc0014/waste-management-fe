@@ -85,17 +85,17 @@ function Filter({
         setActiveTab={setActiveTab}
         handleReset={handleReset}
         handleFilter={handleFilter}
-        selectedCity={stateSelectedCity}
         setSelectedCity={setSelectedCity}
+        selectedCity={stateSelectedCity}
+        stateSelectedRegion={stateSelectedRegion}
+        stateSelectedSite={stateSelectedSite}
         selectedZone={stateSelectedZone}
         setSelectedZone={setSelectedZone}
         selectedVechile={stateSelectedVechile}
         setSelectedVechile={setSelectedVechile}
         selectedLocation={stateSelectedLocation}
         setSelectedLocation={setSelectedLocation}
-        stateSelectedRegion={stateSelectedRegion}
         setSelectedRegion={setSelectedRegion}
-        stateSelectedSite={stateSelectedSite}
         setSelectedSite={setSelectedSite}
         stateDashboardType={stateDashboardType}
         setStateDashboardType={setStateDashboardType}
@@ -117,6 +117,10 @@ function Filter({
         handleReset={handleReset}
         selectedVechile={stateSelectedVechile}
         setSelectedVechile={setSelectedVechile}
+        selectedCity={stateSelectedCity}
+        stateSelectedRegion={stateSelectedRegion}
+        stateSelectedSite={stateSelectedSite}
+        selectedZone={stateSelectedZone}
       />
 
       <Divider className={styles.divider} />

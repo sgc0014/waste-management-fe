@@ -28,6 +28,10 @@ export const SinglePolicy = ({
   setNameMode,
   setName,
   selectedPolicy,
+  selectedCity,
+  stateSelectedRegion,
+  stateSelectedSite,
+  selectedZone,
 }) => {
   const dispatch = useDispatch();
   const [openDelete, setOpenDelete] = useState(false);
@@ -257,6 +261,10 @@ export const SinglePolicy = ({
           driver={true}
         />
         <AddPolicyTo
+        selectedCity={selectedCity}
+        stateSelectedRegion={stateSelectedRegion}
+        stateSelectedSite={stateSelectedSite}
+        selectedZone={selectedZone}
           policy={policy}
           options={
             driverList
@@ -267,7 +275,6 @@ export const SinglePolicy = ({
                 }))
               : []
           }
-       
         />
       </Stack>
     </Stack>
