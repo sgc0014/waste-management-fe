@@ -17,6 +17,7 @@ import React, { useEffect, useState } from "react";
 import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
 import {
   fetchWorkplanPolicySave,
+  resetWorkplanPolicy,
   saveWorkplanPolicySave,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
@@ -112,6 +113,8 @@ function Policy({
     workplanPolicy,
     selectedPolicy,
     editWorkplanPolicy,
+    createPolicy:create, 
+    policyName:name
   } = useSelector((state) => state.workplanReducer);
 
   const { thresholdTab: value, allSelectedRuleList } = useSelector(
@@ -127,6 +130,24 @@ function Policy({
     dispatch(
       setWorkplanAllFilter({
         thresholdTab: newValue,
+      })
+    );
+  };
+  const setCreate = (value) => {
+    // setValue(newValue);
+
+    dispatch(
+      setWorkplanAllFilter({
+        createPolicy: value,
+      })
+    );
+  };
+  const setName = (value) => {
+    // setValue(newValue);
+
+    dispatch(
+      setWorkplanAllFilter({
+        policyName: value,
       })
     );
   };
@@ -155,8 +176,14 @@ function Policy({
   const [nameMode, setNameMode] = useState("view");
   const [policyMode, setPolicyMode] = useState("edit");
   const [enteredName, setEnteredName] = useState("");
-  const [name, setName] = useState("");
   const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    setEnteredName(name)
+  }, [name])
+  
+
+
 
   const PolicyIcon = (color = "#7239EA") => {
     return (
@@ -175,7 +202,6 @@ function Policy({
     );
   };
 
-  const [create, setCreate] = useState(false);
 
   return (
     <div ref={anchorRef}>
@@ -331,9 +357,12 @@ function Policy({
                       </Box>
                       <ContainedButton
                         bgColor="#7239EA"
-                        disabled={!!name.length ? false : true}
+                        onClick={()=>{
+                          dispatch(resetWorkplanPolicy())
+                          setCreate(false)
+                        }}
                       >
-                        {translate("Set Rules")}
+                        {translate("Back")}
                       </ContainedButton>
                     </Stack>
                   ) : (
@@ -582,7 +611,7 @@ function Policy({
                                 if (!workplanPolicyLoading) {
                                   dispatch(
                                     saveWorkplanPolicySave(null, () => {
-                                      setCreate((prev) => !prev);
+                                      setCreate(false);
                                     })
                                   );
                                 }

@@ -66,6 +66,7 @@ import {
   GET_SUMMARY_WORKPLAN_SUCCESS,
   RESET_WORKPLAN,
   RESET_WORKPLAN_FILTER,
+  RESET_WORKPLAN_POLICY,
   SAVE_WORKPLAN_FAIL,
   SAVE_WORKPLAN_POLICY_FAIL,
   SAVE_WORKPLAN_POLICY_START,
@@ -1114,6 +1115,11 @@ export const saveWorkplanPolicyFail = (value) => {
   return {
     type: SAVE_WORKPLAN_POLICY_FAIL,
     payload: value,
+  };
+};
+export const resetWorkplanPolicy = () => {
+  return {
+    type: RESET_WORKPLAN_POLICY,
   };
 };
 export const fetchWorkplanPolicySave = (cb) => async (dispatch, getState) => {

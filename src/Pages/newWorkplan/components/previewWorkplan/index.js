@@ -241,11 +241,14 @@ function PreviewWorkplan() {
     FromInteractivePage,
     wasteOrigin,
     dashboardType,
+    
   } = useSelector((state) => state.workplanReducer);
+
+
 
   const { expandStatus } = useSelector((state) => state.newWorkplanReducer);
   console.log("editWorkplan", editWorkplan);
-  const [expanded, setExpanded] = React.useState(["panel1"]);
+  const [expanded, setExpanded] = React.useState(["panel1","panel2"]);
   const [wpName, setWPName] = useState(workplanName);
 
   useEffect(() => {
@@ -275,6 +278,65 @@ function PreviewWorkplan() {
     setTimeout(() => {
       dispatch(setWorkplanAllFilter({ expand: true }));
     }, 600);
+  };
+  const handleWorkplanPolicy = (policy) => {
+    dispatch(
+      setWorkplanAllFilter({
+        editWorkplanPolicy: policy,
+        selectedManagedRoute: [],
+        createPolicy: true,
+      })
+    );
+    let newStateActiveTasks = [];
+    let newCollectedContainerNumber = [0, 100];
+    let newCollectedWeight = [0, 100];
+    let newWorkingHr = [0, 24];
+    if (policy?.collection_container_number !== null) {
+      newStateActiveTasks.push("collectedContainerNumber");
+      newCollectedContainerNumber[1] = policy?.collection_container_number;
+    }
+    if (policy?.collection_container_weight !== null) {
+      newStateActiveTasks.push("collection_container_weight");
+      newCollectedWeight[1] = policy?.collection_container_weight;
+    }
+    if (policy?.working_hour !== null) {
+      newStateActiveTasks.push("workingHours");
+      newWorkingHr[1] = policy?.working_hour;
+    }
+    dispatch(
+      setWorkplanAllFilter({
+        policyName: policy?.name,
+        is_overwrite_container_full_alarm:
+          policy?.is_overwrite_container_full_alarm,
+        selectedDriver: policy?.assigned_drivers ?? [],
+        selectedVechile: policy?.assigned_vehicles ?? [],
+        threshold:
+          policy?.reason_choice && policy?.reason_choice?.includes("MUST")
+            ? {
+                threshold_value: [0, 100],
+                threshold_type: "MUST_COLLECTED",
+              }
+            : {
+                threshold_value: [
+                  0,
+                  policy?.full_range ? policy?.full_range : 100,
+                ],
+                threshold_type: "FULL",
+              },
+        bestRoute: policy?.collection_container_number,
+        target: {
+          stateActiveTasks: newStateActiveTasks,
+          collectedContainerNumber: newCollectedContainerNumber,
+          collectedContainerPercentage: [0, 100],
+          collectedWeight: newCollectedWeight,
+          workingHours: newWorkingHr,
+          total_planned: policy?.total_planned ?? 100,
+        },
+        containers: policy?.containers,
+        container_groups: policy?.container_groups,
+        selectedManagedRoute: policy?.managed_routes ?? [],
+      })
+    );
   };
   // const handleClickAway = (event) => {
   //   console.log("eee", event.target);
@@ -845,7 +907,7 @@ function PreviewWorkplan() {
               </Accordion>
               <Accordion
                 expanded={expanded.includes("panel2")}
-                onChange={() => setPanel("panel2")}
+                onChange={() => {}}
               >
                 <AccordionSummary1
                   aria-controls="panel1d-content"
@@ -910,10 +972,11 @@ function PreviewWorkplan() {
                                   }}
                                   id="edit"
                                   onClick={() => {
+                                    handleWorkplanPolicy(policy)
                                     handleEdit("analytic");
                                     dispatch(
                                       setWorkplanAllFilter({
-                                        thresholdTab: 3,
+                                        thresholdTab: 0,
                                       })
                                     );
                                   }}
@@ -1010,6 +1073,13 @@ function PreviewWorkplan() {
                                     id="edit"
                                     onClick={() => {
                                       handleEdit("analytic");
+                                    handleWorkplanPolicy(policy)
+                                    dispatch(
+                                      setWorkplanAllFilter({
+                                        thresholdTab: 1,
+                                      })
+                                    );
+
                                     }}
                                   >
                                     {translate("Edit")}
@@ -1080,6 +1150,13 @@ function PreviewWorkplan() {
                                     id="edit"
                                     onClick={() => {
                                       handleEdit("analytic");
+                                    handleWorkplanPolicy(policy)
+                                    dispatch(
+                                      setWorkplanAllFilter({
+                                        thresholdTab: 2,
+                                      })
+                                    );
+
                                     }}
                                   >
                                     {translate("Edit")}
