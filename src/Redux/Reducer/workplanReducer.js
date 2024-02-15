@@ -462,6 +462,7 @@ const workplanReducer = (state = initialState, action) => {
 
         selectedDriver: initialState?.selectedDriver,
         selectedVechile: initialState?.selectedVechile,
+        selectedPolicy:initialState?.selectedPolicy
       };
     case RESET_WORKPLAN_FILTER:
       return {
@@ -639,8 +640,6 @@ const workplanReducer = (state = initialState, action) => {
           }
           return elem;
         });
-      } else {
-        finalWorkplan = [action.payload, ...state.searchWorkplanList];
       }
       return {
         ...state,
