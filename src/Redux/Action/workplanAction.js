@@ -228,7 +228,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     const [groupResponse, ruleListResponse, vehicleListResponse] =
       await Promise.all([
         axios3.get(`user/getContainerAndVehicleGroups/`),
-        axios3.get(`/workplan/waste_category/`),
         axios3.get(`/fleet/allVehicles/?&page=0&page_size=999999`),
       ]);
     let vehicleResponse = null;
@@ -280,35 +279,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     }
     console.log("vehicleListResponse", vehicleListResponse);
 
-    if (ruleListResponse?.data) {
-      ruleList = ruleListResponse?.data.map((data) => ({
-        ...data,
-        containers: !!data?.containers.length
-          ? data?.containers.map((el) => ({ name: el?.name, id: el?.id }))
-          : [],
-        container_groups: !!data?.container_groups.length
-          ? data?.container_groups
-          : [],
-        container_regions: !!data?.container_regions.length
-          ? data?.container_regions
-          : [],
-        container_sites: !!data?.container_sites.length
-          ? data?.container_sites
-          : [],
-        larger_container_vehicles: !!data?.larger_container_vehicles.length
-          ? data?.larger_container_vehicles.map((el) => ({
-              name: el?.vehicle_name,
-              id: el?.id,
-            }))
-          : [],
-        regular_bin_vehicles: !!data?.regular_bin_vehicles.length
-          ? data?.regular_bin_vehicles.map((el) => ({
-              name: el?.vehicle_name,
-              id: el?.id,
-            }))
-          : [],
-      }));
-    }
 
     if (vehicleListResponse?.data?.results) {
       vehicleListing = vehicleListResponse?.data?.results;
@@ -768,6 +738,13 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         workplanState?.target?.collectedContainerNumber[1],
 
       working_hour: workplanState?.target?.workingHours[1],
+
+      waste_origin: workplanState?.wasteOrigin.find(
+        (d) => d?.type === workplanState?.dashboardType
+      )?.id,
+      policies: workplanState?.selectedPolicy
+        ? workplanState?.selectedPolicy.map((d) => d?.id)
+        : [],
     };
     if (workplanState?.editWorkplan) {
       console.log("workState", workplanState?.day_week_month);
@@ -815,7 +792,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       }
     } else {
       const { data } = await axios3.post(
-        `/workplan/policy/`,
+        `/workplan/work_plan/`,
 
         finalBody
       );
@@ -1029,9 +1006,10 @@ export const saveWorkplanPolicySave =
             container_sites: quickEditPolicy?.container_sites
               ? quickEditPolicy?.container_sites.map((d) => d?.id)
               : [],
-            managed_routes: (workplanState?.selectedManagedRoute
-              ? workplanState?.selectedManagedRoute.map((d) => d?.id)
-              : [] )?? [],
+            managed_routes:
+              (workplanState?.selectedManagedRoute
+                ? workplanState?.selectedManagedRoute.map((d) => d?.id)
+                : []) ?? [],
           }
         : {
             customer: authState?.AuthData?.userDetails?.customer_id,
@@ -1079,9 +1057,10 @@ export const saveWorkplanPolicySave =
               workplanState?.is_overwrite_container_full_alarm,
             containers: [],
             container_groups: [],
-            managed_routes: (workplanState?.selectedManagedRoute
-              ? workplanState?.selectedManagedRoute.map((d) => d?.id)
-              : [] )?? [],
+            managed_routes:
+              (workplanState?.selectedManagedRoute
+                ? workplanState?.selectedManagedRoute.map((d) => d?.id)
+                : []) ?? [],
           };
 
       if (workplanState?.editWorkplanPolicy ?? quickEditPolicy) {
@@ -1141,7 +1120,7 @@ export const fetchWorkplanPolicySave = (cb) => async (dispatch, getState) => {
   try {
     dispatch(fetchWorkplanPolicyStart());
 
-    const { data } = await axios3.get(`/workplan/policy/`,);
+    const { data } = await axios3.get(`/workplan/policy/`);
 
     dispatch(fetchWorkplanPolicySuccess(data));
 
@@ -1365,8 +1344,8 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
         regions: finalRegion,
         zones: finalZone,
         customer: finalCustomer,
-        occurence_from: searchDateFrom,
-        occurence_to: searchDateTo,
+        // occurence_from: searchDateFrom,
+        // occurence_to: searchDateTo,
         last_executed_date: searchExecutedDate,
         workplan_name: !!searchWord.length ? searchWord : undefined,
         status: !!searchStatus.length
@@ -1496,7 +1475,8 @@ export const onSelectWorkplan =
 export const onSelectCurrentWorkplan =
   (workplan, edit = false, noResult = false) =>
   async (dispatch, getState) => {
-    const { searchWorkplanList, ruleList } = getState().workplanReducer;
+    const { searchWorkplanList, ruleList, wasteOrigin } =
+      getState().workplanReducer;
     try {
       const { data: latestWorkplanDetail } = await axios3.get(
         `/workplan/work_plan/${workplan?.id}`
@@ -1611,58 +1591,6 @@ export const onSelectCurrentWorkplan =
             selectWorkplanForEditLoading: true,
           })
         );
-        let waste_categories = [];
-        try {
-          const { data: wasteCategoryResponse } = await axios3.get(
-            `/workplan/workplan_object_waste_category/${workplan?.id}`
-          );
-          waste_categories = wasteCategoryResponse;
-
-          if (wasteCategoryResponse && !!wasteCategoryResponse.length) {
-            waste_categories = wasteCategoryResponse.map((rule) => ({
-              ...rule,
-              containers: !!rule?.containers.length
-                ? rule?.containers.map((el) => ({
-                    name: el?.name,
-                    value: el?.id,
-                  }))
-                : [],
-              container_groups: !!rule?.container_groups.length
-                ? rule?.container_groups.map((el) => ({
-                    name: el?.name,
-                    value: el?.id,
-                  }))
-                : [],
-              container_regions: !!rule?.container_regions.length
-                ? rule?.container_regions.map((el) => ({
-                    name: el?.name,
-                    value: el?.id,
-                  }))
-                : [],
-              container_sites: !!rule?.container_sites.length
-                ? rule?.container_sites.map((el) => ({
-                    name: el?.name,
-                    value: el?.id,
-                  }))
-                : [],
-              larger_container_vehicles: !!rule?.larger_container_vehicles
-                .length
-                ? rule?.larger_container_vehicles.map((el) => ({
-                    name: el?.vehicle_name,
-                    value: el?.id,
-                  }))
-                : [],
-              regular_bin_vehicles: !!rule?.regular_bin_vehicles.length
-                ? rule?.regular_bin_vehicles.map((el) => ({
-                    name: el?.vehicle_name,
-                    value: el?.id,
-                  }))
-                : [],
-            }));
-          }
-        } catch (error) {
-          waste_categories = [];
-        }
 
         dispatch(
           setWorkplanAllFilter({
@@ -1672,25 +1600,7 @@ export const onSelectCurrentWorkplan =
               (latestWorkplanDetail.cities
                 ? latestWorkplanDetail.cities.map((el) => el?.name)
                 : []) ?? [],
-            thresholdList: latestWorkplanDetail.thresholds?.map((el) => ({
-              id: el?.id,
-              name: el?.name,
-              threshold_type: el?.threshold_type,
-              thresholdValue: [0, el?.threshold_value],
-              thresholdUnit: el?.threshold_unit,
-              active: el?.active,
-              work_plan: el?.work_plan,
-              created_by: el?.created_by,
-              since_last_pickup_repeat_type: el?.since_last_pickup_repeat_type,
-              since_last_pickup_repeat: el?.since_last_pickup_repeat,
-              rules:
-                waste_categories.filter(
-                  (waste) =>
-                    waste?.thresholds.map((d) => d?.id).includes(el?.id) ??
-                    false
-                ) ?? [],
-              custom_fullness: el?.customFullness ?? false,
-            })),
+
             custom_collected_container_number:
               latestWorkplanDetail?.custom_collected_container_number,
             selectedZone:
@@ -1713,19 +1623,7 @@ export const onSelectCurrentWorkplan =
             //   (latestWorkplanDetail.location
             //     ? latestWorkplanDetail.location.map((el) => el?.name)
             //     : []) ?? [],
-            target: {
-              stateActiveTasks:
-                latestWorkplanDetail?.custom_collected_container_number
-                  ? ["collectedContainerNumber"]
-                  : [],
 
-              collectedContainerNumber: [
-                0,
-                latestWorkplanDetail.collection_container_number ?? 80,
-              ],
-              workingHours: [0, latestWorkplanDetail.working_hour ?? 18],
-              total_planned: latestWorkplanDetail?.total_planned,
-            },
             totalContainers: latestWorkplanDetail.total_containers
               ? latestWorkplanDetail.total_containers
               : 0,
@@ -1781,26 +1679,12 @@ export const onSelectCurrentWorkplan =
             type: latestWorkplanDetail.type ?? "container",
 
             activeDriver: latestWorkplanDetail.driver ?? null,
-            vehicles:
-              (workplan &&
-                latestWorkplanDetail.assigned_vehicles &&
-                latestWorkplanDetail.assigned_vehicles.map(
-                  (el) => el?.vehicle_name
-                )) ??
-              null,
-            driversData: latestWorkplanDetail.drivers,
-            selectedDriver: latestWorkplanDetail.assigned_drivers
-              ? latestWorkplanDetail.assigned_drivers?.map((el) => ({
-                  value: el?.id,
-                  name: `${el?.first_name} ${el?.last_name}`,
-                }))
-              : [],
-            selectedVechile: latestWorkplanDetail.assigned_vehicles
-              ? latestWorkplanDetail.assigned_vehicles?.map((el) => ({
-                  value: el?.id,
-                  name: el?.vehicle_name,
-                }))
-              : [],
+            selectedPolicy: latestWorkplanDetail?.policies ?? [],
+            dashboardType: latestWorkplanDetail?.waste_origin
+              ? wasteOrigin.find(
+                  (d) => d?.id === latestWorkplanDetail?.waste_origin
+                )?.type
+              : null,
           })
         );
         dispatch(
