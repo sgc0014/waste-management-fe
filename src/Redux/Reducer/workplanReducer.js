@@ -107,7 +107,7 @@ const initialState = {
   driverList: [],
   zones: [],
   containers: [],
-
+expand:false,
   containerOptions: [],
 
   vechiles: [],

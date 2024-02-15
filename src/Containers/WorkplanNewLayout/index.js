@@ -122,12 +122,11 @@ const LayoutContainer = ({ children }) => {
   const dispatch = useDispatch();
   const router = useLocation();
   const { favorite, vechiles } = useSelector((state) => state.filterReducer);
-  const { activeTab } = useSelector((state) => state.workplanReducer);
+  const { activeTab,expand } = useSelector((state) => state.workplanReducer);
 
   const [open, setOpen] = React.useState(false);
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
-  const [expand, setExpand] = React.useState(false);
 
   const [stateSelectedCity, setSelectedCity] = useState([]);
   const [stateSelectedRegion, setSelectedRegion] = useState([]);
@@ -161,6 +160,11 @@ const LayoutContainer = ({ children }) => {
     name: "Last 7 Days",
   });
 
+  const setExpand = (value)=>{
+    dispatch(setWorkplanAllFilter({
+      expand:value
+    }))
+  }
   const handleDrawerOpen = () => {
     setOpen(true);
   };
