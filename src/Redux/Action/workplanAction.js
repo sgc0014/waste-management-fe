@@ -66,6 +66,7 @@ import {
   GET_SUMMARY_WORKPLAN_SUCCESS,
   RESET_WORKPLAN,
   RESET_WORKPLAN_FILTER,
+  RESET_WORKPLAN_POLICY,
   SAVE_WORKPLAN_FAIL,
   SAVE_WORKPLAN_POLICY_FAIL,
   SAVE_WORKPLAN_POLICY_START,
@@ -278,7 +279,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       );
     }
     console.log("vehicleListResponse", vehicleListResponse);
-
 
     if (vehicleListResponse?.data?.results) {
       vehicleListing = vehicleListResponse?.data?.results;
@@ -991,9 +991,14 @@ export const saveWorkplanPolicySave =
         ? {
             ...quickEditPolicy,
             assigned_drivers:
-              quickEditPolicy?.assigned_drivers.map((d) => d?.id) ?? [],
+              (quickEditPolicy?.assigned_drivers
+                ? quickEditPolicy?.assigned_drivers.map((d) => d?.id)
+                : []) ?? [],
             assigned_vehicles:
-              quickEditPolicy?.assigned_vehicles.map((d) => d?.id) ?? [],
+              (quickEditPolicy?.assigned_vehicles
+                ? quickEditPolicy?.assigned_vehicles.map((d) => d?.id)
+                : []) ?? [],
+
             containers: quickEditPolicy?.container
               ? quickEditPolicy?.container.map((d) => d?.id)
               : [],
@@ -1114,6 +1119,11 @@ export const saveWorkplanPolicyFail = (value) => {
   return {
     type: SAVE_WORKPLAN_POLICY_FAIL,
     payload: value,
+  };
+};
+export const resetWorkplanPolicy = () => {
+  return {
+    type: RESET_WORKPLAN_POLICY,
   };
 };
 export const fetchWorkplanPolicySave = (cb) => async (dispatch, getState) => {
