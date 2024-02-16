@@ -75,6 +75,7 @@ import {
   REMOVE_WORKPLAN_FILTER_DATA,
   RESET_WORKPLAN,
   RESET_WORKPLAN_FILTER,
+  RESET_WORKPLAN_POLICY,
   SAVE_WORKPLAN_FAIL,
   SAVE_WORKPLAN_POLICY_FAIL,
   SAVE_WORKPLAN_POLICY_START,
@@ -107,8 +108,10 @@ const initialState = {
   driverList: [],
   zones: [],
   containers: [],
-expand:false,
+  expand: false,
+  createPolicy: false,
   containerOptions: [],
+  policyName: "",
 
   vechiles: [],
   dumpingStations: [],
@@ -374,28 +377,28 @@ expand:false,
     {
       title: "Residential Containers",
       name: "Residential Containers",
-      id:'RESIDENTIAL_CONTAINERS',
+      id: "RESIDENTIAL_CONTAINERS",
       img: regular,
       type: "truck",
     },
     {
       title: "Smart Dumpsters",
       name: "Smart Dumpsters",
-      id:'SMART_DUMPSTERS',
+      id: "SMART_DUMPSTERS",
       img: container,
       type: "container",
     },
     {
       title: "Commercial Dumpster",
       name: "Commercial Dumpster",
-      id:'COMMERCIAL_DUMPSTER',
+      id: "COMMERCIAL_DUMPSTER",
       img: largeContainer,
       type: "input3",
     },
     {
       title: "Weight-Monitor Trucks",
       name: "Weight-Monitor Trucks",
-      id:'WEIGHT_MONITOR_TRUCKS',
+      id: "WEIGHT_MONITOR_TRUCKS",
       img: weight,
       type: "weightDisposal",
     },
@@ -462,7 +465,7 @@ const workplanReducer = (state = initialState, action) => {
 
         selectedDriver: initialState?.selectedDriver,
         selectedVechile: initialState?.selectedVechile,
-        selectedPolicy:initialState?.selectedPolicy
+        selectedPolicy: initialState?.selectedPolicy,
       };
     case RESET_WORKPLAN_FILTER:
       return {
@@ -1022,6 +1025,9 @@ const workplanReducer = (state = initialState, action) => {
           policyIndex !== -1
             ? [...oldPolicy]
             : [action.payload, ...state.workplanPolicy],
+        selectedPolicy: state.selectedPolicy.map((d) =>
+          d?.id === action.payload?.id ? action.payload : d
+        ),
         editWorkplanPolicy: null,
         selectedManagedRoute: [],
         policyName: initialState?.name,
@@ -1040,6 +1046,23 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         workplanPolicyLoading: false,
         error: action.payload,
+      };
+    case RESET_WORKPLAN_POLICY:
+      return {
+        ...state,
+        workplanPolicyLoading: false,
+        editWorkplanPolicy: null,
+        selectedManagedRoute: [],
+        policyName: initialState?.name,
+        is_overwrite_container_full_alarm:
+          initialState?.is_overwrite_container_full_alarm,
+        selectedDriver: initialState?.selectedDriver ?? [],
+        selectedVechile: initialState?.selectedVechile ?? [],
+        threshold: initialState.threshold,
+        bestRoute: initialState?.collection_container_number,
+        target: initialState.target,
+        containers: initialState?.containers,
+        container_groups: initialState?.container_groups,
       };
 
     case FETCH_WORKPLAN_POLICY_START:

@@ -1,36 +1,30 @@
-import "@/Css/LocationTable.css";
 import {
   Button,
   InputAdornment,
-  Typography as MuiTypography,
   Paper,
   Stack,
   TextField,
   styled,
+  Typography as MuiTypography,
 } from "@mui/material";
-import "bootstrap/dist/css/bootstrap.min.css";
-
 import { Box } from "@mui/system";
 import clsx from "clsx";
 import React, { useEffect, useState } from "react";
-
 import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
 import {
   fetchWorkplanPolicySave,
+  resetWorkplanPolicy,
   saveWorkplanPolicySave,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import { translate } from "@/helpers/common";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "../../../../layout.module.css";
-
 import Wrapper from "../Wrapper";
-
 import { Check, DeleteOutline, Edit, Search } from "@mui/icons-material";
 import Logic from "./components/Logic";
 import Target from "./components/Target";
-
-import { ContainedButton } from "@/Components/Buttons";
+import { BackButton, ContainedButton } from "@/Components/Buttons";
 import errorSvg from "@/assets/images/error.svg";
 import greenSuccessSvg from "@/assets/images/greenSuccess.svg";
 import pcSuccessSvg from "@/assets/images/pcSuccess.svg";
@@ -102,6 +96,10 @@ function Policy({
   setStateGroupBy,
   stateDashboardType,
   setStateDashboardType,
+  selectedCity,
+  stateSelectedRegion,
+  stateSelectedSite,
+  selectedZone,
 }) {
   const dispatch = useDispatch();
   const { Vehicles } = useSelector((state) => state.fleetReducer);
@@ -112,6 +110,8 @@ function Policy({
     workplanPolicy,
     selectedPolicy,
     editWorkplanPolicy,
+    createPolicy: create,
+    policyName: name,
   } = useSelector((state) => state.workplanReducer);
 
   const { thresholdTab: value, allSelectedRuleList } = useSelector(
@@ -120,13 +120,27 @@ function Policy({
   const anchorRef = React.useRef(null);
 
   // const [value, setValue] = useState(0);
-
   const handleChange = (event, newValue) => {
     // setValue(newValue);
-
     dispatch(
       setWorkplanAllFilter({
         thresholdTab: newValue,
+      })
+    );
+  };
+  const setCreate = (value) => {
+    // setValue(newValue);
+    dispatch(
+      setWorkplanAllFilter({
+        createPolicy: value,
+      })
+    );
+  };
+  const setName = (value) => {
+    // setValue(newValue);
+    dispatch(
+      setWorkplanAllFilter({
+        policyName: value,
       })
     );
   };
@@ -155,8 +169,11 @@ function Policy({
   const [nameMode, setNameMode] = useState("view");
   const [policyMode, setPolicyMode] = useState("edit");
   const [enteredName, setEnteredName] = useState("");
-  const [name, setName] = useState("");
   const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    setEnteredName(name);
+  }, [name]);
 
   const PolicyIcon = (color = "#7239EA") => {
     return (
@@ -174,8 +191,6 @@ function Policy({
       </svg>
     );
   };
-
-  const [create, setCreate] = useState(false);
 
   return (
     <div ref={anchorRef}>
@@ -270,14 +285,27 @@ function Policy({
                           setName={setName}
                           setPolicyMode={setPolicyMode}
                           selectedPolicy={selectedPolicy}
+                          selectedCity={selectedCity}
+                          stateSelectedRegion={stateSelectedRegion}
+                          stateSelectedSite={stateSelectedSite}
+                          selectedZone={selectedZone}
                         />
                       ))}
                   </Box>
                 </Box>
               ) : (
                 <Box padding={"21px"}>
+                  <BackButton
+                    bgColor="#7239EA"
+                    onClick={() => {
+                      dispatch(resetWorkplanPolicy());
+                      setCreate(false);
+                    }}
+                  >
+                    {translate("Back")}
+                  </BackButton>
                   {policyMode === "edit" ? (
-                    <Stack justifyContent={"center"}>
+                    <Stack mt={"15px"} justifyContent={"center"}>
                       <Box
                         display={"flex"}
                         flexDirection={"column"}
@@ -329,12 +357,6 @@ function Policy({
                           {name && !!name.length ? "Saved" : "Save"}
                         </Button>
                       </Box>
-                      <ContainedButton
-                        bgColor="#7239EA"
-                        disabled={!!name.length ? false : true}
-                      >
-                        {translate("Set Rules")}
-                      </ContainedButton>
                     </Stack>
                   ) : (
                     <Stack justifyContent={"center"}>
@@ -582,7 +604,7 @@ function Policy({
                                 if (!workplanPolicyLoading) {
                                   dispatch(
                                     saveWorkplanPolicySave(null, () => {
-                                      setCreate((prev) => !prev);
+                                      setCreate(false);
                                     })
                                   );
                                 }
@@ -612,5 +634,4 @@ function Policy({
     </div>
   );
 }
-
 export default Policy;

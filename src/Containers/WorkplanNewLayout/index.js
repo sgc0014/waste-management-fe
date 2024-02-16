@@ -246,7 +246,6 @@ const LayoutContainer = ({ children }) => {
   };
 
   useEffect(() => {
-    if (expand) {
       dispatch(getAllVehicleLimited());
       dispatch(getAllLocationWithLimitedData());
 
@@ -261,8 +260,7 @@ const LayoutContainer = ({ children }) => {
       //     payload: response?.data?.results,
       //   });
       // });
-    }
-  }, [expand, activeTab]);
+  }, []);
 
   useEffect(() => {
     dispatch(fetchWorkplan());
