@@ -495,25 +495,25 @@ function Rule({ handleReset,
           currentTab={currentTab}
           setCurrentTab={setCurrentTab}
           handleSetTab={handleSetTab}
-          type={"crane"}
+          type={"input4"}
           setStateDashboardType={setStateDashboardType}
 
         >
           <CollapseList
             selectedData={selectedVechile}
-            handleAddData={(el) => handleAddVechile(el, "regular")}
-            handleRemoveData={(el) => handleRemoveVechile(el, "regular")}
+            handleAddData={(el) => handleAddVechile(el, "large")}
+            handleRemoveData={(el) => handleRemoveVechile(el, "large")}
             enableTab={enableTab}
             handleReset={handleReset}
             title={"Vehicle List"}
             handleSetTab={handleSetTab}
             data={input4Vechiles}
             handleAddParentData={() => {
-              handleSetTab("weight",);
+              handleSetTab("large",);
             }}
             parentSelected={selectedVechile?.length !== 0}
-            activeTab={"weight"}
-            handleSelectAll={() => handleSelectAll("regular")}
+            activeTab={"large"}
+            handleSelectAll={() => handleSelectAll("large")}
           />
         </OuterCollapseList>
       </Box>
