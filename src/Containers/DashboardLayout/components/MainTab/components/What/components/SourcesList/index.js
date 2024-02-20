@@ -38,7 +38,8 @@ function Rule({ handleReset,
     vechiles,
     containerGroupOptions,
     containerOptions,
-    inputVechiles
+    inputVechiles,
+    input4Vechiles
   } = useSelector((state) => state.filterReducer);
 
   const { allContainersLimited } = useSelector((state) => state.containerReducer);
@@ -506,7 +507,7 @@ function Rule({ handleReset,
             handleReset={handleReset}
             title={"Vehicle List"}
             handleSetTab={handleSetTab}
-            data={inputVechiles}
+            data={input4Vechiles}
             handleAddParentData={() => {
               handleSetTab("large",);
             }}
