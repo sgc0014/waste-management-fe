@@ -269,7 +269,6 @@ const LayoutContainer = ({ children }) => {
     dispatch(fetchGroupData());
     dispatch(fetchDefaultData());
 
-    // dispatch(fetchWorkplanRule());
   }, []);
 
 
