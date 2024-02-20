@@ -380,6 +380,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     let serialResponse = null;
     let vehicleResponse = null;
     let siteResponse = null;
+    let input4VehicleResponse = null;
 
     const userDetails = authState?.AuthData?.userDetails;
 
@@ -424,6 +425,20 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     } catch (error) {
       console.log("error", error);
     }
+    try {
+      input4VehicleResponse = await axios.get(`api/input4/vehicle_list`, {
+        params: {
+          customer_id: userDetails?.customer_id
+            ? userDetails?.customer_id
+            : undefined,
+          created_by_id: userDetails?.created_by_id
+            ? userDetails?.created_by_id
+            : undefined,
+        },
+      });
+    } catch (error) {
+      console.log("error", error);
+    }
     let driverData = [];
     try {
       const { data } = await axios3.get(`fleet/driversNameListing/`);
@@ -443,23 +458,19 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       containerTypeData = [],
       containerGroupOptions = [],
       vehicleGroupOptions = [],
+      input4Vechiles = [],
       containerSiteOptions = [];
 
     if (
-      vehicleResponse &&
-      vehicleResponse?.data &&
-      vehicleResponse?.data.length
+      input4VehicleResponse &&
+      input4VehicleResponse?.data &&
+      input4VehicleResponse?.data.length
     ) {
-      inputVechiles = vehicleResponse?.data.map((elem) => elem?.PLATE_ID);
+      input4Vechiles = input4VehicleResponse?.data.map((elem) => elem?.PLATE_ID);
     }
+   
 
-    if (
-      vehicleResponse &&
-      vehicleResponse?.data &&
-      vehicleResponse?.data.length
-    ) {
-      inputVechiles = vehicleResponse?.data.map((elem) => elem?.PLATE_ID);
-    }
+   
 
     if (
       vehicleResponse &&
@@ -516,6 +527,9 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       if (inputVechiles && !!inputVechiles.length) {
         vechiles = vechiles.filter((el) => !inputVechiles.includes(el));
       }
+      if (input4Vechiles && !!input4Vechiles.length) {
+        vechiles = vechiles.filter((el) => !input4Vechiles.includes(el));
+      }
     }
 
     if (userFilterData?.data?.location_output) {
@@ -560,6 +574,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         vehiclegroupResponse: groupResponse?.data?.vehicle_groups,
         serialsList: tempSerials,
         inputVechiles: inputVechiles,
+        input4Vechiles: input4Vechiles,
         driverOptions:
           driverData &&
           driverData.map((el) => ({
