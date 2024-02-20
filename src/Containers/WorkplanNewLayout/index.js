@@ -254,12 +254,13 @@ const LayoutContainer = ({ children }) => {
       dispatch(getAllCitiesWithLimitedData());
       dispatch(getAllZonesWithLimitedData());
       dispatch(getAllCustomers());
-      // getAllContainers(1, 99999999999).then((response) => {
-      //   dispatch({
-      //     type: GET_ALL_CONTAINER_SUCCESS,
-      //     payload: response?.data?.results,
-      //   });
-      // });
+      dispatch(getAllLocationWithLimitedData());
+      getAllContainersLimited(1, 99999999999).then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
+          payload: response?.data?.results,
+        });
+      });
   }, []);
 
   useEffect(() => {
@@ -268,20 +269,9 @@ const LayoutContainer = ({ children }) => {
     dispatch(fetchGroupData());
     dispatch(fetchDefaultData());
 
-    // dispatch(fetchWorkplanRule());
   }, []);
 
-  useEffect(() => {
-    if (activeTab) {
-      dispatch(getAllLocationWithLimitedData());
-      getAllContainersLimited(1, 99999999999).then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
-          payload: response?.data?.results,
-        });
-      });
-    }
-  }, [activeTab]);
+
 
   return (
     <Box>

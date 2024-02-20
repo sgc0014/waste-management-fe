@@ -983,6 +983,8 @@ export const deleteWorkplanRoutesFail = (value) => {
 export const saveWorkplanPolicySave =
   (quickEditPolicy, cb) => async (dispatch, getState) => {
     try {
+      toast.info("Saving Policy");
+
       dispatch(saveWorkplanPolicyStart(quickEditPolicy));
 
       const workplanState = getState().workplanReducer;
@@ -990,27 +992,6 @@ export const saveWorkplanPolicySave =
       let finalBody = quickEditPolicy
         ? {
             ...quickEditPolicy,
-            assigned_drivers:
-              (quickEditPolicy?.assigned_drivers
-                ? quickEditPolicy?.assigned_drivers.map((d) => d?.id)
-                : []) ?? [],
-            assigned_vehicles:
-              (quickEditPolicy?.assigned_vehicles
-                ? quickEditPolicy?.assigned_vehicles.map((d) => d?.id)
-                : []) ?? [],
-
-            containers: quickEditPolicy?.container
-              ? quickEditPolicy?.container.map((d) => d?.id)
-              : [],
-            container_groups: quickEditPolicy?.container_groups
-              ? quickEditPolicy?.container_groups.map((d) => d?.id)
-              : [],
-            container_regions: quickEditPolicy?.container_regions
-              ? quickEditPolicy?.container_regions.map((d) => d?.id)
-              : [],
-            container_sites: quickEditPolicy?.container_sites
-              ? quickEditPolicy?.container_sites.map((d) => d?.id)
-              : [],
             managed_routes:
               (workplanState?.selectedManagedRoute
                 ? workplanState?.selectedManagedRoute.map((d) => d?.id)
@@ -1070,12 +1051,35 @@ export const saveWorkplanPolicySave =
 
       if (workplanState?.editWorkplanPolicy ?? quickEditPolicy) {
         console.log("workState", workplanState?.day_week_month);
-        const { data } = await axios3.patch(
-          `/workplan/policy/${
-            workplanState?.editWorkplanPolicy?.id ?? quickEditPolicy?.id
-          }`,
+        let workplan = workplanState?.editWorkplanPolicy ?? quickEditPolicy;
 
-          finalBody
+        const { data } = await axios3.patch(
+          `/workplan/policy/${workplan?.id ?? workplan?.id}`,
+
+          {
+            ...finalBody,
+            assigned_drivers:
+              (workplan?.assigned_drivers
+                ? workplan?.assigned_drivers.map((d) => d?.id)
+                : []) ?? [],
+            assigned_vehicles:
+              (workplan?.assigned_vehicles
+                ? workplan?.assigned_vehicles.map((d) => d?.id)
+                : []) ?? [],
+
+            containers: workplan?.container
+              ? workplan?.container.map((d) => d?.id)
+              : [],
+            container_groups: workplan?.container_groups
+              ? workplan?.container_groups.map((d) => d?.id)
+              : [],
+            cities: workplan?.cities ? workplan?.cities.map((d) => d?.id) : [],
+            zones: workplan?.zones ? workplan?.zones.map((d) => d?.id) : [],
+            regions: workplan?.regions
+              ? workplan?.regions.map((d) => d?.id)
+              : [],
+            sites: workplan?.sites ? workplan?.sites.map((d) => d?.id) : [],
+          }
         );
         dispatch(saveWorkplanPolicySuccess(data));
         toast.success("Policy edited");

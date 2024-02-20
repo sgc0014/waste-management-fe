@@ -30,10 +30,10 @@ export const AddPolicyTo = memo(
     useEffect(() => {
       if (policy) {
         setContainerGroup(policy?.container_groups);
-        setContainerCities(policy?.container_cities);
-        setContainerZones(policy?.container_zones);
-        setContainerRegion(policy?.container_regions);
-        setContainerSite(policy?.container_sites);
+        setContainerCities(policy?.cities);
+        setContainerZones(policy?.zones);
+        setContainerRegion(policy?.regions);
+        setContainerSite(policy?.sites);
         setContainers(policy?.containers);
       }
     }, [policy]);
@@ -95,7 +95,7 @@ export const AddPolicyTo = memo(
         name: "Container City",
         options: Cities
           ? Cities.filter((d) =>
-              selectedCity ? selectedCity.includes(d?.name) : true
+              !!selectedCity.length ? selectedCity.includes(d?.name) : true
             )
           : [],
         selected: containerCities ?? [],
@@ -104,7 +104,7 @@ export const AddPolicyTo = memo(
         name: "Container Zone",
         options: Zones
           ? Zones.filter((d) =>
-              selectedZone ? selectedZone.includes(d?.name) : true
+              !!selectedZone.length ? selectedZone.includes(d?.name) : true
             )
           : [],
         selected: containerZones ?? [],
@@ -113,7 +113,7 @@ export const AddPolicyTo = memo(
         name: "Container Region",
         options: Region
           ? Region.filter((d) =>
-              stateSelectedRegion
+              !!stateSelectedRegion.length
                 ? stateSelectedRegion?.includes(d?.name)
                 : true
             )
@@ -124,7 +124,7 @@ export const AddPolicyTo = memo(
         name: "Container Site",
         options: Sites
           ? Sites.filter((d) =>
-              stateSelectedSite ? stateSelectedSite.includes(d?.name) : true
+              !!stateSelectedSite.length ? stateSelectedSite.includes(d?.name) : true
             )
           : [],
         selected: containerSite ?? [],
@@ -230,6 +230,8 @@ export const AddPolicyTo = memo(
                 selected={menuData?.selected}
                 options={menuData?.options}
                 handleClickOption={(data) => {
+                  handleClose()
+
                   let finlalPolicy = {
                     ...policy,
                   };
@@ -237,21 +239,22 @@ export const AddPolicyTo = memo(
                     setContainerGroup(data);
                     finlalPolicy["container_groups"] = data;
                   } else if (menuData?.name?.includes("City")) {
-                    setContainerRegion(data);
-                    finlalPolicy["container_cities"] = data;
+                    setContainerCities(data);
+                    finlalPolicy["cities"] = data;
                   } else if (menuData?.name?.includes("Zone")) {
-                    setContainerRegion(data);
-                    finlalPolicy["container_zones"] = data;
+                    setContainerZones(data);
+                    finlalPolicy["zones"] = data;
                   } else if (menuData?.name?.includes("Region")) {
                     setContainerRegion(data);
-                    finlalPolicy["container_regions"] = data;
+                    finlalPolicy["regions"] = data;
                   } else if (menuData?.name?.includes("Site")) {
                     setContainerSite(data);
-                    finlalPolicy["container_sites"] = data;
+                    finlalPolicy["sites"] = data;
                   } else {
                     finlalPolicy["container"] = data;
                   }
-                  dispatch(saveWorkplanPolicySave(finlalPolicy));
+                  dispatch(saveWorkplanPolicySave(finlalPolicy,()=>{
+                  }));
                 }}
               />
             );

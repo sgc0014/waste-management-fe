@@ -221,7 +221,7 @@ function Policy({
         </Box>
       </Box>
       <Wrapper
-        expand={expand}
+        expand={activeTab}
         activeTab={activeTab}
         anchorRef={anchorRef}
         activeValue={"analytic"}
