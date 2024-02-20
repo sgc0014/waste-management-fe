@@ -57,7 +57,7 @@ const SourceOrigin = ({
       name: 'Crane Truck',
 
       img: crane,
-      type: 'crane'
+      type: 'input4'
     }
   ];
 
