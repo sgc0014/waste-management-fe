@@ -1348,6 +1348,11 @@ function PreviewWorkplan() {
                                       }))
                                     : []
                                 }
+                                selectedCity={selectedCity}
+                              
+                                stateSelectedRegion={selectedRegion}
+                                stateSelectedSite={selectedSite}
+                                selectedZone={selectedZone}
                                 handleClickRemove={(head) => {}}
                                 handleClickOption={(data) => {}}
                               />

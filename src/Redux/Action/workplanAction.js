@@ -1047,6 +1047,10 @@ export const saveWorkplanPolicySave =
               (workplanState?.selectedManagedRoute
                 ? workplanState?.selectedManagedRoute.map((d) => d?.id)
                 : []) ?? [],
+            cities: [],
+            zones: [],
+            regions: [],
+            sites: [],
           };
 
       if (workplanState?.editWorkplanPolicy ?? quickEditPolicy) {
