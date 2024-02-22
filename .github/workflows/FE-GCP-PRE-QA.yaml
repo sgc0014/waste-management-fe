@@ -39,6 +39,18 @@ jobs:
         file: ${{ env.DOCKERFILE_NAME }}
         push: true
         tags: us-docker.pkg.dev/${{ env.GCP_PROJ_ID }}/${{ env.GCP_AR_IMAGE }}:latest, us-docker.pkg.dev/${{ env.GCP_PROJ_ID }}/${{ env.GCP_AR_IMAGE }}:${{ github.sha }}
+  
+  notify-build:
+    runs-on: ubuntu-latest
+    if: failure()
+    needs: build
+    steps:
+      - name: Slack Notification
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          SLACK_COLOR: ${{ needs.build.result }} # or a specific color like 'good' or '#ff00ff'
+          SLACK_ICON: https://github.com/rtCamp.png?size=48
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL }}  
 
   deploy:
     needs: build
@@ -60,3 +72,16 @@ jobs:
           git add .
           git commit -m 'GHA repo ${{ github.repository }}: branch trigger ${{ github.ref_name }} commit ${{ github.sha }}'
           git push origin main
+
+  notify-deploy:
+    runs-on: ubuntu-latest
+    if: always()
+    needs: deploy
+    steps:
+      - name: Slack Deploy
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          #SLACK_COLOR: ${{ needs.set_slack_color.outputs.color }}
+          SLACK_COLOR: ${{ needs.deploy.result }}
+          SLACK_ICON: https://github.com/rtCamp.png?size=48
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL }}
