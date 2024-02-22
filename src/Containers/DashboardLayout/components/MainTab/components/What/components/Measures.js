@@ -75,7 +75,7 @@ const MeasuresComponent = ({
   const filterByList =
     stateDashboardType === "truck"
       ? filterBy
-      : stateDashboardType === "input3"
+      : stateDashboardType === "input3" || stateDashboardType === "input4"
         ? input3FilterBy
         : stateDashboardType === "weightDisposal"
           ? truckWeightFilterBy

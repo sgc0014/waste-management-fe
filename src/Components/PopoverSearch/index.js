@@ -138,7 +138,7 @@ const PopoverSearch = ({
         maxWidth={"290px"} minWidth={"233px"}>
           <Box p={"5px 0"}>
             <Typography level="h2" fontSize="md">
-              {showSubtitle ? translate(subtitle) : translate(title)}
+              {showSubtitle ? translate(subtitle ?? '') : translate(title ?? '')}
             </Typography>
           </Box>
           <Divider />
