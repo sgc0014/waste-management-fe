@@ -2726,7 +2726,7 @@ export const filterReport =
         if (type === "All" || type === "detailed") {
           try {
          
-      const queryParams1 = filterWeightQueryParams(authState, filterState);
+      const queryParams1 = filterWeightQueryParams(authState, filterState,false,getState);
 
             detailedResponse = await axios.post(
               `api/truck_weight/detail_report`,
@@ -2764,7 +2764,8 @@ export const filterReport =
           try {
             const queryParams1 = filterWeightQueryParams(
               authState,
-              filterState
+              filterState,
+              false,getState
             );
             detailedResponse = await axios.post(
               `api/truck_weight/main_report`,
@@ -2802,7 +2803,8 @@ export const filterReport =
           try {
             const queryParams1 = filterWeightQueryParams(
               authState,
-              filterState
+              filterState,
+              false,getState
             );
             detailedResponse = await axios.post(
               `api/truck_weight/summary_report`,
@@ -3149,7 +3151,7 @@ export const favoriteDashboard =
           getState
         );
       } else {
-        queryParams = filterWeightQueryParams(authState, filterState);
+        queryParams = filterWeightQueryParams(authState, filterState,false,getState);
       }
 
       let body = {};
