@@ -2440,7 +2440,7 @@ export const filterStart =
           })
         );
       } else {
-        const queryParams1 = filterWeightQueryParams(authState, filterState);
+        const queryParams1 = filterWeightQueryParams(authState, filterState,false,getState);
 
         const [truckResponse] = await Promise.all([
           axios.post(`api/truck_weight/truck_weight_places`, {
@@ -3130,10 +3130,9 @@ export const filterReport =
         console.log("weightDisposal", type);
         if (type === "All" || type === "detailed") {
           try {
-            const queryParams1 = filterWeightQueryParams(
-              authState,
-              filterState
-            );
+         
+      const queryParams1 = filterWeightQueryParams(authState, filterState);
+
             detailedResponse = await axios.post(
               `api/truck_weight/detail_report`,
               {
@@ -3986,7 +3985,8 @@ export const onFetchTruckWeightMarker =
     try {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;
-      const queryParams1 = filterWeightQueryParams(authState, filterState);
+      const queryParams1 = filterWeightQueryParams(authState, filterState,false,getState);
+
 
       const { truckWeightPageData: pageData, vechiles } = getState().mapReducer;
 
