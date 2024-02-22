@@ -18,7 +18,6 @@ import { Box } from "@mui/system";
 import moment from "moment";
 import React, { Fragment, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import Slider from "react-slick";
 import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
 import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
@@ -30,7 +29,7 @@ import {
 } from "@/Components/DatePickers";
 import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
-import CalendarTodayIcon from "@/assets/images/calendar.svg";
+// import CalendarTodayIcon from "@/assets/images/calendar.svg";
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open, expand }) => ({
@@ -300,9 +299,9 @@ function Calendar({
                           flexDirection: "row-reverse",
                         },
                       }}
-                      components={{
-                        OpenPickerIcon: CalendarTodayIcon,
-                      }}
+                      // components={{
+                      //   OpenPickerIcon: CalendarTodayIcon,
+                      // }}
                       PopoverProps={{
                         onClose: () => {
                           setIsOpen(false);

@@ -95,13 +95,11 @@ export const CreateAlert = ({ visibility, onHide }) => {
   };
 
   return (
-    <Dialog
+    <div
       role="dialog"
       aria-modal="true"
       className="popblock fade new-wastemgmt-model modal show"
       tabIndex="-1"
-      open={visibility}
-      onClose={onHide}
     >
      
         <div className="modal-dialog">
@@ -112,6 +110,9 @@ export const CreateAlert = ({ visibility, onHide }) => {
                 type="button"
                 className="btn-close"
                 aria-label="Close"
+                style={
+                  localStorage.getItem("language") === "he" ? { margin: "0" } : {}
+                }
                 onClick={onHide}
               ></button>
             </div>
@@ -336,6 +337,6 @@ export const CreateAlert = ({ visibility, onHide }) => {
           </div>
         </div>
       
-    </Dialog>
+    </div>
   );
 };
