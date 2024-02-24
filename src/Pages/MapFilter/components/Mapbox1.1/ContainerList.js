@@ -45,13 +45,15 @@ import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { IOSSwitch } from "@/Components/StyledSwitch";
 import FilterDestinations from "./FilterDestination";
 
-export default function VehicleList({ setZoom }) {
+export default function VehicleList({ setZoom, containerSelectedFill,
+  setContainerSelectedFill }) {
   const {
     container: { total, containerlist: containersList },
     searchContainer: search,
     searchType,
     containerPageData,
     containerHeadCells: headCells,
+   
   } = useSelector((state) => state.mapReducer);
   console.log("search", search);
   const dispatch = useDispatch();
@@ -191,6 +193,8 @@ export default function VehicleList({ setZoom }) {
         setSearch={setSearch}
         headCells={headCells}
         setHeadCells={setHeadCells}
+        setContainerSelectedFill={setContainerSelectedFill}
+        containerSelectedFill={containerSelectedFill}
       />
     </div>
   );
@@ -227,10 +231,14 @@ export const VehicleCollapse = ({
   pageData,
   headCells,
   setHeadCells,
+  setContainerSelectedFill,
+  containerSelectedFill
+ 
 }) => {
   const dispatch = useDispatch();
   const [openDialog, setOpenDialog] = React.useState(false);
   const [pageEvents, setPageEvents] = React.useState(false);
+  const [selectedFill, setSelectedFill] = React.useState(containerSelectedFill);
 
   const handlePagination = (e, value) => {
     console.log("value", value);
@@ -293,7 +301,6 @@ export const VehicleCollapse = ({
     setAnchorEl(null);
   };
 
-  const [selectedFill, setSelectedFill] = React.useState("");
   const [selectedOption, setSelectedOption] = React.useState("");
 
   const [anchorEl1, setAnchorEl2] = React.useState(null);
@@ -573,10 +580,14 @@ export const VehicleCollapse = ({
                             options={["Empty", "Partial", "Full"]}
                             handleClickRemove={() => {
                               setSelectedFill("");
+
                             }}
                             handleClickOption={(data) => {
                               setSelectedFill(data);
+
                             }}
+                         
+                           
                           />
                           <Box p={"5px 0"}>
                             <Divider />
@@ -639,6 +650,7 @@ export const VehicleCollapse = ({
                                 color="primary"
                                 onClick={() => {
                                   handleClose1();
+                                  setContainerSelectedFill(selectedFill)
                                 }}
                                 style={{padding:'8px 0',marginTop:'5px'}}
                               >

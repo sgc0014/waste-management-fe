@@ -199,6 +199,8 @@ function Header({
           setZoom={setZoom}
           setContainersLiftsList={setContainersLiftsList}
           containersLiftsList={containersLiftsList}
+          containerSelectedFill={containerSelectedFill}
+          setContainerSelectedFill={setContainerSelectedFill}
         />
         <WorkplanFilter
           newVechiles={newVechiles}
@@ -1859,6 +1861,8 @@ export const ContainerFilter = memo(
     containerPins,
     setContainersLiftsList,
     containersLiftsList,
+    containerSelectedFill,
+    setContainerSelectedFill,
   }) => {
     const dispatch = useDispatch();
     const { selectedCity, activeMapTab } = useSelector(
@@ -2149,6 +2153,9 @@ export const ContainerFilter = memo(
                   setContainersList={setContainersList}
                   setContainersMarkerList={setContainersMarkerList}
                   setZoom={setZoom}
+                  containerSelectedFill={containerSelectedFill}
+                  setContainerSelectedFill={setContainerSelectedFill}
+                  
                 />
               </TabPanel>
               <TabPanel value={value} index={1}>
