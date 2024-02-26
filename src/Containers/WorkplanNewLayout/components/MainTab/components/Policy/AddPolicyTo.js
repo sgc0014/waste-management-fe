@@ -11,10 +11,10 @@ export const AddPolicyTo = memo(
     policy,
     previewMode = false,
     altDesign = false,
-    selectedCity,
-    stateSelectedRegion,
-    stateSelectedSite,
-    selectedZone,
+    selectedCity=[],
+    stateSelectedRegion=[],
+    stateSelectedSite=[],
+    selectedZone=[],
   }) => {
     const dispatch = useDispatch();
     const { containerGroupOptions } = useSelector(
