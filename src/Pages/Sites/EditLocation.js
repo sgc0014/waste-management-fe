@@ -64,16 +64,17 @@ function AddLocation(props) {
     setRegion([]);
   };
   useEffect(() => {
-    setCustomerGroups(siteDetails?.customer ?? []);
-    setName(siteDetails?.name);
-    setLocationType(siteDetails?.type?.id || '');
-    setDescription(siteDetails?.description);
-    setCities(siteDetails?.link_city ?? []);
-    setZones(siteDetails?.link_zone ?? []);
-    setRegion(siteDetails?.link_region ?? []);
-    setExit_point([siteDetails?.exit_point] ?? []);
-    setEntrance_point([siteDetails?.entrance_point] ?? []);
-    const customerIds = siteDetails?.customer.map((el) => el?.id);
+    setCustomerGroups(siteDetails?.customer ?? [])
+    setName(siteDetails?.name)
+    setLocationType(siteDetails?.type?.id || '')
+    setDescription(siteDetails?.description)
+    setCities(siteDetails?.link_city ? siteDetails?.link_city : [])
+    setZones(siteDetails?.link_zone ? siteDetails?.link_zone : [])
+    setRegion(siteDetails?.link_region ? [siteDetails?.link_region] : [])
+
+    setExit_point([siteDetails?.exit_point] ?? [])
+    setEntrance_point([siteDetails?.entrance_point] ?? [])
+    const customerIds = siteDetails?.customer.map(el => el?.id)
 
     if (
       customerIds.length > 0 &&
@@ -175,8 +176,7 @@ function AddLocation(props) {
       cities,
       zones,
       region,
-      entrance_point,
-      exit_point,
+     
       customerGroups
     });
 
@@ -187,9 +187,9 @@ function AddLocation(props) {
         description,
         locationType,
         customerIds,
-        cities: cities.map((el) => el?.id),
-        zones: zones.map((el) => el?.id),
-        region: region.map((el) => el?.id),
+        cities: cities ? cities.map(d =>d?.id) : null,
+        zones: zones ? zones.map(d =>d?.id) : null,
+        region: region ? region[0]?.id : null,
         entrance_point: entrance_point,
         exit_point: exit_point
       });
@@ -285,7 +285,6 @@ function AddLocation(props) {
               <Form.Label>{translate('Link City')}</Form.Label>
               {console.log('customerGroups', customerGroups, Cities, allCity)}
               <CustomMultiSelect
-                singleSelect
                 options={
                   customerGroups.length === 0 ? Cities : allCity?.results
                 }
@@ -298,7 +297,6 @@ function AddLocation(props) {
             <Col lg={12} className="my-3">
               <Form.Label>{translate('Link Zone')}</Form.Label>
               <CustomMultiSelect
-                singleSelect
                 options={customerGroups.length === 0 ? Zones : allZone?.results}
                 displayValue={'name'}
                 selectedValues={zones}
@@ -323,7 +321,6 @@ function AddLocation(props) {
             <Col lg={12} className="my-3">
               <Form.Label>
                 {translate('Entrance Point')}
-                <span className="require-star">*</span>
               </Form.Label>
               <CustomMultiSelect
                 singleSelect
@@ -341,7 +338,6 @@ function AddLocation(props) {
             <Col lg={12} className="my-3">
               <Form.Label>
                 {translate('Exit Point')}
-                <span className="require-star">*</span>
               </Form.Label>
               <CustomMultiSelect
                 singleSelect
