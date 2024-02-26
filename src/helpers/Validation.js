@@ -104,7 +104,7 @@ export const contractMapCoverageValidation = (contractMapCoverageProps) => {
 };
 
 export const validateLocationDetails = (locationDetailsProps = {}) => {
-  const { locationName, address, locationType, cities, customerGroups } =
+  const { locationName, address, locationType, cities, customerIds } =
     locationDetailsProps;
 
   if (locationName === '') {
@@ -125,7 +125,7 @@ export const validateLocationDetails = (locationDetailsProps = {}) => {
   }
   if (
     CheckIsItAccessible('assignCustomer', 'customer') &&
-    customerGroups.length === 0
+    customerIds.length === 0
   ) {
     toast.error('Please select customer');
     return false;
@@ -159,10 +159,7 @@ export const validateSiteDetails = (locationDetailsProps = {}) => {
     return false;
   }
 
-  if (entrance_point.length === 0 || exit_point.length === 0) {
-    toast.error('Please select entrance and exit point.');
-    return false;
-  }
+ 
   if (
     CheckIsItAccessible('assignCustomer', 'customer') &&
     customerGroups.length === 0
