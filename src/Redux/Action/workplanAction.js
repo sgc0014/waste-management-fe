@@ -983,7 +983,6 @@ export const deleteWorkplanRoutesFail = (value) => {
 export const saveWorkplanPolicySave =
   (quickEditPolicy, cb) => async (dispatch, getState) => {
     try {
-      toast.info("Saving Policy");
 
       dispatch(saveWorkplanPolicyStart(quickEditPolicy));
 
@@ -1054,6 +1053,8 @@ export const saveWorkplanPolicySave =
           };
 
       if (workplanState?.editWorkplanPolicy ?? quickEditPolicy) {
+      toast.info("Saving Policy");
+
         console.log("workState", workplanState?.day_week_month);
         let workplan = workplanState?.editWorkplanPolicy ?? quickEditPolicy;
 
@@ -1092,7 +1093,25 @@ export const saveWorkplanPolicySave =
           cb();
         }
       } else {
-        const { data } = await axios3.post(`/workplan/policy/`, finalBody);
+        if (!finalBody?.name) {
+          toast.info("Please add policy name");
+          dispatch(saveWorkplanPolicyFail(""));
+
+          return;
+        }
+      toast.info("Saving Policy");
+
+        const { data } = await axios3.post(`/workplan/policy/`, {
+          ...finalBody,
+          assigned_drivers: [],
+          assigned_vehicles: [],
+          containers: [],
+          container_groups: [],
+          cities: [],
+          zones: [],
+          regions: [],
+          sites: [],
+        });
 
         dispatch(saveWorkplanPolicySuccess(data));
         toast.success("Policy created");
