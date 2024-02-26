@@ -159,10 +159,7 @@ export const validateSiteDetails = (locationDetailsProps = {}) => {
     return false;
   }
 
-  if (entrance_point.length === 0 || exit_point.length === 0) {
-    toast.error('Please select entrance and exit point.');
-    return false;
-  }
+ 
   if (
     CheckIsItAccessible('assignCustomer', 'customer') &&
     customerGroups.length === 0
