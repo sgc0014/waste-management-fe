@@ -31,6 +31,7 @@ import {
   getAllSitesWithLimitedData,
   getSiteList,
 } from "@/Redux/Action/siteAction";
+import _ from "lodash";
 import {
   getAllRegionWithLimitedData,
   getRegionList,
@@ -122,11 +123,10 @@ const LayoutContainer = ({ children }) => {
   const dispatch = useDispatch();
   const router = useLocation();
   const { favorite, vechiles } = useSelector((state) => state.filterReducer);
-  const { activeTab,expand } = useSelector((state) => state.workplanReducer);
+  const { activeTab, expand } = useSelector((state) => state.workplanReducer);
 
   const [open, setOpen] = React.useState(false);
   const [openFavModal, setOpenFavModal] = React.useState(false);
-
 
   const [stateSelectedCity, setSelectedCity] = useState([]);
   const [stateSelectedRegion, setSelectedRegion] = useState([]);
@@ -160,11 +160,13 @@ const LayoutContainer = ({ children }) => {
     name: "Last 7 Days",
   });
 
-  const setExpand = (value)=>{
-    dispatch(setWorkplanAllFilter({
-      expand:value
-    }))
-  }
+  const setExpand = (value) => {
+    dispatch(
+      setWorkplanAllFilter({
+        expand: value,
+      })
+    );
+  };
   const handleDrawerOpen = () => {
     setOpen(true);
   };
@@ -173,11 +175,11 @@ const LayoutContainer = ({ children }) => {
   };
 
   const handleClickAway = (event) => {
-    console.log('event?.target',event?.target)
+    console.log("event?.target", event?.target);
     if (event && event?.target?.localName === "body") {
       return;
     }
-    if (event && event?.target?.id === 'edit') {
+    if (event && event?.target?.id === "edit") {
       return;
     }
 
@@ -244,34 +246,47 @@ const LayoutContainer = ({ children }) => {
       handleClickAway();
     }
   };
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { allContainersLimited } = useSelector(
+    (state) => state.containerReducer
+  );
 
   useEffect(() => {
+    if (_.isEmpty(Vehicles)) {
       dispatch(getAllVehicleLimited());
-      dispatch(getAllLocationWithLimitedData());
-
-      dispatch(getAllSitesWithLimitedData());
-      dispatch(getAllRegionWithLimitedData());
+    }
+    if (_.isEmpty(Cities)) {
       dispatch(getAllCitiesWithLimitedData());
+    }
+    if (_.isEmpty(Sites)) {
+      dispatch(getAllSitesWithLimitedData());
+    }
+    if (_.isEmpty(Zones)) {
       dispatch(getAllZonesWithLimitedData());
-      dispatch(getAllCustomers());
-      dispatch(getAllLocationWithLimitedData());
+    }
+    if (_.isEmpty(Region)) {
+      dispatch(getAllRegionWithLimitedData());
+    }
+    if (_.isEmpty(allContainersLimited)) {
       getAllContainersLimited(1, 99999999999).then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
           payload: response?.data?.results,
         });
       });
-  }, []);
+    }
 
-  useEffect(() => {
+    dispatch(getAllCustomers());
+    dispatch(getAllLocationWithLimitedData());
+  
     dispatch(fetchWorkplan());
     dispatch(fetchDriverList());
     dispatch(fetchGroupData());
-    dispatch(fetchDefaultData());
-
   }, []);
-
-
 
   return (
     <Box>
