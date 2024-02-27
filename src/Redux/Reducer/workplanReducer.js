@@ -466,6 +466,11 @@ const workplanReducer = (state = initialState, action) => {
         selectedDriver: initialState?.selectedDriver,
         selectedVechile: initialState?.selectedVechile,
         selectedPolicy: initialState?.selectedPolicy,
+        selectedWorkplan: initialState?.selectedWorkplan,
+
+        activeDriver: initialState.activeDriver ?? null,
+        dashboardType: initialState.dashboardType,
+        editWorkplan: null,
       };
     case RESET_WORKPLAN_FILTER:
       return {
