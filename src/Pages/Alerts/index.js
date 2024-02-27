@@ -16,7 +16,7 @@ import CustomPagination from "@/CustomPagination";
 import { Divider, styled, Typography } from "@mui/material";
 import { HiFilter } from "react-icons/hi";
 import LayoutContainer from "@/Containers/DashboardLayout";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import notificationFilledSvg from "./../../assets/images/notificationFilledSvg.svg";
 import notificationInactiveSvg from "./../../assets/images/notificationInactiveSvg.svg";
@@ -35,6 +35,8 @@ import { Filter } from "./components/Filter";
 import { CheckIsItAccessible } from "../../Helper";
 import { CreateAlert } from "./components/CreateAlert";
 import { View } from "./components/View";
+import { getAllContainersLimited } from "@/API/Container/Container";
+import { GET_ALL_CONTAINER_LIMITED_SUCCESS } from "@/Redux/Action/types";
 
 let PageSize = 10;
 
@@ -49,6 +51,7 @@ const StyledTypo = styled((props) => {
 }));
 
 const Alerts = () => {
+  const dispatch = useDispatch()
   // const [editUserShow, editUserSetShow] = useState(false);
   const [currentPage, setcurrentPage] = useState(1);
   const [showSend, setShowSend] = React.useState(false);
@@ -75,6 +78,16 @@ const Alerts = () => {
   const handleViewNotificationDialog = () => {
     setShowViewNotificationModal(true);
   };
+
+  useEffect(() => {
+    getAllContainersLimited(1, 99999999999).then((response) => {
+      dispatch({
+        type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
+        payload: response?.data?.results,
+      });
+    });
+  }, [])
+  
 
   return (
     <div>
