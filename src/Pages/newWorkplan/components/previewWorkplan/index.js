@@ -510,7 +510,6 @@ function PreviewWorkplan() {
     },
   ];
 
-
   return (
     <div>
       <LayoutContainer>
@@ -906,144 +905,46 @@ function PreviewWorkplan() {
                   </Grid>
                 </AccordionDetails>
               </Accordion>
-              <Accordion
-                expanded={expanded.includes("panel2")}
-                onChange={() => {}}
-              >
-                <AccordionSummary1
-                  aria-controls="panel1d-content"
-                  id="panel1d-header"
-                  sx={{
-                    "&:after": {
-                      display: "none",
-                    },
-                  }}
+              {selectedPolicy && !!selectedPolicy.length && (
+                <Accordion
+                  expanded={expanded.includes("panel2")}
+                  onChange={() => {}}
                 >
-                  <Box
+                  <AccordionSummary1
+                    aria-controls="panel1d-content"
+                    id="panel1d-header"
                     sx={{
-                      borderBottom: "1px solid #d3d3d3",
-                      borderColor: "divider",
-                      marginLeft: "-18px",
-                      width: "100%",
+                      "&:after": {
+                        display: "none",
+                      },
                     }}
                   >
-                    <AntTabs
-                      value={value}
-                      onChange={handleChangeTab}
-                      aria-label="basic tabs example"
+                    <Box
+                      sx={{
+                        borderBottom: "1px solid #d3d3d3",
+                        borderColor: "divider",
+                        marginLeft: "-18px",
+                        width: "100%",
+                      }}
                     >
-                      {selectedPolicy.map((policy) => (
-                        <AntTab label={policy?.name} key={policy?.id} />
-                      ))}
-                    </AntTabs>
-                  </Box>
-                </AccordionSummary1>
-                <AccordionDetails>
-                  <Box sx={{ width: "100%" }}>
-                    {selectedPolicy.map((policy, index) => (
-                      <CustomTabPanel value={value} index={index}>
-                        <Grid container spacing={4}>
-                          <Grid item container xs={4}>
-                            <Box width={"100%"}>
-                              <Box
-                                display={"flex"}
-                                justifyContent={"space-between"}
-                                alignItems={"center"}
-                              >
-                                <Box
-                                  display={"flex"}
-                                  alignItems={"center"}
-                                  gap={"5px"}
-                                >
-                                  <img
-                                    src={thresholdSvg}
-                                    alt="clock"
-                                    style={{ marginRight: "7px" }}
-                                  />
-                                  <Typography>
-                                    {" "}
-                                    {translate("Reason")}
-                                  </Typography>
-                                </Box>
-                                <Typography
-                                  sx={{
-                                    textDecoration: "underline",
-                                    cursor: "pointer",
-                                    textAlign: "right",
-                                  }}
-                                  id="edit"
-                                  onClick={() => {
-                                    handleWorkplanPolicy(policy);
-                                    handleEdit("analytic");
-                                    dispatch(
-                                      setWorkplanAllFilter({
-                                        thresholdTab: 0,
-                                      })
-                                    );
-                                  }}
-                                >
-                                  {translate("Edit")}
-                                </Typography>
-                              </Box>
-
-                              <Box>
-                                <Box
-                                  pt={"15px"}
-                                  component={"ul"}
-                                  color={"lightgrey"}
-                                >
-                                  <li
-                                    style={{
-                                      display: "flex",
-                                      alignItems: "center",
-                                      gap: "5px",
-                                    }}
-                                  >
-                                    <Typography
-                                      color="grey.dark"
-                                      fontSize={"15px"}
-                                    >
-                                      Collection Reason:
-                                    </Typography>
-                                    <span style={{ color: "lightgrey" }}>
-                                      {(policy?.reason_choice
-                                        ? policy?.reason_choice?.includes(
-                                            "FULL"
-                                          )
-                                          ? "Full"
-                                          : "Must Collected"
-                                        : "") ?? ""}
-                                    </span>
-                                  </li>
-                                  <li
-                                    style={{
-                                      display: "flex",
-                                      alignItems: "center",
-                                      gap: "5px",
-                                    }}
-                                  >
-                                    {policy?.reason_choice &&
-                                    policy?.reason_choice?.includes("FULL") ? (
-                                      <>
-                                        <Typography
-                                          color="grey.dark"
-                                          fontSize={"15px"}
-                                        >
-                                          Full container:
-                                        </Typography>
-                                        <span style={{ color: "lightgrey" }}>
-                                          {policy?.full_range}%
-                                        </span>
-                                      </>
-                                    ) : (
-                                      <></>
-                                    )}
-                                  </li>
-                                </Box>
-                              </Box>
-                            </Box>
-                            <Box width={"100%"}>
-                              <Box>
+                      <AntTabs
+                        value={value}
+                        onChange={handleChangeTab}
+                        aria-label="basic tabs example"
+                      >
+                        {selectedPolicy.map((policy) => (
+                          <AntTab label={policy?.name} key={policy?.id} />
+                        ))}
+                      </AntTabs>
+                    </Box>
+                  </AccordionSummary1>
+                  <AccordionDetails>
+                    <Box sx={{ width: "100%" }}>
+                      {selectedPolicy.map((policy, index) => (
+                        <CustomTabPanel value={value} index={index}>
+                          <Grid container spacing={4}>
+                            <Grid item container xs={4}>
+                              <Box width={"100%"}>
                                 <Box
                                   display={"flex"}
                                   justifyContent={"space-between"}
@@ -1061,84 +962,7 @@ function PreviewWorkplan() {
                                     />
                                     <Typography>
                                       {" "}
-                                      {translate("Target")}
-                                    </Typography>
-                                  </Box>
-
-                                  <Typography
-                                    sx={{
-                                      textDecoration: "underline",
-                                      cursor: "pointer",
-                                      textAlign: "right",
-                                    }}
-                                    id="edit"
-                                    onClick={() => {
-                                      handleEdit("analytic");
-                                      handleWorkplanPolicy(policy);
-                                      dispatch(
-                                        setWorkplanAllFilter({
-                                          thresholdTab: 1,
-                                        })
-                                      );
-                                    }}
-                                  >
-                                    {translate("Edit")}
-                                  </Typography>
-                                </Box>
-
-                                <Box>
-                                  <Box
-                                    pt={"5px"}
-                                    component={"ul"}
-                                    color={"lightgrey"}
-                                  >
-                                    {taskList.map((task) => (
-                                      <li
-                                        style={{
-                                          display: "flex",
-                                          alignItems: "center",
-                                          gap: "5px",
-                                        }}
-                                      >
-                                        <Typography
-                                          color="grey.dark"
-                                          fontSize={"15px"}
-                                        >
-                                          {task?.name}:
-                                        </Typography>
-                                        <span style={{ color: "lightgrey" }}>
-                                          {policy[task?.value] ?? ""}
-                                        </span>
-                                      </li>
-                                    ))}
-                                  </Box>
-                                </Box>
-                              </Box>
-                            </Box>
-                          </Grid>
-
-                          <Grid item container xs={4}>
-                            <Box width={"100%"}>
-                              <Box>
-                                <Box
-                                  display={"flex"}
-                                  justifyContent={"space-between"}
-                                  alignItems={"center"}
-                                >
-                                  <Box
-                                    display={"flex"}
-                                    alignItems={"center"}
-                                    gap={"5px"}
-                                  >
-                                    <img
-                                      src={logicSvg}
-                                      alt="clock"
-                                      style={{ marginRight: "7px" }}
-                                    />
-
-                                    <Typography>
-                                      {" "}
-                                      {translate("Logic")}
+                                      {translate("Reason")}
                                     </Typography>
                                   </Box>
                                   <Typography
@@ -1149,11 +973,11 @@ function PreviewWorkplan() {
                                     }}
                                     id="edit"
                                     onClick={() => {
-                                      handleEdit("analytic");
                                       handleWorkplanPolicy(policy);
+                                      handleEdit("analytic");
                                       dispatch(
                                         setWorkplanAllFilter({
-                                          thresholdTab: 2,
+                                          thresholdTab: 0,
                                         })
                                       );
                                     }}
@@ -1164,7 +988,7 @@ function PreviewWorkplan() {
 
                                 <Box>
                                   <Box
-                                    pt={"5px"}
+                                    pt={"15px"}
                                     component={"ul"}
                                     color={"lightgrey"}
                                   >
@@ -1173,49 +997,231 @@ function PreviewWorkplan() {
                                         display: "flex",
                                         alignItems: "center",
                                         gap: "5px",
-                                        paddingBottom: "5px",
                                       }}
                                     >
                                       <Typography
                                         color="grey.dark"
                                         fontSize={"15px"}
                                       >
-                                        Fastest Route:
+                                        Collection Reason:
                                       </Typography>
                                       <span style={{ color: "lightgrey" }}>
-                                        {policy?.fastest_route
-                                          ? "Enable"
-                                          : "Disable"}
+                                        {(policy?.reason_choice
+                                          ? policy?.reason_choice?.includes(
+                                              "FULL"
+                                            )
+                                            ? "Full"
+                                            : "Must Collected"
+                                          : "") ?? ""}
                                       </span>
                                     </li>
                                     <li
                                       style={{
                                         display: "flex",
-                                        alignItems: "start",
-                                        flexDirection: "column",
+                                        alignItems: "center",
                                         gap: "5px",
-                                        paddingBottom: "5px",
                                       }}
                                     >
-                                      <Typography
-                                        color="grey.dark"
-                                        fontSize={"15px"}
-                                      >
-                                        Managed Route:
-                                      </Typography>
-                                      {policy?.managed_routes &&
-                                        policy?.managed_routes.map((route) => (
+                                      {policy?.reason_choice &&
+                                      policy?.reason_choice?.includes(
+                                        "FULL"
+                                      ) ? (
+                                        <>
+                                          <Typography
+                                            color="grey.dark"
+                                            fontSize={"15px"}
+                                          >
+                                            Full container:
+                                          </Typography>
                                           <span style={{ color: "lightgrey" }}>
-                                            start:{" "}
-                                            {route?.start_point_address?.name ??
-                                              ""}{" "}
-                                            | end:{" "}
-                                            {route?.end_point_address?.name ??
-                                              ""}
+                                            {policy?.full_range}%
                                           </span>
-                                        ))}
+                                        </>
+                                      ) : (
+                                        <></>
+                                      )}
                                     </li>
-                                    {/* <li
+                                  </Box>
+                                </Box>
+                              </Box>
+                              <Box width={"100%"}>
+                                <Box>
+                                  <Box
+                                    display={"flex"}
+                                    justifyContent={"space-between"}
+                                    alignItems={"center"}
+                                  >
+                                    <Box
+                                      display={"flex"}
+                                      alignItems={"center"}
+                                      gap={"5px"}
+                                    >
+                                      <img
+                                        src={thresholdSvg}
+                                        alt="clock"
+                                        style={{ marginRight: "7px" }}
+                                      />
+                                      <Typography>
+                                        {" "}
+                                        {translate("Target")}
+                                      </Typography>
+                                    </Box>
+
+                                    <Typography
+                                      sx={{
+                                        textDecoration: "underline",
+                                        cursor: "pointer",
+                                        textAlign: "right",
+                                      }}
+                                      id="edit"
+                                      onClick={() => {
+                                        handleEdit("analytic");
+                                        handleWorkplanPolicy(policy);
+                                        dispatch(
+                                          setWorkplanAllFilter({
+                                            thresholdTab: 1,
+                                          })
+                                        );
+                                      }}
+                                    >
+                                      {translate("Edit")}
+                                    </Typography>
+                                  </Box>
+
+                                  <Box>
+                                    <Box
+                                      pt={"5px"}
+                                      component={"ul"}
+                                      color={"lightgrey"}
+                                    >
+                                      {taskList.map((task) => (
+                                        <li
+                                          style={{
+                                            display: "flex",
+                                            alignItems: "center",
+                                            gap: "5px",
+                                          }}
+                                        >
+                                          <Typography
+                                            color="grey.dark"
+                                            fontSize={"15px"}
+                                          >
+                                            {task?.name}:
+                                          </Typography>
+                                          <span style={{ color: "lightgrey" }}>
+                                            {policy[task?.value] ?? ""}
+                                          </span>
+                                        </li>
+                                      ))}
+                                    </Box>
+                                  </Box>
+                                </Box>
+                              </Box>
+                            </Grid>
+
+                            <Grid item container xs={4}>
+                              <Box width={"100%"}>
+                                <Box>
+                                  <Box
+                                    display={"flex"}
+                                    justifyContent={"space-between"}
+                                    alignItems={"center"}
+                                  >
+                                    <Box
+                                      display={"flex"}
+                                      alignItems={"center"}
+                                      gap={"5px"}
+                                    >
+                                      <img
+                                        src={logicSvg}
+                                        alt="clock"
+                                        style={{ marginRight: "7px" }}
+                                      />
+
+                                      <Typography>
+                                        {" "}
+                                        {translate("Logic")}
+                                      </Typography>
+                                    </Box>
+                                    <Typography
+                                      sx={{
+                                        textDecoration: "underline",
+                                        cursor: "pointer",
+                                        textAlign: "right",
+                                      }}
+                                      id="edit"
+                                      onClick={() => {
+                                        handleEdit("analytic");
+                                        handleWorkplanPolicy(policy);
+                                        dispatch(
+                                          setWorkplanAllFilter({
+                                            thresholdTab: 2,
+                                          })
+                                        );
+                                      }}
+                                    >
+                                      {translate("Edit")}
+                                    </Typography>
+                                  </Box>
+
+                                  <Box>
+                                    <Box
+                                      pt={"5px"}
+                                      component={"ul"}
+                                      color={"lightgrey"}
+                                    >
+                                      <li
+                                        style={{
+                                          display: "flex",
+                                          alignItems: "center",
+                                          gap: "5px",
+                                          paddingBottom: "5px",
+                                        }}
+                                      >
+                                        <Typography
+                                          color="grey.dark"
+                                          fontSize={"15px"}
+                                        >
+                                          Fastest Route:
+                                        </Typography>
+                                        <span style={{ color: "lightgrey" }}>
+                                          {policy?.fastest_route
+                                            ? "Enable"
+                                            : "Disable"}
+                                        </span>
+                                      </li>
+                                      <li
+                                        style={{
+                                          display: "flex",
+                                          alignItems: "start",
+                                          flexDirection: "column",
+                                          gap: "5px",
+                                          paddingBottom: "5px",
+                                        }}
+                                      >
+                                        <Typography
+                                          color="grey.dark"
+                                          fontSize={"15px"}
+                                        >
+                                          Managed Route:
+                                        </Typography>
+                                        {policy?.managed_routes &&
+                                          policy?.managed_routes.map(
+                                            (route) => (
+                                              <span
+                                                style={{ color: "lightgrey" }}
+                                              >
+                                                start:{" "}
+                                                {route?.start_point_address
+                                                  ?.name ?? ""}{" "}
+                                                | end:{" "}
+                                                {route?.end_point_address
+                                                  ?.name ?? ""}
+                                              </span>
+                                            )
+                                          )}
+                                      </li>
+                                      {/* <li
                                 style={{
                                   display: "flex",
                                   alignItems: "start",
@@ -1271,99 +1277,102 @@ function PreviewWorkplan() {
                                   Truck Weight:Max 30Tn
                                 </span>
                               </li> */}
+                                    </Box>
                                   </Box>
                                 </Box>
                               </Box>
-                            </Box>
+                            </Grid>
+                            <Grid item container xs={4}>
+                              <Box width={"100%"}>
+                                <AddMoreTypes
+                                  options={
+                                    Vehicles
+                                      ? Vehicles.map((d) => ({
+                                          ...d,
+                                          name: String(d?.vehicle_name),
+                                          value: String(d?.vehicle_name),
+                                        }))
+                                      : []
+                                  }
+                                  altDesign={true}
+                                  policy={policy}
+                                  title={"Add Vehicle Id"}
+                                  selected={policy?.assigned_vehicles}
+                                  handleClickOption={(data) => {
+                                    let finlalPolicy = {
+                                      ...policy,
+                                      assigned_vehicles: data,
+                                    };
+                                    console.log(
+                                      "vehicle 1",
+                                      data,
+                                      finlalPolicy
+                                    );
+                                    dispatch(
+                                      saveWorkplanPolicySave(finlalPolicy)
+                                    );
+                                  }}
+                                />
+                                <AddMoreTypes
+                                  title={"Add Driver"}
+                                  selected={policy?.assigned_drivers}
+                                  options={
+                                    driverList
+                                      ? driverList.map((d) => ({
+                                          ...d,
+                                          name:
+                                            String(d?.first_name) +
+                                            String(d?.last_name),
+                                          id: d?.id,
+                                        }))
+                                      : []
+                                  }
+                                  handleClickOption={(data) => {
+                                    let finlalPolicy = {
+                                      ...policy,
+                                      assigned_drivers: data,
+                                    };
+                                    console.log("vehicle driver 1", data);
+                                    dispatch(
+                                      saveWorkplanPolicySave(finlalPolicy)
+                                    );
+                                  }}
+                                  driver={true}
+                                  altDesign={true}
+                                  policy={policy}
+                                />
+                                <AddPolicyTo
+                                  altDesign={true}
+                                  policy={policy}
+                                  title={"Add Driver"}
+                                  selected={[]}
+                                  options={
+                                    driverList
+                                      ? driverList.map((d) => ({
+                                          ...d,
+                                          name:
+                                            String(d?.first_name) +
+                                            String(d?.last_name),
+                                          value: d?.id,
+                                        }))
+                                      : []
+                                  }
+                                  selectedCity={selectedCity}
+                                  stateSelectedRegion={selectedRegion}
+                                  stateSelectedSite={selectedSite}
+                                  selectedZone={selectedZone}
+                                  handleClickRemove={(head) => {}}
+                                  handleClickOption={(data) => {}}
+                                />
+                              </Box>
+                            </Grid>
                           </Grid>
-                          <Grid item container xs={4}>
-                            <Box width={"100%"}>
-                              <AddMoreTypes
-                                options={
-                                  Vehicles
-                                    ? Vehicles.map((d) => ({
-                                        ...d,
-                                        name: String(d?.vehicle_name),
-                                        value: String(d?.vehicle_name),
-                                      }))
-                                    : []
-                                }
-                                altDesign={true}
-                                policy={policy}
-                                title={"Add Vehicle Id"}
-                                selected={policy?.assigned_vehicles}
-                                handleClickOption={(data) => {
-                                  let finlalPolicy = {
-                                    ...policy,
-                                    assigned_vehicles: data,
-                                  };
-                                  console.log("vehicle 1", data, finlalPolicy);
-                                  dispatch(
-                                    saveWorkplanPolicySave(finlalPolicy)
-                                  );
-                                }}
-                              />
-                              <AddMoreTypes
-                                title={"Add Driver"}
-                                selected={policy?.assigned_drivers}
-
-                                options={
-                                  driverList
-                                    ? driverList.map((d) => ({
-                                        ...d,
-                                        name:
-                                          String(d?.first_name) +
-                                          String(d?.last_name),
-                                        id: d?.id,
-                                      }))
-                                    : []
-                                }
-                                handleClickOption={(data) => {
-                                  let finlalPolicy = {
-                                    ...policy,
-                                    assigned_drivers: data,
-                                  };
-                                  console.log("vehicle driver 1", data);
-                                  dispatch(
-                                    saveWorkplanPolicySave(finlalPolicy)
-                                  );
-                                }}
-                                driver={true}
-                                altDesign={true}
-                                policy={policy}
-                              />
-                              <AddPolicyTo
-                                altDesign={true}
-                                policy={policy}
-                                title={"Add Driver"}
-                                selected={[]}
-                                options={
-                                  driverList
-                                    ? driverList.map((d) => ({
-                                        ...d,
-                                        name:
-                                          String(d?.first_name) +
-                                          String(d?.last_name),
-                                        value: d?.id,
-                                      }))
-                                    : []
-                                }
-                                selectedCity={selectedCity}
-                              
-                                stateSelectedRegion={selectedRegion}
-                                stateSelectedSite={selectedSite}
-                                selectedZone={selectedZone}
-                                handleClickRemove={(head) => {}}
-                                handleClickOption={(data) => {}}
-                              />
-                            </Box>
-                          </Grid>
-                        </Grid>
-                      </CustomTabPanel>
-                    ))}
-                  </Box>
-                </AccordionDetails>
-              </Accordion>
+                        </CustomTabPanel>
+                      ))}
+                    </Box>
+                  </AccordionDetails>
+                </Accordion>
+              )}
 
               <Accordion
                 expanded={expanded.includes("panel3")}
