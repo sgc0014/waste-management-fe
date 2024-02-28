@@ -55,6 +55,7 @@ function CalendarDialog({
           onClick={() => {
             setOpen(!open);
           }}
+          size="small"
           value={
             Boolean(dateFrom) && !Boolean(dateTo)
               ? String(moment(String(dateFrom)).format("DD/MM/YY"))

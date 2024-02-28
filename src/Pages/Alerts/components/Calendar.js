@@ -195,9 +195,10 @@ function Calendar({
                     ref={anchorRef}
                     value={periodDate}
                     onChange={(newValue) => {
-                      setPeriodDate(moment(newValue).format("YYYY-MM-DD"));
                       setIsOpen(false);
+                      setPeriodDate(moment(newValue).format("YYYY-MM-DD"));
                     }}
+                    
                     InputProps={{
                       style: {
                         flexDirection: "row-reverse",
@@ -210,10 +211,12 @@ function Calendar({
                       onClose: () => {
                         setIsOpen(false);
                       },
+                      
                     }}
-                    onClose={() => {
-                      setIsOpen(true);
-                    }}
+                    PopperProps={{
+                      style: { zIndex: 1000000}}}
+                  
+                    
                     open={isOpen}
                     renderInput={(params) => (
                       <TextField
@@ -234,7 +237,10 @@ function Calendar({
                     value={startTime?.hours}
                     onChange={handleChangeHour}
                     disablePortal
-                    style={{ height: "35px" }}
+                    style={{ height: "35px",zIndex:999999 }}
+                     MenuProps={{
+                      style:{zIndex:999999}
+                     }}
                     IconComponent={KeyboardArrowDownIcon}
                   >
                     <MenuItem value={"01"}>01</MenuItem>
@@ -255,7 +261,11 @@ function Calendar({
                     onChange={handleChangeMin}
                     disablePortal
                     IconComponent={KeyboardArrowDownIcon}
-                    style={{ height: "35px" }}
+                    style={{ height: "35px",zIndex:999999 }}
+                    MenuProps={{
+                      style:{zIndex:999999}
+                     }}
+                            
                   >
                     <MenuItem value={"00"}>00</MenuItem>
                     <MenuItem value={"10"}>10</MenuItem>
@@ -270,7 +280,11 @@ function Calendar({
                     onChange={handleChangeType}
                     disablePortal
                     IconComponent={KeyboardArrowDownIcon}
-                    style={{ height: "35px" }}
+                    style={{ height: "35px",zIndex:999999 }}
+                    MenuProps={{
+                      style:{zIndex:999999}
+                     }}
+                        
                   >
                     <MenuItem value={"am"}>AM</MenuItem>
                     <MenuItem value={"pm"}>PM</MenuItem>

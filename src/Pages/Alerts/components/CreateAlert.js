@@ -26,10 +26,22 @@ import Calendar from "./Calendar";
 import CalendarDialog from "./CalendarDialog";
 import Dialog from "@mui/material/Dialog";
 import { CheckIsItAccessible } from "@/Helper";
+import { getSiteTypesListByCustomer } from "@/Redux/Action/siteAction";
+import { allZoneByCustomer } from "@/Redux/Action/zoneAction";
+import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction";
+import { allRegionByCustomer } from "@/Redux/Action/regionAction";
+import { getLocationByCustomer } from "@/Redux/Action/locationAction";
+import { saveAlertSave } from "@/Redux/Action/alertAction";
+import { validateAlertDetails } from "@/helpers/Validation";
+import moment from "moment";
+import Rules from "@/Containers/WorkplanNewLayout/components/MainTab/components/TrashOrigin/components/List";
 
 export const CreateAlert = ({ visibility, onHide }) => {
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
+  const { alertLoading, selectedAlert, ruleList } = useSelector(
+    (state) => state.alertReducer
+  );
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity, selectedCityDetails } = useSelector(
@@ -45,36 +57,17 @@ export const CreateAlert = ({ visibility, onHide }) => {
   const { allSite, Sites, selectedSiteDetails } = useSelector(
     (state) => state.siteReducer
   );
-  const {  allContainersLimited } = useSelector(
+  const { allContainersLimited } = useSelector(
     (state) => state.containerReducer
   );
+  const [name, setName] = useState(null);
 
-
-  const [form, setForm] = useState({
-    alert_name: "",
-    container_id: "",
-    sensor_id: "",
-    sim_id: "",
-    site_id: "",
-    container_type: null,
-    city: null,
-    zone: null,
-    location: null,
-    waste_fraction: null,
-    address: "",
-    collection_day: [],
-    latitude: "",
-    longitude: "",
-    currency: "",
-    full_alarm: "",
-    empty_alarm: "",
-    description: "",
-  });
   const [cities, setCities] = useState([]);
   const [zones, setZones] = useState([]);
   const [locations, setLocations] = useState([]);
   const [region, setRegion] = useState([]);
   const [site, setSite] = useState([]);
+  const [users, setUsers] = useState([]);
   const [VehicleData, setVehicleData] = useState([]);
 
   const [checked, setChecked] = React.useState(true);
@@ -83,7 +76,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
 
   const [alertStatus, setAlertStatus] = useState([]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
-  const [VehicleCustomer, setVehicleCustomer] = useState([]);
+  const [Rule, setRule] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
 
   const [containers, setContainers] = useState([]);
@@ -108,11 +101,59 @@ export const CreateAlert = ({ visibility, onHide }) => {
     setChecked(event.target.checked);
   };
 
+  useEffect(() => {
+    if (selectedAlert) {
+      setName(selectedAlert?.name);
+      setCities(selectedAlert?.link_city ?? []);
+      setZones(selectedAlert?.link_zone ?? []);
+      setRegion(selectedAlert?.link_region ?? []);
+      setSite(selectedAlert?.link_site ?? []);
+      setLocations(selectedAlert?.link_location ?? []);
+      setVehicle(selectedAlert?.vehicle ?? []);
+      setContainers(selectedAlert?.container ?? []);
+      setAlertStatus(selectedAlert?.status);
+      setCustomerGroups(selectedAlert?.customer ?? []);
+      setUsers(selectedAlert?.user ?? []);
+      setRule(selectedAlert?.rule ?? []);
+      if (selectedAlert?.period_day) {
+
+        setPeriodDate(
+          selectedAlert?.period_day
+            ? moment(selectedAlert?.period_day).format("YYYY-MM-DD")
+            : null
+        );
+       
+        setStartTime({
+          hours:
+            (selectedAlert?.period_day
+              ? selectedAlert?.period_day
+                  ?.split("T")[1]
+                  ?.split(":")[0]
+              : "12") ?? "12",
+          minutes:
+            (selectedAlert?.period_day
+              ? selectedAlert?.period_day
+                  ?.split("T")[1]
+                  ?.split(":")[1]
+              : "00") ?? "00",
+              type:'am'
+        });
+      }
+      setRepeat(selectedAlert?.repeat_period_every ? selectedAlert?.repeat_period_every : null)
+      if (selectedAlert?.start_date && selectedAlert?.end_date) {
+        setDateRange(
+          [
+          moment(selectedAlert?.start_date).format("YYYY-MM-DD"),
+          moment(selectedAlert?.end_date).format("YYYY-MM-DD")]
+        );
+      }
+    }
+  }, [selectedAlert]);
+  console.log('daterange',dateRange,periodDate,startTime,selectedAlert)
+
   /* ========================================= */
   /* Start: handling changes in the form */
-  const onHandleChange = (name, value) => {
-    setForm({ ...form, [name]: value });
-  };
+  const onHandleChange = (name, value) => {};
   const handleAssignTypes = (e) => {
     let selectedTypeList = e?.target?.value ?? null;
     setAlertStatus(selectedTypeList);
@@ -127,7 +168,57 @@ export const CreateAlert = ({ visibility, onHide }) => {
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    console.log("CREATE_NOTIFICATION_FORM_SUBMITTED");
+    const isValidLocationDetails = validateAlertDetails({
+      name,
+      cities,
+      zones,
+      region,
+      site,
+      locations,
+      customerGroups,
+      alertStatus,
+      Rule,
+    });
+
+    if (isValidLocationDetails) {
+      let data = {
+        name: name,
+        status: alertStatus,
+        rule: Rule ? Rule?.map((el) => el?.id) : [],
+        // period_day: periodDate,
+        // repeat_period_every: repeat,
+        period_day: periodDate
+          ? moment(
+              `${moment(periodDate).format("YYYY-MM-DD")} ${
+                startTime?.hours ?? "00"
+              }:${startTime?.minute ?? "00"}`
+            ).format("YYYY-MM-DD hh:mm")
+          : null,
+        repeat_period_every: repeat ?? null,
+        start_date: dateRange[0]
+          ? moment(dateRange[0]).format("YYYY-MM-DD hh:mm")
+          : null,
+        end_date: dateRange[1]
+          ? moment(dateRange[1]).format("YYYY-MM-DD hh:mm")
+          : null,
+        customer: customerGroups ? customerGroups.map((el) => el?.id) : [],
+        user: users ? users.map((el) => el?.id) : [],
+        link_city: cities ? cities.map((el) => el?.id) : [],
+        link_zone: zones ? zones.map((el) => el?.id) : [],
+        link_region: region ? region.map((el) => el?.id) : [],
+        link_site: site ? site.map((el) => el?.id) : [],
+        link_location: locations ? locations.map((el) => el?.id) : [],
+        vehicle: Vehicle ? Vehicle.map((el) => el?.id) : [],
+        container: containers ? containers.map((el) => el?.id) : [],
+        vehicle_group: [],
+        container_group: [],
+      };
+      dispatch(
+        saveAlertSave(data, () => {
+          onHide();
+        })
+      );
+    }
   };
 
   /* ========================== */
@@ -135,8 +226,10 @@ export const CreateAlert = ({ visibility, onHide }) => {
   const handleSwitch = (e) => {
     if (e.target.checked) {
       setVehicleContainerSwitch(1);
+      setVehicle([]);
     } else {
       setVehicleContainerSwitch(0);
+      setContainers([]);
     }
   };
 
@@ -166,14 +259,9 @@ export const CreateAlert = ({ visibility, onHide }) => {
     setRegion([]);
     setSite([]);
     setLocations([]);
-    setForm({ ...form, ["region"]: [], ["site"]: [], ["zone"]: [] });
-
-    setForm({ ...form, ["city"]: selectedTypeList });
   };
   const handleAssignZones = (selectedZoneList = []) => {
     setZones(selectedZoneList);
-
-    setForm({ ...form, ["zone"]: selectedZoneList });
   };
   const handleAssignLocations = (selectedLocationList = []) => {
     setLocations(selectedLocationList);
@@ -181,20 +269,39 @@ export const CreateAlert = ({ visibility, onHide }) => {
     const LocationIds = selectedLocationList.map(
       (selectedLocationDetails) => selectedLocationDetails.id
     );
-    setForm({ ...form, ["location"]: LocationIds[0] });
   };
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList);
     setSite([]);
     setLocations([]);
-
-    setForm({ ...form, ["region"]: selectedZoneList });
   };
   const handleAssignSite = (selectedZoneList = []) => {
     setSite(selectedZoneList);
     setLocations([]);
+  };
+  const handleAssignUsers = (selectedZoneList = []) => {
+    setUsers(selectedZoneList);
+  };
 
-    setForm({ ...form, ["site"]: selectedZoneList });
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    setCustomerGroups(selectedCustomerList);
+    setZones([]);
+    setCities([]);
+    setRegion([]);
+    setSite([]);
+    setLocations([]);
+    const customerIds = selectedCustomerList.map((el) => el?.id);
+
+    if (
+      customerIds.length > 0 &&
+      CheckIsItAccessible("assignCustomer", "customer")
+    ) {
+      dispatch(getSiteTypesListByCustomer(customerIds));
+      dispatch(allZoneByCustomer(customerIds));
+      dispatch(getAllCitiesByCustomer(customerIds));
+      dispatch(allRegionByCustomer(customerIds));
+      dispatch(getLocationByCustomer(customerIds));
+    }
   };
 
   return (
@@ -207,7 +314,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
           justifyContent={"space-between"}
           width={"100%"}
         >
-          <div className="modal-title h4">Create New Alert</div>
+          <div className="modal-title h4">Save Alert</div>
           <button
             type="button"
             className="btn-close"
@@ -231,10 +338,8 @@ export const CreateAlert = ({ visibility, onHide }) => {
                       name="alert_name"
                       id=""
                       className="form-control"
-                      value={form?.alert_name}
-                      onChange={(e) =>
-                        onHandleChange(e.target.name, e.target.value)
-                      }
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
                     />
                   </div>
                 </div>
@@ -249,6 +354,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
                       fullWidth
                       disablePortal
                       style={{ zIndex: 999999, color: alertStatus?.color }}
+                      size="small"
                     >
                       <MenuItem value="">
                         <em>None</em>
@@ -260,22 +366,19 @@ export const CreateAlert = ({ visibility, onHide }) => {
                   </div>
                 </div>
                 {CheckIsItAccessible("assignCustomer", "customer") && (
-                  <div
-                    className="col-lg-12 mb-3"
-                    style={getLanguageBasedAlignmentTable()}
-                  >
-                    <label className="form-label">
-                      {translate("Customer(s)")}
+                  <Col lg={12} className="my-3">
+                    <Form.Label>
+                      {translate("Assign_Customer(s)")}
                       <span className="require-star">*</span>
-                    </label>
+                    </Form.Label>
                     <CustomMultiSelect
-                      options={CustomersOptions}
-                      displayValue="name"
-                      selectedValues={VehicleCustomer}
-                      onSelect={(data) => setVehicleCustomer(data)}
-                      onRemove={(data) => setVehicleCustomer(data)}
+                      options={allCustomerNamesList}
+                      displayValue={"customer_name"}
+                      selectedValues={customerGroups}
+                      onSelect={(data) => handleAssignCustomer(data)}
+                      onRemove={(data) => handleAssignCustomer(data)}
                     />
-                  </div>
+                  </Col>
                 )}
               </div>
               <Divider />
@@ -289,14 +392,14 @@ export const CreateAlert = ({ visibility, onHide }) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        VehicleCustomer.length === 0 ? Cities : allCity?.results
+                        customerGroups.length === 0 ? Cities : allCity?.results
                       }
                       displayValue={"name"}
                       selectedValues={cities}
                       onSelect={(data) => {
                         if (
                           CheckIsItAccessible("assignCustomer", "customer") &&
-                          VehicleCustomer.length === 0
+                          customerGroups.length === 0
                         ) {
                           toast.error("Please select a customer.");
                           return;
@@ -333,7 +436,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
                       options={
                         cities.length !== 0
                           ? selectedCityDetails?.results?.linked_zones
-                          : VehicleCustomer.length === 0
+                          : customerGroups.length === 0
                           ? Zones
                           : allZone
                       }
@@ -342,7 +445,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
                       onSelect={(data) => {
                         if (
                           CheckIsItAccessible("assignCustomer", "customer") &&
-                          VehicleCustomer.length === 0
+                          customerGroups.length === 0
                         ) {
                           toast.error("Please select a customer.");
                           return;
@@ -386,7 +489,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
                       onSelect={(data) => {
                         if (
                           CheckIsItAccessible("assignCustomer", "customer") &&
-                          VehicleCustomer.length === 0
+                          customerGroups.length === 0
                         ) {
                           toast.error("Please select a customer.");
                           return;
@@ -432,7 +535,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
                       onSelect={(data) => {
                         if (
                           CheckIsItAccessible("assignCustomer", "customer") &&
-                          VehicleCustomer.length === 0
+                          customerGroups.length === 0
                         ) {
                           toast.error("Please select a customer.");
                           return;
@@ -471,7 +574,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
                           ? selectedRegionDetails?.results?.linked_locations
                           : cities.length !== 0
                           ? selectedCityDetails?.results?.linked_locations
-                          : VehicleCustomer.length === 0
+                          : customerGroups.length === 0
                           ? Locations
                           : allLocationByCustomer
                       }
@@ -506,7 +609,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
                     <CustomMultiSelect
                       options={allContainersLimited?.map((el) => ({
                         id: el?.id,
-                        name: el?.container_id,
+                        name: el?.container_name,
                         container_name: el?.container_name,
                       }))}
                       displayValue="name"
@@ -527,11 +630,13 @@ export const CreateAlert = ({ visibility, onHide }) => {
                 <div className="col-lg-6">
                   <label className="my-3">Users (to be notified)</label>
                   <CustomMultiSelect
-                    options={CustomersOptions}
-                    displayValue="name"
-                    selectedValues={VehicleCustomer}
-                    onSelect={(data) => setVehicleCustomer(data)}
-                    onRemove={(data) => setVehicleCustomer(data)}
+                    options={allCustomerNamesList}
+                    displayValue={"customer_name"}
+                    selectedValues={users}
+                    onSelect={(data) => handleAssignUsers(data)}
+                    onRemove={(data) => handleAssignUsers(data)}
+                    onIt={true}
+
                   />
                 </div>
               </div>
@@ -541,15 +646,13 @@ export const CreateAlert = ({ visibility, onHide }) => {
                   <label className="my-2">Rules</label>
                   <CustomMultiSelect
                     singleSelect
-                    options={[
-                      { id: "1", name: "rule1" },
-                      { id: "2", name: "rule2" },
-                      { id: "3", name: "rule2" },
-                    ]}
+                    options={ruleList ?? []}
                     displayValue="name"
-                    selectedValues={VehicleCustomer}
-                    onSelect={(data) => setVehicleCustomer(data)}
-                    onRemove={(data) => setVehicleCustomer(data)}
+                    selectedValues={Rule}
+                    onSelect={(data) => setRule(data)}
+                    onRemove={(data) => setRule(data)}
+                    onIt={true}
+
                   />
                 </div>
 
@@ -596,16 +699,8 @@ export const CreateAlert = ({ visibility, onHide }) => {
             <button
               type="button"
               onClick={onSubmit}
-              className="btn-outline btn"
-              disabled={disableSave}
-            >
-              {translate("Save & Add Another")}
-            </button>
-            <button
-              type="button"
-              onClick={onSubmit}
               className="btn-fill btn"
-              disabled={disableSave}
+              disabled={alertLoading}
             >
               {translate("Save")}
             </button>
