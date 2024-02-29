@@ -948,7 +948,7 @@ export default function Index() {
   const [containersMarkerList, setContainersMarkerList] = React.useState([]);
   const [newVechiles, setNewVechiles] = React.useState([]);
   const [gpsIds, setGpsIds] = React.useState([]);
-  const [expandedTab, setExpandedTab] = React.useState([]);
+  const [expandedTab, setExpandedTab] = React.useState(['panel1','panel2','panel3']);
 
 
   const [polygons, setPolygon] = React.useState([]);

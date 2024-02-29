@@ -87,6 +87,12 @@ function VehicleList({
   containersMarkerList,
   expanded,
   setExpanded,
+  wasteTruckShowAll,
+  wasteTruckHideAll,
+  wasteCollectShowAll,
+  wasteCollectHideAll,
+  containerLiftShowAll,
+  containerLiftHideAll,
 }) {
   console.log("newVechiles", newVechiles);
   const { selectedVechile, vechiles, plate_event, searchValue, searchType } =
@@ -98,13 +104,28 @@ function VehicleList({
   console.log("expanded", expanded);
 
   const handleChange = (panel) => {
-    console.log('expanded start',panel, expanded);
     if (expanded?.includes(panel)) {
-      console.log('expanded already')
+      console.log("expanded already");
+
+      if (panel.includes("1")) {
+        wasteTruckHideAll();
+      } else if (panel.includes("2")) {
+        wasteCollectHideAll();
+      } else {
+        containerLiftHideAll();
+      }
       setExpanded((prev) => prev.filter((el) => el !== panel));
       return;
     }
-    console.log('expanded new')
+    if (panel.includes("1")) {
+      wasteTruckShowAll();
+    } else if (panel.includes("2")) {
+      wasteCollectShowAll();
+    } else {
+      containerLiftShowAll();
+    }
+
+    console.log("expanded new");
 
     setExpanded((prev) => [...prev, panel]);
   };
@@ -335,7 +356,7 @@ function VehicleList({
       >
         <ParentSwitch
           type={expanded}
-          handleChange={()=> handleChange('panel1')}
+          handleChange={() => handleChange("panel1")}
           count={newVechiles.length}
           firstTitle={"Waste"}
           secondTitle={"Truck"}
@@ -344,8 +365,7 @@ function VehicleList({
         />
         <ParentSwitch
           type={expanded}
-          handleChange={()=> handleChange('panel2')}
-
+          handleChange={() => handleChange("panel2")}
           count={vechilesList.length}
           firstTitle={"Waste"}
           secondTitle={"Collection"}
@@ -354,8 +374,7 @@ function VehicleList({
         />
         <ParentSwitch
           type={expanded}
-          handleChange={()=> handleChange('panel3')}
-
+          handleChange={() => handleChange("panel3")}
           count={containersLiftsList.length}
           firstTitle={"Collected"}
           secondTitle={"Containers"}
@@ -363,7 +382,7 @@ function VehicleList({
           img={containerSvg}
         />
       </Box>
-      <Box >
+      <Box>
         <VehicleCollapse
           handleChangeType={handleChangeVehicleType}
           listType={"vehicle"}
@@ -378,7 +397,7 @@ function VehicleList({
           selectedVechile={selectedVechile}
           Icon={<img src={wasteTruck} />}
         />
-        {console.log('newVechiles',newVechiles,'vechilesList',vechilesList)}
+        {console.log("newVechiles", newVechiles, "vechilesList", vechilesList)}
 
         <VehicleCollapse
           noFilter={true}
@@ -488,7 +507,7 @@ const VehicleCollapse = ({
 
   return (
     expanded.includes(expandedValue) && (
-      <Box mt={"16px"} paddingBottom={'7px'}>
+      <Box mt={"16px"} paddingBottom={"7px"}>
         <Box>
           <Box pl={"5px"} gap={"54px"} display={"flex"} alignItems={"center"}>
             <Box display={"flex"} gap={"10px"} alignItems={"center"}>
@@ -520,8 +539,7 @@ const VehicleCollapse = ({
           </Box>
         </Box>
 
-     
-        <Box maxHeight={"400px"} pb={'20px'} sx={{ overflowX: "auto" }}>
+        <Box maxHeight={"400px"} pb={"20px"} sx={{ overflowX: "auto" }}>
           {data &&
             filteredData?.map((data) => (
               <VehicleShow
@@ -657,7 +675,7 @@ function ParentSwitch({
               disableColor="#A1A5B7"
               checked={type.includes(active)}
               onChange={(e) => {
-                console.log('expanded checked start')
+                console.log("expanded checked start");
                 handleChange();
               }}
             />

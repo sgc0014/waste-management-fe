@@ -117,8 +117,8 @@ function Header({
   containersMarkerList,
   containerSelectedFill,
   setContainerSelectedFill,
-  expanded, setExpanded,
-
+  expanded,
+  setExpanded,
 }) {
   const dispatch = useDispatch();
   const {
@@ -146,12 +146,48 @@ function Header({
   const handleResetFilter = () => {
     handleResetSearchMode();
   };
+
+  const wasteTruckShowAll = () => {
+    setNewVechiles(newVechiles.map((el) => ({ ...el, show: true })));
+    setVechilesList(
+      vechilesList.map((el) => ({
+        ...el,
+        show: true,
+      }))
+    );
+  };
+  const wasteTruckHideAll = () => {
+    setNewVechiles(newVechiles.map((el) => ({ ...el, show: false })));
+
+    setVechilesList(
+      vechilesList.map((el) => ({
+        ...el,
+        show: false,
+      }))
+    );
+  };
+  const wasteCollectShowAll = () => {
+    setVechilesList(vechilesList.map((el) => ({ ...el, show: true })));
+  };
+  const wasteCollectHideAll = () => {
+    setVechilesList(vechilesList.map((el) => ({ ...el, show: false })));
+  };
+  const containerLiftShowAll = () => {
+    setContainersLiftsList(
+      containersLiftsList.map((el) => ({ ...el, show: true }))
+    );
+  };
+  const containerLiftHideAll = () => {
+    setContainersLiftsList(
+      containersLiftsList.map((el) => ({ ...el, show: false }))
+    );
+  };
   return (
     <Box style={{}}>
       <Box display={"flex"} gap={"85px"}>
         <MapFilter
-  expanded={expanded} setExpanded={setExpanded}
-
+          expanded={expanded}
+          setExpanded={setExpanded}
           setPickDate={setPickDate}
           pickDate={pickDate}
           setNewVechiles={setNewVechiles}
@@ -181,6 +217,12 @@ function Header({
           setContainersLiftsList={setContainersLiftsList}
           containersLiftsList={containersLiftsList}
           containersMarkerList={containersMarkerList}
+          wasteTruckShowAll={wasteTruckShowAll}
+          wasteTruckHideAll={wasteTruckHideAll}
+          wasteCollectShowAll={wasteCollectShowAll}
+          wasteCollectHideAll={wasteCollectHideAll}
+          containerLiftShowAll={containerLiftShowAll}
+          containerLiftHideAll={containerLiftHideAll}
         />
         <ContainerFilter
           newVechiles={newVechiles}
@@ -751,29 +793,11 @@ function Header({
                   }
                   showAll={() => {
                     console.log("showAll");
-
-                    setNewVechiles(
-                      newVechiles.map((el) => ({ ...el, show: true }))
-                    );
-                    setVechilesList(
-                      vechilesList.map((el) => ({
-                        ...el,
-                        show: true,
-                      }))
-                    );
+                    wasteTruckShowAll();
                   }}
                   hideAll={() => {
                     console.log("hideAll");
-                    setNewVechiles(
-                      newVechiles.map((el) => ({ ...el, show: false }))
-                    );
-
-                    setVechilesList(
-                      vechilesList.map((el) => ({
-                        ...el,
-                        show: false,
-                      }))
-                    );
+                    wasteTruckHideAll();
                   }}
                   onClick={(v) => {
                     let updatedList = newVechiles.map((vechile) => {
@@ -845,28 +869,20 @@ function Header({
                   }}
                   selected={singleVehicleMode}
                   showAll={() => {
-                    setVechilesList(
-                      vechilesList.map((el) => ({ ...el, show: true }))
-                    );
+                    wasteCollectShowAll();
                   }}
                   hideAll={() => {
-                    setVechilesList(
-                      vechilesList.map((el) => ({ ...el, show: false }))
-                    );
+                    wasteCollectHideAll();
                   }}
                 />
                 <WhatPopover
                   title={translate("Container lift")}
                   data={containersLiftsList}
                   showAll={() => {
-                    setContainersLiftsList(
-                      containersLiftsList.map((el) => ({ ...el, show: true }))
-                    );
+                    containerLiftShowAll();
                   }}
                   hideAll={() => {
-                    setContainersLiftsList(
-                      containersLiftsList.map((el) => ({ ...el, show: false }))
-                    );
+                    containerLiftHideAll();
                   }}
                   subtitle={
                     !!containersLiftsList.length
@@ -1287,8 +1303,14 @@ export const MapFilter = memo(
     setContainersLiftsList,
     containersLiftsList,
     containersMarkerList,
-  expanded, setExpanded,
-
+    expanded,
+    setExpanded,
+    wasteTruckShowAll,
+wasteTruckHideAll,
+wasteCollectShowAll,
+wasteCollectHideAll,
+containerLiftShowAll,
+containerLiftHideAll,
   }) => {
     const dispatch = useDispatch();
     const {
@@ -1327,7 +1349,6 @@ export const MapFilter = memo(
       setActiveMapTab(!open ? "mapFilter" : null);
     };
 
-
     const handleCloseFilter = (event) => {
       if (
         event &&
@@ -1362,11 +1383,6 @@ export const MapFilter = memo(
 
     const openSetting = Boolean(anchorEl);
     const id = openSetting ? "simple-popper" : undefined;
-
-
-
-  
-  
 
     const [allList, setAllList] = useState([]);
 
@@ -1404,17 +1420,7 @@ export const MapFilter = memo(
       ]);
     }, [cityData, vechiles, zonesData, locationsData]);
 
-
-
-    // useEffect(() => {
-    //   if (!!filteredList.length) {
-    //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
-
-    //     handleGetCity(latLngValue)
-    //   } else {
-    //     handleGetCity()
-    //   }
-    // }, [filteredList])
+   
 
     const [placeValue, setPlaceValue] = useState(null);
     const [inputValue, setInputValue] = useState("");
@@ -1520,100 +1526,7 @@ export const MapFilter = memo(
             }}
             width={"585px"}
           >
-            {/* Map Search Section Start */}
-            {/* <Box>
-              <Box display={"flex"} alignItems={"center"}>
-                <TextField
-                  id="input-with-icon-textfield"
-                  label=""
-                  value={mapSearch}
-                  onChange={(e) => setMapSearch(e.target.value)}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <Search fontSize="small" sx={{ fill: "#000" }} />
-                      </InputAdornment>
-                    ),
-                    disableUnderline: true,
-                  }}
-                  fullWidth
-                  variant="standard"
-                />
-                <ClickAwayListener onClickAway={() => setAnchorEl(null)}>
-                  <IconButton onClick={handleClickSetting}>
-                    <Settings fontSize="small" sx={{ fill: "#000" }} />
-                    <Popper
-                      style={{ zIndex: 9999 }}
-                      id={id}
-                      open={openSetting}
-                      anchorEl={anchorEl}
-                    >
-                      <Card>
-                        <CardContent>
-                          <Box
-                            display={"flex"}
-                            gap={"20px"}
-                            flexDirection={"column"}
-                          >
-                            {searchSetting?.map((option) => (
-                              <Box
-                                display={"flex"}
-                                gap={"30px"}
-                                sx={{ cursor: "pointer" }}
-                                justifyContent={"space-between"}
-                                onClick={() => {
-                                  setMapSearchType(option?.name);
-                                }}
-                              >
-                                <Typography
-                                  color={
-                                    mapSearchType?.toLowerCase() ===
-                                      option?.name?.toLowerCase()
-                                      ? "success.main"
-                                      : "grey4.main"
-                                  }
-                                >
-                                  {option?.name}
-                                </Typography>
-                                {mapSearchType?.toLowerCase() ===
-                                  option?.name?.toLowerCase() && (
-                                    <Check color={"success"} />
-                                  )}
-                              </Box>
-                            ))}
-                          </Box>
-                        </CardContent>
-                      </Card>
-                    </Popper>
-                  </IconButton>
-                </ClickAwayListener>
-
-                <IconButton
-                  onClick={() => {
-                    setMapSearch("");
-                    handleResetSearchMode();
-                    setOptions([]);
-                    setFilteredList([]);
-                  }}
-                >
-                  <Close fontSize="small" sx={{ fill: "#000" }} />
-                </IconButton>
-              </Box>
-              <Divider />
-              {!!mapSearch.length && (
-                <>
-                  <MapSearch
-                    filteredList={filteredList}
-                    groubByData={groubByData}
-                    handleCityData={handleCityData}
-                    handleLocationClick={handleLocationClick}
-                    mapSearchType={mapSearchType}
-                    options={options}
-                  />
-                </>
-              )}
-            </Box>  */}
-            {/* Map Search Section End */}
+           
 
             <Divider />
             {mapSearch.length === 0 && (
@@ -1706,7 +1619,14 @@ export const MapFilter = memo(
                       containersLiftsList={containersLiftsList}
                       setZoom={setZoom}
                       containersMarkerList={containersMarkerList}
-                      expanded={expanded} setExpanded={setExpanded}
+                      expanded={expanded}
+                      setExpanded={setExpanded}
+                      wasteTruckShowAll={wasteTruckShowAll}
+                      wasteTruckHideAll={wasteTruckHideAll}
+                      wasteCollectShowAll={wasteCollectShowAll}
+                      wasteCollectHideAll={wasteCollectHideAll}
+                      containerLiftShowAll={containerLiftShowAll}
+                      containerLiftHideAll={containerLiftHideAll}
                     />
                   </TabPanel>
                   <TabPanel value={value} index={1}>
@@ -2155,7 +2075,6 @@ export const ContainerFilter = memo(
                   setZoom={setZoom}
                   containerSelectedFill={containerSelectedFill}
                   setContainerSelectedFill={setContainerSelectedFill}
-                  
                 />
               </TabPanel>
               <TabPanel value={value} index={1}>
