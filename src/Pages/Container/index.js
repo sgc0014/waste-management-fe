@@ -643,6 +643,24 @@ const ContainerList = () => {
       sortKey: "code_id",
     },
     {
+      id: "city",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("City"),
+      visible: true,
+      sortKey: "city",
+    },
+    {
+      id: "zone",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Zone"),
+      visible: true,
+      sortKey: "zone",
+    },
+    {
       id: "region",
       numeric: false,
       disablePadding: true,
@@ -995,6 +1013,12 @@ const ContainerList = () => {
                             {headCells
                               .filter((el) => el?.visible)
                               .map((el) =>
+                                el?.id === "city" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>{item?.city ? item?.city.map(e => e?.name).join(',') : '-'}</td>
+                                ) :
+                                el?.id === "zone" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>{item?.zone ? item?.zone.map(e => e?.name).join(',') : '-'}</td>
+                                ) :
                                 el?.id === "region" ? (
                                   <td style={getLanguageBasedAlignmentTable()}>{item?.region ? item?.region.map(e => e?.name).join(',') : '-'}</td>
                                 ) :
