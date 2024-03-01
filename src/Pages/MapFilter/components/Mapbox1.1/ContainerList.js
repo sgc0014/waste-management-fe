@@ -336,7 +336,7 @@ export const VehicleCollapse = ({
             startIcon={<FilterAlt />}
           >
             <Typography fontSize={"14px"} textTransform={"none"}>
-              Filter
+              {translate('Filter')}
             </Typography>
           </Button>
         </div>
@@ -658,7 +658,7 @@ export const VehicleCollapse = ({
                                   fontSize={"14px"}
                                   textTransform={"none"}
                                 >
-                                  Apply
+                                  {translate('Apply')}
                                 </Typography>
                               </Button>
                             </Box>
@@ -795,34 +795,6 @@ const AnchorPopOver = ({
     }
   }, [selected]);
 
-  const handleSelect = (data) => {
-    if (!singleSelect) {
-      if (selectedOptions.find((el) => el === data)) {
-        setSelectedOptions(selectedOptions.filter((el) => el !== data));
-      } else {
-        setSelectedOptions([...selectedOptions, data]);
-      }
-    } else {
-      if (selectedOptions.find((el) => el === data)) {
-        setSelectedOptions([]);
-      } else {
-        setSelectedOptions([data]);
-      }
-    }
-  };
-
-  const handleSelectDeselect = () => {
-    if (selectedOptions.length === options.length) {
-      setSelectedOptions([]);
-    } else {
-      setSelectedOptions(
-        options &&
-          options.map((el) => {
-            return nestedOptions ? el?.value : el;
-          })
-      );
-    }
-  };
 
   const [search, setSearch] = React.useState("");
 
@@ -848,7 +820,7 @@ const AnchorPopOver = ({
                     : theme.palette.grey4.main,
               }}
             >
-              {selected ? selected : "Select"}
+              {selected ? selected : translate("Select Measure")}
             </Typography>
             {selected ? <Done fontSize="small" color="success" /> : <></>}
           </Box>
@@ -895,7 +867,7 @@ const AnchorPopOver = ({
                 fontSize={"12px"}
                 sx={{ color: (theme) => theme.palette.grey4.main }}
               >
-                {data}
+                {translate(data)}
               </Typography>
             </ListItemButton>
           ))}

@@ -574,7 +574,7 @@ function Header({
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={"Workplan List"}
+                  title={translate("Workplan List")}
                   subtitle={
                     !!workplanList.length
                       ? workplanList.map((el) => el?.name).length
@@ -1306,11 +1306,11 @@ export const MapFilter = memo(
     expanded,
     setExpanded,
     wasteTruckShowAll,
-wasteTruckHideAll,
-wasteCollectShowAll,
-wasteCollectHideAll,
-containerLiftShowAll,
-containerLiftHideAll,
+    wasteTruckHideAll,
+    wasteCollectShowAll,
+    wasteCollectHideAll,
+    containerLiftShowAll,
+    containerLiftHideAll,
   }) => {
     const dispatch = useDispatch();
     const {
@@ -1420,8 +1420,6 @@ containerLiftHideAll,
       ]);
     }, [cityData, vechiles, zonesData, locationsData]);
 
-   
-
     const [placeValue, setPlaceValue] = useState(null);
     const [inputValue, setInputValue] = useState("");
     const [options, setOptions] = useState([]);
@@ -1499,7 +1497,7 @@ containerLiftHideAll,
       <ClickAwayListener onClickAway={handleCloseFilter}>
         <Drawer
           disableScrollLock={true}
-          anchor={"right"}
+          anchor={localStorage.getItem("language") === "he" ? "left" : "right"}
           open={activeMapTab === "mapFilter"}
           onClose={() => handleCloseFilter()}
           onOpen={() => handleClick()}
@@ -1526,8 +1524,6 @@ containerLiftHideAll,
             }}
             width={"585px"}
           >
-           
-
             <Divider />
             {mapSearch.length === 0 && (
               <Box>
@@ -1974,7 +1970,7 @@ export const ContainerFilter = memo(
       <ClickAwayListener onClickAway={handleCloseFilter}>
         <Drawer
           disableScrollLock={true}
-          anchor={"right"}
+          anchor={localStorage.getItem("language") === "he" ? "left" : "right"}
           open={activeMapTab === "container"}
           onClose={() => handleCloseFilter()}
           onOpen={() => handleClick()}
@@ -2283,7 +2279,7 @@ export const WorkplanFilter = memo(
       <ClickAwayListener onClickAway={handleCloseFilter}>
         <Drawer
           disableScrollLock={true}
-          anchor={"right"}
+          anchor={localStorage.getItem("language") === "he" ? "left" : "right"}
           open={activeMapTab === "workplan"}
           onClose={() => handleCloseFilter()}
           onOpen={() => handleClick()}
@@ -2531,7 +2527,7 @@ export const TruckWeight = memo(
     return (
       <ClickAwayListener onClickAway={handleCloseFilter}>
         <Drawer
-          anchor={"right"}
+          anchor={localStorage.getItem("language") === "he" ? "left" : "right"}
           disableScrollLock={true}
           open={activeMapTab === "truck"}
           onClose={() => handleCloseFilter()}

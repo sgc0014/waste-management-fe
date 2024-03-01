@@ -1655,6 +1655,18 @@
   "Track and manage": "ניהול ומעקב",
   "Workplan Policy screen": "עמוד מדיניות תוכנית העבודה",
   "Scheduler": "תזמון",
-  "Track & Manage": "ניהול ומעקב"
-
+  "Track & Manage": "ניהול ומעקב",
+  "Waste": "אשפה",
+  "Uncollected": "לא נאסף",
+  "Fullness Level": "רמת מילוי",
+  "Greater Than": "גדול מ",
+  "Less Than": "קטן מ",
+  "Is Equal To": "שווה ל",
+  "In Between": "בין לבין",
+  "Total Time Planned":"סך הכל זמן מתוכנן",
+  "Total Time Worked":" סך הכל זמן בפועל",
+  "Save to favorite map filter":"שמור מסננים ברשימת המעודפים",
+  "Filter added to favorite list.":"המסנן נוסף בהצלחה אל רשימת המעודפים",
+  "New Dashboard":"צור מסנן מעודף",
+  "NEW DASHBOARD":"צור מסנן מעודף"
 }

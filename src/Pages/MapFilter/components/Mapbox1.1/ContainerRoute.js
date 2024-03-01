@@ -318,7 +318,7 @@ function VehicleRoute({
               startIcon={<FilterAlt />}
             >
               <Typography fontSize={"14px"} textTransform={"none"}>
-                Filter
+                {translate('Filter')}
               </Typography>
             </Button>
             <Popover
@@ -475,7 +475,7 @@ function VehicleRoute({
                       sx={{ color: "grey3.main", padding: "1px" }}
                       fontSize={"13px"}
                     >
-                      {translate(" Uncollected")}
+                      {translate("Uncollected")}
                     </Typography>
                   </Box>
                 }

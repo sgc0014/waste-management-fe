@@ -422,7 +422,7 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
             variant={"contained"}
             color="info"
           >
-            New Dashboard
+            {translate("New Dashboard")}
           </Button>
         </Box>
       </Popover>
