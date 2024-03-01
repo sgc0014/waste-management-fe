@@ -24,13 +24,33 @@ import { fetchGroupData } from "../../Redux/Action/workplanAction";
 import Loader from "../LayoutContainer/loader";
 import styles from "./layout.module.css";
 import { setExpandStatus } from "@/Redux/Action/newWorkplanAction";
-import { getAllSitesWithLimitedData, getSiteList } from "@/Redux/Action/siteAction";
-import { getAllRegionWithLimitedData, getRegionList } from "@/Redux/Action/regionAction";
-import { getAllCities, getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction";
-import { getAllZonesWithLimitedData, getZoneList } from "@/Redux/Action/zoneAction";
+import {
+  getAllSitesWithLimitedData,
+  getSiteList,
+} from "@/Redux/Action/siteAction";
+import {
+  getAllRegionWithLimitedData,
+  getRegionList,
+} from "@/Redux/Action/regionAction";
+import {
+  getAllCities,
+  getAllCitiesWithLimitedData,
+} from "@/Redux/Action/cityAction";
+import {
+  getAllZonesWithLimitedData,
+  getZoneList,
+} from "@/Redux/Action/zoneAction";
 import { getAllCustomers } from "@/Redux/Action/userAction";
-import { getAllContainers } from "@/API/Container/Container";
-import { GET_ALL_CONTAINER_SUCCESS } from "@/Redux/Action/types";
+import {
+  getAllContainers,
+  getAllContainersLimited,
+} from "@/API/Container/Container";
+import {
+  GET_ALL_CONTAINER_LIMITED_SUCCESS,
+  GET_ALL_CONTAINER_SUCCESS,
+} from "@/Redux/Action/types";
+import { getAllVehicleLimited } from "@/Redux/Action/fleetAction";
+import _ from "lodash";
 
 const drawerWidth = 100;
 
@@ -72,13 +92,13 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: "none",
   ...(expand
     ? {
-      height: "186px",
-      transition: "all .4s",
-    }
+        height: "186px",
+        transition: "all .4s",
+      }
     : {
-      height: "80px",
-      transition: "all .4s",
-    }),
+        height: "80px",
+        transition: "all .4s",
+      }),
 }));
 
 const LayoutContainer = ({ children }) => {
@@ -95,8 +115,19 @@ const LayoutContainer = ({ children }) => {
     repeat,
     period,
     previewMode,
+    searchWorkplanList,
+    driverList,
   } = useSelector((state) => state.workplanReducer);
 
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { allCustomer } = useSelector((state) => state.userReducer);
+  const { allContainersLimited } = useSelector(
+    (state) => state.containerReducer
+  );
 
   const {
     previewEditStatus: { enableEdit, activeTabEdit },
@@ -124,20 +155,20 @@ const LayoutContainer = ({ children }) => {
   });
 
   useEffect(() => {
-    setSelectedCity(selectedCity)
-  }, [selectedCity])
+    setSelectedCity(selectedCity);
+  }, [selectedCity]);
 
   useEffect(() => {
-    setSelectedZone(selectedZone)
-  }, [selectedZone])
+    setSelectedZone(selectedZone);
+  }, [selectedZone]);
 
   useEffect(() => {
-    setSelectedSite(selectedSite)
-  }, [selectedSite])
+    setSelectedSite(selectedSite);
+  }, [selectedSite]);
 
   useEffect(() => {
-    setSelectedRegion(selectedRegion)
-  }, [selectedRegion])
+    setSelectedRegion(selectedRegion);
+  }, [selectedRegion]);
 
   const [stateSelectedDate, setStateSelectedDate] = useState({
     name: "2023",
@@ -171,7 +202,9 @@ const LayoutContainer = ({ children }) => {
   const { loading: mapLoading, vssLoading } = useSelector(
     (state) => state.mapReducer
   );
-  const { loading, selectWorkplanLoading } = useSelector((state) => state.workplanReducer);
+  const { loading, selectWorkplanLoading, performanceLoading } = useSelector(
+    (state) => state.workplanReducer
+  );
 
   const handleFilter = () => {
     dispatch(
@@ -194,12 +227,6 @@ const LayoutContainer = ({ children }) => {
 
     handleClickAway();
   };
-
-  useEffect(() => {
-    dispatch(fetchWorkplan());
-    dispatch(fetchDriverList());
-    // dispatch(fetchWorkplanRule());
-  }, []);
 
   useEffect(() => {
     if (expand) {
@@ -247,30 +274,49 @@ const LayoutContainer = ({ children }) => {
   }, [activeTab]);
 
   useEffect(() => {
-    if ((expand && activeTab === "where") || router.pathname.includes('previewWorkplan') ) {
-
-      dispatch(getAllSitesWithLimitedData());
-      dispatch(getAllRegionWithLimitedData());
-      dispatch(getAllCitiesWithLimitedData());
-      dispatch(getAllZonesWithLimitedData());
-      dispatch(getAllCustomers())
-      getAllContainers(
-        1,
-        99999999999).then((response) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_SUCCESS,
-            payload: response?.data?.results,
-          });
-        })
+    if (_.isEmpty(Vehicles)) {
+      dispatch(getAllVehicleLimited());
     }
-
-
-  }, [expand, activeTab,router.pathname]);
+    if (_.isEmpty(Cities)) {
+      dispatch(getAllCitiesWithLimitedData());
+    }
+    if (_.isEmpty(Sites)) {
+      dispatch(getAllSitesWithLimitedData());
+    }
+    if (_.isEmpty(Zones)) {
+      dispatch(getAllZonesWithLimitedData());
+    }
+    if (_.isEmpty(Region)) {
+      dispatch(getAllRegionWithLimitedData());
+    }
+    if (_.isEmpty(allContainersLimited)) {
+      getAllContainersLimited(1, 99999999999).then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
+          payload: response?.data?.results,
+        });
+      });
+    }
+    if (!allCustomer?.results || _.isEmpty(allCustomer?.results)) {
+      dispatch(getAllCustomers());
+    }
+    if (
+      _.isEmpty(searchWorkplanList) 
+    ) {
+      dispatch(fetchWorkplan());
+    }
+    if (_.isEmpty(driverList)) {
+      dispatch(fetchDriverList());
+    }
+    dispatch(fetchGroupData());
+  }, []);
 
   console.log("eee", visited);
   return (
     <Box id="maintab">
-      {(loading || mapLoading || vssLoading || selectWorkplanLoading) && <Loader />}
+      {(loading || mapLoading || vssLoading || selectWorkplanLoading) && (
+        <Loader />
+      )}
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
