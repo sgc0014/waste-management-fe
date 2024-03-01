@@ -46,7 +46,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     selectedSite
   } = useSelector((state) => state.workplanReducer);
 
-  const { allContainers } = useSelector((state) => state.containerReducer);
+  const { allContainersLimited:allContainers } = useSelector((state) => state.containerReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
 

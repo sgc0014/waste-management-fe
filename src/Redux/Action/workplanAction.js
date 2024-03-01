@@ -210,7 +210,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       await Promise.all([
         axios3.get(`user/getContainerAndVehicleGroups/`),
         axios3.get(`/workplan/waste_category/`),
-        axios3.get(`/fleet/allVehicles/?&page=0&page_size=999999`)
+        // axios3.get(`/fleet/allVehicles/?&page=0&page_size=999999`)
       ]);
     let vehicleResponse = null;
     const userDetails = authState?.AuthData?.userDetails;
@@ -1274,6 +1274,7 @@ export const onSelectCurrentWorkplan =
               ? uniqBy(containerSensorResponse?.data, 'CONTAINER_ID')
               : [];
           }
+console.log('searchWorkplanList==>',searchWorkplanList)
 
           dispatch(
             setWorkplanAllFilter({
@@ -1281,7 +1282,7 @@ export const onSelectCurrentWorkplan =
               selectedWorkplanCountainers: allContainers,
               plannedContainerCount: data?.data?.containers?.length ?? 0,
               selectWorkplanLoading: false,
-              searchWorkplanList: searchWorkplanList
+              searchWorkplanList: searchWorkplanList && !!searchWorkplanList.length
                 ? searchWorkplanList.map((el) =>
                     el?.id === latestWorkplanDetail?.id
                       ? latestWorkplanDetail
@@ -1291,6 +1292,8 @@ export const onSelectCurrentWorkplan =
             })
           );
         } catch (error) {
+console.log('searchWorkplanList==>',searchWorkplanList,getState())
+          
           dispatch(
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
@@ -1298,7 +1301,7 @@ export const onSelectCurrentWorkplan =
               plannedContainerCount:0,
 
               selectWorkplanLoading: false,
-              searchWorkplanList: searchWorkplanList
+              searchWorkplanList: searchWorkplanList && !!searchWorkplanList.length
                 ? searchWorkplanList.map((el) =>
                     el?.id === latestWorkplanDetail?.id
                       ? latestWorkplanDetail
@@ -1531,7 +1534,7 @@ export const onSelectCurrentWorkplan =
       dispatch(
         setWorkplanAllFilter({
           selectedWorkplan: finalWorkplan,
-          searchWorkplanList: searchWorkplanList
+          searchWorkplanList:  searchWorkplanList && !!searchWorkplanList.length
             ? searchWorkplanList.map((el) =>
                 el?.id === finalWorkplan?.id ? finalWorkplan : el
               )
