@@ -38,6 +38,7 @@ import {
 } from "@/Redux/Action/regionAction";
 import { getAllVehicleTypes } from "@/Redux/Action/fleetTypeAction";
 import {
+  GET_ALL_CONTAINER_GROUP_LIMITED_SUCCESS,
   GET_ALL_CONTAINER_LIMITED_SUCCESS,
   GET_ALL_CONTAINER_SUCCESS,
 } from "@/Redux/Action/types";
@@ -51,12 +52,14 @@ import { getAllZonesWithLimitedData } from "@/Redux/Action/zoneAction";
 import { getAllVehicleLimited } from "@/Redux/Action/fleetAction";
 import { getAllCustomers } from "@/Redux/Action/userAction";
 import {
+  fetchDefaultSuccess,
   fetchDriverList,
   fetchGroupData,
   fetchWorkplan,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import { fetchDefaultData } from "@/Redux/Action/mapAction";
+import { getAllContainerGroupLimited } from "@/API/Container/ContainerGroup";
 
 const drawerWidth = 100;
 
@@ -122,8 +125,14 @@ const AppBar = styled(MuiAppBar, {
 const LayoutContainer = ({ children }) => {
   const dispatch = useDispatch();
   const router = useLocation();
-  const { favorite, vechiles } = useSelector((state) => state.filterReducer);
-  const { activeTab, expand } = useSelector((state) => state.workplanReducer);
+  const { favorite } = useSelector((state) => state.filterReducer);
+  const {
+    activeTab,
+    expand,
+    searchWorkplanList,
+    containerGroupOptions,
+    driverList,
+  } = useSelector((state) => state.workplanReducer);
 
   const [open, setOpen] = React.useState(false);
   const [openFavModal, setOpenFavModal] = React.useState(false);
@@ -196,20 +205,6 @@ const LayoutContainer = ({ children }) => {
   );
   const { allVehicleType } = useSelector((state) => state.fleetTypeReducer);
 
-  // useEffect(() => {
-  //   handleFilter(false);
-  // }, [
-  //   stateDashboardType,
-  //   stateSelectedCity,
-  //   stateSelectedRegion,
-  //   stateSelectedSite,
-  //   stateSelectedVechile,
-  //   stateSelectedLocation,
-  //   stateSelectedMeasure,
-  //   stateSelectedContainerMeasures,
-  //   stateGroupBy,
-  // ]);
-
   const setActiveTab = (value) => {
     dispatch(setWorkplanAllFilter({ activeTab: value ?? null }));
   };
@@ -254,6 +249,7 @@ const LayoutContainer = ({ children }) => {
   const { allContainersLimited } = useSelector(
     (state) => state.containerReducer
   );
+  const { allCustomer } = useSelector((state) => state.userReducer);
 
   useEffect(() => {
     if (_.isEmpty(Vehicles)) {
@@ -279,14 +275,43 @@ const LayoutContainer = ({ children }) => {
         });
       });
     }
-
-    dispatch(getAllCustomers());
-    dispatch(getAllLocationWithLimitedData());
-  
-    dispatch(fetchWorkplan());
-    dispatch(fetchDriverList());
-    dispatch(fetchGroupData());
+    if (!allCustomer?.results || _.isEmpty(allCustomer?.results)) {
+      dispatch(getAllCustomers());
+    }
+    if (_.isEmpty(searchWorkplanList)) {
+      dispatch(fetchWorkplan());
+    }
+    if (_.isEmpty(driverList)) {
+      dispatch(fetchDriverList());
+    }
+    if (_.isEmpty(allContainersLimited)) {
+      getAllContainersLimited(1, 99999999999).then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
+          payload: response?.data?.results,
+        });
+      });
+    }
+    if (_.isEmpty(containerGroupOptions)) {
+      getAllContainerGroupLimited(1, 99999999999).then((response) => {
+        dispatch(
+          fetchDefaultSuccess({
+            containerGroupOptions:
+              response?.data?.results.map((elem) => ({
+                name: elem?.name,
+                value: elem?.id,
+              })) ?? [],
+            containergroupResponse: response?.data?.results ?? [],
+          })
+        );
+        dispatch({
+          type: GET_ALL_CONTAINER_GROUP_LIMITED_SUCCESS,
+          payload: response?.data?.results,
+        });
+      });
+    }
   }, []);
+
 
   return (
     <Box>

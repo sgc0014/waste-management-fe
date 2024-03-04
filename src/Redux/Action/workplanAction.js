@@ -226,10 +226,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   console.log("defaulttesting");
 
   try {
-    const [groupResponse, ruleListResponse, vehicleListResponse] =
+    const [ruleListResponse, vehicleListResponse] =
       await Promise.all([
-        axios3.get(`user/getContainerAndVehicleGroups/`),
-        axios3.get(`/fleet/allVehicles/?&page=0&page_size=999999`),
+        axios3.get(`/workplan/waste_category/`),
+        // axios3.get(`/fleet/allVehicles/?&page=0&page_size=999999`)
       ]);
     let vehicleResponse = null;
     const userDetails = authState?.AuthData?.userDetails;
@@ -273,12 +273,47 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       inputVechiles = vehicleResponse?.data.map((elem) => elem?.PLATE_ID);
     }
 
-    if (groupResponse?.data) {
-      containerGroupOptions = groupResponse?.data?.container_groups.map(
-        (elem) => ({ name: elem?.name, id: elem?.id })
-      );
+   
+    console.log('vehicleListResponse', vehicleListResponse);
+
+    if (ruleListResponse?.data) {
+      ruleList = ruleListResponse?.data.map((data) => ({
+        ...data,
+        containers: !!data?.containers.length
+          ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
+          : [],
+        container_groups: !!data?.container_groups.length
+          ? data?.container_groups.map((el) => ({
+              name: el?.name,
+              value: el?.id
+            }))
+          : [],
+        container_regions: !!data?.container_regions.length
+          ? data?.container_regions.map((el) => ({
+              name: el?.name,
+              value: el?.id
+            }))
+          : [],
+        container_sites: !!data?.container_sites.length
+          ? data?.container_sites.map((el) => ({
+              name: el?.name,
+              value: el?.id
+            }))
+          : [],
+        larger_container_vehicles: !!data?.larger_container_vehicles.length
+          ? data?.larger_container_vehicles.map((el) => ({
+              name: el?.vehicle_name,
+              value: el?.id
+            }))
+          : [],
+        regular_bin_vehicles: !!data?.regular_bin_vehicles.length
+          ? data?.regular_bin_vehicles.map((el) => ({
+              name: el?.vehicle_name,
+              value: el?.id
+            }))
+          : []
+      }));
     }
-    console.log("vehicleListResponse", vehicleListResponse);
 
     if (vehicleListResponse?.data?.results) {
       vehicleListing = vehicleListResponse?.data?.results;
@@ -313,8 +348,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         containerSensorData,
         dumpingStations,
         containerGroupOptions,
-        containergroupResponse: groupResponse?.data?.container_groups,
-        inputVechiles,
+        inputVechiles
       })
     );
   } catch (error) {
@@ -1381,8 +1415,8 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
         regions: finalRegion,
         zones: finalZone,
         customer: finalCustomer,
-        // occurence_from: searchDateFrom,
-        // occurence_to: searchDateTo,
+        occurence_from: searchDateFrom,
+        occurence_to: searchDateTo,
         last_executed_date: searchExecutedDate,
         workplan_name: !!searchWord.length ? searchWord : undefined,
         status: !!searchStatus.length
@@ -1512,7 +1546,7 @@ export const onSelectWorkplan =
 export const onSelectCurrentWorkplan =
   (workplan, edit = false, noResult = false) =>
   async (dispatch, getState) => {
-    const { searchWorkplanList, ruleList, wasteOrigin } =
+    const { searchWorkplanList, selectedWorkplan, wasteOrigin } =
       getState().workplanReducer;
     try {
       const { data: latestWorkplanDetail } = await axios3.get(
@@ -1620,6 +1654,8 @@ export const onSelectCurrentWorkplan =
             })
           );
         }
+
+          dispatch(fetchWorkplanActualRoute());
 
         dispatch(fetchWorkplanPerformance());
       } else {
@@ -1756,8 +1792,11 @@ export const onSelectCurrentWorkplan =
           selectWorkplanLoading: false,
         })
       );
+      dispatch(fetchWorkplanActualRoute());
+      
     }
-    dispatch(fetchWorkplanActualRoute());
+   
+
   };
 
 export const selectWorkplan = (id, data) => {

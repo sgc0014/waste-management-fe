@@ -149,7 +149,18 @@ function Calendar({
   } = useSelector((state) => state.workplanReducer);
 
   const [value, setValue] = useState(0);
- 
+  
+  useEffect(() => {
+    if (repeat) {
+      if (repeat === "DAY") {
+        setValue(0);
+      } else if (repeat === "WEEK") {
+        setValue(1);
+      } else {
+        setValue(2);
+      }
+    }
+  }, []);
 
 
   const handleChange = (event, newValue) => {
