@@ -131,17 +131,8 @@ const CustomPickersDay = styled(PickersDay, {
   }),
 }));
 function Calendar({
-  stateSelectedDate,
-  setStateSelectedDate,
-  stateSelectedRange,
-  setStateSelectedRange,
-  stateIsFlexible,
-  setStateIsFlexible,
-  stateIsDynamicDate,
-  setStateIsDynamicDate,
-  setActiveTab,
-  enableEdit,
-  handleFilter,
+ setActiveTab,
+  
   handleShow
 }) {
   const dispatch = useDispatch();
@@ -158,39 +149,8 @@ function Calendar({
   } = useSelector((state) => state.workplanReducer);
 
   const [value, setValue] = useState(0);
-  const [date, setDate] = useState([null, null]);
-  const [selectedCalendarChip, setSelectedCalendarChip] = useState({
-    name: "Exact Dates",
-  });
-  const calendarChip = [
-    {
-      name: "Exact Dates",
-    },
-    {
-      name: "Last Day",
-      value: [moment().subtract(1, "days"), moment()],
-    },
-    {
-      name: "Last 7 Days",
-      value: [moment().subtract(7, "days"), moment()],
-    },
-    {
-      name: "Last 14 Days",
-      value: [moment().subtract(14, "days"), moment()],
-    },
-    {
-      name: "Last 30 Days",
-      value: [moment().subtract(30, "days"), moment()],
-    },
-  ];
+ 
 
-  useEffect(() => {
-    if (!isFlexible && dateTo && dateFrom) {
-      setDate([dateFrom, dateTo]);
-      setSelectedCalendarChip({ name });
-      // setSelectedCalendarChip
-    }
-  }, [dateFrom, isFlexible]);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -202,10 +162,12 @@ function Calendar({
         })
       );
     } else if (newValue === 1) {
-      setWorkplanAllFilter({
-        repeat: "WEEK",
-        day_week_month: ["Sunday"],
-      });
+      dispatch(
+        setWorkplanAllFilter({
+          repeat: 'WEEK',
+          day_week_month: ['Sunday']
+        })
+      );
     } else {
       dispatch(
         setWorkplanAllFilter({
@@ -299,38 +261,9 @@ function Calendar({
       })
     );
   };
-  const handleChangeDay = (event) => {
-    dispatch(
-      setWorkplanAllFilter({
-        period: event.target.value,
-      })
-    );
-  };
+ 
 
-  const month = () => {
-    const newYear = [moment().year(), moment().subtract("1", "year").year()];
-
-    let allMonths = [];
-    newYear.forEach((year) => {
-      moment.months().forEach((newMonth, index) => {
-        const data = {
-          name: newMonth,
-          year: year,
-          dateFrom: moment(`${year}-${index + 1}-01`)
-            .startOf("month")
-            .format("YYYY-MM-DD"),
-          dateTo: moment(`${year}-${index + 1}-01`)
-            .endOf("month")
-            .format("YYYY-MM-DD"),
-        };
-
-        allMonths.push(data);
-        return data;
-      });
-      return year;
-    });
-    return allMonths;
-  };
+  
   const weekName = () => {
     var date = moment();
     let dayNumber = 7;
@@ -388,11 +321,8 @@ function Calendar({
   };
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenEnd, setIsOpenEnd] = useState(false);
-  const [calendarDate, setCalendarDate] = useState(null);
-
+ 
   const anchorRef = React.useRef(null);
-  const anchorRef1 = React.useRef(null);
-  console.log("v", anchorRef, "anchorRef");
   const handleClose = (event) => {
     console.log("a", event, "event", "anchorRef", anchorRef);
 
@@ -407,26 +337,12 @@ function Calendar({
     setIsOpen(false);
   };
   const handleCloseEnd = (event) => {
-    console.log("a", event);
-    // if (
-    //   anchorRef.current &&
-    //   event &&
-    //   anchorRef.current.contains(event.target)
-    // ) {
-    //   return;
-    // }
+   
 
     setIsOpenEnd(false);
   };
 
-  const renderWeekPickerDay = (day, DateRangeDayProps) => {
-    return (
-      <CustomPickersDay
-        isExact={selectedCalendarChip?.name?.includes("Exact")}
-        {...DateRangeDayProps}
-      />
-    );
-  };
+
 
   const TimePart = () => {
     return (
