@@ -191,6 +191,7 @@ function Calendar({
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
+    console.log('newValue==>',newValue)
     if (newValue === 0) {
       dispatch(
         setWorkplanAllFilter({
@@ -199,10 +200,13 @@ function Calendar({
         })
       );
     } else if (newValue === 1) {
-      setWorkplanAllFilter({
-        repeat: 'WEEK',
-        day_week_month: ['Sunday']
-      });
+      dispatch(
+        setWorkplanAllFilter({
+          repeat: 'WEEK',
+          day_week_month: ['Sunday']
+        })
+      );
+    
     } else {
       dispatch(
         setWorkplanAllFilter({
