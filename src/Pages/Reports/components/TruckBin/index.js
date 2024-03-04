@@ -407,7 +407,7 @@ export function EnhancedTableHead(props) {
                   active={orderBy === headCell.id}
                   direction={orderBy === headCell.id ? order : "asc"}
                   onClick={createSortHandler(
-                    headCell?.nestedLayout
+                    headCell?.nestedLayout && !!headCell?.nestedLayout.length
                       ? headCell?.nestedLayout
                           .map((el) => el?.sortKey)
                           .join(",")
