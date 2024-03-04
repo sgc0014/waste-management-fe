@@ -397,7 +397,7 @@ const ThresholdAdd = ({}) => {
           </Box>
         </Box>
       </Box>
-      <Box p={"20px 0 20px 15px"} sx={{ height: "290px" }}>
+      <Box p={"20px 0 20px 15px"} sx={{ height: "252px" }}>
         {threshold_type.includes("PICKUP") ? (
           <>
             <Box mt={"14px"}>
@@ -573,49 +573,7 @@ const ThresholdAdd = ({}) => {
         </Box>
       </Box>
 
-      {/* <Box
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"space-between"}
-        marginBottom={"1rem"}
-      >
-        <BackButton
-          onClick={() => {
-            console.log("modeRule", modeRule, "enableTab", enableTab);
-            if (newRule) {
-              if (enableTab !== null) {
-                setEnableTab(null);
-              } else {
-                dispatch(
-                  setWorkplanAllFilter({
-                    newRule: null,
-                  })
-                );
-              }
-            } else {
-              setMode("list");
-            }
-          }}
-        />
-        {newRule ? (
-          <ContainedButton
-            disabled={ruleLoading}
-            showIcon={false}
-            bgColor="#A1A5B7"
-            onClick={() => handleSaveRule()}
-          >
-            Save Rule{" "}
-          </ContainedButton>
-        ) : (
-          <ContainedButton
-            disabled={thresholdLoading}
-            showIcon={false}
-            onClick={handleSaveThreshold}
-          >
-            Save Threshold{" "}
-          </ContainedButton>
-        )}
-      </Box> */}
+   
     </Box>
   );
 };

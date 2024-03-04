@@ -5,6 +5,7 @@ import {
   TextField,
   InputAdornment,
   Typography,
+  styled,
 } from "@mui/material";
 import { Box } from "@mui/system";
 import React, { memo } from "react";
@@ -12,7 +13,25 @@ import { Search } from "@mui/icons-material";
 import { isArray } from "lodash";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { translate } from "@/helpers/common";
-import { StyledButton, CheckboxLabel } from "./SinglePolicy";
+
+const StyledButton = styled((props) => {
+  const { ...other } = props;
+  return <Button {...other} />;
+})(({ theme }) => ({
+  background: "rgba(245, 248, 250, 1)",
+  width: "100%",
+  padding: "13px 8px",
+}));
+const CheckboxLabel = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: "14px",
+  lineHeight: "19px",
+  color: "#7E8299",
+  textTransform: "uppercase",
+}));
 
 export const AddMoreTypes = memo(
   ({
@@ -26,6 +45,8 @@ export const AddMoreTypes = memo(
     title,
     driver = false,
     altDesign = false,
+    header,
+    selectHeader,
   }) => {
     const [anchorEl, setAnchorEl] = React.useState(null);
 
@@ -41,8 +62,6 @@ export const AddMoreTypes = memo(
 
     const [selectedOptions, setSelectedOptions] = React.useState([]);
     React.useEffect(() => {
-      console.log("vehicle 11", selected);
-
       if (selected) {
         setSelectedOptions(selected);
       }
@@ -87,7 +106,6 @@ export const AddMoreTypes = memo(
           display={"flex"}
           alignItems={"center"}
           gap={"0"}
-          sx={{ padding: "3px 10px" }}
         >
           {altDesign ? (
             <Box
@@ -107,7 +125,7 @@ export const AddMoreTypes = memo(
                       : "rgba(50, 146, 235, 1)",
                 }}
               >
-                {driver ? "Assign Driver" : "Assign Vehicle ID"}
+                {header ?? (driver ? "Assign Driver" : "Assign Vehicle ID")}
               </Typography>
 
               <StyledButton onClick={handleClick}>
@@ -121,11 +139,10 @@ export const AddMoreTypes = memo(
                         : "rgba(50, 146, 235, 1)",
                   }}
                 >
-                  Select
+                  {selectHeader ?? "Select"}
                 </Typography>
               </StyledButton>
             </Box>
-            
           ) : (
             <StyledButton onClick={handleClick}>
               <Typography
@@ -145,8 +162,8 @@ export const AddMoreTypes = memo(
           anchorEl={anchorEl}
           onClose={handleClose}
           anchorOrigin={{
-            vertical: "bottom",
-            horizontal: "left",
+            vertical: "top",
+            horizontal: "right",
           }}
           disableScrollLock={true}
           PaperProps={{
