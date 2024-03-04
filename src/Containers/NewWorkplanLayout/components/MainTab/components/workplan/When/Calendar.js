@@ -1,9 +1,9 @@
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import CloseIcon from '@mui/icons-material/Close';
-import DoneIcon from '@mui/icons-material/Done';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import { translate } from '@/helpers/common';
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import CloseIcon from "@mui/icons-material/Close";
+import DoneIcon from "@mui/icons-material/Done";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { translate } from "@/helpers/common";
 import {
   Chip,
   ClickAwayListener,
@@ -12,122 +12,122 @@ import {
   Typography as MuiTypography,
   Select,
   TextField,
-  styled
-} from '@mui/material';
-import { Box } from '@mui/system';
-import moment from 'moment';
-import React, { Fragment, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import Slider from 'react-slick';
-import 'slick-carousel/slick/slick-theme.css';
-import 'slick-carousel/slick/slick.css';
-import { StyledTab, StyledTabs } from '@/Components/CustomTabs';
+  styled,
+} from "@mui/material";
+import { Box } from "@mui/system";
+import moment from "moment";
+import React, { Fragment, useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick-theme.css";
+import "slick-carousel/slick/slick.css";
+import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
 import {
   DatePicker,
   LocalizationProvider,
   DateRangePickerDay as PickersDay,
-  StaticDateRangePicker
-} from '@/Components/DatePickers';
-import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
-import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
-import CalendarTodayIcon from '@/assets/images/calendar.svg';
-import { BackButton, ContainedButton } from '@/Components/Buttons';
-import SingleCalendarPicker from '@/Components/SingleCalendarPicker';
-import { toast } from 'react-toastify';
-import Icon from '@/assets/images/instant.svg';
+  StaticDateRangePicker,
+} from "@/Components/DatePickers";
+import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import CalendarTodayIcon from "@/assets/images/calendar.svg";
+import { BackButton, ContainedButton } from "@/Components/Buttons";
+import SingleCalendarPicker from "@/Components/SingleCalendarPicker";
+import { toast } from "react-toastify";
+import Icon from "@/assets/images/instant.svg";
 const Typography = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'open'
+  shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open, expand }) => ({
-  fontSize: '15px',
+  fontSize: "15px",
   fontWeight: 500,
-  lineHeight: '23.5px'
+  lineHeight: "23.5px",
 }));
 
 const Typography4 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'open'
+  shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open, expand }) => ({
-  fontSize: '13px',
+  fontSize: "13px",
   fontWeight: 400,
-  lineHeight: '23.5px'
+  lineHeight: "23.5px",
 }));
 
 const CustomPickersDay = styled(PickersDay, {
   shouldForwardProp: (prop) =>
-    prop !== 'isExact' && prop !== 'isFirstDay' && prop !== 'isLastDay'
+    prop !== "isExact" && prop !== "isFirstDay" && prop !== "isLastDay",
 })(({ theme, dayIsBetween, isFirstDay, isLastDay, isExact }) => ({
   ...(!isExact && {
-    '.Mui-selected': {
-      background: '#8260CA',
-      color: '#fff'
+    ".Mui-selected": {
+      background: "#8260CA",
+      color: "#fff",
     },
-    '&.Mui-selected:hover': {
-      background: '#8260CA',
-      color: '#fff'
+    "&.Mui-selected:hover": {
+      background: "#8260CA",
+      color: "#fff",
     },
-    '&.Mui-selected:focus': {
-      background: '#8260CA',
-      color: '#fff'
+    "&.Mui-selected:focus": {
+      background: "#8260CA",
+      color: "#fff",
     },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight':
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
       {
         background:
-          'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-        color: '#fff',
-        '&>div>button': {
-          color: '#fff'
-        }
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+        color: "#fff",
+        "&>div>button": {
+          color: "#fff",
+        },
       },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover':
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover":
       {
         background:
-          'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-        color: '#fff',
-        '&>div>button': {
-          color: '#fff'
-        }
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+        color: "#fff",
+        "&>div>button": {
+          color: "#fff",
+        },
       },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus':
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus":
       {
         background:
-          'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-        color: '#fff',
-        '&>div>button': {
-          color: '#fff'
-        }
-      }
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+        color: "#fff",
+        "&>div>button": {
+          color: "#fff",
+        },
+      },
   }),
 
   ...(isExact && {
-    '.Mui-selected': {
-      background: '#000000',
-      color: '#fff'
+    ".Mui-selected": {
+      background: "#000000",
+      color: "#fff",
     },
-    '.Mui-selected:hover': {
-      background: '#000000',
-      color: '#fff'
+    ".Mui-selected:hover": {
+      background: "#000000",
+      color: "#fff",
     },
-    '.Mui-selected:focus': {
-      background: '#000000',
-      color: '#fff'
+    ".Mui-selected:focus": {
+      background: "#000000",
+      color: "#fff",
     },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight':
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
       {
-        background: '#F1F1F1',
-        color: '#000'
+        background: "#F1F1F1",
+        color: "#000",
       },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval':
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval":
       {
-        color: '#000'
+        color: "#000",
       },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:hover':
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:hover":
       {
-        color: '#000'
+        color: "#000",
       },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:focus':
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:focus":
       {
-        color: '#000'
-      }
-  })
+        color: "#000",
+      },
+  }),
 }));
 function Calendar({
   stateSelectedDate,
@@ -139,7 +139,7 @@ function Calendar({
   stateIsDynamicDate,
   setStateIsDynamicDate,
   setActiveTab,
-  enableEdit
+  enableEdit,
 }) {
   const dispatch = useDispatch();
   const {
@@ -151,36 +151,26 @@ function Calendar({
     period,
     day_week_month,
     previewMode,
-    end_date
+    end_date,
   } = useSelector((state) => state.workplanReducer);
 
   const [value, setValue] = useState(0);
   const [date, setDate] = useState([null, null]);
   const [selectedCalendarChip, setSelectedCalendarChip] = useState({
-    name: 'Exact Dates'
+    name: "Exact Dates",
   });
-  const calendarChip = [
-    {
-      name: 'Exact Dates'
-    },
-    {
-      name: 'Last Day',
-      value: [moment().subtract(1, 'days'), moment()]
-    },
-    {
-      name: 'Last 7 Days',
-      value: [moment().subtract(7, 'days'), moment()]
-    },
-    {
-      name: 'Last 14 Days',
-      value: [moment().subtract(14, 'days'), moment()]
-    },
-    {
-      name: 'Last 30 Days',
-      value: [moment().subtract(30, 'days'), moment()]
-    }
-  ];
 
+  useEffect(() => {
+    if (repeat) {
+      if (repeat === "DAY") {
+        setValue(0);
+      } else if (repeat === "WEEK") {
+        setValue(1);
+      } else {
+        setValue(2);
+      }
+    }
+  }, []);
   useEffect(() => {
     if (!isFlexible && dateTo && dateFrom) {
       setDate([dateFrom, dateTo]);
@@ -191,23 +181,26 @@ function Calendar({
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
+    console.log("newValue==>", newValue);
     if (newValue === 0) {
       dispatch(
         setWorkplanAllFilter({
-          repeat: 'DAY',
-          day_week_month: []
+          repeat: "DAY",
+          day_week_month: [],
         })
       );
     } else if (newValue === 1) {
-      setWorkplanAllFilter({
-        repeat: 'WEEK',
-        day_week_month: ['Sunday']
-      });
+      dispatch(
+        setWorkplanAllFilter({
+          repeat: "WEEK",
+          day_week_month: ["Sunday"],
+        })
+      );
     } else {
       dispatch(
         setWorkplanAllFilter({
-          repeat: 'INSTANT',
-          day_week_month: []
+          repeat: "INSTANT",
+          day_week_month: [],
         })
       );
     }
@@ -220,7 +213,7 @@ function Calendar({
     Wednesday: 3,
     Thursday: 4,
     Friday: 5,
-    Saturday: 6
+    Saturday: 6,
   };
   const monthOrder = {
     January: 0,
@@ -234,34 +227,34 @@ function Calendar({
     September: 8,
     October: 9,
     November: 10,
-    December: 11
+    December: 11,
   };
   const handleSetSelectedDate = (name) => {
     let final = [];
     if (day_week_month.find((el) => el === name)) {
       final = day_week_month.filter((el) => el !== name);
-      if (repeat === 'WEEK') {
+      if (repeat === "WEEK") {
         final = final.sort((a, b) => weekOrder[a] - weekOrder[b]);
-      } else if (repeat === 'MONTH') {
+      } else if (repeat === "MONTH") {
         final = final.sort((a, b) => monthOrder[a] - monthOrder[b]);
       }
 
       dispatch(
         setWorkplanAllFilter({
-          day_week_month: final
+          day_week_month: final,
         })
       );
     } else {
       final = [...day_week_month, name];
-      if (repeat === 'WEEK') {
+      if (repeat === "WEEK") {
         final = final.sort((a, b) => weekOrder[a] - weekOrder[b]);
-      } else if (repeat === 'MONTH') {
+      } else if (repeat === "MONTH") {
         final = final.sort((a, b) => monthOrder[a] - monthOrder[b]);
       }
 
       dispatch(
         setWorkplanAllFilter({
-          day_week_month: final
+          day_week_month: final,
         })
       );
     }
@@ -271,8 +264,8 @@ function Calendar({
       setWorkplanAllFilter({
         start_time: {
           ...start_time,
-          hours: event.target.value
-        }
+          hours: event.target.value,
+        },
       })
     );
   };
@@ -281,8 +274,8 @@ function Calendar({
       setWorkplanAllFilter({
         start_time: {
           ...start_time,
-          minutes: event.target.value
-        }
+          minutes: event.target.value,
+        },
       })
     );
   };
@@ -291,21 +284,21 @@ function Calendar({
       setWorkplanAllFilter({
         start_time: {
           ...start_time,
-          type: event.target.value
-        }
+          type: event.target.value,
+        },
       })
     );
   };
   const handleChangeDay = (event) => {
     dispatch(
       setWorkplanAllFilter({
-        period: event.target.value
+        period: event.target.value,
       })
     );
   };
 
   const month = () => {
-    const newYear = [moment().year(), moment().subtract('1', 'year').year()];
+    const newYear = [moment().year(), moment().subtract("1", "year").year()];
 
     let allMonths = [];
     newYear.forEach((year) => {
@@ -314,11 +307,11 @@ function Calendar({
           name: newMonth,
           year: year,
           dateFrom: moment(`${year}-${index + 1}-01`)
-            .startOf('month')
-            .format('YYYY-MM-DD'),
+            .startOf("month")
+            .format("YYYY-MM-DD"),
           dateTo: moment(`${year}-${index + 1}-01`)
-            .endOf('month')
-            .format('YYYY-MM-DD')
+            .endOf("month")
+            .format("YYYY-MM-DD"),
         };
 
         allMonths.push(data);
@@ -333,16 +326,16 @@ function Calendar({
     let dayNumber = 7;
     let weekName = [];
     for (let index = 1; index <= 7; index++) {
-      let dayString = date.day(index).format('dddd');
+      let dayString = date.day(index).format("dddd");
       const data = {
         name: dayString,
         year: moment().year(),
         dateFrom: moment(`${moment().year()}-${index + 1}-01`)
-          .startOf('month')
-          .format('YYYY-MM-DD'),
+          .startOf("month")
+          .format("YYYY-MM-DD"),
         dateTo: moment(`${moment().year()}-${index + 1}-01`)
-          .endOf('month')
-          .format('YYYY-MM-DD')
+          .endOf("month")
+          .format("YYYY-MM-DD"),
       };
       weekName.push(data);
     }
@@ -354,7 +347,7 @@ function Calendar({
     return (
       <ArrowForwardIcon
         className={className}
-        style={{ ...style, display: 'block', fill: '#000' }}
+        style={{ ...style, display: "block", fill: "#000" }}
         onClick={onClick}
       />
     );
@@ -365,7 +358,7 @@ function Calendar({
     return (
       <ArrowBackIcon
         className={className}
-        style={{ ...style, display: 'block', fill: '#000' }}
+        style={{ ...style, display: "block", fill: "#000" }}
         onClick={onClick}
       />
     );
@@ -377,7 +370,7 @@ function Calendar({
     slidesToShow: 5,
     slidesToScroll: 1,
     nextArrow: <SampleNextArrow />,
-    prevArrow: <SamplePrevArrow />
+    prevArrow: <SamplePrevArrow />,
   };
 
   const checkIfFuture = (dateToCheck) => {
@@ -389,9 +382,9 @@ function Calendar({
 
   const anchorRef = React.useRef(null);
   const anchorRef1 = React.useRef(null);
-  console.log('v', anchorRef, 'anchorRef');
+  console.log("v", anchorRef, "anchorRef");
   const handleClose = (event) => {
-    console.log('a', event, 'event', 'anchorRef', anchorRef);
+    console.log("a", event, "event", "anchorRef", anchorRef);
 
     if (
       anchorRef.current &&
@@ -404,7 +397,7 @@ function Calendar({
     setIsOpen(false);
   };
   const handleCloseEnd = (event) => {
-    console.log('a', event);
+    console.log("a", event);
     // if (
     //   anchorRef.current &&
     //   event &&
@@ -419,7 +412,7 @@ function Calendar({
   const renderWeekPickerDay = (day, DateRangeDayProps) => {
     return (
       <CustomPickersDay
-        isExact={selectedCalendarChip?.name?.includes('Exact')}
+        isExact={selectedCalendarChip?.name?.includes("Exact")}
         {...DateRangeDayProps}
       />
     );
@@ -428,23 +421,23 @@ function Calendar({
   const TimePart = () => {
     return (
       <Box
-        display={'flex'}
-        justifyContent={'center'}
-        flexDirection={'column'}
-        alignItems={'center'}
-        gap={'10px'}
-        flexWrap={'wrap'}
+        display={"flex"}
+        justifyContent={"center"}
+        flexDirection={"column"}
+        alignItems={"center"}
+        gap={"10px"}
+        flexWrap={"wrap"}
       >
         <Typography
-          sx={{ width: '100%', textAlign: 'left', paddingBottom: '10px' }}
+          sx={{ width: "100%", textAlign: "left", paddingBottom: "10px" }}
         >
-          {translate('Set Start & End Date for the Workplan?')}
+          {translate("Set Start & End Date for the Workplan?")}
         </Typography>
         <Box>
-          <Box display={'flex'} alignItems={'center'} gap={'20px'}>
+          <Box display={"flex"} alignItems={"center"} gap={"20px"}>
             <Box>
-              <Typography sx={{ fontSize: '13px', fontWeight: 400 }}>
-                {translate('Start Date')}
+              <Typography sx={{ fontSize: "13px", fontWeight: 400 }}>
+                {translate("Start Date")}
               </Typography>
               <LocalizationProvider dateAdapter={AdapterMoment}>
                 <ClickAwayListener onClickAway={handleClose}>
@@ -453,7 +446,7 @@ function Calendar({
                     onChange={(newValue) => {
                       dispatch(
                         setWorkplanAllFilter({
-                          start_date: moment(newValue).format('YYYY-MM-DD')
+                          start_date: moment(newValue).format("YYYY-MM-DD"),
                         })
                       );
                       setIsOpen(false);
@@ -463,63 +456,63 @@ function Calendar({
               </LocalizationProvider>
             </Box>
             <Box>
-              <Typography sx={{ fontSize: '13px', fontWeight: 400 }}>
-                {translate('Start Time')}
+              <Typography sx={{ fontSize: "13px", fontWeight: 400 }}>
+                {translate("Start Time")}
               </Typography>
-              <Box display={'flex'} alignItems={'center'} gap={'6px'}>
+              <Box display={"flex"} alignItems={"center"} gap={"6px"}>
                 <Select
                   value={start_time?.hours}
                   onChange={handleChangeHour}
                   disablePortal
-                  style={{ height: '35px' }}
+                  style={{ height: "35px" }}
                   IconComponent={KeyboardArrowDownIcon}
                 >
-                  <MenuItem value={'01'}>01</MenuItem>
-                  <MenuItem value={'02'}>02</MenuItem>
-                  <MenuItem value={'03'}>03</MenuItem>
-                  <MenuItem value={'04'}>04</MenuItem>
-                  <MenuItem value={'05'}>05</MenuItem>
-                  <MenuItem value={'06'}>06</MenuItem>
-                  <MenuItem value={'07'}>07</MenuItem>
-                  <MenuItem value={'08'}>08</MenuItem>
-                  <MenuItem value={'09'}>09</MenuItem>
-                  <MenuItem value={'10'}>10</MenuItem>
-                  <MenuItem value={'11'}>11</MenuItem>
-                  <MenuItem value={'12'}>12</MenuItem>
+                  <MenuItem value={"01"}>01</MenuItem>
+                  <MenuItem value={"02"}>02</MenuItem>
+                  <MenuItem value={"03"}>03</MenuItem>
+                  <MenuItem value={"04"}>04</MenuItem>
+                  <MenuItem value={"05"}>05</MenuItem>
+                  <MenuItem value={"06"}>06</MenuItem>
+                  <MenuItem value={"07"}>07</MenuItem>
+                  <MenuItem value={"08"}>08</MenuItem>
+                  <MenuItem value={"09"}>09</MenuItem>
+                  <MenuItem value={"10"}>10</MenuItem>
+                  <MenuItem value={"11"}>11</MenuItem>
+                  <MenuItem value={"12"}>12</MenuItem>
                 </Select>
                 <Select
                   value={start_time?.minutes}
                   onChange={handleChangeMin}
                   disablePortal
                   IconComponent={KeyboardArrowDownIcon}
-                  style={{ height: '35px' }}
+                  style={{ height: "35px" }}
                 >
-                  <MenuItem value={'00'}>00</MenuItem>
-                  <MenuItem value={'10'}>10</MenuItem>
-                  <MenuItem value={'20'}>20</MenuItem>
-                  <MenuItem value={'30'}>30</MenuItem>
-                  <MenuItem value={'40'}>40</MenuItem>
-                  <MenuItem value={'50'}>50</MenuItem>
-                  <MenuItem value={'60'}>60</MenuItem>
+                  <MenuItem value={"00"}>00</MenuItem>
+                  <MenuItem value={"10"}>10</MenuItem>
+                  <MenuItem value={"20"}>20</MenuItem>
+                  <MenuItem value={"30"}>30</MenuItem>
+                  <MenuItem value={"40"}>40</MenuItem>
+                  <MenuItem value={"50"}>50</MenuItem>
+                  <MenuItem value={"60"}>60</MenuItem>
                 </Select>
                 <Select
                   value={start_time?.type}
                   onChange={handleChangeType}
                   disablePortal
                   IconComponent={KeyboardArrowDownIcon}
-                  style={{ height: '35px' }}
+                  style={{ height: "35px" }}
                 >
-                  <MenuItem value={'am'}>AM</MenuItem>
-                  <MenuItem value={'pm'}>PM</MenuItem>
+                  <MenuItem value={"am"}>AM</MenuItem>
+                  <MenuItem value={"pm"}>PM</MenuItem>
                 </Select>
               </Box>
             </Box>
           </Box>
 
           <Box>
-            <Box pt={'13px'}>
-              <Typography sx={{ fontSize: '13px', fontWeight: 400 }}>
-                {translate('End Date')}
+            <Box pt={"13px"}>
+              <Typography sx={{ fontSize: "13px", fontWeight: 400 }}>
+                {translate("End Date")}
               </Typography>
               <LocalizationProvider dateAdapter={AdapterMoment}>
                 <ClickAwayListener onClickAway={handleCloseEnd}>
@@ -531,7 +524,7 @@ function Calendar({
                         moment(start_date).isAfter(moment(newValue))
                       ) {
                         toast.error(
-                          'Start date cannot be later than end date.'
+                          "Start date cannot be later than end date."
                         );
                         setIsOpen(false);
 
@@ -539,7 +532,7 @@ function Calendar({
                       }
                       dispatch(
                         setWorkplanAllFilter({
-                          end_date: moment(newValue).format('YYYY-MM-DD')
+                          end_date: moment(newValue).format("YYYY-MM-DD"),
                         })
                       );
                       setIsOpen(false);
@@ -555,17 +548,17 @@ function Calendar({
   };
 
   return (
-    <Box p={'20px 0'}>
-      <Box p={'0 20px'}>
-        <StyledTabs customWidth={'679px'} value={value} onChange={handleChange}>
-          <StyledTab whereSection={true} label={translate('Daily')} />
-          <StyledTab whereSection={true} label={translate('Weekly')} />
+    <Box p={"20px 0"}>
+      <Box p={"0 20px"}>
+        <StyledTabs customWidth={"679px"} value={value} onChange={handleChange}>
+          <StyledTab whereSection={true} label={translate("Daily")} />
+          <StyledTab whereSection={true} label={translate("Weekly")} />
           <StyledTab
             whereSection={true}
             label={
-              <Typography sx={{ fontWeight: '400' }}>
-                <img style={{ marginRight: '5px' }} src={Icon} alt={'icon'} />
-                {translate('Instant')}
+              <Typography sx={{ fontWeight: "400" }}>
+                <img style={{ marginRight: "5px" }} src={Icon} alt={"icon"} />
+                {translate("Instant")}
               </Typography>
             }
           />
@@ -573,19 +566,19 @@ function Calendar({
       </Box>
       {value === 0 ? (
         <Box
-          pt={'32px '}
-          maxHeight={'500px'}
-          minHeight={'323px'}
-          overflow={'auto'}
+          pt={"32px "}
+          maxHeight={"500px"}
+          minHeight={"323px"}
+          overflow={"auto"}
         >
           <Box
-            padding={'16px 11px'}
-            display={'flex'}
-            alignItems={'flex-start'}
-            gap={'20px'}
+            padding={"16px 11px"}
+            display={"flex"}
+            alignItems={"flex-start"}
+            gap={"20px"}
           >
-            <Box p={'0 20px'}>
-              <Typography sx={{ color: '#181C3280' }} fontSize={'14px'}>
+            <Box p={"0 20px"}>
+              <Typography sx={{ color: "#181C3280" }} fontSize={"14px"}>
                 Repeat Period
               </Typography>
             </Box>
@@ -594,105 +587,105 @@ function Calendar({
         </Box>
       ) : value === 1 ? (
         <Box
-          pt={'32px '}
-          maxHeight={'500px'}
-          minHeight={'323px'}
-          overflow={'auto'}
+          pt={"32px "}
+          maxHeight={"500px"}
+          minHeight={"323px"}
+          overflow={"auto"}
         >
           <Box
-            padding={'16px 11px'}
-            display={'flex'}
-            alignItems={'flex-start'}
-            gap={'20px'}
+            padding={"16px 11px"}
+            display={"flex"}
+            alignItems={"flex-start"}
+            gap={"20px"}
           >
-            <Box p={'0 20px'}>
-              <Typography sx={{ color: '#181C3280' }} fontSize={'14px'}>
+            <Box p={"0 20px"}>
+              <Typography sx={{ color: "#181C3280" }} fontSize={"14px"}>
                 Repeat Period
               </Typography>
             </Box>
             <Box
-              display={'flex'}
-              justifyContent={'center'}
-              flexDirection={'column'}
-              alignItems={'flex-start'}
-              gap={'10px'}
-              flexWrap={'wrap'}
+              display={"flex"}
+              justifyContent={"center"}
+              flexDirection={"column"}
+              alignItems={"flex-start"}
+              gap={"10px"}
+              flexWrap={"wrap"}
             >
               <TimePart />
 
               <Box>
                 <Typography
                   sx={{
-                    paddingBottom: '10px',
-                    textAlign: 'center'
+                    paddingBottom: "10px",
+                    textAlign: "center",
                   }}
                 >
-                  {translate('Set Start Day of the Week')}
+                  {translate("Set Start Day of the Week")}
                 </Typography>
                 <Box
-                  display={'flex'}
-                  justifyContent={'center'}
-                  gap={'8px'}
-                  position={'relative'}
-                  width={'100%'}
-                  p={'1px 9px 9px'}
+                  display={"flex"}
+                  justifyContent={"center"}
+                  gap={"8px"}
+                  position={"relative"}
+                  width={"100%"}
+                  p={"1px 9px 9px"}
                 >
                   {weekName()
                     .slice(0, 4)
                     .map((data) => (
                       <div>
                         <Box
-                          sx={{ cursor: 'pointer' }}
-                          height={'55px'}
-                          borderRadius={'12px'}
-                          border={'1px solid #EBEBEB'}
-                          width={'100px'}
-                          display={'flex'}
-                          justifyContent={'center'}
-                          flexDirection={'column'}
-                          alignItems={'center'}
-                          bgcolor={'transparent'}
-                          position={'relative'}
+                          sx={{ cursor: "pointer" }}
+                          height={"55px"}
+                          borderRadius={"12px"}
+                          border={"1px solid #EBEBEB"}
+                          width={"100px"}
+                          display={"flex"}
+                          justifyContent={"center"}
+                          flexDirection={"column"}
+                          alignItems={"center"}
+                          bgcolor={"transparent"}
+                          position={"relative"}
                           onClick={() => {
                             handleSetSelectedDate(data?.name);
                           }}
                         >
                           <Box
-                            display={'flex'}
-                            justifyContent={'space-between'}
-                            alignItems={'center'}
-                            flexDirection={'row'}
-                            width={'100%'}
-                            padding={'1px 6px'}
-                            height={'22px'}
-                            position={'absolute'}
-                            top={'0px'}
+                            display={"flex"}
+                            justifyContent={"space-between"}
+                            alignItems={"center"}
+                            flexDirection={"row"}
+                            width={"100%"}
+                            padding={"1px 6px"}
+                            height={"22px"}
+                            position={"absolute"}
+                            top={"0px"}
                           >
                             {day_week_month.includes(data?.name) && (
                               <Fragment>
                                 <IconButton
                                   sx={{
-                                    width: '14px',
-                                    height: '14px',
-                                    background: '#E6E6E6'
+                                    width: "14px",
+                                    height: "14px",
+                                    background: "#E6E6E6",
                                   }}
                                 >
                                   <CloseIcon
-                                    sx={{ width: '7px ', height: '7px' }}
+                                    sx={{ width: "7px ", height: "7px" }}
                                   />
                                 </IconButton>
                                 <IconButton
                                   sx={{
-                                    width: '14px',
-                                    height: '14px',
-                                    bgcolor: 'success.main'
+                                    width: "14px",
+                                    height: "14px",
+                                    bgcolor: "success.main",
                                   }}
                                 >
                                   <DoneIcon
                                     sx={{
-                                      width: '7px ',
-                                      height: '7px',
-                                      color: '#fff'
+                                      width: "7px ",
+                                      height: "7px",
+                                      color: "#fff",
                                     }}
                                   />
                                 </IconButton>
@@ -706,69 +699,69 @@ function Calendar({
                     ))}
                 </Box>
                 <Box
-                  display={'flex'}
-                  justifyContent={'center'}
-                  gap={'8px'}
-                  position={'relative'}
-                  width={'100%'}
-                  p={'10px 9px 10px'}
+                  display={"flex"}
+                  justifyContent={"center"}
+                  gap={"8px"}
+                  position={"relative"}
+                  width={"100%"}
+                  p={"10px 9px 10px"}
                 >
                   {weekName()
                     .slice(4)
                     .map((data) => (
                       <div>
                         <Box
-                          sx={{ cursor: 'pointer' }}
-                          height={'55px'}
-                          borderRadius={'12px'}
-                          border={'1px solid #EBEBEB'}
-                          width={'100px'}
-                          display={'flex'}
-                          justifyContent={'center'}
-                          flexDirection={'column'}
-                          alignItems={'center'}
-                          bgcolor={'transparent'}
-                          position={'relative'}
+                          sx={{ cursor: "pointer" }}
+                          height={"55px"}
+                          borderRadius={"12px"}
+                          border={"1px solid #EBEBEB"}
+                          width={"100px"}
+                          display={"flex"}
+                          justifyContent={"center"}
+                          flexDirection={"column"}
+                          alignItems={"center"}
+                          bgcolor={"transparent"}
+                          position={"relative"}
                           onClick={() => {
                             handleSetSelectedDate(data?.name);
                           }}
                         >
                           <Box
-                            display={'flex'}
-                            justifyContent={'space-between'}
-                            alignItems={'center'}
-                            flexDirection={'row'}
-                            width={'100%'}
-                            padding={'1px 6px'}
-                            height={'22px'}
-                            position={'absolute'}
-                            top={'0px'}
+                            display={"flex"}
+                            justifyContent={"space-between"}
+                            alignItems={"center"}
+                            flexDirection={"row"}
+                            width={"100%"}
+                            padding={"1px 6px"}
+                            height={"22px"}
+                            position={"absolute"}
+                            top={"0px"}
                           >
                             {day_week_month.includes(data?.name) && (
                               <Fragment>
                                 <IconButton
                                   sx={{
-                                    width: '15px',
-                                    height: '15px',
-                                    background: '#E6E6E6'
+                                    width: "15px",
+                                    height: "15px",
+                                    background: "#E6E6E6",
                                   }}
                                 >
                                   <CloseIcon
-                                    sx={{ width: '7px ', height: '7px' }}
+                                    sx={{ width: "7px ", height: "7px" }}
                                   />
                                 </IconButton>
                                 <IconButton
                                   sx={{
-                                    width: '15px',
-                                    height: '15px',
-                                    bgcolor: 'success.main'
+                                    width: "15px",
+                                    height: "15px",
+                                    bgcolor: "success.main",
                                   }}
                                 >
                                   <DoneIcon
                                     sx={{
-                                      width: '7px ',
-                                      height: '7px',
-                                      color: '#fff'
+                                      width: "7px ",
+                                      height: "7px",
+                                      color: "#fff",
                                     }}
                                   />
                                 </IconButton>
@@ -787,49 +780,49 @@ function Calendar({
         </Box>
       ) : (
         <Box
-          display={'flex'}
-          alignItems={'center'}
-          flexDirection={'column'}
-          justifyContent={'start'}
-          minHeight={'300px'}
-          pt={'35px'}
+          display={"flex"}
+          alignItems={"center"}
+          flexDirection={"column"}
+          justifyContent={"start"}
+          minHeight={"300px"}
+          pt={"35px"}
         >
-          <Typography>{translate('Run Workplan Instant')}</Typography>
+          <Typography>{translate("Run Workplan Instant")}</Typography>
           <img
-            style={{ marginTop: '20px', width: '83px' }}
+            style={{ marginTop: "20px", width: "83px" }}
             src={Icon}
-            alt={'icon'}
+            alt={"icon"}
           />
         </Box>
       )}
 
       <Box
         sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between'
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
         }}
-        p={'0 20px'}
+        p={"0 20px"}
       >
-        {!previewMode && <BackButton onClick={() => setActiveTab('where')} />}{' '}
+        {!previewMode && <BackButton onClick={() => setActiveTab("where")} />}{" "}
         {!previewMode && (
           <ContainedButton
             setActiveTab={() => {
               if (
-                repeat === 'INSTANT' ||
+                repeat === "INSTANT" ||
                 (end_date &&
                   !!end_date.length &&
                   start_date &&
                   !!start_date.length)
               ) {
-                setActiveTab('what');
+                setActiveTab("what");
                 return;
               }
 
-              toast.error('Please select start date and end date');
+              toast.error("Please select start date and end date");
             }}
           >
-            {translate('Next Step')}
+            {translate("Next Step")}
           </ContainedButton>
         )}
       </Box>
@@ -838,22 +831,22 @@ function Calendar({
 }
 
 const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'open'
+  shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open, expand }) => ({
-  fontSize: '16px',
+  fontSize: "16px",
   fontWeight: 400,
-  lineHeight: '24px',
-  color: '#717171'
+  lineHeight: "24px",
+  color: "#717171",
 }));
 
 const MonthTypo = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'open'
+  shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open, expand }) => ({
-  fontSize: '13px',
+  fontSize: "13px",
   fontWeight: 400,
-  lineHeight: '23.4px',
-  color: 'text.primary',
-  paddingTop: '0'
+  lineHeight: "23.4px",
+  color: "text.primary",
+  paddingTop: "0",
 }));
 
 export default Calendar;
