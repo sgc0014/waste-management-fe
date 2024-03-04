@@ -140,7 +140,6 @@ export const EditContainerGroupDialog = (props) => {
     e.preventDefault();
     const validationStatus = validateContainerGroupDetails(form);
     if (validationStatus) {
-     
       let customer = [];
       if (form?.customer.length > 0) {
         if (Object.keys(form?.customer[0])?.includes("id")) {
@@ -152,8 +151,8 @@ export const EditContainerGroupDialog = (props) => {
 
       form.containers = selectedContainer.map((el) => el?.id);
 
-      
       const data = {
+        ...form,
         name: form?.name,
         description: form?.description,
         work_plan: form?.work_plan?.id,
@@ -530,7 +529,7 @@ export const EditContainerGroupDialog = (props) => {
                           options={allContainers?.map((el) => ({
                             id: el?.id,
                             name: el?.container_id,
-                            container_name:el?.container_name
+                            container_name: el?.container_name,
                           }))}
                           displayValue={"name"}
                           selectedValues={selectedContainer}
