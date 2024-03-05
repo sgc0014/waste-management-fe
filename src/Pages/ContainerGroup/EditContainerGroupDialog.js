@@ -30,14 +30,17 @@ import {
   getAllSitesWithLimitedData,
   getSiteLinked,
 } from "@/Redux/Action/siteAction";
-import { getAllContainers } from "@/API/Container/Container";
-import { allZoneByCustomer, getLinkedZone } from "@/Redux/Action/zoneAction";
+import { getAllContainersLimited } from "@/API/Container/Container";
+import { allZoneByCustomer, getAllZonesWithLimitedData, getLinkedZone } from "@/Redux/Action/zoneAction";
 import {
   getAllCitiesByCustomer,
+  getAllCitiesWithLimitedData,
   getCityLinked,
 } from "@/Redux/Action/cityAction";
 import { getLocationByCustomer } from "@/Redux/Action/locationAction";
 import SelectInput from "@/Components/SelectInput";
+import _ from "lodash";
+
 
 export const EditContainerGroupDialog = (props) => {
   const dispatch = useDispatch();
@@ -121,21 +124,6 @@ export const EditContainerGroupDialog = (props) => {
       });
   };
 
-  useEffect(() => {
-    if (customerGroups && customerGroups.length) {
-      const customerIds = customerGroups.map((customer) => customer.id);
-      allContainersByCustomer(customerIds)
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
-            payload: response?.data?.results,
-          });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
-    }
-  }, [customerGroups]);
 
   const onHandleSubmit = (e) => {
     e.preventDefault();
@@ -190,42 +178,84 @@ export const EditContainerGroupDialog = (props) => {
       props?.onHide();
     }
   };
-
   useEffect(() => {
-    getContainerTypeLimited()
-      .then((response) => {
-        dispatch({
-          type: ALL_CONTAINER_TYPE,
-          payload: response?.data,
+    if (_.isEmpty(allContainerType)) {
+      getContainerTypeLimited()
+        .then((response) => {
+          dispatch({
+            type: ALL_CONTAINER_TYPE,
+            payload: response?.data,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong please try again");
         });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong please try again");
-      });
-    dispatch(getAllRegionWithLimitedData());
-    dispatch(getAllSitesWithLimitedData());
-
-    getAllContainers(1, 100)
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
+    }
+    if (Region && _.isEmpty(Region) && customerGroups.length === 0) {
+      dispatch(getAllRegionWithLimitedData());
+    }
+    if (Sites && _.isEmpty(Sites) && customerGroups.length === 0) {
+      dispatch(getAllSitesWithLimitedData());
+    }
+    if (Cities && _.isEmpty(Cities) && customerGroups.length === 0) {
+      dispatch(getAllCitiesWithLimitedData());
+    }
+    if (Zones && _.isEmpty(Zones) && customerGroups.length === 0) {
+      dispatch(getAllZonesWithLimitedData());
+    }
+    if (_.isEmpty(allContainers) && customerGroups.length === 0) {
+      getAllContainersLimited(1, 99999999)
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong, please try again");
         });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong, please try again");
-      });
+    }
   }, []);
+
+  
   useEffect(() => {
-    if (VehicleCustomer && VehicleCustomer.length) {
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
+    if (customerGroups && customerGroups.length) {
+      const customerIds = customerGroups.map((customer) => customer.id);
       dispatch(allZoneByCustomer(customerIds));
       dispatch(getLocationByCustomer(customerIds.join(",")));
       dispatch(getAllCitiesByCustomer(customerIds));
       dispatch(allRegionByCustomer(customerIds));
       dispatch(allSiteByCustomer(customerIds));
+      getAllContainersLimited(
+        1,
+        99999999,
+        customerGroups ? customerGroups?.map((el) => el?.id)?.join(",") : null,
+        selectedContainerType
+          ? selectedContainerType?.map((el) => el?.id)?.join(",")
+          : null,
+        null,
+  
+        containerName,
+        null,
+  
+        selectedSiteId ? selectedSiteId?.map((el) => el?.id)?.join(",") : null,
+        selectedRegion ? selectedRegion?.map((el) => el?.id).join(",") : null,
+        selectedCity ? selectedCity?.map((el) => el?.id).join(",") : null,
+        selectedZone ? selectedZone?.map((el) => el?.id).join(",") : null
+      )
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
+          setLoading(false);
+        })
+        .catch((error) => {
+          toast.error("Something went wrong, please try again");
+          setLoading(false);
+        });
     }
-  }, [VehicleCustomer]);
+  }, [customerGroups]);
 
   useEffect(() => {
     if (selectedCity && selectedCity.length) {
@@ -314,10 +344,11 @@ export const EditContainerGroupDialog = (props) => {
   const handleSetFilter = (e) => {
     e.preventDefault();
     setLoading(true);
-    getAllContainers(
+    getAllContainersLimited(
       1,
-      100,
-      null,
+      9999999,
+      customerGroups ? customerGroups?.map((el) => el?.id)?.join(",") : null,
+
       selectedContainerType
         ? selectedContainerType?.map((el) => el?.id)?.join(",")
         : null,
@@ -349,7 +380,11 @@ export const EditContainerGroupDialog = (props) => {
     setSelectedRegion([]);
     setSelectedSiteId([]);
     setContainerName("");
-    getAllContainers(1, 100)
+    getAllContainersLimited(
+      1,
+      9999999,
+      customerGroups ? customerGroups?.map((el) => el?.id)?.join(",") : null
+    )
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_SUCCESS,
@@ -575,7 +610,7 @@ export const EditContainerGroupDialog = (props) => {
                             ? selectedCityDetails?.results?.linked_zones
                             : customerGroups.length === 0
                             ? Zones
-                            : allZone
+                            : allZone?.results
                         }
                         displayValue="name"
                         placeholder={"Zone"}
