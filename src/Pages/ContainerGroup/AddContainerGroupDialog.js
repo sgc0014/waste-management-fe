@@ -22,8 +22,18 @@ import { getContainerTypeLimited } from "@/API/Container/ContainerType";
 import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction";
 import { getAllSitesWithLimitedData } from "@/Redux/Action/siteAction";
 import { getAllContainers } from "@/API/Container/Container";
-import { getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction";
-import { getAllZonesWithLimitedData } from "@/Redux/Action/zoneAction";
+import {
+  getAllCitiesByCustomer,
+  getAllCitiesWithLimitedData,
+  getCityLinked,
+} from "@/Redux/Action/cityAction";
+import {
+  allZoneByCustomer,
+  getAllZonesWithLimitedData,
+  getLinkedZone,
+} from "@/Redux/Action/zoneAction";
+import { getLocationByCustomer } from "@/Redux/Action/locationAction";
+import SelectInput from "@/Components/SelectInput";
 
 export const AddContainerGroupDialog = (props) => {
   const [form, setForm] = useState({
@@ -435,7 +445,25 @@ export const AddContainerGroupDialog = (props) => {
                     </div>
                   </div>
                 </div>
-
+                <div className="col-lg-6 mb-3"></div>
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <div className="col-lg-12">
+                    <label className="form-label">
+                      {translate("Assign_Customer(s)")}
+                      <span className="require-star">*</span>
+                    </label>
+                    <SelectInput
+                      placeholder={"Assign Customers"}
+                      options={AllCustomer?.results}
+                      displayValue={"customer_name"}
+                      selectedValues={customerGroups}
+                      onApply={(data) => {
+                        handleAssignCustomer(data);
+                        setVehicleCustomer(data);
+                      }}
+                    />
+                  </div>
+                )}
                 <div
                   className="row mt-3"
                   style={{
@@ -453,25 +481,26 @@ export const AddContainerGroupDialog = (props) => {
                         {translate("Assign Containers")}
                       </label>
                       <div>
-                        <CustomMultiSelect
-                          dontShowSelected={true}
-                          options={allContainers?.map((el) => ({
-                            id: el?.id,
-                            name: el?.container_id,
-                            container_name:el?.container_name
-                          }))}
+                        <SelectInput
+                          placeholder={"Assign Containers"}
+                          options={
+                            VehicleCustomer.length === 0
+                              ? allContainerByCustomer?.map((el) => ({
+                                  id: el?.id,
+                                  name: el?.container_id,
+                                  container_name: el?.container_name,
+                                }))
+                              : allContainers?.map((el) => ({
+                                  id: el?.id,
+                                  name: el?.container_id,
+                                  container_name: el?.container_name,
+                                }))
+                          }
                           displayValue={"name"}
-                          onSearch={handleSetFilter}
                           selectedValues={selectedContainer}
-                          onSelect={(data) =>
-                            handleAddOption(data, "container")
-                          }
-                          onRemove={(data) =>
-                            handleRemoveOption(data, "container")
-                          }
-                          placeholder={"Type Container Id or Name to assign"}
-                          isAssignContainer={true}
-                          onIt={true}
+                          onApply={(data) => {
+                            handleAddOption(data, "container");
+                          }}
                         />
                       </div>
                     </div>
@@ -493,6 +522,14 @@ export const AddContainerGroupDialog = (props) => {
                         title={"City"}
                         selectedValues={selectedCity}
                         onSelect={(data) => {
+                          if (
+                            CheckIsItAccessible("assignCustomer", "customer") &&
+                            customerGroups.length === 0
+                          ) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
+
                           handleAddOption(data, "city");
                         }}
                         onRemove={(data) => {
@@ -506,18 +543,25 @@ export const AddContainerGroupDialog = (props) => {
                     <div>
                       <CustomMultiSelect
                         options={
-                          Zones
-                            ? Zones?.map((el) => ({
-                                id: el?.id,
-                                name: el?.name,
-                              }))
-                            : []
+                          selectedCity.length !== 0
+                            ? selectedCityDetails?.results?.linked_zones
+                            : customerGroups.length === 0
+                            ? Zones
+                            : allZone
                         }
                         displayValue="name"
                         placeholder={"Zone"}
                         title={"Zone"}
                         selectedValues={selectedZone}
                         onSelect={(data) => {
+                          if (
+                            CheckIsItAccessible("assignCustomer", "customer") &&
+                            customerGroups.length === 0
+                          ) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
+
                           handleAddOption(data, "zone");
                         }}
                         onRemove={(data) => {
@@ -539,6 +583,14 @@ export const AddContainerGroupDialog = (props) => {
                         title={"Reason"}
                         selectedValues={selectedRegion}
                         onSelect={(data) => {
+                          if (
+                            CheckIsItAccessible("assignCustomer", "customer") &&
+                            customerGroups.length === 0
+                          ) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
+
                           handleAddOption(data, "region");
                         }}
                         onRemove={(data) => {
@@ -560,6 +612,14 @@ export const AddContainerGroupDialog = (props) => {
                         title={"Site ID"}
                         selectedValues={selectedSiteId}
                         onSelect={(data) => {
+                          if (
+                            CheckIsItAccessible("assignCustomer", "customer") &&
+                            customerGroups.length === 0
+                          ) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
+
                           handleAddOption(data, "site_id");
                         }}
                         onRemove={(data) => {

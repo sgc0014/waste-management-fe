@@ -53,7 +53,6 @@ function SelectInput({
   const handleClose = () => {
     setAnchorEl(null);
   };
-  console.log("selectedOptions", selectedOptions);
   const open = Boolean(anchorEl);
   const id = open ? "simple-popover" : undefined;
   return (
@@ -62,7 +61,7 @@ function SelectInput({
         <input
           placeholder={
             ` ${placeholder} ${
-              !!selectedOptions.length ? `(${selectedOptions.length})` : ""
+              !!selectedValues.length ? `(${selectedValues.length})` : ""
             }` ?? "Assign Container"
           }
           name="full_alarm"
