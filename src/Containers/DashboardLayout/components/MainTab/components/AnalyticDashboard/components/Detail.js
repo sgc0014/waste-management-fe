@@ -1,4 +1,4 @@
-import { setFilterControl } from '@/Redux/Action/filterAction';
+import { setAllFilter, setFilterControl } from '@/Redux/Action/filterAction';
 import { CheckCircle, Close,Search } from '@mui/icons-material';
 import { Box, Chip, IconButton, Tooltip, Typography,InputAdornment,TextField, } from '@mui/material';
 import { styled } from '@mui/system';
@@ -91,8 +91,8 @@ function Destinations({
             { name:translate('Geographic Analysis'), value: 'geographic' },
             { name: translate('Vehicle/Truck Analysis'), value: 'vehicle' },
             { name: translate('Vehicle/Licence Plate'), value: 'vehicle_list' },
-            { name: translate('Driver/Track Analysis'), value: 'driver' },
-            { name: translate('Driver/Name'), value: 'driver_list' }
+            { name: translate('Driver Analysis'), value: 'driver' },
+            { name: translate('Driver'), value: 'driver_list' }
           ];
     setOptions(allOptions);
   }, [stateDashboardType]);
@@ -142,7 +142,7 @@ function Destinations({
   return (
     <Box>
       <Box margin={'12px 0'}>
-        <Typography1>Data View</Typography1>
+        <Typography1>{translate('Data View')}</Typography1>
       </Box>
       <Box
        display={'flex'}
@@ -166,6 +166,9 @@ function Destinations({
             active={active === d?.name}
             onClick={() => {
               setActive(d?.name);
+              dispatch(setAllFilter({
+                activeDataView:d?.name
+              }))
             }}
           />
         ))}
@@ -303,7 +306,7 @@ function Destinations({
       </Box>
       <Box>
         <Box margin={'12px 0'}>
-          <Typography1>Analysis Type</Typography1>
+          <Typography1>{translate("Statistics Trend")}</Typography1>
         </Box>
         <Box display="flex" alignItems="center" gap={'5px'}>
           {stateDashboardType === 'container'

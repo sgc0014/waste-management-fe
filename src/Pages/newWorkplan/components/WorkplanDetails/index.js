@@ -469,7 +469,7 @@ function WorkplanDetails() {
               {console.log("workplan", workplan)}
               {workplan && workplan?.day_week_month
                 ? workplan?.day_week_month === "DAY"
-                  ? "Daily" +
+                  ? translate("Daily") +
                     " " +
                     workplan.schedule_date?.split("T")[1]?.split(":")[0] +
                     " : " +
@@ -477,7 +477,7 @@ function WorkplanDetails() {
                     " " +
                     workplan.start_time_type
                   : workplan?.day_week_month === "WEEK"
-                  ? "Weekly" +
+                  ? translate("Weekly") +
                     " " +
                     (workplan?.week_days && !!workplan?.week_days.length
                       ? workplan?.week_days.join(", ") +
@@ -489,7 +489,7 @@ function WorkplanDetails() {
                         workplan.start_time_type
                       : " ")
                   : workplan?.day_week_month === "INSTANT"
-                  ? "Instant"
+                  ? translate("Instant")
                   : ""
                 : "-"}
             </StyledTypo2>

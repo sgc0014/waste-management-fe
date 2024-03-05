@@ -1,20 +1,23 @@
-import { Headset } from '@mui/icons-material';
+import { Headset } from "@mui/icons-material";
 import {
   Table,
   TableBody,
   TableContainer,
-  TablePagination
-} from '@mui/material';
-import { uniq } from 'lodash';
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '.';
-import { translate } from '../../../../helpers/common';
-import { filterReport } from '../../../../Redux/Action/filterAction';
+  TablePagination,
+} from "@mui/material";
+import { uniq } from "lodash";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from ".";
+import { translate } from "../../../../helpers/common";
+import {
+  filterReport,
+  setAllFilter,
+} from "../../../../Redux/Action/filterAction";
 
 function Main({ tabValue, setTabValue, filterParamsData }) {
-  const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('EXIT_TIMESTAMP');
+  const [order, setOrder] = React.useState("desc");
+  const [orderBy, setOrderBy] = React.useState("EXIT_TIMESTAMP");
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -22,100 +25,50 @@ function Main({ tabValue, setTabValue, filterParamsData }) {
 
   const {
     weightReport: { main: reportsData },
-    group_by
+    group_by,
+    weightReport_detailed_hideHeaders,
+    weightReport_main_hideHeaders,
+    weightReport_summary_hideHeaders,
   } = useSelector((state) => state.filterReducer);
 
   const rows = reportsData?.data ?? [];
 
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: group_by?.value.toUpperCase(),
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate(group_by?.value.toUpperCase()),
-      visible: true,
-      sortKey: group_by?.value.toUpperCase()
-    },
-    {
-      id: 'ENTER_TIMESTAMP',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('ENTER_TIMESTAMP'),
-      visible: true,
-      sortKey: 'ENTER_TIMESTAMP'
-    },
+  const [headCells, setHeadCells] = React.useState([]);
 
-    {
-      id: 'EXIT_TIMESTAMP',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EXIT_TIMESTAMP'),
-      visible: true,
-      sortKey: 'EXIT_TIMESTAMP'
-    },
-    {
-      id: 'SITE_ENTRANCE',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('SITE_ENTRANCE'),
-      visible: true,
-      sortKey: 'SITE_ENTRANCE'
-    },
-    {
-      id: 'SITE_EXIT',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('SITE_EXIT'),
-      visible: true,
-      sortKey: 'SITE_EXIT'
-    },
+  useEffect(() => {
+    if (headCells) {
+      console.log("test==>", headCells);
+      let filteredCells = headCells
+        .filter((el) => !el?.visible)
+        .map((d) => d?.id);
 
-    {
-      id: 'ENTRANCE_NET_WEIGHT',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('ENTRANCE_NET_WEIGHT'),
-      visible: true,
-      sortKey: 'ENTRANCE_NET_WEIGHT'
-    },
+      let queryParams = {
+        weightReport_main_hideHeaders: filteredCells,
+        weightReport_detailed_hideHeaders,
+        weightReport_summary_hideHeaders,
+      };
+      dispatch(
+        setAllFilter({
+          weightReport_main_hideHeaders: filteredCells,
+        })
+      );
 
-    {
-      id: 'EXIT_NET_WEIGHT',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EXIT_NET_WEIGHT'),
-      visible: true,
-      sortKey: 'EXIT_NET_WEIGHT'
-    },
-
-    {
-      id: 'TOTAL_NET_COLLECTED',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('TOTAL_NET_COLLECTED'),
-      visible: true,
-      sortKey: 'TOTAL_NET_COLLECTED'
-    },
-
-    {
-      id: 'TOTAL COLLECTED',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('NET_COLLECTED'),
-      visible: true,
-      sortKey: 'NET_COLLECTED'
+      if (!!filteredCells.length) {
+        const queryString = Object.keys(queryParams)
+          .filter((key) => queryParams[key] !== undefined)
+          .map((key) => key + "=" + queryParams[key].join(":"))
+          .join("&");
+        let currentURL =
+          window &&
+          window.location.protocol +
+            "//" +
+            window.location.host +
+            window.location.pathname +
+            `${window.location.search + "&" + queryString}`;
+        window.history.pushState({ path: currentURL }, "", currentURL);
+      }
     }
-  ]);
-
+  }, [headCells, reportsData?.data]);
   useEffect(() => {
     setHeadCells([
       {
@@ -124,104 +77,124 @@ function Main({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate(group_by?.value.toUpperCase()),
-        visible: true,
-        sortKey: group_by?.value.toUpperCase()
+        visible: weightReport_main_hideHeaders?.includes(
+          group_by?.value.toUpperCase()
+        )
+          ? false
+          : true,
+        sortKey: group_by?.value.toUpperCase(),
       },
       {
-        id: 'ENTER_TIMESTAMP',
+        id: "ENTER_TIMESTAMP",
         numeric: false,
         disablePadding: false,
         sortable: true,
-        label: translate('ENTER_TIMESTAMP'),
-        visible: true,
-        sortKey: 'ENTER_TIMESTAMP'
-      },
-
-      {
-        id: 'EXIT_TIMESTAMP',
-        numeric: false,
-        disablePadding: false,
-        sortable: true,
-        label: translate('EXIT_TIMESTAMP'),
-        visible: true,
-        sortKey: 'EXIT_TIMESTAMP'
-      },
-      {
-        id: 'SITE_ENTRANCE',
-        numeric: false,
-        disablePadding: false,
-        sortable: true,
-        label: translate('SITE_ENTRANCE'),
-        visible: true,
-        sortKey: 'SITE_ENTRANCE'
-      },
-      {
-        id: 'SITE_EXIT',
-        numeric: false,
-        disablePadding: false,
-        sortable: true,
-        label: translate('SITE_EXIT'),
-        visible: true,
-        sortKey: 'SITE_EXIT'
+        label: translate("ENTER_TIMESTAMP"),
+        visible: weightReport_main_hideHeaders?.includes("ENTER_TIMESTAMP")
+          ? false
+          : true,
+        sortKey: "ENTER_TIMESTAMP",
       },
 
       {
-        id: 'ENTRANCE_NET_WEIGHT',
+        id: "EXIT_TIMESTAMP",
         numeric: false,
         disablePadding: false,
         sortable: true,
-        label: translate('ENTRANCE_NET_WEIGHT'),
-        visible: true,
-        sortKey: 'ENTRANCE_NET_WEIGHT'
+        label: translate("EXIT_TIMESTAMP"),
+        visible: weightReport_main_hideHeaders?.includes("EXIT_TIMESTAMP")
+          ? false
+          : true,
+        sortKey: "EXIT_TIMESTAMP",
+      },
+      {
+        id: "SITE_ENTRANCE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("SITE_ENTRANCE"),
+        visible: weightReport_main_hideHeaders?.includes("SITE_ENTRANCE")
+          ? false
+          : true,
+        sortKey: "SITE_ENTRANCE",
+      },
+      {
+        id: "SITE_EXIT",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("SITE_EXIT"),
+        visible: weightReport_main_hideHeaders?.includes("SITE_EXIT")
+          ? false
+          : true,
+        sortKey: "SITE_EXIT",
       },
 
       {
-        id: 'EXIT_NET_WEIGHT',
+        id: "ENTRANCE_NET_WEIGHT",
         numeric: false,
         disablePadding: false,
         sortable: true,
-        label: translate('EXIT_NET_WEIGHT'),
-        visible: true,
-        sortKey: 'EXIT_NET_WEIGHT'
-      },
-      {
-        id: 'TOTAL_NET_COLLECTED',
-        numeric: false,
-        disablePadding: false,
-        sortable: true,
-        label: translate('TOTAL_NET_COLLECTED'),
-        visible: true,
-        sortKey: 'TOTAL_NET_COLLECTED'
+        label: translate("ENTRANCE_NET_WEIGHT"),
+        visible: weightReport_main_hideHeaders?.includes("ENTRANCE_NET_WEIGHT")
+          ? false
+          : true,
+        sortKey: "ENTRANCE_NET_WEIGHT",
       },
 
       {
-        id: 'NET_COLLECTED',
+        id: "EXIT_NET_WEIGHT",
         numeric: false,
         disablePadding: false,
         sortable: true,
-        label: translate('TOTAL_COLLECTED'),
-        visible: true,
-        sortKey: 'NET_COLLECTED'
-      }
+        label: translate("EXIT_NET_WEIGHT"),
+        visible: weightReport_main_hideHeaders?.includes("EXIT_NET_WEIGHT")
+          ? false
+          : true,
+        sortKey: "EXIT_NET_WEIGHT",
+      },
+      {
+        id: "TOTAL_NET_COLLECTED",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("TOTAL_NET_COLLECTED"),
+        visible: weightReport_main_hideHeaders?.includes("TOTAL_NET_COLLECTED")
+          ? false
+          : true,
+        sortKey: "TOTAL_NET_COLLECTED",
+      },
+
+      {
+        id: "NET_COLLECTED",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("TOTAL_COLLECTED"),
+        visible: weightReport_main_hideHeaders?.includes("NET_COLLECTED")
+          ? false
+          : true,
+        sortKey: "NET_COLLECTED",
+      },
     ]);
-  }, [group_by]);
+  }, [group_by,reportsData?.data]);
 
   const dispatch = useDispatch();
 
   const handleRequestSort = async (event, property) => {
-    const isAsc = orderBy === property && order === 'asc';
-    setOrder(isAsc ? 'desc' : 'asc');
+    const isAsc = orderBy === property && order === "asc";
+    setOrder(isAsc ? "desc" : "asc");
     setOrderBy(property);
     setPage(1);
 
     dispatch(
-      filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'main')
+      filterReport(1, rowsPerPage, isAsc ? "desc" : "asc", property, "main")
     );
   };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n['LIFT_ID']);
+      const newSelected = rows.map((n) => n["LIFT_ID"]);
 
       setSelected(uniq([...selected, ...newSelected]));
       return;
@@ -230,7 +203,7 @@ function Main({ tabValue, setTabValue, filterParamsData }) {
   };
 
   const handleClick = (event, LIFT_ID) => {
-    console.log('LIFT_ID', LIFT_ID);
+    console.log("LIFT_ID", LIFT_ID);
     const selectedIndex = selected.indexOf(LIFT_ID);
     let newSelected = [];
     if (selectedIndex === -1) {
@@ -252,14 +225,14 @@ function Main({ tabValue, setTabValue, filterParamsData }) {
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'main'));
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, "main"));
   };
 
   const handleChangeRowsPerPage = (event) => {
     const newRowsPerPage = parseInt(event.target.value, 10);
     setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'main'));
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy, "main"));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
@@ -283,7 +256,7 @@ function Main({ tabValue, setTabValue, filterParamsData }) {
         headers={headCells.filter((head) => head?.visible).map((el) => el?.id)}
       />
       {console.log(
-        'headCells',
+        "headCells",
         headCells,
         headCells.filter((head) => head?.visible).map((el) => el?.id)
       )}
@@ -291,7 +264,7 @@ function Main({ tabValue, setTabValue, filterParamsData }) {
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
-          size={'medium'}
+          size={"medium"}
           key={rows.length}
         >
           <EnhancedTableHead
@@ -309,15 +282,15 @@ function Main({ tabValue, setTabValue, filterParamsData }) {
             noCheckbox
           />
           <TableBody>
-            {console.log('rows', rows)}
+            {console.log("rows", rows)}
             {rows.map((row, index) => {
               return (
                 <TreeTable
                   noCheckbox
-                  key={row['LIFT_ID']}
+                  key={row["LIFT_ID"]}
                   row={row}
                   onClick={handleClick}
-                  isItemSelected={isSelected(row['LIFT_ID'])}
+                  isItemSelected={isSelected(row["LIFT_ID"])}
                   labelId={`enhanced-table-checkbox-${index}`}
                   headCells={headCells}
                   reportsData={reportsData?.data}

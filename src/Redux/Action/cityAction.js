@@ -82,10 +82,16 @@ export const getCityDetails = (id) => (dispatch) => {
     });
 };
 
-export const getCityLinked = (ids) => (dispatch) => {
+export const getCityLinked = (ids,customerIds) => (dispatch) => {
   dispatch(getCityDetailsRequest());
   axios
-    .get(`city/allPlacesCity/?city_id=${ids.join(',')}`)
+    .get(`city/allPlacesCity/`,{
+      params: {
+        city_id: ids.join(","),
+        customer_id: customerIds && !!customerIds.length ? customerIds.join(",") : undefined,
+
+      },
+    })
     .then((response) => {
       if (response.status === 200) {
         dispatch(getCityDetailsResponse(response.data));

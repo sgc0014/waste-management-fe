@@ -37,6 +37,7 @@ import {
   Check,
   Close,
   FilterAlt,
+  FormatListBulleted,
   KeyboardArrowDown,
   KeyboardArrowRight,
   KeyboardArrowUp,
@@ -116,6 +117,8 @@ function Header({
   containersMarkerList,
   containerSelectedFill,
   setContainerSelectedFill,
+  expanded,
+  setExpanded,
 }) {
   const dispatch = useDispatch();
   const {
@@ -143,10 +146,48 @@ function Header({
   const handleResetFilter = () => {
     handleResetSearchMode();
   };
+
+  const wasteTruckShowAll = () => {
+    setNewVechiles(newVechiles.map((el) => ({ ...el, show: true })));
+    setVechilesList(
+      vechilesList.map((el) => ({
+        ...el,
+        show: true,
+      }))
+    );
+  };
+  const wasteTruckHideAll = () => {
+    setNewVechiles(newVechiles.map((el) => ({ ...el, show: false })));
+
+    setVechilesList(
+      vechilesList.map((el) => ({
+        ...el,
+        show: false,
+      }))
+    );
+  };
+  const wasteCollectShowAll = () => {
+    setVechilesList(vechilesList.map((el) => ({ ...el, show: true })));
+  };
+  const wasteCollectHideAll = () => {
+    setVechilesList(vechilesList.map((el) => ({ ...el, show: false })));
+  };
+  const containerLiftShowAll = () => {
+    setContainersLiftsList(
+      containersLiftsList.map((el) => ({ ...el, show: true }))
+    );
+  };
+  const containerLiftHideAll = () => {
+    setContainersLiftsList(
+      containersLiftsList.map((el) => ({ ...el, show: false }))
+    );
+  };
   return (
-    <Box>
+    <Box style={{}}>
       <Box display={"flex"} gap={"85px"}>
         <MapFilter
+          expanded={expanded}
+          setExpanded={setExpanded}
           setPickDate={setPickDate}
           pickDate={pickDate}
           setNewVechiles={setNewVechiles}
@@ -176,6 +217,12 @@ function Header({
           setContainersLiftsList={setContainersLiftsList}
           containersLiftsList={containersLiftsList}
           containersMarkerList={containersMarkerList}
+          wasteTruckShowAll={wasteTruckShowAll}
+          wasteTruckHideAll={wasteTruckHideAll}
+          wasteCollectShowAll={wasteCollectShowAll}
+          wasteCollectHideAll={wasteCollectHideAll}
+          containerLiftShowAll={containerLiftShowAll}
+          containerLiftHideAll={containerLiftHideAll}
         />
         <ContainerFilter
           newVechiles={newVechiles}
@@ -194,6 +241,8 @@ function Header({
           setZoom={setZoom}
           setContainersLiftsList={setContainersLiftsList}
           containersLiftsList={containersLiftsList}
+          containerSelectedFill={containerSelectedFill}
+          setContainerSelectedFill={setContainerSelectedFill}
         />
         <WorkplanFilter
           newVechiles={newVechiles}
@@ -240,22 +289,26 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                  <Typography
+                    level="h2"
+                    fontSize="lg"
+                    sx={{ mb: 0.5, margin: "0 5px" }}
+                  >
                     {lastOpenActiveMapTab === "mapFilter"
-                      ? "Map Filter"
+                      ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
-                      ? "Containers"
+                      ? translate("Containers")
                       : lastOpenActiveMapTab === "workplan"
-                      ? "Workplan"
+                      ? translate("Workplan")
                       : lastOpenActiveMapTab === "truck"
-                      ? "Truck Weight"
-                      : "Map Filter"}
+                      ? translate("Truck Weight")
+                      : translate("Map Filter")}
                   </Typography>
                 </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={"Containers"}
+                  title={translate("Containers")}
                   data={containersMarkerList}
                   showAll={() => {
                     setContainersMarkerList((prev) =>
@@ -322,7 +375,7 @@ function Header({
                   }
                 />
                 <WhatPopover
-                  title={"Collected Containers"}
+                  title={translate("Collected Containers")}
                   data={containersMarkerList}
                   showAll={() => {
                     setContainersMarkerList(
@@ -413,7 +466,7 @@ function Header({
                 />
 
                 <WhatPopover
-                  title={"Containers Route"}
+                  title={translate("Containers Route")}
                   data={containersList}
                   subtitle={
                     !!containersList.length
@@ -429,7 +482,7 @@ function Header({
                   selected={null}
                 />
                 <WhatPopover
-                  title={"Container Fill"}
+                  title={translate("Container Fill")}
                   subtitle={""}
                   value={["Empty", "Partial", "Full"]}
                   onClick={(v) => {
@@ -442,7 +495,7 @@ function Header({
                   selected={[containerSelectedFill]}
                 />
                 <WhatPopover
-                  title={"Container Status"}
+                  title={translate("Container Status")}
                   subtitle={""}
                   value={["Online", "Offline", "collected", "notCollected"]}
                   onClick={(v) => {
@@ -476,7 +529,9 @@ function Header({
                     color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={"12px"}>Clear Filters</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate("Clear Filters")}
+                  </Typography>
                   <Button
                     disableRipple
                     sx={{ background: "#F5F8FA", minWidth: "35px" }}
@@ -500,22 +555,26 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                  <Typography
+                    level="h2"
+                    fontSize="lg"
+                    sx={{ mb: 0.5, margin: "0 5px" }}
+                  >
                     {lastOpenActiveMapTab === "mapFilter"
-                      ? "Map Filter"
+                      ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
-                      ? "Containers"
+                      ? translate("Containers")
                       : lastOpenActiveMapTab === "workplan"
-                      ? "Workplan"
+                      ? translate("Workplan")
                       : lastOpenActiveMapTab === "truck"
-                      ? "Truck Weight"
-                      : "Map Filter"}
+                      ? translate("Truck Weight")
+                      : translate("Map Filter")}
                   </Typography>
                 </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={"Workplan List"}
+                  title={translate("Workplan List")}
                   subtitle={
                     !!workplanList.length
                       ? workplanList.map((el) => el?.name).length
@@ -551,7 +610,7 @@ function Header({
                   selected={selectedWorkplan?.name ?? null}
                 />
                 <WhatPopover
-                  title={"Workplan Status"}
+                  title={translate("Workplan Status")}
                   data={workplanType}
                   subtitle={
                     !!workplanType.length
@@ -584,7 +643,9 @@ function Header({
                     color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={"12px"}>Clear Filters</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate("Clear Filters")}
+                  </Typography>
                   <Button
                     disableRipple
                     sx={{ background: "#F5F8FA", minWidth: "35px" }}
@@ -608,22 +669,26 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                  <Typography
+                    level="h2"
+                    fontSize="lg"
+                    sx={{ mb: 0.5, margin: "0 5px" }}
+                  >
                     {lastOpenActiveMapTab === "mapFilter"
-                      ? "Map Filter"
+                      ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
-                      ? "Containers"
+                      ? translate("Containers")
                       : lastOpenActiveMapTab === "workplan"
-                      ? "Workplan"
+                      ? translate("Workplan")
                       : lastOpenActiveMapTab === "truck"
-                      ? "Truck Weight"
-                      : "Map Filter"}
+                      ? translate("Truck Weight")
+                      : translate("Map Filter")}
                   </Typography>
                 </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={"Truck Weight List"}
+                  title={translate("Truck Weight List")}
                   data={truckWeightList}
                   subtitle={
                     !!truckWeightList.length
@@ -669,7 +734,9 @@ function Header({
                     color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={"12px"}>Clear Filters</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate("Clear Filters")}
+                  </Typography>
                   <Button
                     disableRipple
                     sx={{ background: "#F5F8FA", minWidth: "35px" }}
@@ -693,22 +760,26 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                  <Typography
+                    level="h2"
+                    fontSize="lg"
+                    sx={{ mb: 0.5, margin: "0 5px" }}
+                  >
                     {lastOpenActiveMapTab === "mapFilter"
-                      ? "Map Filter"
+                      ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
-                      ? "Containers"
+                      ? translate("Containers")
                       : lastOpenActiveMapTab === "workplan"
-                      ? "Workplan"
+                      ? translate("Workplan")
                       : lastOpenActiveMapTab === "truck"
-                      ? "Truck Weight"
-                      : "Map Filter"}
+                      ? translate("Truck Weight")
+                      : translate("Map Filter")}
                   </Typography>
                 </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={"Waste Truck"}
+                  title={translate("Waste Truck")}
                   data={newVechiles}
                   subtitle={
                     !!newVechiles.length
@@ -722,29 +793,11 @@ function Header({
                   }
                   showAll={() => {
                     console.log("showAll");
-
-                    setNewVechiles(
-                      newVechiles.map((el) => ({ ...el, show: true }))
-                    );
-                    setVechilesList(
-                      vechilesList.map((el) => ({
-                        ...el,
-                        show: true,
-                      }))
-                    );
+                    wasteTruckShowAll();
                   }}
                   hideAll={() => {
                     console.log("hideAll");
-                    setNewVechiles(
-                      newVechiles.map((el) => ({ ...el, show: false }))
-                    );
-
-                    setVechilesList(
-                      vechilesList.map((el) => ({
-                        ...el,
-                        show: false,
-                      }))
-                    );
+                    wasteTruckHideAll();
                   }}
                   onClick={(v) => {
                     let updatedList = newVechiles.map((vechile) => {
@@ -799,7 +852,7 @@ function Header({
                   }
                 />
                 <WhatPopover
-                  title={"Waste Collection"}
+                  title={translate("Waste Collection")}
                   data={vechilesList}
                   subtitle={
                     !!vechilesList.length
@@ -816,28 +869,20 @@ function Header({
                   }}
                   selected={singleVehicleMode}
                   showAll={() => {
-                    setVechilesList(
-                      vechilesList.map((el) => ({ ...el, show: true }))
-                    );
+                    wasteCollectShowAll();
                   }}
                   hideAll={() => {
-                    setVechilesList(
-                      vechilesList.map((el) => ({ ...el, show: false }))
-                    );
+                    wasteCollectHideAll();
                   }}
                 />
                 <WhatPopover
-                  title={"Container lift"}
+                  title={translate("Container lift")}
                   data={containersLiftsList}
                   showAll={() => {
-                    setContainersLiftsList(
-                      containersLiftsList.map((el) => ({ ...el, show: true }))
-                    );
+                    containerLiftShowAll();
                   }}
                   hideAll={() => {
-                    setContainersLiftsList(
-                      containersLiftsList.map((el) => ({ ...el, show: false }))
-                    );
+                    containerLiftHideAll();
                   }}
                   subtitle={
                     !!containersLiftsList.length
@@ -906,7 +951,9 @@ function Header({
                     color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={"12px"}>Clear Filters</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate("Clear Filters")}
+                  </Typography>
                   <Button
                     disableRipple
                     sx={{ background: "#F5F8FA", minWidth: "35px" }}
@@ -985,6 +1032,9 @@ export const WhatPopover = memo(
         alignItems={"center"}
         gap={"2px"}
         flexDirection={"row"}
+        style={{
+          direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        }}
       >
         <StyledChip
           onClick={handleClick}
@@ -1035,7 +1085,14 @@ export const WhatPopover = memo(
           }}
           disableScrollLock={true}
         >
-          <Box p={"10px"} minWidth={"340px"}>
+          <Box
+            style={{
+              direction:
+                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+            }}
+            p={"10px"}
+            minWidth={"340px"}
+          >
             <Box
               p={"5px 0"}
               display={"flex"}
@@ -1167,7 +1224,15 @@ export const WhatPopover = memo(
                       : true
                   )
                   .map((d) => (
-                    <ListItemButton onClick={() => selectVehicle(d)}>
+                    <ListItemButton
+                      style={{
+                        textAlign:
+                          localStorage.getItem("language") === "he"
+                            ? "right"
+                            : "left",
+                      }}
+                      onClick={() => selectVehicle(d)}
+                    >
                       <ListItemText
                         sx={{
                           padding: "2px 0",
@@ -1200,6 +1265,7 @@ const StyledTab = styled(Tab, {
 })(({ theme }) => ({
   color: "#181c3270",
   padding: "12px 8px",
+  width: "50%",
   "&.Mui-selected": {
     color: theme.palette.text.primary,
   },
@@ -1237,6 +1303,14 @@ export const MapFilter = memo(
     setContainersLiftsList,
     containersLiftsList,
     containersMarkerList,
+    expanded,
+    setExpanded,
+    wasteTruckShowAll,
+    wasteTruckHideAll,
+    wasteCollectShowAll,
+    wasteCollectHideAll,
+    containerLiftShowAll,
+    containerLiftHideAll,
   }) => {
     const dispatch = useDispatch();
     const {
@@ -1275,14 +1349,6 @@ export const MapFilter = memo(
       setActiveMapTab(!open ? "mapFilter" : null);
     };
 
-    const handleChange = (value, city = false) => {
-      if (!city) {
-        setSelectedStateVechile(value);
-      } else {
-        setStateSelectedCity(value);
-      }
-    };
-
     const handleCloseFilter = (event) => {
       if (
         event &&
@@ -1317,19 +1383,6 @@ export const MapFilter = memo(
 
     const openSetting = Boolean(anchorEl);
     const id = openSetting ? "simple-popper" : undefined;
-
-    const searchSetting = [
-      { name: translate("All"), selected: true },
-      { name: translate("City"), selected: false },
-      { name: translate("Zone"), selected: false },
-      { name: translate("Location"), selected: false },
-    ];
-
-    const [checked, setChecked] = useState(false);
-
-    const handleChangeCollapse = () => {
-      setChecked((prev) => !prev);
-    };
 
     const [allList, setAllList] = useState([]);
 
@@ -1366,40 +1419,6 @@ export const MapFilter = memo(
         }),
       ]);
     }, [cityData, vechiles, zonesData, locationsData]);
-
-    const [filteredList, setFilteredList] = useState([]);
-    const [groubByData, setGroubByData] = useState([]);
-    useEffect(() => {
-      if (mapSearch && allList) {
-        const data = allList?.filter((el) =>
-          mapSearchType === "All"
-            ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-            : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-              el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-        );
-        console.log("allList", data, mapSearchType, allList);
-
-        var debounce_fun = _.debounce(function () {
-          setFilteredList(data);
-          setGroubByData(groupBy(data, "type"));
-        }, 2000);
-
-        debounce_fun();
-      } else {
-        setFilteredList([]);
-        setGroubByData(groupBy([], "type"));
-      }
-    }, [mapSearch, allList]);
-
-    // useEffect(() => {
-    //   if (!!filteredList.length) {
-    //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
-
-    //     handleGetCity(latLngValue)
-    //   } else {
-    //     handleGetCity()
-    //   }
-    // }, [filteredList])
 
     const [placeValue, setPlaceValue] = useState(null);
     const [inputValue, setInputValue] = useState("");
@@ -1478,7 +1497,7 @@ export const MapFilter = memo(
       <ClickAwayListener onClickAway={handleCloseFilter}>
         <Drawer
           disableScrollLock={true}
-          anchor={"right"}
+          anchor={localStorage.getItem("language") === "he" ? "left" : "right"}
           open={activeMapTab === "mapFilter"}
           onClose={() => handleCloseFilter()}
           onOpen={() => handleClick()}
@@ -1498,179 +1517,134 @@ export const MapFilter = memo(
             },
           }}
         >
-          <Box width={"465px"} p={2}>
-            <Box
-              display={"flex"}
-              alignItems={"center"}
-              justifyContent={"space-between"}
-            >
-              <Typography>{translate("Filter Map")}</Typography>
-              <IconButton onClick={handleCloseFilter}>
-                <Close fontSize="small" sx={{ fill: "#000" }} />
-              </IconButton>
-            </Box>
-
-            {/* Map Search Section Start */}
-            {/* <Box>
-              <Box display={"flex"} alignItems={"center"}>
-                <TextField
-                  id="input-with-icon-textfield"
-                  label=""
-                  value={mapSearch}
-                  onChange={(e) => setMapSearch(e.target.value)}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <Search fontSize="small" sx={{ fill: "#000" }} />
-                      </InputAdornment>
-                    ),
-                    disableUnderline: true,
-                  }}
-                  fullWidth
-                  variant="standard"
-                />
-                <ClickAwayListener onClickAway={() => setAnchorEl(null)}>
-                  <IconButton onClick={handleClickSetting}>
-                    <Settings fontSize="small" sx={{ fill: "#000" }} />
-                    <Popper
-                      style={{ zIndex: 9999 }}
-                      id={id}
-                      open={openSetting}
-                      anchorEl={anchorEl}
-                    >
-                      <Card>
-                        <CardContent>
-                          <Box
-                            display={"flex"}
-                            gap={"20px"}
-                            flexDirection={"column"}
-                          >
-                            {searchSetting?.map((option) => (
-                              <Box
-                                display={"flex"}
-                                gap={"30px"}
-                                sx={{ cursor: "pointer" }}
-                                justifyContent={"space-between"}
-                                onClick={() => {
-                                  setMapSearchType(option?.name);
-                                }}
-                              >
-                                <Typography
-                                  color={
-                                    mapSearchType?.toLowerCase() ===
-                                      option?.name?.toLowerCase()
-                                      ? "success.main"
-                                      : "grey4.main"
-                                  }
-                                >
-                                  {option?.name}
-                                </Typography>
-                                {mapSearchType?.toLowerCase() ===
-                                  option?.name?.toLowerCase() && (
-                                    <Check color={"success"} />
-                                  )}
-                              </Box>
-                            ))}
-                          </Box>
-                        </CardContent>
-                      </Card>
-                    </Popper>
-                  </IconButton>
-                </ClickAwayListener>
-
-                <IconButton
-                  onClick={() => {
-                    setMapSearch("");
-                    handleResetSearchMode();
-                    setOptions([]);
-                    setFilteredList([]);
-                  }}
-                >
-                  <Close fontSize="small" sx={{ fill: "#000" }} />
-                </IconButton>
-              </Box>
-              <Divider />
-              {!!mapSearch.length && (
-                <>
-                  <MapSearch
-                    filteredList={filteredList}
-                    groubByData={groubByData}
-                    handleCityData={handleCityData}
-                    handleLocationClick={handleLocationClick}
-                    mapSearchType={mapSearchType}
-                    options={options}
-                  />
-                </>
-              )}
-            </Box>  */}
-            {/* Map Search Section End */}
-
+          <Box
+            style={{
+              direction:
+                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+            }}
+            width={"585px"}
+          >
             <Divider />
             {mapSearch.length === 0 && (
               <Box>
-                <Tabs
-                  indicatorColor="white"
-                  value={value}
-                  onChange={handleChangeTab}
-                  aria-label="basic tabs example"
+                <Box
+                  display={"flex"}
+                  alignItems={"center"}
+                  justifyContent={"space-between"}
                 >
-                  <StyledTab
-                    label={
-                      <Typography
-                        textTransform={"capitalize"}
-                        fontSize={"13px"}
-                      >
-                        {translate("Map Elements")}
-                      </Typography>
-                    }
-                  />
-                  <StyledTab
-                    label={
-                      <Typography
-                        textTransform={"capitalize"}
-                        fontSize={"13px"}
-                      >
-                        {translate("Vehicle Route")}
-                      </Typography>
-                    }
-                  />
-                </Tabs>
+                  <Tabs
+                    indicatorColor="primary"
+                    value={value}
+                    onChange={handleChangeTab}
+                    aria-label="basic tabs example"
+                    style={{ flex: "87%", marginLeft: "10px" }}
+                  >
+                    {" "}
+                    <StyledTab
+                      icon={
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            opacity="0.3"
+                            d="M0 0H9V9H0V0ZM7 2H2V7H7V2ZM20 11V20H11V11H20ZM13 18H18V13H13V18ZM14 6V9H11V6H14ZM9 14H6V11H9V14Z"
+                            fill={value === 1 ? "black" : "#181c3270"}
+                          />
+                        </svg>
+                      }
+                      iconPosition="start"
+                      style={{ justifyContent: "flex-start" }}
+                      label={
+                        <Typography
+                          fontWeight={500}
+                          textTransform={"capitalize"}
+                          fontSize={"1.2rem"}
+                        >
+                          {translate("Map Elements")}
+                        </Typography>
+                      }
+                    />
+                    <StyledTab
+                      icon={
+                        <svg
+                          width="22"
+                          height="22"
+                          viewBox="0 0 22 22"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M5.91004 4.5L8.21004 6.79L6.79004 8.21L4.50004 5.91L2.21004 8.21L0.790039 6.79L3.09004 4.5L0.790039 2.21L2.21004 0.790001L4.50004 3.09L6.79004 0.790001L8.21004 2.21M21.21 15.21L19.79 13.79L17.5 16.09L15.21 13.79L13.79 15.21L16.09 17.5L13.79 19.79L15.21 21.21L17.5 18.91L19.79 21.21L21.21 19.79L18.91 17.5M19.4 5.83L16.18 10L14.6 8.73L15.77 7.23C14.2777 7.53314 12.8856 8.20675 11.7218 9.18882C10.558 10.1709 9.65984 11.4299 9.11004 12.85C9.98043 13.4777 10.5979 14.3957 10.851 15.4385C11.1041 16.4814 10.9762 17.5803 10.4904 18.5371C10.0046 19.494 9.19286 20.2457 8.2016 20.6568C7.21034 21.0678 6.10482 21.1111 5.08447 20.7788C4.06411 20.4465 3.1961 19.7605 2.63699 18.8445C2.07789 17.9286 1.86451 16.843 2.03534 15.7836C2.20617 14.7242 2.74996 13.7607 3.56863 13.0669C4.3873 12.3731 5.42695 11.9947 6.50004 12C6.76203 12.0011 7.02329 12.0279 7.28004 12.08C7.97286 10.3606 9.07909 8.8387 10.5007 7.64907C11.9223 6.45944 13.6155 5.63885 15.43 5.26L14 4.18L15.27 2.6M9.00004 16.5C9.00004 16.0055 8.85342 15.5222 8.57871 15.1111C8.30401 14.7 7.91356 14.3795 7.45675 14.1903C6.99993 14.0011 6.49727 13.9516 6.01231 14.048C5.52736 14.1445 5.0819 14.3826 4.73227 14.7322C4.38264 15.0819 4.14454 15.5273 4.04808 16.0123C3.95161 16.4972 4.00112 16.9999 4.19034 17.4567C4.37956 17.9135 4.69999 18.304 5.11111 18.5787C5.52224 18.8534 6.00559 19 6.50004 19C7.16308 19 7.79896 18.7366 8.26781 18.2678C8.73665 17.7989 9.00004 17.163 9.00004 16.5Z"
+                            fill={value === 1 ? "black" : "#181c3270"}
+                          />
+                        </svg>
+                      }
+                      iconPosition="start"
+                      label={
+                        <Typography
+                          style={{ paddingLeft: "7px" }}
+                          fontWeight={500}
+                          textTransform={"capitalize"}
+                          fontSize={"1.2rem"}
+                        >
+                          {translate("Vehicle Route")}
+                        </Typography>
+                      }
+                    />
+                  </Tabs>
+                  <IconButton onClick={handleCloseFilter}>
+                    <Close fontSize="small" sx={{ fill: "#000" }} />
+                  </IconButton>
+                </Box>
                 <Divider />
+                <Box p={2}>
+                  <TabPanel value={value} index={0}>
+                    <VehicleList
+                      newVechiles={newVechiles}
+                      setNewVechiles={setNewVechiles}
+                      setVechilesList={setVechilesList}
+                      vechilesList={vechilesList}
+                      containersList={containersList}
+                      setContainersList={setContainersList}
+                      setContainersMarkerList={setContainersMarkerList}
+                      setContainersLiftsList={setContainersLiftsList}
+                      containersLiftsList={containersLiftsList}
+                      setZoom={setZoom}
+                      containersMarkerList={containersMarkerList}
+                      expanded={expanded}
+                      setExpanded={setExpanded}
+                      wasteTruckShowAll={wasteTruckShowAll}
+                      wasteTruckHideAll={wasteTruckHideAll}
+                      wasteCollectShowAll={wasteCollectShowAll}
+                      wasteCollectHideAll={wasteCollectHideAll}
+                      containerLiftShowAll={containerLiftShowAll}
+                      containerLiftHideAll={containerLiftHideAll}
+                    />
+                  </TabPanel>
+                  <TabPanel value={value} index={1}>
+                    <VehicleRoute
+                      vechilesList={vechilesList}
+                      singleVehicleMode={singleVehicleMode}
+                      handleVehicleClick={handleVehicleClick}
+                      pins={pins}
+                      setShowPins={setShowPins}
+                      route={route}
+                      setShowRoute={setShowRoute}
+                      setZoom={setZoom}
+                    />
+                  </TabPanel>
 
-                <TabPanel value={value} index={0}>
-                  <VehicleList
-                    newVechiles={newVechiles}
-                    setNewVechiles={setNewVechiles}
-                    setVechilesList={setVechilesList}
-                    vechilesList={vechilesList}
-                    containersList={containersList}
-                    setContainersList={setContainersList}
-                    setContainersMarkerList={setContainersMarkerList}
-                    setContainersLiftsList={setContainersLiftsList}
-                    containersLiftsList={containersLiftsList}
-                    setZoom={setZoom}
-                    containersMarkerList={containersMarkerList}
-                  />
-                </TabPanel>
-                <TabPanel value={value} index={1}>
-                  <VehicleRoute
-                    vechilesList={vechilesList}
-                    singleVehicleMode={singleVehicleMode}
-                    handleVehicleClick={handleVehicleClick}
-                    pins={pins}
-                    setShowPins={setShowPins}
-                    route={route}
-                    setShowRoute={setShowRoute}
-                    setZoom={setZoom}
-                  />
-                </TabPanel>
-
-                <TabPanel value={value} index={3}>
-                  <TruckWeightTab
-                    truckWeightList={truckWeightList}
-                    setZoom={setZoom}
-                  />
-                </TabPanel>
+                  <TabPanel value={value} index={3}>
+                    <TruckWeightTab
+                      truckWeightList={truckWeightList}
+                      setZoom={setZoom}
+                    />
+                  </TabPanel>
+                </Box>
               </Box>
             )}
           </Box>
@@ -1696,6 +1670,10 @@ export const MapSearch = memo(
           gap={"5px"}
           justifyContent={"space-between"}
           alignItems={"center"}
+          style={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          }}
         >
           <Box>
             <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
@@ -1799,6 +1777,8 @@ export const ContainerFilter = memo(
     containerPins,
     setContainersLiftsList,
     containersLiftsList,
+    containerSelectedFill,
+    setContainerSelectedFill,
   }) => {
     const dispatch = useDispatch();
     const { selectedCity, activeMapTab } = useSelector(
@@ -1990,7 +1970,7 @@ export const ContainerFilter = memo(
       <ClickAwayListener onClickAway={handleCloseFilter}>
         <Drawer
           disableScrollLock={true}
-          anchor={"right"}
+          anchor={localStorage.getItem("language") === "he" ? "left" : "right"}
           open={activeMapTab === "container"}
           onClose={() => handleCloseFilter()}
           onOpen={() => handleClick()}
@@ -2010,55 +1990,75 @@ export const ContainerFilter = memo(
             },
           }}
         >
-          <Box width={"585px"} p={2}>
+          <Box
+            style={{
+              direction:
+                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+            }}
+            width={"585px"}
+          >
             <Box
               display={"flex"}
               alignItems={"center"}
               justifyContent={"space-between"}
             >
-              <Box
-                display={"flex"}
-                alignItems={"center"}
-                gap={"10px"}
-                p={"10px 0"}
+              <Tabs
+                indicatorColor="primary"
+                value={value}
+                onChange={handleChangeTab}
+                aria-label="basic tabs example"
+                style={{ flex: "87%", marginLeft: "10px" }}
               >
-                <img src={containerFilter} alt={"map"} />
-
-                <Typography fontSize={"19px"} fontWeight={500}>
-                  {translate("Containers")}
-                </Typography>
-              </Box>
+                {" "}
+                <StyledTab
+                  icon={<FormatListBulleted />}
+                  iconPosition="start"
+                  style={{ justifyContent: "flex-start" }}
+                  label={
+                    <Typography
+                      fontWeight={500}
+                      textTransform={"capitalize"}
+                      fontSize={"1.2rem"}
+                    >
+                      {translate("Container List")}
+                    </Typography>
+                  }
+                />
+                <StyledTab
+                  icon={
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 22 22"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M5.91004 4.5L8.21004 6.79L6.79004 8.21L4.50004 5.91L2.21004 8.21L0.790039 6.79L3.09004 4.5L0.790039 2.21L2.21004 0.790001L4.50004 3.09L6.79004 0.790001L8.21004 2.21M21.21 15.21L19.79 13.79L17.5 16.09L15.21 13.79L13.79 15.21L16.09 17.5L13.79 19.79L15.21 21.21L17.5 18.91L19.79 21.21L21.21 19.79L18.91 17.5M19.4 5.83L16.18 10L14.6 8.73L15.77 7.23C14.2777 7.53314 12.8856 8.20675 11.7218 9.18882C10.558 10.1709 9.65984 11.4299 9.11004 12.85C9.98043 13.4777 10.5979 14.3957 10.851 15.4385C11.1041 16.4814 10.9762 17.5803 10.4904 18.5371C10.0046 19.494 9.19286 20.2457 8.2016 20.6568C7.21034 21.0678 6.10482 21.1111 5.08447 20.7788C4.06411 20.4465 3.1961 19.7605 2.63699 18.8445C2.07789 17.9286 1.86451 16.843 2.03534 15.7836C2.20617 14.7242 2.74996 13.7607 3.56863 13.0669C4.3873 12.3731 5.42695 11.9947 6.50004 12C6.76203 12.0011 7.02329 12.0279 7.28004 12.08C7.97286 10.3606 9.07909 8.8387 10.5007 7.64907C11.9223 6.45944 13.6155 5.63885 15.43 5.26L14 4.18L15.27 2.6M9.00004 16.5C9.00004 16.0055 8.85342 15.5222 8.57871 15.1111C8.30401 14.7 7.91356 14.3795 7.45675 14.1903C6.99993 14.0011 6.49727 13.9516 6.01231 14.048C5.52736 14.1445 5.0819 14.3826 4.73227 14.7322C4.38264 15.0819 4.14454 15.5273 4.04808 16.0123C3.95161 16.4972 4.00112 16.9999 4.19034 17.4567C4.37956 17.9135 4.69999 18.304 5.11111 18.5787C5.52224 18.8534 6.00559 19 6.50004 19C7.16308 19 7.79896 18.7366 8.26781 18.2678C8.73665 17.7989 9.00004 17.163 9.00004 16.5Z"
+                        fill={value === 1 ? "black" : "#181c3270"}
+                      />
+                    </svg>
+                  }
+                  iconPosition="start"
+                  label={
+                    <Typography
+                      style={{ paddingLeft: "7px" }}
+                      fontWeight={500}
+                      textTransform={"capitalize"}
+                      fontSize={"1.2rem"}
+                    >
+                      {translate("Container Route")}
+                    </Typography>
+                  }
+                />
+              </Tabs>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize="small" sx={{ fill: "#000" }} />
               </IconButton>
             </Box>
             <Divider />
 
-            <Tabs
-              indicatorColor="white"
-              value={value}
-              onChange={handleChangeTab}
-              aria-label="basic tabs example"
-            >
-              {" "}
-              <StyledTab
-                label={
-                  <Typography textTransform={"capitalize"} fontSize={"13px"}>
-                    {translate("Container List")}
-                  </Typography>
-                }
-              />
-              <StyledTab
-                label={
-                  <Typography textTransform={"capitalize"} fontSize={"13px"}>
-                    {translate("Container Route")}
-                  </Typography>
-                }
-              />
-            </Tabs>
-            <Divider />
-
-            <Box>
+            <Box p={2}>
               <TabPanel value={value} index={0}>
                 <ContainerList
                   newVechiles={newVechiles}
@@ -2069,6 +2069,8 @@ export const ContainerFilter = memo(
                   setContainersList={setContainersList}
                   setContainersMarkerList={setContainersMarkerList}
                   setZoom={setZoom}
+                  containerSelectedFill={containerSelectedFill}
+                  setContainerSelectedFill={setContainerSelectedFill}
                 />
               </TabPanel>
               <TabPanel value={value} index={1}>
@@ -2277,7 +2279,7 @@ export const WorkplanFilter = memo(
       <ClickAwayListener onClickAway={handleCloseFilter}>
         <Drawer
           disableScrollLock={true}
-          anchor={"right"}
+          anchor={localStorage.getItem("language") === "he" ? "left" : "right"}
           open={activeMapTab === "workplan"}
           onClose={() => handleCloseFilter()}
           onOpen={() => handleClick()}
@@ -2297,7 +2299,14 @@ export const WorkplanFilter = memo(
             },
           }}
         >
-          <Box width={"585px"} p={2}>
+          <Box
+            style={{
+              direction:
+                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+            }}
+            width={"585px"}
+            p={2}
+          >
             <Box
               display={"flex"}
               alignItems={"center"}
@@ -2518,7 +2527,7 @@ export const TruckWeight = memo(
     return (
       <ClickAwayListener onClickAway={handleCloseFilter}>
         <Drawer
-          anchor={"right"}
+          anchor={localStorage.getItem("language") === "he" ? "left" : "right"}
           disableScrollLock={true}
           open={activeMapTab === "truck"}
           onClose={() => handleCloseFilter()}
@@ -2539,7 +2548,14 @@ export const TruckWeight = memo(
             },
           }}
         >
-          <Box width={"585px"} p={2}>
+          <Box
+            style={{
+              direction:
+                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+            }}
+            width={"585px"}
+            p={2}
+          >
             <Box
               display={"flex"}
               alignItems={"center"}

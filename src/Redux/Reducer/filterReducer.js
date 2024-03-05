@@ -30,6 +30,7 @@ import {
   FETCH_ZONE_POLYGON,
   FILTER_CONTAINER_REPORT_SUCCESS,
   FILTER_FAIL,
+  FILTER_INPUT_REPORT_SUCCESS,
   FILTER_REPORT_FAIL,
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
@@ -143,7 +144,7 @@ const initialState = {
   ],
   containerMeasureOptions: [
     {
-      name: "Fullness",
+      name: "Fill level",
       value: "containerFullness",
     },
 
@@ -282,20 +283,28 @@ const initialState = {
   ],
   binColorOptions: [
     {
-      value: "color_green",
-      name: "GREEN",
+      name: 'color_green',
+      value: 'color_green' 
     },
     {
-      value: "color_blue",
-      name: "BLUE",
+      name: 'color_blue',
+      value: 'color_blue'
     },
     {
-      value: "color_orange",
-      name: "ORANGE",
+      name: 'color_orange',
+      value: 'color_orange'
     },
     {
-      value: "color_unknown",
-      name: "UNKNOWN",
+      value: "color_black", 
+      name: "color_black",
+    },
+    {
+      value: "color_gray", 
+      name: "color_gray",
+    },
+     {
+      value: "color_unknown", 
+      name: "color_unknown",
     },
   ],
   binSizeOptions: [
@@ -312,25 +321,25 @@ const initialState = {
   binPositionOptions: [
     {
       value: "position_open",
-      name: "OPEN",
+      name: "Open",
     },
     {
       value: "position_close",
-      name: "CLOSE",
+      name: "Close",
     },
   ],
   liftStatusOptions: [
     {
       value: "BEGIN",
-      name: "BEGIN",
+      name: "Begin",
     },
     {
       value: "MIDDLE",
-      name: "MIDDLE",
+      name: "Middle",
     },
     {
       value: "END",
-      name: "END",
+      name: "End",
     },
   ],
 
@@ -360,26 +369,7 @@ const initialState = {
     vechileWorkingHours: [],
   },
 
-  reportsData: {
-    detailed: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
-    },
-    summary: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
-    },
-    main: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
-    },
-  },
+ 
   stateMarkers: [],
   stateCluster: [],
   loading: false,
@@ -460,15 +450,15 @@ const initialState = {
   ],
   containerFullnessOptions: [
     {
-      name: "EMPTY",
+      name: "Empty",
       value: "EMPTY",
     },
     {
-      name: "PARTIAL",
+      name: "Partial",
       value: "PARTIAL",
     },
     {
-      name: "FULL",
+      name: "Full",
       value: "FULL",
     },
   ],
@@ -537,50 +527,128 @@ const initialState = {
   driverAverageBeforeCollected: [],
   driverAverageAfterCollected: [],
   allSelectedRuleList: [],
-  weightReport: {
+  reportsData_summary_hideHeaders:[],
+  reportsData_main_hideHeaders:[],
+  reportsData_detailed_hideHeaders:[],
+  reportsData: {
     detailed: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
-    },
-    main: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
+      
+
     },
     summary: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
-    },
-  },
-  containerReport: {
-    detailed: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
+      
+
     },
     main: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
+      
+
+    },
+  },
+  inputReportsData_summary_hideHeaders:[],
+  inputReportsData_main_hideHeaders:[],
+  inputReportsData_detailed_hideHeaders:[],
+  inputReportsData: {
+    detailed: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    summary: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    main: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+  },
+  weightReport_main_hideHeaders:[],
+  weightReport_detailed_hideHeaders:[],
+  weightReport_summary_hideHeaders:[],
+  weightReport: {
+    detailed: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+    },
+    main: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    summary: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+  },
+  containerReport_main_hideHeaders:[],
+  containerReport_detailed_hideHeaders:[],
+  containerReport_summaryCity_hideHeaders:[],
+  containerReport_summaryWorkplan_hideHeaders:[],
+  containerReport: {
+    detailed: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    main: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
     },
     summaryCity: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
+      
+
     },
     summaryWorkplan: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
+      
+
     },
   },
   show_only_pickup_reason: [],
@@ -604,7 +672,8 @@ const initialState = {
   selectedExitPoint: [],
   truckWeightEntranceMarker: [],
   truckWeightExitMarker: [],
-  selectedVechileType:[]
+  selectedVechileType:[],
+  activeDataView:'Geographic Analysis'
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -651,6 +720,15 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         reportsData: {
           ...state.reportsData,
+          ...action.payload,
+        },
+        loading: false,
+      };
+    case FILTER_INPUT_REPORT_SUCCESS:
+      return {
+        ...state,
+        inputReportsData: {
+          ...state.inputReportsData,
           ...action.payload,
         },
         loading: false,

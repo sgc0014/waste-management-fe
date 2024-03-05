@@ -57,7 +57,7 @@ const SourceOrigin = ({
       name: 'Crane Truck',
 
       img: crane,
-      type: 'crane'
+      type: 'input4'
     }
   ];
 
@@ -67,7 +67,7 @@ const SourceOrigin = ({
   return (
     <Box minWidth={'775px'}>
       <Box display={'flex'} alignItems={'center'} gap={'10px'} mb={'15px'}>
-        <Typography1>{translate('Select Trash Origin')}(5)</Typography1>
+        <Typography1>{translate('Select Waste Origin')}(5)</Typography1>
         <TextField
           sx={{ maxWidth: '160px' }}
           value={search}

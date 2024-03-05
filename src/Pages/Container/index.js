@@ -57,7 +57,10 @@ import {
 } from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
+import {
+  getLanguageBasedAlignmentTable,
+  translate,
+} from "../../helpers/common.js";
 import { FilterContainerDialog } from "./FilterContainerDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { isArray } from "lodash";
@@ -137,7 +140,9 @@ const ContainerList = () => {
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
-  const { AuthData: { user_id } } = useSelector((state) => state.authReducer);
+  const {
+    AuthData: { user_id },
+  } = useSelector((state) => state.authReducer);
   const debouncedSearch = useDebounce(searchString, 600);
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
@@ -173,7 +178,6 @@ const ContainerList = () => {
       regionIds.join(","),
       cityIds.join(","),
       zoneIds.join(",")
-
     )
       .then((response) => {
         console.log("testContainer", response);
@@ -511,7 +515,11 @@ const ContainerList = () => {
               }
               return el;
             });
-            console.log("all containers r normal====>", response?.data?.results, response?.data);
+            console.log(
+              "all containers r normal====>",
+              response?.data?.results,
+              response?.data
+            );
             console.log("all containers  r all normal====>", newContainerData);
             dispatch({
               type: GET_ALL_CONTAINER_SUCCESS,
@@ -562,7 +570,7 @@ const ContainerList = () => {
       cityIds.join(","),
       zoneIds.join(",")
     );
-  }
+  };
 
   const sensorError = (item) =>
     Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999 ? true : false;
@@ -783,7 +791,9 @@ const ContainerList = () => {
             setVisibility={setUploadCsvVisible}
             onSuccess={() => getAllContainerList(1)}
             uploadURL={"/container/uploadContainerCSV/"}
-            downloadURL={"/container/getSampleCSVFileForContainer/"}
+            downloadURL={
+              "container/download_file/container_template.csv"
+            }
           />
           <Row>
             <Col lg={12}>
@@ -987,7 +997,9 @@ const ContainerList = () => {
                           {headCells
                             .filter((el) => el?.visible)
                             .map((el) => (
-                              <th style={getLanguageBasedAlignmentTable()}>{el?.label}</th>
+                              <th style={getLanguageBasedAlignmentTable()}>
+                                {el?.label}
+                              </th>
                             ))}
                         </tr>
                       </thead>
@@ -1014,89 +1026,115 @@ const ContainerList = () => {
                               .filter((el) => el?.visible)
                               .map((el) =>
                                 el?.id === "city" ? (
-                                  <td style={getLanguageBasedAlignmentTable()}>{item?.city ? item?.city.map(e => e?.name).join(',') : '-'}</td>
-                                ) :
-                                el?.id === "zone" ? (
-                                  <td style={getLanguageBasedAlignmentTable()}>{item?.zone ? item?.zone.map(e => e?.name).join(',') : '-'}</td>
-                                ) :
-                                el?.id === "region" ? (
-                                  <td style={getLanguageBasedAlignmentTable()}>{item?.region ? item?.region.map(e => e?.name).join(',') : '-'}</td>
-                                ) :
-                                  el?.id === "site" ? (
-                                    <td style={getLanguageBasedAlignmentTable()}>{item?.site ? item?.site.map(e => e?.name).join(',') : '-'}</td>
-                                  ) :
-                                    el?.id === "location" ? (
-                                      <td style={getLanguageBasedAlignmentTable()}>{item?.location?.name}</td>
-                                    ) : el?.id === "customer" ? (
-                                      <td style={{ ...getLanguageBasedAlignmentTable(), minWidth: '72px' }}>{item?.customer ? item?.customer?.map(el => el?.customer_name).join(', ') : '-'}</td>
-                                    ) : el?.id === "UPDATED_AT" ? (
-                                      <td style={getLanguageBasedAlignmentTable()}>
-                                        <p style={{ minWidth: '72px' }}>
-                                          {moment
-                                            .utc(item?.UPDATED_AT)
-                                            .tz("Israel")
-                                            .format("LT ddd, MMM DD") ?? "-"}
-                                        </p>
-
-                                      </td>
-                                    ) : el?.id === "status" ? (
-                                      <td style={getLanguageBasedAlignmentTable()}>
-                                        <div className="progress">
-                                          <div
-                                            className={
-                                              sensorError(item)
-                                                ? ""
-                                                : item?.FULL_ALARM === 1
-                                                  ? "bg-danger"
-                                                  : item?.ACTUAL_VOLUME <=
-                                                    item?.EMPTY_ALARM_THRESHOLD
-                                                    ? "bg-success"
-                                                    : "bg-warning"
-                                            }
-                                            style={{
-                                              width: `${item?.ACTUAL_VOLUME ?? 0}%`,
-                                              background: sensorError(item)
-                                                ? "#d7d7d7"
-                                                : "",
-                                            }}
-                                            role="progressbar"
-                                            aria-valuenow={
-                                              item?.ACTUAL_VOLUME ?? "100"
-                                            }
-                                            aria-valuemin="0"
-                                            aria-valuemax="100"
-                                          ></div>
-                                        </div>
-                                        <span className="tabel-zone">
-                                          {item?.ACTUAL_VOLUME
-                                            ? item?.ACTUAL_VOLUME + "%"
-                                            : "0%"}
-                                          {sensorError(item) ? (
-                                            <img
-                                              src={errorPng}
-                                              style={{
-                                                maxWidth: "24px",
-                                                marginLeft: "5px",
-                                              }}
-                                            />
-                                          ) : (
-                                            ""
-                                          )}
-                                        </span>
-                                      </td>
-                                    ) : el?.id === "LAST_COLLECTION" ? (
-                                      <td style={getLanguageBasedAlignmentTable()}>
-                                        <div className="tableBadge">
-                                          <span
-                                            onClick={() => {
-                                              setScheduleData(item);
-                                            }}
-                                            className="tableBadge-schedule badge"
-                                          >
-                                            {translate("See_update")}
-                                          </span>
-                                        </div>
-                                        {/* {ScheduleDataId === item?.id &&
+                                  <td style={getLanguageBasedAlignmentTable()}>
+                                    {item?.city
+                                      ? item?.city.map((e) => e?.name).join(",")
+                                      : "-"}
+                                  </td>
+                                ) : el?.id === "zone" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>
+                                    {item?.zone
+                                      ? item?.zone.map((e) => e?.name).join(",")
+                                      : "-"}
+                                  </td>
+                                ) : el?.id === "region" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>
+                                    {item?.region
+                                      ? item?.region
+                                          .map((e) => e?.name)
+                                          .join(",")
+                                      : "-"}
+                                  </td>
+                                ) : el?.id === "site" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>
+                                    {item?.site
+                                      ? item?.site.map((e) => e?.name).join(",")
+                                      : "-"}
+                                  </td>
+                                ) : el?.id === "location" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>
+                                    {item?.location?.name}
+                                  </td>
+                                ) : el?.id === "customer" ? (
+                                  <td
+                                    style={{
+                                      ...getLanguageBasedAlignmentTable(),
+                                      minWidth: "72px",
+                                    }}
+                                  >
+                                    {item?.customer
+                                      ? item?.customer
+                                          ?.map((el) => el?.customer_name)
+                                          .join(", ")
+                                      : "-"}
+                                  </td>
+                                ) : el?.id === "UPDATED_AT" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>
+                                    <p style={{ minWidth: "72px" }}>
+                                      {moment
+                                        .utc(item?.UPDATED_AT)
+                                        .tz("Israel")
+                                        .format("LT ddd, MMM DD") ?? "-"}
+                                    </p>
+                                  </td>
+                                ) : el?.id === "status" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>
+                                    <div className="progress">
+                                      <div
+                                        className={
+                                          sensorError(item)
+                                            ? ""
+                                            : item?.FULL_ALARM === 1
+                                            ? "bg-danger"
+                                            : item?.ACTUAL_VOLUME <=
+                                              item?.EMPTY_ALARM_THRESHOLD
+                                            ? "bg-success"
+                                            : "bg-warning"
+                                        }
+                                        style={{
+                                          width: `${item?.ACTUAL_VOLUME ?? 0}%`,
+                                          background: sensorError(item)
+                                            ? "#d7d7d7"
+                                            : "",
+                                        }}
+                                        role="progressbar"
+                                        aria-valuenow={
+                                          item?.ACTUAL_VOLUME ?? "100"
+                                        }
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                      ></div>
+                                    </div>
+                                    <span className="tabel-zone">
+                                      {item?.ACTUAL_VOLUME
+                                        ? item?.ACTUAL_VOLUME + "%"
+                                        : "0%"}
+                                      {sensorError(item) ? (
+                                        <img
+                                          src={errorPng}
+                                          style={{
+                                            maxWidth: "24px",
+                                            marginLeft: "5px",
+                                          }}
+                                        />
+                                      ) : (
+                                        ""
+                                      )}
+                                    </span>
+                                  </td>
+                                ) : el?.id === "LAST_COLLECTION" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>
+                                    <div className="tableBadge">
+                                      <span
+                                        onClick={() => {
+                                          setScheduleData(item);
+                                        }}
+                                        className="tableBadge-schedule badge"
+                                      >
+                                        {translate("See_update")}
+                                      </span>
+                                    </div>
+                                    {/* {ScheduleDataId === item?.id &&
                                 item?.last_collections?.[0] ? (
                                 <div className="schedule-box">
                                   <ul>
@@ -1126,21 +1164,25 @@ const ContainerList = () => {
                                   </ul>
                                 </div>
                               ) : null} */}
-                                      </td>
-                                    ) : el?.id === "address" ? (
-                                      <td style={getLanguageBasedAlignmentTable()}>
-                                        <p className="address-data">
-                                          {item?.address}
-                                        </p>
-                                        <span className="tabel-zone">
-                                          {item?.zone?.name}, {item?.city?.name}
-                                        </span>
-                                      </td>
-                                    ) : el?.id === "container_type" ? (
-                                      <td style={getLanguageBasedAlignmentTable()}>{item?.container_type?.name}</td>
-                                    ) : (
-                                      <td style={getLanguageBasedAlignmentTable()}>{item[el?.id]}</td>
-                                    )
+                                  </td>
+                                ) : el?.id === "address" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>
+                                    <p className="address-data">
+                                      {item?.address}
+                                    </p>
+                                    <span className="tabel-zone">
+                                      {item?.zone?.name}, {item?.city?.name}
+                                    </span>
+                                  </td>
+                                ) : el?.id === "container_type" ? (
+                                  <td style={getLanguageBasedAlignmentTable()}>
+                                    {item?.container_type?.name}
+                                  </td>
+                                ) : (
+                                  <td style={getLanguageBasedAlignmentTable()}>
+                                    {item[el?.id]}
+                                  </td>
+                                )
                               )}
 
                             <td style={getLanguageBasedAlignmentTable()}>
@@ -1165,7 +1207,7 @@ const ContainerList = () => {
                                   )}
 
                                   {item?.disable_action === false &&
-                                    CheckIsItAccessible("change", "container") ? (
+                                  CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -1178,7 +1220,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                    CheckIsItAccessible("delete", "container") ? (
+                                  CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
@@ -1231,7 +1273,6 @@ const ContainerList = () => {
                   singleContainer={singleContainer}
                   onHide={() => setEditContainerDialogShow(false)}
                   setContainerOnAction={setContainerOnAction}
-
                 />
               )}
               {/* Edit Container end */}
@@ -1242,7 +1283,6 @@ const ContainerList = () => {
                   onHide={() => setAddContainerDialogShow(false)}
                   setCurrentPage={setCurrentPage}
                   setContainerOnAction={setContainerOnAction}
-
                 />
               )}
               {/* Add New Container end */}

@@ -281,6 +281,14 @@ function SimpleDialog(props) {
             >
               <Box sx={{ display: "flex", gap: "10px" }}>
                 <StyledTypo4
+                  onClick={() => handlePeriodChange("daily")}
+                  sx={{ color: `${period === "daily" && "#7D5AF9"}` }}
+                >
+
+                  {translate('Daily')}
+
+                </StyledTypo4>
+                <StyledTypo4
                   onClick={() => handlePeriodChange("week")}
                   sx={{ color: `${period === "week" && "#7D5AF9"}` }}
                 >

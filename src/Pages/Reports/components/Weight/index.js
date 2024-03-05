@@ -150,8 +150,13 @@ export default function ContainerReport() {
     selectedExitPoint
   } = useSelector((state) => state.filterReducer);
   console.log('selectedDate', selectedDate);
-  const { allSite } = useSelector((state) => state.siteReducer);
-  const { allRegion } = useSelector((state) => state.regionReducer);
+
+
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const authState = useSelector((state) => state.authReducer);
   const userCountry = authState?.AuthData?.country;
@@ -238,10 +243,23 @@ export default function ContainerReport() {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
+      const finalZoneId =
+      !!selectedZone.length && !!Zones.length
+        ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length && Zones.filter((d) => selectedZone?.includes(d?.name))
+            .map((el) => el?.id)
+            .reduce((f, s) => `${f}','${s}`)
+        : undefined;
     console.log('selectSerial===>', selectSerial);
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
       : undefined;
+      const finalCityId =
+      !!selectedCity.length && !!Cities.length
+        ? !!Cities.filter((d) => selectedCity?.includes(d?.name)).length &&
+          Cities.filter((d) => selectedCity?.includes(d?.name))
+            .map((el) => el?.id)
+            .reduce((f, s) => `${f}','${s}`)
+        : undefined;
     const finalSerial = !!selectSerial.length
       ? selectSerial.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -251,7 +269,14 @@ export default function ContainerReport() {
     const finalMeasure = !!selectedMeasures.length
       ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
       : undefined;
-
+      const finalVehicleId =
+      !!selectedVechile.length && !!Vehicles.length
+        ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+            .length &&
+          Vehicles.filter((d) =>
+            selectedVechile?.includes(d?.vehicle_name)
+          ).map((el) => el?.id)
+        : undefined;
     const finalShowColor = !!selectBinColorOptions.length
       ? selectBinColorOptions.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -278,9 +303,24 @@ export default function ContainerReport() {
     const finalSite = !!selectedSite.length
       ? selectedSite.reduce((f, s) => `${f}','${s}`)
       : undefined;
+      const finalSiteId =
+      !!selectedSite.length && !!Sites.length
+        ? !!Sites.filter((d) => selectedSite?.includes(d?.name)).length &&
+          Sites.filter((d) => selectedSite?.includes(d?.name))
+            .map((el) => el?.id)
+            .reduce((f, s) => `${f}','${s}`)
+        : undefined;
+
     const finalRegion = !!selectedRegion.length
       ? selectedRegion.reduce((f, s) => `${f}','${s}`)
       : undefined;
+      const finalRegionId =
+      !!selectedRegion.length && !!Region.length
+        ? !!Region.filter((d) => selectedRegion?.includes(d?.name)).length &&
+          Region.filter((d) => selectedRegion?.includes(d?.name))
+            .map((el) => el?.id)
+            .reduce((f, s) => `${f}','${s}`)
+        : undefined;
 
     const finalEntrance = !!selectedEntrancePoint.length
       ? selectedExitPoint.reduce((f, s) => `${f}','${s}`)
@@ -290,11 +330,16 @@ export default function ContainerReport() {
       : undefined;
     const params = {
       bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
-      zones: finalZone ? "'" + finalZone + "'" : undefined,
+      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+      zone_id_list: finalZoneId ? "'" + finalZoneId + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
-      sites: finalSite ? "'" + finalSite + "'" : undefined,
-      regions: finalRegion ? "'" + finalRegion + "'" : undefined,
-      entrance_locations: finalEntrance ? "'" + finalEntrance + "'" : undefined,
+      city_id_list: finalCityId ? "'" + finalCityId + "'" : undefined,
+      site: finalSite ? "'" + finalSite + "'" : undefined,
+      site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
+      region: finalRegion ? "'" + finalRegion + "'" : undefined,
+      region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
+      vehicle_ids: finalVehicleId ? finalVehicleId : undefined,
+     entrance_locations: finalEntrance ? "'" + finalEntrance + "'" : undefined,
       exit_locations: finalExit ? "'" + finalExit + "'" : undefined,
       serial:
         finalSerial && dashboardType === 'input3'

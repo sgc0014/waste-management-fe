@@ -1,0 +1,50 @@
+import { Grow, Paper, Popper } from '@mui/material';
+import { Box } from '@mui/system';
+import React from 'react';
+
+function Wrapper({
+  expand,
+  activeTab,
+  anchorRef,
+  activeValue,
+  children,
+  placement,
+  transformOrigin
+}) {
+  return (
+    <Popper
+      open={expand && activeTab === activeValue && anchorRef.current}
+      anchorEl={anchorRef.current}
+      role={undefined}
+      transition
+      placement={placement ?? 'bottom-start'}
+      disablePortal={false}
+      style={{ zIndex: 1200, paddingTop: '17px' }}
+      modifiers={{
+        flip: {
+          enabled: true
+        },
+        preventOverflow: {
+          enabled: true,
+          boundariesElement: 'scrollParent'
+        }
+      }}
+    >
+      {({ TransitionProps, placement }) => (
+        <Grow
+          {...TransitionProps}
+          style={{
+            transformOrigin:
+              transformOrigin ?? placement === 'bottom'
+                ? 'center top'
+                : 'center bottom'
+          }}
+        >
+          {children}
+        </Grow>
+      )}
+    </Popper>
+  );
+}
+
+export default Wrapper;

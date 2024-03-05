@@ -18,7 +18,6 @@ import { Box } from "@mui/system";
 import moment from "moment";
 import React, { Fragment, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import Slider from "react-slick";
 import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
 import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
@@ -30,7 +29,8 @@ import {
 } from "@/Components/DatePickers";
 import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
-import CalendarTodayIcon from "@/assets/images/calendar.svg";
+import { hours } from "react-big-calendar/lib/utils/dates";
+// import CalendarTodayIcon from "@/assets/images/calendar.svg";
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open, expand }) => ({
@@ -126,136 +126,43 @@ const CustomPickersDay = styled(PickersDay, {
   }),
 }));
 function Calendar({
-  stateSelectedDate,
-  setStateSelectedDate,
-  stateSelectedRange,
-  setStateSelectedRange,
-  stateIsFlexible,
-  setStateIsFlexible,
-  stateIsDynamicDate,
-  setStateIsDynamicDate,
-  onHide,
+  periodDate,
+  setPeriodDate,
+  repeat,
+  setRepeat,
+  startTime,
+  dateRange,
+  setDateRange,
+  setStartTime,
 }) {
-  const dispatch = useDispatch();
-  const {
-    selectedDate: { dateFrom, dateTo, name },
-    isFlexible,
-    start_date,
-    start_time,
-    repeat,
-    period,
-    day_week_month,
-  } = useSelector((state) => state.workplanReducer);
-
   const [value, setValue] = useState(0);
-  const [date, setDate] = useState([null, null]);
-  const [selectedCalendarChip, setSelectedCalendarChip] = useState({
-    name: "Exact Dates",
-  });
-  const calendarChip = [
-    {
-      name: "Exact Dates",
-    },
-    {
-      name: "Last Day",
-      value: [moment().subtract(1, "days"), moment()],
-    },
-    {
-      name: "Last 7 Days",
-      value: [moment().subtract(7, "days"), moment()],
-    },
-    {
-      name: "Last 14 Days",
-      value: [moment().subtract(14, "days"), moment()],
-    },
-    {
-      name: "Last 30 Days",
-      value: [moment().subtract(30, "days"), moment()],
-    },
-  ];
-
-  useEffect(() => {
-    if (!isFlexible && dateTo && dateFrom) {
-      setDate([dateFrom, dateTo]);
-      setSelectedCalendarChip({ name });
-      // setSelectedCalendarChip
-    }
-  }, [dateFrom, isFlexible]);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
-  const weekOrder = {
-    Sunday: 0,
-    Monday: 1,
-    Tuesday: 2,
-    Wednesday: 3,
-    Thursday: 4,
-    Friday: 5,
-    Saturday: 6,
+  const handleChangeHour = (event) => {
+    setStartTime((prev) => ({
+      ...prev,
+      hours: event?.target.value,
+    }));
   };
-  const monthOrder = {
-    January: 0,
-    February: 1,
-    March: 2,
-    April: 3,
-    May: 4,
-    June: 5,
-    July: 6,
-    August: 7,
-    September: 8,
-    October: 9,
-    November: 10,
-    December: 11,
+  const handleChangeMin = (event) => {
+    setStartTime((prev) => ({
+      ...prev,
+      minute: event?.target.value,
+    }));
+  };
+  const handleChangeType = (event) => {
+    setStartTime((prev) => ({
+      ...prev,
+      type: event?.target.value,
+    }));
   };
 
-  const handleChangeHour = (event) => {};
-  const handleChangeMin = (event) => {};
-  const handleChangeType = (event) => {};
-
-  function SampleNextArrow(props) {
-    const { className, style, onClick } = props;
-    return (
-      <ArrowForwardIcon
-        className={className}
-        style={{ ...style, display: "block", fill: "#000" }}
-        onClick={onClick}
-      />
-    );
-  }
-
-  function SamplePrevArrow(props) {
-    const { className, style, onClick } = props;
-    return (
-      <ArrowBackIcon
-        className={className}
-        style={{ ...style, display: "block", fill: "#000" }}
-        onClick={onClick}
-      />
-    );
-  }
-
-  const checkIfFuture = (dateToCheck) => {
-    return moment().isAfter(moment(dateToCheck));
-  };
   const [isOpen, setIsOpen] = useState(false);
-  const [calendarDate, setCalendarDate] = useState(null);
 
-  const anchorRef = React.useRef < HTMLDivElement > null;
-
-  const handleClose = (event) => {
-    console.log("a");
-    // if (
-    //   anchorRef.current &&
-    //   event &&
-    //   anchorRef.current.contains(event.target)
-    // ) {
-    //   return;
-    // }
-
-    setIsOpen(false);
-  };
+  const anchorRef =null;
 
   return (
     <Box>
@@ -278,61 +185,62 @@ function Calendar({
             alignItems={"center"}
             gap={"10px"}
             className="calendar-dailog"
+            mt={"63px"}
           >
             <Box display={"flex"} alignItems={"center"} gap={"20px"}>
               <Box>
                 <LocalizationProvider dateAdapter={AdapterMoment}>
                   <Typography fontWeight={400}>Date</Typography>
-                  <ClickAwayListener onClickAway={handleClose}>
-                    <DatePicker
-                      ref={anchorRef}
-                      value={start_date}
-                      onChange={(newValue) => {
-                        dispatch(
-                          setWorkplanAllFilter({
-                            start_date: moment(newValue).format("YYYY-MM-DD"),
-                          })
-                        );
+                  <DatePicker
+                    ref={anchorRef}
+                    value={periodDate}
+                    onChange={(newValue) => {
+                      setIsOpen(false);
+                      setPeriodDate(moment(newValue).format("YYYY-MM-DD"));
+                    }}
+                    
+                    InputProps={{
+                      style: {
+                        flexDirection: "row-reverse",
+                      },
+                    }}
+                    // components={{
+                    //   OpenPickerIcon: CalendarTodayIcon,
+                    // }}
+                    PopoverProps={{
+                      onClose: () => {
                         setIsOpen(false);
-                      }}
-                      InputProps={{
-                        style: {
-                          flexDirection: "row-reverse",
-                        },
-                      }}
-                      components={{
-                        OpenPickerIcon: CalendarTodayIcon,
-                      }}
-                      PopoverProps={{
-                        onClose: () => {
-                          setIsOpen(false);
-                        },
-                      }}
-                      onClose={() => {
-                        setIsOpen(true);
-                      }}
-                      open={isOpen}
-                      renderInput={(params) => (
-                        <TextField
-                          onClick={() => {
-                            setIsOpen(true);
-                          }}
-                          {...params}
-                          size="small"
-                        />
-                      )}
-                    />
-                  </ClickAwayListener>
+                      },
+                      
+                    }}
+                    PopperProps={{
+                      style: { zIndex: 1000000}}}
+                  
+                    
+                    open={isOpen}
+                    renderInput={(params) => (
+                      <TextField
+                        onClick={() => {
+                          setIsOpen(true);
+                        }}
+                        {...params}
+                        size="small"
+                      />
+                    )}
+                  />
                 </LocalizationProvider>
               </Box>
               <Box>
                 <Typography>Start Time</Typography>
                 <Box display={"flex"} alignItems={"center"} gap={"6px"}>
                   <Select
-                    value={start_time?.hours}
+                    value={startTime?.hours}
                     onChange={handleChangeHour}
                     disablePortal
-                    style={{ height: "35px" }}
+                    style={{ height: "35px",zIndex:999999 }}
+                     MenuProps={{
+                      style:{zIndex:999999}
+                     }}
                     IconComponent={KeyboardArrowDownIcon}
                   >
                     <MenuItem value={"01"}>01</MenuItem>
@@ -349,11 +257,15 @@ function Calendar({
                     <MenuItem value={"12"}>12</MenuItem>
                   </Select>
                   <Select
-                    value={start_time?.minutes}
+                    value={startTime?.minutes}
                     onChange={handleChangeMin}
                     disablePortal
                     IconComponent={KeyboardArrowDownIcon}
-                    style={{ height: "35px" }}
+                    style={{ height: "35px",zIndex:999999 }}
+                    MenuProps={{
+                      style:{zIndex:999999}
+                     }}
+                            
                   >
                     <MenuItem value={"00"}>00</MenuItem>
                     <MenuItem value={"10"}>10</MenuItem>
@@ -364,11 +276,15 @@ function Calendar({
                     <MenuItem value={"60"}>60</MenuItem>
                   </Select>
                   <Select
-                    value={start_time?.type}
+                    value={startTime?.type}
                     onChange={handleChangeType}
                     disablePortal
                     IconComponent={KeyboardArrowDownIcon}
-                    style={{ height: "35px" }}
+                    style={{ height: "35px",zIndex:999999 }}
+                    MenuProps={{
+                      style:{zIndex:999999}
+                     }}
+                        
                   >
                     <MenuItem value={"am"}>AM</MenuItem>
                     <MenuItem value={"pm"}>PM</MenuItem>
@@ -376,7 +292,13 @@ function Calendar({
                 </Box>
               </Box>
             </Box>
-            <Typography>Repeat Period Every</Typography>
+            <Typography
+              style={{
+                marginTop: "63px",
+              }}
+            >
+              Repeat Period Every
+            </Typography>
             <Box
               display={"flex"}
               flexDirection={"column"}
@@ -385,27 +307,33 @@ function Calendar({
             >
               <Box display={"flex"} gap={"5px"}>
                 <Chip
-                  onClick={() => {}}
+                  onClick={() => {
+                    setRepeat(24);
+                  }}
                   sx={{
-                    opacity: repeat === "daily" ? "1" : "0.2",
+                    opacity: repeat === 24 ? "1" : "0.2",
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
                   label={<Typography1>24h</Typography1>}
                 />
                 <Chip
-                  onClick={() => {}}
+                  onClick={() => {
+                    setRepeat(48);
+                  }}
                   sx={{
-                    opacity: repeat === "weekly" ? "1" : "0.2",
+                    opacity: repeat === 48 ? "1" : "0.2",
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
                   label={<Typography1>48h</Typography1>}
                 />
                 <Chip
-                  onClick={() => {}}
+                  onClick={() => {
+                    setRepeat(72);
+                  }}
                   sx={{
-                    opacity: repeat === "monthly" ? "1" : "0.2",
+                    opacity: repeat === 72 ? "1" : "0.2",
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
@@ -422,8 +350,13 @@ function Calendar({
               <StaticDateRangePicker
                 disableFuture
                 displayStaticWrapperAs="desktop"
-                value={date}
-                onChange={(newValue) => {}}
+                value={dateRange}
+                onChange={(newValue) => {
+                  setDateRange([
+                    moment(newValue[0]).format("YYYY-MM-DD"),
+                    moment(newValue[1]).format("YYYY-MM-DD"),
+                  ]);
+                }}
               />
             </Box>
           </LocalizationProvider>

@@ -72,31 +72,7 @@ function ViewLocationTypeModel(props) {
               </Form.Group>
             </Col>
             <Col lg={6}>
-              <Form.Group className=" " controlId="">
-                <Form.Label>
-                  {translate('Location_Type_Attribute')}
-                  <span className="require-star">*</span>
-                </Form.Label>
-                <Form.Select
-                  aria-label="Default select example"
-                  value={locationTypeAttribute}
-                  disabled
-                >
-                  <option>{translate('Select_Attribute')} </option>
-                  <option value="STARTING POINT">
-                    {' '}
-                    {translate('Starting_Point')}{' '}
-                  </option>
-                  <option value="ENDING POINT">
-                    {' '}
-                    {translate('Ending_Point')}{' '}
-                  </option>
-                  <option value="DUMPING STATION">
-                    {' '}
-                    {translate('Dumping_Station')}{' '}
-                  </option>
-                </Form.Select>
-              </Form.Group>
+            
             </Col>
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">

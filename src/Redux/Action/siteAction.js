@@ -81,9 +81,9 @@ export const getSiteList =
         (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
       axios.get(baseurl).then((response) => dispatch(getAllSites(response.data)));
     };
-export const getSiteLinked = (ids) => (dispatch) => {
+export const getSiteLinked = (ids,cutomer_ids) => (dispatch) => {
   axios
-    .get(`/site_area/allPlacesSite/?site_id=${ids.join(',')}`)
+    .get(`/site_area/allPlacesSite/?site_id=${ids.join(',')}&customer_id=${cutomer_ids && cutomer_ids.length ? cutomer_ids.join(','):undefined}`)
     .then((response) => {
       if (response.status === 200) {
         dispatch(getSiteDetailsResponse(response.data));

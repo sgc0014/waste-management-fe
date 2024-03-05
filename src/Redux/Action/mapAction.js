@@ -512,6 +512,7 @@ export const filterDestinationStart =
             (el) => el?.name === filterState?.searchValue
           )?.id
         : undefined;
+        console.log('search==>',id)
 
     dispatch(setAllFilter({ searchId: id }));
     dispatch(filterDestinationBegin());
@@ -955,7 +956,7 @@ export const onFetchContainerStart =
               user_id: authState?.AuthData?.user_id ?? undefined,
               filter:
                 containerSelectedFill && !!containerSelectedFill.length
-                  ?  containerSelectedFill.toUpperCase()
+                  ? containerSelectedFill.toUpperCase()
                   : null,
             }
           );
@@ -1009,7 +1010,7 @@ export const onFetchContainerStart =
               user_id: authState?.AuthData?.user_id ?? undefined,
               filter:
                 containerSelectedFill && !!containerSelectedFill.length
-                  ?  containerSelectedFill.toUpperCase()
+                  ? containerSelectedFill.toUpperCase()
                   : null,
             }
           );

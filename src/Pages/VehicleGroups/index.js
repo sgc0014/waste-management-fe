@@ -34,7 +34,10 @@ import {
   getAllVehicleLimited,
   allVehicleByCustomer,
 } from "../../Redux/Action/fleetAction.js";
-import { getAllCitiesWithLimitedData, getCityLinked } from "../../Redux/Action/cityAction.js";
+import {
+  getAllCitiesWithLimitedData,
+  getCityLinked,
+} from "../../Redux/Action/cityAction.js";
 import { ToastContainer, toast } from "react-toastify";
 import "../../Css/VehicleGroups.css";
 import {
@@ -46,7 +49,10 @@ import {
   getLocationTypesList,
   getAllLocationWithLimitedData,
 } from "../../Redux/Action/locationAction.js";
-import { getAllZonesWithLimitedData, getLinkedZone } from "../../Redux/Action/zoneAction.js";
+import {
+  getAllZonesWithLimitedData,
+  getLinkedZone,
+} from "../../Redux/Action/zoneAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
@@ -59,13 +65,22 @@ import {
 } from "./../../Redux/Action/locationAction";
 import { setInitialVal } from "./../../Redux/Action/userAction";
 import { GET_SUCCESS_SINGLE_VEHICLE_GROUP } from "../../Redux/Action/types";
-import { getLanguageBasedAlignmentTable, translate } from "./../../helpers/common";
+import {
+  getLanguageBasedAlignmentTable,
+  translate,
+} from "./../../helpers/common";
 import { getLimitedDriver } from "../../Redux/Action/driverAction";
 import { AddDriver } from "../Drivers/AddDriver";
 import { CurrencyInput } from "../../Components/Currency";
 import { Divider } from "@mui/material";
-import { allRegionByCustomer, getAllRegionWithLimitedData } from "@/Redux/Action/regionAction";
-import { allSiteByCustomer, getAllSitesWithLimitedData } from "@/Redux/Action/siteAction";
+import {
+  allRegionByCustomer,
+  getAllRegionWithLimitedData,
+} from "@/Redux/Action/regionAction";
+import {
+  allSiteByCustomer,
+  getAllSitesWithLimitedData,
+} from "@/Redux/Action/siteAction";
 
 let PageSize = 10;
 
@@ -76,7 +91,9 @@ function VehicleGroups() {
   const { allVehicleByCustomer: allVehicleByCustomerDetails } = useSelector(
     (state) => state.fleetReducer
   );
-  const { Cities,selectedCityDetails } = useSelector((state) => state.cityReducer);
+  const { Cities, selectedCityDetails } = useSelector(
+    (state) => state.cityReducer
+  );
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { Drivers } = useSelector((state) => state.driverReducer);
   const { allObject } = useSelector((state) => state.objectReducer);
@@ -98,9 +115,10 @@ function VehicleGroups() {
     vehicleSchedule,
   } = useSelector((state) => state.fleetReducer);
 
-  const { allRegion, Region, selectedRegionDetails } = useSelector((state) => state.regionReducer);
+  const { allRegion, Region, selectedRegionDetails } = useSelector(
+    (state) => state.regionReducer
+  );
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
-
 
   const { total = 0, page = 1 } = allVehicleGroup;
   const [showDeleteModal, deleteModaSetShow] = useState(false);
@@ -132,7 +150,6 @@ function VehicleGroups() {
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedSchedule, setSelectedSchedule] = useState("");
-  
 
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [CustomersFilter, setCustomersFilter] = useState([]);
@@ -184,10 +201,9 @@ function VehicleGroups() {
     setScheduleDataId(id);
   };
 
-
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList);
-    setSite([])
+    setSite([]);
     const ZoneIds = selectedZoneList.map(
       (selectedZoneDetails) => selectedZoneDetails.id
     );
@@ -215,9 +231,9 @@ function VehicleGroups() {
       dispatch(getLocationTypesList());
       Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
       Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
-      Drivers.length === 0 && dispatch(getLimitedDriver())
+      Drivers.length === 0 && dispatch(getLimitedDriver());
       dispatch(getAllRegionWithLimitedData());
-      dispatch(getAllSitesWithLimitedData());;
+      dispatch(getAllSitesWithLimitedData());
       setInitial(false);
     }
   }, [allVehicleGroup]);
@@ -256,9 +272,10 @@ function VehicleGroups() {
     if (VehicleCity && VehicleCity.length) {
       const cityIds = VehicleCity.map((v) => v.id);
       const zoneIds = VehicleZone.map((v) => v.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
 
-      dispatch(getCityLinked(cityIds));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds));
+      dispatch(getCityLinked(cityIds, customerIds));
+      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
     }
   }, [VehicleCity]);
 
@@ -364,7 +381,12 @@ function VehicleGroups() {
       toast.error("Please select currency");
       return false;
     }
-    if (city.length === 0 && zone.length === 0 && region.length === 0 && site.length === 0) {
+    if (
+      city.length === 0 &&
+      zone.length === 0 &&
+      region.length === 0 &&
+      site.length === 0
+    ) {
       toast.error("Please select atleast one city or zone or region or site");
       return false;
     }
@@ -684,12 +706,11 @@ function VehicleGroups() {
         });
       singleVehicleGroup?.link_region &&
         singleVehicleGroup?.link_region.forEach((locations) => {
-          tempVehicleRegion.push(locations)
-
+          tempVehicleRegion.push(locations);
         });
       singleVehicleGroup?.link_site &&
         singleVehicleGroup?.link_site.forEach((locations) => {
-          tempVehicleSite.push(locations)
+          tempVehicleSite.push(locations);
         });
 
       singleVehicleGroup?.customer &&
@@ -700,8 +721,8 @@ function VehicleGroups() {
               tempcustomer.push({ id: data.id, name: data.customer_name })
           );
         });
-        setRegion([]);
-        setSite([]);
+      setRegion([]);
+      setSite([]);
       setVehicleZone([...tempzone]);
       setVehicleCity([...tempCity]);
       setSelectedVehicle([...tempVehicles]);
@@ -947,20 +968,23 @@ function VehicleGroups() {
                 className="new-wastemgmt-model new-vehicle"
                 show={show}
                 onHide={handleClose}
-                dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
-
+                dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
               >
                 <Modal.Header closeButton>
                   <Modal.Title>
                     {ActionType === "add"
                       ? translate("Add_New")
                       : ActionType === "edit"
-                        ? translate("Edit")
-                        : translate("View")}{" "}
+                      ? translate("Edit")
+                      : translate("View")}{" "}
                     {translate("Vehicle_Group")}
                   </Modal.Title>
                 </Modal.Header>
-                <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+                <Modal.Body
+                  dir={
+                    localStorage.getItem("language") === "he" ? "rtl" : "ltr"
+                  }
+                >
                   <Form>
                     <Row>
                       <Col lg={6}>
@@ -986,29 +1010,29 @@ function VehicleGroups() {
                             "assignCustomer",
                             "customer"
                           ) && (
-                              <>
-                                <Col lg={6}>
-                                  <Form.Group className="mb-3" controlId="">
-                                    <Form.Label>
-                                      {translate("Assign_to_Customer")}
-                                      <span className="require-star">*</span>
-                                    </Form.Label>
-                                    <CustomMultiSelect
-                                      options={CustomerOptions}
-                                      displayValue="name"
-                                      selectedValues={VehicleCustomer}
-                                      onSelect={(data) =>
-                                        setVehicleCustomer(data)
-                                      }
-                                      onRemove={(data) =>
-                                        setVehicleCustomer(data)
-                                      }
-                                      disable={ActionType === "view"}
-                                    />
-                                  </Form.Group>
-                                </Col>
-                              </>
-                            )}
+                            <>
+                              <Col lg={6}>
+                                <Form.Group className="mb-3" controlId="">
+                                  <Form.Label>
+                                    {translate("Assign_to_Customer")}
+                                    <span className="require-star">*</span>
+                                  </Form.Label>
+                                  <CustomMultiSelect
+                                    options={CustomerOptions}
+                                    displayValue="name"
+                                    selectedValues={VehicleCustomer}
+                                    onSelect={(data) =>
+                                      setVehicleCustomer(data)
+                                    }
+                                    onRemove={(data) =>
+                                      setVehicleCustomer(data)
+                                    }
+                                    disable={ActionType === "view"}
+                                  />
+                                </Form.Group>
+                              </Col>
+                            </>
+                          )}
                           <Row
                             style={{
                               background: "#F5F8FA",
@@ -1079,10 +1103,22 @@ function VehicleGroups() {
                             options={Cities}
                             displayValue="name"
                             selectedValues={VehicleCity}
-                            onSelect={(data) => setVehicleCity(data)}
-                            onRemove={(data) => setVehicleCity(data)}
-                          // disablePreSelectedValues={ActionType === "view"}
-                          // disable={ActionType === "view"}
+                            onSelect={(data) => {
+                              if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                                toast.error("Please select a customer.");
+                                return;
+                              }
+                              setVehicleCity(data);
+                            }}
+                            onRemove={(data) => {
+                              if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                                toast.error("Please select a customer.");
+                                return;
+                              }
+                              setVehicleCity(data);
+                            }}
+                            // disablePreSelectedValues={ActionType === "view"}
+                            // disable={ActionType === "view"}
                           />
                         </Form.Group>
                       </Col>
@@ -1091,14 +1127,26 @@ function VehicleGroups() {
                           <Form.Label>{translate("Link Zone")}</Form.Label>
                           <CustomMultiSelect
                             options={
-                              VehicleCity.length !== 0 ?
-                              selectedCityDetails?.results?.linked_zones
-                              :
-                              Zones}
+                              VehicleCity.length !== 0
+                                ? selectedCityDetails?.results?.linked_zones
+                                : Zones
+                            }
                             displayValue="name"
                             selectedValues={VehicleZone}
-                            onSelect={(data) => setVehicleZone(data)}
-                            onRemove={(data) => setVehicleZone(data)}
+                            onSelect={(data) => {
+                              if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                                toast.error("Please select a customer.");
+                                return;
+                              }
+                              setVehicleZone(data);
+                            }}
+                            onRemove={(data) => {
+                              if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                                toast.error("Please select a customer.");
+                                return;
+                              }
+                              setVehicleZone(data);
+                            }}
                             // disablePreSelectedValues={ActionType === "view"}
                             disable={ActionType === "view"}
                           />
@@ -1152,43 +1200,55 @@ function VehicleGroups() {
                           />
                         </Form.Group>
                       </Col> */}
-                       <Col lg={6} className="my-3">
-                        <Form.Label>{translate('Link Region')}</Form.Label>
+                      <Col lg={6} className="my-3">
+                        <Form.Label>{translate("Link Region")}</Form.Label>
                         <CustomMultiSelect
                           options={
-                            VehicleCity.length !== 0 ?
-                              selectedCityDetails?.results?.linked_regions
-                              :
-                              VehicleCustomer.length === 0
-                                ? Region
-                                : allRegion?.results
+                            VehicleCity.length !== 0
+                              ? selectedCityDetails?.results?.linked_regions
+                              : VehicleCustomer.length === 0
+                              ? Region
+                              : allRegion?.results
                           }
-                          displayValue={'name'}
+                          displayValue={"name"}
                           selectedValues={region}
-                          onSelect={(data) => handleAssignRegion(data)}
-                          onRemove={(data) => handleAssignRegion(data)}
+                          onSelect={(data) => {
+                            if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                              toast.error("Please select a customer.");
+                              return;
+                            }
+                            handleAssignRegion(data);
+                          }}
+                          onRemove={(data) => {
+                            handleAssignRegion(data);
+                          }}
                           onIt={true}
                         />
                       </Col>
                       <Col lg={6} className="my-3">
-                        <Form.Label>{translate('Link Site')}</Form.Label>
+                        <Form.Label>{translate("Link Site")}</Form.Label>
                         <CustomMultiSelect
                           options={
-                            region.length !== 0 ?
-                              selectedRegionDetails?.results?.linked_sites
-                              :
-                              VehicleCity.length !== 0 ?
-                                selectedCityDetails?.results?.linked_sites
-                                :
-
-                                VehicleCustomer.length === 0
-                                  ? Sites
-                                  : allSite?.results
+                            region.length !== 0
+                              ? selectedRegionDetails?.results?.linked_sites
+                              : VehicleCity.length !== 0
+                              ? selectedCityDetails?.results?.linked_sites
+                              : VehicleCustomer.length === 0
+                              ? Sites
+                              : allSite?.results
                           }
-                          displayValue={'name'}
+                          displayValue={"name"}
                           selectedValues={site}
-                          onSelect={(data) => handleAssignSite(data)}
-                          onRemove={(data) => handleAssignSite(data)}
+                          onSelect={(data) => {
+                            if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                              toast.error("Please select a customer.");
+                              return;
+                            }
+                            handleAssignSite(data);
+                          }}
+                          onRemove={(data) => {
+                            handleAssignSite(data);
+                          }}
                           onIt={true}
                         />
                       </Col>
@@ -1606,7 +1666,11 @@ function VehicleGroups() {
                   </Form>
                 </Modal.Body>
 
-                <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+                <Modal.Footer
+                  dir={
+                    localStorage.getItem("language") === "he" ? "rtl" : "ltr"
+                  }
+                >
                   <div className="model-footer-left">
                     <Button
                       className="btn-null"
@@ -1618,7 +1682,7 @@ function VehicleGroups() {
                   </div>
                   <div className="model-footer-right">
                     {ActionType !== "add" &&
-                      CheckIsItAccessible("delete", "vehiclegroup") ? (
+                    CheckIsItAccessible("delete", "vehiclegroup") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1705,7 +1769,10 @@ function VehicleGroups() {
                       </Button>
                       {showFilterModal1 === true ? (
                         <div className="filter-model filter-model-detail">
-                          <div className="filter-header" style={getLanguageBasedAlignmentTable()}>
+                          <div
+                            className="filter-header"
+                            style={getLanguageBasedAlignmentTable()}
+                          >
                             <h3>{translate("Filter_Options")}</h3>
                           </div>
                           <div className="filter-body filterScroll">
@@ -1714,24 +1781,30 @@ function VehicleGroups() {
                                 "assignCustomer",
                                 "customer"
                               ) && (
-                                  <Col lg={12} style={getLanguageBasedAlignmentTable()}>
-                                    <Form.Label>
-                                      {translate("Customer(s)")}
-                                    </Form.Label>
-                                    <CustomMultiSelect
-                                      options={CustomersOptions}
-                                      displayValue="name"
-                                      selectedValues={CustomersFilter}
-                                      onSelect={(data) =>
-                                        setCustomersFilter(data)
-                                      }
-                                      onRemove={(data) =>
-                                        setCustomersFilter(data)
-                                      }
-                                    />
-                                  </Col>
-                                )}
-                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
+                                <Col
+                                  lg={12}
+                                  style={getLanguageBasedAlignmentTable()}
+                                >
+                                  <Form.Label>
+                                    {translate("Customer(s)")}
+                                  </Form.Label>
+                                  <CustomMultiSelect
+                                    options={CustomersOptions}
+                                    displayValue="name"
+                                    selectedValues={CustomersFilter}
+                                    onSelect={(data) =>
+                                      setCustomersFilter(data)
+                                    }
+                                    onRemove={(data) =>
+                                      setCustomersFilter(data)
+                                    }
+                                  />
+                                </Col>
+                              )}
+                              <Col
+                                lg={12}
+                                style={getLanguageBasedAlignmentTable()}
+                              >
                                 <Form.Label>{translate("Cities")}</Form.Label>
                                 <CustomMultiSelect
                                   options={Cities}
@@ -1745,7 +1818,10 @@ function VehicleGroups() {
                                   }
                                 />
                               </Col>
-                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
+                              <Col
+                                lg={12}
+                                style={getLanguageBasedAlignmentTable()}
+                              >
                                 <Form.Label>{translate("Status")}</Form.Label>
                                 <Form.Select
                                   onChange={(e) =>
@@ -1768,7 +1844,10 @@ function VehicleGroups() {
                                   </option>
                                 </Form.Select>
                               </Col>
-                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
+                              <Col
+                                lg={12}
+                                style={getLanguageBasedAlignmentTable()}
+                              >
                                 <Form.Label>
                                   {translate("Created_By")}
                                 </Form.Label>
@@ -1794,7 +1873,18 @@ function VehicleGroups() {
                             </Row>
                           </div>
                           <div className="filter-footer modal-footer">
-                            <div className="model-footer-left" style={localStorage.getItem('language') === 'he' ? { gap: '10px' } : { width: '100%', justifyContent: 'end', gap: '10px' }}>
+                            <div
+                              className="model-footer-left"
+                              style={
+                                localStorage.getItem("language") === "he"
+                                  ? { gap: "10px" }
+                                  : {
+                                      width: "100%",
+                                      justifyContent: "end",
+                                      gap: "10px",
+                                    }
+                              }
+                            >
                               <button
                                 type="button"
                                 className="btn-null btn"
@@ -1912,14 +2002,14 @@ function VehicleGroups() {
                                 "assignCustomer",
                                 "customer"
                               ) && (
-                                  <td>
-                                    <div className="customer-detail">
-                                      {data?.customer.map((custData) => {
-                                        return <p>{custData?.customer_name}</p>;
-                                      })}
-                                    </div>
-                                  </td>
-                                )}
+                                <td>
+                                  <div className="customer-detail">
+                                    {data?.customer.map((custData) => {
+                                      return <p>{custData?.customer_name}</p>;
+                                    })}
+                                  </div>
+                                </td>
+                              )}
                               {/* <td>
                                 <span className="driver-name">Andrew Thjomaski</span>{" "}
                               </td> */}
@@ -1953,49 +2043,49 @@ function VehicleGroups() {
                                       "view",
                                       "vehiclegroup"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleEditViewAction(
-                                              "view",
-                                              data.id,
-                                              data
-                                            )
-                                          }
-                                        >
-                                          {translate("View")}
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          handleEditViewAction(
+                                            "view",
+                                            data.id,
+                                            data
+                                          )
+                                        }
+                                      >
+                                        {translate("View")}
+                                      </Dropdown.Item>
+                                    )}
                                     {CheckIsItAccessible(
                                       "edit",
                                       "vehiclegroup"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleEditViewAction(
-                                              "edit",
-                                              data.id,
-                                              data
-                                            )
-                                          }
-                                        >
-                                          {translate("Edit")}
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          handleEditViewAction(
+                                            "edit",
+                                            data.id,
+                                            data
+                                          )
+                                        }
+                                      >
+                                        {translate("Edit")}
+                                      </Dropdown.Item>
+                                    )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "vehiclegroup"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleDeleteAction(data.id)
-                                          }
-                                        >
-                                          {translate("Delete")}
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          handleDeleteAction(data.id)
+                                        }
+                                      >
+                                        {translate("Delete")}
+                                      </Dropdown.Item>
+                                    )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -2026,16 +2116,19 @@ function VehicleGroups() {
           className="delete-location"
           show={showDeleteModal}
           onHide={deleteModalHandleClose}
-          dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
-
+          dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
         >
           <Modal.Header closeButton>
             <Modal.Title>{translate("Delete_Vehicle_Group")}</Modal.Title>
           </Modal.Header>
-          <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+          <Modal.Body
+            dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+          >
             {translate("Are_you_sure_you_want_to_delete_this_Vehicle_Group_?")}
           </Modal.Body>
-          <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+          <Modal.Footer
+            dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+          >
             <Button
               variant=""
               className="btn-null"
@@ -2053,20 +2146,23 @@ function VehicleGroups() {
           className="delete-location"
           show={ShowMultipleDeleteModal}
           onHide={handleMultipleDeleteModalClose}
-          dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
-
+          dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
         >
           <Modal.Header closeButton>
             {" "}
             <Modal.Title>{translate("Delete_Vehicle_Groups")}</Modal.Title>
           </Modal.Header>
-          <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+          <Modal.Body
+            dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+          >
             {" "}
             {translate(
               "Are_you_sure_you_want_to_delete_all_selected_Vehicles?"
             )}
           </Modal.Body>
-          <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+          <Modal.Footer
+            dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+          >
             <Button
               variant=""
               className="btn-null"

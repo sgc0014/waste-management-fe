@@ -41,7 +41,7 @@ import {
   REMOVE_CONTAINER_GROUP,
   REMOVE_SINGLE_CONTAINER_GROUP_SUCCESS,
 } from "../../Redux/Action/types.js";
-import { allCustomersList } from "../../Redux/Action/userAction.js";
+import { allCustomersList, getAllCustomers } from "../../Redux/Action/userAction.js";
 import {
   getAllContainerUser,
   getAllOerationalStatus,
@@ -234,6 +234,8 @@ const Test = () => {
   };
   useEffect(() => {
     // getAllContainerGroupList();
+    CheckIsItAccessible("assignCustomer", "customer") &&
+    dispatch(getAllCustomers());
     !Object.keys(allContainersLimited)?.includes("results") &&
       getContainerLimited()
         .then((response) => {

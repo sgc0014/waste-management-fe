@@ -134,7 +134,7 @@ export default function FavoriteModal({ type = "filter", open, setOpen, handleFi
     }, successMessage))
   }
   const successMessage = () => {
-    toast.success('Filter added to favorite list.');
+    toast.success(translate('Filter added to favorite list.'));
     setFavoriteName('')
     handleClose()
   }
@@ -143,7 +143,6 @@ export default function FavoriteModal({ type = "filter", open, setOpen, handleFi
   return (
     <div>
 
-      <ToastContainer />
       <SimpleDialog
         selectedValue={favoriteName}
         setSelectedValue={setFavoriteName}

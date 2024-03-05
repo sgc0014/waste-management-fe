@@ -1,5 +1,5 @@
-import { uniq, random } from 'lodash';
-import moment from 'moment';
+import { uniq, random } from "lodash";
+import moment from "moment";
 import {
   FETCH_CONTAINER_LIST_FAIL,
   FETCH_CONTAINER_LIST_START,
@@ -36,13 +36,13 @@ import {
   RESET_MAP_FILTER,
   SET_MAP_ALL_FILTER,
   SET_MAP_FILTER,
-  UPDATE_WORKPLAN_LIST_SUCCESS
-} from '../Action/types.js';
-import { randomId } from '@/Helper.js';
-import { translate } from '@/helpers/common.js';
+  UPDATE_WORKPLAN_LIST_SUCCESS,
+} from "../Action/types.js";
+import { randomId } from "@/Helper.js";
+import { translate } from "@/helpers/common.js";
 
 const initialState = {
-  containerSelectedFill:'',
+  containerSelectedFill: "",
   destinations: [],
   truckDetails: [],
   zones: [],
@@ -71,14 +71,14 @@ const initialState = {
   mapLoading: false,
   vssLoading: false,
   graphData: [],
-  group_by: { name: 'Vehicle', value: 'plate' },
+  group_by: { name: "Vehicle", value: "plate" },
   selectedRange: {
-    name: 'Last Year'
+    name: "Last Year",
   },
   selectedDate: {
-    name: '2023',
-    dateFrom: moment().format('YYYY-MM-DD'),
-    dateTo: moment().format('YYYY-MM-DD')
+    name: "2023",
+    dateFrom: moment().format("YYYY-MM-DD"),
+    dateTo: moment().format("YYYY-MM-DD"),
   },
   selectedContainerGroup: [],
   selectedContainerMonitoring: [],
@@ -93,144 +93,144 @@ const initialState = {
   workplanLoading: false,
   workplan: {
     workplanlist: [],
-    total: 0
+    total: 0,
   },
   workplanPageData: false,
   containerLoading: false,
   container: {
     containerMarker: [],
     containerlist: [],
-    total: 0
+    total: 0,
   },
   containerLifts: [],
-  searchContainer: '',
+  searchContainer: "",
   containerHeadCells: [
     {
-      id: 'CONTAINER_NAME',
+      id: "CONTAINER_NAME",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Container Name'),
+      label: translate("Container Name"),
       visible: true,
-      sortKey: 'CONTAINER_NAME'
+      sortKey: "CONTAINER_NAME",
     },
     {
-      id: 'CONTAINER_ID',
+      id: "CONTAINER_ID",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('CONTAINER_ID'),
+      label: translate("CONTAINER_ID"),
       visible: true,
-      sortKey: 'CONTAINER_ID'
+      sortKey: "CONTAINER_ID",
     },
     {
-      id: 'CONTAINER_TYPE',
+      id: "CONTAINER_TYPE",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('TYPE'),
+      label: translate("TYPE"),
       visible: true,
-      sortKey: 'CONTAINER_TYPE'
+      sortKey: "CONTAINER_TYPE",
     },
     {
-      id: 'ACTUAL_VOLUME',
+      id: "ACTUAL_VOLUME",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Fulless'),
+      label: translate("Fullness Level"),
       visible: true,
-      sortKey: 'ACTUAL_VOLUME'
+      sortKey: "ACTUAL_VOLUME",
     },
     {
-      id: 'LAST_PICKUP_DATE',
+      id: "LAST_PICKUP_DATE",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Last Collected'),
+      label: translate("Last Collected"),
       visible: true,
-      sortKey: 'LAST_PICKUP_DATE'
+      sortKey: "LAST_PICKUP_DATE",
     },
     {
-      id: 'ADDRESS',
+      id: "ADDRESS",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('ADDRESS'),
+      label: translate("ADDRESS"),
       visible: true,
-      sortKey: 'ADDRESS'
+      sortKey: "ADDRESS",
     },
     {
-      id: 'SENSOR_ID',
+      id: "SENSOR_ID",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('SENSOR_ID'),
+      label: translate("SENSOR_ID"),
       visible: true,
-      sortKey: 'SENSOR_ID'
+      sortKey: "SENSOR_ID",
     },
     {
-      id: 'SIM_ID',
+      id: "SIM_ID",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Sim_ID'),
+      label: translate("Sim_ID"),
       visible: true,
-      sortKey: 'SIM_ID'
+      sortKey: "SIM_ID",
     },
 
     {
-      id: 'CITY',
+      id: "CITY",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('CITY'),
+      label: translate("CITY"),
       visible: true,
-      sortKey: 'CITY'
+      sortKey: "CITY",
     },
     {
-      id: 'ZONE',
+      id: "ZONE",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('ZONE'),
+      label: translate("ZONE"),
       visible: true,
-      sortKey: 'ZONE'
+      sortKey: "ZONE",
     },
     {
-      id: 'REGION',
+      id: "REGION",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('REGION'),
+      label: translate("REGION"),
       visible: true,
-      sortKey: 'REGION'
+      sortKey: "REGION",
     },
     {
-      id: 'SITE',
+      id: "SITE",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('SITE'),
+      label: translate("SITE"),
       visible: true,
-      sortKey: 'SITE'
+      sortKey: "SITE",
     },
     {
-      id: 'LOCATION',
+      id: "LOCATION",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('LOCATION'),
+      label: translate("LOCATION"),
       visible: true,
-      sortKey: 'LOCATION'
+      sortKey: "LOCATION",
     },
     {
-      id: 'DESCRIPTION',
+      id: "DESCRIPTION",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('DESCRIPTION'),
+      label: translate("DESCRIPTION"),
       visible: true,
-      sortKey: 'DESCRIPTION'
+      sortKey: "DESCRIPTION",
     },
     // {
     //   id: "location",
@@ -260,13 +260,13 @@ const initialState = {
     //   sortKey: 'full_alarm'
     // },
     {
-      id: 'CUSTOMER_NAME',
+      id: "CUSTOMER_NAME",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Customer'),
+      label: translate("Customer"),
       visible: true,
-      sortKey: 'CUSTOMER_NAME'
+      sortKey: "CUSTOMER_NAME",
     },
     // {
     //   id: "LAST_COLLECTION",
@@ -287,33 +287,33 @@ const initialState = {
     //   sortKey: "status",
     // },
     {
-      id: 'UPDATED_AT',
+      id: "UPDATED_AT",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('LAST_UPDATE'),
+      label: translate("LAST_UPDATE"),
       visible: true,
-      sortKey: 'UPDATED_AT'
-    }
+      sortKey: "UPDATED_AT",
+    },
   ],
 
   containerPageData: false,
   vehicleLoading: false,
   vehicle: {
     vehicleList: [],
-    total: 0
+    total: 0,
   },
   resetMap: false,
-  searchMode: 'country',
-  searchValue: 'Isreal',
+  searchMode: "country",
+  searchValue: "Isreal",
   searchId: null,
-  workplanSearchType: 'All',
-  workplanSearchValue: '',
+  workplanSearchType: "All",
+  workplanSearchValue: "",
   selectedWorkplan: null,
-  searchType: 'All',
+  searchType: "All",
   truckWeight: {
     truckWeightList: [],
-    total: 0
+    total: 0,
   },
   truckWeightPageData: false,
   truckWeightLoading: false,
@@ -321,7 +321,7 @@ const initialState = {
   selectedTruckWeight: null,
   selectedTruckWeightDetail: null,
   activeMapTab: null,
-  lastOpenActiveMapTab: 'mapFilter',
+  lastOpenActiveMapTab: "mapFilter",
 };
 
 const mapReducer = (state = initialState, action) => {
@@ -330,19 +330,19 @@ const mapReducer = (state = initialState, action) => {
       return {
         ...state,
         [action?.payload?.name]: action?.payload?.value,
-        loading: false
+        loading: false,
       };
     case SET_MAP_ALL_FILTER:
       return {
         ...state,
-        ...action.payload
+        ...action.payload,
       };
 
     case FETCH_MAP_DEFAULT_DATA_SUCCESS:
       return {
         ...state,
         ...action.payload,
-        loading: false
+        loading: false,
       };
 
     case RESET_MAP_FILTER:
@@ -353,96 +353,96 @@ const mapReducer = (state = initialState, action) => {
         selectedZone: initialState.selectedZone,
         selectedVechile: initialState.selectedVechile,
         selectedRange: {
-          name: 'Last Year'
+          name: "Last Year",
         },
         selectedDate: {
-          name: '2023',
-          dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
-          dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
+          name: "2023",
+          dateFrom: moment("2023-01-01").startOf("year").format("YYYY-MM-DD"),
+          dateTo: moment("2023-01-01").endOf("year").format("YYYY-MM-DD"),
         },
         defaultDateFrom: initialState.defaultDateFrom,
         defaultDateTo: initialState.defaultDateTo,
         isFlexible: true,
-        selectedTruckWeightDetail: []
+        selectedTruckWeightDetail: [],
       };
 
     case FETCH_MAP_MARKER_START:
       return {
         ...state,
-        mapLoading: true
+        mapLoading: true,
       };
     case FETCH_MAP_MARKER:
       return {
         ...state,
         stateMarkers: uniq([...action.payload]),
         loading: false,
-        mapLoading: false
+        mapLoading: false,
       };
     case FETCH_MAP_MARKER_FAIL:
       return {
         ...state,
         loading: false,
         mapLoading: false,
-        error: action.payload
+        error: action.payload,
       };
     case FETCH_MAP_MARKER_CLUSTER:
       return {
         ...state,
         stateCluster: uniq([...action.payload]),
-        loading: false
+        loading: false,
       };
 
     case FETCH_VSS_DATA_START:
       return {
         ...state,
-        vssLoading: true
+        vssLoading: true,
       };
     case FETCH_MAP_DEFAULT_DATA_START:
     case FILTER_MAP_START:
       return {
         ...state,
-        loading: true
+        loading: true,
       };
     case FETCH_VSS_DATA_SUCCESS:
       return {
         ...state,
-        vssLoading: false
+        vssLoading: false,
       };
     case FETCH_VSS_DATA_FAIL:
       return {
         ...state,
-        vssLoading: false
+        vssLoading: false,
       };
     case FETCH_MAP_DEFAULT_DATA_FAIL:
       return {
         ...state,
-        loading: false
+        loading: false,
       };
 
     case FILTER_MAP_FAIL:
       return {
         ...state,
         loading: false,
-        plate_event: []
+        plate_event: [],
       };
 
     case FETCH_MAP_ZONE_POLYGON:
       return {
         ...state,
         loading: false,
-        zonePolygon: action.payload
+        zonePolygon: action.payload,
       };
     case FETCH_MAP_CITY_POLYGON:
       return {
         ...state,
         loading: false,
-        cityPolygon: action.payload
+        cityPolygon: action.payload,
       };
 
     case FETCH_WORKPLAN_LIST_START:
       return {
         ...state,
-        workplanLoading: true
+        workplanLoading: true,
       };
     case FETCH_WORKPLAN_LIST_SUCCESS:
       return {
@@ -450,8 +450,8 @@ const mapReducer = (state = initialState, action) => {
         workplanLoading: false,
         workplan: {
           workplanlist: action.payload.results,
-          total: action.payload.total
-        }
+          total: action.payload.total,
+        },
       };
     case UPDATE_WORKPLAN_LIST_SUCCESS:
       let updatedWorkplan = state.workplan.workplanlist;
@@ -459,7 +459,7 @@ const mapReducer = (state = initialState, action) => {
         updatedWorkplan &&
         updatedWorkplan.map((elem) => {
           console.log(
-            'update',
+            "update",
             elem,
             action.payload,
             elem?.id === action?.payload?.id
@@ -473,33 +473,33 @@ const mapReducer = (state = initialState, action) => {
               driver: action.payload?.driver,
               drivers: action.payload?.drivers,
               vehicles: action.payload?.vehicles,
-              is_active: action.payload?.is_active
+              is_active: action.payload?.is_active,
             };
           }
           return elem;
         });
-      console.log('updatedWorkplan', updatedWorkplan);
+      console.log("updatedWorkplan", updatedWorkplan);
       return {
         ...state,
         workplanLoading: false,
         workplan: {
           workplanlist: updatedWorkplan,
-          total: action.payload.count
+          total: action.payload.count,
         },
         selectedWorkplan:
           state.selectedWorkplan?.id === action?.payload?.id
             ? action?.payload
-            : state.selectedWorkplan
+            : state.selectedWorkplan,
       };
     case FETCH_WORKPLAN_LIST_FAIL:
       return {
         ...state,
-        workplanLoading: true
+        workplanLoading: true,
       };
     case FETCH_CONTAINER_LIST_START:
       return {
         ...state,
-        containerLoading: true
+        containerLoading: true,
       };
     case FETCH_CONTAINER_LIST_SUCCESS:
       return {
@@ -508,18 +508,18 @@ const mapReducer = (state = initialState, action) => {
         container: {
           containerMarker: action.payload?.containerMarker,
           containerlist: action.payload.data,
-          total: action.payload.count
-        }
+          total: action.payload.count,
+        },
       };
     case FETCH_CONTAINER_LIST_FAIL:
       return {
         ...state,
-        containerLoading: true
+        containerLoading: true,
       };
     case FETCH_VEHICLES_LIST_START:
       return {
         ...state,
-        vehicleLoading: true
+        vehicleLoading: true,
       };
     case FETCH_VEHICLES_LIST_SUCCESS:
       return {
@@ -527,37 +527,37 @@ const mapReducer = (state = initialState, action) => {
         vehicleLoading: false,
         vehicle: {
           vehicleList: action.payload.results,
-          total: action.payload.total
-        }
+          total: action.payload.total,
+        },
       };
     case FETCH_VEHICLES_LIST_FAIL:
       return {
         ...state,
-        vehicleLoading: true
+        vehicleLoading: true,
       };
 
     case GET_GRAPH_DETAILS_SUCCESS:
       return {
         ...state,
-        graphData: action.payload
+        graphData: action.payload,
       };
     case GET_GRAPH_DETAILS_FAIL:
       return {
         ...state,
         error: action.payload,
-        graphData: []
+        graphData: [],
       };
     case GET_DATA_FROM_CLICKED_CONTAINER:
       return {
         ...state,
         clickedContainer: action.payload.row,
-        toggle: action.payload.toggle
+        toggle: action.payload.toggle,
       };
 
     case FETCH_TRUCK_WEIGHT_LIST_START:
       return {
         ...state,
-        truckWeightLoading: true
+        truckWeightLoading: true,
       };
     case FETCH_TRUCK_WEIGHT_LIST_SUCCESS:
       return {
@@ -569,19 +569,19 @@ const mapReducer = (state = initialState, action) => {
             ? action.payload.data &&
               action.payload.data.map((el) => ({ ...el, id: randomId() }))
             : [],
-          total: action.payload.total
-        }
+          total: action.payload.total,
+        },
       };
 
     case FETCH_TRUCK_WEIGHT_LIST_FAIL:
       return {
         ...state,
-        truckWeightLoading: false
+        truckWeightLoading: false,
       };
     case FETCH_TRUCK_WEIGHT_DETAIL_LIST_START:
       return {
         ...state,
-        truckWeightLoading: true
+        truckWeightLoading: true,
       };
     case FETCH_TRUCK_WEIGHT_DETAIL_LIST_SUCCESS:
       return {
@@ -590,13 +590,13 @@ const mapReducer = (state = initialState, action) => {
         selectedTruckWeightDetail: action.payload.data
           ? action.payload.data &&
             action.payload.data.map((el) => ({ ...el, id: randomId() }))
-          : []
+          : [],
       };
 
     case FETCH_TRUCK_WEIGHT_DETAIL_LIST_FAIL:
       return {
         ...state,
-        truckWeightLoading: false
+        truckWeightLoading: false,
       };
 
     default:
