@@ -23,6 +23,13 @@ import { getContainerTypeLimited } from "@/API/Container/ContainerType";
 import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction";
 import { getAllSitesWithLimitedData } from "@/Redux/Action/siteAction";
 import { getAllContainers } from "@/API/Container/Container";
+import { allZoneByCustomer, getLinkedZone } from "@/Redux/Action/zoneAction";
+import {
+  getAllCitiesByCustomer,
+  getCityLinked,
+} from "@/Redux/Action/cityAction";
+import { getLocationByCustomer } from "@/Redux/Action/locationAction";
+import SelectInput from "@/Components/SelectInput";
 
 export const EditContainerGroupDialog = (props) => {
   const dispatch = useDispatch();
@@ -223,7 +230,8 @@ export const EditContainerGroupDialog = (props) => {
       setSelectedContainer(data);
     }
   };
-  const handleSetFilter = (search) => {
+  const  handleSetFilter = (e) => {
+    e.preventDefault()
     setLoading(true);
     getAllContainers(
       1,
@@ -234,7 +242,7 @@ export const EditContainerGroupDialog = (props) => {
         : null,
       null,
 
-      search ?? containerName,
+      containerName,
       null,
 
       selectedSiteId ? selectedSiteId?.map((el) => el?.id)?.join(",") : null,
@@ -400,16 +408,14 @@ export const EditContainerGroupDialog = (props) => {
                   <div className="col-lg-12">
                     <label className="form-label">
                       {translate("Assign_Customer(s)")}
+                      <span className="require-star">*</span>
                     </label>
-                    <CustomMultiSelect
+                    <SelectInput
+                      placeholder={"Assign Customers"}
                       options={AllCustomer?.results}
                       displayValue={"customer_name"}
                       selectedValues={customerGroups}
-                      onSelect={(data) => {
-                        handleAssignCustomer(data);
-                        setVehicleCustomer(data);
-                      }}
-                      onRemove={(data) => {
+                      onApply={(data) => {
                         handleAssignCustomer(data);
                         setVehicleCustomer(data);
                       }}
@@ -431,26 +437,17 @@ export const EditContainerGroupDialog = (props) => {
                     <div className="mb-3">
                       <label className="form-label">Assign Containers</label>
                       <div>
-                        {console.log('selectedContainer', selectedContainer)}
-                        <CustomMultiSelect
-                          dontShowSelected={true}
+                        <SelectInput
+                          placeholder={"Assign Containers"}
                           options={allContainers?.map((el) => ({
                             id: el?.id,
                             name: el?.container_id,
                           }))}
                           displayValue={"name"}
                           selectedValues={selectedContainer}
-                          onSearch={handleSetFilter}
-
-                          onSelect={(data) =>
-                            handleAddOption(data, "container")
-                          }
-                          onRemove={(data) =>
-                            handleRemoveOption(data, "container")
-                          }
-                          placeholder={"Assign Containers"}
-                          isAssignContainer={true}
-                          onIt={true}
+                          onApply={(data) => {
+                            handleAddOption(data, "container");
+                          }}
                         />
                       </div>
                     </div>
@@ -465,15 +462,55 @@ export const EditContainerGroupDialog = (props) => {
                         placeholder={"Type"}
                         selectedValues={selectedContainerType}
                         onSelect={(data) => {
-                          handleAddOption(data, "container_type");
+                          if (
+                            CheckIsItAccessible("assignCustomer", "customer") &&
+                            VehicleCustomer.length === 0
+                          ) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
+
+                          handleAddOption(data, "city");
                         }}
                         onRemove={(data) => {
-                          handleRemoveOption(data, "container_type");
+                          handleRemoveOption(data, "city");
                         }}
                         onIt={true}
                       />
                     </div>
                   </div>
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
+                    <div>
+                      <CustomMultiSelect
+                        options={
+                          selectedCity.length !== 0
+                            ? selectedCityDetails?.results?.linked_zones
+                            : VehicleCustomer.length === 0
+                            ? Zones
+                            : allZone
+                        }
+                        displayValue="name"
+                        placeholder={"Zone"}
+                        title={"Zone"}
+                        selectedValues={selectedZone}
+                        onSelect={(data) => {
+                          if (
+                            CheckIsItAccessible("assignCustomer", "customer") &&
+                            VehicleCustomer.length === 0
+                          ) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
+                          handleAddOption(data, "zone");
+                        }}
+                        onRemove={(data) => {
+                          handleRemoveOption(data, "zone");
+                        }}
+                        onIt={true}
+                      />
+                    </div>
+                  </div>
+
                   <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div>
                       <CustomMultiSelect
@@ -507,6 +544,13 @@ export const EditContainerGroupDialog = (props) => {
                         title={"Site ID"}
                         selectedValues={selectedSiteId}
                         onSelect={(data) => {
+                          if (
+                            CheckIsItAccessible("assignCustomer", "customer") &&
+                            VehicleCustomer.length === 0
+                          ) {
+                            toast.error("Please select a customer.");
+                            return;
+                          }
                           handleAddOption(data, "site_id");
                         }}
                         onRemove={(data) => {
@@ -539,7 +583,7 @@ export const EditContainerGroupDialog = (props) => {
                         border: "none",
                         width: "100%",
                       }}
-                      onClick={handleSetFilter}
+                      onClick={(e)=> handleSetFilter(e)}
                     >
                       {loading ? "Loading..." : "Set Filters"}
                     </button>
@@ -554,7 +598,8 @@ export const EditContainerGroupDialog = (props) => {
                         padding: "10px",
                         width: "100%",
                       }}
-                      onClick={handleClear}
+                      onClick={(e)=> handleClear(e)}
+
                     >
                       Clear
                     </button>
