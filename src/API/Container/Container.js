@@ -59,9 +59,9 @@ export const getAllContainersLimited = async (
 
   if (selectedContainerType) url += `&container_type_id=${selectedContainerType}`;
   if (createdBy) url += `&created_by=${createdBy}`;
-  if (search) url += `&search=${search}`;
+  if (search) url += `&name=${search}`;
   const response = await axios.get(
-    page && pageSize ? url : `container/allContainers/`
+    page && pageSize ? url : `container/allContainersLimited/`
   );
   return response;
 };

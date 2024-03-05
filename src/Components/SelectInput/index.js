@@ -163,6 +163,7 @@ function SelectInput({
             <Box
               overflow={"scroll"}
               maxHeight={"157px"}
+              minHeight={'101px'}
               display={"flex"}
               flexDirection={"column"}
             >
