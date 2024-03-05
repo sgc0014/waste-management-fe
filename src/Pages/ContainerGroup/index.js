@@ -1,67 +1,59 @@
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Button,
   Col,
   Container,
   Dropdown,
-  Form,
-  Nav,
-  Row,
-  Table,
+  Row
 } from "react-bootstrap";
-import { BiSearch } from "react-icons/bi";
-import { HiFilter } from "react-icons/hi";
 import { CustomizedButton, Header } from "../../Components/index.js";
 
-import LayoutContainer from "../../Containers/LayoutContainer/index.js";
-import CustomPagination from "../../CustomPagination.js";
-import { CheckIsItAccessible } from "../../Helper.js";
-import { AddContainerGroupDialog } from "./AddContainerGroupDialog.js";
-import { EditContainerGroupDialog } from "./EditContainerGroupDialog.js";
-import { ViewContainerGroupDialog } from "./ViewContainerGroupDialog.js";
-import addIconColor from "../../assets/images/add-iconColor.svg";
 import { useDispatch, useSelector } from "react-redux";
+import { ToastContainer, toast } from "react-toastify";
+import {
+  getAllContainersLimited,
+  getAllOerationalStatus,
+  getAllWasteFractions,
+  getAllWorkPlan
+} from "../../API/Container/Container.js";
 import {
   DeleteSelectedContainerGroup,
   DeleteSingleContainerGroup,
   getAllContainerGroup,
   getAllContainerGroupUser,
 } from "../../API/Container/ContainerGroup.js";
-import { ToastContainer, toast } from "react-toastify";
+import { getContainerTypeLimited } from "../../API/Container/ContainerType.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import LayoutContainer from "../../Containers/LayoutContainer/index.js";
+import CustomPagination from "../../CustomPagination.js";
+import { CheckIsItAccessible } from "../../Helper.js";
+import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
+import {
+  getAllVehicleLimited
+} from "../../Redux/Action/fleetAction.js";
+import { getAllLocationWithLimitedData } from "../../Redux/Action/locationAction.js";
 import {
   ALL_CONTAINER,
   ALL_CONTAINER_GROUP,
   ALL_CONTAINER_GROUP_USER,
   ALL_CONTAINER_TYPE,
-  ALL_CONTAINER_USER,
   Add_CONTAINER_GROUP,
   GET_ALL_OPERATIONAL_STATUS_SUCCESS,
   GET_ALL_WASTE_FRACTIONS_SUCCESS,
   GET_ALL_WORK_PLAN_SUCCESS,
   REMOVE_CONTAINER_GROUP,
-  REMOVE_SINGLE_CONTAINER_GROUP_SUCCESS,
+  REMOVE_SINGLE_CONTAINER_GROUP_SUCCESS
 } from "../../Redux/Action/types.js";
 import { allCustomersList, getAllCustomers } from "../../Redux/Action/userAction.js";
-import {
-  getAllContainerUser,
-  getAllOerationalStatus,
-  getAllWasteFractions,
-  getAllWorkPlan,
-  getContainerLimited,
-} from "../../API/Container/Container.js";
-import DeleteAllContainerGroupDialog from "./DeleteAllContainerGroupDialog.js";
-import useDebounce from "../../Components/useDebounce/useDebounce.js";
-import { FilterContainerGroupDialog } from "./FilterContainerGroupDialog.js";
-import { getContainerTypeLimited } from "../../API/Container/ContainerType.js";
-import { AddContainerDialog } from "../Container/AddContainerDialog.js";
-import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
-import { getAllLocationWithLimitedData } from "../../Redux/Action/locationAction.js";
-import {
-  getAllVehicleLimited,
-  getAllVehicles,
-} from "../../Redux/Action/fleetAction.js";
+import addIconColor from "../../assets/images/add-iconColor.svg";
 import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
+import { AddContainerDialog } from "../Container/AddContainerDialog.js";
+import { AddContainerGroupDialog } from "./AddContainerGroupDialog.js";
+import DeleteAllContainerGroupDialog from "./DeleteAllContainerGroupDialog.js";
+import { EditContainerGroupDialog } from "./EditContainerGroupDialog.js";
+import { FilterContainerGroupDialog } from "./FilterContainerGroupDialog.js";
+import { ViewContainerGroupDialog } from "./ViewContainerGroupDialog.js";
 // import { getAllContainerGroup } from "../../API/Container/ContainerGroup.js";
 
 const Test = () => {
@@ -237,7 +229,7 @@ const Test = () => {
     CheckIsItAccessible("assignCustomer", "customer") &&
     dispatch(getAllCustomers());
     !Object.keys(allContainersLimited)?.includes("results") &&
-      getContainerLimited()
+      getAllContainersLimited()
         .then((response) => {
           dispatch({
             type: ALL_CONTAINER,
@@ -339,17 +331,7 @@ const Test = () => {
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
-    allContainerUser.length === 0 &&
-      getAllContainerUser()
-        .then((response) => {
-          dispatch({
-            type: ALL_CONTAINER_USER,
-            payload: response?.data?.results,
-          });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
+  
     Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
     Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
     Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
