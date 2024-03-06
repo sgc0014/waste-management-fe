@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import { Box } from "@mui/system";
 import React, { memo } from "react";
-import { Search } from "@mui/icons-material";
+import { Close, Search } from "@mui/icons-material";
 import { isArray } from "lodash";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { translate } from "@/helpers/common";
@@ -17,10 +17,12 @@ import { translate } from "@/helpers/common";
 const StyledButton = styled((props) => {
   const { ...other } = props;
   return <Button {...other} />;
-})(({ theme }) => ({
+})(({ theme, viewMode }) => ({
   background: "rgba(245, 248, 250, 1)",
   width: "100%",
   padding: "13px 8px",
+  border: viewMode ? "1px solid rgba(214, 214, 214, 1)" : "unset",
+  justifyContent: viewMode ? "left" : "center",
 }));
 const CheckboxLabel = styled((props) => {
   const { ...other } = props;
@@ -38,15 +40,15 @@ export const AddMoreTypes = memo(
     options,
     selected,
     handleClickOption,
-    plain = false,
     nestedOptions = true,
     singleSelect = false,
-    hideSelectAll,
     title,
     driver = false,
     altDesign = false,
     header,
     selectHeader,
+    viewMode = false,
+    displayValue
   }) => {
     const [anchorEl, setAnchorEl] = React.useState(null);
 
@@ -128,7 +130,7 @@ export const AddMoreTypes = memo(
                 {header ?? (driver ? "Assign Driver" : "Assign Vehicle ID")}
               </Typography>
 
-              <StyledButton onClick={handleClick}>
+              <StyledButton viewMode={viewMode} onClick={handleClick}>
                 <Typography
                   sx={{
                     fontSize: "13px",
@@ -176,88 +178,140 @@ export const AddMoreTypes = memo(
             },
           }}
         >
-          <Box>
-            <Box display={"flex"} flexDirection={"column"}>
-              <Box padding={"5px 0 10px 0"}>
-                <Typography fontSize={"12px"}>{title ?? ""}</Typography>
-              </Box>
-
-              <Box padding={"5px 0 10px 0"}>
-                <TextField
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <Search />
-                      </InputAdornment>
-                    ),
-                    style: {
-                      borderRadius: "7px",
-                    },
-                  }}
-                  size="small"
-                  placeholder={translate("Search")}
-                />
-              </Box>
+          {viewMode ? (
+            <Box>
               <Box
                 overflow={"scroll"}
                 maxHeight={"157px"}
                 display={"flex"}
                 flexDirection={"column"}
               >
-                {options &&
-                  isArray(options) &&
-                  options
-                    .filter((el) =>
-                      nestedOptions
-                        ? el?.name.toLowerCase().includes(search.toLowerCase())
-                        : el.toLowerCase().includes(search.toLowerCase())
-                    )
-                    .map((head) => (
-                      <FormControlLabel
-                        sx={{}}
-                        control={
-                          <StyledCheckbox
-                            color="primary"
-                            isActive={selectedOptions.find(
-                              (d) => String(d?.id) === String(head?.id)
-                            )}
-                            checked={selectedOptions.find(
-                              (d) => String(d?.id) === String(head?.id)
-                            )}
-                            onClick={() => handleSelect(head)}
-                          />
-                        }
-                        label={
-                          <CheckboxLabel>
-                            {nestedOptions ? head?.name : head}
+                {selectedOptions &&
+                  selectedOptions.map((head) => {
+                    return (
+                      <>
+                        <Box
+                          display={"flex"}
+                          width={"100%"}
+                          alignItems={"center"}
+                          justifyContent={"space-between"}
+                          padding={"10px 12px 10px 0"}
+                          key={head?.id}
+                        >
+                          <CheckboxLabel
+                            sx={{
+                              color: (theme) => theme.palette.grey.dark,
+                            }}
+                          >
+                            {head?.name}
                           </CheckboxLabel>
-                        }
-                      />
-                    ))}
+                          <Close
+                            fontSize="small"
+                            sx={{
+                              fill: (theme) => theme.palette.grey.dark,
+                              cursor: "pointer",
+                            }}
+                            onClick={() => {
+                              let newOption = selected.filter(
+                                (d) => String(d?.id) !== String(head?.id)
+                              );
+                              setSelectedOptions(newOption);
+
+                              handleClick(newOption);
+                            }}
+                          />
+                        </Box>
+                      </>
+                    );
+                  })}
               </Box>
             </Box>
+          ) : (
+            <Box>
+              <Box display={"flex"} flexDirection={"column"}>
+                <Box padding={"5px 0 10px 0"}>
+                  <Typography fontSize={"12px"}>{title ?? ""}</Typography>
+                </Box>
 
-            <Box
-              display={"flex"}
-              gap={"10px"}
-              alignItems={"center"}
-              p={"5px 19px 10px 0"}
-            >
-              <Button
-                fullWidth
-                variant={"contained"}
-                color="info"
-                onClick={() => {
-                  handleClose();
-                  handleClickOption(selectedOptions);
-                }}
+                <Box padding={"5px 0 10px 0"}>
+                  <TextField
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    InputProps={{
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <Search />
+                        </InputAdornment>
+                      ),
+                      style: {
+                        borderRadius: "7px",
+                      },
+                    }}
+                    size="small"
+                    placeholder={translate("Search")}
+                  />
+                </Box>
+                <Box
+                  overflow={"scroll"}
+                  maxHeight={"157px"}
+                  display={"flex"}
+                  flexDirection={"column"}
+                >
+                  {options &&
+                    isArray(options) &&
+                    options
+                      .filter((el) =>
+                        nestedOptions
+                          ? el?.name
+                              .toLowerCase()
+                              .includes(search.toLowerCase())
+                          : el.toLowerCase().includes(search.toLowerCase())
+                      )
+                      .map((head) => (
+                        <FormControlLabel
+                          sx={{}}
+                          control={
+                            <StyledCheckbox
+                              color="primary"
+                              isActive={selectedOptions.find(
+                                (d) => String(d?.id) === String(head?.id)
+                              )}
+                              checked={selectedOptions.find(
+                                (d) => String(d?.id) === String(head?.id)
+                              )}
+                              onClick={() => handleSelect(head)}
+                            />
+                          }
+                          label={
+                            <CheckboxLabel>
+                              {nestedOptions ? head?.name : head}
+                            </CheckboxLabel>
+                          }
+                        />
+                      ))}
+                </Box>
+              </Box>
+
+              <Box
+                display={"flex"}
+                gap={"10px"}
+                alignItems={"center"}
+                p={"5px 19px 10px 0"}
               >
-                Apply
-              </Button>
+                <Button
+                  fullWidth
+                  variant={"contained"}
+                  color="info"
+                  onClick={() => {
+                    handleClose();
+                    handleClickOption(selectedOptions);
+                  }}
+                >
+                  Apply
+                </Button>
+              </Box>
             </Box>
-          </Box>
+          )}
         </Popover>
       </>
     );

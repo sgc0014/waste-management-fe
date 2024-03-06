@@ -12,6 +12,8 @@ import policyImg from "@/assets/images/policy.png";
 import successSvg from "@/assets/images/success.svg";
 import { translate } from "@/helpers/common";
 import { Check, DeleteOutline, Edit } from "@mui/icons-material";
+import { toast } from "react-toastify";
+
 import {
   Button,
   Typography as MuiTypography,
@@ -81,6 +83,7 @@ function CreatePolicy({
     workplanPolicyLoading,
     editWorkplanPolicy,
     policyName: name,
+    managedRoute,
   } = useSelector((state) => state.workplanReducer);
 
   const { thresholdTab: value } = useSelector((state) => state.workplanReducer);
@@ -129,9 +132,24 @@ function CreatePolicy({
     );
   };
 
+  const [enteredName, setEnteredName] = useState("");
+
+  const checkIfInValidPolicy =
+    enteredName.length === 0 ||
+    vehicle.length === 0 ||
+    driver.length === 0 ||
+    containerGroup.length +
+      (containerCities.length +
+        containerZones.length +
+        containerRegion.length +
+        containerSite.length +
+        containers.length) ===
+      0;
+
   const [nameMode, setNameMode] = useState("view");
   const [policyMode, setPolicyMode] = useState("edit");
-  const [enteredName, setEnteredName] = useState("");
+
+  const [disableField, setDisableField] = useState(checkIfInValidPolicy);
 
   useEffect(() => {
     setEnteredName(name);
@@ -153,18 +171,16 @@ function CreatePolicy({
             </BackButton>
             {policyMode === "edit" ? (
               <Stack m={"0"} justifyContent={"center"}>
-                <Box display={"flex"} flexDirection={"column"} mb={'8px'}>
+                <Box display={"flex"} flexDirection={"column"} mb={"8px"}>
                   <Typography style={{ fontWeight: 600 }}>
                     Start creating a New Policy
                   </Typography>
                 </Box>
 
                 <Stack gap={"14px"} width={"100%"}>
-                  <Stack gap={'4px'} width={"100%"}>
-                    <Box  display={"flex"} alignItems={'center'} gap={'4px'}>
-
-                    <Typography>Policy Name</Typography>
-                    
+                  <Stack gap={"4px"} width={"100%"}>
+                    <Box display={"flex"} alignItems={"center"} gap={"4px"}>
+                      <Typography>Policy Name</Typography>
                     </Box>
 
                     <TextField
@@ -180,7 +196,7 @@ function CreatePolicy({
                       onChange={(e) => setEnteredName(e.target.value)}
                     />
                   </Stack>
-                  <Stack gap={'4px'} width={"100%"}>
+                  <Stack gap={"4px"} width={"100%"}>
                     <Typography>Assign Vehicle</Typography>
 
                     <AddMoreTypes
@@ -195,22 +211,21 @@ function CreatePolicy({
                       }
                       altDesign={true}
                       title={"Add Vehicle Id"}
-                      selectHeader={'Vehicle Id'}
-                      header={''}
+                      selectHeader={"Vehicle Id"}
+                      header={""}
                       selected={vehicle}
                       handleClickOption={(data) => {
                         setVehicle(data);
                       }}
                     />
                   </Stack>
-                  <Stack gap={'4px'} width={"100%"}>
+                  <Stack gap={"4px"} width={"100%"}>
                     <Typography>Assign Driver</Typography>
 
                     <AddMoreTypes
                       title={"Add Driver"}
-                      selectHeader={'Driver'}
-
-                      header={''}
+                      selectHeader={"Driver"}
+                      header={""}
                       selected={driver}
                       options={
                         driverList
@@ -231,13 +246,21 @@ function CreatePolicy({
                       altDesign={true}
                     />
                   </Stack>
-                  <Stack gap={'4px'} width={"100%"}>
-                  <Typography>Apply Policy to...</Typography>
-
+                  <Stack gap={"4px"} width={"100%"}>
+                    <Typography>Apply Policy to...</Typography>
+                    {console.log(
+                      "data",
+                      containerGroup,
+                      containerCities,
+                      containerZones,
+                      containerRegion,
+                      containerSite,
+                      containers
+                    )}
                     <AddPolicyTo
                       altDesign={true}
-                      selectHeader={'Select... '}
-                      header={''}
+                      selectHeader={"Select... "}
+                      header={""}
                       selected={[]}
                       options={
                         driverList
@@ -253,7 +276,14 @@ function CreatePolicy({
                       stateSelectedRegion={selectedRegion}
                       stateSelectedSite={selectedSite}
                       selectedZone={selectedZone}
+                      container_groups_selected={containerGroup}
+                      cities_selected={containerCities}
+                      zones_selected={containerZones}
+                      regions_selected={containerRegion}
+                      sites_selected={containerSite}
+                      containers_selected={containers}
                       handleApply={(data) => {
+                        console.log("data", data);
                         setContainerGroup(data["container_groups"] ?? []);
                         setContainerCities(data["cities"] ?? []);
                         setContainerZones(data["zones"] ?? []);
@@ -266,9 +296,9 @@ function CreatePolicy({
                 </Stack>
                 <Button
                   onClick={() => {
-                    setNameMode("saved");
                     setName(enteredName);
                     setPolicyMode("view");
+                    setDisableField(false);
                     dispatch(
                       setWorkplanAllFilter({
                         policyName: enteredName,
@@ -277,6 +307,7 @@ function CreatePolicy({
                   }}
                   variant="contained"
                   color={"success"}
+                  disabled={checkIfInValidPolicy}
                 >
                   {name && !!name.length ? "Saved" : "Save"}
                 </Button>
@@ -309,7 +340,7 @@ function CreatePolicy({
                         alignItems={"center"}
                         gap={"5px"}
                       >
-                        {nameMode === "view" ? (
+                        {
                           <Typography
                             sx={{
                               color: (theme) => theme.palette.success.main,
@@ -319,30 +350,9 @@ function CreatePolicy({
                           >
                             {name?.length > 1 ? name : ` `}
                           </Typography>
-                        ) : nameMode === "edit" ? (
-                          <StyledTextField
-                            placeholder="Set Name"
-                            value={enteredName}
-                            onChange={(e) => setEnteredName(e.target.value)}
-                            sx={{
-                              "& fieldset": { border: "none" },
-                            }}
-                            disableUnderline={false}
-                          />
-                        ) : (
-                          <Typography
-                            padding={"0"}
-                            borderRadius={"7px"}
-                            sx={{
-                              color: (theme) => theme.palette.success.main,
-                            }}
-                            style={{ fontSize: "16px", fontWeight: 400 }}
-                          >
-                            {name ? name : "Policy 1"}
-                          </Typography>
-                        )}
+                        }
 
-                        {nameMode === "view" || nameMode === "saved" ? (
+                        {nameMode === "view" ? (
                           <>
                             {<Check fontSize="small" color="success" />}
                             <Edit
@@ -381,9 +391,87 @@ function CreatePolicy({
                           ? moment(editWorkplanPolicy?.created_at).format(
                               "YYYY-MM-DD"
                             )
-                          : ""}
+                          : moment().format("YYYY-MM-DD")}
                       </Typography>
                     </Box>
+                  </Stack>
+                </Stack>
+                <Stack pt={"5px"} width={"100%"}>
+                  <Stack width={"100%"}>
+                    <AddMoreTypes
+                      options={
+                        Vehicles
+                          ? Vehicles.map((d) => ({
+                              ...d,
+                              name: String(d?.vehicle_name),
+                              value: String(d?.vehicle_name),
+                            }))
+                          : []
+                      }
+                      altDesign={true}
+                      title={"Add Vehicle Id"}
+                      selectHeader={`Assigned Vehicles (${vehicle.length})`}
+                      header={""}
+                      selected={vehicle}
+                      handleClickOption={(data) => {
+                        setVehicle(data);
+                      }}
+                      viewMode={true}
+                    />
+                  </Stack>
+                  <Stack width={"100%"}>
+                    <AddMoreTypes
+                      viewMode={true}
+                      title={"Add Driver"}
+                      selectHeader={`Assigned Drivers (${driver.length})`}
+                      header={""}
+                      selected={driver}
+                      options={
+                        driverList
+                          ? driverList.map((d) => ({
+                              ...d,
+                              name:
+                                String(d?.first_name) + String(d?.last_name),
+                              id: d?.id,
+                            }))
+                          : []
+                      }
+                      handleClickOption={(data) => {
+                        setDriver(data);
+
+                        console.log("vehicle driver 1", data);
+                      }}
+                      driver={true}
+                      altDesign={true}
+                    />
+                  </Stack>
+                  <Stack width={"100%"}>
+                    <AddPolicyTo
+                      viewMode
+                      altDesign={true}
+                      selectHeader={`Policy Applied to (${
+                        containerGroup.length +
+                        containerCities.length +
+                        containerZones.length +
+                        containerRegion.length +
+                        containerSite.length +
+                        containers.length
+                      }) `}
+                      header={""}
+                      selected={[]}
+                      selectedCity={selectedCity}
+                      stateSelectedRegion={selectedRegion}
+                      stateSelectedSite={selectedSite}
+                      selectedZone={selectedZone}
+                      handleApply={(data) => {
+                        setContainerGroup(data["container_groups"] ?? []);
+                        setContainerCities(data["cities"] ?? []);
+                        setContainerZones(data["zones"] ?? []);
+                        setContainerRegion(data["regions"] ?? []);
+                        setContainerSite(data["sites"] ?? []);
+                        setContainers(data["container"] ?? []);
+                      }}
+                    />
                   </Stack>
                 </Stack>
               </Stack>
@@ -397,6 +485,22 @@ function CreatePolicy({
         position={"relative"}
       >
         <Box position={"relative"}>
+          {disableField && (
+            <Box
+              position={"absolute"}
+              zIndex={999999}
+              top={0}
+              bottom={0}
+              left={0}
+              right={0}
+              style={{ background: "#ffffff8a" }}
+              onClick={() => {
+                toast.info(
+                  "Please provide the all basic policy info and save "
+                );
+              }}
+            ></Box>
+          )}
           <Box p={"10px"}>
             <StyledTabs
               value={value}
@@ -475,7 +579,7 @@ function CreatePolicy({
                 bottom={"0px"}
                 width={"96%"}
                 left={0}
-                right={'7px'}
+                right={"7px"}
               >
                 {
                   <ContainedButton
@@ -489,10 +593,16 @@ function CreatePolicy({
                         );
                       } else {
                         if (!workplanPolicyLoading) {
-                          dispatch(
-                            saveWorkplanPolicySave(null, () => {
-                              setCreate(false);
-                            })
+                          if (managedRoute.length !== 0) {
+                            dispatch(
+                              saveWorkplanPolicySave(null, () => {
+                                setCreate(false);
+                              })
+                            );
+                          }
+                        } else {
+                          toast.info(
+                            "Please select atleast one managed route before saving"
                           );
                         }
                       }

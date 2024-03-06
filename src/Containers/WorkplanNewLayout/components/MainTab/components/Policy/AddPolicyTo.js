@@ -8,10 +8,12 @@ import { saveWorkplanPolicySave } from "@/Redux/Action/workplanAction";
 const StyledButton = styled((props) => {
   const { ...other } = props;
   return <Button {...other} />;
-})(({ theme }) => ({
+})(({ theme,viewMode }) => ({
   background: "rgba(245, 248, 250, 1)",
   width: "100%",
   padding: "13px 8px",
+  border: viewMode ? "1px solid rgba(214, 214, 214, 1)" : "unset",
+  justifyContent:viewMode ? 'left' : 'center'
 }));
 export const AddPolicyTo = memo(
   ({
@@ -31,6 +33,7 @@ export const AddPolicyTo = memo(
     handleApply,
     header,
     selectHeader,
+    viewMode=false
   }) => {
     const dispatch = useDispatch();
     const { containerGroupOptions } = useSelector(
@@ -43,26 +46,15 @@ export const AddPolicyTo = memo(
     const [containerSite, setContainerSite] = useState([]);
     const [containers, setContainers] = useState([]);
 
+  
     useEffect(() => {
-      if (policy) {
-        setContainerGroup(policy?.container_groups);
-        setContainerCities(policy?.cities);
-        setContainerZones(policy?.zones);
-        setContainerRegion(policy?.regions);
-        setContainerSite(policy?.sites);
-        setContainers(policy?.containers);
-      }
-    }, [policy]);
-    useEffect(() => {
-      if (!policy) {
         setContainerGroup(container_groups_selected ?? []);
         setContainerCities(cities_selected ?? []);
         setContainerZones(zones_selected ?? []);
         setContainerRegion(regions_selected ?? []);
         setContainerSite(sites_selected ?? []);
         setContainers(containers_selected ?? []);
-      }
-    }, [policy]);
+    }, [container_groups_selected,cities_selected,zones_selected,sites_selected,containers_selected]);
 
     const { allContainersLimited: allContainers } = useSelector(
       (state) => state.containerReducer
@@ -186,7 +178,7 @@ export const AddPolicyTo = memo(
                 {header ?? "Apply Policy to.."}
               </Typography>
               {selectHeader ? (
-                <StyledButton onClick={handleClick} style={{ flex: 1 }}>
+                <StyledButton viewMode={viewMode} onClick={handleClick} style={{ flex: 1 }}>
                   <Typography
                     style={{
                       fontSize: "13px",
@@ -199,6 +191,7 @@ export const AddPolicyTo = memo(
                 </StyledButton>
               ) : (
                 <StyledButton
+                viewMode={viewMode}
                   onClick={handleClick}
                   startIcon={PolicyIcon("black")}
                   style={{ flex: 1 }}
@@ -227,6 +220,7 @@ export const AddPolicyTo = memo(
             sx={{ padding: "3px 10px" }}
           >
             <StyledButton
+            viewMode={viewMode}
               onClick={handleClick}
               startIcon={PolicyIcon("black")}
               style={{ flex: 1 }}
@@ -274,7 +268,6 @@ export const AddPolicyTo = memo(
                   handleClose();
 
                   let finlalPolicy = {
-                    ...policy,
                   };
                   if (menuData?.name?.includes("Group")) {
                     setContainerGroup(data);
