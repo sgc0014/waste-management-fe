@@ -188,6 +188,9 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           city_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.LABEL + "'"
             : queryParams.city_list,
+          zone_list: queryParams?.group_by?.includes("zone")
+            ? "'" + cityData?.LABEL + "'"
+            : queryParams.city_list,
           site: queryParams?.group_by?.includes("site")
             ? "'" + cityData?.LABEL + "'"
             : queryParams.site,
