@@ -69,6 +69,7 @@ function Whom({
     previewMode,
     vehicleListing,
   } = useSelector((state) => state.workplanReducer);
+  const {Vehicles} = useSelector(state => state.fleetReducer)
   console.log("vehicleListing", vehicleListing);
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch();
@@ -308,7 +309,7 @@ function Whom({
             ) : (
               <ListShow
                 driver={false}
-                data={vehicleListing}
+                data={Vehicles}
                 selectedData={selectedVechile}
                 handleAdd={handleAddVehicle}
                 handleRemove={handleRemoveVehicle}
