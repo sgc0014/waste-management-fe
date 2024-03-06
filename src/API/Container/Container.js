@@ -124,6 +124,9 @@ export const DeleteSelectedContainer = async (ids) => {
 export const updateSingleContainer = async (id, data) => {
   return await axios.patch(`container/updateSingleContainer/${id}/`, data);
 };
+export const updateContainerLatLng = async (id, data) => {
+  return await axios.post(`container/updateAllContainerLatLon/`,{});
+};
 
 export const getCustomer = async () => {
   return await axios.get(`contract/getCustomersForFilter`);

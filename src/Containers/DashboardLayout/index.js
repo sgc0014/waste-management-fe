@@ -27,11 +27,26 @@ import {
 } from "../../Redux/Action/filterAction";
 import { useLocation } from "react-router-dom";
 import { translate } from "../../helpers/common";
-import { getAllSitesWithLimitedData, getSiteList } from "@/Redux/Action/siteAction";
-import { getAllRegionWithLimitedData, getRegionList } from "@/Redux/Action/regionAction";
-import { getAllVehicleTypes, getAllVehiclesTypes } from "@/Redux/Action/fleetTypeAction";
-import { GET_ALL_CONTAINER_LIMITED_SUCCESS, GET_ALL_CONTAINER_SUCCESS } from "@/Redux/Action/types";
-import { getAllContainers, getAllContainersLimited } from "@/API/Container/Container";
+import {
+  getAllSitesWithLimitedData,
+  getSiteList,
+} from "@/Redux/Action/siteAction";
+import {
+  getAllRegionWithLimitedData,
+  getRegionList,
+} from "@/Redux/Action/regionAction";
+import {
+  getAllVehicleTypes,
+  getAllVehiclesTypes,
+} from "@/Redux/Action/fleetTypeAction";
+import {
+  GET_ALL_CONTAINER_LIMITED_SUCCESS,
+  GET_ALL_CONTAINER_SUCCESS,
+} from "@/Redux/Action/types";
+import {
+  getAllContainers,
+  getAllContainersLimited,
+} from "@/API/Container/Container";
 import { getAllLocationWithLimitedData } from "@/Redux/Action/locationAction";
 import { getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction";
 import { getAllZonesWithLimitedData } from "@/Redux/Action/zoneAction";
@@ -89,19 +104,24 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: "none",
   ...(expand
     ? {
-      height: "186px",
-      transition: "all .4s",
-    }
+        height: "186px",
+        transition: "all .4s",
+      }
     : {
-      height: "80px",
-      transition: "all .4s",
-    }),
+        height: "80px",
+        transition: "all .4s",
+      }),
 }));
 
 const LayoutContainer = ({ children }) => {
   const dispatch = useDispatch();
   const router = useLocation();
   const { favorite, vechiles } = useSelector((state) => state.filterReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const [open, setOpen] = React.useState(false);
   const [openFavModal, setOpenFavModal] = React.useState(false);
@@ -120,7 +140,10 @@ const LayoutContainer = ({ children }) => {
     useState([]);
   const [stateIsFlexible, setStateIsFlexible] = useState(false);
   const [stateIsDynamicDate, setStateIsDynamicDate] = useState(true);
-  const [stateGroupBy, setStateGroupBy] = useState({ name: 'City', value: 'city' });
+  const [stateGroupBy, setStateGroupBy] = useState({
+    name: "City",
+    value: "city",
+  });
   const [stateDashboardType, setStateDashboardType] = useState("truck");
   const [stateSelectedContainer, setSelectedContainer] = useState([]);
   const [stateSelectedPickup, setSelectedPickup] = useState([]);
@@ -131,9 +154,8 @@ const LayoutContainer = ({ children }) => {
 
   const [stateSelectedDate, setStateSelectedDate] = useState({
     name: "2023",
-    dateFrom: moment().subtract(7, "days").format('YYYY-MM-DD'),
-    dateTo: moment().format('YYYY-MM-DD'),
-
+    dateFrom: moment().subtract(7, "days").format("YYYY-MM-DD"),
+    dateTo: moment().format("YYYY-MM-DD"),
   });
   const [stateSelectedRange, setStateSelectedRange] = useState({
     name: "Last 7 Days",
@@ -163,11 +185,41 @@ const LayoutContainer = ({ children }) => {
   const { loading: mapLoading, vssLoading } = useSelector(
     (state) => state.mapReducer
   );
-  const { allVehicleType } = useSelector(
-    (state) => state.fleetTypeReducer
-  );
+  const { allVehicleType } = useSelector((state) => state.fleetTypeReducer);
 
   const handleFilter = () => {
+    const selectedZoneId =
+      !!stateSelectedZone.length && !!Zones.length
+        ? !!Zones.filter((d) => stateSelectedZone?.includes(d?.name)).length &&
+          Zones.filter((d) => stateSelectedZone?.includes(d?.name))
+            .map((el) => el?.id)
+           
+        : [];
+    const selectedCityId =
+      !!stateSelectedCity.length && !!Cities.length
+        ? !!Cities.filter((d) => stateSelectedCity?.includes(d?.name)).length &&
+          Cities.filter((d) => stateSelectedCity?.includes(d?.name))
+            .map((el) => el?.id)
+           
+        : [];
+
+    const selectedSiteId =
+      !!stateSelectedSite.length && !!Sites.length
+        ? !!Sites.filter((d) => stateSelectedSite?.includes(d?.name)).length &&
+          Sites.filter((d) => stateSelectedSite?.includes(d?.name))
+            .map((el) => el?.id)
+           
+        : [];
+
+    const selectedRegionId =
+      !!stateSelectedRegion.length && !!Region.length
+        ? !!Region.filter((d) => stateSelectedRegion?.includes(d?.name))
+            .length &&
+          Region.filter((d) => stateSelectedRegion?.includes(d?.name))
+            .map((el) => el?.id)
+           
+        : [];
+
     dispatch(
       setAllFilter({
         selectedDate: stateSelectedDate,
@@ -188,7 +240,10 @@ const LayoutContainer = ({ children }) => {
         selectPickup: stateSelectedPickup,
         selectedContainerGroup: stateContainerGroup,
         selectedVehicleGroup: stateVehicleGroup,
-
+        selectedZoneId,
+        selectedCityId,
+        selectedSiteId,
+        selectedRegionId,
       })
     );
 
@@ -203,14 +258,19 @@ const LayoutContainer = ({ children }) => {
   useEffect(() => {
     //format vehicle type reponse to corrrect option
     if (allVehicleType) {
-      dispatch(setAllFilter({
-        vehicleTypeOptions: allVehicleType?.results && allVehicleType?.results.length ? allVehicleType?.results.map(el => ({ name: el?.name, value: el?.name })) : []
-      }))
+      dispatch(
+        setAllFilter({
+          vehicleTypeOptions:
+            allVehicleType?.results && allVehicleType?.results.length
+              ? allVehicleType?.results.map((el) => ({
+                  name: el?.name,
+                  value: el?.name,
+                }))
+              : [],
+        })
+      );
     }
-  }, [allVehicleType])
-
-
-
+  }, [allVehicleType]);
 
   useEffect(() => {
     dispatch(getAllSitesWithLimitedData());
@@ -224,21 +284,15 @@ const LayoutContainer = ({ children }) => {
 
   useEffect(() => {
     if (expand) {
-      dispatch(getAllLocationWithLimitedData())
-      getAllContainersLimited(
-        1,
-        99999999999).then((response) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
-            payload: response?.data?.results,
-          });
-        })
-
+      dispatch(getAllLocationWithLimitedData());
+      getAllContainersLimited(1, 99999999999).then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
+          payload: response?.data?.results,
+        });
+      });
     }
-
   }, [expand]);
-
-
 
   return (
     <Box>
@@ -258,8 +312,14 @@ const LayoutContainer = ({ children }) => {
             open={open}
             sx={{
               width: `calc(100% - ${drawerWidth}px)`,
-              ml: localStorage.getItem('language') === 'en' ? `${drawerWidth}px` : undefined,
-              mr: localStorage.getItem('language') === 'he' ? `${drawerWidth}px` : undefined
+              ml:
+                localStorage.getItem("language") === "en"
+                  ? `${drawerWidth}px`
+                  : undefined,
+              mr:
+                localStorage.getItem("language") === "he"
+                  ? `${drawerWidth}px`
+                  : undefined,
             }}
           >
             <Toolbar>
@@ -277,8 +337,14 @@ const LayoutContainer = ({ children }) => {
                     flexDirection={!expand ? "row" : "column"}
                     position={"absolute"}
                     bottom={"23px"}
-                    left={localStorage.getItem('language') === 'he' ? undefined : 0}
-                    right={localStorage.getItem('language') === 'he' ? "20px" : undefined}
+                    left={
+                      localStorage.getItem("language") === "he" ? undefined : 0
+                    }
+                    right={
+                      localStorage.getItem("language") === "he"
+                        ? "20px"
+                        : undefined
+                    }
                     gap={"11px"}
                     alignItems={expand ? "initial" : "center"}
                   >
@@ -288,7 +354,6 @@ const LayoutContainer = ({ children }) => {
                       ) : (
                         favorite?.name ?? translate("Dashboard")
                       )}
-
                     </Typography>
                   </Box>
                 }
