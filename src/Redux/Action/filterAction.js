@@ -642,6 +642,10 @@ export const filterQueryParams = (
     reportsData_detailed_hideHeaders,
     reportsData_main_hideHeaders,
     reportsData_summary_hideHeaders,
+    selectedCityId,
+    selectedSiteId,
+    selectedRegionId,
+    selectedZoneId,
   } = filterState;
   const userCountry = authState?.AuthData?.country;
 
@@ -653,6 +657,10 @@ export const filterQueryParams = (
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
+    selectedCityId: !!selectedCityId.length ? selectedCityId.join(":") :undefined,
+    selectedSiteId: !!selectedSiteId.length ? selectedSiteId.join(":") :undefined,
+    selectedRegionId: !!selectedRegionId.length ? selectedRegionId.join(":") :undefined,
+    selectedZoneId: !!selectedZoneId.length ? selectedZoneId.join(":") :undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
     selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
     selectSerial: !!selectSerial.length ? selectSerial.join(":") : undefined,
@@ -734,25 +742,32 @@ export const filterQueryParams = (
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
-  const finalZoneId =
-    !!selectedZone.length && !!Zones.length
-      ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length &&
-        Zones.filter((d) => selectedZone?.includes(d?.name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
+console.log('selectedZone==>',selectedZone)
+
+const finalZoneId =
+      !!selectedZone.length && !!selectedZoneId.length
+        ?selectedZoneId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+  const finalCityId =
+    !!selectedCity.length && !!selectedCityId.length
+      ?selectedCityId.reduce((f, s) => `${f}','${s}`)
       : undefined;
+      const finalSiteId =
+      !!selectedSite.length && !!selectedSiteId.length
+        ? selectedSiteId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+    const finalRegionId =
+      !!selectedRegion.length && !!selectedRegionId.length
+        ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+
+
 
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
-  const finalCityId =
-    !!selectedCity.length && !!Cities.length
-      ? !!Cities.filter((d) => selectedCity?.includes(d?.name)).length &&
-        Cities.filter((d) => selectedCity?.includes(d?.name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
-      : undefined;
+
   const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -798,23 +813,11 @@ export const filterQueryParams = (
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
-  const finalSiteId =
-    !!selectedSite.length && !!Sites.length
-      ? !!Sites.filter((d) => selectedSite?.includes(d?.name)).length &&
-        Sites.filter((d) => selectedSite?.includes(d?.name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
-      : undefined;
+
   const finalRegion = !!selectedRegion.length
     ? selectedRegion.reduce((f, s) => `${f}','${s}`)
     : undefined;
-  const finalRegionId =
-    !!selectedRegion.length && !!Region.length
-      ? !!Region.filter((d) => selectedRegion?.includes(d?.name)).length &&
-        Region.filter((d) => selectedRegion?.includes(d?.name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
-      : undefined;
+ 
   const params = {
     bin_type: !noQuery ? "Waste_Bin_Lift" : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
@@ -932,6 +935,10 @@ export const filterWeightQueryParams = (
     weightReport_detailed_hideHeaders,
     weightReport_main_hideHeaders,
     weightReport_summary_hideHeaders,
+    selectedCityId,
+    selectedSiteId,
+    selectedRegionId,
+    selectedZoneId,
   } = filterState;
   const userCountry = authState?.AuthData?.country;
 
@@ -943,6 +950,10 @@ export const filterWeightQueryParams = (
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
+    selectedCityId: !!selectedCityId.length ? selectedCityId.join(":") :undefined,
+    selectedSiteId: !!selectedSiteId.length ? selectedSiteId.join(":") :undefined,
+    selectedRegionId: !!selectedRegionId.length ? selectedRegionId.join(":") :undefined,
+    selectedZoneId: !!selectedZoneId.length ? selectedZoneId.join(":") :undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
     selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
     selectSerial: !!selectSerial.length ? selectSerial.join(":") : undefined,
@@ -1020,26 +1031,29 @@ export const filterWeightQueryParams = (
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
-
-  const finalZoneId =
-    !!selectedZone.length && !!Zones.length
-      ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length &&
-        Zones.filter((d) => selectedZone?.includes(d?.name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
+    const finalZoneId =
+    !!selectedZone.length && !!selectedZoneId.length
+      ?selectedZoneId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+const finalCityId =
+  !!selectedCity.length && !!selectedCityId.length
+    ?selectedCityId.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+    const finalSiteId =
+    !!selectedSite.length && !!selectedSiteId.length
+      ? selectedSiteId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalRegionId =
+    !!selectedRegion.length && !!selectedRegionId.length
+      ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
+ 
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
-  const finalCityId =
-    !!selectedCity.length && !!Cities.length
-      ? !!Cities.filter((d) => selectedCity?.includes(d?.name)).length &&
-        Cities.filter((d) => selectedCity?.includes(d?.name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
-      : undefined;
+
   const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -1075,23 +1089,11 @@ export const filterWeightQueryParams = (
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
-  const finalSiteId =
-    !!selectedSite.length && !!Sites.length
-      ? !!Sites.filter((d) => selectedSite?.includes(d?.name)).length &&
-        Sites.filter((d) => selectedSite?.includes(d?.name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
-      : undefined;
+
   const finalRegion = !!selectedRegion.length
     ? selectedRegion.reduce((f, s) => `${f}','${s}`)
     : undefined;
-  const finalRegionId =
-    !!selectedRegion.length && !!Region.length
-      ? !!Region.filter((d) => selectedRegion?.includes(d?.name)).length &&
-        Region.filter((d) => selectedRegion?.includes(d?.name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
-      : undefined;
+ 
   const finalEntrance = !!selectedEntrancePoint.length
     ? selectedEntrancePoint.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -1241,6 +1243,10 @@ export const containerFilterQueryParams = (
     containerReport_detailed_hideHeaders,
     containerReport_summaryCity_hideHeaders,
     containerReport_summaryWorkplan_hideHeaders,
+    selectedZoneId,
+    selectedCityId,
+    selectedSiteId,
+    selectedRegionId,
   } = filterState;
 
   const { Cities } = getState().cityReducer;
@@ -1251,6 +1257,10 @@ export const containerFilterQueryParams = (
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
+    selectedCityId: !!selectedCityId.length ? selectedCityId.join(":") :undefined,
+    selectedSiteId: !!selectedSiteId.length ? selectedSiteId.join(":") :undefined,
+    selectedRegionId: !!selectedRegionId.length ? selectedRegionId.join(":") :undefined,
+    selectedZoneId: !!selectedZoneId.length ? selectedZoneId.join(":") :undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : `'all'`,
     selectedCity: !!selectedCity.length ? selectedCity.join(":") : `'all'`,
     selectedType: !!selectedType.length ? selectedType.join(":") : `'all'`,
@@ -1350,13 +1360,9 @@ export const containerFilterQueryParams = (
     !selectedZone.includes("'all'")
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
-  const finalZoneId =
-    !!selectedZone.length && !!Zones.length
-      ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length &&
-        Zones.filter((d) => selectedZone?.includes(d?.name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
-      : undefined;
+
+    
+ 
 
   const finalCity =
     !!selectedCity.length &&
@@ -1364,33 +1370,29 @@ export const containerFilterQueryParams = (
     !selectedCity.includes("'all'")
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
       : undefined;
+      const finalZoneId =
+      !!selectedZone.length && !!selectedZoneId.length
+        ?selectedZoneId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
   const finalCityId =
-    !!selectedCity.length && !!Cities.length
-      ? !!Cities.filter((d) => selectedCity?.includes(d?.name)).length &&
-        Cities.filter((d) => selectedCity?.includes(d?.name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
+    !!selectedCity.length && !!selectedCityId.length
+      ?selectedCityId.reduce((f, s) => `${f}','${s}`)
       : undefined;
+      const finalSiteId =
+      !!selectedSite.length && !!selectedSiteId.length
+        ? selectedSiteId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+    const finalRegionId =
+      !!selectedRegion.length && !!selectedRegionId.length
+        ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
   const finalRegion = !!selectedRegion.length
     ? selectedRegion.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalSite = !!selectedSite.length
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
     : undefined;
-  const finalSiteId =
-    !!selectedSite.length && !!Sites.length
-      ? !!Sites.filter((d) => selectedSite?.includes(d?.name)).length &&
-        Sites.filter((d) => selectedSite?.includes(d?.name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
-      : undefined;
-  const finalRegionId =
-    !!selectedRegion.length && !!Region.length
-      ? !!Region.filter((d) => selectedRegion?.includes(d?.name)).length &&
-        Region.filter((d) => selectedRegion?.includes(d?.name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
-      : undefined;
+ 
 
   const finalVechile =
     !!selectedVechile.length &&

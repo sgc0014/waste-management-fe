@@ -64,6 +64,10 @@ const initialState = {
   cityData: [],
   zonesData: [],
   vss_plates: [],
+  selectedZoneId:[],
+  selectedCityId:[],
+  selectedSiteId:[],
+  selectedRegionId:[],
 
   filterBy: [
     { name: "City", value: "city" },
