@@ -8,16 +8,15 @@ import { saveWorkplanPolicySave } from "@/Redux/Action/workplanAction";
 const StyledButton = styled((props) => {
   const { ...other } = props;
   return <Button {...other} />;
-})(({ theme,viewMode }) => ({
+})(({ theme, viewMode }) => ({
   background: "rgba(245, 248, 250, 1)",
   width: "100%",
   padding: "13px 8px",
   border: viewMode ? "1px solid rgba(214, 214, 214, 1)" : "unset",
-  justifyContent:viewMode ? 'left' : 'center'
+  justifyContent: viewMode ? "left" : "center",
 }));
 export const AddPolicyTo = memo(
   ({
-    policy = false,
     previewMode = false,
     altDesign = false,
     selectedCity = [],
@@ -33,12 +32,8 @@ export const AddPolicyTo = memo(
     handleApply,
     header,
     selectHeader,
-    viewMode=false
+    viewMode = false,
   }) => {
-    const dispatch = useDispatch();
-    const { containerGroupOptions } = useSelector(
-      (state) => state.workplanReducer
-    );
     const [containerCities, setContainerCities] = useState([]);
     const [containerZones, setContainerZones] = useState([]);
     const [containerGroup, setContainerGroup] = useState([]);
@@ -46,19 +41,24 @@ export const AddPolicyTo = memo(
     const [containerSite, setContainerSite] = useState([]);
     const [containers, setContainers] = useState([]);
 
-  
     useEffect(() => {
-        setContainerGroup(container_groups_selected ?? []);
-        setContainerCities(cities_selected ?? []);
-        setContainerZones(zones_selected ?? []);
-        setContainerRegion(regions_selected ?? []);
-        setContainerSite(sites_selected ?? []);
-        setContainers(containers_selected ?? []);
-    }, [container_groups_selected,cities_selected,zones_selected,sites_selected,containers_selected]);
+      setContainerGroup(container_groups_selected ?? []);
+      setContainerCities(cities_selected ?? []);
+      setContainerZones(zones_selected ?? []);
+      setContainerRegion(regions_selected ?? []);
+      setContainerSite(sites_selected ?? []);
+      setContainers(containers_selected ?? []);
+    }, [
+      container_groups_selected,
+      cities_selected,
+      zones_selected,
+      sites_selected,
+      containers_selected,
+      regions_selected,
+    ]);
 
-    const { allContainersLimited: allContainers } = useSelector(
-      (state) => state.containerReducer
-    );
+    const { allContainersLimited: allContainers, allContainersGroupLimited } =
+      useSelector((state) => state.containerReducer);
     const { Sites } = useSelector((state) => state.siteReducer);
     const { Region } = useSelector((state) => state.regionReducer);
     const { Cities } = useSelector((state) => state.cityReducer);
@@ -106,7 +106,7 @@ export const AddPolicyTo = memo(
       },
       {
         name: "Container Group",
-        options: containerGroupOptions,
+        options: allContainersGroupLimited,
         selected: containerGroup ?? [],
       },
       {
@@ -178,7 +178,11 @@ export const AddPolicyTo = memo(
                 {header ?? "Apply Policy to.."}
               </Typography>
               {selectHeader ? (
-                <StyledButton viewMode={viewMode} onClick={handleClick} style={{ flex: 1 }}>
+                <StyledButton
+                  viewMode={viewMode}
+                  onClick={handleClick}
+                  style={{ flex: 1 }}
+                >
                   <Typography
                     style={{
                       fontSize: "13px",
@@ -191,7 +195,7 @@ export const AddPolicyTo = memo(
                 </StyledButton>
               ) : (
                 <StyledButton
-                viewMode={viewMode}
+                  viewMode={viewMode}
                   onClick={handleClick}
                   startIcon={PolicyIcon("black")}
                   style={{ flex: 1 }}
@@ -220,7 +224,7 @@ export const AddPolicyTo = memo(
             sx={{ padding: "3px 10px" }}
           >
             <StyledButton
-            viewMode={viewMode}
+              viewMode={viewMode}
               onClick={handleClick}
               startIcon={PolicyIcon("black")}
               style={{ flex: 1 }}
@@ -267,8 +271,7 @@ export const AddPolicyTo = memo(
                 handleClickOption={(data) => {
                   handleClose();
 
-                  let finlalPolicy = {
-                  };
+                  let finlalPolicy = {};
                   if (menuData?.name?.includes("Group")) {
                     setContainerGroup(data);
                     finlalPolicy["container_groups"] = data;

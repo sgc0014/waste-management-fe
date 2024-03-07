@@ -28,7 +28,7 @@ export const getAllContainerGroupLimited = async (
   search
 ) => {
   const pageNo = (page - 1) * pageSize;
-  let url = `/container/allContainerGroupLimited`;
+  let url = `/container/allContainerGroupLimited/?page=${pageNo}&page_size=${pageSize}`;
   if (customer) url += `&customer=${customer}`;
   if (createdBy) url += `&created_by=${createdBy}`;
   if (container) url += `&container_id=${container}`;

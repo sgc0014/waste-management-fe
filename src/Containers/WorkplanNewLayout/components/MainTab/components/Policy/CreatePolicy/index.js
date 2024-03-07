@@ -96,13 +96,42 @@ function CreatePolicy({
   const [containerRegion, setContainerRegion] = useState([]);
   const [containerSite, setContainerSite] = useState([]);
   const [containers, setContainers] = useState([]);
+  const [nameMode, setNameMode] = useState("view");
+  const [policyMode, setPolicyMode] = useState("edit");
+
+  const [enteredName, setEnteredName] = useState("");
+
+  useEffect(() => {
+    setEnteredName(name);
+  }, [name]);
+
+  const checkIfInValidPolicy =
+    enteredName.length === 0 ||
+    vehicle.length === 0 ||
+    driver.length === 0 ||
+    containerGroup.length +
+      (containerCities.length +
+        containerZones.length +
+        containerRegion.length +
+        containerSite.length +
+        containers.length) ===
+      0;
+  const [disableField, setDisableField] = useState(checkIfInValidPolicy);
 
   console.log("vehicle", vehicle, "driver", driver);
 
   useEffect(() => {
     if (editWorkplanPolicy) {
-      setVehicle(editWorkplanPolicy?.assigned_vehicles);
-      setDriver(editWorkplanPolicy?.assigned_drivers);
+      setVehicle(editWorkplanPolicy?.assigned_vehicles ?? []);
+      setDriver(editWorkplanPolicy?.assigned_drivers ?? []);
+      setContainerCities(editWorkplanPolicy?.cities);
+      setContainerZones(editWorkplanPolicy?.zones);
+      setContainerGroup(editWorkplanPolicy?.container_groups);
+      setContainerRegion(editWorkplanPolicy?.regions);
+      setContainerSite(editWorkplanPolicy?.sites);
+      setContainers(editWorkplanPolicy?.containers);
+      setPolicyMode("view");
+      setDisableField(false);
     }
   }, [editWorkplanPolicy]);
 
@@ -124,36 +153,13 @@ function CreatePolicy({
     );
   };
   const setName = (value) => {
-    // setValue(newValue);
+  
     dispatch(
       setWorkplanAllFilter({
         policyName: value,
       })
     );
   };
-
-  const [enteredName, setEnteredName] = useState("");
-
-  const checkIfInValidPolicy =
-    enteredName.length === 0 ||
-    vehicle.length === 0 ||
-    driver.length === 0 ||
-    containerGroup.length +
-      (containerCities.length +
-        containerZones.length +
-        containerRegion.length +
-        containerSite.length +
-        containers.length) ===
-      0;
-
-  const [nameMode, setNameMode] = useState("view");
-  const [policyMode, setPolicyMode] = useState("edit");
-
-  const [disableField, setDisableField] = useState(checkIfInValidPolicy);
-
-  useEffect(() => {
-    setEnteredName(name);
-  }, [name]);
 
   return (
     <Box display={"flex"} alignItems={"start"} pr={"10px"}>
@@ -283,20 +289,19 @@ function CreatePolicy({
                       sites_selected={containerSite}
                       containers_selected={containers}
                       handleApply={(data) => {
-                        console.log("data", data);
-                        setContainerGroup(data["container_groups"] ?? []);
-                        setContainerCities(data["cities"] ?? []);
-                        setContainerZones(data["zones"] ?? []);
-                        setContainerRegion(data["regions"] ?? []);
-                        setContainerSite(data["sites"] ?? []);
-                        setContainers(data["container"] ?? []);
+                        data["container_groups"] &&
+                          setContainerGroup(data["container_groups"]);
+                        data["cities"] && setContainerCities(data["cities"]);
+                        data["zones"] && setContainerZones(data["zones"]);
+                        data["regions"] && setContainerRegion(data["regions"]);
+                        data["sites"] && setContainerSite(data["sites"]);
+                        data["container"] && setContainers(data["container"]);
                       }}
                     />
                   </Stack>
                 </Stack>
                 <Button
                   onClick={() => {
-                    setName(enteredName);
                     setPolicyMode("view");
                     setDisableField(false);
                     dispatch(
@@ -399,31 +404,35 @@ function CreatePolicy({
                 <Stack pt={"5px"} width={"100%"}>
                   <Stack width={"100%"}>
                     <AddMoreTypes
-                      options={
-                        Vehicles
-                          ? Vehicles.map((d) => ({
-                              ...d,
-                              name: String(d?.vehicle_name),
-                              value: String(d?.vehicle_name),
-                            }))
-                          : []
-                      }
-                      altDesign={true}
-                      title={"Add Vehicle Id"}
-                      selectHeader={`Assigned Vehicles (${vehicle.length})`}
-                      header={""}
-                      selected={vehicle}
-                      handleClickOption={(data) => {
-                        setVehicle(data);
-                      }}
+                    
+                    options={
+                      Vehicles
+                        ? Vehicles.map((d) => ({
+                            ...d,
+                            name: String(d?.vehicle_name),
+                            value: String(d?.vehicle_name),
+                          }))
+                        : []
+                    }
+                    altDesign={true}
+                    title={"Add Vehicle Id"}
+                    selectHeader={`Assigned Vehicles (${vehicle.length})`}
+
+                    header={""}
+                    selected={vehicle}
+                    handleClickOption={(data) => {
+                      setVehicle(data);
+                    }}
                       viewMode={true}
                     />
                   </Stack>
                   <Stack width={"100%"}>
                     <AddMoreTypes
+                    
                       viewMode={true}
                       title={"Add Driver"}
                       selectHeader={`Assigned Drivers (${driver.length})`}
+
                       header={""}
                       selected={driver}
                       options={
@@ -443,34 +452,53 @@ function CreatePolicy({
                       }}
                       driver={true}
                       altDesign={true}
+                    
                     />
                   </Stack>
                   <Stack width={"100%"}>
                     <AddPolicyTo
-                      viewMode
-                      altDesign={true}
-                      selectHeader={`Policy Applied to (${
-                        containerGroup.length +
-                        containerCities.length +
-                        containerZones.length +
-                        containerRegion.length +
-                        containerSite.length +
-                        containers.length
-                      }) `}
-                      header={""}
-                      selected={[]}
-                      selectedCity={selectedCity}
-                      stateSelectedRegion={selectedRegion}
-                      stateSelectedSite={selectedSite}
-                      selectedZone={selectedZone}
-                      handleApply={(data) => {
-                        setContainerGroup(data["container_groups"] ?? []);
-                        setContainerCities(data["cities"] ?? []);
-                        setContainerZones(data["zones"] ?? []);
-                        setContainerRegion(data["regions"] ?? []);
-                        setContainerSite(data["sites"] ?? []);
-                        setContainers(data["container"] ?? []);
-                      }}
+                     altDesign={true}
+                     selectHeader={`Policy Applied to (${
+                      containerGroup.length +
+                      containerCities.length +
+                      containerZones.length +
+                      containerRegion.length +
+                      containerSite.length +
+                      containers.length
+                    }) `}
+                     header={""}
+                     selected={[]}
+                     options={
+                       driverList
+                         ? driverList.map((d) => ({
+                             ...d,
+                             name:
+                               String(d?.first_name) + String(d?.last_name),
+                             value: d?.id,
+                           }))
+                         : []
+                     }
+                     selectedCity={selectedCity}
+                     stateSelectedRegion={selectedRegion}
+                     stateSelectedSite={selectedSite}
+                     selectedZone={selectedZone}
+                     container_groups_selected={containerGroup}
+                     cities_selected={containerCities}
+                     zones_selected={containerZones}
+                     regions_selected={containerRegion}
+                     sites_selected={containerSite}
+                     containers_selected={containers}
+                     handleApply={(data) => {
+                       data["container_groups"] &&
+                         setContainerGroup(data["container_groups"]);
+                       data["cities"] && setContainerCities(data["cities"]);
+                       data["zones"] && setContainerZones(data["zones"]);
+                       data["regions"] && setContainerRegion(data["regions"]);
+                       data["sites"] && setContainerSite(data["sites"]);
+                       data["container"] && setContainers(data["container"]);
+                     }}
+                      viewMode={true}
+                      
                     />
                   </Stack>
                 </Stack>
@@ -595,16 +623,29 @@ function CreatePolicy({
                         if (!workplanPolicyLoading) {
                           if (managedRoute.length !== 0) {
                             dispatch(
+                              setWorkplanAllFilter({
+                                assigned_containerCities: containerCities,
+                                assigned_containerZones: containerZones,
+                                assigned_containerGroup: containerCities,
+                                assigned_containerRegion: containerRegion,
+                                assigned_containerSite: containerSite,
+                                assigned_containers: containers,
+                                assigned_driver: driver,
+                                assigned_vehicle: vehicle,
+                              })
+                            );
+                            dispatch(
                               saveWorkplanPolicySave(null, () => {
                                 setCreate(false);
                               })
                             );
                           }
-                        } else {
-                          toast.info(
-                            "Please select atleast one managed route before saving"
-                          );
-                        }
+                          else {
+                            toast.info(
+                              "Please select atleast one managed route before saving"
+                            );
+                          }
+                        } 
                       }
                     }}
                   >

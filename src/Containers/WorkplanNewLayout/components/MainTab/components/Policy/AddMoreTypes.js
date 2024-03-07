@@ -48,7 +48,7 @@ export const AddMoreTypes = memo(
     header,
     selectHeader,
     viewMode = false,
-    displayValue
+    displayValue,
   }) => {
     const [anchorEl, setAnchorEl] = React.useState(null);
 
@@ -203,7 +203,11 @@ export const AddMoreTypes = memo(
                               color: (theme) => theme.palette.grey.dark,
                             }}
                           >
-                            {head?.name}
+                            {driver
+                              ? String(head?.first_name) +
+                                " " +
+                                String(head?.last_name)
+                              : head?.vehicle_name}
                           </CheckboxLabel>
                           <Close
                             fontSize="small"
@@ -215,9 +219,10 @@ export const AddMoreTypes = memo(
                               let newOption = selected.filter(
                                 (d) => String(d?.id) !== String(head?.id)
                               );
+                              handleClickOption(newOption);
+
                               setSelectedOptions(newOption);
 
-                              handleClick(newOption);
                             }}
                           />
                         </Box>

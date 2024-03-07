@@ -130,7 +130,7 @@ const LayoutContainer = ({ children }) => {
     activeTab,
     expand,
     searchWorkplanList,
-    containerGroupOptions,
+    
     driverList,
   } = useSelector((state) => state.workplanReducer);
 
@@ -246,7 +246,7 @@ const LayoutContainer = ({ children }) => {
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
-  const { allContainersLimited } = useSelector(
+  const { allContainersLimited,allContainersGroupLimited } = useSelector(
     (state) => state.containerReducer
   );
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -292,7 +292,7 @@ const LayoutContainer = ({ children }) => {
         });
       });
     }
-    if (_.isEmpty(containerGroupOptions)) {
+    if (_.isEmpty(allContainersGroupLimited)) {
       getAllContainerGroupLimited(1, 99999999999).then((response) => {
         dispatch(
           fetchDefaultSuccess({
