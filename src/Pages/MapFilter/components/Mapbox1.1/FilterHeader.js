@@ -20,7 +20,7 @@ import { getRegionList } from '@/Redux/Action/regionAction';
 
 function FilterHeader({ handleFilter, setZoom, headerDesign = false }) {
   const dispatch = useDispatch();
-  const { destinations, zones, locations, searchMode, searchValue, cityData } =
+  const { destinations, zones, locations, searchMode, searchValue, cityData, zonesData } =
     useSelector((state) => state.mapReducer);
   const [currentSearch, setCurrentSearch] = React.useState(null);
 
@@ -35,11 +35,11 @@ function FilterHeader({ handleFilter, setZoom, headerDesign = false }) {
 
     if (searchMode !== 'country') {
       //get searchValue id for django api
-      console.log('searchValue==>', value);
-      const cityPolygon = cityData?.find((el) => el?.name === value);
-      dispatch(
-        setAllFilter({ searchValue: value, searchPolygon: cityPolygon ?? null })
-      );
+      console.log('searchValue==>', value)
+      const cityPolygon = cityData?.find(el => el?.name === value)
+      const zonePolygons = zonesData?.find(el => el?.name === value)?.polygons?.polygon_latlng[0] ?? null
+      dispatch(setAllFilter({ searchValue: value, searchPolygon: cityPolygon ?? null, zonePolygons }))
+
     } else {
       dispatch(setAllFilter({ searchValue: value, searchPolygon: null }));
     }
@@ -123,8 +123,8 @@ function FilterHeader({ handleFilter, setZoom, headerDesign = false }) {
             {' '}
             <Typography fontSize={'small'}>{translate('Region')}</Typography>
           </MenuItem>
-          {/* <MenuItem value={'zone'}> <Typography fontSize={'small'}>{translate('Zone')}</Typography></MenuItem>
-          <MenuItem value={'location'}> <Typography fontSize={'small'}>{translate('Location')}</Typography></MenuItem> */}
+          <MenuItem value={'zone'}> <Typography fontSize={'small'}>{translate('Zone')}</Typography></MenuItem>
+          {/* <MenuItem value={'location'}> <Typography fontSize={'small'}>{translate('Location')}</Typography></MenuItem>  */}
         </Select>
 
         <Autocomplete

@@ -980,7 +980,10 @@ export default function Index() {
     vehicle: { vehicleList },
     truckWeight: { truckWeightList: truckWeightListData },
     searchPolygon,
-    selectedTruckWeightDetail
+    selectedTruckWeightDetail,
+    lastOpenActiveMapTab,
+    containerSelectedFill,
+    zonePolygons
   } = useSelector((state) => state.mapReducer);
   const { selectedWorkplanCountainers } = useSelector(
     (state) => state.workplanReducer
@@ -1250,7 +1253,66 @@ export default function Index() {
     } else {
       setPolygonObj([]);
     }
-  }, [searchPolygon]);
+  }, [searchPolygon, lastOpenActiveMapTab]);
+  React.useEffect(() => {
+    if (zonePolygons) {
+      if (zonePolygons?.geometry) {
+        let obj;
+        if (zonePolygons?.geometry?.type === "MultiPolygon") {
+          let coordinates =
+            zonePolygons?.geometry?.coordinates.flat();
+          let coordArr = [];
+          let collection = [];
+          collection = coordinates.map((polygon) =>
+            polygon.map((ring) => ({
+              lat: ring[1],
+              lng: ring[0],
+            }))
+          );
+          console.log("collection", collection);
+          obj = {
+            type: "multi",
+            data: collection,
+          };
+        } else {
+          let coordinates =
+            zonePolygons?.geometry?.coordinates[0] ?? [];
+          let coordArr = [];
+          if (zonePolygons?.geometry) {
+            if (!!coordinates.length) {
+              coordinates.map((coordinate) =>
+                coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+              );
+            }
+          } else {
+            let coordinates =
+              zonePolygons?.geometry?.coordinates[0] ?? [];
+            let coordArr = [];
+            if (zonePolygons?.geometry) {
+              if (!!coordinates.length) {
+                coordinates.map((coordinate) =>
+                  coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+                );
+              }
+            } else {
+              coordArr = zonePolygons?.geometry?.CITY_POLYGON;
+            }
+            return coordArr;
+          }
+          obj = {
+            type: "single",
+            data: coordArr,
+          };
+        }
+
+        setPolygonObj(obj);
+      } else {
+        setPolygonObj([]);
+      }
+    } else {
+      setPolygonObj([]);
+    }
+  }, [zonePolygons]);
 
   console.log('coordArr', polygons, polygonObj);
 
