@@ -1,39 +1,26 @@
+import { ContainedButton } from "@/Components/Buttons";
+import {
+  fetchWorkplanPolicySave,
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
+import { translate } from "@/helpers/common";
+import { Search } from "@mui/icons-material";
 import {
   Button,
   InputAdornment,
+  Typography as MuiTypography,
   Paper,
-  Stack,
   TextField,
   styled,
-  Typography as MuiTypography,
 } from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
 import React, { useEffect, useState } from "react";
-import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
-import {
-  fetchWorkplanPolicySave,
-  resetWorkplanPolicy,
-  saveWorkplanPolicySave,
-  setWorkplanAllFilter,
-} from "@/Redux/Action/workplanAction";
-import { translate } from "@/helpers/common";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "../../../../layout.module.css";
 import Wrapper from "../Wrapper";
-import { Check, DeleteOutline, Edit, Search } from "@mui/icons-material";
-import Logic from "./components/Logic";
-import Target from "./components/Target";
-import { BackButton, ContainedButton } from "@/Components/Buttons";
-import errorSvg from "@/assets/images/error.svg";
-import greenSuccessSvg from "@/assets/images/greenSuccess.svg";
-import pcSuccessSvg from "@/assets/images/pcSuccess.svg";
-import policyImg from "@/assets/images/policy.png";
-import successSvg from "@/assets/images/success.svg";
+import CreatePolicy from "./CreatePolicy";
 import { SinglePolicy } from "./SinglePolicy";
-import SelectedSource from "./components/SelectedSource";
-import ThresholdAdd from "./components/Threshold/AddThreshold";
-import moment from "moment";
 
 const Typography5 = styled((props) => {
   const { ...other } = props;
@@ -105,11 +92,8 @@ function Policy({
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const {
     driverList,
-    wasteOrigin,
-    workplanPolicyLoading,
     workplanPolicy,
     selectedPolicy,
-    editWorkplanPolicy,
     createPolicy: create,
     policyName: name,
   } = useSelector((state) => state.workplanReducer);
@@ -235,252 +219,89 @@ function Policy({
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
           dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
         >
-          <Box display={"flex"} alignItems={"start"} pr={"10px"}>
-            <Box width={create ? "33%" : "80%"} minHeight={"405px"}>
-              {!create ? (
-                <Box mb={"15px"}>
-                  <Box
-                    display={"flex"}
-                    justifyContent={"start"}
-                    alignItems={"center"}
-                    pb={"8px"}
-                  >
-                    <Typography5>
-                      {translate("My Workplan Policies")}(
-                      {workplanPolicy.length})
-                    </Typography5>
-                    <TextField
-                      sx={{ maxWidth: "160px", paddingLeft: "10px" }}
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                      InputProps={{
-                        startAdornment: (
-                          <InputAdornment position="start">
-                            <Search />
-                          </InputAdornment>
-                        ),
-                        style: {
-                          height: "33px",
-                        },
-                      }}
-                      placeholder={translate("Search")}
-                    />
+          {create ? (
+            <CreatePolicy
+              setActiveTab={setActiveTab}
+              handleReset={handleReset}
+              stateSelectedMeasure={stateSelectedMeasure}
+              setSelectedMeasure={setSelectedMeasure}
+              stateGroupBy={stateGroupBy}
+              setStateGroupBy={setStateGroupBy}
+              stateDashboardType={stateDashboardType}
+              setStateDashboardType={setStateDashboardType}
+              selectedCity={selectedCity}
+              stateSelectedRegion={stateSelectedRegion}
+              stateSelectedSite={stateSelectedSite}
+              selectedZone={selectedZone}
+              selectedRegion={stateSelectedRegion}
+              selectedSite={stateSelectedSite}
+            />
+          ) : (
+            <Box display={"flex"} alignItems={"start"} pr={"10px"}>
+              <Box width={"80%"} minHeight={"405px"}>
+                {
+                  <Box mb={"15px"}>
+                    <Box
+                      display={"flex"}
+                      justifyContent={"start"}
+                      alignItems={"center"}
+                      pb={"8px"}
+                    >
+                      <Typography5>
+                        {translate("My Workplan Policies")}(
+                        {workplanPolicy.length})
+                      </Typography5>
+                      <TextField
+                        sx={{ maxWidth: "160px", paddingLeft: "10px" }}
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        InputProps={{
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <Search />
+                            </InputAdornment>
+                          ),
+                          style: {
+                            height: "33px",
+                          },
+                        }}
+                        placeholder={translate("Search")}
+                      />
+                    </Box>
+
+                    <Box
+                      pt={"20px"}
+                      maxHeight={"337px"}
+                      overflow={"auto"}
+                      pr={"30px"}
+                    >
+                      {workplanPolicy &&
+                        workplanPolicy.map((policy) => (
+                          <SinglePolicy
+                            policy={policy}
+                            Vehicles={Vehicles}
+                            driverList={driverList}
+                            create={create}
+                            setCreate={setCreate}
+                            setNameMode={setNameMode}
+                            setName={setName}
+                            setPolicyMode={setPolicyMode}
+                            selectedPolicy={selectedPolicy}
+                            selectedCity={selectedCity}
+                            stateSelectedRegion={stateSelectedRegion}
+                            stateSelectedSite={stateSelectedSite}
+                            selectedZone={selectedZone}
+                          />
+                        ))}
+                    </Box>
                   </Box>
-
-                  <Box
-                    pt={"20px"}
-                    maxHeight={"337px"}
-                    overflow={"auto"}
-                    pr={"30px"}
-                  >
-                    {workplanPolicy &&
-                      workplanPolicy.map((policy) => (
-                        <SinglePolicy
-                          policy={policy}
-                          Vehicles={Vehicles}
-                          driverList={driverList}
-                          create={create}
-                          setCreate={setCreate}
-                          setNameMode={setNameMode}
-                          setName={setName}
-                          setPolicyMode={setPolicyMode}
-                          selectedPolicy={selectedPolicy}
-                          selectedCity={selectedCity}
-                          stateSelectedRegion={stateSelectedRegion}
-                          stateSelectedSite={stateSelectedSite}
-                          selectedZone={selectedZone}
-                        />
-                      ))}
-                  </Box>
-                </Box>
-              ) : (
-                <Box padding={"21px"}>
-                  <BackButton
-                    bgColor="#7239EA"
-                    onClick={() => {
-                      dispatch(resetWorkplanPolicy());
-                      setCreate(false);
-                    }}
-                  >
-                    {translate("Back")}
-                  </BackButton>
-                  {policyMode === "edit" ? (
-                    <Stack mt={"15px"} justifyContent={"center"}>
-                      <Box
-                        display={"flex"}
-                        flexDirection={"column"}
-                        gap={"17px"}
-                      >
-                        <img
-                          src={policyImg}
-                          alt="policyLogo"
-                          style={{ maxWidth: "41px" }}
-                        />
-                        <Typography style={{ fontWeight: 600 }}>
-                          Start creating <br /> a New Policy
-                        </Typography>
-                        <Typography>Policy Name</Typography>
-                      </Box>
-
-                      <Box
-                        display={"flex"}
-                        m={"5px 0"}
-                        gap={"6px"}
-                        alignItems={"center"}
-                      >
-                        <TextField
-                          InputProps={{
-                            disableUnderline: true,
-                            style: { border: "none" },
-                          }}
-                          variant="standard"
-                          style={{ background: "#f5f8fa", padding: "7px" }}
-                          placeholder="Policy 01"
-                          fullWidth
-                          value={enteredName}
-                          onChange={(e) => setEnteredName(e.target.value)}
-                        />
-                        <Button
-                          onClick={() => {
-                            setNameMode("saved");
-                            setName(enteredName);
-                            setPolicyMode("view");
-                            dispatch(
-                              setWorkplanAllFilter({
-                                policyName: enteredName,
-                              })
-                            );
-                          }}
-                          variant="contained"
-                          color={"success"}
-                        >
-                          {name && !!name.length ? "Saved" : "Save"}
-                        </Button>
-                      </Box>
-                    </Stack>
-                  ) : (
-                    <Stack justifyContent={"center"}>
-                      <Stack flexDirection={"row"} gap={"5px"}>
-                        <Box
-                          onClick={() => {}}
-                          display={"flex"}
-                          alignItems={"center"}
-                          justifyContent={"center"}
-                          width={"48px"}
-                          height={"48px"}
-                          sx={{
-                            background: (theme) => theme.palette.grey7.main,
-                          }}
-                          borderRadius={"7px"}
-                        >
-                          <img src={pcSuccessSvg} alt="charger" />
-                        </Box>
-                        <Stack
-                          flexDirection={"row"}
-                          justifyContent={"space-between"}
-                          width={"100%"}
-                        >
-                          <Box>
-                            <Box
-                              display={"inline-flex"}
-                              alignItems={"center"}
-                              gap={"5px"}
-                            >
-                              {nameMode === "view" ? (
-                                <Typography
-                                  sx={{
-                                    color: (theme) =>
-                                      theme.palette.success.main,
-                                    padding: 0,
-                                  }}
-                                  style={{ fontSize: "16px", fontWeight: 400 }}
-                                >
-                                  {name?.length > 1 ? name : ` `}
-                                </Typography>
-                              ) : nameMode === "edit" ? (
-                                <StyledTextField
-                                  placeholder="Set Name"
-                                  value={enteredName}
-                                  onChange={(e) =>
-                                    setEnteredName(e.target.value)
-                                  }
-                                  sx={{
-                                    "& fieldset": { border: "none" },
-                                  }}
-                                  disableUnderline={false}
-                                />
-                              ) : (
-                                <Typography
-                                  padding={"0"}
-                                  borderRadius={"7px"}
-                                  sx={{
-                                    color: (theme) =>
-                                      theme.palette.success.main,
-                                  }}
-                                  style={{ fontSize: "16px", fontWeight: 400 }}
-                                >
-                                  {name ? name : "Policy 1"}
-                                </Typography>
-                              )}
-
-                              {nameMode === "view" || nameMode === "saved" ? (
-                                <>
-                                  {<Check fontSize="small" color="success" />}
-                                  <Edit
-                                    fontSize="small"
-                                    onClick={() => setPolicyMode("edit")}
-                                    style={{ cursor: "pointer" }}
-                                  />
-                                  <DeleteOutline
-                                    fontSize="small"
-                                    onClick={() => setPolicyMode("edit")}
-                                    style={{ cursor: "pointer" }}
-                                  />
-                                </>
-                              ) : (
-                                <Box>
-                                  <img
-                                    src={name ? greenSuccessSvg : successSvg}
-                                    alt="success"
-                                    style={{ cursor: "pointer" }}
-                                    onClick={() => {
-                                      setNameMode("saved");
-                                      setName(enteredName);
-                                    }}
-                                  />
-                                  <img
-                                    src={errorSvg}
-                                    alt="error"
-                                    onClick={() => setEnteredName("")}
-                                    style={{ cursor: "pointer" }}
-                                  />
-                                </Box>
-                              )}
-                            </Box>
-                            <Typography
-                              style={{ fontSize: "12px" }}
-                              color={"grey"}
-                            >
-                              {editWorkplanPolicy?.created_at
-                                ? moment(editWorkplanPolicy?.created_at).format(
-                                    "YYYY-MM-DD"
-                                  )
-                                : ""}
-                            </Typography>
-                          </Box>
-                        </Stack>
-                      </Stack>
-                    </Stack>
-                  )}
-                </Box>
-              )}
-            </Box>
-            <Box
-              borderLeft={"1px solid rgba(235, 235, 235, 1)"}
-              width={create ? "67%" : "55%"}
-              position={"relative"}
-            >
-              {!create ? (
+                }
+              </Box>
+              <Box
+                borderLeft={"1px solid rgba(235, 235, 235, 1)"}
+                width={"55%"}
+                position={"relative"}
+              >
                 <Box
                   display={"flex"}
                   alignItems={"center"}
@@ -508,127 +329,19 @@ function Policy({
                     </Typography>
                   </Button>
                 </Box>
-              ) : (
-                <Box position={"relative"}>
-                  <Box p={"10px"}>
-                    <StyledTabs
-                      value={value}
-                      onChange={handleChange}
-                      whatSection={true}
-                    >
-                      <StyledTab
-                        whereSection={true}
-                        label={
-                          <Typography sx={{ textAlign: "center" }}>
-                            {translate("Reason")}
-                          </Typography>
-                        }
-                      />
-                      <StyledTab
-                        whereSection={true}
-                        label={
-                          <Typography sx={{ textAlign: "center" }}>
-                            {translate("Target")}
-                          </Typography>
-                        }
-                      />
-
-                      <StyledTab
-                        whereSection={true}
-                        label={
-                          <Typography sx={{ textAlign: "center" }}>
-                            {translate("Logic")}
-                          </Typography>
-                        }
-                      />
-                    </StyledTabs>
-                  </Box>
-
-                  <Box height={"40vh"} paddingBottom={"45px"} overflow={"auto"}>
-                    <Box p={"0 20px"}>
-                      {value === 0 ? (
-                        <ThresholdAdd />
-                      ) : value === 1 ? (
-                        <>
-                          <Target
-                            handleReset={handleReset}
-                            stateSelectedMeasure={stateSelectedMeasure}
-                            setSelectedMeasure={setSelectedMeasure}
-                            setActiveTab={setActiveTab}
-                          />
-                        </>
-                      ) : value === 2 ? (
-                        <Logic
-                          handleReset={handleReset}
-                          stateGroupBy={stateGroupBy}
-                          setStateGroupBy={setStateGroupBy}
-                          setActiveTab={setActiveTab}
-                        />
-                      ) : (
-                        <></>
-                      )}
-                      <Box>
-                        <SelectedSource
-                          origin={wasteOrigin}
-                          stateDashboardType={stateDashboardType}
-                          setStateDashboardType={setStateDashboardType}
-                        />
-                      </Box>
-                      <Box
-                        sx={{
-                          justifySelf: "flex-end",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "right",
-                          gap: "10px",
-                          padding: "11px 0 0 0",
-                          background: "#fff",
-                        }}
-                        position={"absolute"}
-                        bottom={"1px"}
-                        width={"96%"}
-                        left={0}
-                        right={0}
-                      >
-                        {
-                          <ContainedButton
-                            bgColor={value === 2 ? "#5E5E5E" : undefined}
-                            onClick={() => {
-                              if (value !== 2) {
-                                dispatch(
-                                  setWorkplanAllFilter({
-                                    thresholdTab: value + 1,
-                                  })
-                                );
-                              } else {
-                                if (!workplanPolicyLoading) {
-                                  dispatch(
-                                    saveWorkplanPolicySave(null, () => {
-                                      setCreate(false);
-                                    })
-                                  );
-                                }
-                              }
-                            }}
-                          >
-                            {value === 2
-                              ? workplanPolicyLoading
-                                ? "Saving"
-                                : translate("Save Policy")
-                              : value === 0
-                              ? translate("Set Target")
-                              : value === 1
-                              ? translate("Set Logic")
-                              : translate("Next Step")}
-                          </ContainedButton>
-                        }
-                      </Box>
-                    </Box>
-                  </Box>
+                <Box m={"10px 15px 0 0"}>
+                  <ContainedButton
+                    disabled={selectedPolicy.length === 0}
+                    onClick={() => {
+                      setActiveTab("when");
+                    }}
+                  >
+                    {translate("Set Scheduler")}
+                  </ContainedButton>
                 </Box>
-              )}
+              </Box>
             </Box>
-          </Box>
+          )}
         </Box>
       </Wrapper>
     </div>

@@ -15,6 +15,7 @@ import {
   IconButton,
 } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
+import { getAllLocationWithLimitedData } from "@/Redux/Action/locationAction";
 
 import Popper from "@mui/material/Popper";
 import Fade from "@mui/material/Fade";
@@ -71,7 +72,8 @@ export const SingleRoute = ({ route, setRouteList }) => {
   const [routeName, setRouteName] = React.useState("Managed Route");
   const [startAddress, setStartAddress] = React.useState(null);
   const [endAddress, setEndAddress] = React.useState(null);
-  console.log("routeList", route, startAddress, endAddress);
+ 
+  
 
   useEffect(() => {
     setRouteName(name);
@@ -231,6 +233,8 @@ export const RoutePopper = ({
   const { Locations } = useSelector((state) => state.locationReducer);
 
   const [route, setRoute] = React.useState(null);
+
+  
 
   useEffect(() => {
     setRoute(address);

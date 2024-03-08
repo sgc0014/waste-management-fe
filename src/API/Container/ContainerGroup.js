@@ -19,6 +19,25 @@ export const getAllContainerGroup = async (
   );
   return response;
 };
+export const getAllContainerGroupLimited = async (
+  page,
+  pageSize,
+  customer,
+  createdBy,
+  container,
+  search
+) => {
+  const pageNo = (page - 1) * pageSize;
+  let url = `/container/allContainerGroupLimited/?page=${pageNo}&page_size=${pageSize}`;
+  if (customer) url += `&customer=${customer}`;
+  if (createdBy) url += `&created_by=${createdBy}`;
+  if (container) url += `&container_id=${container}`;
+  if (search) url += `&search=${search}`;
+  const response = await axios.get(
+    page && pageSize ? url : `container/allContainersGroup/`
+  );
+  return response;
+};
 
 export const addContainerGroup = async (data) => {
   const response = await axios.post(`container/addContainerGroup/`, data);

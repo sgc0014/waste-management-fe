@@ -226,11 +226,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   console.log("defaulttesting");
 
   try {
-    const [groupResponse, ruleListResponse, vehicleListResponse] =
-      await Promise.all([
-        axios3.get(`user/getContainerAndVehicleGroups/`),
-        axios3.get(`/fleet/allVehicles/?&page=0&page_size=999999`),
-      ]);
+    const [ruleListResponse, vehicleListResponse] = await Promise.all([
+      axios3.get(`/workplan/waste_category/`),
+      // axios3.get(`/fleet/allVehicles/?&page=0&page_size=999999`)
+    ]);
     let vehicleResponse = null;
     const userDetails = authState?.AuthData?.userDetails;
 
@@ -273,12 +272,46 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       inputVechiles = vehicleResponse?.data.map((elem) => elem?.PLATE_ID);
     }
 
-    if (groupResponse?.data) {
-      containerGroupOptions = groupResponse?.data?.container_groups.map(
-        (elem) => ({ name: elem?.name, id: elem?.id })
-      );
-    }
     console.log("vehicleListResponse", vehicleListResponse);
+
+    if (ruleListResponse?.data) {
+      ruleList = ruleListResponse?.data.map((data) => ({
+        ...data,
+        containers: !!data?.containers.length
+          ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
+          : [],
+        container_groups: !!data?.container_groups.length
+          ? data?.container_groups.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+          : [],
+        container_regions: !!data?.container_regions.length
+          ? data?.container_regions.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+          : [],
+        container_sites: !!data?.container_sites.length
+          ? data?.container_sites.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+          : [],
+        larger_container_vehicles: !!data?.larger_container_vehicles.length
+          ? data?.larger_container_vehicles.map((el) => ({
+              name: el?.vehicle_name,
+              value: el?.id,
+            }))
+          : [],
+        regular_bin_vehicles: !!data?.regular_bin_vehicles.length
+          ? data?.regular_bin_vehicles.map((el) => ({
+              name: el?.vehicle_name,
+              value: el?.id,
+            }))
+          : [],
+      }));
+    }
 
     if (vehicleListResponse?.data?.results) {
       vehicleListing = vehicleListResponse?.data?.results;
@@ -313,7 +346,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         containerSensorData,
         dumpingStations,
         containerGroupOptions,
-        containergroupResponse: groupResponse?.data?.container_groups,
         inputVechiles,
       })
     );
@@ -983,7 +1015,6 @@ export const deleteWorkplanRoutesFail = (value) => {
 export const saveWorkplanPolicySave =
   (quickEditPolicy, cb) => async (dispatch, getState) => {
     try {
-
       dispatch(saveWorkplanPolicyStart(quickEditPolicy));
 
       const workplanState = getState().workplanReducer;
@@ -1053,37 +1084,54 @@ export const saveWorkplanPolicySave =
           };
 
       if (workplanState?.editWorkplanPolicy ?? quickEditPolicy) {
-      toast.info("Saving Policy");
+        toast.info("Saving Policy");
 
         console.log("workState", workplanState?.day_week_month);
         let workplan = workplanState?.editWorkplanPolicy ?? quickEditPolicy;
+
+        let placesBody = quickEditPolicy
+          ? {
+              assigned_drivers:
+                (workplan?.assigned_drivers
+                  ? workplan?.assigned_drivers.map((d) => d?.id)
+                  : []) ?? [],
+              assigned_vehicles:
+                (workplan?.assigned_vehicles
+                  ? workplan?.assigned_vehicles.map((d) => d?.id)
+                  : []) ?? [],
+
+              containers: workplan?.containers
+                ? workplan?.containers.map((d) => d?.id)
+                : [],
+              container_groups: workplan?.container_groups
+                ? workplan?.container_groups.map((d) => d?.id)
+                : [],
+              cities: workplan?.cities
+                ? workplan?.cities.map((d) => d?.id)
+                : [],
+              zones: workplan?.zones ? workplan?.zones.map((d) => d?.id) : [],
+              regions: workplan?.regions
+                ? workplan?.regions.map((d) => d?.id)
+                : [],
+              sites: workplan?.sites ? workplan?.sites.map((d) => d?.id) : [],
+            }
+          : {
+              assigned_drivers: workplanState?.assigned_driver.map((d) => d?.id) ?? [],
+              assigned_vehicles: workplanState?.assigned_vehicle.map((d) => d?.id) ?? [],
+              containers: workplanState?.assigned_containers.map((d) => d?.id) ?? [],
+              container_groups: workplanState?.assigned_containerGroup.map((d) => d?.id) ?? [],
+              cities: workplanState?.assigned_containerCities.map((d) => d?.id) ?? [],
+              zones: workplanState?.assigned_containerZones.map((d) => d?.id) ?? [],
+              regions: workplanState?.assigned_containerRegion.map((d) => d?.id) ?? [],
+              sites: workplanState?.assigned_containerSite.map((d) => d?.id) ?? [],
+            };
 
         const { data } = await axios3.patch(
           `/workplan/policy/${workplan?.id ?? workplan?.id}`,
 
           {
             ...finalBody,
-            assigned_drivers:
-              (workplan?.assigned_drivers
-                ? workplan?.assigned_drivers.map((d) => d?.id)
-                : []) ?? [],
-            assigned_vehicles:
-              (workplan?.assigned_vehicles
-                ? workplan?.assigned_vehicles.map((d) => d?.id)
-                : []) ?? [],
-
-            containers: workplan?.container
-              ? workplan?.container.map((d) => d?.id)
-              : [],
-            container_groups: workplan?.container_groups
-              ? workplan?.container_groups.map((d) => d?.id)
-              : [],
-            cities: workplan?.cities ? workplan?.cities.map((d) => d?.id) : [],
-            zones: workplan?.zones ? workplan?.zones.map((d) => d?.id) : [],
-            regions: workplan?.regions
-              ? workplan?.regions.map((d) => d?.id)
-              : [],
-            sites: workplan?.sites ? workplan?.sites.map((d) => d?.id) : [],
+            ...placesBody,
           }
         );
         dispatch(saveWorkplanPolicySuccess(data));
@@ -1099,18 +1147,19 @@ export const saveWorkplanPolicySave =
 
           return;
         }
-      toast.info("Saving Policy");
+        toast.info("Saving Policy");
 
         const { data } = await axios3.post(`/workplan/policy/`, {
           ...finalBody,
-          assigned_drivers: [],
-          assigned_vehicles: [],
-          containers: [],
-          container_groups: [],
-          cities: [],
-          zones: [],
-          regions: [],
-          sites: [],
+
+          assigned_drivers: workplanState?.assigned_driver.map((d) => d?.id) ?? [],
+          assigned_vehicles: workplanState?.assigned_vehicle.map((d) => d?.id) ?? [],
+          containers: workplanState?.assigned_containers.map((d) => d?.id) ?? [],
+          container_groups: workplanState?.assigned_containerGroup.map((d) => d?.id) ?? [],
+          cities: workplanState?.assigned_containerCities.map((d) => d?.id) ?? [],
+          zones: workplanState?.assigned_containerZones.map((d) => d?.id) ?? [],
+          regions: workplanState?.assigned_containerRegion.map((d) => d?.id) ?? [],
+          sites: workplanState?.assigned_containerSite.map((d) => d?.id) ?? [],
         });
 
         dispatch(saveWorkplanPolicySuccess(data));
@@ -1512,7 +1561,7 @@ export const onSelectWorkplan =
 export const onSelectCurrentWorkplan =
   (workplan, edit = false, noResult = false) =>
   async (dispatch, getState) => {
-    const { searchWorkplanList, ruleList, wasteOrigin } =
+    const { searchWorkplanList, selectedWorkplan, wasteOrigin } =
       getState().workplanReducer;
     try {
       const { data: latestWorkplanDetail } = await axios3.get(
@@ -1621,6 +1670,8 @@ export const onSelectCurrentWorkplan =
             })
           );
         }
+
+        dispatch(fetchWorkplanActualRoute());
 
         dispatch(fetchWorkplanPerformance());
       } else {
@@ -1757,8 +1808,8 @@ export const onSelectCurrentWorkplan =
           selectWorkplanLoading: false,
         })
       );
+      dispatch(fetchWorkplanActualRoute());
     }
-    dispatch(fetchWorkplanActualRoute());
   };
 
 export const selectWorkplan = (id, data) => {

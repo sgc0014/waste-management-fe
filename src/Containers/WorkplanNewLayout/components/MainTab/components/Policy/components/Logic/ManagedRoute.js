@@ -5,6 +5,9 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import CollapseList from "./CollapseList";
 import { SingleRoute } from "./SingleRoute";
+import { getAllLocationWithLimitedData } from "@/Redux/Action/locationAction";
+import _ from 'lodash'
+
 
 export const ManagedRoute = ({
   enableTab,
@@ -21,6 +24,15 @@ export const ManagedRoute = ({
   const [addRouteStatus, setAddRouteStatus] = React.useState("choose");
   const [routeList, setRouteList] = React.useState([]);
   console.log("routeList", routeList);
+  const { Locations } = useSelector((state) => state.locationReducer);
+
+
+
+  useEffect(() => {
+   if(_.isEmpty(Locations)){
+    dispatch(getAllLocationWithLimitedData())
+   }
+  }, [])
 
   useEffect(() => {
     setRouteList(managedRoute);

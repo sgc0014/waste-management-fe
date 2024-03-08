@@ -35,15 +35,27 @@ export const SinglePolicy = ({
 }) => {
   const dispatch = useDispatch();
   const [openDelete, setOpenDelete] = useState(false);
+
   const [vehicle, setVehicle] = useState([]);
   const [driver, setDriver] = useState([]);
+  const [containerCities, setContainerCities] = useState([]);
+  const [containerZones, setContainerZones] = useState([]);
+  const [containerGroup, setContainerGroup] = useState([]);
+  const [containerRegion, setContainerRegion] = useState([]);
+  const [containerSite, setContainerSite] = useState([]);
+  const [containers, setContainers] = useState([]);
 
-  console.log("vehicle", vehicle, "driver", driver);
 
   useEffect(() => {
     if (policy) {
       setVehicle(policy?.assigned_vehicles);
       setDriver(policy?.assigned_drivers);
+      setContainerCities(policy?.cities);
+      setContainerZones(policy?.zones);
+      setContainerGroup(policy?.container_groups);
+      setContainerRegion(policy?.regions);
+      setContainerSite(policy?.sites);
+      setContainers(policy?.containers);
     }
   }, [policy]);
 
@@ -261,20 +273,31 @@ export const SinglePolicy = ({
           driver={true}
         />
         <AddPolicyTo
-        selectedCity={selectedCity}
-        stateSelectedRegion={stateSelectedRegion}
-        stateSelectedSite={stateSelectedSite}
-        selectedZone={selectedZone}
-          policy={policy}
-          options={
-            driverList
-              ? driverList.map((d) => ({
-                  ...d,
-                  name: String(d?.first_name) + String(d?.last_name),
-                  id: d?.id,
-                }))
-              : []
-          }
+          selectedCity={selectedCity}
+          stateSelectedRegion={stateSelectedRegion}
+          stateSelectedSite={stateSelectedSite}
+          selectedZone={selectedZone}
+          container_groups_selected={containerGroup}
+          cities_selected={containerCities}
+          zones_selected={containerZones}
+          regions_selected={containerRegion}
+          sites_selected={containerSite}
+          containers_selected={containers}
+          handleApply={(data) => {
+            
+            data["container_groups"] &&
+              setContainerGroup(data["container_groups"]);
+            data["cities"] && setContainerCities(data["cities"]);
+            data["zones"] && setContainerZones(data["zones"]);
+            data["regions"] && setContainerRegion(data["regions"]);
+            data["sites"] && setContainerSite(data["sites"]);
+            data["container"] && setContainers(data["container"]);
+            let finlalPolicy = {
+              ...policy,
+              [Object.keys(data)[0]]: data[Object.keys(data)[0]],
+            };
+            dispatch(saveWorkplanPolicySave(finlalPolicy));
+          }}
         />
       </Stack>
     </Stack>

@@ -32,6 +32,7 @@ import {
   UPDATE_ALL_VEHICLE,
   SET_DRIVER_PASSWORD,
   GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
+  ALL_VEHICLE_GROUP_LIMITED,
 } from "./types.js";
 
 // Get all vehicles
@@ -52,6 +53,11 @@ export const getAllVehicles =
 export const getAllVehicleLimited = () => (dispatch) => {
   axios.get(`/fleet/allVehiclesLimited/`).then((response) => {
     return dispatch({ type: ALL_VEHICLE, payload: response.data });
+  });
+};
+export const getAllVehicleGroupLimited = () => (dispatch) => {
+  axios.get(`/fleet/allVehicleGroupLimited/`).then((response) => {
+    return dispatch({ type: ALL_VEHICLE_GROUP_LIMITED, payload: response.data });
   });
 };
 

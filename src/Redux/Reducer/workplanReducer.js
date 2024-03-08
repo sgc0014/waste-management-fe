@@ -111,7 +111,6 @@ const initialState = {
   expand: false,
   createPolicy: false,
   containerOptions: [],
-  policyName: "",
 
   vechiles: [],
   dumpingStations: [],
@@ -417,6 +416,14 @@ const initialState = {
   selectedPolicy: [],
   managedRoute: [],
   selectedManagedRoute: [],
+  assigned_containerCities: [],
+  assigned_containerZones: [],
+  assigned_containerGroup: [],
+  assigned_containerRegion: [],
+  assigned_containerSite: [],
+  assigned_containers: [],
+  assigned_vehicle: [],
+  assigned_driver: [],
 };
 
 const workplanReducer = (state = initialState, action) => {

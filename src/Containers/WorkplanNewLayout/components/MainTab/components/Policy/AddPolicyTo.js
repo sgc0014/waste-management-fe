@@ -1,25 +1,39 @@
-import { Popover, Typography } from "@mui/material";
+import { Popover, Typography, styled, Button } from "@mui/material";
 import { Box } from "@mui/system";
 import React, { memo, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { StyledButton } from "./SinglePolicy";
 import { AnchorPopOver } from "./AnchorPopOver";
 import { saveWorkplanPolicySave } from "@/Redux/Action/workplanAction";
 
+const StyledButton = styled((props) => {
+  const { ...other } = props;
+  return <Button {...other} />;
+})(({ theme, viewMode }) => ({
+  background: "rgba(245, 248, 250, 1)",
+  width: "100%",
+  padding: "13px 8px",
+  border: viewMode ? "1px solid rgba(214, 214, 214, 1)" : "unset",
+  justifyContent: viewMode ? "left" : "center",
+}));
 export const AddPolicyTo = memo(
   ({
-    policy,
     previewMode = false,
     altDesign = false,
-    selectedCity=[],
-    stateSelectedRegion=[],
-    stateSelectedSite=[],
-    selectedZone=[],
+    selectedCity = [],
+    stateSelectedRegion = [],
+    stateSelectedSite = [],
+    selectedZone = [],
+    container_groups_selected = [],
+    cities_selected = [],
+    zones_selected = [],
+    regions_selected = [],
+    sites_selected = [],
+    containers_selected = [],
+    handleApply,
+    header,
+    selectHeader,
+    viewMode = false,
   }) => {
-    const dispatch = useDispatch();
-    const { containerGroupOptions } = useSelector(
-      (state) => state.workplanReducer
-    );
     const [containerCities, setContainerCities] = useState([]);
     const [containerZones, setContainerZones] = useState([]);
     const [containerGroup, setContainerGroup] = useState([]);
@@ -28,19 +42,23 @@ export const AddPolicyTo = memo(
     const [containers, setContainers] = useState([]);
 
     useEffect(() => {
-      if (policy) {
-        setContainerGroup(policy?.container_groups);
-        setContainerCities(policy?.cities);
-        setContainerZones(policy?.zones);
-        setContainerRegion(policy?.regions);
-        setContainerSite(policy?.sites);
-        setContainers(policy?.containers);
-      }
-    }, [policy]);
+      setContainerGroup(container_groups_selected ?? []);
+      setContainerCities(cities_selected ?? []);
+      setContainerZones(zones_selected ?? []);
+      setContainerRegion(regions_selected ?? []);
+      setContainerSite(sites_selected ?? []);
+      setContainers(containers_selected ?? []);
+    }, [
+      container_groups_selected,
+      cities_selected,
+      zones_selected,
+      sites_selected,
+      containers_selected,
+      regions_selected,
+    ]);
 
-    const { allContainersLimited: allContainers } = useSelector(
-      (state) => state.containerReducer
-    );
+    const { allContainersLimited: allContainers, allContainersGroupLimited } =
+      useSelector((state) => state.containerReducer);
     const { Sites } = useSelector((state) => state.siteReducer);
     const { Region } = useSelector((state) => state.regionReducer);
     const { Cities } = useSelector((state) => state.cityReducer);
@@ -88,7 +106,7 @@ export const AddPolicyTo = memo(
       },
       {
         name: "Container Group",
-        options: containerGroupOptions,
+        options: allContainersGroupLimited,
         selected: containerGroup ?? [],
       },
       {
@@ -124,7 +142,9 @@ export const AddPolicyTo = memo(
         name: "Container Site",
         options: Sites
           ? Sites.filter((d) =>
-              !!stateSelectedSite.length ? stateSelectedSite.includes(d?.name) : true
+              !!stateSelectedSite.length
+                ? stateSelectedSite.includes(d?.name)
+                : true
             )
           : [],
         selected: containerSite ?? [],
@@ -140,7 +160,6 @@ export const AddPolicyTo = memo(
             display={"flex"}
             alignItems={"center"}
             gap={"0"}
-            sx={{ padding: "3px 10px" }}
           >
             <Box
               display={"flex"}
@@ -156,23 +175,42 @@ export const AddPolicyTo = memo(
                   color: "rgba(113, 113, 113, 1)",
                 }}
               >
-                Apply Policy to..
+                {header ?? "Apply Policy to.."}
               </Typography>
-              <StyledButton
-                onClick={handleClick}
-                startIcon={PolicyIcon("black")}
-                style={{ flex: 1 }}
-              >
-                <Typography
-                  style={{
-                    fontSize: "13px",
-                    textTransform: "none",
-                    color: "rgba(113, 113, 113, 1)",
-                  }}
+              {selectHeader ? (
+                <StyledButton
+                  viewMode={viewMode}
+                  onClick={handleClick}
+                  style={{ flex: 1 }}
                 >
-                  Select Group
-                </Typography>
-              </StyledButton>
+                  <Typography
+                    style={{
+                      fontSize: "13px",
+                      textTransform: "none",
+                      color: "rgba(113, 113, 113, 1)",
+                    }}
+                  >
+                    {selectHeader ?? ""}
+                  </Typography>
+                </StyledButton>
+              ) : (
+                <StyledButton
+                  viewMode={viewMode}
+                  onClick={handleClick}
+                  startIcon={PolicyIcon("black")}
+                  style={{ flex: 1 }}
+                >
+                  <Typography
+                    style={{
+                      fontSize: "13px",
+                      textTransform: "none",
+                      color: "rgba(113, 113, 113, 1)",
+                    }}
+                  >
+                    {"Select.."}
+                  </Typography>
+                </StyledButton>
+              )}
             </Box>
           </Box>
         ) : (
@@ -186,6 +224,7 @@ export const AddPolicyTo = memo(
             sx={{ padding: "3px 10px" }}
           >
             <StyledButton
+              viewMode={viewMode}
               onClick={handleClick}
               startIcon={PolicyIcon("black")}
               style={{ flex: 1 }}
@@ -197,7 +236,7 @@ export const AddPolicyTo = memo(
                   color: "rgba(113, 113, 113, 1)",
                 }}
               >
-                Apply Policy to..
+                {selectHeader ?? "Apply Policy to.."}
               </Typography>
             </StyledButton>
           </Box>
@@ -207,8 +246,8 @@ export const AddPolicyTo = memo(
           anchorEl={anchorEl}
           onClose={handleClose}
           anchorOrigin={{
-            vertical: "bottom",
-            horizontal: "left",
+            vertical: "top",
+            horizontal: "right",
           }}
           disableScrollLock={true}
           PaperProps={{
@@ -230,11 +269,9 @@ export const AddPolicyTo = memo(
                 selected={menuData?.selected}
                 options={menuData?.options}
                 handleClickOption={(data) => {
-                  handleClose()
+                  handleClose();
 
-                  let finlalPolicy = {
-                    ...policy,
-                  };
+                  let finlalPolicy = {};
                   if (menuData?.name?.includes("Group")) {
                     setContainerGroup(data);
                     finlalPolicy["container_groups"] = data;
@@ -253,8 +290,8 @@ export const AddPolicyTo = memo(
                   } else {
                     finlalPolicy["container"] = data;
                   }
-                  dispatch(saveWorkplanPolicySave(finlalPolicy,()=>{
-                  }));
+                  handleApply(finlalPolicy);
+                  // dispatch(saveWorkplanPolicySave(finlalPolicy, () => {}));
                 }}
               />
             );
