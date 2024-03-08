@@ -185,12 +185,18 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           page: 1,
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
+          city_id_list: queryParams?.group_by?.includes("city")
+          ? "'" + cityData?.CITY_ID + "'"
+          : queryParams.city_list,
+        zone_id_list: queryParams?.group_by?.includes("zone")
+          ? "'" + cityData?.ZONE_ID + "'"
+          : queryParams.zone_list,
           city_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.LABEL + "'"
             : queryParams.city_list,
           zone_list: queryParams?.group_by?.includes("zone")
             ? "'" + cityData?.LABEL + "'"
-            : queryParams.city_list,
+            : queryParams.zone_list,
           site: queryParams?.group_by?.includes("site")
             ? "'" + cityData?.LABEL + "'"
             : queryParams.site,
@@ -217,44 +223,46 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
 
       dispatch(fetchMarkerSuccess(uniqData));
     } else if (filterState.dashboardType === "input4") {
-      try {
-        const { data } = await axios.get(`api/input4/map_list_input4`, {
-          params: {
-            ...queryParams,
-            page: 1,
-            offset: 9999999,
-            cid: authState?.AuthData?.user_id ?? undefined,
-            city_list: queryParams?.group_by?.includes("city")
-              ? "'" + cityData?.LABEL + "'"
-              : queryParams.city_list,
-            site: queryParams?.group_by?.includes("site")
-              ? "'" + cityData?.LABEL + "'"
-              : queryParams.site,
-            region: queryParams?.group_by?.includes("region")
-              ? "'" + cityData?.LABEL + "'"
-              : queryParams.region,
-          },
-        });
-  
-        const uniqData = uniqBy(
-          data
-            .filter(
-              (el) =>
-                el?.GPSLAT !== 0 && el?.GPSLAT !== "0" && el?.GPSLAT !== null
-            )
-            .map((el) => {
-              return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
-            }),
-          "EVENT_ID"
-        );
-        if (cb) {
-          cb(uniqData, cityData);
-        }
-  
-        dispatch(fetchMarkerSuccess(uniqData));
-      } catch (error) {
-        dispatch(fetchMarkerSuccess([]));
-        
+      const { data } = await axios.get(`api/input4/map_list_input4`, {
+        params: {
+          ...queryParams,
+          page: 1,
+          offset: 9999999,
+          cid: authState?.AuthData?.user_id ?? undefined,
+          city_id_list: queryParams?.group_by?.includes("city")
+          ? "'" + cityData?.CITY_ID + "'"
+          : queryParams.zone_list,
+        zone_id_list: queryParams?.group_by?.includes("zone")
+          ? "'" + cityData?.ZONE_ID + "'"
+          : queryParams.zone_list,
+          city_list: queryParams?.group_by?.includes("city")
+            ? "'" + cityData?.LABEL + "'"
+            : queryParams.city_list,
+          zone_list: queryParams?.group_by?.includes("zone")
+            ? "'" + cityData?.LABEL + "'"
+            : queryParams.zone_list,
+          site: queryParams?.group_by?.includes("site")
+            ? "'" + cityData?.LABEL + "'"
+            : queryParams.site,
+          region: queryParams?.group_by?.includes("region")
+            ? "'" + cityData?.LABEL + "'"
+            : queryParams.region,
+        },
+      });
+
+      const uniqData = uniqBy(
+        data
+          .filter(
+            (el) =>
+              el?.GPSLAT !== 0 && el?.GPSLAT !== "0" && el?.GPSLAT !== null
+          )
+          .map((el) => {
+            return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
+          }),
+        "EVENT_ID"
+      );
+      if (cb) {
+        cb(uniqData, cityData);
       }
      
     }
@@ -265,9 +273,18 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           page: 1,
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
+          city_id_list: queryParams?.group_by?.includes("city")
+          ? "'" + cityData?.CITY_ID + "'"
+          : queryParams.zone_list,
+        zone_id_list: queryParams?.group_by?.includes("zone")
+          ? "'" + cityData?.ZONE_ID + "'"
+          : queryParams.zone_list,
           city_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.LABEL + "'"
             : queryParams.city_list,
+          zone_list: queryParams?.group_by?.includes("zone")
+            ? "'" + cityData?.LABEL + "'"
+            : queryParams.zone_list,
           site: queryParams?.group_by?.includes("site")
             ? "'" + cityData?.LABEL + "'"
             : queryParams.site,
@@ -312,6 +329,15 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
             city_list: queryParams?.group_by?.includes("city")
               ? "'" + cityData?.LABEL + "'"
               : queryParams.city_list,
+            zone_list: queryParams?.group_by?.includes("zone")
+              ? "'" + cityData?.LABEL + "'"
+              : queryParams.zone_list,
+            city_id_list: queryParams?.group_by?.includes("city")
+              ? "'" + cityData?.CITY_ID + "'"
+              : queryParams.zone_list,
+            zone_id_list: queryParams?.group_by?.includes("zone")
+              ? "'" + cityData?.ZONE_ID + "'"
+              : queryParams.zone_list,
             site: queryParams?.group_by?.includes("site")
               ? "'" + cityData?.LABEL + "'"
               : queryParams.site,
@@ -660,10 +686,18 @@ export const filterQueryParams = (
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
-    selectedCityId: !!selectedCityId.length ? selectedCityId.join(":") :undefined,
-    selectedSiteId: !!selectedSiteId.length ? selectedSiteId.join(":") :undefined,
-    selectedRegionId: !!selectedRegionId.length ? selectedRegionId.join(":") :undefined,
-    selectedZoneId: !!selectedZoneId.length ? selectedZoneId.join(":") :undefined,
+    selectedCityId: !!selectedCityId.length
+      ? selectedCityId.join(":")
+      : undefined,
+    selectedSiteId: !!selectedSiteId.length
+      ? selectedSiteId.join(":")
+      : undefined,
+    selectedRegionId: !!selectedRegionId.length
+      ? selectedRegionId.join(":")
+      : undefined,
+    selectedZoneId: !!selectedZoneId.length
+      ? selectedZoneId.join(":")
+      : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
     selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
     selectSerial: !!selectSerial.length ? selectSerial.join(":") : undefined,
@@ -745,31 +779,28 @@ export const filterQueryParams = (
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
-console.log('selectedZone==>',selectedZone)
+  console.log("selectedZone==>", selectedZone);
 
-const finalZoneId =
-      !!selectedZone.length && !!selectedZoneId.length
-        ?selectedZoneId.reduce((f, s) => `${f}','${s}`)
-        : undefined;
+  const finalZoneId =
+    !!selectedZone.length && !!selectedZoneId.length
+      ? selectedZoneId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalCityId =
     !!selectedCity.length && !!selectedCityId.length
-      ?selectedCityId.reduce((f, s) => `${f}','${s}`)
+      ? selectedCityId.reduce((f, s) => `${f}','${s}`)
       : undefined;
-      const finalSiteId =
-      !!selectedSite.length && !!selectedSiteId.length
-        ? selectedSiteId.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-    const finalRegionId =
-      !!selectedRegion.length && !!selectedRegionId.length
-        ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-
-
+  const finalSiteId =
+    !!selectedSite.length && !!selectedSiteId.length
+      ? selectedSiteId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalRegionId =
+    !!selectedRegion.length && !!selectedRegionId.length
+      ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : undefined;
-
 
   const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
@@ -816,11 +847,10 @@ const finalZoneId =
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
-
   const finalRegion = !!selectedRegion.length
     ? selectedRegion.reduce((f, s) => `${f}','${s}`)
     : undefined;
- 
+
   const params = {
     bin_type: !noQuery ? "Waste_Bin_Lift" : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
@@ -953,10 +983,18 @@ export const filterWeightQueryParams = (
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
-    selectedCityId: !!selectedCityId.length ? selectedCityId.join(":") :undefined,
-    selectedSiteId: !!selectedSiteId.length ? selectedSiteId.join(":") :undefined,
-    selectedRegionId: !!selectedRegionId.length ? selectedRegionId.join(":") :undefined,
-    selectedZoneId: !!selectedZoneId.length ? selectedZoneId.join(":") :undefined,
+    selectedCityId: !!selectedCityId.length
+      ? selectedCityId.join(":")
+      : undefined,
+    selectedSiteId: !!selectedSiteId.length
+      ? selectedSiteId.join(":")
+      : undefined,
+    selectedRegionId: !!selectedRegionId.length
+      ? selectedRegionId.join(":")
+      : undefined,
+    selectedZoneId: !!selectedZoneId.length
+      ? selectedZoneId.join(":")
+      : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
     selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
     selectSerial: !!selectSerial.length ? selectSerial.join(":") : undefined,
@@ -1034,15 +1072,15 @@ export const filterWeightQueryParams = (
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
-    const finalZoneId =
+  const finalZoneId =
     !!selectedZone.length && !!selectedZoneId.length
-      ?selectedZoneId.reduce((f, s) => `${f}','${s}`)
+      ? selectedZoneId.reduce((f, s) => `${f}','${s}`)
       : undefined;
-const finalCityId =
-  !!selectedCity.length && !!selectedCityId.length
-    ?selectedCityId.reduce((f, s) => `${f}','${s}`)
-    : undefined;
-    const finalSiteId =
+  const finalCityId =
+    !!selectedCity.length && !!selectedCityId.length
+      ? selectedCityId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalSiteId =
     !!selectedSite.length && !!selectedSiteId.length
       ? selectedSiteId.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -1051,11 +1089,9 @@ const finalCityId =
       ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
- 
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : undefined;
-
 
   const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
@@ -1092,11 +1128,10 @@ const finalCityId =
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
-
   const finalRegion = !!selectedRegion.length
     ? selectedRegion.reduce((f, s) => `${f}','${s}`)
     : undefined;
- 
+
   const finalEntrance = !!selectedEntrancePoint.length
     ? selectedEntrancePoint.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -1260,10 +1295,18 @@ export const containerFilterQueryParams = (
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
-    selectedCityId: !!selectedCityId.length ? selectedCityId.join(":") :undefined,
-    selectedSiteId: !!selectedSiteId.length ? selectedSiteId.join(":") :undefined,
-    selectedRegionId: !!selectedRegionId.length ? selectedRegionId.join(":") :undefined,
-    selectedZoneId: !!selectedZoneId.length ? selectedZoneId.join(":") :undefined,
+    selectedCityId: !!selectedCityId.length
+      ? selectedCityId.join(":")
+      : undefined,
+    selectedSiteId: !!selectedSiteId.length
+      ? selectedSiteId.join(":")
+      : undefined,
+    selectedRegionId: !!selectedRegionId.length
+      ? selectedRegionId.join(":")
+      : undefined,
+    selectedZoneId: !!selectedZoneId.length
+      ? selectedZoneId.join(":")
+      : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : `'all'`,
     selectedCity: !!selectedCity.length ? selectedCity.join(":") : `'all'`,
     selectedType: !!selectedType.length ? selectedType.join(":") : `'all'`,
@@ -1364,38 +1407,34 @@ export const containerFilterQueryParams = (
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
-    
- 
-
   const finalCity =
     !!selectedCity.length &&
     !selectedCity.includes("all") &&
     !selectedCity.includes("'all'")
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
       : undefined;
-      const finalZoneId =
-      !!selectedZone.length && !!selectedZoneId.length
-        ?selectedZoneId.reduce((f, s) => `${f}','${s}`)
-        : undefined;
+  const finalZoneId =
+    !!selectedZone.length && !!selectedZoneId.length
+      ? selectedZoneId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalCityId =
     !!selectedCity.length && !!selectedCityId.length
-      ?selectedCityId.reduce((f, s) => `${f}','${s}`)
+      ? selectedCityId.reduce((f, s) => `${f}','${s}`)
       : undefined;
-      const finalSiteId =
-      !!selectedSite.length && !!selectedSiteId.length
-        ? selectedSiteId.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-    const finalRegionId =
-      !!selectedRegion.length && !!selectedRegionId.length
-        ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
-        : undefined;
+  const finalSiteId =
+    !!selectedSite.length && !!selectedSiteId.length
+      ? selectedSiteId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalRegionId =
+    !!selectedRegion.length && !!selectedRegionId.length
+      ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalRegion = !!selectedRegion.length
     ? selectedRegion.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalSite = !!selectedSite.length
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
     : undefined;
- 
 
   const finalVechile =
     !!selectedVechile.length &&
