@@ -1,10 +1,7 @@
 import {
-  Button,
-  Grow,
   IconButton,
   Typography as MuiTypography,
   Paper,
-  Popper,
   styled
 } from '@mui/material';
 import { Box } from '@mui/system';
@@ -21,6 +18,7 @@ import SourceComponent from './components/SourcesList';
 import Wrapper from '../Wrapper';
 import { translate } from '../../../../../../helpers/common';
 import { useLocation } from 'react-router-dom';
+import {  useSelector } from "react-redux";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -71,6 +69,9 @@ function What({
   setStateContainerGroup
 }) {
   const anchorRef = React.useRef(null);
+  const {
+    selectedPolicy,
+  } = useSelector((state) => state.workplanReducer);
 
   const [value, setValue] = useState(0);
 
@@ -111,7 +112,13 @@ function What({
     <div ref={anchorRef}>
       <Box
         onClick={() => {
-          setActiveTab((prev) => (prev === 'what' ? null : 'what'));
+          if(selectedPolicy.length !== 0){
+            setActiveTab((prev) => (prev === 'what' ? null : 'what'));
+
+          }else{
+            setActiveTab('where');
+
+          }
         }}
         position={'relative'}
         className={clsx(styles.whatBox, {

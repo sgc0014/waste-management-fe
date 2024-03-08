@@ -153,7 +153,6 @@ function CreatePolicy({
     );
   };
   const setName = (value) => {
-  
     dispatch(
       setWorkplanAllFilter({
         policyName: value,
@@ -302,19 +301,25 @@ function CreatePolicy({
                 </Stack>
                 <Button
                   onClick={() => {
-                    setPolicyMode("view");
-                    setDisableField(false);
-                    dispatch(
-                      setWorkplanAllFilter({
-                        policyName: enteredName,
-                      })
-                    );
+                    if (!checkIfInValidPolicy) {
+                      setPolicyMode("view");
+                      setDisableField(false);
+                      dispatch(
+                        setWorkplanAllFilter({
+                          policyName: enteredName,
+                        })
+                      );
+                    }
                   }}
                   variant="contained"
                   color={"success"}
-                  disabled={checkIfInValidPolicy}
+                  sx={{
+                    maxWidth: "48px",
+                    mt: "5px",
+                    opacity: checkIfInValidPolicy ? 0.4 : 1,
+                  }}
                 >
-                  {name && !!name.length ? "Saved" : "Save"}
+                  {"Save"}
                 </Button>
               </Stack>
             ) : (
@@ -404,35 +409,31 @@ function CreatePolicy({
                 <Stack pt={"5px"} width={"100%"}>
                   <Stack width={"100%"}>
                     <AddMoreTypes
-                    
-                    options={
-                      Vehicles
-                        ? Vehicles.map((d) => ({
-                            ...d,
-                            name: String(d?.vehicle_name),
-                            value: String(d?.vehicle_name),
-                          }))
-                        : []
-                    }
-                    altDesign={true}
-                    title={"Add Vehicle Id"}
-                    selectHeader={`Assigned Vehicles (${vehicle.length})`}
-
-                    header={""}
-                    selected={vehicle}
-                    handleClickOption={(data) => {
-                      setVehicle(data);
-                    }}
+                      options={
+                        Vehicles
+                          ? Vehicles.map((d) => ({
+                              ...d,
+                              name: String(d?.vehicle_name),
+                              value: String(d?.vehicle_name),
+                            }))
+                          : []
+                      }
+                      altDesign={true}
+                      title={"Add Vehicle Id"}
+                      selectHeader={`Assigned Vehicles (${vehicle.length})`}
+                      header={""}
+                      selected={vehicle}
+                      handleClickOption={(data) => {
+                        setVehicle(data);
+                      }}
                       viewMode={true}
                     />
                   </Stack>
                   <Stack width={"100%"}>
                     <AddMoreTypes
-                    
                       viewMode={true}
                       title={"Add Driver"}
                       selectHeader={`Assigned Drivers (${driver.length})`}
-
                       header={""}
                       selected={driver}
                       options={
@@ -452,53 +453,51 @@ function CreatePolicy({
                       }}
                       driver={true}
                       altDesign={true}
-                    
                     />
                   </Stack>
                   <Stack width={"100%"}>
                     <AddPolicyTo
-                     altDesign={true}
-                     selectHeader={`Policy Applied to (${
-                      containerGroup.length +
-                      containerCities.length +
-                      containerZones.length +
-                      containerRegion.length +
-                      containerSite.length +
-                      containers.length
-                    }) `}
-                     header={""}
-                     selected={[]}
-                     options={
-                       driverList
-                         ? driverList.map((d) => ({
-                             ...d,
-                             name:
-                               String(d?.first_name) + String(d?.last_name),
-                             value: d?.id,
-                           }))
-                         : []
-                     }
-                     selectedCity={selectedCity}
-                     stateSelectedRegion={selectedRegion}
-                     stateSelectedSite={selectedSite}
-                     selectedZone={selectedZone}
-                     container_groups_selected={containerGroup}
-                     cities_selected={containerCities}
-                     zones_selected={containerZones}
-                     regions_selected={containerRegion}
-                     sites_selected={containerSite}
-                     containers_selected={containers}
-                     handleApply={(data) => {
-                       data["container_groups"] &&
-                         setContainerGroup(data["container_groups"]);
-                       data["cities"] && setContainerCities(data["cities"]);
-                       data["zones"] && setContainerZones(data["zones"]);
-                       data["regions"] && setContainerRegion(data["regions"]);
-                       data["sites"] && setContainerSite(data["sites"]);
-                       data["container"] && setContainers(data["container"]);
-                     }}
+                      altDesign={true}
+                      selectHeader={`Policy Applied to (${
+                        containerGroup.length +
+                        containerCities.length +
+                        containerZones.length +
+                        containerRegion.length +
+                        containerSite.length +
+                        containers.length
+                      }) `}
+                      header={""}
+                      selected={[]}
+                      options={
+                        driverList
+                          ? driverList.map((d) => ({
+                              ...d,
+                              name:
+                                String(d?.first_name) + String(d?.last_name),
+                              value: d?.id,
+                            }))
+                          : []
+                      }
+                      selectedCity={selectedCity}
+                      stateSelectedRegion={selectedRegion}
+                      stateSelectedSite={selectedSite}
+                      selectedZone={selectedZone}
+                      container_groups_selected={containerGroup}
+                      cities_selected={containerCities}
+                      zones_selected={containerZones}
+                      regions_selected={containerRegion}
+                      sites_selected={containerSite}
+                      containers_selected={containers}
+                      handleApply={(data) => {
+                        data["container_groups"] &&
+                          setContainerGroup(data["container_groups"]);
+                        data["cities"] && setContainerCities(data["cities"]);
+                        data["zones"] && setContainerZones(data["zones"]);
+                        data["regions"] && setContainerRegion(data["regions"]);
+                        data["sites"] && setContainerSite(data["sites"]);
+                        data["container"] && setContainers(data["container"]);
+                      }}
                       viewMode={true}
-                      
                     />
                   </Stack>
                 </Stack>
@@ -639,13 +638,12 @@ function CreatePolicy({
                                 setCreate(false);
                               })
                             );
-                          }
-                          else {
+                          } else {
                             toast.info(
                               "Please select atleast one managed route before saving"
                             );
                           }
-                        } 
+                        }
                       }
                     }}
                   >

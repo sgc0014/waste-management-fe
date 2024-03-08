@@ -1,40 +1,26 @@
+import { ContainedButton } from "@/Components/Buttons";
+import {
+  fetchWorkplanPolicySave,
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
+import { translate } from "@/helpers/common";
+import { Search } from "@mui/icons-material";
 import {
   Button,
   InputAdornment,
+  Typography as MuiTypography,
   Paper,
-  Stack,
   TextField,
   styled,
-  Typography as MuiTypography,
 } from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
 import React, { useEffect, useState } from "react";
-import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
-import {
-  fetchWorkplanPolicySave,
-  resetWorkplanPolicy,
-  saveWorkplanPolicySave,
-  setWorkplanAllFilter,
-} from "@/Redux/Action/workplanAction";
-import { translate } from "@/helpers/common";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "../../../../layout.module.css";
 import Wrapper from "../Wrapper";
-import { Check, DeleteOutline, Edit, Search } from "@mui/icons-material";
-import Logic from "./components/Logic";
-import Target from "./components/Target";
-import { BackButton, ContainedButton } from "@/Components/Buttons";
-import errorSvg from "@/assets/images/error.svg";
-import greenSuccessSvg from "@/assets/images/greenSuccess.svg";
-import pcSuccessSvg from "@/assets/images/pcSuccess.svg";
-import policyImg from "@/assets/images/policy.png";
-import successSvg from "@/assets/images/success.svg";
-import { SinglePolicy } from "./SinglePolicy";
-import SelectedSource from "./components/SelectedSource";
-import ThresholdAdd from "./components/Threshold/AddThreshold";
-import moment from "moment";
 import CreatePolicy from "./CreatePolicy";
+import { SinglePolicy } from "./SinglePolicy";
 
 const Typography5 = styled((props) => {
   const { ...other } = props;
@@ -106,11 +92,8 @@ function Policy({
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const {
     driverList,
-    wasteOrigin,
-    workplanPolicyLoading,
     workplanPolicy,
     selectedPolicy,
-    editWorkplanPolicy,
     createPolicy: create,
     policyName: name,
   } = useSelector((state) => state.workplanReducer);
@@ -345,6 +328,16 @@ function Policy({
                       Create New Policy
                     </Typography>
                   </Button>
+                </Box>
+                <Box m={"10px 15px 0 0"}>
+                  <ContainedButton
+                    disabled={selectedPolicy.length === 0}
+                    onClick={() => {
+                      setActiveTab("when");
+                    }}
+                  >
+                    {translate("Set Scheduler")}
+                  </ContainedButton>
                 </Box>
               </Box>
             </Box>

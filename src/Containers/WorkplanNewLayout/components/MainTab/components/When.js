@@ -79,6 +79,10 @@ function When({
 
   const anchorRef = React.useRef(null);
   const { selectedDate } = useSelector((state) => state.filterReducer);
+  const {
+    selectedPolicy,
+  } = useSelector((state) => state.workplanReducer);
+
 
   const getText = () => {
     console.log('stateSelectedDate', selectedDate);
@@ -169,9 +173,15 @@ function When({
     
       <Box
         onClick={() => {
+
+          if(selectedPolicy.length !== 0){
           setActiveTab(activeTab === 'when' ? null : 'when')
 
-          
+
+          }else{
+            setActiveTab('where');
+
+          }
           setTimeout(() => {
             toggleExpand(activeTab ? false : true);
           }, 600);
