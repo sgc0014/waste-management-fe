@@ -180,7 +180,7 @@ export default function MapHeader() {
         },
       ];
     }
-    if (dashboardType === "input3") {
+    if (dashboardType === "input3" || dashboardType === "input4") {
       return [
         {
           title: translate("Color"),
@@ -242,7 +242,8 @@ export default function MapHeader() {
     if (
       dashboardType === "truck" ||
       dashboardType === "input3" ||
-      dashboardType === "weightDisposal"
+      dashboardType === "weightDisposal" ||
+      dashboardType === "input4"
     ) {
       filterArr(average, "Average", arr);
       filterArr(totalVechile, "Total", arr);
@@ -265,7 +266,7 @@ export default function MapHeader() {
   const filterByList =
     dashboardType === "truck"
       ? filterBy
-      : dashboardType === "input3"
+      : dashboardType === "input3" || dashboardType === "input4"
       ? input3FilterBy
       : dashboardType === "weightDisposal"
       ? truckWeightFilterBy
@@ -279,8 +280,8 @@ export default function MapHeader() {
       gap={"5px"}
       style={{
         direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-        textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
-
+        textAlign:
+          localStorage.getItem("language") === "he" ? "right" : "unset",
       }}
     >
       {/* Average */}
@@ -292,11 +293,11 @@ export default function MapHeader() {
         subtitle={
           !!selectedVechile.length
             ? selectedVechile.length
-            : dashboardType === "input3"
+            : (dashboardType === "input3" || dashboardType === "input4")
             ? inputVechiles.length
             : vechiles.length
         }
-        value={dashboardType === "input3" ? inputVechiles : vechiles}
+        value={dashboardType === "input3" || dashboardType === "input4"? inputVechiles : vechiles}
         onClick={(v) => {
           if (selectedVechile.includes(v)) {
             dispatch(
@@ -325,7 +326,7 @@ export default function MapHeader() {
             ? translate("Residential Containers")
             : dashboardType === "container"
             ? translate("Smart Dumpsters")
-            : dashboardType === "input3"
+            :( dashboardType === "input3" || dashboardType === "input4")
             ? translate("Commercial Dumpster")
             : dashboardType === "weightDisposal"
             ? translate("Weight-Monitor Trucks")
@@ -336,7 +337,7 @@ export default function MapHeader() {
         value={
           dashboardType === "container"
             ? containers
-            : dashboardType === "input3"
+            : (dashboardType === "input3" || dashboardType === "input4")
             ? inputVechiles
             : vechiles
         }
@@ -388,7 +389,7 @@ export default function MapHeader() {
             ? translate("Residential Containers")
             : dashboardType === "container"
             ? translate("Smart Dumpsters")
-            : dashboardType === "input3"
+            : (dashboardType === "input3" || dashboardType === "input4")
             ? translate("Commercial Dumpster")
             : dashboardType === "weightDisposal"
             ? translate("Weight-Monitor Trucks")
@@ -515,8 +516,8 @@ export const MultiTabPopover = ({
       display="flex"
       style={{
         direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-        textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
-
+        textAlign:
+          localStorage.getItem("language") === "he" ? "right" : "unset",
       }}
       alignItems={"center"}
       gap={"2px"}
@@ -575,8 +576,8 @@ export const MultiTabPopover = ({
           style={{
             direction:
               localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-              textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
-
+            textAlign:
+              localStorage.getItem("language") === "he" ? "right" : "unset",
           }}
           p={"10px"}
           maxWidth={"290px"}
@@ -671,8 +672,8 @@ export const PopSearch = ({
     <Box
       style={{
         direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-        textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
-
+        textAlign:
+          localStorage.getItem("language") === "he" ? "right" : "unset",
       }}
       p={"10px"}
     >
@@ -710,8 +711,8 @@ export const PopSearch = ({
           maxHeight: "200px",
           overflow: "auto",
           direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-          textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
-
+          textAlign:
+            localStorage.getItem("language") === "he" ? "right" : "unset",
         }}
       >
         {value &&
@@ -735,9 +736,12 @@ export const PopSearch = ({
                     }
                   }}
                   style={{
-                    direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-                textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
-
+                    direction:
+                      localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                    textAlign:
+                      localStorage.getItem("language") === "he"
+                        ? "right"
+                        : "unset",
                   }}
                 >
                   <ListItemText
@@ -802,8 +806,8 @@ export const WhatPopover = ({
       display="flex"
       style={{
         direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-        textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
-
+        textAlign:
+          localStorage.getItem("language") === "he" ? "right" : "unset",
       }}
       alignItems={"center"}
       gap={"2px"}
@@ -863,8 +867,8 @@ export const WhatPopover = ({
           style={{
             direction:
               localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-              textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
-
+            textAlign:
+              localStorage.getItem("language") === "he" ? "right" : "unset",
           }}
           minWidth={"233px"}
         >
@@ -874,8 +878,10 @@ export const WhatPopover = ({
                 style={{
                   direction:
                     localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-                textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
-
+                  textAlign:
+                    localStorage.getItem("language") === "he"
+                      ? "right"
+                      : "unset",
                 }}
                 p={"5px 0"}
               >
@@ -885,11 +891,17 @@ export const WhatPopover = ({
               </Box>
               <Divider />
               <List
-                style={{ padding: "5px", maxHeight: "200px", overflow: "a" ,
-                direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-                textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
-              
-              }}
+                style={{
+                  padding: "5px",
+                  maxHeight: "200px",
+                  overflow: "a",
+                  direction:
+                    localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                  textAlign:
+                    localStorage.getItem("language") === "he"
+                      ? "right"
+                      : "unset",
+                }}
               >
                 {value &&
                   value.map((d) => (
@@ -916,8 +928,10 @@ export const WhatPopover = ({
                     listStyle: "disc",
                     direction:
                       localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-                textAlign: localStorage.getItem("language") === "he" ? "right" : "unset",
-
+                    textAlign:
+                      localStorage.getItem("language") === "he"
+                        ? "right"
+                        : "unset",
                   }}
                 >
                   {data?.value &&

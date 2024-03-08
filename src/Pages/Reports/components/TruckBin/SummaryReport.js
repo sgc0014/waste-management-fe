@@ -100,6 +100,20 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         nestedLayout: [],
       },
       {
+        id: "ZONE",
+        numeric: true,
+        disablePadding: false,
+        sortable: false,
+        label: translate("ZONE"),
+        visible: reportsData_summary_hideHeaders.includes("ZONE")
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("ZONE")
+              : true) ?? true,
+        sortKey: "ZONE",
+        nestedLayout: [],
+      },
+      {
         id: "EVENT_START",
         numeric: true,
         disablePadding: false,
@@ -290,6 +304,52 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
             visible: true,
           },
         ],
+      },
+      {
+        id: 'COLOR_BLACK',
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate('Color Black'),
+        visible: true,
+        sortKey: 'COLOR_BLACK',
+        nestedLayout: [
+          {
+            id: 'COLOR_BLACK_240_360',
+            sortKey: 'COLOR_BLACK_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'COLOR_BLACK_770_1100',
+            sortKey: 'COLOR_BLACK_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
+      },
+      {
+        id: 'COLOR_GRAY',
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate('Color Gray'),
+        visible: true,
+        sortKey: 'COLOR_GRAY',
+        nestedLayout: [
+          {
+            id: 'COLOR_GRAY_240_360',
+            sortKey: 'COLOR_GRAY_240_360',
+            label: '240/360',
+            visible: true
+          },
+          {
+            id: 'COLOR_GRAY_770_1100',
+            sortKey: 'COLOR_GRAY_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
       },
       {
         id: "COLOR_UNKNOWN",

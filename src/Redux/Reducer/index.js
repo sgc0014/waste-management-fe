@@ -22,6 +22,7 @@ import fleetTypeReducer from "./fleetTypeReducer.js";
 import storage from "redux-persist/lib/storage";
 import { persistReducer } from "redux-persist";
 import { LOGOUT } from "../Action/types.js";
+import alertReducer from "./alertReducer.js";
 
 const persistConfig = {
   key: "root",
@@ -49,7 +50,8 @@ const reducers = combineReducers({
   newWorkplanReducer,
   siteReducer,
   regionReducer,
-  fleetTypeReducer
+  fleetTypeReducer,
+  alertReducer
 });
 
 const rootReducer = (state, action) => {

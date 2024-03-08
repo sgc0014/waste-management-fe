@@ -31,19 +31,31 @@ const CustomTextField = styled((props) => (
   height: "35px",
 }));
 
-function CalendarDialog() {
+function CalendarDialog({
+  open,
+  setOpen,
+  handleClose,
+  periodDate,
+  setPeriodDate,
+  repeat,
+  startTime,
+  dateRange,
+  setDateRange,
+  setRepeat,
+  setStartTime,
+}) {
   const anchorRef = React.useRef(null);
-  const [open, setOpen] = useState(false);
   const dateFrom = null;
   const dateTo = null;
 
   return (
     <div ref={anchorRef} className="create-alert-calender">
       <Box display={"flex"} flexDirection={"column"} gap={"5px"}>
-        <input
+        <TextField
           onClick={() => {
             setOpen(!open);
           }}
+          size="small"
           value={
             Boolean(dateFrom) && !Boolean(dateTo)
               ? String(moment(String(dateFrom)).format("DD/MM/YY"))
@@ -55,8 +67,9 @@ function CalendarDialog() {
           }
           placeholder="Time, Date"
           style={{ borderRadius: "5px", outline: "none" }}
+          
         />
-        <span
+       {anchorRef && <span
           style={{
             position: "absolute",
             right: "10px",
@@ -65,7 +78,7 @@ function CalendarDialog() {
           }}
         >
           <img src={calenderSvg} alt="calendar" />
-        </span>
+        </span>}
       </Box>
 
       <Popper
@@ -75,7 +88,7 @@ function CalendarDialog() {
         transition
         placement={"bottom-start"}
         disablePortal={false}
-        style={{ paddingTop: "17px" }}
+        style={{ paddingTop: "17px", zIndex: 99999 }}
         modifiers={{
           flip: {
             enabled: true,
@@ -88,37 +101,37 @@ function CalendarDialog() {
         disableEnforceFocus
       >
         {({ TransitionProps, placement }) => (
-          <Grow
-            {...TransitionProps}
-            style={{
-              transformOrigin:
-                placement === "bottom" ? "center top" : "center bottom",
-            }}
-          >
-            <Box
-              component={Paper}
-              p={"20px"}
-              sx={{ borderRadius: "30px" }}
-              width={"501px"}
-              boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
+          <ClickAwayListener onClickAway={handleClose}>
+            <Grow
+              {...TransitionProps}
+              style={{
+                transformOrigin:
+                  placement === "bottom" ? "center top" : "center bottom",
+              }}
             >
-              <Calendar
-                handleReset={() => {}}
-                stateSelectedDate={() => {}}
-                setStateSelectedDate={() => {}}
-                stateSelectedRange={null}
-                setStateSelectedRange={() => {}}
-                stateIsFlexible={null}
-                setStateIsFlexible={() => {}}
-                setStateIsDynamicDate={() => {}}
-                stateIsDynamicDate={null}
-                onHide={() => setOpen(false)}
-              />
-            </Box>
-          </Grow>
+              <Box
+                component={Paper}
+                p={"20px"}
+                sx={{ borderRadius: "30px" }}
+                width={"750px"}
+                minHeight={"501px"}
+                boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
+              >
+                <Calendar
+                  periodDate={periodDate}
+                  setPeriodDate={setPeriodDate}
+                  repeat={repeat}
+                  setRepeat={setRepeat}
+                  startTime={startTime}
+                  setStartTime={setStartTime}
+                  dateRange={dateRange}
+                  setDateRange={setDateRange}
+                />
+              </Box>
+            </Grow>
+          </ClickAwayListener>
         )}
       </Popper>
-      
     </div>
   );
 }

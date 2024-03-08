@@ -948,6 +948,8 @@ export default function Index() {
   const [containersMarkerList, setContainersMarkerList] = React.useState([]);
   const [newVechiles, setNewVechiles] = React.useState([]);
   const [gpsIds, setGpsIds] = React.useState([]);
+  const [expandedTab, setExpandedTab] = React.useState(['panel1','panel2','panel3']);
+
 
   const [polygons, setPolygon] = React.useState([]);
   const [polygonObj, setPolygonObj] = React.useState(null);
@@ -964,7 +966,7 @@ export default function Index() {
 
   const { isLoaded } = useJsApiLoader({
     id: "google-map-script",
-    googleMapsApiKey: "AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU",
+    googleMapsApiKey: "AIzaSyCV5mF-zT8IYNoloaQLUEUpIYJd908SCgU",
   });
 
   const {
@@ -1182,11 +1184,16 @@ export default function Index() {
       !isEmpty(lastJsonMessage?.result[0]?.telemetry)
     ) {
       setCurrentLatLng(
-        lastJsonMessage?.result.map((el) => ({
+        lastJsonMessage?.result.map((el) => (
+          el?.telemetry["position.latitude"] ?
+          {
           id: el?.id,
           latitude: el?.telemetry["position.latitude"]?.value,
           longitude: el?.telemetry["position.longitude"]?.value,
-        }))
+        }
+        :el
+        
+        ))
       );
     }
   }, [lastJsonMessage, readyState]);
@@ -2095,6 +2102,7 @@ export default function Index() {
   return (
     <Card style={{ position: "relative" }}>
       <Header
+        expanded={expandedTab} setExpanded={setExpandedTab}
         containerSelectedFill={containerSelectedFill}
         setContainerSelectedFill={setContainerSelectedFill}
         activeMapTab={activeMapTab}

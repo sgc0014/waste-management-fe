@@ -320,7 +320,7 @@ function Detail({
 
   useEffect(() => {
     setActive(
-      stateDashboardType === "input3"
+      stateDashboardType === "input3" || stateDashboardType === "input4"
         ? newOptions2[0]?.name
         : stateDashboardType === "weightDisposal"
         ? newOptions3[0]?.name
@@ -333,7 +333,7 @@ function Detail({
   }, [stateDashboardType]);
   useEffect(() => {
     let opt =
-      stateDashboardType === "input3"
+      stateDashboardType === "input3" || stateDashboardType === "input4"
         ? newOptions2
         : stateDashboardType === "weightDisposal"
         ? newOptions3
@@ -343,7 +343,7 @@ function Detail({
         ? newOptions4
         : newOptions1;
     const defaultValue =
-      stateDashboardType === "input3"
+      stateDashboardType === "input3" || stateDashboardType === "input4"
         ? newOptions2[0]
         : stateDashboardType === "weightDisposal"
         ? newOptions3[0]
@@ -387,7 +387,7 @@ function Detail({
                 }}
               />
             ))
-          : stateDashboardType === "input3"
+          : stateDashboardType === "input3" || stateDashboardType === "input4"
           ? newOptions2.map((d) => (
               <StyledChip
                 label={translate(d?.name)}

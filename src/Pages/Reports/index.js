@@ -15,7 +15,7 @@ function Report() {
         <TruckReport />
       ) : dashboardType === 'weightDisposal' ? (
         <Weight />
-      ) : dashboardType === 'input3' ? (
+      ) : dashboardType === 'input3' || dashboardType === 'input4' ? (
         <Input3Report />
       ) : (
         <ContainerReport />

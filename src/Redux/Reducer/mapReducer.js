@@ -137,7 +137,7 @@ const initialState = {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate("Fulless"),
+      label: translate("Fullness Level"),
       visible: true,
       sortKey: "ACTUAL_VOLUME",
     },

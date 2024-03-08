@@ -59,9 +59,9 @@ export const getAllContainersLimited = async (
 
   if (selectedContainerType) url += `&container_type_id=${selectedContainerType}`;
   if (createdBy) url += `&created_by=${createdBy}`;
-  if (search) url += `&search=${search}`;
+  if (search) url += `&name=${search}`;
   const response = await axios.get(
-    page && pageSize ? url : `container/allContainers/`
+    page && pageSize ? url : `container/allContainersLimited/`
   );
   return response;
 };
@@ -123,6 +123,9 @@ export const DeleteSelectedContainer = async (ids) => {
 
 export const updateSingleContainer = async (id, data) => {
   return await axios.patch(`container/updateSingleContainer/${id}/`, data);
+};
+export const updateContainerLatLng = async (id, data) => {
+  return await axios.post(`container/updateAllContainerLatLon/`,{});
 };
 
 export const getCustomer = async () => {

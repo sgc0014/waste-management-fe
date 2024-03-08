@@ -22,6 +22,7 @@ import {
   getContainerDetails,
   getContainerLocations,
   getContainerSiteIds,
+  updateContainerLatLng,
 } from "../../API/Container/Container.js";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -151,6 +152,16 @@ const ContainerList = () => {
   const [initial, setInitial] = useState(false);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
+
+    const applyUpdateContainerLatLng = ()=>{
+      updateContainerLatLng()
+      .then(res => {
+        toast.success("All container lat and lng updated!!");
+
+      }) .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+    }
   const getAllContainerList = (
     page,
     customerId,
@@ -879,6 +890,16 @@ const ContainerList = () => {
                         onClick={handleClick}
                       >
                         {translate("Headers")}
+                      </Button>
+                    </div>
+                    <div className="filter-box" >
+                      <Button
+                        type="button"
+                        style={{width:'162px'}}
+                        className="btn btn-filter btn"
+                        onClick={applyUpdateContainerLatLng}
+                      >
+                        {translate("Update Lat and lng")}
                       </Button>
                     </div>
 

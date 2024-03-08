@@ -31,7 +31,7 @@ import {
   getAllSitesWithLimitedData,
   getSiteLinked,
 } from "@/Redux/Action/siteAction";
-import { getAllContainers } from "@/API/Container/Container";
+import { getAllContainersLimited } from "@/API/Container/Container";
 import {
   getAllCitiesByCustomer,
   getAllCitiesWithLimitedData,
@@ -43,6 +43,8 @@ import {
   getLinkedZone,
 } from "@/Redux/Action/zoneAction";
 import { getLocationByCustomer } from "@/Redux/Action/locationAction";
+import SelectInput from "@/Components/SelectInput";
+import _ from "lodash";
 
 export const AddContainerGroupDialog = (props) => {
   const [form, setForm] = useState({
@@ -51,8 +53,9 @@ export const AddContainerGroupDialog = (props) => {
     currency: "",
   });
   const dispatch = useDispatch();
-  const { allWorkPlan, allContainersLimited, allContainerByCustomer } =
-    useSelector((state) => state.containerReducer);
+  const { allWorkPlan, allContainers } = useSelector(
+    (state) => state.containerReducer
+  );
   const { allRegion, Region, selectedRegionDetails } = useSelector(
     (state) => state.regionReducer
   );
@@ -128,22 +131,6 @@ export const AddContainerGroupDialog = (props) => {
     setCustomersOptions(temp);
   }, [AllCustomer]);
 
-  useEffect(() => {
-    if (VehicleCustomer && VehicleCustomer.length) {
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-      allContainersByCustomer(customerIds)
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
-            payload: response?.data?.results,
-          });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
-    }
-  }, [VehicleCustomer]);
-
   const getAllContainerGroupList = (page) => {
     getAllContainerGroup(1, 10)
       .then((response) => {
@@ -210,31 +197,42 @@ export const AddContainerGroupDialog = (props) => {
   };
 
   useEffect(() => {
-    getContainerTypeLimited()
-      .then((response) => {
-        dispatch({
-          type: ALL_CONTAINER_TYPE,
-          payload: response?.data,
+    if (_.isEmpty(allContainerType)) {
+      getContainerTypeLimited()
+        .then((response) => {
+          dispatch({
+            type: ALL_CONTAINER_TYPE,
+            payload: response?.data,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong please try again");
         });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong please try again");
-      });
-    dispatch(getAllRegionWithLimitedData());
-    dispatch(getAllSitesWithLimitedData());
-    dispatch(getAllCitiesWithLimitedData());
-    dispatch(getAllZonesWithLimitedData());
-
-    getAllContainers(1, 99999999)
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
+    }
+    if (Region && _.isEmpty(Region) && customerGroups.length === 0) {
+      dispatch(getAllRegionWithLimitedData());
+    }
+    if (Sites && _.isEmpty(Sites) && customerGroups.length === 0) {
+      dispatch(getAllSitesWithLimitedData());
+    }
+    if (Cities && _.isEmpty(Cities) && customerGroups.length === 0) {
+      dispatch(getAllCitiesWithLimitedData());
+    }
+    if (Zones && _.isEmpty(Zones) && customerGroups.length === 0) {
+      dispatch(getAllZonesWithLimitedData());
+    }
+    if (_.isEmpty(allContainers) && customerGroups.length === 0) {
+      getAllContainersLimited(1, 99999999)
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong, please try again");
         });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong, please try again");
-      });
+    }
   }, []);
 
   useEffect(() => {
@@ -245,6 +243,34 @@ export const AddContainerGroupDialog = (props) => {
       dispatch(getAllCitiesByCustomer(customerIds));
       dispatch(allRegionByCustomer(customerIds));
       dispatch(allSiteByCustomer(customerIds));
+      getAllContainersLimited(
+        1,
+        99999999,
+        customerGroups ? customerGroups?.map((el) => el?.id)?.join(",") : null,
+        selectedContainerType
+          ? selectedContainerType?.map((el) => el?.id)?.join(",")
+          : null,
+        null,
+
+        containerName,
+        null,
+
+        selectedSiteId ? selectedSiteId?.map((el) => el?.id)?.join(",") : null,
+        selectedRegion ? selectedRegion?.map((el) => el?.id).join(",") : null,
+        selectedCity ? selectedCity?.map((el) => el?.id).join(",") : null,
+        selectedZone ? selectedZone?.map((el) => el?.id).join(",") : null
+      )
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
+          setLoading(false);
+        })
+        .catch((error) => {
+          toast.error("Something went wrong, please try again");
+          setLoading(false);
+        });
     }
   }, [VehicleCustomer]);
 
@@ -288,9 +314,7 @@ export const AddContainerGroupDialog = (props) => {
     }
   }, [selectedRegion]);
 
-  const { allContainerType, allContainers } = useSelector(
-    (state) => state.containerReducer
-  );
+  const { allContainerType } = useSelector((state) => state.containerReducer);
   const handleAddOption = (data, type) => {
     if (type === "container_type") {
       setSelectedContainerType(data);
@@ -339,10 +363,10 @@ export const AddContainerGroupDialog = (props) => {
       e?.preventDefault();
     }
     setLoading(true);
-    getAllContainers(
+    getAllContainersLimited(
       1,
       99999999,
-      null,
+      customerGroups ? customerGroups?.map((el) => el?.id)?.join(",") : null,
       selectedContainerType
         ? selectedContainerType?.map((el) => el?.id)?.join(",")
         : null,
@@ -376,7 +400,11 @@ export const AddContainerGroupDialog = (props) => {
     setSelectedRegion([]);
     setSelectedSiteId([]);
     setContainerName("");
-    getAllContainers(1, 99999999)
+    getAllContainersLimited(
+      1,
+      99999999,
+      customerGroups ? customerGroups?.map((el) => el?.id)?.join(",") : null
+    )
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_SUCCESS,
@@ -387,14 +415,6 @@ export const AddContainerGroupDialog = (props) => {
         toast.error("Something went wrong, please try again");
       });
   };
-  console.log(
-    "containerType",
-    selectedContainerType,
-    "reson",
-    selectedRegion,
-    "siteid",
-    selectedSiteId
-  );
 
   return (
     <div
@@ -530,15 +550,12 @@ export const AddContainerGroupDialog = (props) => {
                       {translate("Assign_Customer(s)")}
                       <span className="require-star">*</span>
                     </label>
-                    <CustomMultiSelect
+                    <SelectInput
+                      placeholder={"Assign Customers"}
                       options={AllCustomer?.results}
                       displayValue={"customer_name"}
                       selectedValues={customerGroups}
-                      onSelect={(data) => {
-                        handleAssignCustomer(data);
-                        setVehicleCustomer(data);
-                      }}
-                      onRemove={(data) => {
+                      onApply={(data) => {
                         handleAssignCustomer(data);
                         setVehicleCustomer(data);
                       }}
@@ -562,25 +579,18 @@ export const AddContainerGroupDialog = (props) => {
                         {translate("Assign Containers")}
                       </label>
                       <div>
-                        <CustomMultiSelect
-                          dontShowSelected={true}
+                        <SelectInput
+                          placeholder={"Assign Containers"}
                           options={allContainers?.map((el) => ({
                             id: el?.id,
                             name: el?.container_id,
                             container_name: el?.container_name,
                           }))}
                           displayValue={"name"}
-                          onSearch={handleSetFilter}
                           selectedValues={selectedContainer}
-                          onSelect={(data) =>
-                            handleAddOption(data, "container")
-                          }
-                          onRemove={(data) =>
-                            handleRemoveOption(data, "container")
-                          }
-                          placeholder={"Type Container Id or Name to assign"}
-                          isAssignContainer={true}
-                          onIt={true}
+                          onApply={(data) => {
+                            handleAddOption(data, "container");
+                          }}
                         />
                       </div>
                     </div>
@@ -599,7 +609,10 @@ export const AddContainerGroupDialog = (props) => {
                         title={"City"}
                         selectedValues={selectedCity}
                         onSelect={(data) => {
-                          if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                          if (
+                            CheckIsItAccessible("assignCustomer", "customer") &&
+                            customerGroups.length === 0
+                          ) {
                             toast.error("Please select a customer.");
                             return;
                           }
@@ -607,8 +620,6 @@ export const AddContainerGroupDialog = (props) => {
                           handleAddOption(data, "city");
                         }}
                         onRemove={(data) => {
-                          
-
                           handleRemoveOption(data, "city");
                         }}
                         onIt={true}
@@ -621,16 +632,19 @@ export const AddContainerGroupDialog = (props) => {
                         options={
                           selectedCity.length !== 0
                             ? selectedCityDetails?.results?.linked_zones
-                            : VehicleCustomer.length === 0
+                            : customerGroups.length === 0
                             ? Zones
-                            : allZone
+                            : allZone?.results
                         }
                         displayValue="name"
                         placeholder={"Zone"}
                         title={"Zone"}
                         selectedValues={selectedZone}
                         onSelect={(data) => {
-                          if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                          if (
+                            CheckIsItAccessible("assignCustomer", "customer") &&
+                            customerGroups.length === 0
+                          ) {
                             toast.error("Please select a customer.");
                             return;
                           }
@@ -638,8 +652,6 @@ export const AddContainerGroupDialog = (props) => {
                           handleAddOption(data, "zone");
                         }}
                         onRemove={(data) => {
-                          
-
                           handleRemoveOption(data, "zone");
                         }}
                         onIt={true}
@@ -661,7 +673,10 @@ export const AddContainerGroupDialog = (props) => {
                         title={"Reason"}
                         selectedValues={selectedRegion}
                         onSelect={(data) => {
-                          if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                          if (
+                            CheckIsItAccessible("assignCustomer", "customer") &&
+                            customerGroups.length === 0
+                          ) {
                             toast.error("Please select a customer.");
                             return;
                           }
@@ -669,8 +684,6 @@ export const AddContainerGroupDialog = (props) => {
                           handleAddOption(data, "region");
                         }}
                         onRemove={(data) => {
-                          
-
                           handleRemoveOption(data, "region");
                         }}
                         onIt={true}
@@ -694,7 +707,10 @@ export const AddContainerGroupDialog = (props) => {
                         title={"Site ID"}
                         selectedValues={selectedSiteId}
                         onSelect={(data) => {
-                          if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
+                          if (
+                            CheckIsItAccessible("assignCustomer", "customer") &&
+                            customerGroups.length === 0
+                          ) {
                             toast.error("Please select a customer.");
                             return;
                           }
@@ -702,8 +718,6 @@ export const AddContainerGroupDialog = (props) => {
                           handleAddOption(data, "site_id");
                         }}
                         onRemove={(data) => {
-                          
-
                           handleRemoveOption(data, "site_id");
                         }}
                         onIt={true}
@@ -776,73 +790,6 @@ export const AddContainerGroupDialog = (props) => {
                     </button>
                   </div>
                 </div>
-
-                {/* {CheckIsItAccessible('assignCustomer', 'customer') && (
-                  <div className="col-lg-12">
-                    <label className="form-label">
-                      {translate('Customer(s)')}
-                    </label>
-                    <CustomMultiSelect
-                      options={CustomersOptions}
-                      displayValue="name"
-                      selectedValues={VehicleCustomer}
-                      onSelect={(data) => setVehicleCustomer(data)}
-                      onRemove={(data) => setVehicleCustomer(data)}
-                    />
-                  </div>
-                )} */}
-
-                {/* <div
-                  className="row mt-3"
-                  style={{
-                    background: "#F5F8FA",
-                    padding: "16px 10px",
-                    margin: "0 auto",
-                    width: "96%",
-                  }}
-                >
-                  <div className="col-lg-6">
-                    <label className="form-label">
-                      {translate("Assign Containers")}
-                    </label>
-                    <CustomMultiSelect
-                      dontShowSelected={true}
-                      options={
-                        VehicleCustomer.length === 0
-                          ? allContainersLimited?.results
-                          : allContainerByCustomer
-                      }
-                      displayValue={"container_id"}
-                      selectedValues={containerGroups}
-                      onSelect={(data) => handleAssignContainer(data)}
-                      onRemove={(data) => handleAssignContainer(data)}
-                    />
-                  </div>
-                  <div className="col-lg-6">
-                    <Form.Group
-                      className="mb-3 zone-type-created add-location-field"
-                      controlId=""
-                    >
-                      <Form.Label>
-                        {translate("Groupped Containers")}
-                      </Form.Label>{" "}
-                      {console.log("containerGroups==>", containerGroups)}
-                      <CustomMultiSelect
-                        onlyShowSelected={true}
-                        options={
-                          VehicleCustomer.length === 0
-                            ? allContainersLimited?.results
-                            : allContainerByCustomer
-                        }
-                        displayValue="container_id"
-                        selectedValues={containerGroups}
-                        onSelect={(data) => handleAssignContainer(data)}
-                        onRemove={(data) => handleAssignContainer(data)}
-                        disable={disableSave}
-                      />
-                    </Form.Group>
-                  </div>
-                </div> */}
 
                 <div className="col-lg-12 mt-3">
                   <div className="mb-3">

@@ -1577,10 +1577,11 @@ export const onSelectCurrentWorkplan =
         //get container list of workplan
 
         let allContainers = [];
-        if (!noResult) {
+        console.log('workplan',workplan)
+        if (!noResult && workplan?.last_executed) {
           try {
             const query = {
-              date: moment(workplan?.last_executed).format("YYYY-MM-DD"),
+              date: workplan?.last_executed ?moment(workplan?.last_executed).format("YYYY-MM-DD"):null,
               workplan_id: workplan?.id,
               status: "ENDED",
             };

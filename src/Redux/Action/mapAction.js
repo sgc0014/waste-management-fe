@@ -512,6 +512,7 @@ export const filterDestinationStart =
             (el) => el?.name === filterState?.searchValue
           )?.id
         : undefined;
+        console.log('search==>',id)
 
     dispatch(setAllFilter({ searchId: id }));
     dispatch(filterDestinationBegin());

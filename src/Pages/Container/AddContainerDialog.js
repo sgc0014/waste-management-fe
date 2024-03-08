@@ -79,6 +79,8 @@ export const AddContainerDialog = (props) => {
   const [cities, setCities] = useState([]);
   const [zones, setZones] = useState([]);
   const [locations, setLocations] = useState([]);
+  const [region, setRegion] = useState([]);
+  const [site, setSite] = useState([]);
   const [wasteFractions, setWasteFractions] = useState([]);
   const [operationalStatus, setOperationalStatus] = useState([]);
   const [workPlan, setWorkPlan] = useState([]);
@@ -87,8 +89,7 @@ export const AddContainerDialog = (props) => {
   const [vehicles, setVehicles] = useState([]);
   const [disableSave, setDisableSave] = useState(false);
   const [locationBy, setLocationBy] = useState("");
-  const [region, setRegion] = useState([]);
-  const [site, setSite] = useState([]);
+ 
   const { allRegion, Region, selectedRegionDetails } = useSelector(
     (state) => state.regionReducer
   );
@@ -179,14 +180,6 @@ export const AddContainerDialog = (props) => {
     );
     setForm({ ...form, ["location"]: LocationIds[0] });
   };
-  const handleAssignWasteFractions = (selectedWasteFractionsList = []) => {
-    setWasteFractions(selectedWasteFractionsList);
-
-    const WasteFractionsIds = selectedWasteFractionsList.map(
-      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
-    );
-    setForm({ ...form, ["waste_fraction"]: WasteFractionsIds[0] });
-  };
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList);
     setSite([]);
@@ -200,6 +193,15 @@ export const AddContainerDialog = (props) => {
 
     setForm({ ...form, ["site"]: selectedZoneList });
   };
+  const handleAssignWasteFractions = (selectedWasteFractionsList = []) => {
+    setWasteFractions(selectedWasteFractionsList);
+
+    const WasteFractionsIds = selectedWasteFractionsList.map(
+      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
+    );
+    setForm({ ...form, ["waste_fraction"]: WasteFractionsIds[0] });
+  };
+ 
 
   const handleAssignOperationalStatus = (
     selectedOperationalStatusList = []
