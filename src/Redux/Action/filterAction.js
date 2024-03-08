@@ -78,6 +78,10 @@ export const onClickChart =
   (label, name, dontAllowDeselection = false, checkForFavorite = false,allowFilter=true) =>
   async (dispatch, getState) => {
     const filterState = getState().filterReducer;
+    const { Cities } = getState().cityReducer;
+    const { Sites } = getState().siteReducer;
+    const { Region } = getState().regionReducer;
+    const { Zones } = getState().zoneReducer;
     if (filterState[name].includes(label)) {
       //if filterState[name] === 1 it means solo vechile is selected so reset it
       if (filterState[name].length > 1  ) {
@@ -106,6 +110,36 @@ export const onClickChart =
       }
     } else {
       dispatch(setFilter({ name: name, value: [label] }));
+      const selectedZoneId =
+        !!label.length && !!Zones.length
+          ? !!Zones.filter((d) => label?.includes(d?.name)).length &&
+            Zones.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
+          : [];
+      const selectedCityId =
+        !!label.length && !!Cities.length
+          ? !!Cities.filter((d) => label?.includes(d?.name)).length &&
+            Cities.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
+          : [];
+
+      const selectedSiteId =
+        !!label.length && !!Sites.length
+          ? !!Sites.filter((d) => label?.includes(d?.name)).length &&
+            Sites.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
+          : [];
+
+      const selectedRegionId =
+        !!label.length && !!Region.length
+          ? !!Region.filter((d) => label?.includes(d?.name)).length &&
+            Region.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
+          : [];
+      dispatch(
+        setAllFilter({
+          selectedZoneId,
+          selectedCityId,
+          selectedSiteId,
+          selectedRegionId,
+        })
+      );
     }
     if (!dontAllowDeselection && allowFilter) {
       dispatch(filterStart());
@@ -186,11 +220,11 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
           city_id_list: queryParams?.group_by?.includes("city")
-          ? "'" + cityData?.CITY_ID + "'"
-          : queryParams.city_list,
-        zone_id_list: queryParams?.group_by?.includes("zone")
-          ? "'" + cityData?.ZONE_ID + "'"
-          : queryParams.zone_list,
+            ? "'" + cityData?.CITY_ID + "'"
+            : queryParams.city_list,
+          zone_id_list: queryParams?.group_by?.includes("zone")
+            ? "'" + cityData?.ZONE_ID + "'"
+            : queryParams.zone_list,
           city_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.LABEL + "'"
             : queryParams.city_list,
@@ -230,11 +264,11 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
           city_id_list: queryParams?.group_by?.includes("city")
-          ? "'" + cityData?.CITY_ID + "'"
-          : queryParams.zone_list,
-        zone_id_list: queryParams?.group_by?.includes("zone")
-          ? "'" + cityData?.ZONE_ID + "'"
-          : queryParams.zone_list,
+            ? "'" + cityData?.CITY_ID + "'"
+            : queryParams.zone_list,
+          zone_id_list: queryParams?.group_by?.includes("zone")
+            ? "'" + cityData?.ZONE_ID + "'"
+            : queryParams.zone_list,
           city_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.LABEL + "'"
             : queryParams.city_list,
@@ -274,11 +308,11 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
           city_id_list: queryParams?.group_by?.includes("city")
-          ? "'" + cityData?.CITY_ID + "'"
-          : queryParams.zone_list,
-        zone_id_list: queryParams?.group_by?.includes("zone")
-          ? "'" + cityData?.ZONE_ID + "'"
-          : queryParams.zone_list,
+            ? "'" + cityData?.CITY_ID + "'"
+            : queryParams.zone_list,
+          zone_id_list: queryParams?.group_by?.includes("zone")
+            ? "'" + cityData?.ZONE_ID + "'"
+            : queryParams.zone_list,
           city_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.LABEL + "'"
             : queryParams.city_list,
