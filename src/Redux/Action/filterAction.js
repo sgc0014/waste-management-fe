@@ -97,6 +97,16 @@ export const onClickChart =
           //if there is favorite reset to favorite state
           if (!checkForFavorite) {
             dispatch(setFilter({ name: name, value: [] }));
+            if (
+              name.includes("selectedCity") ||
+              name.includes("selectedZone")
+            ) {
+              dispatch(
+                setAllFilter({
+                  [name + "Id"]: [],
+                })
+              );
+            }
           } else {
             if (filterState?.favorite) {
               dispatch(
@@ -107,44 +117,81 @@ export const onClickChart =
                     : [],
                 })
               );
+              dispatch(
+                setAllFilter({
+                  [name + "Id"]: getDataFromQuery(
+                    filterState?.favorite?.value,
+                    name + "Id"
+                  )
+                    ? getDataFromQuery(
+                        filterState?.favorite?.value,
+                        name + "Id"
+                      )
+                    : [],
+                })
+              );
             } else {
               dispatch(setFilter({ name: name, value: [] }));
+
+              if (
+                name.includes("selectedCity") ||
+                name.includes("selectedZone")
+              ) {
+                dispatch(
+                  setAllFilter({
+                    [name + "Id"]: [],
+                  })
+                );
+              }
             }
           }
+          
         }
       }
     } else {
       dispatch(setFilter({ name: name, value: [label] }));
-      const selectedZoneId =
-        !!label.length && !!Zones.length
-          ? !!Zones.filter((d) => label?.includes(d?.name)).length &&
-            Zones.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
-          : [];
-      const selectedCityId =
-        !!label.length && !!Cities.length
-          ? !!Cities.filter((d) => label?.includes(d?.name)).length &&
-            Cities.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
-          : [];
+      if (name.includes("selectedCity") || name.includes("selectedZone")) {
+      console.log("ontriggerChart", Cities, label,name);
 
-      const selectedSiteId =
-        !!label.length && !!Sites.length
-          ? !!Sites.filter((d) => label?.includes(d?.name)).length &&
-            Sites.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
-          : [];
+        const selectedZoneId =
+          !!label.length && !!Zones.length
+            ? !!Zones.filter((d) => label?.includes(d?.name)).length
+            ?
+              Zones.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
+              :[]
+            : [];
+        const selectedCityId =
+          !!label.length && !!Cities.length
+            ? !!Cities.filter((d) => label?.includes(d?.name)).length
+            ?
+              Cities.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
+              :[]
+            : [];
 
-      const selectedRegionId =
-        !!label.length && !!Region.length
-          ? !!Region.filter((d) => label?.includes(d?.name)).length &&
-            Region.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
-          : [];
-      dispatch(
-        setAllFilter({
-          selectedZoneId,
-          selectedCityId,
-          selectedSiteId,
-          selectedRegionId,
-        })
-      );
+        const selectedSiteId =
+          !!label.length && !!Sites.length
+            ? !!Sites.filter((d) => label?.includes(d?.name)).length
+            ?
+              Sites.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
+              :[]
+            : [];
+
+        const selectedRegionId =
+          !!label.length && !!Region.length
+            ? !!Region.filter((d) => label?.includes(d?.name)).length
+            ?
+              Region.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
+              :[]
+            : [];
+        dispatch(
+          setAllFilter({
+            selectedZoneId,
+            selectedCityId,
+            selectedSiteId,
+            selectedRegionId,
+          })
+        );
+      }
     }
     if (!dontAllowDeselection && allowFilter) {
       dispatch(filterStart());
