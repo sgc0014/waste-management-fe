@@ -767,6 +767,10 @@ const filterReducer = (state = initialState, action) => {
         selectSerial: initialState.selectSerial,
         selectedZone: initialState.selectedZone,
         selectedVechile: initialState.selectedVechile,
+        selectedZoneId:[],
+        selectedCityId:[],
+        selectedSiteId:[],
+        selectedRegionId:[],
 
         selectedRange: {
           name: "Last 7 Days",
