@@ -166,7 +166,10 @@ function Where({
           <Box
             component={Paper}
             p={'22px 24px'}
-            sx={{ borderRadius: '30px' }}
+            sx={{ borderRadius: '30px' ,
+            direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          
+          }}
             boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
             // width={"1107px"}
           >

@@ -57,7 +57,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: false,
         disablePadding: true,
         sortable: true,
-        label: translate('CITY'),
+        label: translate('City'),
         visible:
           (rows && !!rows.length
             ? Object.keys(rows[0]).includes('CITY')

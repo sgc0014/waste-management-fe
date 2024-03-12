@@ -36,7 +36,7 @@ function SummaryCityReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('DATE'),
+      label: translate('Date'),
       visible: true,
       sortKey: 'CREATED_AT_DATE'
 
@@ -47,7 +47,7 @@ function SummaryCityReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('CITY'),
+      label: translate('City'),
       visible: true,
       sortKey: 'CITY'
 
@@ -57,7 +57,7 @@ function SummaryCityReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('ZONE'),
+      label: translate('Zone'),
       visible: true,
       sortKey: 'ZONE'
     },
@@ -66,7 +66,7 @@ function SummaryCityReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('REGION'),
+      label: translate('Region'),
       visible: true,
       sortKey: 'REGION'
 
@@ -77,7 +77,7 @@ function SummaryCityReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('SITE'),
+      label: translate('Site'),
       visible: true,
       sortKey: 'SITE'
 
@@ -97,7 +97,7 @@ function SummaryCityReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('VEHICLE'),
+      label: translate('Vehicle'),
       visible: true,
       sortKey: 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE'
     },

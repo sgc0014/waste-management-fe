@@ -1,10 +1,10 @@
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import Grid from '@mui/material/Grid';
-import Typography from '@mui/material/Typography';
-import { styled } from '@mui/material/styles';
-import moment from 'moment';
-import { useDispatch, useSelector } from 'react-redux';
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import Grid from "@mui/material/Grid";
+import Typography from "@mui/material/Typography";
+import { styled } from "@mui/material/styles";
+import moment from "moment";
+import { useDispatch, useSelector } from "react-redux";
 
 import {
   Button,
@@ -13,61 +13,45 @@ import {
   List,
   ListItemText,
   Popover,
-  Tooltip
-} from '@mui/material';
+  Tooltip,
+} from "@mui/material";
 
-import './custom.css';
+import "./custom.css";
 
 // import Test from '../../../assets/images/Marker.png';
-import { IconButton } from '@mui/material';
-import { translate } from '../../../helpers/common';
+import { IconButton } from "@mui/material";
+import { translate } from "../../../helpers/common";
 import {
   FilterAlt,
   KeyboardArrowDown,
-  KeyboardArrowUp
-} from '@mui/icons-material';
-import { useState } from 'react';
-import { resetFilterAndFilter } from '@/Redux/Action/filterAction';
+  KeyboardArrowUp,
+} from "@mui/icons-material";
+import { useState } from "react";
+import { resetFilterAndFilter } from "@/Redux/Action/filterAction";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
   return <Chip {...other} />;
 })(({ theme }) => ({
-  background: '#F8F8F8',
-  color: '#fff',
+  background: "#F8F8F8",
+  color: "#fff",
   border: `1px solid #E9E9ED`,
-  height: '36px'
+  height: "36px",
 }));
 const StyledTypo = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#7E8299',
-  fontSize: '12px',
-  lineHeight: '19.5px'
+  color: "#7E8299",
+  fontSize: "12px",
+  lineHeight: "19.5px",
 }));
 
 export default function MapHeader() {
   const dispatch = useDispatch();
   const {
-    stateMarkers,
-    loading,
-    cityPolygon,
-    selectedCity,
-    selectedSite,
-    selectedRegion,
-    selectedZone,
     selectedVechile,
-    selectedDate,
-    selectedMeasures,
-    stateCluster,
-    mapLoading,
     dashboardType,
-    selectedContainerMeasures,
-    containerMapResponse,
-    zonePloygons,
-    truckWeightEntranceMarker,
-    truckWeightExitMarker,
     selectedContainers,
     selectedCapacityOptions,
     selectBinPositionOptions,
@@ -87,39 +71,39 @@ export default function MapHeader() {
       average,
       totalVechile,
       vechilePerformance,
-      driverPerformance
-    }
+      driverPerformance,
+    },
   } = useSelector((state) => state.filterReducer);
 
   const getClassBasedOnDashboardType = () => {
-    if (dashboardType === 'truck') {
+    if (dashboardType === "truck") {
       return [
-        { title: 'Capacity', value: selectedCapacityOptions },
-        { title: 'Position', value: selectBinPositionOptions },
-        { title: 'Color', value: selectBinColorOptions },
-        { title: 'Size', value: selectBinSizeOptions }
+        { title: "Capacity", value: selectedCapacityOptions },
+        { title: "Position", value: selectBinPositionOptions },
+        { title: "Color", value: selectBinColorOptions },
+        { title: "Size", value: selectBinSizeOptions },
         // { title: 'Lift Status', value: selectLiftStatusOptions },
         // { title: 'Lift Type', value: selectLiftTypeOptions }
       ];
     }
-    if (dashboardType === 'container') {
+    if (dashboardType === "container") {
       return [
-        { title: 'Type', value: selectContainerTypeOptions },
-        { title: 'Fullness', value: selectedContainerFullnessOptions }
+        { title: "Type", value: selectContainerTypeOptions },
+        { title: "Fullness", value: selectedContainerFullnessOptions },
       ];
     }
-    if (dashboardType === 'input3') {
+    if (dashboardType === "input3") {
       return [
-        { title: 'Color', value: selectBinColorOptions },
-        { title: 'Serial', value: selectSerial },
-        { title: 'Lift Status', value: selectLiftStatusOptions },
-        { title: 'Lift Type', value: selectLiftTypeOptions }
+        { title: "Color", value: selectBinColorOptions },
+        { title: "Serial", value: selectSerial },
+        { title: "Lift Status", value: selectLiftStatusOptions },
+        { title: "Lift Type", value: selectLiftTypeOptions },
       ];
     }
-    if (dashboardType === 'weightDisposal') {
+    if (dashboardType === "weightDisposal") {
       return [
-        { title: 'Vehicle Type', value: selectedVehicleType },
-        { title: 'Vehicle Weight', value: selectedVehicleWeight }
+        { title: "Vehicle Type", value: selectedVehicleType },
+        { title: "Vehicle Weight", value: selectedVehicleWeight },
       ];
     }
 
@@ -136,19 +120,19 @@ export default function MapHeader() {
   const getPerformance = () => {
     let arr = [];
     if (
-      dashboardType === 'truck' ||
-      dashboardType === 'input3' ||
-      dashboardType === 'weightDisposal'
+      dashboardType === "truck" ||
+      dashboardType === "input3" ||
+      dashboardType === "weightDisposal"
     ) {
-      filterArr(average, 'Average', arr);
-      filterArr(totalVechile, 'Total', arr);
-      filterArr(vechilePerformance, 'Vehicle Performance', arr);
+      filterArr(average, "Average", arr);
+      filterArr(totalVechile, "Total", arr);
+      filterArr(vechilePerformance, "Vehicle Performance", arr);
       return arr;
     }
-    if (dashboardType === 'container') {
-      filterArr(average, 'Average', arr);
-      filterArr(driverPerformance, 'Driver Performance', arr);
-      filterArr(vechilePerformance, 'Vehicle Performance', arr);
+    if (dashboardType === "container") {
+      filterArr(average, "Average", arr);
+      filterArr(driverPerformance, "Driver Performance", arr);
+      filterArr(vechilePerformance, "Vehicle Performance", arr);
       return arr;
     }
     return arr;
@@ -160,32 +144,32 @@ export default function MapHeader() {
 
   return (
     <Box
-      p={'12px'}
-      display={'flex'}
-      flexWrap={'wrap'}
-      alignItems={'center'}
-      gap={'5px'}
+      p={"12px"}
+      display={"flex"}
+      flexWrap={"wrap"}
+      alignItems={"center"}
+      gap={"5px"}
       sx={{}}
     >
       {/* Average */}
       <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
-        {translate('What')} :
+        {translate("What")} :
       </Typography>
       {/* Total Vehicle */}
 
       <WhatPopover
-        title={'Vehicles'}
+        title={translate("Vehicles")}
         subtitle={
           !!selectedVechile.length
             ? selectedVechile.length
-            : dashboardType === 'input3'
+            : dashboardType === "input3"
             ? inputVechiles.length
             : vechiles.length
         }
         value={
           !!selectedVechile.length
             ? selectedVechile
-            : dashboardType === 'input3'
+            : dashboardType === "input3"
             ? inputVechiles
             : vechiles
         }
@@ -194,41 +178,45 @@ export default function MapHeader() {
       {/* Vehicle Performance */}
 
       <WhatPopover
-        title={'Source'}
+        title={translate("Waste Origin")}
         subtitle={
-          dashboardType === 'truck'
-            ? 'Regular Bins'
-            : dashboardType === 'container'
-            ? 'Sensor Based Containers'
-            : dashboardType === 'input3'
-            ? 'Large Containers'
-            : dashboardType === 'weightDisposal'
-            ? 'Weight Disposal'
-            : ''
+          dashboardType === "truck"
+            ? translate("Regular Bins")
+            : dashboardType === "container"
+            ? translate("Sensor Based Containers")
+            : dashboardType === "input3"
+            ? translate("Large Containers")
+            : dashboardType === "weightDisposal"
+            ? translate("Weight Disposal")
+            : ""
         }
         showSubtitle
         value={
-          dashboardType === 'container' ? selectedContainers : selectedVechile
+          dashboardType === "container" ? selectedContainers : selectedVechile
         }
       />
 
       <WhatPopover
-        title={'Class'}
+        title={translate("Class")}
         subtitle={getClassBasedOnDashboardType()
-          .map((el) => el?.title)
-          .join(' | ')}
+          .map((el) => translate(el?.title))
+          .join(" | ")}
         multiple
         showSubtitle
         multipleArr={getClassBasedOnDashboardType()}
       />
 
-      <WhatPopover title={'Measures'} subtitle={group_by?.name} showSubtitle />
+      <WhatPopover
+        title={translate("Data View")}
+        subtitle={translate(group_by?.name)}
+        showSubtitle
+      />
 
       <WhatPopover
-        title={'Power Analytic'}
+        title={translate("Statistics Trend")}
         subtitle={getPerformance()
-          .map((el) => el?.title)
-          .join(' | ')}
+          .map((el) => translate(el?.title))
+          .join(" | ")}
         value={selectedVechile}
         multiple
         showSubtitle
@@ -236,15 +224,15 @@ export default function MapHeader() {
       />
 
       <Box
-        display={'inline-flex'}
-        gap={'3px'}
-        alignItems={'center'}
+        display={"inline-flex"}
+        gap={"3px"}
+        alignItems={"center"}
         onClick={reset}
-        sx={{ cursor: 'pointer', color: (theme) => theme.palette.grey3.main }}
+        sx={{ cursor: "pointer", color: (theme) => theme.palette.grey3.main }}
       >
-        <Typography fontSize={'12px'}>Clear Filters</Typography>
-        <Button disableRipple sx={{ background: '#F5F8FA', minWidth: '35px' }}>
-          <FilterAlt fontSize="small" style={{ fill: '#7E8299' }} />
+        <Typography fontSize={"12px"}>{translate('Clear Filters')}</Typography>
+        <Button disableRipple sx={{ background: "#F5F8FA", minWidth: "35px" }}>
+          <FilterAlt fontSize="small" style={{ fill: "#7E8299" }} />
         </Button>
       </Box>
     </Box>
@@ -257,7 +245,7 @@ export const WhatPopover = ({
   multiple = false,
   multipleArr,
   subtitle,
-  showSubtitle = false
+  showSubtitle = false,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
 
@@ -270,14 +258,14 @@ export const WhatPopover = ({
   };
 
   const open = Boolean(anchorEl);
-  const id = open ? 'simple-popover' : undefined;
+  const id = open ? "simple-popover" : undefined;
 
   return (
-    <Box display="flex" alignItems={'center'} gap={'2px'} flexDirection={'row'}>
+    <Box display="flex" alignItems={"center"} gap={"2px"} flexDirection={"row"}>
       <StyledChip
         onClick={handleClick}
         label={
-          <Box display={'inline-flex'} gap={'5px'} pt={'4px'}>
+          <Box display={"inline-flex"} gap={"5px"} pt={"4px"}>
             <StyledTypo variant="body2" color="text.secondary">
               {translate(`${title}`)}
             </StyledTypo>
@@ -293,19 +281,19 @@ export const WhatPopover = ({
             {open ? (
               <KeyboardArrowUp
                 sx={{
-                  paddingBottom: '3px',
-                  marginLeft: '3px',
+                  paddingBottom: "3px",
+                  marginLeft: "3px",
                   fill: (theme) => theme.palette.grey.dark,
-                  color: (theme) => theme.palette.grey.dark
+                  color: (theme) => theme.palette.grey.dark,
                 }}
               />
             ) : (
               <KeyboardArrowDown
                 sx={{
-                  paddingBottom: '3px',
-                  marginLeft: '3px',
+                  paddingBottom: "3px",
+                  marginLeft: "3px",
                   fill: (theme) => theme.palette.grey.dark,
-                  color: (theme) => theme.palette.grey.dark
+                  color: (theme) => theme.palette.grey.dark,
                 }}
               />
             )}
@@ -319,25 +307,31 @@ export const WhatPopover = ({
         onClose={handleClose}
         anchorOrigin={{
           vertical: 40,
-          horizontal: 'left'
+          horizontal: "left",
         }}
         disableScrollLock={true}
       >
-        <Box p={'10px'} minWidth={'233px'}>
+        <Box
+          p={"10px"}
+          minWidth={"233px"}
+          sx={{
+            direction: localStorage.getItem("language") === "he" ? "rtl" : "lt",
+          }}
+        >
           {!multiple ? (
             <>
-              <Box p={'5px 0'}>
+              <Box p={"5px 0"}>
                 <Typography level="h2" fontSize="md">
                   {showSubtitle ? subtitle : title}
                 </Typography>
               </Box>
               <Divider />
               <List
-                style={{ padding: '5px', maxHeight: '200px', overflow: 'a' }}
+                style={{ padding: "5px", maxHeight: "200px", overflow: "a" }}
               >
                 {value &&
                   value.map((d) => (
-                    <ListItemText style={{ padding: '2px 0' }}>
+                    <ListItemText style={{ padding: "2px 0" }}>
                       {d}
                     </ListItemText>
                   ))}
@@ -346,24 +340,24 @@ export const WhatPopover = ({
           ) : (
             multipleArr.map((data) => (
               <>
-                <Box key={data?.value} p={'5px 0'}>
+                <Box key={data?.value} p={"5px 0"}>
                   <Typography level="h2" fontSize="md">
-                    {data?.title}
+                    {translate(data?.title)}
                   </Typography>
                 </Box>
                 <Divider />
                 <List
                   style={{
-                    padding: '8px 5px 5px 21px',
-                    maxHeight: '200px',
-                    overflow: 'a',
-                    listStyle: 'disc'
+                    padding: "8px 5px 5px 21px",
+                    maxHeight: "200px",
+                    overflow: "a",
+                    listStyle: "disc",
                   }}
                 >
                   {data?.value &&
                     data?.value.map((d) => (
                       <li>
-                        <ListItemText style={{ padding: '2px 0' }}>
+                        <ListItemText style={{ padding: "2px 0" }}>
                           {d}
                         </ListItemText>
                       </li>

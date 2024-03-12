@@ -1,4 +1,4 @@
-import RoomIcon from '@mui/icons-material/Room';
+import RoomIcon from "@mui/icons-material/Room";
 import {
   Box,
   Divider,
@@ -18,17 +18,17 @@ import {
   ListItemIcon,
   Collapse,
   ClickAwayListener,
-  Button
-} from '@mui/material';
-import moment from 'moment';
-import { useDispatch, useSelector } from 'react-redux';
+  Button,
+} from "@mui/material";
+import moment from "moment";
+import { useDispatch, useSelector } from "react-redux";
 
-import _, { debounce, groupBy } from 'lodash';
-import containerFilter from '../../../../assets/images/containerFilter.svg';
-import dumpTruck from '../../../../assets/images/dump-truck.svg';
-import workplanFilter from '../../../../assets/images/workplanFilter.svg';
+import _, { debounce, groupBy } from "lodash";
+import containerFilter from "../../../../assets/images/containerFilter.svg";
+import dumpTruck from "../../../../assets/images/dump-truck.svg";
+import workplanFilter from "../../../../assets/images/workplanFilter.svg";
 
-import '../custom.css';
+import "../custom.css";
 
 // import Test from '../../../../assets/images/Marker.png';
 import {
@@ -38,48 +38,48 @@ import {
   KeyboardArrowDown,
   KeyboardArrowRight,
   KeyboardArrowUp,
-  Search
-} from '@mui/icons-material';
-import { IconButton } from '@mui/material';
-import { styled } from '@mui/system';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import ContainerList from './ContainerList';
-import VehicleList from './VehicleList';
+  Search,
+} from "@mui/icons-material";
+import { IconButton } from "@mui/material";
+import { styled } from "@mui/system";
+import { useEffect, useMemo, useRef, useState } from "react";
+import ContainerList from "./ContainerList";
+import VehicleList from "./VehicleList";
 
-import { translate } from '@/helpers/common';
-import ContainerRoute from './ContainerRoute';
-import TruckWeightTab from './TruckWeight';
-import TruckWeightList from './TruckWeightList';
-import VehicleRoute from './VehicleRoute';
-import WorkplanList from './WorkplanList';
+import { translate } from "@/helpers/common";
+import ContainerRoute from "./ContainerRoute";
+import TruckWeightTab from "./TruckWeight";
+import TruckWeightList from "./TruckWeightList";
+import VehicleRoute from "./VehicleRoute";
+import WorkplanList from "./WorkplanList";
 import {
   onFetchTruckWeighDetailtList,
   onFetchWorkplanStart,
-  setAllFilter
-} from '@/Redux/Action/mapAction';
+  setAllFilter,
+} from "@/Redux/Action/mapAction";
 import {
   onSelectCurrentWorkplan,
-  setWorkplanAllFilter
-} from '@/Redux/Action/workplanAction';
-import FilterCalendar from './FilterCalendar';
-import FilterHeader from './FilterHeader';
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
+import FilterCalendar from "./FilterCalendar";
+import FilterHeader from "./FilterHeader";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
   return <Chip {...other} />;
 })(({ theme }) => ({
-  background: '#F8F8F8',
-  color: '#fff',
+  background: "#F8F8F8",
+  color: "#fff",
   border: `1px solid #E9E9ED`,
-  height: '36px'
+  height: "36px",
 }));
 const StyledTypo = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#7E8299',
-  fontSize: '12px',
-  lineHeight: '19.5px'
+  color: "#7E8299",
+  fontSize: "12px",
+  lineHeight: "19.5px",
 }));
 function Header({
   newVechiles,
@@ -109,7 +109,7 @@ function Header({
   setZoom,
   setContainersLiftsList,
   containersLiftsList,
-  containersMarkerList
+  containersMarkerList,
 }) {
   const dispatch = useDispatch();
   const {
@@ -118,34 +118,34 @@ function Header({
     workplan: { workplanlist: workplanList, total },
     workplanSearchType,
     workplanSearchValue,
-    selectedTruckWeight
+    selectedTruckWeight,
   } = useSelector((state) => state.mapReducer);
 
   const { selectedWorkplan, ruleList } = useSelector(
     (state) => state.workplanReducer
   );
   const workplanType = [
-    { value: 'ACTIVE', label: translate('Active'), color: '#41C76D' }, //workplan executed
-    { value: 'IN_PROGRESS', label: translate('In Progress'), color: '#3292EB' }, //workplan currently in_progress
-    { value: 'DEACTIVATED', label: translate('Deactivated'), color: '#EF0C1A' }, //workplan ended
-    { value: 'ENDED', label: translate('Ended'), color: '#7239EA' } //workplan not scheduled for today or not executed
+    { value: "ACTIVE", label: translate("Active"), color: "#41C76D" }, //workplan executed
+    { value: "IN_PROGRESS", label: translate("In Progress"), color: "#3292EB" }, //workplan currently in_progress
+    { value: "DEACTIVATED", label: translate("Deactivated"), color: "#EF0C1A" }, //workplan ended
+    { value: "ENDED", label: translate("Ended"), color: "#7239EA" }, //workplan not scheduled for today or not executed
   ];
   function formatCheckInOutDate() {
-    return moment().format('YYYY-MM-DD');
+    return moment().format("YYYY-MM-DD");
   }
   const handleResetFilter = () => {
     dispatch(
       setAllFilter({
-        searchValue: '',
+        searchValue: "",
         searchPolygon: null,
         selectedDate: {
-          name: '2023',
+          name: "2023",
           dateFrom: formatCheckInOutDate(),
-          dateTo: formatCheckInOutDate()
+          dateTo: formatCheckInOutDate(),
         },
-        workplanSearchType: 'All',
+        workplanSearchType: "All",
         selectedTruckWeight: null,
-        workplanSearchValue: ''
+        workplanSearchValue: "",
       })
     );
 
@@ -153,17 +153,17 @@ function Header({
       setWorkplanAllFilter({
         selectedWorkplan: null,
         selectedWorkplanCountainers: [],
-        plannedContainerCount:0
+        plannedContainerCount: 0,
       })
     );
 
-    dispatch(onFetchWorkplanStart(undefined, 1, 10, 'All'));
+    dispatch(onFetchWorkplanStart(undefined, 1, 10, "All"));
 
     handleVehicleClick(null);
   };
   return (
     <Box>
-      <Box display={'flex'} gap={'85px'}>
+      <Box display={"flex"} gap={"85px"}>
         <MapFilter
           setPickDate={setPickDate}
           pickDate={pickDate}
@@ -239,41 +239,41 @@ function Header({
         container
         spacing={2}
         sx={{
-          padding: '1rem 0'
+          padding: "1rem 0",
         }}
       >
-        {console.log('containersList', containersList)}
+        {console.log("containersList", containersList)}
         <Grid item xs={12}>
-          {lastOpenActiveMapTab === 'container' ? (
+          {lastOpenActiveMapTab === "container" ? (
             <Box>
               <Box
-                ml={'20px'}
-                display={'flex'}
-                alignItems={'center'}
-                gap={'5px'}
+                ml={"20px"}
+                display={"flex"}
+                alignItems={"center"}
+                gap={"5px"}
               >
                 <Box
-                  display={'flex'}
-                  flexDirection={'column'}
-                  justifyContent={'start'}
-                  alignItems={'start'}
+                  display={"flex"}
+                  flexDirection={"column"}
+                  justifyContent={"start"}
+                  alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
-                    {lastOpenActiveMapTab === 'mapFilter'
-                      ? 'Map Filter'
-                      : lastOpenActiveMapTab === 'container'
-                      ? 'Containers'
-                      : lastOpenActiveMapTab === 'workplan'
-                      ? 'Workplan'
-                      : lastOpenActiveMapTab === 'truck'
-                      ? 'Truck Weight'
-                      : 'Map Filter'}
+                 <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                    {lastOpenActiveMapTab === "mapFilter"
+                      ? translate("Map Filter")
+                      : lastOpenActiveMapTab === "container"
+                      ? translate("Containers")
+                      : lastOpenActiveMapTab === "workplan"
+                      ? translate("Workplan")
+                      : lastOpenActiveMapTab === "truck"
+                      ? translate("Truck Weight")
+                      : translate("Map Filter")}
                   </Typography>
                 </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={'Collected Containers'}
+                  title={"Collected Containers"}
                   subtitle={
                     !!containersLiftsList.length
                       ? containersLiftsList.map((el) => el?.CONTAINER_ID).length
@@ -288,7 +288,7 @@ function Header({
                   selected={null}
                 />
                 <WhatPopover
-                  title={'Containers Route'}
+                  title={"Containers Route"}
                   subtitle={
                     !!containersList.length
                       ? containersList.map((el) => el?.CONTAINER_ID).length
@@ -303,55 +303,55 @@ function Header({
                   selected={null}
                 />
                 <Box
-                  display={'inline-flex'}
-                  gap={'3px'}
-                  alignItems={'center'}
+                  display={"inline-flex"}
+                  gap={"3px"}
+                  alignItems={"center"}
                   onClick={handleResetFilter}
                   sx={{
-                    cursor: 'pointer',
-                    color: (theme) => theme.palette.grey3.main
+                    cursor: "pointer",
+                    color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={'12px'}>Clear Filters</Typography>
+                  <Typography fontSize={"12px"}>{translate('Clear Filters')}</Typography>
                   <Button
                     disableRipple
-                    sx={{ background: '#F5F8FA', minWidth: '35px' }}
+                    sx={{ background: "#F5F8FA", minWidth: "35px" }}
                   >
-                    <FilterAlt fontSize="small" style={{ fill: '#7E8299' }} />
+                    <FilterAlt fontSize="small" style={{ fill: "#7E8299" }} />
                   </Button>
                 </Box>
               </Box>
             </Box>
-          ) : lastOpenActiveMapTab === 'workplan' ? (
+          ) : lastOpenActiveMapTab === "workplan" ? (
             <Box>
               <Box
-                ml={'20px'}
-                display={'flex'}
-                alignItems={'center'}
-                gap={'5px'}
+                ml={"20px"}
+                display={"flex"}
+                alignItems={"center"}
+                gap={"5px"}
               >
                 <Box
-                  display={'flex'}
-                  flexDirection={'column'}
-                  justifyContent={'start'}
-                  alignItems={'start'}
+                  display={"flex"}
+                  flexDirection={"column"}
+                  justifyContent={"start"}
+                  alignItems={"start"}
                 >
                   <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
-                    {lastOpenActiveMapTab === 'mapFilter'
-                      ? 'Map Filter'
-                      : lastOpenActiveMapTab === 'container'
-                      ? 'Containers'
-                      : lastOpenActiveMapTab === 'workplan'
-                      ? 'Workplan'
-                      : lastOpenActiveMapTab === 'truck'
-                      ? 'Truck Weight'
-                      : 'Map Filter'}
+                    {lastOpenActiveMapTab === "mapFilter"
+                      ? translate("Map Filter")
+                      : lastOpenActiveMapTab === "container"
+                      ? translate("Containers")
+                      : lastOpenActiveMapTab === "workplan"
+                      ? translate("Workplan")
+                      : lastOpenActiveMapTab === "truck"
+                      ? translate("Truck Weight")
+                      : translate("Map Filter")}
                   </Typography>
                 </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={'Workplan List'}
+                  title={"Workplan List"}
                   subtitle={
                     !!workplanList.length
                       ? workplanList.map((el) => el?.name).length
@@ -375,7 +375,7 @@ function Header({
                         setWorkplanAllFilter({
                           selectedWorkplan: null,
                           selectedWorkplanCountainers: [],
-                          plannedContainerCount:0
+                          plannedContainerCount: 0,
                         })
                       );
                     } else {
@@ -387,7 +387,7 @@ function Header({
                   selected={selectedWorkplan?.name ?? null}
                 />
                 <WhatPopover
-                  title={'Workplan Status'}
+                  title={"Workplan Status"}
                   subtitle={
                     !!workplanType.length
                       ? workplanType.map((el) => el?.value).length
@@ -403,62 +403,62 @@ function Header({
                     dispatch(
                       setAllFilter({
                         workplanSearchType:
-                          v && v !== workplanSearchType ? v : 'All'
+                          v && v !== workplanSearchType ? v : "All",
                       })
                     );
                   }}
                   selected={workplanSearchType}
                 />
                 <Box
-                  display={'inline-flex'}
-                  gap={'3px'}
-                  alignItems={'center'}
+                  display={"inline-flex"}
+                  gap={"3px"}
+                  alignItems={"center"}
                   onClick={handleResetFilter}
                   sx={{
-                    cursor: 'pointer',
-                    color: (theme) => theme.palette.grey3.main
+                    cursor: "pointer",
+                    color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={'12px'}>Clear Filters</Typography>
+                  <Typography fontSize={"12px"}>{translate('Clear Filters')}</Typography>
                   <Button
                     disableRipple
-                    sx={{ background: '#F5F8FA', minWidth: '35px' }}
+                    sx={{ background: "#F5F8FA", minWidth: "35px" }}
                   >
-                    <FilterAlt fontSize="small" style={{ fill: '#7E8299' }} />
+                    <FilterAlt fontSize="small" style={{ fill: "#7E8299" }} />
                   </Button>
                 </Box>
               </Box>
             </Box>
-          ) : lastOpenActiveMapTab === 'truck' ? (
+          ) : lastOpenActiveMapTab === "truck" ? (
             <Box>
               <Box
-                ml={'20px'}
-                display={'flex'}
-                alignItems={'center'}
-                gap={'5px'}
+                ml={"20px"}
+                display={"flex"}
+                alignItems={"center"}
+                gap={"5px"}
               >
                 <Box
-                  display={'flex'}
-                  flexDirection={'column'}
-                  justifyContent={'start'}
-                  alignItems={'start'}
+                  display={"flex"}
+                  flexDirection={"column"}
+                  justifyContent={"start"}
+                  alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
-                    {lastOpenActiveMapTab === 'mapFilter'
-                      ? 'Map Filter'
-                      : lastOpenActiveMapTab === 'container'
-                      ? 'Containers'
-                      : lastOpenActiveMapTab === 'workplan'
-                      ? 'Workplan'
-                      : lastOpenActiveMapTab === 'truck'
-                      ? 'Truck Weight'
-                      : 'Map Filter'}
+                   <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                    {lastOpenActiveMapTab === "mapFilter"
+                      ? translate("Map Filter")
+                      : lastOpenActiveMapTab === "container"
+                      ? translate("Containers")
+                      : lastOpenActiveMapTab === "workplan"
+                      ? translate("Workplan")
+                      : lastOpenActiveMapTab === "truck"
+                      ? translate("Truck Weight")
+                      : translate("Map Filter")}
                   </Typography>
                 </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={'Truck Weight List'}
+                  title={"Truck Weight List"}
                   subtitle={
                     !!truckWeightList.length
                       ? truckWeightList.map((el) => el?.SENSOR_WEIGHT_ID).length
@@ -479,14 +479,14 @@ function Header({
                     ) {
                       dispatch(
                         setAllFilter({
-                          selectedTruckWeight: selected
+                          selectedTruckWeight: selected,
                         })
                       );
                       dispatch(onFetchTruckWeighDetailtList());
                     } else {
                       dispatch(
                         setAllFilter({
-                          selectedTruckWeight: null
+                          selectedTruckWeight: null,
                         })
                       );
                     }
@@ -494,21 +494,21 @@ function Header({
                   selected={selectedTruckWeight?.SENSOR_WEIGHT_ID}
                 />
                 <Box
-                  display={'inline-flex'}
-                  gap={'3px'}
-                  alignItems={'center'}
+                  display={"inline-flex"}
+                  gap={"3px"}
+                  alignItems={"center"}
                   onClick={handleResetFilter}
                   sx={{
-                    cursor: 'pointer',
-                    color: (theme) => theme.palette.grey3.main
+                    cursor: "pointer",
+                    color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={'12px'}>Clear Filters</Typography>
+                  <Typography fontSize={"12px"}>{translate('Clear Filters')}</Typography>
                   <Button
                     disableRipple
-                    sx={{ background: '#F5F8FA', minWidth: '35px' }}
+                    sx={{ background: "#F5F8FA", minWidth: "35px" }}
                   >
-                    <FilterAlt fontSize="small" style={{ fill: '#7E8299' }} />
+                    <FilterAlt fontSize="small" style={{ fill: "#7E8299" }} />
                   </Button>
                 </Box>
               </Box>
@@ -516,33 +516,33 @@ function Header({
           ) : (
             <Box>
               <Box
-                ml={'20px'}
-                display={'flex'}
-                alignItems={'center'}
-                gap={'5px'}
+                ml={"20px"}
+                display={"flex"}
+                alignItems={"center"}
+                gap={"5px"}
               >
                 <Box
-                  display={'flex'}
-                  flexDirection={'column'}
-                  justifyContent={'start'}
-                  alignItems={'start'}
+                  display={"flex"}
+                  flexDirection={"column"}
+                  justifyContent={"start"}
+                  alignItems={"start"}
                 >
-                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
-                    {lastOpenActiveMapTab === 'mapFilter'
-                      ? 'Map Filter'
-                      : lastOpenActiveMapTab === 'container'
-                      ? 'Containers'
-                      : lastOpenActiveMapTab === 'workplan'
-                      ? 'Workplan'
-                      : lastOpenActiveMapTab === 'truck'
-                      ? 'Truck Weight'
-                      : 'Map Filter'}
+                   <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                    {lastOpenActiveMapTab === "mapFilter"
+                      ? translate("Map Filter")
+                      : lastOpenActiveMapTab === "container"
+                      ? translate("Containers")
+                      : lastOpenActiveMapTab === "workplan"
+                      ? translate("Workplan")
+                      : lastOpenActiveMapTab === "truck"
+                      ? translate("Truck Weight")
+                      : translate("Map Filter")}
                   </Typography>
                 </Box>
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
-                  title={'Waste Truck'}
+                  title={"Waste Truck"}
                   subtitle={
                     !!newVechiles.length
                       ? newVechiles.map((el) => el?.name).length
@@ -557,7 +557,7 @@ function Header({
                   selected={null}
                 />
                 <WhatPopover
-                  title={'Waste Collection'}
+                  title={"Waste Collection"}
                   subtitle={
                     !!vechilesList.length
                       ? vechilesList.map((el) => el?.PLATE_ID).length
@@ -574,7 +574,7 @@ function Header({
                   selected={singleVehicleMode}
                 />
                 <WhatPopover
-                  title={'Container lift'}
+                  title={"Container lift"}
                   subtitle={
                     !!containersLiftsList.length
                       ? containersLiftsList.map((el) => el?.CONTAINER_ID).length
@@ -590,21 +590,21 @@ function Header({
                 />
                 <FilterHeader headerDesign={true} />
                 <Box
-                  display={'inline-flex'}
-                  gap={'3px'}
-                  alignItems={'center'}
+                  display={"inline-flex"}
+                  gap={"3px"}
+                  alignItems={"center"}
                   onClick={handleResetFilter}
                   sx={{
-                    cursor: 'pointer',
-                    color: (theme) => theme.palette.grey3.main
+                    cursor: "pointer",
+                    color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={'12px'}>Clear Filters</Typography>
+                  <Typography fontSize={"12px"}>{translate('Clear Filters')}</Typography>
                   <Button
                     disableRipple
-                    sx={{ background: '#F5F8FA', minWidth: '35px' }}
+                    sx={{ background: "#F5F8FA", minWidth: "35px" }}
                   >
-                    <FilterAlt fontSize="small" style={{ fill: '#7E8299' }} />
+                    <FilterAlt fontSize="small" style={{ fill: "#7E8299" }} />
                   </Button>
                 </Box>
               </Box>
@@ -622,10 +622,10 @@ export const WhatPopover = ({
   showSubtitle = false,
   onClick,
   selected,
-  handleSearch
+  handleSearch,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
-  const [searchValue, setSearchValue] = useState('');
+  const [searchValue, setSearchValue] = useState("");
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -636,16 +636,16 @@ export const WhatPopover = ({
   };
 
   const open = Boolean(anchorEl);
-  const id = open ? 'simple-popover' : undefined;
+  const id = open ? "simple-popover" : undefined;
   const selectVehicle = (value) => {
     onClick(value);
   };
   return (
-    <Box display="flex" alignItems={'center'} gap={'2px'} flexDirection={'row'}>
+    <Box display="flex" alignItems={"center"} gap={"2px"} flexDirection={"row"}>
       <StyledChip
         onClick={handleClick}
         label={
-          <Box display={'inline-flex'} gap={'5px'} pt={'4px'}>
+          <Box display={"inline-flex"} gap={"5px"} pt={"4px"}>
             <StyledTypo variant="body2" color="text.secondary">
               {translate(`${title}`)}
             </StyledTypo>
@@ -661,19 +661,19 @@ export const WhatPopover = ({
             {open ? (
               <KeyboardArrowUp
                 sx={{
-                  paddingBottom: '3px',
-                  marginLeft: '3px',
+                  paddingBottom: "3px",
+                  marginLeft: "3px",
                   fill: (theme) => theme.palette.grey.dark,
-                  color: (theme) => theme.palette.grey.dark
+                  color: (theme) => theme.palette.grey.dark,
                 }}
               />
             ) : (
               <KeyboardArrowDown
                 sx={{
-                  paddingBottom: '3px',
-                  marginLeft: '3px',
+                  paddingBottom: "3px",
+                  marginLeft: "3px",
                   fill: (theme) => theme.palette.grey.dark,
-                  color: (theme) => theme.palette.grey.dark
+                  color: (theme) => theme.palette.grey.dark,
                 }}
               />
             )}
@@ -687,14 +687,21 @@ export const WhatPopover = ({
         onClose={handleClose}
         anchorOrigin={{
           vertical: 40,
-          horizontal: 'left'
+          horizontal: "left",
         }}
         disableScrollLock={true}
       >
-        <Box p={'10px'} minWidth={'233px'}>
-          <Box p={'5px 0'}>
+        <Box
+          p={"10px"}
+          sx={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          }}
+          minWidth={"233px"}
+        >
+          <Box p={"5px 0"}>
             <Typography level="h2" fontSize="md">
-              {showSubtitle ? subtitle : title}
+              {showSubtitle ? subtitle : translate(title)}
             </Typography>
           </Box>
           <Divider />
@@ -708,7 +715,7 @@ export const WhatPopover = ({
               }
             }}
             variant="outlined"
-            placeholder={translate('Search')}
+            placeholder={translate("Search")}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
@@ -716,19 +723,19 @@ export const WhatPopover = ({
                 </InputAdornment>
               ),
               style: {
-                height: '35px',
-                borderRadius: '7px',
-                marginTop: '10px'
+                height: "35px",
+                borderRadius: "7px",
+                marginTop: "10px",
               },
-              autoComplete: 'off'
+              autoComplete: "off",
             }}
             inputProps={{
-              autoComplete: 'off',
-              id: 'newText'
+              autoComplete: "off",
+              id: "newText",
             }}
           />
           <List
-            style={{ padding: '5px', maxHeight: '200px', overflow: 'auto' }}
+            style={{ padding: "5px", maxHeight: "200px", overflow: "auto" }}
           >
             {value &&
               value
@@ -740,19 +747,21 @@ export const WhatPopover = ({
                     <ListItemText
                       onClick={() => selectVehicle(d)}
                       sx={{
-                        padding: '2px 0',
-                        cursor: 'pointer',
+                        padding: "2px 0",
+                        cursor: "pointer",
                         color: (theme) =>
                           selected === d
                             ? theme.palette.success.main
-                            : theme.palette.text.primary
+                            : theme.palette.text.primary,
+                            textAlign:
+                            localStorage.getItem("language") === "he" ? "right" : "left",
                       }}
                     >
-                      {d}
+                      {translate(d)}
                     </ListItemText>
                     {selected === d && (
                       <ListItemIcon>
-                        <Check color={'success'} />
+                        <Check color={"success"} />
                       </ListItemIcon>
                     )}
                   </ListItemButton>
@@ -765,13 +774,13 @@ export const WhatPopover = ({
 };
 export default Header;
 const StyledTab = styled(Tab, {
-  shouldForwardProp: (prop) => prop !== 'isFavorite'
+  shouldForwardProp: (prop) => prop !== "isFavorite",
 })(({ theme }) => ({
-  color: '#181c3270',
-  padding: '12px 8px',
-  '&.Mui-selected': {
-    color: theme.palette.text.primary
-  }
+  color: "#181c3270",
+  padding: "12px 8px",
+  "&.Mui-selected": {
+    color: theme.palette.text.primary,
+  },
 }));
 
 const autocompleteService = { current: null };
@@ -804,7 +813,7 @@ export const MapFilter = ({
   setZoom,
   setContainersLiftsList,
   containersLiftsList,
-  containersMarkerList
+  containersMarkerList,
 }) => {
   const dispatch = useDispatch();
   const {
@@ -813,17 +822,17 @@ export const MapFilter = ({
     vechiles,
     zonesData,
     locationsData,
-    activeMapTab
+    activeMapTab,
   } = useSelector((state) => state.mapReducer);
 
   const [open, setOpen] = useState(null);
   const [selectedStateCity, setStateSelectedCity] = useState([]);
   const [selectedStateVechile, setSelectedStateVechile] = useState([]);
   const [personName, setPersonName] = useState([]);
-  const [mapSearch, setMapSearch] = useState('');
+  const [mapSearch, setMapSearch] = useState("");
 
   useEffect(() => {
-    if (activeMapTab === 'mapFilter') {
+    if (activeMapTab === "mapFilter") {
       setOpen(true);
     } else {
       setOpen(false);
@@ -840,7 +849,7 @@ export const MapFilter = ({
 
   const handleClick = (event) => {
     setOpen((prev) => !prev);
-    setActiveMapTab(!open ? 'mapFilter' : null);
+    setActiveMapTab(!open ? "mapFilter" : null);
   };
 
   const handleChange = (value, city = false) => {
@@ -854,10 +863,10 @@ export const MapFilter = ({
   const handleCloseFilter = (event) => {
     if (
       event &&
-      (event?.target?.localName === 'body' ||
-        event.target.id === 'mapTab' ||
-        event?.target?.parentNode?.id === 'mapTab' ||
-        event?.target?.parentNode?.parentNode?.id === 'mapTab')
+      (event?.target?.localName === "body" ||
+        event.target.id === "mapTab" ||
+        event?.target?.parentNode?.id === "mapTab" ||
+        event?.target?.parentNode?.parentNode?.id === "mapTab")
     ) {
       return;
     }
@@ -865,7 +874,7 @@ export const MapFilter = ({
     setValue(0);
     dispatch(
       setAllFilter({
-        activeMapTab: null
+        activeMapTab: null,
       })
     );
   };
@@ -877,20 +886,20 @@ export const MapFilter = ({
   };
 
   const [anchorEl, setAnchorEl] = useState(null);
-  const [mapSearchType, setMapSearchType] = useState('All');
+  const [mapSearchType, setMapSearchType] = useState("All");
 
   const handleClickSetting = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
   };
 
   const openSetting = Boolean(anchorEl);
-  const id = openSetting ? 'simple-popper' : undefined;
+  const id = openSetting ? "simple-popper" : undefined;
 
   const searchSetting = [
-    { name: translate('All'), selected: true },
-    { name: translate('City'), selected: false },
-    { name: translate('Zone'), selected: false },
-    { name: translate('Location'), selected: false }
+    { name: translate("All"), selected: true },
+    { name: translate("City"), selected: false },
+    { name: translate("Zone"), selected: false },
+    { name: translate("Location"), selected: false },
   ];
 
   const [checked, setChecked] = useState(false);
@@ -907,9 +916,9 @@ export const MapFilter = ({
         return {
           ...el,
           name: el?.name,
-          type: 'city',
+          type: "city",
           lat: el?.city_coordinates?.lat,
-          lng: el?.city_coordinates?.lon
+          lng: el?.city_coordinates?.lon,
         };
       }),
       // ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
@@ -918,20 +927,20 @@ export const MapFilter = ({
         return {
           ...el,
           name: el?.name,
-          type: 'zones',
+          type: "zones",
           lat: el?.city_coordinates?.lat,
-          lng: el?.city_coordinates?.lon
+          lng: el?.city_coordinates?.lon,
         };
       }),
       ...locationsData?.map((el) => {
         return {
           ...el,
           name: el?.address,
-          type: 'location',
+          type: "location",
           lat: el?.latitude,
-          lng: el?.longitude
+          lng: el?.longitude,
         };
-      })
+      }),
     ]);
   }, [cityData, vechiles, zonesData, locationsData]);
 
@@ -940,22 +949,22 @@ export const MapFilter = ({
   useEffect(() => {
     if (mapSearch && allList) {
       const data = allList?.filter((el) =>
-        mapSearchType === 'All'
+        mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
             el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       );
-      console.log('allList', data, mapSearchType, allList);
+      console.log("allList", data, mapSearchType, allList);
 
       var debounce_fun = _.debounce(function () {
         setFilteredList(data);
-        setGroubByData(groupBy(data, 'type'));
+        setGroubByData(groupBy(data, "type"));
       }, 2000);
 
       debounce_fun();
     } else {
       setFilteredList([]);
-      setGroubByData(groupBy([], 'type'));
+      setGroubByData(groupBy([], "type"));
     }
   }, [mapSearch, allList]);
 
@@ -970,7 +979,7 @@ export const MapFilter = ({
   // }, [filteredList])
 
   const [placeValue, setPlaceValue] = useState(null);
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
   const [options, setOptions] = useState([]);
   const loaded = useRef(false);
 
@@ -1003,13 +1012,13 @@ export const MapFilter = ({
       return undefined;
     }
 
-    if (mapSearch === '') {
+    if (mapSearch === "") {
       setOptions([]);
       return undefined;
     }
 
     fetch(
-      { input: mapSearch, componentRestrictions: { country: 'IL' } },
+      { input: mapSearch, componentRestrictions: { country: "IL" } },
       (results) => {
         if (active) {
           let newOptions = [];
@@ -1042,35 +1051,35 @@ export const MapFilter = ({
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Drawer
-        anchor={'right'}
-        open={activeMapTab === 'mapFilter'}
+        anchor={"right"}
+        open={activeMapTab === "mapFilter"}
         onClose={() => handleCloseFilter()}
         onOpen={() => handleClick()}
         ModalProps={{
-          slots: { backdrop: 'div' },
+          slots: { backdrop: "div" },
           slotProps: {
             root: {
               //override the fixed position + the size of backdrop
               style: {
-                position: 'absolute',
-                top: 'unset',
-                bottom: 'unset',
-                left: 'unset',
-                right: 'unset'
-              }
-            }
-          }
+                position: "absolute",
+                top: "unset",
+                bottom: "unset",
+                left: "unset",
+                right: "unset",
+              },
+            },
+          },
         }}
       >
-        <Box width={'465px'} p={2}>
+        <Box width={"465px"} p={2}>
           <Box
-            display={'flex'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
           >
-            <Typography>{translate('Filter Map')}</Typography>
+            <Typography>{translate("Filter Map")}</Typography>
             <IconButton onClick={handleCloseFilter}>
-              <Close fontSize="small" sx={{ fill: '#000' }} />
+              <Close fontSize="small" sx={{ fill: "#000" }} />
             </IconButton>
           </Box>
 
@@ -1180,15 +1189,15 @@ export const MapFilter = ({
               >
                 <StyledTab
                   label={
-                    <Typography textTransform={'capitalize'} fontSize={'13px'}>
-                      {translate('Map Elements')}
+                    <Typography textTransform={"capitalize"} fontSize={"13px"}>
+                      {translate("Map Elements")}
                     </Typography>
                   }
                 />
                 <StyledTab
                   label={
-                    <Typography textTransform={'capitalize'} fontSize={'13px'}>
-                      {translate('Vehicle Route')}
+                    <Typography textTransform={"capitalize"} fontSize={"13px"}>
+                      {translate("Vehicle Route")}
                     </Typography>
                   }
                 />
@@ -1243,93 +1252,93 @@ export const MapSearch = ({
   mapSearchType,
   handleLocationClick,
   options,
-  handleCityData
+  handleCityData,
 }) => {
-  console.log('filteredList', filteredList, options);
+  console.log("filteredList", filteredList, options);
   return (
     <>
       <Box
-        display={'flex'}
-        gap={'5px'}
-        justifyContent={'space-between'}
-        alignItems={'center'}
+        display={"flex"}
+        gap={"5px"}
+        justifyContent={"space-between"}
+        alignItems={"center"}
       >
         <Box>
-          <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
-            {filteredList?.length} {translate('Results')}
+          <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
+            {filteredList?.length} {translate("Results")}
           </Typography>
           <Box
-            width={'4px'}
-            borderRadius={'50%'}
-            height={'4px'}
-            bgcolor={'grey5.main'}
+            width={"4px"}
+            borderRadius={"50%"}
+            height={"4px"}
+            bgcolor={"grey5.main"}
           ></Box>
         </Box>
 
         {groubByData &&
           Object.keys(groubByData)
             ?.filter((el) => {
-              if (mapSearchType?.toLowerCase() === 'all') {
+              if (mapSearchType?.toLowerCase() === "all") {
                 return el;
               }
               return mapSearchType?.toLowerCase() === el.toLowerCase();
             })
             ?.map((key) => (
               <Typography
-                sx={{ fontSize: '13px' }}
+                sx={{ fontSize: "13px" }}
                 textTransform="capitalize"
-                color={'grey5.main'}
+                color={"grey5.main"}
               >
                 {key} &gt; {groubByData[key]?.length} item .
               </Typography>
             ))}
       </Box>
 
-      <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }}>
+      <Box maxHeight={"82vh"} sx={{ overflowX: "auto" }}>
         {filteredList &&
           filteredList.map((data) => (
             <Box
-              sx={{ cursor: 'pointer' }}
+              sx={{ cursor: "pointer" }}
               onClick={() => handleLocationClick(data)}
-              p={'10px'}
-              display={'flex'}
-              alignItems={'center'}
-              justifyContent={'space-between'}
+              p={"10px"}
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-between"}
             >
-              <Box display={'flex'} alignItems={'center'} gap={'20px'}>
-                <Box display={'flex'} gap={'14px'} alignItems={'center'}>
-                  <RoomIcon sx={{ color: 'grey1.main' }} />
+              <Box display={"flex"} alignItems={"center"} gap={"20px"}>
+                <Box display={"flex"} gap={"14px"} alignItems={"center"}>
+                  <RoomIcon sx={{ color: "grey1.main" }} />
                   <Typography>{data?.name}</Typography>
                 </Box>
                 <KeyboardArrowRight />
               </Box>
 
-              <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
-                {data?.type ?? 'google'}
+              <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
+                {data?.type ?? "google"}
               </Typography>
             </Box>
           ))}
       </Box>
-      <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }}>
+      <Box maxHeight={"82vh"} sx={{ overflowX: "auto" }}>
         {options &&
           options.map((data) => (
             <Box
-              sx={{ cursor: 'pointer' }}
+              sx={{ cursor: "pointer" }}
               onClick={() => handleCityData(data)}
-              p={'10px'}
-              display={'flex'}
-              alignItems={'center'}
-              justifyContent={'space-between'}
+              p={"10px"}
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-between"}
             >
-              <Box display={'flex'} alignItems={'center'} gap={'20px'}>
-                <Box display={'flex'} gap={'14px'} alignItems={'center'}>
-                  <RoomIcon sx={{ color: 'grey1.main' }} />
+              <Box display={"flex"} alignItems={"center"} gap={"20px"}>
+                <Box display={"flex"} gap={"14px"} alignItems={"center"}>
+                  <RoomIcon sx={{ color: "grey1.main" }} />
                   <Typography>{data?.description}</Typography>
                 </Box>
                 <KeyboardArrowRight />
               </Box>
-              <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
-                {'google'}
+              <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
+                {"google"}
               </Typography>
             </Box>
           ))}
@@ -1353,7 +1362,7 @@ export const ContainerFilter = ({
   setZoom,
   containerPins,
   setContainersLiftsList,
-  containersLiftsList
+  containersLiftsList,
 }) => {
   const dispatch = useDispatch();
   const { selectedCity, activeMapTab } = useSelector(
@@ -1364,10 +1373,10 @@ export const ContainerFilter = ({
   const [selectedStateCity, setStateSelectedCity] = useState([]);
   const [selectedStateVechile, setSelectedStateVechile] = useState([]);
   const [personName, setPersonName] = useState([]);
-  const [mapSearch, setMapSearch] = useState('');
+  const [mapSearch, setMapSearch] = useState("");
 
   useEffect(() => {
-    if (activeMapTab === 'container') {
+    if (activeMapTab === "container") {
       setOpen(true);
     } else {
       setOpen(false);
@@ -1385,7 +1394,7 @@ export const ContainerFilter = ({
   const handleClick = (event) => {
     setOpen((prev) => !prev);
     setShowContainerPins(true);
-    setActiveMapTab(!open ? 'container' : null);
+    setActiveMapTab(!open ? "container" : null);
   };
 
   const handleChange = (value, city = false) => {
@@ -1397,14 +1406,14 @@ export const ContainerFilter = ({
   };
 
   const handleCloseFilter = (event) => {
-    console.log('event', event);
+    console.log("event", event);
 
     if (
       event &&
-      (event?.target?.localName === 'body' ||
-        event.target.id === 'mapTab' ||
-        event?.target?.parentNode?.id === 'mapTab' ||
-        event?.target?.parentNode?.parentNode?.id === 'mapTab')
+      (event?.target?.localName === "body" ||
+        event.target.id === "mapTab" ||
+        event?.target?.parentNode?.id === "mapTab" ||
+        event?.target?.parentNode?.parentNode?.id === "mapTab")
     ) {
       return;
     }
@@ -1412,7 +1421,7 @@ export const ContainerFilter = ({
     setOpen(null);
     dispatch(
       setAllFilter({
-        activeMapTab: null
+        activeMapTab: null,
       })
     );
   };
@@ -1420,10 +1429,10 @@ export const ContainerFilter = ({
   const [value, setValue] = useState(0);
 
   const [anchorEl, setAnchorEl] = useState(null);
-  const [mapSearchType, setMapSearchType] = useState('All');
+  const [mapSearchType, setMapSearchType] = useState("All");
 
   const openSetting = Boolean(anchorEl);
-  const id = openSetting ? 'simple-popper' : undefined;
+  const id = openSetting ? "simple-popper" : undefined;
 
   const [checked, setChecked] = useState(false);
 
@@ -1439,7 +1448,7 @@ export const ContainerFilter = ({
   useEffect(() => {
     if (mapSearch && allList) {
       const data = allList?.filter((el) =>
-        mapSearchType === 'All'
+        mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
             el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
@@ -1447,7 +1456,7 @@ export const ContainerFilter = ({
 
       var debounce_fun = _.debounce(function () {
         setFilteredList(data);
-        setGroubByData(groupBy(filteredList, 'type'));
+        setGroubByData(groupBy(filteredList, "type"));
       }, 2000);
 
       debounce_fun();
@@ -1469,7 +1478,7 @@ export const ContainerFilter = ({
   };
 
   const [placeValue, setPlaceValue] = useState(null);
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
   const [options, setOptions] = useState([]);
   const loaded = useRef(false);
 
@@ -1502,13 +1511,13 @@ export const ContainerFilter = ({
       return undefined;
     }
 
-    if (mapSearch === '') {
+    if (mapSearch === "") {
       setOptions([]);
       return undefined;
     }
 
     fetch(
-      { input: mapSearch, componentRestrictions: { country: 'IL' } },
+      { input: mapSearch, componentRestrictions: { country: "IL" } },
       (results) => {
         if (active) {
           let newOptions = [];
@@ -1541,46 +1550,46 @@ export const ContainerFilter = ({
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Drawer
-        anchor={'right'}
-        open={activeMapTab === 'container'}
+        anchor={"right"}
+        open={activeMapTab === "container"}
         onClose={() => handleCloseFilter()}
         onOpen={() => handleClick()}
         ModalProps={{
-          slots: { backdrop: 'div' },
+          slots: { backdrop: "div" },
           slotProps: {
             root: {
               //override the fixed position + the size of backdrop
               style: {
-                position: 'absolute',
-                top: 'unset',
-                bottom: 'unset',
-                left: 'unset',
-                right: 'unset'
-              }
-            }
-          }
+                position: "absolute",
+                top: "unset",
+                bottom: "unset",
+                left: "unset",
+                right: "unset",
+              },
+            },
+          },
         }}
       >
-        <Box width={'585px'} p={2}>
+        <Box width={"585px"} p={2}>
           <Box
-            display={'flex'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
           >
             <Box
-              display={'flex'}
-              alignItems={'center'}
-              gap={'10px'}
-              p={'10px 0'}
+              display={"flex"}
+              alignItems={"center"}
+              gap={"10px"}
+              p={"10px 0"}
             >
-              <img src={containerFilter} alt={'map'} />
+              <img src={containerFilter} alt={"map"} />
 
-              <Typography fontSize={'19px'} fontWeight={500}>
-                {translate('Containers')}
+              <Typography fontSize={"19px"} fontWeight={500}>
+                {translate("Containers")}
               </Typography>
             </Box>
             <IconButton onClick={handleCloseFilter}>
-              <Close fontSize="small" sx={{ fill: '#000' }} />
+              <Close fontSize="small" sx={{ fill: "#000" }} />
             </IconButton>
           </Box>
           <Divider />
@@ -1591,18 +1600,18 @@ export const ContainerFilter = ({
             onChange={handleChangeTab}
             aria-label="basic tabs example"
           >
-            {' '}
+            {" "}
             <StyledTab
               label={
-                <Typography textTransform={'capitalize'} fontSize={'13px'}>
-                  {translate('Container List')}
+                <Typography textTransform={"capitalize"} fontSize={"13px"}>
+                  {translate("Container List")}
                 </Typography>
               }
             />
             <StyledTab
               label={
-                <Typography textTransform={'capitalize'} fontSize={'13px'}>
-                  {translate('Container Route')}
+                <Typography textTransform={"capitalize"} fontSize={"13px"}>
+                  {translate("Container Route")}
                 </Typography>
               }
             />
@@ -1650,7 +1659,7 @@ export const WorkplanFilter = ({
   setContainersList,
   setContainersMarkerList,
   setActiveMapTab,
-  setZoom
+  setZoom,
 }) => {
   const dispatch = useDispatch();
   const { selectedCity, activeMapTab } = useSelector(
@@ -1659,7 +1668,7 @@ export const WorkplanFilter = ({
   const [open, setOpen] = useState(null);
 
   useEffect(() => {
-    if (activeMapTab === 'workplan') {
+    if (activeMapTab === "workplan") {
       setOpen(true);
     } else {
       setOpen(false);
@@ -1669,7 +1678,7 @@ export const WorkplanFilter = ({
   const [selectedStateCity, setStateSelectedCity] = useState([]);
   const [selectedStateVechile, setSelectedStateVechile] = useState([]);
   const [personName, setPersonName] = useState([]);
-  const [mapSearch, setMapSearch] = useState('');
+  const [mapSearch, setMapSearch] = useState("");
 
   useEffect(() => {
     if (selectedCity) {
@@ -1681,23 +1690,23 @@ export const WorkplanFilter = ({
 
   const handleClick = (event) => {
     setOpen((prev) => !prev);
-    setActiveMapTab(!open ? 'workplan' : null);
+    setActiveMapTab(!open ? "workplan" : null);
   };
 
   const handleCloseFilter = (event) => {
     if (
       event &&
-      (event?.target?.localName === 'body' ||
-        event.target.id === 'mapTab' ||
-        event?.target?.parentNode?.id === 'mapTab' ||
-        event?.target?.parentNode?.parentNode?.id === 'mapTab')
+      (event?.target?.localName === "body" ||
+        event.target.id === "mapTab" ||
+        event?.target?.parentNode?.id === "mapTab" ||
+        event?.target?.parentNode?.parentNode?.id === "mapTab")
     ) {
       return;
     }
     setOpen(null);
     dispatch(
       setAllFilter({
-        activeMapTab: null
+        activeMapTab: null,
       })
     );
   };
@@ -1709,19 +1718,19 @@ export const WorkplanFilter = ({
   };
 
   const [anchorEl, setAnchorEl] = useState(null);
-  const [mapSearchType, setMapSearchType] = useState('All');
+  const [mapSearchType, setMapSearchType] = useState("All");
 
   const openSetting = Boolean(anchorEl);
-  const id = openSetting ? 'simple-popper' : undefined;
+  const id = openSetting ? "simple-popper" : undefined;
 
   const searchSetting = [
-    { name: 'All', selected: true },
-    { name: 'City', selected: false },
-    { name: 'Address', selected: false },
-    { name: 'Zone', selected: false },
-    { name: 'Location', selected: false },
-    { name: 'Vehicle', selected: false },
-    { name: 'Container', selected: false }
+    { name: "All", selected: true },
+    { name: "City", selected: false },
+    { name: "Address", selected: false },
+    { name: "Zone", selected: false },
+    { name: "Location", selected: false },
+    { name: "Vehicle", selected: false },
+    { name: "Container", selected: false },
   ];
 
   const [checked, setChecked] = useState(false);
@@ -1738,7 +1747,7 @@ export const WorkplanFilter = ({
   useEffect(() => {
     if (mapSearch && allList) {
       const data = allList?.filter((el) =>
-        mapSearchType === 'All'
+        mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
             el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
@@ -1746,7 +1755,7 @@ export const WorkplanFilter = ({
 
       var debounce_fun = _.debounce(function () {
         setFilteredList(data);
-        setGroubByData(groupBy(filteredList, 'type'));
+        setGroubByData(groupBy(filteredList, "type"));
       }, 2000);
 
       debounce_fun();
@@ -1764,7 +1773,7 @@ export const WorkplanFilter = ({
   // }, [filteredList])
 
   const [placeValue, setPlaceValue] = useState(null);
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
   const [options, setOptions] = useState([]);
   const loaded = useRef(false);
 
@@ -1797,13 +1806,13 @@ export const WorkplanFilter = ({
       return undefined;
     }
 
-    if (mapSearch === '') {
+    if (mapSearch === "") {
       setOptions([]);
       return undefined;
     }
 
     fetch(
-      { input: mapSearch, componentRestrictions: { country: 'IL' } },
+      { input: mapSearch, componentRestrictions: { country: "IL" } },
       (results) => {
         if (active) {
           let newOptions = [];
@@ -1825,41 +1834,41 @@ export const WorkplanFilter = ({
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Drawer
-        anchor={'right'}
-        open={activeMapTab === 'workplan'}
+        anchor={"right"}
+        open={activeMapTab === "workplan"}
         onClose={() => handleCloseFilter()}
         onOpen={() => handleClick()}
         ModalProps={{
-          slots: { backdrop: 'div' },
+          slots: { backdrop: "div" },
           slotProps: {
             root: {
               //override the fixed position + the size of backdrop
               style: {
-                position: 'absolute',
-                top: 'unset',
-                bottom: 'unset',
-                left: 'unset',
-                right: 'unset'
-              }
-            }
-          }
+                position: "absolute",
+                top: "unset",
+                bottom: "unset",
+                left: "unset",
+                right: "unset",
+              },
+            },
+          },
         }}
       >
-        <Box width={'585px'} p={2}>
+        <Box width={"585px"} p={2}>
           <Box
-            display={'flex'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
           >
-            <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-              <img src={workplanFilter} alt={'map'} />
+            <Box display={"flex"} alignItems={"center"} gap={"10px"}>
+              <img src={workplanFilter} alt={"map"} />
 
-              <Typography fontSize={'19px'} fontWeight={500}>
-                {translate('Workplan List')}
+              <Typography fontSize={"19px"} fontWeight={500}>
+                {translate("Workplan List")}
               </Typography>
             </Box>
             <IconButton onClick={handleCloseFilter}>
-              <Close fontSize="small" sx={{ fill: '#000' }} />
+              <Close fontSize="small" sx={{ fill: "#000" }} />
             </IconButton>
           </Box>
 
@@ -1886,7 +1895,7 @@ export const TruckWeight = ({
   truckWeightList,
   isLoaded,
   setActiveMapTab,
-  setZoom
+  setZoom,
 }) => {
   const dispatch = useDispatch();
 
@@ -1894,7 +1903,7 @@ export const TruckWeight = ({
     (state) => state.mapReducer
   );
   useEffect(() => {
-    if (activeMapTab === 'truck') {
+    if (activeMapTab === "truck") {
       setOpen(true);
     } else {
       setOpen(false);
@@ -1904,7 +1913,7 @@ export const TruckWeight = ({
   const [selectedStateCity, setStateSelectedCity] = useState([]);
   const [selectedStateVechile, setSelectedStateVechile] = useState([]);
   const [personName, setPersonName] = useState([]);
-  const [mapSearch, setMapSearch] = useState('');
+  const [mapSearch, setMapSearch] = useState("");
 
   useEffect(() => {
     if (selectedCity) {
@@ -1916,23 +1925,23 @@ export const TruckWeight = ({
 
   const handleClick = (event) => {
     setOpen((prev) => !prev);
-    setActiveMapTab(!open ? 'truck' : null);
+    setActiveMapTab(!open ? "truck" : null);
   };
 
   const handleCloseFilter = (event) => {
     if (
       event &&
-      (event?.target?.localName === 'body' ||
-        event.target.id === 'mapTab' ||
-        event?.target?.parentNode?.id === 'mapTab' ||
-        event?.target?.parentNode?.parentNode?.id === 'mapTab')
+      (event?.target?.localName === "body" ||
+        event.target.id === "mapTab" ||
+        event?.target?.parentNode?.id === "mapTab" ||
+        event?.target?.parentNode?.parentNode?.id === "mapTab")
     ) {
       return;
     }
     setOpen(null);
     dispatch(
       setAllFilter({
-        activeMapTab: null
+        activeMapTab: null,
       })
     );
   };
@@ -1944,19 +1953,19 @@ export const TruckWeight = ({
   };
 
   const [anchorEl, setAnchorEl] = useState(null);
-  const [mapSearchType, setMapSearchType] = useState('All');
+  const [mapSearchType, setMapSearchType] = useState("All");
 
   const openSetting = Boolean(anchorEl);
-  const id = openSetting ? 'simple-popper' : undefined;
+  const id = openSetting ? "simple-popper" : undefined;
 
   const searchSetting = [
-    { name: 'All', selected: true },
-    { name: 'City', selected: false },
-    { name: 'Address', selected: false },
-    { name: 'Zone', selected: false },
-    { name: 'Location', selected: false },
-    { name: 'Vehicle', selected: false },
-    { name: 'Container', selected: false }
+    { name: "All", selected: true },
+    { name: "City", selected: false },
+    { name: "Address", selected: false },
+    { name: "Zone", selected: false },
+    { name: "Location", selected: false },
+    { name: "Vehicle", selected: false },
+    { name: "Container", selected: false },
   ];
 
   const [checked, setChecked] = useState(false);
@@ -1973,7 +1982,7 @@ export const TruckWeight = ({
   useEffect(() => {
     if (mapSearch && allList) {
       const data = allList?.filter((el) =>
-        mapSearchType === 'All'
+        mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
             el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
@@ -1981,7 +1990,7 @@ export const TruckWeight = ({
 
       var debounce_fun = _.debounce(function () {
         setFilteredList(data);
-        setGroubByData(groupBy(filteredList, 'type'));
+        setGroubByData(groupBy(filteredList, "type"));
       }, 2000);
 
       debounce_fun();
@@ -1999,7 +2008,7 @@ export const TruckWeight = ({
   // }, [filteredList])
 
   const [placeValue, setPlaceValue] = useState(null);
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
   const [options, setOptions] = useState([]);
   const loaded = useRef(false);
 
@@ -2032,13 +2041,13 @@ export const TruckWeight = ({
       return undefined;
     }
 
-    if (mapSearch === '') {
+    if (mapSearch === "") {
       setOptions(value ? [value] : []);
       return undefined;
     }
 
     fetch(
-      { input: mapSearch, componentRestrictions: { country: 'IL' } },
+      { input: mapSearch, componentRestrictions: { country: "IL" } },
       (results) => {
         if (active) {
           let newOptions = [];
@@ -2064,47 +2073,47 @@ export const TruckWeight = ({
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Drawer
-        anchor={'right'}
-        open={activeMapTab === 'truck'}
+        anchor={"right"}
+        open={activeMapTab === "truck"}
         onClose={() => handleCloseFilter()}
         onOpen={() => handleClick()}
         ModalProps={{
-          slots: { backdrop: 'div' },
+          slots: { backdrop: "div" },
           slotProps: {
             root: {
               //override the fixed position + the size of backdrop
               style: {
-                position: 'absolute',
-                top: 'unset',
-                bottom: 'unset',
-                left: 'unset',
-                right: 'unset'
-              }
-            }
-          }
+                position: "absolute",
+                top: "unset",
+                bottom: "unset",
+                left: "unset",
+                right: "unset",
+              },
+            },
+          },
         }}
       >
-        <Box width={'585px'} p={2}>
+        <Box width={"585px"} p={2}>
           <Box
-            display={'flex'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
           >
             <Box
-              display={'flex'}
-              alignItems={'center'}
-              gap={'10px'}
-              p={'10px 0'}
+              display={"flex"}
+              alignItems={"center"}
+              gap={"10px"}
+              p={"10px 0"}
             >
-              <img src={dumpTruck} alt={'map'} />
+              <img src={dumpTruck} alt={"map"} />
 
-              <Typography fontSize={'19px'} fontWeight={500}>
-                {' '}
-                {translate('Truck Weight')}
+              <Typography fontSize={"19px"} fontWeight={500}>
+                {" "}
+                {translate("Truck Weight")}
               </Typography>
             </Box>
             <IconButton onClick={handleCloseFilter}>
-              <Close fontSize="small" sx={{ fill: '#000' }} />
+              <Close fontSize="small" sx={{ fill: "#000" }} />
             </IconButton>
           </Box>
 
@@ -2137,7 +2146,7 @@ function TabPanel(props) {
       aria-labelledby={`simple-tab-${index}`}
       {...other}
     >
-      {value === index && <Box sx={{ p: '4px' }}>{children}</Box>}
+      {value === index && <Box sx={{ p: "4px" }}>{children}</Box>}
     </div>
   );
 }

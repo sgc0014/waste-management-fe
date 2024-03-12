@@ -1363,5 +1363,7 @@
   "Select Number of Sites": "Select Number of Sites",
   "Contract Owner Email": "Contract Owner Email",
   "Cities and zone coverage": "Cities and zone coverage",
-  "Contract administrator": "Contract administrator"
+  "Contract administrator": "Contract administrator",
+  "notCollected":"Not Collected",
+  "IN_PROGRESS":"IN PROGRESS"
 }

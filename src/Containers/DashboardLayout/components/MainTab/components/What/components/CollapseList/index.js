@@ -74,7 +74,7 @@ const CollapseList = ({
           data
             .find((value) => value?.name === el || value === el)
             ?.toLowerCase()
-      )
+      ).map(d => (translate(d)))
       .join(", ");
   };
   useEffect(() => {
@@ -308,7 +308,6 @@ const CollapseList = ({
                     marginLeft: localStorage.getItem('language') === 'he' ? "0px" : '5px',
                     marginRight: localStorage.getItem('language') === 'he' ? "5px" : '0px',
                     color: "black",
-                    transform: localStorage.getItem('language') === 'he' ? 'rotateZ(180deg)' : ''
                   }}
                 />
               }

@@ -134,7 +134,7 @@ function What({
                 <Typography1 color="black">{translate("Select")}</Typography1>
                 {activeTab !== "what" ? (
                   <Typography1 color="black">
-                    {translate("Measure")}
+                    {translate("Data View")}
                   </Typography1>
                 ) : (
                   <Typography2 color="black">{translate("Bins")}</Typography2>
@@ -169,12 +169,16 @@ function What({
         <Box
           component={Paper}
           p={"20px"}
-          style={{ borderRadius: "30px" }}
+          style={{ borderRadius: "30px",
+          direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+
+        
+        }}
           width={"775px"}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
         >
           <StyledTabs value={value} onChange={handleChange} whatSection={true}>
-            <StyledTab whatSection={true} label={translate("Source")} />
+            <StyledTab whatSection={true} label={translate("Waste Origin")} />
 
             <StyledTab whatSection={true} label={translate("Classes")} />
             <StyledTab whatSection={true} label={translate("Measures")} />
