@@ -149,7 +149,7 @@ const ContainerList = () => {
     setShowMultipleDeleteModal(false);
 
     const applyUpdateContainerLatLng = ()=>{
-      updateContainerLatLng()
+      updateContainerLatLng(selectedContainer)
       .then(res => {
         toast.success("All container lat and lng updated!!");
 
@@ -346,6 +346,8 @@ const ContainerList = () => {
         setbuttonVisible(true);
       } else {
         setbuttonVisible(false);
+        setSelectedContainer([]);
+
       }
     } else {
       setbuttonVisible(false);
@@ -427,6 +429,7 @@ const ContainerList = () => {
     });
     setCheckboxList(newDatas);
   };
+  console.log('CheckboxList',selectedContainer)
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
