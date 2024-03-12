@@ -273,10 +273,10 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           cid: authState?.AuthData?.user_id ?? undefined,
           city_id_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.CITY_ID + "'"
-            : queryParams.city_list,
+            : queryParams.city_id_list,
           zone_id_list: queryParams?.group_by?.includes("zone")
             ? "'" + cityData?.ZONE_ID + "'"
-            : queryParams.zone_list,
+            : queryParams.zone_id_list,
           city_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.LABEL + "'"
             : queryParams.city_list,
@@ -317,10 +317,10 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           cid: authState?.AuthData?.user_id ?? undefined,
           city_id_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.CITY_ID + "'"
-            : queryParams.zone_list,
+            : queryParams.city_id_list,
           zone_id_list: queryParams?.group_by?.includes("zone")
             ? "'" + cityData?.ZONE_ID + "'"
-            : queryParams.zone_list,
+            : queryParams.zone_id_list,
           city_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.LABEL + "'"
             : queryParams.city_list,
@@ -361,10 +361,10 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           cid: authState?.AuthData?.user_id ?? undefined,
           city_id_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.CITY_ID + "'"
-            : queryParams.zone_list,
+            : queryParams.city_id_list,
           zone_id_list: queryParams?.group_by?.includes("zone")
             ? "'" + cityData?.ZONE_ID + "'"
-            : queryParams.zone_list,
+            : queryParams.zone_id_list,
           city_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.LABEL + "'"
             : queryParams.city_list,
@@ -420,10 +420,10 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
               : queryParams.zone_list,
             city_id_list: queryParams?.group_by?.includes("city")
               ? "'" + cityData?.CITY_ID + "'"
-              : queryParams.zone_list,
+              : queryParams.city_id_list,
             zone_id_list: queryParams?.group_by?.includes("zone")
               ? "'" + cityData?.ZONE_ID + "'"
-              : queryParams.zone_list,
+              : queryParams.zone_id_list,
             site: queryParams?.group_by?.includes("site")
               ? "'" + cityData?.LABEL + "'"
               : queryParams.site,
