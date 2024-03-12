@@ -83,7 +83,7 @@ const ThresholdComponent = ({ handleReset, setActiveTab }) => {
 
             }}
           >
-            Select Collection Logic
+            {translate('Select Collection Logic')}
           </ContainedButton>
         </Box>
       )}

@@ -254,6 +254,8 @@ function Whom({
           sx={{
             borderRadius: "30px",
             width: "753px",
+            direction:
+            localStorage.getItem("language") === "he" ? "rtl" : "ltr",
 
           }}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
@@ -381,7 +383,7 @@ export const ListShow = ({
     <Box display={"flex"} flexDirection={"column"}>
       <Box p={"10px 0"}>
         <Typography fontWeight={500}>
-          {driver ? "Assign Driver(s)" : "Assign Vehicle(s)"}
+          {driver ? translate("Assign Driver(s)") : translate("Assign Vehicle(s)")}
         </Typography>
       </Box>
 

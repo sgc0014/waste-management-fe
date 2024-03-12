@@ -10,6 +10,7 @@ import React from 'react'
 import { useDispatch } from 'react-redux'
 
 import DoneIcon from '@mui/icons-material/Done'
+import { translate } from '@/helpers/common'
 
 
 const Typography3 = styled(MuiTypography, {
@@ -67,7 +68,7 @@ export const ListItem = ({ name, value, handleAdd, label, handleRemove }) => {
       borderBottom={'1px solid #E2E2E2'}
     >
       <Typography3>
-        {label}
+        {translate(label)}
         {value && (
           <DoneIcon
             fontSize='small'
