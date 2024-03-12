@@ -48,7 +48,7 @@ function DetailedReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('CITY'),
+      label: translate('City'),
       visible: true,
       sortKey: 'CITY'
 
@@ -58,7 +58,7 @@ function DetailedReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('ZONE'),
+      label: translate('Zone'),
       visible: true,
       sortKey: 'ZONE'
     },
@@ -67,7 +67,7 @@ function DetailedReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('REGION'),
+      label: translate('Region'),
       visible: true,
       sortKey: 'REGION'
 
@@ -78,7 +78,7 @@ function DetailedReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('SITE'),
+      label: translate('Site'),
       visible: true,
       sortKey: 'SITE'
 
@@ -191,7 +191,7 @@ function DetailedReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('ACTUAL_WEIGHT (KG)'),
+      label: translate('Actual Weight') + " (KG)",
       visible: true,
       sortKey: 'FIRST_TRANSMISSION_ACTUAL_WEIGHT'
 
@@ -215,7 +215,7 @@ function DetailedReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('TEMPERATURE'),
+      label: translate('Temperature'),
       visible: true,
       sortKey: 'TEMPERATURE'
 

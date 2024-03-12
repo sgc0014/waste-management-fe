@@ -90,7 +90,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate('CITY'),
+        label: translate('City'),
         visible:
           (rows && !!rows.length
             ? Object.keys(rows[0]).includes('CITY')
@@ -103,7 +103,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate('ZONE'),
+        label: translate('Zone'),
         visible:
           (rows && !!rows.length
             ? Object.keys(rows[0]).includes('ZONE')
@@ -116,7 +116,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate('EVENT_START'),
+        label: translate('Event_Start'),
         visible:
           (rows && !!rows.length
             ? Object.keys(rows[0]).includes('EVENT_START')
@@ -153,7 +153,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate('TOTAL_BINS'),
+        label: translate('Total_Bins'),
         visible: true,
         sortKey: 'TOTAL_BINS',
         nestedLayout: [

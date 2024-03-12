@@ -38,7 +38,7 @@ function SummaryWorkplanReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('CITY'),
+      label: translate('City'),
       visible: true,
       sortKey: 'CITY'
 
@@ -48,7 +48,7 @@ function SummaryWorkplanReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('ZONE'),
+      label: translate('Zone'),
       visible: true,
       sortKey: 'ZONE'
     },
@@ -57,7 +57,7 @@ function SummaryWorkplanReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('REGION'),
+      label: translate('Region'),
       visible: true,
       sortKey: 'REGION'
 
@@ -68,7 +68,7 @@ function SummaryWorkplanReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('SITE'),
+      label: translate('Site'),
       visible: true,
       sortKey: 'SITE'
 

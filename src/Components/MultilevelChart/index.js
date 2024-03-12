@@ -316,7 +316,10 @@ export default function MultilevelPieChart({
         }}
         disableScrollLock={true}
       >
-        <Box sx={{ p: 1 }}>
+        <Box sx={{ p: 1,
+          direction:
+          localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+       }}>
           <MuiTypography sx={{ p: 2 }}>
             {translate("Filter Option")}
           </MuiTypography>

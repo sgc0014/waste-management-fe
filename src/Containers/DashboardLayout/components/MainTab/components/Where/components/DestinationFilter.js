@@ -43,7 +43,7 @@ import darkCharger from "../../../../../../../assets/images/darkCharger.svg";
 import successCharger from "../../../../../../../assets/images/successCharger.svg";
 import sucessBar from "../../../../../../../assets/images/sucessBar.svg";
 import { translate } from "../../../../../../../helpers/common";
-import { AccessTime } from "@mui/icons-material";
+import { AccessTime, ArrowBackIos } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import { getSiteList } from "@/Redux/Action/siteAction";
 import { getRegionList } from "@/Redux/Action/regionAction";
@@ -129,7 +129,6 @@ function DestinationFilter({
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
   const handleSelectAll = (name, value) => {
-
     if (name.toLowerCase()?.includes("city")) {
       setSelectedCity(
         value?.filter((el) =>
@@ -172,7 +171,6 @@ function DestinationFilter({
   }, [favoriteList]);
   const dispatch = useDispatch();
 
-
   return (
     <Grid container spacing={1} sx={{ flexWrap: "noWrap" }}>
       {favoriteMode ? (
@@ -207,7 +205,13 @@ function DestinationFilter({
                 onClick={() => {
                   setFavoriteMode(!favoriteMode);
                 }}
-                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
+                endIcon={
+                  localStorage.getItem("language") === "he" ? (
+                    <ArrowBackIos sx={{ fill: "#000" }} />
+                  ) : (
+                    <ArrowForwardIosIcon sx={{ fill: "#000" }} />
+                  )
+                }
               >
                 <Typography5 sx={{ color: "#717171" }}>
                   {translate("Select City, Zone, Location")}
@@ -245,7 +249,7 @@ function DestinationFilter({
               setSearchZone={setSearchZone}
             />
           </Box>
-          {(
+          {
             <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
               <RegionSection
                 selectedVechile={stateSelectedRegion}
@@ -256,7 +260,7 @@ function DestinationFilter({
                 setSearchVechile={setSearchRegion}
               />
             </Box>
-          )}
+          }
           <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
             <SiteSection
               selectedVechile={stateSelectedSite}
@@ -272,7 +276,13 @@ function DestinationFilter({
                 onClick={() => {
                   setFavoriteMode(!favoriteMode);
                 }}
-                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
+                endIcon={
+                  localStorage.getItem("language") === "he" ? (
+                    <ArrowBackIos sx={{ fill: "#000" }} />
+                  ) : (
+                    <ArrowForwardIosIcon sx={{ fill: "#000" }} />
+                  )
+                }
               >
                 <Typography5 sx={{ color: "#717171" }}>
                   {translate("Favorite_list")}
@@ -280,7 +290,6 @@ function DestinationFilter({
               </Button>
             </Box>
           </Box>
-
         </Fragment>
       ) : (
         <Fragment>
@@ -311,7 +320,7 @@ function DestinationFilter({
               setSearchZone={setSearchZone}
             />
           </Box>
-          {(
+          {
             <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
               <RegionSection
                 selectedVechile={stateSelectedRegion}
@@ -322,7 +331,7 @@ function DestinationFilter({
                 setSearchVechile={setSearchRegion}
               />
             </Box>
-          )}
+          }
 
           <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
             <SiteSection
@@ -334,18 +343,26 @@ function DestinationFilter({
               setSearchVechile={setSearchSite}
             />
 
-            {<Box pt={"26px"} textAlign={"end"}>
-              <Button
-                onClick={() => {
-                  setFavoriteMode(!favoriteMode);
-                }}
-                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
-              >
-                <Typography5 sx={{ color: "#717171" }}>
-                  {translate("Favorite_list")}
-                </Typography5>
-              </Button>
-            </Box>}
+            {
+              <Box pt={"26px"} textAlign={"end"}>
+                <Button
+                  onClick={() => {
+                    setFavoriteMode(!favoriteMode);
+                  }}
+                  endIcon={
+                    localStorage.getItem("language") === "he" ? (
+                      <ArrowBackIos sx={{ fill: "#000" }} />
+                    ) : (
+                      <ArrowForwardIosIcon sx={{ fill: "#000" }} />
+                    )
+                  }
+                >
+                  <Typography5 sx={{ color: "#717171" }}>
+                    {translate("Favorite_list")}
+                  </Typography5>
+                </Button>
+              </Box>
+            }
           </Box>
           {/* {stateDashboardType === "truck" && <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
             <VehicleSection
@@ -413,7 +430,8 @@ const FavoriteSection = () => {
     return (
       favorite?.type === "filter" &&
       getValueFromQueryString(favorite.value, name) &&
-      `(${getValueFromQueryString(favorite.value, name).split(":").length
+      `(${
+        getValueFromQueryString(favorite.value, name).split(":").length
       }) ${name}`
     );
   };
@@ -557,8 +575,8 @@ const FavoriteList = ({
                   ? sucessBar
                   : successCharger
                 : favorite?.type === "dashboard"
-                  ? darkBar
-                  : darkCharger
+                ? darkBar
+                : darkCharger
             }
             sx={{
               color: checkIfSelected(favorite) ? "success.main" : "black",
@@ -602,22 +620,22 @@ const FavoriteList = ({
             color={"grey1.main"}
           >
             {favorite?.type === "filter" &&
-              getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
-              ? `${getValueFromQueryString(
-                favorite.value,
-                "selectedDateName"
-              )} `
+            getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
+              ? `${translate(
+                  getValueFromQueryString(favorite.value, "selectedDateName")
+                )} `
               : `${formatMomentDate(
-                favorite.value,
-                "dateFrom",
-                "D MMM"
-              )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
+                  favorite.value,
+                  "dateFrom",
+                  "D MMM"
+                )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
             {favorite?.type === "filter" &&
               getValueFromQueryString(favorite.value, "selectedCity") &&
-              `(${getValueFromQueryString(favorite.value, "selectedCity").split(
-                ":"
-              ).length
-              }) city`}
+              `(${
+                getValueFromQueryString(favorite.value, "selectedCity").split(
+                  ":"
+                ).length
+              }) ${translate("city")}`}
             {returnLength(favorite, "selectedCity", "city")}
             {returnLength(favorite, "selectedVechile", "vehicle")}
             {favorite?.type === "dashboard" && favorite?.name}
@@ -628,7 +646,7 @@ const FavoriteList = ({
         <Select
           labelId="demo-multiple-checkbox-label"
           id="demo-multiple-checkbox"
-          value={schedule ?? "Schedule to email"}
+          value={translate(schedule) ?? translate("Schedule to email")}
           onChange={(e) => handleChange(e, favorite)}
           input={
             <OutlinedInput
@@ -650,6 +668,10 @@ const FavoriteList = ({
         >
           {names.map((name) => (
             <MenuItem
+              sx={{
+                direction:
+                  localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+              }}
               onClick={() => {
                 if (schedule === name?.name) {
                   setSchedule("Schedule to email");
@@ -673,7 +695,17 @@ const FavoriteList = ({
             >
               <ListItemText
                 primary={
-                  <Typography fontSize={"14px"}>{name?.name}</Typography>
+                  <Typography
+                    sx={{
+                      textAlign:
+                        localStorage.getItem("language") === "he"
+                          ? "right"
+                          : "left",
+                    }}
+                    fontSize={"14px"}
+                  >
+                    {translate(name?.name)}
+                  </Typography>
                 }
               />
               <StyledCheckbox
@@ -961,141 +993,7 @@ const ZoneSection = ({
   );
 };
 
-const VehicleSection = ({
-  selectedVechile,
-  vechiles,
-  searchVechile,
-  setSelectedVechile,
-  handleSelectAll,
-  setSearchVechile,
-}) => {
-  return (
-    <Fragment>
-      <DestinationHeader
-        value={searchVechile}
-        setValue={setSearchVechile}
-        flexDirection={"column"}
-        header={"Select Location"}
-        buttonText={"Select All"}
-        handleSelectAll={handleSelectAll}
-        selected={selectedVechile}
-        options={vechiles}
-      />
 
-      <Box
-        sx={{
-          paddingTop: "12px",
-          height: "240px",
-          overflow: "auto",
-          "&::-webkit-scrollbar": {
-            width: "4px",
-            height: "54px",
-          },
-          "&::-webkit-scrollbar-thumb": {
-            background: "#B5B5C3",
-            borderRadius: "5px",
-          },
-        }}
-        display={"flex"}
-        flexDirection={"column"}
-        gap={"16px"}
-      >
-        {vechiles
-          ?.filter((el) =>
-            el?.toLowerCase()?.includes(searchVechile.toLowerCase())
-          )
-          .map((item) => (
-            <Box
-              sx={{ cursor: "pointer" }}
-              onClick={() => {
-                if (selectedVechile?.includes(item)) {
-                  setSelectedVechile(
-                    selectedVechile.filter((name) => name !== item)
-                  );
-                } else {
-                  setSelectedVechile([...selectedVechile, item]);
-                }
-              }}
-            >
-              <Box
-                display="flex"
-                alignItems={"center"}
-                justifyContent={
-                  localStorage.getItem("language") === "he" ? "end" : "start"
-                }
-                flexDirection={
-                  localStorage.getItem("language") === "he"
-                    ? "row-reverse"
-                    : "row"
-                }
-                gap={"12px"}
-              >
-                <Box
-                  display="flex"
-                  justifyContent={"center"}
-                  alignItems="center"
-                  width="48px"
-                  borderRadius={"12px"}
-                  height="48px"
-                  bgcolor="#F8F8F8"
-                  sx={{
-                    border: selectedVechile?.includes(item)
-                      ? "1px solid"
-                      : "none",
-                    borderColor: selectedVechile?.includes(item)
-                      ? "success.main"
-                      : "none",
-                  }}
-                >
-                  <FlagOutlinedIcon
-                    sx={{
-                      color: selectedVechile?.includes(item)
-                        ? "success.main"
-                        : "black",
-                      width: "12px",
-                      height: "15px",
-                    }}
-                  />
-                </Box>
-                <Typography4
-                  color={
-                    selectedVechile?.includes(item)
-                      ? "success.main"
-                      : "text.primary.main"
-                  }
-                >
-                  {item}
-                </Typography4>
-                {selectedVechile?.includes(item) && (
-                  <IconButton>
-                    <DoneIcon sx={{ color: "success.main" }} />
-                  </IconButton>
-                )}
-                {selectedVechile?.includes(item) && (
-                  <IconButton
-                    sx={{
-                      margin:
-                        localStorage.getItem("language") === "he"
-                          ? "0"
-                          : "0 auto",
-                    }}
-                  >
-                    <CloseIcon sx={{ width: "12px", height: "12px" }} />
-                  </IconButton>
-                )}
-              </Box>
-            </Box>
-          ))}
-      </Box>
-      <Box pt={"26px"}>
-        <Typography5 sx={{ color: "#717171" }}>
-          {selectedVechile.length} {translate("Location selected")} :{" "}
-          {selectedVechile?.join(",")}
-        </Typography5>
-      </Box>
-    </Fragment>
-  );
-};
 const DestinationHeader = ({
   buttonText,
   header,

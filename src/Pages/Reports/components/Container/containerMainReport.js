@@ -57,7 +57,7 @@ function MainReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('CITY'),
+      label: translate('City'),
       visible: true,
       sortKey: 'CITY'
 
@@ -68,7 +68,7 @@ function MainReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('ZONE'),
+      label: translate('Zone'),
       visible: true,
       sortKey: 'ZONE'
 
@@ -79,7 +79,7 @@ function MainReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('REGION'),
+      label: translate('Region'),
       visible: true,
       sortKey: 'REGION'
 
@@ -90,7 +90,7 @@ function MainReport({
       numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('SITE'),
+      label: translate('Site'),
       visible: true,
       sortKey: 'SITE'
 
