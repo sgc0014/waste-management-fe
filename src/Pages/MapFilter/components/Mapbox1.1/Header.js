@@ -258,7 +258,7 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                 <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
                     {lastOpenActiveMapTab === "mapFilter"
                       ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
@@ -312,7 +312,9 @@ function Header({
                     color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={"12px"}>{translate('Clear Filters')}</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate("Clear Filters")}
+                  </Typography>
                   <Button
                     disableRipple
                     sx={{ background: "#F5F8FA", minWidth: "35px" }}
@@ -419,7 +421,9 @@ function Header({
                     color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={"12px"}>{translate('Clear Filters')}</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate("Clear Filters")}
+                  </Typography>
                   <Button
                     disableRipple
                     sx={{ background: "#F5F8FA", minWidth: "35px" }}
@@ -443,7 +447,7 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                   <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
                     {lastOpenActiveMapTab === "mapFilter"
                       ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
@@ -503,7 +507,9 @@ function Header({
                     color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={"12px"}>{translate('Clear Filters')}</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate("Clear Filters")}
+                  </Typography>
                   <Button
                     disableRipple
                     sx={{ background: "#F5F8FA", minWidth: "35px" }}
@@ -527,7 +533,7 @@ function Header({
                   justifyContent={"start"}
                   alignItems={"start"}
                 >
-                   <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
+                  <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
                     {lastOpenActiveMapTab === "mapFilter"
                       ? translate("Map Filter")
                       : lastOpenActiveMapTab === "container"
@@ -599,7 +605,9 @@ function Header({
                     color: (theme) => theme.palette.grey3.main,
                   }}
                 >
-                  <Typography fontSize={"12px"}>{translate('Clear Filters')}</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate("Clear Filters")}
+                  </Typography>
                   <Button
                     disableRipple
                     sx={{ background: "#F5F8FA", minWidth: "35px" }}
@@ -753,8 +761,10 @@ export const WhatPopover = ({
                           selected === d
                             ? theme.palette.success.main
                             : theme.palette.text.primary,
-                            textAlign:
-                            localStorage.getItem("language") === "he" ? "right" : "left",
+                        textAlign:
+                          localStorage.getItem("language") === "he"
+                            ? "right"
+                            : "left",
                       }}
                     >
                       {translate(d)}
@@ -1071,7 +1081,14 @@ export const MapFilter = ({
           },
         }}
       >
-        <Box width={"465px"} p={2}>
+        <Box
+          sx={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          }}
+          width={"465px"}
+          p={2}
+        >
           <Box
             display={"flex"}
             alignItems={"center"}
@@ -1570,7 +1587,14 @@ export const ContainerFilter = ({
           },
         }}
       >
-        <Box width={"585px"} p={2}>
+        <Box
+          sx={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          }}
+          width={"585px"}
+          p={2}
+        >
           <Box
             display={"flex"}
             alignItems={"center"}
@@ -1854,7 +1878,14 @@ export const WorkplanFilter = ({
           },
         }}
       >
-        <Box width={"585px"} p={2}>
+        <Box
+          sx={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          }}
+          width={"585px"}
+          p={2}
+        >
           <Box
             display={"flex"}
             alignItems={"center"}
@@ -2093,7 +2124,14 @@ export const TruckWeight = ({
           },
         }}
       >
-        <Box width={"585px"} p={2}>
+        <Box
+          sx={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          }}
+          width={"585px"}
+          p={2}
+        >
           <Box
             display={"flex"}
             alignItems={"center"}

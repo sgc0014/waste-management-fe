@@ -576,7 +576,9 @@ const ThresholdAdd = ({
           <>
             <Box mt={'14px'}>
               <Typography fontSize={'12px'} sx={{ color: '#222222' }}>
-                Set a rule with container that is {threshold_type}
+                {translate(
+                  'Set a rule with container that is Full be Collected'
+                )}
               </Typography>
             </Box>
             <Box mt={'21px'}>
