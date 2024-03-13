@@ -112,6 +112,18 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         nestedLayout: []
       },
       {
+        id: 'ZONE',
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate('Zone'),
+        visible:
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes('ZONE')
+            : true) ?? true,
+        sortKey: 'ZONE',
+      },
+      {
         id: 'EVENT_START',
         numeric: true,
         disablePadding: false,
