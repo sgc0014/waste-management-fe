@@ -956,7 +956,7 @@
   "Assign To Driver": "Assign To Driver",
   "Assign To Vehicle": "Assign To Vehicle",
   "Results": "Results",
-  "ACTIVE": "ACTIVE",
+  "ACTIVE": "Active",
   "IN PROGRESS": "IN PROGRESS",
   "INACTIVE": "INACTIVE",
   "FINISHED": "FINISHED",
@@ -1365,5 +1365,7 @@
   "Cities and zone coverage": "Cities and zone coverage",
   "Contract administrator": "Contract administrator",
   "notCollected":"Not Collected",
-  "IN_PROGRESS":"IN PROGRESS"
+  "IN_PROGRESS":"In Progress",
+  "ENDED":"Ended",
+  "DEACTIVATED":"Deactivated"
 }

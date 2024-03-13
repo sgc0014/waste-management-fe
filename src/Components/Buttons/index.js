@@ -2,6 +2,7 @@ import { Box, Typography } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import { translate } from "@/helpers/common";
+import { ChevronLeft, ChevronRight } from "@mui/icons-material";
 export const ContainedButton = ({
   children,
   showIcon = true,
@@ -19,7 +20,7 @@ export const ContainedButton = ({
         justifyContent: "flex-end",
         position: "relative",
       }}
-      onClick={!disabled ? (onClick ?? setActiveTab) : () => { }}
+      onClick={!disabled ? onClick ?? setActiveTab : () => {}}
       style={{ pointerEvents: disabled ? "none" : "auto" }}
     >
       <Typography
@@ -49,7 +50,14 @@ export const ContainedButton = ({
           },
         }}
       >
-        {children} {showIcon ? <ChevronRightIcon /> : null}
+        {children}{" "}
+        {showIcon ? (
+          localStorage.getItem("language") === "he" ? (
+            <ChevronLeft />
+          ) : (
+            <ChevronRightIcon />
+          )
+        ) : null}
       </Typography>
     </Box>
   );
@@ -61,8 +69,8 @@ export const BackButton = ({ onClick }) => {
         display: "flex",
         alignItems: "flex-start",
         justifyContent: "flex-start",
-        flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
-
+        flexDirection:
+          localStorage.getItem("language") === "he" ? "row-reverse" : "row",
       }}
       onClick={onClick}
     >
@@ -80,7 +88,12 @@ export const BackButton = ({ onClick }) => {
           textDecoration: "underline",
         }}
       >
-        <ChevronLeftIcon /> {translate("Back")}
+        {localStorage.getItem("language") === "he" ? (
+          <ChevronRight />
+        ) : (
+          <ChevronLeftIcon />
+        )}{" "}
+        {translate("Back")}
       </Typography>
     </Box>
   );
@@ -94,7 +107,7 @@ export const FillButton = ({
   children,
   onClick,
   style,
-  disabled = false
+  disabled = false,
 }) => {
   return (
     <Box
@@ -109,8 +122,7 @@ export const FillButton = ({
         height: "44px",
         padding: "11px 8px 11px 7px",
       }}
-      onClick={!disabled ? onClick : () => { }}
-
+      onClick={!disabled ? onClick : () => {}}
     >
       <Typography
         sx={{
@@ -130,7 +142,7 @@ export const OutlinedButton = ({
   radius = "6px",
   size = "14px",
   children,
-  onClick
+  onClick,
 }) => {
   return (
     <Box

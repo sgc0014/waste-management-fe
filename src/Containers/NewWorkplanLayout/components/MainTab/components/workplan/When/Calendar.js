@@ -431,7 +431,7 @@ function Calendar({
         <Typography
           sx={{ width: "100%", textAlign: "left", paddingBottom: "10px" }}
         >
-          {translate("Set Start & End Date for the Workplan?")}
+          {translate("Set Start & End Date for the Workplan")}
         </Typography>
         <Box>
           <Box display={"flex"} alignItems={"center"} gap={"20px"}>
@@ -577,11 +577,7 @@ function Calendar({
             alignItems={"flex-start"}
             gap={"20px"}
           >
-            <Box p={"0 20px"}>
-              <Typography sx={{ color: "#181C3280" }} fontSize={"14px"}>
-                Repeat Period
-              </Typography>
-            </Box>
+           
             <TimePart />
           </Box>
         </Box>
@@ -620,7 +616,7 @@ function Calendar({
                     textAlign: "center",
                   }}
                 >
-                  {translate("Set Start Day of the Week")}
+                  {translate("Set Work Days")}
                 </Typography>
                 <Box
                   display={"flex"}
@@ -787,7 +783,7 @@ function Calendar({
           minHeight={"300px"}
           pt={"35px"}
         >
-          <Typography>{translate("Run Workplan Instant")}</Typography>
+          <Typography>{translate("Set Instant WorkPlan")}</Typography>
           <img
             style={{ marginTop: "20px", width: "83px" }}
             src={Icon}

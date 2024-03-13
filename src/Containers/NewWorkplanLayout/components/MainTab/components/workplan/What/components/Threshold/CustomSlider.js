@@ -132,7 +132,7 @@ export default function CustomSlider({
         >
           <Box display={"flex"} flexDirection={"column"}>
             <Typography fontSize={"10px"} sx={{ color: "#222222" }}>
-              {translate("Min")}
+ {translate('Min')}
             </Typography>
             <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
               {value[0]}
@@ -183,7 +183,7 @@ export default function CustomSlider({
         >
           <Box display={"flex"} flexDirection={"column"}>
             <Typography fontSize={"10px"} sx={{ color: "#222222" }}>
-              {translate("Max")}
+{translate('Max')}
             </Typography>
             <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
               {finaltMax}
