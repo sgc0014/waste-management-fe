@@ -1536,5 +1536,11 @@
   "Must":"חובה",
   "Save Reason":"שמור סיבת איסו",
   "Assign":"שיוך",
-  "selected":"נבחרו"
+ "selected":"נבחרו",
+  "Range":"רמת",
+  "Assign Vehicles":"הקצאת רכבים",
+  "Are you sure you want to go back? Any changes made will be discarded.":"האם אתה בטוח שברצונך לבטל את תוכנית העבודה? כל השינויים ימחקו.",
+  "Are you sure you want to execute the workplan?":"האמת אתה בטח שברצונך להריץ את תוכנית העבודה?",
+  "Save Workplan":"שמור תוכנית עבודה",
+  "Hours": "שעות"
 }
