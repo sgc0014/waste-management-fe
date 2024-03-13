@@ -370,14 +370,14 @@ function PreviewWorkplan() {
             onClose={handleCloseExecuteModal}
             open={openExecute}
             onConfirm={handleConfirmExecute}
-            title={"Are you sure you want to execute the workplan?"}
+            title={translate("Are you sure you want to execute the workplan?")}
           />
           <CustomDialog
             onClose={handleCloseWarningModal}
             open={openWarning}
             onConfirm={handleClosePreview}
             title={
-              "Are you sure you want to go back? Any changes made will be discarded."
+             translate("Are you sure you want to go back? Any changes made will be discarded.")
             }
           />
           <Box
@@ -532,7 +532,7 @@ function PreviewWorkplan() {
                           {translate("Cities")}{" "}
                           <span style={{ fontSize: "11px" }}>
                             {selectedCity &&
-                              selectedCity?.length + "  selected"}
+                              selectedCity?.length + " " + translate("selected")}
                           </span>
                         </Typography>
                         <Typography
@@ -555,7 +555,7 @@ function PreviewWorkplan() {
                           <span style={{ fontSize: "11px" }}>
                             (
                             {selectedZone &&
-                              selectedZone?.length + "  selected"}
+                              selectedZone?.length +" " + translate("selected")}
                             )
                           </span>
                         </Typography>
@@ -583,7 +583,7 @@ function PreviewWorkplan() {
                           <span style={{ fontSize: "11px" }}>
                             (
                             {selectedSite &&
-                              selectedSite?.length + "  selected"}
+                              selectedSite?.length +" " + translate("selected")}
                             )
                           </span>
                         </Typography>
@@ -611,7 +611,7 @@ function PreviewWorkplan() {
                           <span style={{ fontSize: "11px" }}>
                             (
                             {selectedRegion &&
-                              selectedRegion?.length + "  selected"}
+                              selectedRegion?.length +" " + translate("selected")}
                             )
                           </span>
                         </Typography>
@@ -689,11 +689,11 @@ function PreviewWorkplan() {
                               }}
                             >
                               {repeat === "DAY"
-                                ? "Daily" +
+                                ? translate("Daily") +
                                   " " +
                                   `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`
                                 : repeat === "WEEK"
-                                ? "Weekly" +
+                                ? translate("Weekly") +
                                   " " +
                                   (day_week_month && !!day_week_month.length
                                     ? day_week_month.join(", ")
@@ -701,7 +701,7 @@ function PreviewWorkplan() {
                                   " " +
                                   `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`
                                 : repeat === "INSTANT"
-                                ? "Instant"
+                                ? translate("Instant")
                                 : "-"}
                             </Typography>
                           </Box>
@@ -1374,13 +1374,12 @@ function PreviewWorkplan() {
                     cursor: "pointer",
                     display: "flex",
                     alignItems: "center",
+                    direction:'ltr'
                   }}
                 >
-                  {true && (
                     <IconButton disableRipple>
                       <ArrowBackIosNewIcon style={{ width: "12px" }} />
                     </IconButton>
-                  )}
                   {!editWorkplanPressed
                     ? translate("Cancel")
                     : translate("Back to List")}

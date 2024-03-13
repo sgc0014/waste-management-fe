@@ -425,7 +425,6 @@ const ThresholdAdd = ({
         >
           {thresholdType.map((type, index) => (
             <Box>
-              {console.log('threshold_type==>', threshold_type, type)}
 
               <TypeButton
                 getColor={getColor}
@@ -442,7 +441,7 @@ const ThresholdAdd = ({
                 onClick={(e) =>
                   handleThresholdChange(type?.value, 'threshold_type')
                 }
-                title={type?.label}
+                title={translate(type?.label)}
                 active={threshold_type.includes(type?.value)}
               />
             </Box>
