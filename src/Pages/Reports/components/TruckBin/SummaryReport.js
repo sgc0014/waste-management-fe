@@ -79,25 +79,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
     }
     return null;
   };
-  console.log(
-    "selectedCity",
-    selectedCity.length,
-    "selectedZone==>",
-    selectedZone.length,
-    conditionForVisibility("city"),
-    conditionForVisibility("zone"),
-    (rows && !!rows.length
-      ? conditionForVisibility("city")
-        ? Object.keys(rows[0]).includes("CITY")
-        : false
-      : conditionForVisibility("city")) ?? true,
-      (rows && !!rows.length
-        ? conditionForVisibility("zone")
-          ? Object.keys(rows[0]).includes("ZONE")
-          : false
-        : true) ?? true
-  );
-
+ 
   useEffect(() => {
     setHeadCells([
       {
