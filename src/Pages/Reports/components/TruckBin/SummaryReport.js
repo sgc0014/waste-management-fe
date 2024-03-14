@@ -59,26 +59,27 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const [headCells, setHeadCells] = React.useState([]);
 
   const conditionForVisibility = (type) => {
-    if (selectedCity.length === 0 && selectedZone.length === 0) {
+    if (selectedCity.length === 0 && selectedZone.length === 0 && selectedRegion.length === 0 && selectedSite.length === 0) {
       return true;
     }
-    if (selectedCity.length !== 0 && selectedZone.length !== 0) {
+    if (selectedCity.length !== 0 && selectedZone.length !== 0 && selectedRegion.length !== 0 && selectedSite.length !== 0) {
       return true;
     }
-    if (selectedCity.length !== 0 && selectedZone.length === 0) {
-      if (type === "city") {
-        return true;
-      }
-      return false;
+    if (selectedCity.length !== 0 && type === "city") {
+      return true;
     }
-    if (selectedCity.length === 0 && selectedZone.length !== 0) {
-      if (type === "city") {
-        return false;
-      }
+    if (selectedZone.length !== 0 && type !== "city" && selectedRegion.length === 0 && selectedSite.length === 0) {
+      return true;
+    }
+    if (selectedRegion.length !== 0 && type === "region") {
+      return true;
+    }
+    if (selectedSite.length !== 0 && type === "site") {
       return true;
     }
     return null;
   };
+  
  
   useEffect(() => {
     setHeadCells([
@@ -122,6 +123,34 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
               : false
             : conditionForVisibility("zone")) ?? true,
         sortKey: "ZONE",
+      },
+      {
+        id: "REGION",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("Region"),
+        visible:
+          (rows && !!rows.length
+            ? conditionForVisibility("region")
+              ? Object.keys(rows[0]).includes("REGION")
+              : false
+            : conditionForVisibility("region")) ?? true,
+        sortKey: "REGION",
+      },
+      {
+        id: "SITE",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("Site"),
+        visible:
+          (rows && !!rows.length
+            ? conditionForVisibility("site")
+              ? Object.keys(rows[0]).includes("SITE")
+              : false
+            : conditionForVisibility("site")) ?? true,
+        sortKey: "SITE",
       },
       {
         id: "EVENT_START",
