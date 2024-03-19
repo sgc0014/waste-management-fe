@@ -17,7 +17,7 @@ function ViewLocationTypeModel(props) {
   const [customerGroups, setCustomerGroups] = useState([]);
 
   const [vehicleTypeName, setVehicleTypeName] = useState("");
-  const [disposalType, setDisposalType] = useState("");
+  const [disposalType, setDisposalType] = useState([]);
   const [truckMinWeight, setTruckMinWeight] = useState("");
   const [truckMaxWeight, setTruckMaxWeight] = useState("");
   const [manufacturer, setManufacturer] = useState([]);
@@ -30,7 +30,7 @@ function ViewLocationTypeModel(props) {
 
   useEffect(() => {
     setVehicleTypeName(locationTypeDetails?.name);
-    setDisposalType(locationTypeDetails?.disposal_type || "");
+    setDisposalType([locationTypeDetails?.disposal_type] || "");
 
     setCustomerGroups(
       locationTypeDetails?.customer?.map((data) => ({
@@ -86,12 +86,13 @@ function ViewLocationTypeModel(props) {
                   {translate("Disposal Type")}
                   <span className="require-star">*</span>
                 </Form.Label>
-                <Form.Control
-                  type="text"
-                  name="nameLocationType"
-                  placeholder="Name_Here"
-                  value={disposalType}
-                  readOnly
+                <CustomMultiSelect
+                  singleSelect
+                  options={[]}
+                  displayValue="name"
+                  selectedValues={disposalType}
+                  onSelect={(data) => setDisposalType(data)}
+                  onRemove={(data) => setDisposalType(data)}
                 />
               </Form.Group>
             </Col>
