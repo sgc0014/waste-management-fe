@@ -30,7 +30,8 @@ import {
   REMOVE_ALL_VEHICLE_TYPE,
   SET_DRIVER_PASSWORD,
   GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
-  GET_ALL_VEHICLE_MANUFACTURER
+  GET_ALL_VEHICLE_MANUFACTURER,
+  ALL_DISPOSAL_TYPE
 } from '../Action/types.js';
 
 const initialState = {
@@ -52,11 +53,17 @@ const initialState = {
   vehicleSchedule: [],
   getVehicleListRequestFail: false,
   DriverPassword: {},
-  allVehicleManufacturer: []
+  allVehicleManufacturer: [],
+  allDisposalType: [],
 };
 
 const fleetReducer = (state = initialState, action) => {
   switch (action.type) {
+    case ALL_DISPOSAL_TYPE:
+      return {
+        ...state,
+        allDisposalType: action.payload,
+      };
     case GET_ALL_VEHICLES_TYPES:
       return {
         ...state,

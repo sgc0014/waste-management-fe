@@ -438,7 +438,7 @@ function LocationTypes() {
                                   {/* )} */}
                                 </td>
                                 <td style={getLanguageBasedAlignmentTable()}>{data.name}</td>
-                                <td style={getLanguageBasedAlignmentTable()}>{data.disposal_type}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data.disposal_type ?data.disposal_type?.name : '-'}</td>
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="description-data">
                                     {data.truck_min_weight}
