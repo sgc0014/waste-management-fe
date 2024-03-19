@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 import {
   Button,
   Col,
@@ -7,37 +7,34 @@ import {
   Form,
   Nav,
   Row,
-  Table,
-} from "react-bootstrap";
-import { BiSearch } from "react-icons/bi";
-import { HiFilter } from "react-icons/hi";
-import { useDispatch, useSelector } from "react-redux";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { AddGroup, AddLocation, CustomizedButton } from "../../Components";
-import Header from "../../Components/Header";
-import useDebounce from "../../Components/useDebounce/useDebounce.js";
-import LayoutContainer from "../../Containers/LayoutContainer";
-import "../../Css/LocationTypes.css";
-import CustomPagination from "../../CustomPagination";
-import { CheckIsItAccessible } from "../../Helper.js";
+  Table
+} from 'react-bootstrap';
+import { BiSearch } from 'react-icons/bi';
+import { HiFilter } from 'react-icons/hi';
+import { useDispatch, useSelector } from 'react-redux';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { AddGroup, AddLocation, CustomizedButton } from '../../Components';
+import Header from '../../Components/Header';
+import useDebounce from '../../Components/useDebounce/useDebounce.js';
+import LayoutContainer from '../../Containers/LayoutContainer';
+import '../../Css/LocationTypes.css';
+import CustomPagination from '../../CustomPagination';
+import { CheckIsItAccessible } from '../../Helper.js';
 import {
   getAllVehicleManufacturer,
   getAllVehicleTypes,
-  setInitialVal,
-} from "../../Redux/Action/fleetTypeAction";
-import addIconColor from "../../assets/images/add-iconColor.svg";
-import {
-  getLanguageBasedAlignmentTable,
-  translate,
-} from "../../helpers/common";
-import AddLocationTypeModal from "./AddLocationTypeModal";
-import DeleteAllLocationTypeModel from "./DeleteAllLocationModel";
-import DeleteLocationTypeModel from "./DeleteLocationModel";
-import EditLocationTypeModal from "./EditLocationTypeModal";
-import FilterLocationTypeModel from "./FilterLocationTypeModel";
-import ViewLocationTypeModel from "./ViewLocationTypeModel";
-import moment from "moment";
+  setInitialVal
+} from '../../Redux/Action/fleetTypeAction';
+import addIconColor from '../../assets/images/add-iconColor.svg';
+import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
+import AddLocationTypeModal from './AddLocationTypeModal';
+import DeleteAllLocationTypeModel from './DeleteAllLocationModel';
+import DeleteLocationTypeModel from './DeleteLocationModel';
+import EditLocationTypeModal from './EditLocationTypeModal';
+import FilterLocationTypeModel from './FilterLocationTypeModel';
+import ViewLocationTypeModel from './ViewLocationTypeModel';
+import moment from 'moment';
 
 let PageSize = 10;
 function LocationTypes() {
@@ -45,14 +42,15 @@ function LocationTypes() {
 
   const { allLocationType, successAddLocationType, successAddLocation } =
     useSelector((state) => state.locationReducer);
-  const { allVehicleType } = useSelector((state) => state.fleetTypeReducer);
+  const { allVehicleType } =
+    useSelector((state) => state.fleetTypeReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
 
   const { total = 0, page = 1 } = allLocationType;
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [queryString, setQueryString] = useState("");
-  const [searchString, setSearchString] = useState("");
+  const [queryString, setQueryString] = useState('');
+  const [searchString, setSearchString] = useState('');
   const debouncedSearch = useDebounce(searchString, 600);
 
   const [selectAllLocationType, setSelectAllLocationType] = useState(false);
@@ -61,8 +59,8 @@ function LocationTypes() {
 
   const [visibilityFilterModel, setVisibilityFilterModel] = useState(false);
   const [filteredCustomers, setFilteredCustomers] = useState([]);
-  const [filteredCreatedBy, setFilteredCreatedBy] = useState("");
-  const [filteredAttribute, setFilteredAttribute] = useState("");
+  const [filteredCreatedBy, setFilteredCreatedBy] = useState('');
+  const [filteredAttribute, setFilteredAttribute] = useState('');
 
   const [visibilityAddLocationModel, setVisibilityAddLocationModel] =
     useState(false);
@@ -71,7 +69,7 @@ function LocationTypes() {
 
   const [visibilityAddLocationTypeModal, setVisibilityAddLocationTypeModal] =
     useState(false);
-  const [addLocationTypeModelBase, setAddLocationTypeModelBase] = useState("");
+  const [addLocationTypeModelBase, setAddLocationTypeModelBase] = useState('');
 
   const [visibilityEditLocationTypeModal, setVisibilityEditLocationTypeModal] =
     useState(false);
@@ -79,7 +77,7 @@ function LocationTypes() {
     {}
   );
   const [editLocationTypeModelBase, setEditLocationTypeModelBase] =
-    useState("");
+    useState('');
 
   const [visibilityViewLocationTypeModal, setVisibilityViewLocationTypeModal] =
     useState(false);
@@ -89,25 +87,25 @@ function LocationTypes() {
 
   const [
     visibilityDeleteLocationTypeModal,
-    setVisibilityDeleteLocationTypeModal,
+    setVisibilityDeleteLocationTypeModal
   ] = useState(false);
   const [locationTypeDetailsForDelete, setLocationTypeDetailsForDelete] =
     useState({});
   const [deleteLocationTypeModelBase, setDeleteLocationTypeModelBase] =
-    useState("");
+    useState('');
 
   const [
     visibilityDeleteAllLocationTypeModal,
-    setVisibilityDeleteAllLocationTypeModal,
+    setVisibilityDeleteAllLocationTypeModal
   ] = useState(false);
   const [visibilityEditLocationModel, setVisibilityEditLocationModel] =
     useState(false);
   const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] =
     useState(false);
-  const [AddLocationBtnType, setAddLocationBtnType] = useState("");
+  const [AddLocationBtnType, setAddLocationBtnType] = useState('');
   const [typeModalStatus, setTypeModalStatus] = useState(false);
   const [visibilityDeleteButton, setVisibilityDeleteButton] = useState(false);
-  const isExpired = !!(localStorage.getItem("is_expired") === "true");
+  const isExpired = !!(localStorage.getItem('is_expired') === 'true');
 
   useEffect(() => {
     const selectedItem = {};
@@ -121,8 +119,8 @@ function LocationTypes() {
   }, [selectAllLocationType]);
 
   useEffect(() => {
-    dispatch(getAllVehicleManufacturer());
-  }, []);
+    dispatch(getAllVehicleManufacturer())
+  }, [])
 
   useEffect(() => {
     let count = 0;
@@ -137,8 +135,8 @@ function LocationTypes() {
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
-      toast.success("Location_Added_Sucessfully.");
-      if (!(AddLocationBtnType === "save&add")) {
+      toast.success('Location_Added_Sucessfully.');
+      if (!(AddLocationBtnType === 'save&add')) {
         setVisibilityAddLocationModel(false);
       }
       // dispatch(setInitialVal());
@@ -163,15 +161,15 @@ function LocationTypes() {
     const selectedCustomersIds =
       filteredCustomers && filteredCustomers?.map((data) => data.id);
 
-    let queryString = "";
-    if (filteredCreatedBy !== "") {
-      queryString += "&created_by=" + filteredCreatedBy;
+    let queryString = '';
+    if (filteredCreatedBy !== '') {
+      queryString += '&created_by=' + filteredCreatedBy;
     }
-    if (filteredAttribute !== "") {
-      queryString += "&attribute=" + filteredAttribute;
+    if (filteredAttribute !== '') {
+      queryString += '&attribute=' + filteredAttribute;
     }
     if (filteredCustomers.length > 0) {
-      queryString += "&customer=" + selectedCustomersIds.join(",");
+      queryString += '&customer=' + selectedCustomersIds.join(',');
     }
 
     setQueryString(queryString);
@@ -182,10 +180,10 @@ function LocationTypes() {
 
   function handleCreateNewLocationTypeShow(type) {
     setAddLocationTypeModelBase(type);
-    if (type === "EDIT_LOCATION") {
+    if (type === 'EDIT_LOCATION') {
       setVisibilityEditLocationModel(false);
     }
-    if (type === "ADD_LOCATION") {
+    if (type === 'ADD_LOCATION') {
       setVisibilityAddLocationModel(false);
     }
     setVisibilityAddLocationTypeModel(true);
@@ -199,7 +197,7 @@ function LocationTypes() {
     }
   };
 
-  const roles = ["admin", "serviceProvider", "serviceProviderAdmin"];
+  const roles = ['admin', 'serviceProvider', 'serviceProviderAdmin'];
 
   return (
     <LayoutContainer>
@@ -214,22 +212,22 @@ function LocationTypes() {
                 <AddLocationTypeModal
                   visibility={visibilityAddLocationTypeModal}
                   onHide={() => {
-                    if (addLocationTypeModelBase === "ADD_LOCATION") {
+                    if (addLocationTypeModelBase === 'ADD_LOCATION') {
                       setVisibilityAddLocationModel(true);
                     }
                     setVisibilityAddLocationTypeModal(false);
-                    setAddLocationTypeModelBase("");
+                    setAddLocationTypeModelBase('');
                   }}
                   onCancel={() => {
-                    if (addLocationTypeModelBase === "ADD_LOCATION") {
+                    if (addLocationTypeModelBase === 'ADD_LOCATION') {
                       setVisibilityAddLocationModel(true);
                     }
                     setVisibilityAddLocationTypeModal(false);
-                    setAddLocationTypeModelBase("");
+                    setAddLocationTypeModelBase('');
                   }}
                   onSave={() => {
                     setVisibilityAddLocationTypeModal(false);
-                    setAddLocationTypeModelBase("");
+                    setAddLocationTypeModelBase('');
                     setCurrentPage(1);
                     dispatch(getAllVehicleTypes(1, PageSize));
                     setSelectedLocationTypeList({});
@@ -240,36 +238,36 @@ function LocationTypes() {
                 <EditLocationTypeModal
                   visibility={visibilityEditLocationTypeModal}
                   onHide={() => {
-                    if (editLocationTypeModelBase === "VIEW") {
+                    if (editLocationTypeModelBase === 'VIEW') {
                       setLocationTypeDetailsForView(locationTypeDetailsForEdit);
                       setVisibilityViewLocationTypeModal(false);
                     }
                     setVisibilityEditLocationTypeModal(false);
                     setLocationTypeDetailsForEdit({});
-                    setEditLocationTypeModelBase("");
+                    setEditLocationTypeModelBase('');
                   }}
                   onCancel={() => {
-                    if (editLocationTypeModelBase === "VIEW") {
+                    if (editLocationTypeModelBase === 'VIEW') {
                       setLocationTypeDetailsForView(locationTypeDetailsForEdit);
                       setVisibilityViewLocationTypeModal(true);
                     }
                     setVisibilityEditLocationTypeModal(false);
                     setLocationTypeDetailsForEdit({});
-                    setEditLocationTypeModelBase("");
+                    setEditLocationTypeModelBase('');
                   }}
                   onSave={() => {
                     dispatch(getAllVehicleTypes(1, PageSize));
                     setVisibilityEditLocationTypeModal(false);
                     setSelectedLocationTypeList({});
                     // dispatch(setInitialVal());
-                    setEditLocationTypeModelBase("");
+                    setEditLocationTypeModelBase('');
                   }}
                   onDelete={() => {
                     setLocationTypeDetailsForDelete(locationTypeDetailsForEdit);
-                    setDeleteLocationTypeModelBase("EDIT");
+                    setDeleteLocationTypeModelBase('EDIT');
                     setVisibilityEditLocationTypeModal(false);
                     setVisibilityDeleteLocationTypeModal(true);
-                    setEditLocationTypeModelBase("");
+                    setEditLocationTypeModelBase('');
                     setLocationTypeDetailsForEdit({});
                   }}
                   locationTypeDetails={locationTypeDetailsForEdit}
@@ -287,14 +285,14 @@ function LocationTypes() {
                     setLocationTypeDetailsForView({});
                   }}
                   onEdit={() => {
-                    setEditLocationTypeModelBase("VIEW");
+                    setEditLocationTypeModelBase('VIEW');
                     setLocationTypeDetailsForEdit(locationTypeDetailsForView);
                     setVisibilityEditLocationTypeModal(true);
                     setVisibilityViewLocationTypeModal(false);
                     setLocationTypeDetailsForView({});
                   }}
                   onDelete={() => {
-                    setDeleteLocationTypeModelBase("VIEW");
+                    setDeleteLocationTypeModelBase('VIEW');
                     setLocationTypeDetailsForDelete(locationTypeDetailsForView);
                     setVisibilityDeleteLocationTypeModal(true);
                     setVisibilityViewLocationTypeModal(false);
@@ -318,7 +316,7 @@ function LocationTypes() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder={translate("Search")}
+                        placeholder={translate('Search')}
                         onChange={(e) => handleSearch(e.target.value)}
                       />
                     </Form.Group>
@@ -330,7 +328,7 @@ function LocationTypes() {
                           setVisibilityFilterModel(!visibilityFilterModel)
                         }
                       >
-                        <HiFilter /> {translate("Filter")}
+                        <HiFilter /> {translate('Filter')}
                       </Button>
                       {visibilityFilterModel && (
                         <FilterLocationTypeModel
@@ -353,8 +351,8 @@ function LocationTypes() {
                     {visibilityDeleteButton ? (
                       <div className="delete-items">
                         <div>
-                          <span>{selectedLocationTypeCount}</span>{" "}
-                          {translate("Selected")}
+                          <span>{selectedLocationTypeCount}</span>{' '}
+                          {translate('Selected')}
                         </div>
                         <Button
                           className="btn-delete"
@@ -363,16 +361,19 @@ function LocationTypes() {
                             setVisibilityDeleteAllLocationTypeModal(true);
                           }}
                         >
-                          {translate("delete_selected")}
+                          {translate('delete_selected')}
                         </Button>
                       </div>
                     ) : (
                       <>
+
+
+
                         {!isExpired &&
-                          CheckIsItAccessible("add", "locationtype") && (
+                          CheckIsItAccessible('add', 'locationtype') && (
                             <CustomizedButton
                               icon={addIconColor}
-                              name={translate("Add Vehicle Type")}
+                              name={translate('Add Vehicle Type')}
                               className="btn btn-fill"
                               onClick={() =>
                                 setVisibilityAddLocationTypeModal(true)
@@ -396,29 +397,16 @@ function LocationTypes() {
                             }
                           />
                         </th>
-                        <th style={getLanguageBasedAlignmentTable()}>
-                          {translate("Vehicle_Type_Name")}
-                        </th>
-                        <th style={getLanguageBasedAlignmentTable()}>
-                          {translate("Disposal Type")}
-                        </th>
-                        <th style={getLanguageBasedAlignmentTable()}>
-                          {translate("Truck Min weight")}
-                        </th>
-                        <th style={getLanguageBasedAlignmentTable()}>
-                          {translate("Truck Max weight")}
-                        </th>
-                        <th style={getLanguageBasedAlignmentTable()}>
-                          {translate("Last Update")}
-                        </th>
-                        <th style={getLanguageBasedAlignmentTable()}>
-                          {translate("Actions")}
-                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Vehicle_Type_Name')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Disposal Type')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Truck Min weight')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Truck Max weight')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Last Update')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>{translate('Actions')}</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {allVehicleType?.results &&
-                      allVehicleType?.results.length > 0 ? (
+                      {allVehicleType?.results && allVehicleType?.results.length > 0 ? (
                         allVehicleType?.results.map((data, index) => {
                           return (
                             <>
@@ -440,23 +428,17 @@ function LocationTypes() {
                                       }
                                       setSelectedLocationTypeList({
                                         ...selectedLocationTypeList,
-                                        [data.id]: e.target.checked,
+                                        [data.id]: e.target.checked
                                       });
                                     }}
-                                    checked={selectedLocationTypeList[data.id]}
+                                    checked={
+                                      selectedLocationTypeList[data.id]
+                                    }
                                   />
                                   {/* )} */}
                                 </td>
-                                <td style={getLanguageBasedAlignmentTable()}>
-                                  {data.name}
-                                </td>
-                                <td style={getLanguageBasedAlignmentTable()}>
-                                  {data.disposal_type
-                                    ? data.disposal_type
-                                        ?.map((d) => d?.name)
-                                        .join(", ")
-                                    : "-"}
-                                </td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data.name}</td>
+                                <td style={getLanguageBasedAlignmentTable()}>{data.disposal_type ?data.disposal_type?.name : '-'}</td>
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="description-data">
                                     {data.truck_min_weight}
@@ -470,7 +452,7 @@ function LocationTypes() {
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="date-data">
                                     {moment(data.updated_at).format(
-                                      "DD-MM-YYYY hh:mm:ss"
+                                      'DD-MM-YYYY hh:mm:ss'
                                     )}
                                   </p>
                                 </td>
@@ -480,9 +462,10 @@ function LocationTypes() {
                                       variant=""
                                       id="dropdown-basic"
                                     >
-                                      {translate("Action")}
+                                      {translate('Action')}
                                     </Dropdown.Toggle>
                                     <Dropdown.Menu>
+
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
@@ -492,7 +475,7 @@ function LocationTypes() {
                                           setLocationTypeDetailsForView(data);
                                         }}
                                       >
-                                        {translate("View")}
+                                        {translate('View')}
                                       </Dropdown.Item>
 
                                       <Dropdown.Item
@@ -504,20 +487,20 @@ function LocationTypes() {
                                           );
                                         }}
                                       >
-                                        {translate("Edit")}
+                                        {translate('Edit')}
                                       </Dropdown.Item>
                                       {(roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
-                                          "delete",
-                                          "location"
+                                          'delete',
+                                          'location'
                                         )) ||
-                                      (AuthData?.role === "customer" &&
-                                        AuthData?.user_id ===
+                                        (AuthData?.role === 'customer' &&
+                                          AuthData?.user_id ===
                                           data?.created_by?.id &&
-                                        CheckIsItAccessible(
-                                          "delete",
-                                          "location"
-                                        )) ? (
+                                          CheckIsItAccessible(
+                                            'delete',
+                                            'location'
+                                          )) ? (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {
@@ -529,10 +512,10 @@ function LocationTypes() {
                                             );
                                           }}
                                         >
-                                          {translate("Delete")}
+                                          {translate('Delete')}
                                         </Dropdown.Item>
                                       ) : (
-                                        ""
+                                        ''
                                       )}
                                     </Dropdown.Menu>
                                   </Dropdown>
@@ -545,7 +528,7 @@ function LocationTypes() {
                         <tr>
                           <td colSpan="7">
                             <div className="no-record-found">
-                              <p>{translate("no_record_found")}</p>
+                              <p>{translate('no_record_found')}</p>
                             </div>
                           </td>
                         </tr>
@@ -572,14 +555,14 @@ function LocationTypes() {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    {translate("Created_by")}{" "}
-                    <button>{translate("Projaix")}</button>{" "}
+                    {translate('Created_by')}{' '}
+                    <button>{translate('Projaix')}</button>{' '}
                   </p>
                 </div>
                 <div className="footer-right">
-                  <Nav.Link>{translate("About")}</Nav.Link>
-                  <Nav.Link>{translate("Support")}</Nav.Link>
-                  <Nav.Link>{translate("Purchase")}</Nav.Link>
+                  <Nav.Link>{translate('About')}</Nav.Link>
+                  <Nav.Link>{translate('Support')}</Nav.Link>
+                  <Nav.Link>{translate('Purchase')}</Nav.Link>
                 </div>
               </div>
             </Col>
@@ -608,22 +591,22 @@ function LocationTypes() {
               <AddLocationTypeModal
                 visibility={visibilityAddLocationTypeModel}
                 onHide={() => {
-                  if (addLocationTypeModelBase === "ADD_LOCATION") {
+                  if (addLocationTypeModelBase === 'ADD_LOCATION') {
                     setVisibilityAddLocationModel(true);
                   }
                   setVisibilityAddLocationTypeModel(false);
-                  setAddLocationTypeModelBase("");
+                  setAddLocationTypeModelBase('');
                 }}
                 onCancel={() => {
-                  if (addLocationTypeModelBase === "ADD_LOCATION") {
+                  if (addLocationTypeModelBase === 'ADD_LOCATION') {
                     setVisibilityAddLocationModel(true);
                   }
                   setVisibilityAddLocationTypeModel(false);
-                  setAddLocationTypeModelBase("");
+                  setAddLocationTypeModelBase('');
                 }}
                 onSave={() => {
                   setVisibilityAddLocationTypeModel(false);
-                  setAddLocationTypeModelBase("");
+                  setAddLocationTypeModelBase('');
                 }}
               />
             )}
@@ -636,26 +619,26 @@ function LocationTypes() {
           <DeleteLocationTypeModel
             visibility={visibilityDeleteLocationTypeModal}
             onHide={() => {
-              if (deleteLocationTypeModelBase === "EDIT") {
+              if (deleteLocationTypeModelBase === 'EDIT') {
                 setLocationTypeDetailsForEdit(locationTypeDetailsForDelete);
                 setVisibilityEditLocationTypeModal(true);
-              } else if (deleteLocationTypeModelBase === "VIEW") {
+              } else if (deleteLocationTypeModelBase === 'VIEW') {
                 setLocationTypeDetailsForView(locationTypeDetailsForDelete);
                 setVisibilityViewLocationTypeModal(true);
               }
-              setDeleteLocationTypeModelBase("");
+              setDeleteLocationTypeModelBase('');
               setLocationTypeDetailsForDelete({});
               setVisibilityDeleteLocationTypeModal(false);
             }}
             onCancel={() => {
-              if (deleteLocationTypeModelBase === "EDIT") {
+              if (deleteLocationTypeModelBase === 'EDIT') {
                 setLocationTypeDetailsForEdit(locationTypeDetailsForDelete);
                 setVisibilityEditLocationTypeModal(true);
-              } else if (deleteLocationTypeModelBase === "VIEW") {
+              } else if (deleteLocationTypeModelBase === 'VIEW') {
                 setLocationTypeDetailsForView(locationTypeDetailsForDelete);
                 setVisibilityViewLocationTypeModal(true);
               }
-              setDeleteLocationTypeModelBase("");
+              setDeleteLocationTypeModelBase('');
               setLocationTypeDetailsForDelete({});
               setVisibilityDeleteLocationTypeModal(false);
             }}
