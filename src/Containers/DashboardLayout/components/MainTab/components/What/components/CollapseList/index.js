@@ -21,6 +21,7 @@ import { translate } from "../../../../../../../../helpers/common";
 import { setWorkplanAllFilter } from "../../../../../../../../Redux/Action/workplanAction";
 import { Data } from "@react-google-maps/api";
 import { useLocation } from "react-router-dom";
+import { ArrowForward } from "@mui/icons-material";
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -74,7 +75,8 @@ const CollapseList = ({
           data
             .find((value) => value?.name === el || value === el)
             ?.toLowerCase()
-      ).map(d => (translate(d)))
+      )
+      .map((d) => translate(d))
       .join(", ");
   };
   useEffect(() => {
@@ -94,7 +96,6 @@ const CollapseList = ({
 
   const location = useLocation();
 
-
   return (
     <Box>
       {enableTab === activeTab ? (
@@ -112,15 +113,19 @@ const CollapseList = ({
                 handleSetTab(null);
               }}
             >
-              <ArrowBackIosNewIcon sx={{ width: "10px", height: "10px" }} />
+              {localStorage.getItem("language") === "he" ? (
+                <ArrowForwardIos sx={{ width: "10px", height: "10px" }} />
+              ) : (
+                <ArrowBackIosNewIcon sx={{ width: "10px", height: "10px" }} />
+              )}
               <Typography3
                 sx={{ fontWeight: 400, textTransform: "capitalize" }}
               >
-                {title ? translate(title) ?? translate("Truck Disposals") : ''}
+                {title ? translate(title) ?? translate("Truck Disposals") : ""}
               </Typography3>
             </Button>
             <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
-              ({selectedData ? selectedData.length : ''}){translate("Selected")}
+              ({selectedData ? selectedData.length : ""}){translate("Selected")}
             </Typography1>
             {handleSelectAll && (
               <Button onClick={() => handleSelectAll()}>
@@ -161,8 +166,7 @@ const CollapseList = ({
             overflow={"auto"}
             key={filtered.length}
             maxHeight={"270px"}
-            pr={'15px'}
-
+            pr={"15px"}
           >
             {console.log("filtered===>", filtered, selectedData)}
             {filtered.map((vechile) => {
@@ -175,6 +179,7 @@ const CollapseList = ({
               }
 
               const label = vechile?.name ?? vechile;
+              const display =vechile?.name ?? vechile?.value ?? vechile
               return (
                 <Box
                   key={label}
@@ -184,10 +189,9 @@ const CollapseList = ({
                   justifyContent={"space-between"}
                   p={"16px 0"}
                   borderBottom={"1px solid #E2E2E2"}
-                  flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
                 >
                   <Typography3 active={selected}>
-                    {vechile?.name ?? vechile?.value ?? vechile}
+                    {translate(display)}
                     {selected && (
                       <DoneIcon
                         fontSize="small"
@@ -269,7 +273,6 @@ const CollapseList = ({
             justifyContent={"space-between"}
             p={"16px 0"}
             borderBottom={"1px solid #E2E2E2"}
-            flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
           >
             <Button
               onClick={() => {
@@ -278,39 +281,53 @@ const CollapseList = ({
                   handleAddParentData();
                 }
               }}
-              sx={{ flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row' }}
             >
               <Typography3
                 active={parentSelected}
                 sx={{ textTransform: "capitalize" }}
               >
-                {title ? translate(title) : ''}
+                {title ? translate(title) : ""}
                 <Typography1
                   component={"span"}
                   sx={{ fontWeight: 400 }}
                   color={parentSelected ? "success.main" : "grey1.main"}
                 >
                   {selectedData.length > 0
-                    ? `(${showSelected
-                      ? selectedData &&
-                      showSelected &&
-                      findSelectedName(selectedData)
-                      : selectedData.length
-                    })`
+                    ? `(${
+                        showSelected
+                          ? selectedData &&
+                            showSelected &&
+                            findSelectedName(selectedData)
+                          : selectedData.length
+                      })`
                     : ""}
                 </Typography1>
               </Typography3>
-              {
+              {localStorage.getItem("language") === "he" ? (
+                <ArrowBackIosNewIcon
+                  sx={{
+                    width: "12px",
+                    height: "12px",
+                    marginLeft:
+                      localStorage.getItem("language") === "he" ? "0px" : "5px",
+                    marginRight:
+                      localStorage.getItem("language") === "he" ? "5px" : "0px",
+                    color: "black",
+                  }}
+                />
+              ) : (
                 <ArrowForwardIos
                   sx={{
                     width: "12px",
                     height: "12px",
-                    marginLeft: localStorage.getItem('language') === 'he' ? "0px" : '5px',
-                    marginRight: localStorage.getItem('language') === 'he' ? "5px" : '0px',
+                    marginLeft:
+                      localStorage.getItem("language") === "he" ? "0px" : "5px",
+                    marginRight:
+                      localStorage.getItem("language") === "he" ? "5px" : "0px",
                     color: "black",
                   }}
                 />
-              }
+              )}
 
               {parentSelected && (
                 <DoneIcon
