@@ -1202,18 +1202,12 @@ const RegionSection = ({
             </Box>
           ))}
       </Box>
-      <Box>
+      <Box pt={"26px"}>
         <Tooltip title={selectedVechile?.join(",")}>
           <Typography5
             sx={{
               color: "#717171",
-              fontSize: "14px",
-              margin: "1rem 0",
-              padding: "15px 0 14px",
-              fontFamily: "Poppins",
-              fontStyle: "normal",
-              fontWeight: "400",
-              lineHeight: "normal",
+             
             }}
           >
             {selectedVechile?.length} {translate("Region selected")} :{" "}
@@ -1362,18 +1356,12 @@ const SiteSection = ({
             </Box>
           ))}
       </Box>
-      <Box>
+      <Box pt={"26px"}>
         <Tooltip title={selectedVechile?.join(",")}>
           <Typography5
             sx={{
               color: "#717171",
-              fontSize: "14px",
-              margin: "1rem 0",
-              padding: "15px 0 14px",
-              fontFamily: "Poppins",
-              fontStyle: "normal",
-              fontWeight: "400",
-              lineHeight: "normal",
+              
             }}
           >
             {selectedVechile?.length} {translate("Site selected")} :{" "}

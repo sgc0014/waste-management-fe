@@ -152,9 +152,10 @@ export default function TruckReport() {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
-      const finalZoneId =
+    const finalZoneId =
       !!selectedZone.length && !!Zones.length
-        ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length && Zones.filter((d) => selectedZone?.includes(d?.name))
+        ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length &&
+          Zones.filter((d) => selectedZone?.includes(d?.name))
             .map((el) => el?.id)
             .reduce((f, s) => `${f}','${s}`)
         : undefined;
@@ -195,17 +196,15 @@ export default function TruckReport() {
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
-   
-        const finalVehicleId =
-        !!selectedVechile.length && !!Vehicles.length
-          ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
-              .length &&
-            Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
-              (el) => el?.id
-            )
+
+    const finalVehicleId =
+      !!selectedVechile.length && !!Vehicles.length
+        ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+            .length &&
+          Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+            .map((el) => el?.id)
             .reduce((f, s) => `${f}','${s}`)
-    
-          : undefined;
+        : undefined;
     const finalMeasure = !!selectedMeasures.length
       ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -243,9 +242,7 @@ export default function TruckReport() {
       region: finalRegion ? "'" + finalRegion + "'" : undefined,
       region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-    vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
-
-
+      vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
 
       occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
       occurence_to: selectedDate?.dateTo ?? "2022-01-01",
@@ -786,7 +783,16 @@ export function EnhancedTableToolbar(props) {
           flexDirection:
             localStorage.getItem("language") === "he" ? "row-reverse" : "row",
         }}
-        startIcon={<img alt="showing" src={showingIcon} />}
+        startIcon={
+          <img
+            style={{
+              marginLeft:
+                localStorage.getItem("language") === "he" ? "9px" : "0px",
+            }}
+            alt="showing"
+            src={showingIcon}
+          />
+        }
         onClick={handleClick}
       >
         <Typography fontSize={"small"} textTransform={"capitalize"}>

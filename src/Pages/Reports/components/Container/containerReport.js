@@ -211,18 +211,15 @@ export default function ContainerReport() {
       !!selectedVechile.length && !selectedVechile.includes("all")
         ? !!selectedVechile.reduce((f, s) => `${f}','${s}`).length &&
           selectedVechile.reduce((f, s) => `${f}','${s}`)
-          
         : undefined;
-        const finalVehicleId =
-        !!selectedVechile.length && !!Vehicles.length
-          ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
-              .length &&
-            Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
-              (el) => el?.id
-            )
+    const finalVehicleId =
+      !!selectedVechile.length && !!Vehicles.length
+        ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+            .length &&
+          Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+            .map((el) => el?.id)
             .reduce((f, s) => `${f}','${s}`)
-    
-          : undefined;
+        : undefined;
     const finalDriverClass = !!selectedDriverClass.length
       ? selectedDriverClass.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -324,7 +321,7 @@ export default function ContainerReport() {
 
       driver_list: finalDriverClass ? "'" + finalDriverClass + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-    vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
+      vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
       occurence_to: selectedDate?.dateTo ?? "2022-01-01",
       total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,
@@ -679,7 +676,16 @@ export function EnhancedTableToolbar(props) {
     >
       <Button
         sx={{ background: (theme) => theme.palette.grey2.main }}
-        startIcon={<img alt="showing" src={showingIcon} />}
+        startIcon={
+          <img
+            alt="showing"
+            style={{
+              marginLeft:
+                localStorage.getItem("language") === "he" ? "9px" : "0px",
+            }}
+            src={showingIcon}
+          />
+        }
         onClick={handleClick}
       >
         <Typography fontSize={"small"} textTransform={"capitalize"}>

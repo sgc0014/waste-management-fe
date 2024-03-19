@@ -328,10 +328,7 @@ const ClassesComponent = ({
                 showSelected={true}
                 customValue={true}
               />
-              {console.log(
-                "filterState[option?.showOnlyName]",
-                filterState[option?.showOnlyName]
-              )}
+             
             </>
           ))}
           <CollapseList
