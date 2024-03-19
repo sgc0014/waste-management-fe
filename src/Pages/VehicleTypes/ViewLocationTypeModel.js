@@ -30,7 +30,7 @@ function ViewLocationTypeModel(props) {
 
   useEffect(() => {
     setVehicleTypeName(locationTypeDetails?.name);
-    setDisposalType([locationTypeDetails?.disposal_type] || "");
+    setDisposalType(locationTypeDetails?.disposal_type || []);
 
     setCustomerGroups(
       locationTypeDetails?.customer?.map((data) => ({
@@ -87,7 +87,6 @@ function ViewLocationTypeModel(props) {
                   <span className="require-star">*</span>
                 </Form.Label>
                 <CustomMultiSelect
-                  singleSelect
                   options={[]}
                   displayValue="name"
                   selectedValues={disposalType}
