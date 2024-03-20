@@ -578,6 +578,7 @@ const CitySection = ({
               fontStyle: "normal",
               fontWeight: "400",
               lineHeight: "normal",
+              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left'
             }}
           >
             {selectedCity?.length} {translate("City selected")} :{" "}
@@ -738,6 +739,8 @@ const SmallCitySection = ({
               fontStyle: "normal",
               fontWeight: "400",
               lineHeight: "normal",
+              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left'
+
             }}
           >
             {selectedCity?.length} {translate("City selected")} :{" "}
@@ -896,6 +899,8 @@ const ZoneSection = ({
               fontStyle: "normal",
               fontWeight: "400",
               lineHeight: "normal",
+              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left'
+
             }}
           >
             {selectedZone?.length} {translate("Zone selected")} :{" "}
@@ -1061,6 +1066,8 @@ const SiteSection = ({
               fontStyle: "normal",
               fontWeight: "400",
               lineHeight: "normal",
+              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left'
+
             }}
           >
             {selectedVechile?.length} {translate("Site selected")} :{" "}
@@ -1225,6 +1232,8 @@ const RegionSection = ({
               fontStyle: "normal",
               fontWeight: "400",
               lineHeight: "normal",
+              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left'
+
             }}
           >
             {selectedVechile?.length} {translate("Region selected")} :{" "}

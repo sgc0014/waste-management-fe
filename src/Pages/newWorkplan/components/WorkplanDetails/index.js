@@ -332,7 +332,7 @@ function WorkplanDetails() {
                 ? moment(
                     completedDetails?.previous_workplan_result_date
                   ).format('LLLL')
-                : 'No result'}
+                : translate('No result')}
             </Link>
           </Typography>
           <IconButton>
@@ -376,7 +376,7 @@ function WorkplanDetails() {
                   ? moment(
                       completedDetails?.latest_workplan_result_date
                     ).format('LLLL')
-                  : 'No result'}
+                  : translate('No result')}
               </Link>
             </Typography>
             <IconButton>
@@ -744,7 +744,7 @@ function WorkplanDetails() {
             </Box>
           </Box>
         ) : (
-          <Box textAlign={'left'}>
+          <Box textAlign={localStorage.getItem('language') === 'he' ? 'right' :'left'}>
             <Typography fontSize={'18px'}>{translate('Details')}</Typography>
             <Box
               width={'100%'}

@@ -69,7 +69,8 @@ function BootstrapDialogTitle(props) {
           onClick={onClose}
           sx={{
             position: "absolute",
-            right: 8,
+            right: localStorage.getItem("language") === "he" ? "unset" : 8,
+            left: localStorage.getItem("language") === "he" ? 8 : "unset",
             top: 8,
             color: (theme) => theme.palette.grey[500],
           }}
@@ -139,7 +140,8 @@ const AccordionSummary = styled((props) => <MuiAccordionSummary {...props} />)(
       backgroundColor: "grey",
       height: "2px",
       position: "absolute",
-      left: "0",
+      left:localStorage.getItem('language') === 'he' ? 'unset': "0",
+      right:localStorage.getItem('language') === 'he' ? '0': "unset",
       bottom: "0",
     },
   })
@@ -299,7 +301,6 @@ function PreviewWorkplan() {
     );
     dispatch(
       saveWorkplanSave(() => {
-       
         handleClose();
         toast.success(
           editWorkplan
@@ -376,9 +377,9 @@ function PreviewWorkplan() {
             onClose={handleCloseWarningModal}
             open={openWarning}
             onConfirm={handleClosePreview}
-            title={
-             translate("Are you sure you want to go back? Any changes made will be discarded.")
-            }
+            title={translate(
+              "Are you sure you want to go back? Any changes made will be discarded."
+            )}
           />
           <Box
             sx={{
@@ -501,7 +502,8 @@ function PreviewWorkplan() {
                   <Typography>{translate("Where")}</Typography>
                   <Typography
                     sx={{
-                      marginLeft: "auto",
+                      marginLeft: localStorage.getItem('language') === 'he' ?'unset' : "auto",
+                      marginRight: localStorage.getItem('language') === 'he' ?'auto' : "unset",
 
                       fontSize: "15px",
                     }}
@@ -514,7 +516,15 @@ function PreviewWorkplan() {
                   </Typography>
                 </AccordionSummary>
                 <AccordionDetails>
-                  <Grid container sx={{ textAlign: "left" }}>
+                  <Grid
+                    container
+                    sx={{
+                      textAlign:
+                        localStorage.getItem("language") === "he"
+                          ? "right"
+                          : "left",
+                    }}
+                  >
                     <Grid
                       item
                       sx={{
@@ -532,7 +542,9 @@ function PreviewWorkplan() {
                           {translate("Cities")}{" "}
                           <span style={{ fontSize: "11px" }}>
                             {selectedCity &&
-                              selectedCity?.length + " " + translate("selected")}
+                              selectedCity?.length +
+                                " " +
+                                translate("selected")}
                           </span>
                         </Typography>
                         <Typography
@@ -555,7 +567,9 @@ function PreviewWorkplan() {
                           <span style={{ fontSize: "11px" }}>
                             (
                             {selectedZone &&
-                              selectedZone?.length +" " + translate("selected")}
+                              selectedZone?.length +
+                                " " +
+                                translate("selected")}
                             )
                           </span>
                         </Typography>
@@ -583,7 +597,9 @@ function PreviewWorkplan() {
                           <span style={{ fontSize: "11px" }}>
                             (
                             {selectedSite &&
-                              selectedSite?.length +" " + translate("selected")}
+                              selectedSite?.length +
+                                " " +
+                                translate("selected")}
                             )
                           </span>
                         </Typography>
@@ -611,7 +627,9 @@ function PreviewWorkplan() {
                           <span style={{ fontSize: "11px" }}>
                             (
                             {selectedRegion &&
-                              selectedRegion?.length +" " + translate("selected")}
+                              selectedRegion?.length +
+                                " " +
+                                translate("selected")}
                             )
                           </span>
                         </Typography>
@@ -657,7 +675,15 @@ function PreviewWorkplan() {
                   <Typography>{translate("When")}</Typography>
                 </AccordionSummary>
                 <AccordionDetails>
-                  <Grid container sx={{ textAlign: "left" }}>
+                  <Grid
+                    container
+                    sx={{
+                      textAlign:
+                        localStorage.getItem("language") === "he"
+                          ? "right"
+                          : "left",
+                    }}
+                  >
                     <Grid
                       item
                       sx={{
@@ -825,7 +851,11 @@ function PreviewWorkplan() {
                               <Box
                                 sx={{
                                   margin: "1.3rem !important",
-                                  textAlign: "left",
+
+                                  textAlign:
+                                    localStorage.getItem("language") === "he"
+                                      ? "right"
+                                      : "left",
                                 }}
                               >
                                 {/* <Typography
@@ -858,7 +888,13 @@ function PreviewWorkplan() {
                                           alt="clock"
                                           style={{
                                             marginRight: "7px",
-                                            textAlign: "left",
+
+                                            textAlign:
+                                              localStorage.getItem(
+                                                "language"
+                                              ) === "he"
+                                                ? "right"
+                                                : "left",
                                           }}
                                         />{" "}
                                         {threshold?.rules[index]?.name}
@@ -936,7 +972,10 @@ function PreviewWorkplan() {
                           sx={{
                             textDecoration: "underline",
                             cursor: "pointer",
-                            textAlign: "right",
+                            textAlign:
+                              localStorage.getItem("language") === "he"
+                                ? "left"
+                                : "right",
                           }}
                           onClick={() => {
                             handleEdit("what");
@@ -974,7 +1013,10 @@ function PreviewWorkplan() {
                               <Box
                                 sx={{
                                   margin: "1.3rem !important",
-                                  textAlign: "left",
+                                  textAlign:
+                                    localStorage.getItem("language") === "he"
+                                      ? "right"
+                                      : "left",
                                 }}
                               >
                                 <Typography
@@ -988,7 +1030,11 @@ function PreviewWorkplan() {
                                     alt="clock"
                                     style={{
                                       marginRight: "7px",
-                                      textAlign: "left",
+                                      textAlign:
+                                        localStorage.getItem("language") ===
+                                        "he"
+                                          ? "right"
+                                          : "left",
                                     }}
                                   />{" "}
                                   {threshold?.name}
@@ -999,7 +1045,10 @@ function PreviewWorkplan() {
                                     fontSize: "14px",
                                     color: "lightgray",
                                     marignLeft: "14px",
-                                    textAlign: "left",
+                                    textAlign:
+                                      localStorage.getItem("language") === "he"
+                                        ? "right"
+                                        : "left",
                                   }}
                                 >
                                   <li>
@@ -1017,7 +1066,10 @@ function PreviewWorkplan() {
                           sx={{
                             textDecoration: "underline",
                             cursor: "pointer",
-                            textAlign: "right",
+                            textAlign:
+                              localStorage.getItem("language") === "he"
+                                ? "left"
+                                : "right",
                           }}
                           onClick={() => {
                             handleEdit("what");
@@ -1034,7 +1086,15 @@ function PreviewWorkplan() {
                     </Grid>
 
                     <Grid item container xs={6}>
-                      <Grid container sx={{ textAlign: "left" }}>
+                      <Grid
+                        container
+                        sx={{
+                          textAlign:
+                            localStorage.getItem("language") === "he"
+                              ? "right"
+                              : "left",
+                        }}
+                      >
                         <Grid
                           item
                           sx={{
@@ -1063,7 +1123,7 @@ function PreviewWorkplan() {
                                 marignLeft: "7px",
                               }}
                             >
-                              <li>{translate("Fatest Route")}</li>
+                              <li>{translate("Fastest Route")}</li>
                               {/* <li>Managed Route 1</li>
                         <ul
                           style={{
@@ -1118,7 +1178,13 @@ function PreviewWorkplan() {
                         item
                         container
                         xs={5}
-                        sx={{ flexDirection: "column", textAlign: "left" }}
+                        sx={{
+                          flexDirection: "column",
+                          textAlign:
+                            localStorage.getItem("language") === "he"
+                              ? "right"
+                              : "left",
+                        }}
                       >
                         <Typography>
                           {" "}
@@ -1155,7 +1221,10 @@ function PreviewWorkplan() {
                           sx={{
                             textDecoration: "underline",
                             cursor: "pointer",
-                            textAlign: "right",
+                            textAlign:
+                              localStorage.getItem("language") === "he"
+                                ? "left"
+                                : "right",
                           }}
                           onClick={() => {
                             handleEdit("what");
@@ -1184,8 +1253,27 @@ function PreviewWorkplan() {
                   <Typography>{translate("Whom")}</Typography>
                 </AccordionSummary>
                 <AccordionDetails>
-                  <Grid container sx={{ textAlign: "left" }} xs={12}>
-                    <Grid item container xs={6} sx={{ textAlign: "left" }}>
+                  <Grid
+                    container
+                    sx={{
+                      textAlign:
+                        localStorage.getItem("language") === "he"
+                          ? "right"
+                          : "left",
+                    }}
+                    xs={12}
+                  >
+                    <Grid
+                      item
+                      container
+                      xs={6}
+                      sx={{
+                        textAlign:
+                          localStorage.getItem("language") === "he"
+                            ? "right"
+                            : "left",
+                      }}
+                    >
                       <Grid
                         item
                         sx={{
@@ -1249,7 +1337,10 @@ function PreviewWorkplan() {
                           sx={{
                             textDecoration: "underline",
                             cursor: "pointer",
-                            textAlign: "right",
+                            textAlign:
+                              localStorage.getItem("language") === "he"
+                                ? "left"
+                                : "right",
                           }}
                           onClick={() => {
                             handleEdit("whom");
@@ -1264,7 +1355,17 @@ function PreviewWorkplan() {
                         </Typography>
                       </Grid>
                     </Grid>
-                    <Grid item container xs={6} sx={{ textAlign: "left" }}>
+                    <Grid
+                      item
+                      container
+                      xs={6}
+                      sx={{
+                        textAlign:
+                          localStorage.getItem("language") === "he"
+                            ? "right"
+                            : "left",
+                      }}
+                    >
                       <Grid
                         item
                         sx={{
@@ -1328,7 +1429,10 @@ function PreviewWorkplan() {
                           sx={{
                             textDecoration: "underline",
                             cursor: "pointer",
-                            textAlign: "right",
+                            textAlign:
+                              localStorage.getItem("language") === "he"
+                                ? "left"
+                                : "right",
                           }}
                           onClick={() => {
                             handleEdit("whom");
@@ -1374,12 +1478,12 @@ function PreviewWorkplan() {
                     cursor: "pointer",
                     display: "flex",
                     alignItems: "center",
-                    direction:'ltr'
+                    direction: "ltr",
                   }}
                 >
-                    <IconButton disableRipple>
-                      <ArrowBackIosNewIcon style={{ width: "12px" }} />
-                    </IconButton>
+                  <IconButton disableRipple>
+                    <ArrowBackIosNewIcon style={{ width: "12px" }} />
+                  </IconButton>
                   {!editWorkplanPressed
                     ? translate("Cancel")
                     : translate("Back to List")}
@@ -1429,24 +1533,26 @@ function PreviewWorkplan() {
                   <img src={chargerSvg} alt="charger" />
                   {translate("Execute Now")}
                 </Typography>
-               {editWorkplan &&  <Typography
-                  sx={{
-                    height: "40px",
-                    borderRadius: "40px",
-                    padding: "8px 16px 8px 21px",
-                    backgroundColor: !editWorkplan ? "#F0EBFB" : "#7239EA",
+                {editWorkplan && (
+                  <Typography
+                    sx={{
+                      height: "40px",
+                      borderRadius: "40px",
+                      padding: "8px 16px 8px 21px",
+                      backgroundColor: !editWorkplan ? "#F0EBFB" : "#7239EA",
 
-                    cursor: !editWorkplan ? "not-allowed" : "pointer",
-                    pointerEvents: !editWorkplan ? "none" : "auto",
-                    color: "white",
-                  }}
-                  onClick={() => {
-                    saveWorkplanAndExecuteStart()
-                  }}
-                >
-                  {" "}
-                  {translate("Save and Execute Now")}
-                </Typography>}
+                      cursor: !editWorkplan ? "not-allowed" : "pointer",
+                      pointerEvents: !editWorkplan ? "none" : "auto",
+                      color: "white",
+                    }}
+                    onClick={() => {
+                      saveWorkplanAndExecuteStart();
+                    }}
+                  >
+                    {" "}
+                    {translate("Save and Execute Now")}
+                  </Typography>
+                )}
               </Box>
             </Box>
           </Box>
@@ -1457,6 +1563,10 @@ function PreviewWorkplan() {
               onClose={handleClose}
               aria-labelledby="customized-dialog-title"
               open={open}
+              style={{
+                direction:
+                  localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+              }}
             >
               <BootstrapDialogTitle
                 id="customized-dialog-title"
@@ -1466,7 +1576,13 @@ function PreviewWorkplan() {
                   ? translate("Save Workplan")
                   : translate("Add Workplan to list")}
               </BootstrapDialogTitle>
-              <DialogContent dividers>
+              <DialogContent
+                style={{
+                  direction:
+                    localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                }}
+                dividers
+              >
                 <Typography sx={{ fontSize: "14px", margin: "1rem 0" }}>
                   {" "}
                   {translate("Workplan Name")}
