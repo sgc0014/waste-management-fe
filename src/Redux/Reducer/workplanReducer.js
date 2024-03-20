@@ -298,7 +298,7 @@ const initialState = {
     threshold_type: "Full", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
     active: false,
     work_plan: null,
-    thresholdValue: [50, 100],
+    thresholdValue: [30, 100],
     since_last_pickup_repeat_type: "DAY", // "WEEK"/"MONTH"
     since_last_pickup_repeat: 1,
     thresholdUnit: "null",

@@ -639,7 +639,7 @@ const ThresholdAdd = ({
                   onValueChange={(value) =>
                     handleThresholdChange(value, 'thresholdValue')
                   }
-                  customMinValue={50}
+                  customMinValue={30}
                   customMaxValue={100}
                   active={customFullness}
                 />
