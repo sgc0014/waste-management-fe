@@ -103,7 +103,7 @@ function AddLocationTypeModal(props) {
       const locationTypesDetailsJson = {
         name: vehicleTypeName,
         customer: customerIds,
-        disposal_type: disposalType ? disposalType[0]?.id : null,
+        disposal_type: disposalType ? disposalType.map(d=>d?.id) : null,
         truck_min_weight: truckMinWeight,
         truck_max_weight: truckMaxWeight,
         vehicle_manufacturer: manufacturer.length ? manufacturer[0]?.id : [],
@@ -173,7 +173,6 @@ function AddLocationTypeModal(props) {
                   <span className="require-star">*</span>
                 </Form.Label>
                 <CustomMultiSelect
-                  singleSelect
                   options={allDisposalType}
                   displayValue="name"
                   selectedValues={disposalType}
