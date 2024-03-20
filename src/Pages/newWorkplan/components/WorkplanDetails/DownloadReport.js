@@ -212,7 +212,8 @@ function DownloadReport() {
             borderRadius: '6px',
             marginTop: '6px',
             padding: '1rem',
-            width: '200px'
+            width: '200px',
+            direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'
           }
         }}
       >
@@ -249,7 +250,7 @@ function DownloadReport() {
                     <Typography
                       sx={{ fontSize: '10px', textTransform: 'capitalize' }}
                     >
-                      Selected Date
+                      {translate('Selected Date')}
                     </Typography>
                   </Button>
                 </li>
@@ -311,7 +312,7 @@ function DownloadReport() {
                   setEmail(e.target.value);
                 }}
                 variant="outlined"
-                placeholder={'Email Here'}
+                placeholder={translate('Email Here')}
                 InputProps={{
                   style: { height: '100%', fontSize: '10px' }
                 }}
@@ -371,7 +372,7 @@ function InnerPopover({ onClick }) {
               textDecoration: 'underline'
             }}
           >
-            Select Date Range
+            {translate('Select Date Range')}
           </Typography>
         </Button>
       </li>

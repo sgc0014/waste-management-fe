@@ -1,7 +1,7 @@
 import { Grid, Card, Box, Typography, styled, Button } from "@mui/material";
 
 import React, { useEffect } from "react";
-import { FilterAlt } from "@mui/icons-material";
+import { FilterAlt, Translate } from "@mui/icons-material";
 import {
   AreaChart,
   Area,
@@ -365,16 +365,16 @@ export const PerformanceGraph = () => {
             <Typography
               fontSize={"small"}
               className="label"
-            >{`Workplan : ${payload[0].value}`}</Typography>
+            >{`${translate('Workplan')}` `: ${payload[0].value}`}</Typography>
             <Typography fontSize={"small"} className="label">{`${
               performanceContainerCollection && !performanceLoading
-                ? "Collected"
-                : "Duration(Hours)"
+                ? translate("Collected")
+                : translate("Duration (Hours)")
             } : ${payload[1].value}`}</Typography>
             <Typography
               fontSize={"small"}
               className="label"
-            >{`WP Instance : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
+            >{`${translate('WP Instance')}` `: ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
           </Box>
         </Card>
       );
@@ -395,7 +395,7 @@ export const PerformanceGraph = () => {
             <Typography fontSize={"small"} className="label">{`${
               performanceContainerCollection && !performanceLoading
                 ? "Collected"
-                : "Duration(Hours)"
+                 :translate("Duration (Hours)")
             } : ${payload[0].payload?.VALUE}`}</Typography>
           </Box>
         </Card>
@@ -1220,7 +1220,7 @@ export const PerformanceGraph = () => {
                       value:
                         performanceContainerCollection && !performanceLoading
                           ? "Collected"
-                          : "Duration(Hours)",
+                           :translate("Duration (Hours)"),
                       position: "top",
                       offset: 13,
                       style: {
@@ -1269,7 +1269,7 @@ export const PerformanceGraph = () => {
                       value:
                         performanceContainerCollection && !performanceLoading
                           ? "Collected"
-                          : "Duration(Hours)",
+                           :translate("Duration (Hours)"),
                       position: "top",
                       offset: 13,
                       style: {

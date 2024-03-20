@@ -1061,7 +1061,7 @@ export const MapFilter = ({
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Drawer
-        anchor={"right"}
+        anchor={localStorage.getItem('language') === 'he' ? 'left' : "right"}
         open={activeMapTab === "mapFilter"}
         onClose={() => handleCloseFilter()}
         onOpen={() => handleClick()}
@@ -1567,7 +1567,7 @@ export const ContainerFilter = ({
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Drawer
-        anchor={"right"}
+        anchor={localStorage.getItem('language') === 'he' ? 'left' : "right"}
         open={activeMapTab === "container"}
         onClose={() => handleCloseFilter()}
         onOpen={() => handleClick()}
@@ -1858,7 +1858,7 @@ export const WorkplanFilter = ({
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Drawer
-        anchor={"right"}
+        anchor={localStorage.getItem('language') === 'he' ? 'left' : "right"}
         open={activeMapTab === "workplan"}
         onClose={() => handleCloseFilter()}
         onOpen={() => handleClick()}
@@ -2104,7 +2104,7 @@ export const TruckWeight = ({
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Drawer
-        anchor={"right"}
+        anchor={localStorage.getItem('language') === 'he' ? 'left' : "right"}
         open={activeMapTab === "truck"}
         onClose={() => handleCloseFilter()}
         onOpen={() => handleClick()}

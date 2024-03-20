@@ -324,6 +324,7 @@ function Whom({
               alignItems={"center"}
               gap={"13px"}
               justifyContent={"right"}
+              flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse':'row'}
             >
               {!!!selectedVechile.length && !previewMode && (
                 <Typography sx={{ color: "#EF0C1A" }}>
@@ -343,7 +344,10 @@ function Whom({
                       setValue(1);
                     }}
                   >
+                <Typography>
+
                     {translate("Assign Vehicles")}
+                    </Typography>
                   </Button>
                 ) : (
                   <Button
