@@ -159,7 +159,7 @@ function AddLocationTypeModal(props) {
                 <Form.Control
                   type="text"
                   name="nameLocationType"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   value={vehicleTypeName}
                   onChange={(e) => setVehicleTypeName(e.target.value)}
                 />
@@ -185,13 +185,13 @@ function AddLocationTypeModal(props) {
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  {translate("Truck min weight:")}
+                  {translate("Truck Min weight")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="number"
                   name="nameLocationType"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   value={truckMinWeight}
                   onChange={(e) => setTruckMinWeight(e.target.value)}
                 />
@@ -200,13 +200,13 @@ function AddLocationTypeModal(props) {
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  {translate("Truck max weight:")}
+                  {translate("Truck Max weight")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="text"
                   name="nameLocationType"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   value={truckMaxWeight}
                   onChange={(e) => setTruckMaxWeight(e.target.value)}
                 />

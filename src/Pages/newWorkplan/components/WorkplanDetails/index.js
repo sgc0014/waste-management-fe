@@ -690,7 +690,7 @@ function WorkplanDetails() {
                               value={option}
                             />
                           }
-                          label={<CheckboxLabel>{option}</CheckboxLabel>}
+                          label={<CheckboxLabel>{translate(option)}</CheckboxLabel>}
                         />
                       );
                     })}

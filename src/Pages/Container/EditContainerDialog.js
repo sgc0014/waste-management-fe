@@ -12,7 +12,7 @@ import {
   updateSingleContainer,
 } from "../../API/Container/Container";
 import { toast } from "react-toastify";
-import { translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
 import {
   Add_CONTAINER,
   DELETE_SINGLE_CONTAINER_SUCCESS,
@@ -451,7 +451,7 @@ export const EditContainerDialog = (props) => {
               <form className="">
                 <div className="row">
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label">
                         {translate("Container Name")}
                         <span className="require-star">*</span>
@@ -471,7 +471,7 @@ export const EditContainerDialog = (props) => {
                   </div>
 
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <Form.Label>
                         {translate("Type")}
                         <span className="require-star">*</span>
@@ -488,7 +488,7 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div>
                   <div className="col-lg-6">
-                    <div className="mb-3">{console.log('wasteFractions', wasteFractions)}
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >{console.log('wasteFractions', wasteFractions)}
                       <Form.Label>
                         {translate("Waste_Fraction")}
                         <span className="require-star">*</span>
@@ -506,7 +506,7 @@ export const EditContainerDialog = (props) => {
                   <div className="col-lg-6"></div>
 
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label">
                         {translate("Container_ID")}
                         <span className="require-star">*</span>
@@ -526,7 +526,7 @@ export const EditContainerDialog = (props) => {
                   </div>
 
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label">
                         {translate("Sensor_ID")}
                         <span className="require-star">*</span>
@@ -545,7 +545,7 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div>
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label">
                         {translate("Code ID")}
                       </label>
@@ -564,7 +564,7 @@ export const EditContainerDialog = (props) => {
                   </div>
 
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label">
                         {translate("Sim_ID")}
                       </label>
@@ -583,7 +583,7 @@ export const EditContainerDialog = (props) => {
                   </div>
 
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label">
                         {translate("Collection Cost")}
                         <span className="require-star"></span>
@@ -619,7 +619,7 @@ export const EditContainerDialog = (props) => {
                   </div>
 
                   <div className="col-lg-3">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label">
                         {translate("Full Alarm")}
                         <span className="require-star">*</span>
@@ -646,7 +646,7 @@ export const EditContainerDialog = (props) => {
                   </div>
 
                   <div className="col-lg-3">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label">
                         {translate("Empty Alarm")}
                         <span className="require-star">*</span>
@@ -673,7 +673,7 @@ export const EditContainerDialog = (props) => {
                   </div>
 
                   <div className="col-lg-12">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label gps" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         {translate("Container Geolocation")}
                         <Box>
@@ -699,7 +699,7 @@ export const EditContainerDialog = (props) => {
                       </label>
                       <div className="row">
                         <div className="col-lg-6">
-                          <div className="mb-3">
+                          <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                             <input
                               placeholder={translate("Container Lat")}
                               name="latitude"
@@ -717,7 +717,7 @@ export const EditContainerDialog = (props) => {
                           </div>
                         </div>
                         <div className="col-lg-6">
-                          <div className="mb-3">
+                          <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                             <input
                               placeholder={translate("Container_Lng")}
                               name="longitude"
@@ -738,7 +738,7 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div>
                   <div className="col-lg-12">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label">
                         {translate("Container_Map_Address")}
                         <span className="require-star">*</span>{" "}
@@ -845,7 +845,7 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div>
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <Form.Label>
                         {translate("Zone")}
                         {/* <span className="require-star">*</span> */}
@@ -887,7 +887,7 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div>
                   <div className="col-lg-3">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
 
                       <Form.Label>{translate('Link Site')}</Form.Label>
                       <CustomMultiSelect
@@ -913,7 +913,7 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div>
                   <div className="col-lg-3">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <Form.Label>
                         {translate("Location")}
                         <span className="require-star">*</span>
@@ -955,7 +955,7 @@ export const EditContainerDialog = (props) => {
                     <label htmlFor="floatingTextarea2"></label>
                   </div> */}
                   {/* <div className="col-lg-12">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label">
                         {translate('Linked_Vehicle(S)')}
                       </label>
@@ -973,7 +973,7 @@ export const EditContainerDialog = (props) => {
                   </div> */}
                   {/* {CheckIsItAccessible("assignCustomer", "customer") && (
                     <div className="col-lg-12">
-                      <div className="mb-3">
+                      <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                         <label className="form-label">
                           {translate('Linked_Customer(S)')}
                         </label>
@@ -991,7 +991,7 @@ export const EditContainerDialog = (props) => {
                     </div>
                   )} */}
                   {/* <div className="col-lg-6 pe-2 ">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <Form.Label>{translate('Operational_Status')}</Form.Label>
                       <CustomMultiSelect
                         singleSelect
@@ -1010,7 +1010,7 @@ export const EditContainerDialog = (props) => {
                     </div>
                     <div className="mb-3 row">
                       <div className="col-lg-6">
-                        <div className="mb-3">
+                        <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                           <Form.Label>{translate('Work_Plan')}</Form.Label>
                           <CustomMultiSelect
                             singleSelect
@@ -1030,7 +1030,7 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div> */}
                   {/* <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label">
                         {translate('Container_Collection_Days')}
                         <span className="require-star">*</span>
@@ -1112,13 +1112,13 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div> */}
                   <div className="col-lg-12">
-                    <div className="mb-3">
+                    <div className="mb-3" style={getLanguageBasedAlignmentTable()} >
                       <label className="form-label">
                         {translate("Description")}
                         {/* <span className="require-star">*</span> */}
                       </label>
                       <textarea
-                        placeholder="Short Description Here(50 words)"
+                        placeholder={translate("Short Description Here(50 words)")}
                         type="text"
                         name="description"
                         id=""
