@@ -45,7 +45,7 @@ function MainReport({
   const [headCells, setHeadCells] = React.useState([
     {
       id: 'CREATED_AT_DATE',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('DATE'),
@@ -54,7 +54,7 @@ function MainReport({
     },
     {
       id: 'CITY',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('City'),
@@ -65,7 +65,7 @@ function MainReport({
     },
     {
       id: 'ZONE',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('Zone'),
@@ -76,7 +76,7 @@ function MainReport({
     },
     {
       id: 'REGION',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('Region'),
@@ -87,7 +87,7 @@ function MainReport({
     },
     {
       id: 'SITE',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('Site'),
@@ -98,7 +98,7 @@ function MainReport({
     },
     // {
     //   id: 'CODE_ID',
-    //   numeric: false,
+    //   numeric: true,
     //   disablePadding: false,
     //   sortable: true,
     //   label: translate('CODE_ID'),
@@ -111,7 +111,7 @@ function MainReport({
 
     {
       id: 'TOTAL_CONTAINERS',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('TOTAL_CONTAINERS'),
@@ -122,7 +122,7 @@ function MainReport({
     },
     {
       id: 'TOTAL_STATUS_EMPTY',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('TOTAL_STATUS_EMPTY'),
@@ -133,7 +133,7 @@ function MainReport({
     },
     {
       id: 'TOTAL_STATUS_FULL',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('TOTAL_STATUS_FULL'),
@@ -144,7 +144,7 @@ function MainReport({
     },
     {
       id: 'TOTAL_STATUS_PARTIAL',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('TOTAL_STATUS_PARTIAL'),

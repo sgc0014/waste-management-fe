@@ -578,7 +578,8 @@ const CitySection = ({
               fontStyle: "normal",
               fontWeight: "400",
               lineHeight: "normal",
-              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left'
+              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left',
+               direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'
             }}
           >
             {selectedCity?.length} {translate("City selected")} :{" "}
@@ -739,7 +740,8 @@ const SmallCitySection = ({
               fontStyle: "normal",
               fontWeight: "400",
               lineHeight: "normal",
-              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left'
+              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left',
+               direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'
 
             }}
           >
@@ -899,7 +901,8 @@ const ZoneSection = ({
               fontStyle: "normal",
               fontWeight: "400",
               lineHeight: "normal",
-              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left'
+              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left',
+               direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'
 
             }}
           >
@@ -1066,7 +1069,8 @@ const SiteSection = ({
               fontStyle: "normal",
               fontWeight: "400",
               lineHeight: "normal",
-              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left'
+              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left',
+               direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'
 
             }}
           >
@@ -1232,7 +1236,8 @@ const RegionSection = ({
               fontStyle: "normal",
               fontWeight: "400",
               lineHeight: "normal",
-              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left'
+              textAlign:localStorage.getItem('language') === 'he' ? 'right':'left',
+               direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'
 
             }}
           >

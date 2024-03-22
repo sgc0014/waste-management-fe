@@ -25,7 +25,9 @@ const StyledTextField = styled((props) => {
   const { ...other } = props;
   return <TextField {...other} />;
 })(({ theme }) => ({
-  flex: '1'
+  flex: '1',
+  direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'
+
 }));
 const Typo = styled((props) => {
   const { ...other } = props;
@@ -91,7 +93,7 @@ function SimpleDialog(props) {
           </Typography>
           <Box display={'flex'} gap={'10px'}>
             <StyledTextField
-              placeholder="Email"
+              placeholder={translate("Email")}
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);

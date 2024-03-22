@@ -1345,7 +1345,7 @@
   "Last Name": "שם משפחה",
   "First Name Here": "שם פרטי",
   "Last Name Here": "שם משפחה",
-  "Email": "כתובת מייל",
+  "Email": "הכנס כתובת מייל",
   "Email Here": "כתובת מייל",
   "Password": "סיסמה",
   "Customer": "לקוח",
@@ -1534,7 +1534,7 @@
   "FULL Range":"רמת מילוי",
   "Set a rule with container that is Must be Collected":"קבע סיבת איסוף חובה עובר כלי האצירה",
   "Must":"חובה",
-  "Save Reason":"שמור סיבת איסו",
+  "Save Reason":"שמור סיבת איסוף",
   "Assign":"שיוך",
  "selected":"נבחרו",
   "Range":"רמת",
@@ -1546,11 +1546,11 @@
   "Class":"קטגוריות",
   "FULL":"מלא",
   "Save to favorite Power Filter":"שמור מסננים ברשימת המעודפים",
-  "Filter Name":" הגדר שם עבור המסנן מעודף",
+  "Filter Name":"הגדר שם עבור המסנן מעודף",
   "color_black":"צבע שחור",
   "color_gray":"צבע אפור",
   "color_brown":"צבע חום",
-  "Share via email": "Share via email",
+  "Share via email": "שתף דוח על ידי אימייל",
   "Share as .XLS": "שתף כפורמט .XLS",
   "Share as .CSV": "שתף כפורמט .CSV",
   "Share as .Pdf": "שתף כפורמט .Pdf",
@@ -1592,6 +1592,7 @@
   "Short Description Here (50 words)":"טקסט חופשי קצר (50 מילים",
   "Collection_Cost":"עלות פינוי",
   "Update Lat and Lng":"עדכן מיקום כלי אצירה",
-  "Collected Containers Number":""
-  
+  "Collected Containers Number":"Collected Containers Number",
+  "Add the email you want to share with":"הוסף את כתובות המייל איתן תרצה לשתף את הדוח",
+  "Code Id":"קוד אתר"
 }
