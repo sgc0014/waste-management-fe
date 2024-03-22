@@ -635,7 +635,7 @@ const ContainerList = () => {
       disablePadding: true,
       sortable: true,
       label: translate("SENSOR_ID"),
-      visible: true,
+      visible: false,
       sortKey: "sensor_id",
     },
     {
@@ -698,7 +698,7 @@ const ContainerList = () => {
       disablePadding: true,
       sortable: true,
       label: translate("Location"),
-      visible: true,
+      visible: false,
       sortKey: "location",
     },
     // {
@@ -1038,16 +1038,16 @@ const ContainerList = () => {
                               .filter((el) => el?.visible)
                               .map((el) =>
                                 el?.id === "city" ? (
-                                  <td style={getLanguageBasedAlignmentTable()}>{item?.city ? item?.city.map(e => e?.name).join(',') : '-'}</td>
+                                  <td style={{ ...getLanguageBasedAlignmentTable(), minWidth: '45px' }}>{item?.city ? item?.city.map(e => e?.name).join(',') : '-'}</td>
                                 ) :
                                 el?.id === "zone" ? (
-                                  <td style={getLanguageBasedAlignmentTable()}>{item?.zone ? item?.zone.map(e => e?.name).join(',') : '-'}</td>
+                                  <td style={{ ...getLanguageBasedAlignmentTable(), minWidth: '45px' }}>{item?.zone ? item?.zone.map(e => e?.name).join(',') : '-'}</td>
                                 ) :
                                 el?.id === "region" ? (
-                                  <td style={getLanguageBasedAlignmentTable()}>{item?.region ? item?.region.map(e => e?.name).join(',') : '-'}</td>
+                                  <td style={{ ...getLanguageBasedAlignmentTable(), minWidth: '45px' }}>{item?.region ? item?.region.map(e => e?.name).join(',') : '-'}</td>
                                 ) :
                                   el?.id === "site" ? (
-                                    <td style={getLanguageBasedAlignmentTable()}>{item?.site ? item?.site.map(e => e?.name).join(',') : '-'}</td>
+                                    <td style={{ ...getLanguageBasedAlignmentTable(), minWidth: '45px' }}>{item?.site ? item?.site.map(e => e?.name).join(',') : '-'}</td>
                                   ) :
                                     el?.id === "location" ? (
                                       <td style={getLanguageBasedAlignmentTable()}>{item?.location?.name}</td>

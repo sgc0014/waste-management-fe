@@ -230,7 +230,7 @@
   "TRUCK": "משאית",
   "New": "חדש",
   "Set": "שנה",
-  "Container": "מכולת אשפה",
+  "Container": "כלי אצירה",
   "Best Route:": "המסלול הטוב ביותר",
   "CANCEL": "ביטול",
   "Assign to Vehicle/Drivers": "שייך לנהג/רכב",
@@ -1578,5 +1578,20 @@
   "Total number of Planned Container":"סך הכל כלי אצירה מתוכננים",
   "Previous Ended Results":"תוצאות תוכניות עבודה קודמות שהסתיימו",
   "Past Ended Results":"תוצאות תוכנית עבודה אחרונה שהסתיימה",
-  "No result":"אין תוצאות"
+  "No result":"אין תוצאות",
+  "Vehicles Types":"סוגי רכבים",
+  "Add Vehicle Type":"הוסף סוג רכב",
+  "Vehicle_Type_Name":"שם סוג רכב",
+  "Disposal Type":"סוג פסולת אשפה",
+  "Truck Min weight":"משקל רכב מינימלי",
+  "Truck Max weight":"משקל רכב מקסימלי",
+  "Last Update":"עדכון אחרון",
+  "Vehicle Type Name":"שם סוג רכב",
+  "Vehicle Manufacturer":"יצרן הרכב",
+  "Sensor GPS":"חיישן GPS",
+  "Short Description Here (50 words)":"טקסט חופשי קצר (50 מילים",
+  "Collection_Cost":"עלות פינוי",
+  "Update Lat and Lng":"עדכן מיקום כלי אצירה",
+  "Collected Containers Number":""
+  
 }

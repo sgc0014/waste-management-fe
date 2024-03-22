@@ -139,6 +139,10 @@ const Header = ({ userPageStatus }) => {
       url: "/vehicles",
     };
   }
+  if (window.location.pathname === "/vehiclesTypes") {
+    placesType = translate("Vehicles Types");
+   
+  }
   if (window.location.pathname === "/vehicleGroups") {
     placesType = translate("Vehicle_Group_List");
     FirstheaderButton = { title: "Vehicles", url: "/vehicleGroups" };

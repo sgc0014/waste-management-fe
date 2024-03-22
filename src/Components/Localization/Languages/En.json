@@ -1367,5 +1367,6 @@
   "notCollected":"Not Collected",
   "IN_PROGRESS":"In Progress",
   "ENDED":"Ended",
-  "DEACTIVATED":"Deactivated"
+  "DEACTIVATED":"Deactivated",
+  "Vehicle_Type_Name":"Vehicle Type Name"
 }
