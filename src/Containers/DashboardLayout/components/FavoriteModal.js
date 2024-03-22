@@ -29,7 +29,8 @@ const StyledTextField = styled((props) => {
   const { ...other } = props;
   return <TextField {...other} />;
 })(({ theme }) => ({
-  flex: '1'
+  flex: '1',
+  direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'
 }));
 
 function SimpleDialog(props) {
@@ -74,7 +75,8 @@ function SimpleDialog(props) {
               onChange={(e) => {
                 setFavoriteName(e.target.value)
               }}
-              sx={{ flex: '1' }}
+              sx={{ flex: '1' ,}}
+              
             ></StyledTextField>
 
             <Button

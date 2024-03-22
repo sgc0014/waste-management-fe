@@ -716,8 +716,7 @@ const ThresholdAdd = ({
         bgColor={'#fff'}
         style={{
           background: '#fff',
-          flexDirection:
-            localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+          flexDirection: 'row'
         }}
         position={'absolute'}
         bottom={'-9px'}

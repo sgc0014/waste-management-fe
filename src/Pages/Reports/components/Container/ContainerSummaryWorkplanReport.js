@@ -35,7 +35,7 @@ function SummaryWorkplanReport({
   const [headCells, setHeadCells] = React.useState([
     {
       id: 'CITY',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('City'),
@@ -45,7 +45,7 @@ function SummaryWorkplanReport({
     },
     {
       id: 'ZONE',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('Zone'),
@@ -54,7 +54,7 @@ function SummaryWorkplanReport({
     },
     {
       id: 'REGION',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('Region'),
@@ -65,7 +65,7 @@ function SummaryWorkplanReport({
     },
     {
       id: 'SITE',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('Site'),
@@ -80,7 +80,7 @@ function SummaryWorkplanReport({
 
     {
       id: 'CREATED_AT_DATE',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('DATE'),
@@ -91,7 +91,7 @@ function SummaryWorkplanReport({
     },
     {
       id: 'DAY',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('DAY'),
@@ -103,7 +103,7 @@ function SummaryWorkplanReport({
 
     // {
     //   id: 'TOTAL_WORKPLAN_CONTAINERS',
-    //   numeric: false,
+    //   numeric: true,
     //   disablePadding: false,
     //   sortable: true,
     //   label: translate('TOTAL_WORKPLAN_CONTAINERS'),
@@ -114,7 +114,7 @@ function SummaryWorkplanReport({
     // },
     {
       id: 'CODE_ID',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('CODE_ID'),
@@ -123,7 +123,7 @@ function SummaryWorkplanReport({
     },
     {
       id: 'CONTAINER_NAME',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_NAME'),
@@ -135,7 +135,7 @@ function SummaryWorkplanReport({
 
     {
       id: 'CONTAINER_ADDRESS',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_ADDRESS'),
@@ -146,7 +146,7 @@ function SummaryWorkplanReport({
     },
     {
       id: 'IMEI',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_ID'),
@@ -158,7 +158,7 @@ function SummaryWorkplanReport({
 
     {
       id: 'COLLECTED',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('COLLECTED'),
@@ -169,7 +169,7 @@ function SummaryWorkplanReport({
     },
     {
       id: 'NOT_COLLECTED',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('NOT_COLLECTED'),
@@ -182,7 +182,7 @@ function SummaryWorkplanReport({
 
     {
       id: 'BEFORE_COLLECTED_CAPACITY',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('CAPACITY_BEFORE_COLLECT'),
@@ -193,7 +193,7 @@ function SummaryWorkplanReport({
     },
     // {
     //   id: 'CAPACITY_DURING_COLLECTION',
-    //   numeric: false,
+    //   numeric: true,
     //   disablePadding: false,
     //   sortable: true,
     //   label: translate('CAPACITY_DURING_COLLECT'),
@@ -204,7 +204,7 @@ function SummaryWorkplanReport({
     // },
     {
       id: 'AFTER_COLLECTED_CAPACITY',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('CAPACITY_AFTER_COLLECT'),
@@ -216,7 +216,7 @@ function SummaryWorkplanReport({
 
     {
       id: 'CONTAINER_TYPE',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_TYPE'),
@@ -227,7 +227,7 @@ function SummaryWorkplanReport({
     },
     {
       id: 'MAX_WASTE_HEIGHT',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('Max Height (M)'),
@@ -238,7 +238,7 @@ function SummaryWorkplanReport({
     },
     {
       id: 'MAX_WASTE_WEIGHT',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('Max Weight(KG)'),
@@ -249,7 +249,7 @@ function SummaryWorkplanReport({
     },
     // {
     //   id: 'FULL_ALARM',
-    //   numeric: false,
+    //   numeric: true,
     //   disablePadding: false,
     //   sortable: false,
     //   label: translate('FULL_ALARM'),
@@ -260,7 +260,7 @@ function SummaryWorkplanReport({
     // },
     {
       id: 'COLLECTION_REASON',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('COLLECTION_REASON'),
@@ -271,7 +271,7 @@ function SummaryWorkplanReport({
     },
     {
       id: 'WORK_PLAN_NAME',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('WORKPLAN_NAME'),
@@ -280,7 +280,7 @@ function SummaryWorkplanReport({
     },
     {
       id: 'DRIVER_NAME',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('DRIVER_NAME'),
@@ -289,7 +289,7 @@ function SummaryWorkplanReport({
     },
     {
       id: 'LICENSE_PLATE',
-      numeric: false,
+      numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('VEHICLE'),

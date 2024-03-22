@@ -323,7 +323,7 @@ function Whom({
               display={"flex"}
               alignItems={"center"}
               gap={"13px"}
-              justifyContent={"right"}
+              justifyContent={localStorage.getItem('language') === 'he' ? 'end' :"right"}
               flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse':'row'}
             >
               {!!!selectedVechile.length && !previewMode && (

@@ -19,6 +19,7 @@ export const ContainedButton = ({
         alignItems: "flex-end",
         justifyContent: "flex-end",
         position: "relative",
+        flexDirection:localStorage.getItem('language') === 'he'  ? 'row-reverse':'row'
       }}
       onClick={!disabled ? onClick ?? setActiveTab : () => {}}
       style={{ pointerEvents: disabled ? "none" : "auto" }}

@@ -116,7 +116,7 @@ function SimpleDialog(props) {
 
             <Box>
               <Box display={"flex"} mb={"10px"} gap={'5px'} alignItems={"center"}>
-                <StyledTypo style={{ textTransform: 'capitalize' }}>Container Name:</StyledTypo>  <StyledTypo>{containerAllDetails?.CONTAINER_NAME ?? "-"}</StyledTypo>
+                <StyledTypo style={{ textTransform: 'capitalize' }}>{translate('Container Name')}:</StyledTypo>  <StyledTypo>{containerAllDetails?.CONTAINER_NAME ?? "-"}</StyledTypo>
               </Box>
               <Box display={"flex"} mb={"10px"} alignItems={"center"}>
                 <DeleteOutline />{" "}
@@ -353,7 +353,7 @@ function SimpleDialog(props) {
                         gap="10px"
                       >
                         <Box width={"33%"}>
-                          <StyledTypo2>{row?.LABEL}</StyledTypo2>
+                          <StyledTypo2>{row.LABEL ?translate(row.LABEL) : '-'}</StyledTypo2>
                         </Box>
                         <Box width={"33%"}>
                           <StyledTypo2>{row?.ACTUAL_VOLUME}</StyledTypo2>

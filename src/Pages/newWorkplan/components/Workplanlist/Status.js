@@ -121,6 +121,9 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
             borderRadius: "6px",
             color: (theme) => `${workplanType.find(el => el?.value === workplan?.status)?.color ?? theme.palette.success.main}`,
             textAlign: "center",
+            direction:  localStorage.getItem('language') === 'he'
+            ? 'rtl'
+            : 'ltr'
           }}
           width={"111px"}
         >
@@ -149,6 +152,9 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
             boxShadow: "0px 3px 6px 0px #00000029",
             borderRadius: "5px",
             width: "130px",
+            direction:  localStorage.getItem('language') === 'he'
+            ? 'rtl'
+            : 'ltr'
           },
         }}
       >
