@@ -1203,7 +1203,6 @@ const RegionSection = ({
           ))}
       </Box>
       <Box pt={"26px"}>
-        <Tooltip title={selectedVechile?.join(",")}>
           <Typography5
             sx={{
               color: "#717171",
@@ -1214,7 +1213,6 @@ const RegionSection = ({
             {selectedVechile?.slice(0, 2).join(",")}
             {selectedVechile?.length > 2 && "..."}
           </Typography5>
-        </Tooltip>
       </Box>
     </Fragment>
   );
@@ -1357,7 +1355,6 @@ const SiteSection = ({
           ))}
       </Box>
       <Box pt={"26px"}>
-        <Tooltip title={selectedVechile?.join(",")}>
           <Typography5
             sx={{
               color: "#717171",
@@ -1368,7 +1365,6 @@ const SiteSection = ({
             {selectedVechile?.slice(0, 2).join(",")}
             {selectedVechile?.length > 2 && "..."}
           </Typography5>
-        </Tooltip>
       </Box>
     </Fragment>
   );

@@ -46,7 +46,7 @@ import axios1, { API } from "../../../../axiosConfig1";
 import CustomSwitch from "../CustomSwitch";
 
 import moment from "moment";
-import { translate } from "../../../../helpers/common";
+import { getLanguageBasedAlignmentTable, translate } from "../../../../helpers/common";
 import MainReport from "./containerMainReport";
 import DetailedReport from "./containerDetailed";
 import SummaryCityReport from "./ContainerSummaryCityReport";
@@ -1034,7 +1034,7 @@ export function TreeTable(props) {
           ?.filter((el) => el?.visible)
           .map((head) =>
             head?.id === "EVENT_ID" ? (
-              <TableCell component="th" id={labelId} scope="row" padding="none">
+              <TableCell style={getLanguageBasedAlignmentTable()} component="th" id={labelId} scope="row" padding="none">
                 {
                   <>
                     <ExpandMore
@@ -1055,9 +1055,9 @@ export function TreeTable(props) {
                 </IconButton>
               </TableCell>
             ) : head?.id === "TOTAL_BINS" ? (
-              <TableCell>{row["TOTAL_BINS"] ?? "-"}</TableCell>
+              <TableCell style={getLanguageBasedAlignmentTable()}>{row["TOTAL_BINS"] ?? "-"}</TableCell>
             ) : head?.id === "actions" ? (
-              <TableCell>
+              <TableCell style={getLanguageBasedAlignmentTable()}>
                 <Button
                   id="demo-customized-button"
                   aria-controls={open ? "demo-customized-menu" : undefined}
@@ -1102,11 +1102,11 @@ export function TreeTable(props) {
               head?.id.includes("END_TIME") ||
               head?.id.includes("EVENT_START") ||
               head?.id.includes("EVENT_END") ? (
-              <TableCell>
+              <TableCell style={getLanguageBasedAlignmentTable()}>
                 {moment(row[head?.id]).format("YYYY-MM-DD, HH:mm:ss")}
               </TableCell>
             ) : (
-              <TableCell>{row[head?.id]}</TableCell>
+              <TableCell style={getLanguageBasedAlignmentTable()}>{row[head?.id]}</TableCell>
             )
           )}
       </TableRow>
@@ -1136,12 +1136,12 @@ export function TreeTable(props) {
                     })
                     .map((event) => (
                       <TableRow>
-                        <TableCell>{event["LIFT_STATUS"] ?? "-"}</TableCell>
-                        <TableCell>{event["BIN_POSITION"] ?? "-"}</TableCell>
-                        <TableCell>{event["BIN_CAPACITY"] ?? "-"}</TableCell>
-                        <TableCell>{event["BIN_COLOR"] ?? "-"}</TableCell>
-                        <TableCell>{event["BIN_SIZE"] ?? "-"}</TableCell>
-                        <TableCell>
+                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["LIFT_STATUS"] ?? "-"}</TableCell>
+                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["BIN_POSITION"] ?? "-"}</TableCell>
+                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["BIN_CAPACITY"] ?? "-"}</TableCell>
+                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["BIN_COLOR"] ?? "-"}</TableCell>
+                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["BIN_SIZE"] ?? "-"}</TableCell>
+                        <TableCell style={getLanguageBasedAlignmentTable()}>
                           {(event["BIN_COLOR_URL"] ||
                             event["BIN_POSITION_URL"] ||
                             event["BIN_SIZE_URL"] ||

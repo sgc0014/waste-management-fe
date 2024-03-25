@@ -152,15 +152,7 @@ function DetailedReport({
 
 
     // },
-    {
-      id: 'SITE_ID',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('SITE_ID'),
-      visible: true,
-      sortKey: 'SITE_ID'
-    },
+    
 
     {
       id: 'FIRST_TRANSMISSION_CREATED_AT',

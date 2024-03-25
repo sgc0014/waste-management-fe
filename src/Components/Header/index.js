@@ -70,7 +70,7 @@ const Header = ({ userPageStatus }) => {
   }
 
   if (window.location.pathname === "/container") {
-    placesType = translate("Container");
+    placesType = translate("Container List");
     FirstheaderButton = { title: "Container", url: "/container" };
   }
 
@@ -280,8 +280,7 @@ const Header = ({ userPageStatus }) => {
                   <Nav.Link>
                     {translate(placesType)}{" "}
                     {(window.location.pathname === "/vehicleGroups" ||
-                      window.location.pathname === "/container" ||
-                      window.location.pathname === "/containerGroup") &&
+                     window.location.pathname === "/containerGroup") &&
                       translate("List")}
                     {window.location.pathname === "/container" && !!totalCount
                       ? ` (${totalCount})`

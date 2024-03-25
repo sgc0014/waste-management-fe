@@ -107,7 +107,7 @@ function SimpleDialog(props) {
   return (
     <Dialog components={"card"} onClose={handleClose} open={open}>
       <Card>
-        <Box p={"20px 30px"} display={"flex"} gap={"10px"} alignItems={"start"}>
+        <Box style={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'lrt'}} p={"20px 30px"} display={"flex"} gap={"10px"} alignItems={"start"}>
           <Box width={"300px"}>
             <Box pb={"30px"}>
               <StyledTypo1>{translate('Container details')}</StyledTypo1>

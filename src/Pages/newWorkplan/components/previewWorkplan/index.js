@@ -722,7 +722,7 @@ function PreviewWorkplan() {
                                 ? translate("Weekly") +
                                   " " +
                                   (day_week_month && !!day_week_month.length
-                                    ? day_week_month.join(", ")
+                                    ? day_week_month.map(el => translate(el)).join(", ")
                                     : "") +
                                   " " +
                                   `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`
