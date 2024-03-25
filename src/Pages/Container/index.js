@@ -11,6 +11,7 @@ import { AddContainerDialog } from "./AddContainerDialog.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import errorPng from "../../assets/images/error.png";
 import csvUpload from "../../assets/images/csv-upload.svg";
+import download from "../../assets/images/download.svg";
 import {
   DeleteSelectedContainer,
   DeleteSingleContainer,
@@ -22,6 +23,7 @@ import {
   getContainerDetails,
   getContainerLocations,
   getContainerSiteIds,
+  handleDownloadContainerCsv,
   updateContainerLatLng,
 } from "../../API/Container/Container.js";
 import { useDispatch, useSelector } from "react-redux";
@@ -125,6 +127,7 @@ const ContainerList = () => {
     allContainerLocations,
     allContainerSiteIds,
   } = useSelector((state) => state.containerReducer);
+  const [exporting, setExporting] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState([]);
   const [selectedSiteId, setSelectedSiteId] = useState([]);
@@ -153,15 +156,15 @@ const ContainerList = () => {
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
 
-    const applyUpdateContainerLatLng = ()=>{
-      updateContainerLatLng()
-      .then(res => {
+  const applyUpdateContainerLatLng = () => {
+    updateContainerLatLng()
+      .then((res) => {
         toast.success("All container lat and lng updated!!");
-
-      }) .catch((error) => {
+      })
+      .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
-    }
+  };
   const getAllContainerList = (
     page,
     customerId,
@@ -802,9 +805,7 @@ const ContainerList = () => {
             setVisibility={setUploadCsvVisible}
             onSuccess={() => getAllContainerList(1)}
             uploadURL={"/container/uploadContainerCSV/"}
-            downloadURL={
-              "container/download_file/container_template.csv"
-            }
+            downloadURL={"container/download_file/container_template.csv"}
           />
           <Row>
             <Col lg={12}>
@@ -892,10 +893,10 @@ const ContainerList = () => {
                         {translate("Headers")}
                       </Button>
                     </div>
-                    <div className="filter-box" >
+                    <div className="filter-box">
                       <Button
                         type="button"
-                        style={{width:'162px'}}
+                        style={{ width: "162px" }}
                         className="btn btn-filter btn"
                         onClick={applyUpdateContainerLatLng}
                       >
@@ -975,29 +976,47 @@ const ContainerList = () => {
                       )}
                     </div>
                   ) : (
-                    !isExpired &&
-                    CheckIsItAccessible("add", "container") && (
-                      <div className="table-top-right">
-                        <CustomizedButton
-                          variant=""
-                          className="btn btn-opacity"
-                          onClick={() => {
-                            setUploadCsvVisible(true);
-                          }}
-                          icon={csvUpload}
-                          name={translate("Import_from_CSV")}
-                        />
-                        <CustomizedButton
-                          variant=""
-                          className="btn btn-opacity"
-                          onClick={() => {
-                            setAddContainerDialogShow(true);
-                          }}
-                          icon={addIconColor}
-                          name={translate("Add_Container")}
-                        />
-                      </div>
-                    )
+                    <div className="table-top-right">
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        onClick={() => {
+                          if (!exporting) {
+                            handleDownloadContainerCsv(setExporting);
+                          }
+                        }}
+                        style={{justifyContent:'center'}}
+
+                        name={
+                          exporting
+                            ? translate("Exporting")
+                            : translate("Export List")
+                        }
+                      />
+                      {!isExpired &&
+                        CheckIsItAccessible("add", "container") && (
+                          <>
+                            <CustomizedButton
+                              variant=""
+                              className="btn btn-opacity"
+                              onClick={() => {
+                                setUploadCsvVisible(true);
+                              }}
+                              icon={csvUpload}
+                              name={translate("Import_from_CSV")}
+                            />
+                            <CustomizedButton
+                              variant=""
+                              className="btn btn-opacity"
+                              onClick={() => {
+                                setAddContainerDialogShow(true);
+                              }}
+                              icon={addIconColor}
+                              name={translate("Add_Container")}
+                            />
+                          </>
+                        )}
+                    </div>
                   )}
                 </div>
                 <div className="dashboard-table location-table">
