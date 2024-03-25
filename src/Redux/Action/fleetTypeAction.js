@@ -38,8 +38,22 @@ import {
   DELETE_MULTIPLE_VEHICLES_TYPE,
   GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE,
   GET_ALL_VEHICLE_MANUFACTURER,
-  DELETE_SINGLE_VEHICLES_TYPE
+  DELETE_SINGLE_VEHICLES_TYPE,
+  ALL_DISPOSAL_TYPE
 } from "./types.js";
+
+// Get all disposal type
+export const getAllDisposalTypes =
+  (page, page_size, queryString = "", searchString = "") =>
+    (dispatch) => {
+      const pageNo = (page - 1) * page_size;
+      let baseurl =
+        `/fleet/allVehicleDisposalType/`
+      axios
+        .get(baseurl)
+        .then((response) => dispatch({ type: ALL_DISPOSAL_TYPE, payload: response.data?.results ?? [] }));
+    };
+
 
 // Get all vehicles
 export const getAllVehiclesTypes =

@@ -13,7 +13,7 @@ import { CheckIsItAccessible } from '../../Helper';
 import { validateLocationTypeDetails } from '../../helpers/Validation';
 
 import { updateSingleLocationTypeDetails } from '../../Redux/Action/locationAction';
-import { updateVehicleType } from '../../Redux/Action/fleetTypeAction';
+import { getAllDisposalTypes, updateVehicleType } from '../../Redux/Action/fleetTypeAction';
 import { getAllCustomerNamesList, getAllCustomers } from '../../Redux/Action/userAction';
 import { EDIT_LOCATION_TYPE_REQUEST, GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE } from '../../Redux/Action/types';
 import { translate } from '../../helpers/common';
@@ -27,7 +27,7 @@ function EditLocationTypeModal(props) {
 
   const { successUpdatedVehicleType } = useSelector((state) => state.fleetTypeReducer);
 
-  const { addNewVehicleTypeSucess, allVehicleManufacturer } = useSelector((state) => state.fleetTypeReducer);
+  const { allDisposalType, allVehicleManufacturer } = useSelector((state) => state.fleetTypeReducer);
 
 
   const [customersOptions, setCustomersOptions] = useState([]);
@@ -37,7 +37,7 @@ function EditLocationTypeModal(props) {
   const [manufacturer, setManufacturer] = useState([]);
 
   const [vehicleTypeName, setVehicleTypeName] = useState("");
-  const [disposalType, setDisposalType] = useState("");
+  const [disposalType, setDisposalType] = useState([]);
   const [truckMinWeight, setTruckMinWeight] = useState("");
   const [truckMaxWeight, setTruckMaxWeight] = useState("");
   const [description, setDescription] = useState("");
@@ -46,6 +46,9 @@ function EditLocationTypeModal(props) {
 
   useEffect(() => {
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
+    if (allDisposalType.length === 0) {
+      dispatch(getAllDisposalTypes());
+    }
   }, []);
 
   useEffect(() => {
@@ -57,7 +60,7 @@ function EditLocationTypeModal(props) {
 
   useEffect(() => {
     setVehicleTypeName(locationTypeDetails?.name);
-    setDisposalType(locationTypeDetails?.disposal_type || "");
+    setDisposalType(locationTypeDetails?.disposal_type || []);
     setCustomerGroups(
       locationTypeDetails?.customer?.map((data) => ({
         id: data.id,
@@ -88,8 +91,8 @@ function EditLocationTypeModal(props) {
       toast.error("Please Enter Name.");
       return false;
     }
-    if (disposalType === "") {
-      toast.error("Please Disposal Type Name.");
+    if (disposalType.length === 0) {
+      toast.error("Please select Disposal Type");
       return false;
     }
     if (manufacturer.length === 0) {
@@ -120,7 +123,7 @@ function EditLocationTypeModal(props) {
     const locationTypesDetailsJson = {
       name: vehicleTypeName,
       customer: customerIds,
-      disposal_type: disposalType,
+      disposal_type: disposalType ? disposalType.map(d=>d?.id) : null,
       truck_min_weight: truckMinWeight,
       truck_max_weight: truckMaxWeight,
       vehicle_manufacturer: manufacturer.length ? manufacturer[0]?.id : [],
@@ -178,13 +181,12 @@ function EditLocationTypeModal(props) {
                   {translate("Disposal Type")}
                   <span className="require-star">*</span>
                 </Form.Label>
-                <Form.Control
-                  type="text"
-                  name="nameLocationType"
-                  placeholder="Name_Here"
-                  value={disposalType}
-                  onChange={(e) => setDisposalType(e.target.value)}
-
+                <CustomMultiSelect
+                  options={allDisposalType}
+                  displayValue="name"
+                  selectedValues={disposalType}
+                  onSelect={(data) => setDisposalType(data)}
+                  onRemove={(data) => setDisposalType(data)}
                 />
               </Form.Group>
             </Col>

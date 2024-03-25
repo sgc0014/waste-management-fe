@@ -114,26 +114,10 @@ const LayoutContainer = ({ children }) => {
               bottom={expand ? '0px' : '41px'}
               width={'100%'}
               display={'flex'}
-              justifyContent={'center'}
+              justifyContent={'start'}
               alignItems={'center'}
-              pl={'73px'}
             >
-              {
-                <Box
-                  display={'flex'}
-                  flexDirection={!expand ? 'row' : 'column'}
-                  position={'absolute'}
-                  bottom={'23px'}
-                  left={0}
-                  gap={'11px'}
-                  alignItems={expand ? 'initial' : 'center'}
-                >
-                  <Typography color={'text.primary'}>
-                    <h5>{translate("Interactive Map Filter")}</h5>
-
-                  </Typography>
-                </Box>
-              }
+             
               <MainTab
                 toggleExpand={toggleExpand}
                 expand={expand}

@@ -67,10 +67,16 @@ function MainTab({
   const router = useLocation();
   return (
     <Box display={"flex"} flexDirection={"column"} gridgap={"26px"}>
-      <Box display={"flex"} justifyContent={"center"} gridgap={"32px"}>
-        <Tabs value={0} onChange={() => {}}>
-          <Tab label={translate("Interactive Map Filter")} color="black" />
-        </Tabs>
+      <Box
+        mt={"29px"}
+        display={"flex"}
+        justifyContent={"start"}
+        gridgap={"32px"}
+        pl={'7px'}
+      >
+        <Typography color={"text.primary"}>
+          <h5>{translate("Interactive Map Filter")}</h5>
+        </Typography>
       </Box>
       <ToastContainer />
 
@@ -79,8 +85,8 @@ function MainTab({
           display={"flex"}
           justifyContent={"center"}
           alignItems={"center"}
-          mt={"33px"}
           gap={"25px"}
+          mt={'12px'}
         >
           <Filter
             expand={expand}
@@ -203,11 +209,12 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
           style={{}}
           startIcon={
             favoriteSelected ? (
-              <FavoriteOutlined fontSize="small" 
-              sx={{
-                marginLeft:
-                  localStorage.getItem("language") === "he" ? "5px" : 0,
-              }}
+              <FavoriteOutlined
+                fontSize="small"
+                sx={{
+                  marginLeft:
+                    localStorage.getItem("language") === "he" ? "5px" : 0,
+                }}
               />
             ) : (
               <FavoriteBorder
@@ -328,7 +335,6 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
             color="info"
           >
             {translate("New Dashboard")}
-
           </Button>
         </Box>
       </Popover>
