@@ -139,10 +139,10 @@ function SummaryCityReport({
 
     {
       id: 'TOTAL_NOT_COLLECTED',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
-      label: translate('NOT_COLLECTED'),
+      label: translate('TOTAL_NOT_COLLECTED'),
       visible: true,
       sortKey: 'TOTAL_NOT_COLLECTED'
 
@@ -208,7 +208,7 @@ function SummaryCityReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('UNPLANNED_COLLECTED'),
+      label: translate('TOTAL_UNPLANNED_COLLECTED'),
       visible: true,
       sortKey: 'TOTAL_UNPLANNED_COLLECTED'
 

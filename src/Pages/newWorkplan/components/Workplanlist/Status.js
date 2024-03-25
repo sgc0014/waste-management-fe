@@ -93,11 +93,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
 
   return (
     <>
-      <Box display={"inline-flex"} gap="5px" onClick={(event) => {
-        event.stopPropagation()
-
-      }}>
-        <CustomDialog
+     <CustomDialog
           onClose={handleCloseExecuteModal}
           open={openExecute}
           onConfirm={handleConfirmExecute}
@@ -113,6 +109,11 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
           open={openDelete}
           onConfirm={handleConfirmDelete}
           title={"Are you sure you want to delete the workplan?"} />
+      <Box display={"inline-flex"} gap="5px" onClick={(event) => {
+        event.stopPropagation()
+
+      }}>
+       
         <Box
           p={"10px"}
           borderRadius={"20px"}

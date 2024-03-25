@@ -892,7 +892,7 @@ const ContainerList = () => {
                         className="btn btn-filter btn"
                         onClick={applyUpdateContainerLatLng}
                       >
-                        {translate("Update Lat and lng")}
+                        {translate("Update Lat and Lng")}
                       </Button>
                     </div>
 

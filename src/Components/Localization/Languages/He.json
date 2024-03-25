@@ -770,7 +770,7 @@
   "VIN": "VIN",
   "Add_New_City_Contact": "הוסף איש קשר עירוני חדש",
   "Add_Container": "הוסף כלי אצירה",
-  "CONTAINER_ID": "מספר מיכל אשפה",
+  "CONTAINER_ID": "מספר כלי אצירה",
   "SENSOR_ID": "מספר חיישן",
   "LAST_COLLECTION": "איסוף אחרון",
   "status": "סטטוס",
@@ -780,7 +780,7 @@
   "Delete_Container": "מחק מיכל אשפה",
   "Are_you_sure_you_want_to_delete_all_selected_Containers?": "האם אתה בטוח שברצונך למחוק את כל מיכלי האשפה שנבחרו?",
   "Add_New_Container": "הוסף מיכל אשפה חדש",
-  "Container_ID": "מספר מיכל אשפה",
+  "Container_ID": "מספר כלי אצירה",
   "Sensor_ID": "מספר חיישן",
   "Waste_Fraction": "סוג אשפה",
   "Container_Map": "מיקום מיכל אשפה",
@@ -1594,5 +1594,6 @@
   "Update Lat and Lng":"עדכן מיקום כלי אצירה",
   "Collected Containers Number":"Collected Containers Number",
   "Add the email you want to share with":"הוסף את כתובות המייל איתן תרצה לשתף את הדוח",
-  "Code Id":"קוד אתר"
+  "Code Id":"קוד אתר",
+  "Add New Vehicle Type":"הוסף סוג רכב חדש"
 }

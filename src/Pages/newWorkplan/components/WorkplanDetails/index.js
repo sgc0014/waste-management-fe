@@ -469,7 +469,7 @@ function WorkplanDetails() {
               {console.log('workplan', workplan)}
               {workplan && workplan?.day_week_month
                 ? workplan?.day_week_month === 'DAY'
-                  ? 'Daily' +
+                  ? translate('Daily') +
                     ' ' +
                     workplan.schedule_date?.split('T')[1]?.split(':')[0] +
                     ' : ' +
@@ -477,10 +477,10 @@ function WorkplanDetails() {
                     ' ' +
                     workplan.start_time_type
                   : workplan?.day_week_month === 'WEEK'
-                  ? 'Weekly' +
+                  ? translate('Weekly') +
                     ' ' +
                     (workplan?.week_days && !!workplan?.week_days.length
-                      ? workplan?.week_days.join(', ') +
+                      ? workplan?.week_days.map(el => (translate(el))).join(', ') +
                         ' ' +
                         workplan.schedule_date?.split('T')[1]?.split(':')[0] +
                         ' : ' +
@@ -489,7 +489,7 @@ function WorkplanDetails() {
                         workplan.start_time_type
                       : ' ')
                   : workplan?.day_week_month === 'INSTANT'
-                  ? 'Instant'
+                  ? translate('Instant')
                   : ''
                 : '-'}
             </StyledTypo2>
@@ -790,7 +790,7 @@ function WorkplanDetails() {
                     }}
                     width={'87px'}
                   >
-                    {selectedWorkplan?.status ?? 'INACTIVE'}
+                    {translate(selectedWorkplan?.status) ?? 'INACTIVE'}
                   </Box>
                 )}
                 <DownloadReport />
@@ -946,12 +946,12 @@ const InfoRow = ({ type = 'success', value, target, actual }) => {
       <Box p={'15px 20px'}>
         <StyledTypo>
           {type === 'success'
-            ? translate('collected containers')
+            ? translate('Collected Containers')
             : type === 'warn'
-            ? translate('missed containers')
+            ? translate('Missed Containers')
             : type === 'unplanned'
-            ? translate('UNPLANNED COLLECTED')
-            : translate('Skipped containers')}
+            ? translate('Unplanned Collected')
+            : translate('Skipped Containers')}
         </StyledTypo>
       </Box>
       <Box

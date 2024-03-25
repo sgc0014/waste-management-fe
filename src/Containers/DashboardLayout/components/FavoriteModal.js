@@ -67,7 +67,7 @@ function SimpleDialog(props) {
           <Typography
             textAlign={localStorage.getItem('language') === 'he' ? 'right' : 'left'}
 
-          >{type === 'filter' ? translate('Filter') : translate('Dashboard')} {translate("Filter Name")}</Typography>
+          >{translate("Filter Name")}</Typography>
           <Box display={'flex'} flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'} gap={'10px'}>
             <StyledTextField
               placeholder={translate("Favorite")}
