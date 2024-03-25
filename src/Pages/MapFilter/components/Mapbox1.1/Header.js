@@ -21,6 +21,7 @@ import {
   Button,
   FormGroup,
   Stack,
+  Slide,
 } from "@mui/material";
 import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
@@ -34,6 +35,8 @@ import "../custom.css";
 
 // import Test from '../../../../assets/images/Marker.png';
 import {
+  ArrowBack,
+  ArrowForward,
   Check,
   Close,
   FilterAlt,
@@ -68,6 +71,7 @@ import FilterCalendar from "./FilterCalendar";
 import FilterHeader from "./FilterHeader";
 import CustomSwitch from "@/Pages/Reports/components/CustomSwitch";
 import CustomCheckbox from "@/Components/CustomCheckbox";
+import SliderDrawer from "./components/SliderDrawer";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -265,6 +269,65 @@ function Header({
           setActiveMapTab={setActiveMapTab}
           setZoom={setZoom}
         />
+        {
+          <Slide timeout={500} direction="right" in={true}>
+            <Box>
+              <Button
+                sx={{
+                  position: "fixed",
+                  right: activeMapTab !== null ? "558px" : "20px",
+                  top: "20px",
+                  zIndex: 8888,
+                }}
+                onClick={() => {
+                  dispatch(
+                    setAllFilter({
+                      activeMapTab:
+                        activeMapTab === lastOpenActiveMapTab
+                          ? null
+                          : lastOpenActiveMapTab,
+                      lastOpenActiveMapTab: lastOpenActiveMapTab,
+                    })
+                  );
+                }}
+                disableRipple
+              >
+                <Box
+                  borderRadius={"50%"}
+                  width={"60px"}
+                  border={"1px solid #CCD8DD"}
+                  height={"60px"}
+                  display={"flex"}
+                  justifyContent={"center"}
+                  alignItems={"center"}
+                  sx={{
+                    background: "#fff",
+                  }}
+                >
+                  {activeMapTab !== null ? (
+                    <ArrowForward sx={{ fill: "#666666" }} />
+                  ) : (
+                    <ArrowBack sx={{ fill: "#666666" }} />
+                  )}
+                </Box>
+              </Button>
+              {activeMapTab === null && (
+                <Box
+                  position="fixed"
+                  sx={{
+                    right: 0,
+                    top: 0,
+                    bottom: 0,
+                    zIndex: 99999,
+                    boxShadow: "0px 0px 20px 0px #96929a26",
+                  }}
+                  width={"45px"}
+                  bgcolor={"white"}
+                ></Box>
+              )}
+            </Box>
+          </Slide>
+        }
       </Box>
       <Grid
         container
@@ -1079,7 +1142,7 @@ export const WhatPopover = memo(
           open={open}
           anchorEl={anchorEl}
           onClose={handleClose}
-          anchorOrigin={{
+          anchorOrigvisible={{
             vertical: 40,
             horizontal: "left",
           }}
@@ -1320,6 +1383,7 @@ export const MapFilter = memo(
       zonesData,
       locationsData,
       activeMapTab,
+      lastOpenActiveMapTab,
     } = useSelector((state) => state.mapReducer);
 
     const [open, setOpen] = useState(null);
@@ -1494,162 +1558,144 @@ export const MapFilter = memo(
     };
 
     return (
-      <ClickAwayListener onClickAway={handleCloseFilter}>
-        <Drawer
-          disableScrollLock={true}
-          anchor={localStorage.getItem("language") === "he" ? "left" : "right"}
-          open={activeMapTab === "mapFilter"}
-          onClose={() => handleCloseFilter()}
-          onOpen={() => handleClick()}
-          ModalProps={{
-            slots: { backdrop: "div" },
-            slotProps: {
-              root: {
-                //override the fixed position + the size of backdrop
-                style: {
-                  position: "absolute",
-                  top: "unset",
-                  bottom: "unset",
-                  left: "unset",
-                  right: "unset",
-                },
-              },
-            },
+      <SliderDrawer
+        activeMapTab={activeMapTab}
+        onExpand={() => setActiveMapTab(lastOpenActiveMapTab ?? "mapFilter")}
+        onCollapse={() => setActiveMapTab(null)}
+        visible={activeMapTab === "mapFilter"}
+      >
+        <Box
+          style={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
           }}
+          width={"585px"}
         >
-          <Box
-            style={{
-              direction:
-                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-            }}
-            width={"585px"}
-          >
-            <Divider />
-            {mapSearch.length === 0 && (
-              <Box>
-                <Box
-                  display={"flex"}
-                  alignItems={"center"}
-                  justifyContent={"space-between"}
+          <Divider />
+          {mapSearch.length === 0 && (
+            <Box>
+              <Box
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"space-between"}
+              >
+                <Tabs
+                  indicatorColor="primary"
+                  value={value}
+                  onChange={handleChangeTab}
+                  aria-label="basic tabs example"
+                  style={{ flex: "87%", marginLeft: "10px" }}
                 >
-                  <Tabs
-                    indicatorColor="primary"
-                    value={value}
-                    onChange={handleChangeTab}
-                    aria-label="basic tabs example"
-                    style={{ flex: "87%", marginLeft: "10px" }}
-                  >
-                    {" "}
-                    <StyledTab
-                      icon={
-                        <svg
-                          width="20"
-                          height="20"
-                          viewBox="0 0 20 20"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            opacity="0.3"
-                            d="M0 0H9V9H0V0ZM7 2H2V7H7V2ZM20 11V20H11V11H20ZM13 18H18V13H13V18ZM14 6V9H11V6H14ZM9 14H6V11H9V14Z"
-                            fill={value === 1 ? "black" : "#181c3270"}
-                          />
-                        </svg>
-                      }
-                      iconPosition="start"
-                      style={{ justifyContent: "flex-start" }}
-                      label={
-                        <Typography
-                          fontWeight={500}
-                          textTransform={"capitalize"}
-                          fontSize={"1.2rem"}
-                        >
-                          {translate("Map Elements")}
-                        </Typography>
-                      }
-                    />
-                    <StyledTab
-                      icon={
-                        <svg
-                          width="22"
-                          height="22"
-                          viewBox="0 0 22 22"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="M5.91004 4.5L8.21004 6.79L6.79004 8.21L4.50004 5.91L2.21004 8.21L0.790039 6.79L3.09004 4.5L0.790039 2.21L2.21004 0.790001L4.50004 3.09L6.79004 0.790001L8.21004 2.21M21.21 15.21L19.79 13.79L17.5 16.09L15.21 13.79L13.79 15.21L16.09 17.5L13.79 19.79L15.21 21.21L17.5 18.91L19.79 21.21L21.21 19.79L18.91 17.5M19.4 5.83L16.18 10L14.6 8.73L15.77 7.23C14.2777 7.53314 12.8856 8.20675 11.7218 9.18882C10.558 10.1709 9.65984 11.4299 9.11004 12.85C9.98043 13.4777 10.5979 14.3957 10.851 15.4385C11.1041 16.4814 10.9762 17.5803 10.4904 18.5371C10.0046 19.494 9.19286 20.2457 8.2016 20.6568C7.21034 21.0678 6.10482 21.1111 5.08447 20.7788C4.06411 20.4465 3.1961 19.7605 2.63699 18.8445C2.07789 17.9286 1.86451 16.843 2.03534 15.7836C2.20617 14.7242 2.74996 13.7607 3.56863 13.0669C4.3873 12.3731 5.42695 11.9947 6.50004 12C6.76203 12.0011 7.02329 12.0279 7.28004 12.08C7.97286 10.3606 9.07909 8.8387 10.5007 7.64907C11.9223 6.45944 13.6155 5.63885 15.43 5.26L14 4.18L15.27 2.6M9.00004 16.5C9.00004 16.0055 8.85342 15.5222 8.57871 15.1111C8.30401 14.7 7.91356 14.3795 7.45675 14.1903C6.99993 14.0011 6.49727 13.9516 6.01231 14.048C5.52736 14.1445 5.0819 14.3826 4.73227 14.7322C4.38264 15.0819 4.14454 15.5273 4.04808 16.0123C3.95161 16.4972 4.00112 16.9999 4.19034 17.4567C4.37956 17.9135 4.69999 18.304 5.11111 18.5787C5.52224 18.8534 6.00559 19 6.50004 19C7.16308 19 7.79896 18.7366 8.26781 18.2678C8.73665 17.7989 9.00004 17.163 9.00004 16.5Z"
-                            fill={value === 1 ? "black" : "#181c3270"}
-                          />
-                        </svg>
-                      }
-                      iconPosition="start"
-                      label={
-                        <Typography
-                          style={{ paddingLeft: "7px" }}
-                          fontWeight={500}
-                          textTransform={"capitalize"}
-                          fontSize={"1.2rem"}
-                        >
-                          {translate("Vehicle Route")}
-                        </Typography>
-                      }
-                    />
-                  </Tabs>
-                  <IconButton onClick={handleCloseFilter}>
-                    <Close fontSize="small" sx={{ fill: "#000" }} />
-                  </IconButton>
-                </Box>
-                <Divider />
-                <Box p={2}>
-                  <TabPanel value={value} index={0}>
-                    <VehicleList
-                      newVechiles={newVechiles}
-                      setNewVechiles={setNewVechiles}
-                      setVechilesList={setVechilesList}
-                      vechilesList={vechilesList}
-                      containersList={containersList}
-                      setContainersList={setContainersList}
-                      setContainersMarkerList={setContainersMarkerList}
-                      setContainersLiftsList={setContainersLiftsList}
-                      containersLiftsList={containersLiftsList}
-                      setZoom={setZoom}
-                      containersMarkerList={containersMarkerList}
-                      expanded={expanded}
-                      setExpanded={setExpanded}
-                      wasteTruckShowAll={wasteTruckShowAll}
-                      wasteTruckHideAll={wasteTruckHideAll}
-                      wasteCollectShowAll={wasteCollectShowAll}
-                      wasteCollectHideAll={wasteCollectHideAll}
-                      containerLiftShowAll={containerLiftShowAll}
-                      containerLiftHideAll={containerLiftHideAll}
-                    />
-                  </TabPanel>
-                  <TabPanel value={value} index={1}>
-                    <VehicleRoute
-                      vechilesList={vechilesList}
-                      singleVehicleMode={singleVehicleMode}
-                      handleVehicleClick={handleVehicleClick}
-                      pins={pins}
-                      setShowPins={setShowPins}
-                      route={route}
-                      setShowRoute={setShowRoute}
-                      setZoom={setZoom}
-                    />
-                  </TabPanel>
-
-                  <TabPanel value={value} index={3}>
-                    <TruckWeightTab
-                      truckWeightList={truckWeightList}
-                      setZoom={setZoom}
-                    />
-                  </TabPanel>
-                </Box>
+                  {" "}
+                  <StyledTab
+                    icon={
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          opacity="0.3"
+                          d="M0 0H9V9H0V0ZM7 2H2V7H7V2ZM20 11V20H11V11H20ZM13 18H18V13H13V18ZM14 6V9H11V6H14ZM9 14H6V11H9V14Z"
+                          fill={value === 1 ? "black" : "#181c3270"}
+                        />
+                      </svg>
+                    }
+                    iconPosition="start"
+                    style={{ justifyContent: "flex-start" }}
+                    label={
+                      <Typography
+                        fontWeight={500}
+                        textTransform={"capitalize"}
+                        fontSize={"1.2rem"}
+                      >
+                        {translate("Map Elements")}
+                      </Typography>
+                    }
+                  />
+                  <StyledTab
+                    icon={
+                      <svg
+                        width="22"
+                        height="22"
+                        viewBox="0 0 22 22"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M5.91004 4.5L8.21004 6.79L6.79004 8.21L4.50004 5.91L2.21004 8.21L0.790039 6.79L3.09004 4.5L0.790039 2.21L2.21004 0.790001L4.50004 3.09L6.79004 0.790001L8.21004 2.21M21.21 15.21L19.79 13.79L17.5 16.09L15.21 13.79L13.79 15.21L16.09 17.5L13.79 19.79L15.21 21.21L17.5 18.91L19.79 21.21L21.21 19.79L18.91 17.5M19.4 5.83L16.18 10L14.6 8.73L15.77 7.23C14.2777 7.53314 12.8856 8.20675 11.7218 9.18882C10.558 10.1709 9.65984 11.4299 9.11004 12.85C9.98043 13.4777 10.5979 14.3957 10.851 15.4385C11.1041 16.4814 10.9762 17.5803 10.4904 18.5371C10.0046 19.494 9.19286 20.2457 8.2016 20.6568C7.21034 21.0678 6.10482 21.1111 5.08447 20.7788C4.06411 20.4465 3.1961 19.7605 2.63699 18.8445C2.07789 17.9286 1.86451 16.843 2.03534 15.7836C2.20617 14.7242 2.74996 13.7607 3.56863 13.0669C4.3873 12.3731 5.42695 11.9947 6.50004 12C6.76203 12.0011 7.02329 12.0279 7.28004 12.08C7.97286 10.3606 9.07909 8.8387 10.5007 7.64907C11.9223 6.45944 13.6155 5.63885 15.43 5.26L14 4.18L15.27 2.6M9.00004 16.5C9.00004 16.0055 8.85342 15.5222 8.57871 15.1111C8.30401 14.7 7.91356 14.3795 7.45675 14.1903C6.99993 14.0011 6.49727 13.9516 6.01231 14.048C5.52736 14.1445 5.0819 14.3826 4.73227 14.7322C4.38264 15.0819 4.14454 15.5273 4.04808 16.0123C3.95161 16.4972 4.00112 16.9999 4.19034 17.4567C4.37956 17.9135 4.69999 18.304 5.11111 18.5787C5.52224 18.8534 6.00559 19 6.50004 19C7.16308 19 7.79896 18.7366 8.26781 18.2678C8.73665 17.7989 9.00004 17.163 9.00004 16.5Z"
+                          fill={value === 1 ? "black" : "#181c3270"}
+                        />
+                      </svg>
+                    }
+                    iconPosition="start"
+                    label={
+                      <Typography
+                        style={{ paddingLeft: "7px" }}
+                        fontWeight={500}
+                        textTransform={"capitalize"}
+                        fontSize={"1.2rem"}
+                      >
+                        {translate("Vehicle Route")}
+                      </Typography>
+                    }
+                  />
+                </Tabs>
+                <IconButton onClick={handleCloseFilter}>
+                  <Close fontSize="small" sx={{ fill: "#000" }} />
+                </IconButton>
               </Box>
-            )}
-          </Box>
-        </Drawer>
-      </ClickAwayListener>
+              <Divider />
+              <Box p={2}>
+                <TabPanel value={value} index={0}>
+                  <VehicleList
+                    newVechiles={newVechiles}
+                    setNewVechiles={setNewVechiles}
+                    setVechilesList={setVechilesList}
+                    vechilesList={vechilesList}
+                    containersList={containersList}
+                    setContainersList={setContainersList}
+                    setContainersMarkerList={setContainersMarkerList}
+                    setContainersLiftsList={setContainersLiftsList}
+                    containersLiftsList={containersLiftsList}
+                    setZoom={setZoom}
+                    containersMarkerList={containersMarkerList}
+                    expanded={expanded}
+                    setExpanded={setExpanded}
+                    wasteTruckShowAll={wasteTruckShowAll}
+                    wasteTruckHideAll={wasteTruckHideAll}
+                    wasteCollectShowAll={wasteCollectShowAll}
+                    wasteCollectHideAll={wasteCollectHideAll}
+                    containerLiftShowAll={containerLiftShowAll}
+                    containerLiftHideAll={containerLiftHideAll}
+                  />
+                </TabPanel>
+                <TabPanel value={value} index={1}>
+                  <VehicleRoute
+                    vechilesList={vechilesList}
+                    singleVehicleMode={singleVehicleMode}
+                    handleVehicleClick={handleVehicleClick}
+                    pins={pins}
+                    setShowPins={setShowPins}
+                    route={route}
+                    setShowRoute={setShowRoute}
+                    setZoom={setZoom}
+                  />
+                </TabPanel>
+
+                <TabPanel value={value} index={3}>
+                  <TruckWeightTab
+                    truckWeightList={truckWeightList}
+                    setZoom={setZoom}
+                  />
+                </TabPanel>
+              </Box>
+            </Box>
+          )}
+        </Box>
+      </SliderDrawer>
     );
   }
 );
@@ -1781,7 +1827,7 @@ export const ContainerFilter = memo(
     setContainerSelectedFill,
   }) => {
     const dispatch = useDispatch();
-    const { selectedCity, activeMapTab } = useSelector(
+    const { selectedCity, activeMapTab, lastOpenActiveMapTab } = useSelector(
       (state) => state.mapReducer
     );
 
@@ -1967,128 +2013,110 @@ export const ContainerFilter = memo(
     };
 
     return (
-      <ClickAwayListener onClickAway={handleCloseFilter}>
-        <Drawer
-          disableScrollLock={true}
-          anchor={localStorage.getItem("language") === "he" ? "left" : "right"}
-          open={activeMapTab === "container"}
-          onClose={() => handleCloseFilter()}
-          onOpen={() => handleClick()}
-          ModalProps={{
-            slots: { backdrop: "div" },
-            slotProps: {
-              root: {
-                //override the fixed position + the size of backdrop
-                style: {
-                  position: "absolute",
-                  top: "unset",
-                  bottom: "unset",
-                  left: "unset",
-                  right: "unset",
-                },
-              },
-            },
+      <SliderDrawer
+        activeMapTab={activeMapTab}
+        onExpand={() => setActiveMapTab(lastOpenActiveMapTab ?? "mapFilter")}
+        onCollapse={() => setActiveMapTab(null)}
+        visible={activeMapTab === "container"}
+      >
+        <Box
+          style={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
           }}
+          width={"585px"}
         >
           <Box
-            style={{
-              direction:
-                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-            }}
-            width={"585px"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
           >
-            <Box
-              display={"flex"}
-              alignItems={"center"}
-              justifyContent={"space-between"}
+            <Tabs
+              indicatorColor="primary"
+              value={value}
+              onChange={handleChangeTab}
+              aria-label="basic tabs example"
+              style={{ flex: "87%", marginLeft: "10px" }}
             >
-              <Tabs
-                indicatorColor="primary"
-                value={value}
-                onChange={handleChangeTab}
-                aria-label="basic tabs example"
-                style={{ flex: "87%", marginLeft: "10px" }}
-              >
-                {" "}
-                <StyledTab
-                  icon={<FormatListBulleted />}
-                  iconPosition="start"
-                  style={{ justifyContent: "flex-start" }}
-                  label={
-                    <Typography
-                      fontWeight={500}
-                      textTransform={"capitalize"}
-                      fontSize={"1.2rem"}
-                    >
-                      {translate("Container List")}
-                    </Typography>
-                  }
-                />
-                <StyledTab
-                  icon={
-                    <svg
-                      width="22"
-                      height="22"
-                      viewBox="0 0 22 22"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M5.91004 4.5L8.21004 6.79L6.79004 8.21L4.50004 5.91L2.21004 8.21L0.790039 6.79L3.09004 4.5L0.790039 2.21L2.21004 0.790001L4.50004 3.09L6.79004 0.790001L8.21004 2.21M21.21 15.21L19.79 13.79L17.5 16.09L15.21 13.79L13.79 15.21L16.09 17.5L13.79 19.79L15.21 21.21L17.5 18.91L19.79 21.21L21.21 19.79L18.91 17.5M19.4 5.83L16.18 10L14.6 8.73L15.77 7.23C14.2777 7.53314 12.8856 8.20675 11.7218 9.18882C10.558 10.1709 9.65984 11.4299 9.11004 12.85C9.98043 13.4777 10.5979 14.3957 10.851 15.4385C11.1041 16.4814 10.9762 17.5803 10.4904 18.5371C10.0046 19.494 9.19286 20.2457 8.2016 20.6568C7.21034 21.0678 6.10482 21.1111 5.08447 20.7788C4.06411 20.4465 3.1961 19.7605 2.63699 18.8445C2.07789 17.9286 1.86451 16.843 2.03534 15.7836C2.20617 14.7242 2.74996 13.7607 3.56863 13.0669C4.3873 12.3731 5.42695 11.9947 6.50004 12C6.76203 12.0011 7.02329 12.0279 7.28004 12.08C7.97286 10.3606 9.07909 8.8387 10.5007 7.64907C11.9223 6.45944 13.6155 5.63885 15.43 5.26L14 4.18L15.27 2.6M9.00004 16.5C9.00004 16.0055 8.85342 15.5222 8.57871 15.1111C8.30401 14.7 7.91356 14.3795 7.45675 14.1903C6.99993 14.0011 6.49727 13.9516 6.01231 14.048C5.52736 14.1445 5.0819 14.3826 4.73227 14.7322C4.38264 15.0819 4.14454 15.5273 4.04808 16.0123C3.95161 16.4972 4.00112 16.9999 4.19034 17.4567C4.37956 17.9135 4.69999 18.304 5.11111 18.5787C5.52224 18.8534 6.00559 19 6.50004 19C7.16308 19 7.79896 18.7366 8.26781 18.2678C8.73665 17.7989 9.00004 17.163 9.00004 16.5Z"
-                        fill={value === 1 ? "black" : "#181c3270"}
-                      />
-                    </svg>
-                  }
-                  iconPosition="start"
-                  label={
-                    <Typography
-                      style={{ paddingLeft: "7px" }}
-                      fontWeight={500}
-                      textTransform={"capitalize"}
-                      fontSize={"1.2rem"}
-                    >
-                      {translate("Container Route")}
-                    </Typography>
-                  }
-                />
-              </Tabs>
-              <IconButton onClick={handleCloseFilter}>
-                <Close fontSize="small" sx={{ fill: "#000" }} />
-              </IconButton>
-            </Box>
-            <Divider />
-
-            <Box p={2}>
-              <TabPanel value={value} index={0}>
-                <ContainerList
-                  newVechiles={newVechiles}
-                  setNewVechiles={setNewVechiles}
-                  setVechilesList={setVechilesList}
-                  vechilesList={vechilesList}
-                  containersList={containersList}
-                  setContainersList={setContainersList}
-                  setContainersMarkerList={setContainersMarkerList}
-                  setZoom={setZoom}
-                  containerSelectedFill={containerSelectedFill}
-                  setContainerSelectedFill={setContainerSelectedFill}
-                />
-              </TabPanel>
-              <TabPanel value={value} index={1}>
-                <ContainerRoute
-                  containersList={containersList}
-                  setContainersList={setContainersList}
-                  setContainersMarkerList={setContainersMarkerList}
-                  setShowContainerPins={setShowContainerPins}
-                  setZoom={setZoom}
-                  containerPins={containerPins}
-                  setContainersLiftsList={setContainersLiftsList}
-                  containersLiftsList={containersLiftsList}
-                />
-              </TabPanel>
-            </Box>
+              {" "}
+              <StyledTab
+                icon={<FormatListBulleted />}
+                iconPosition="start"
+                style={{ justifyContent: "flex-start" }}
+                label={
+                  <Typography
+                    fontWeight={500}
+                    textTransform={"capitalize"}
+                    fontSize={"1.2rem"}
+                  >
+                    {translate("Container List")}
+                  </Typography>
+                }
+              />
+              <StyledTab
+                icon={
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 22 22"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M5.91004 4.5L8.21004 6.79L6.79004 8.21L4.50004 5.91L2.21004 8.21L0.790039 6.79L3.09004 4.5L0.790039 2.21L2.21004 0.790001L4.50004 3.09L6.79004 0.790001L8.21004 2.21M21.21 15.21L19.79 13.79L17.5 16.09L15.21 13.79L13.79 15.21L16.09 17.5L13.79 19.79L15.21 21.21L17.5 18.91L19.79 21.21L21.21 19.79L18.91 17.5M19.4 5.83L16.18 10L14.6 8.73L15.77 7.23C14.2777 7.53314 12.8856 8.20675 11.7218 9.18882C10.558 10.1709 9.65984 11.4299 9.11004 12.85C9.98043 13.4777 10.5979 14.3957 10.851 15.4385C11.1041 16.4814 10.9762 17.5803 10.4904 18.5371C10.0046 19.494 9.19286 20.2457 8.2016 20.6568C7.21034 21.0678 6.10482 21.1111 5.08447 20.7788C4.06411 20.4465 3.1961 19.7605 2.63699 18.8445C2.07789 17.9286 1.86451 16.843 2.03534 15.7836C2.20617 14.7242 2.74996 13.7607 3.56863 13.0669C4.3873 12.3731 5.42695 11.9947 6.50004 12C6.76203 12.0011 7.02329 12.0279 7.28004 12.08C7.97286 10.3606 9.07909 8.8387 10.5007 7.64907C11.9223 6.45944 13.6155 5.63885 15.43 5.26L14 4.18L15.27 2.6M9.00004 16.5C9.00004 16.0055 8.85342 15.5222 8.57871 15.1111C8.30401 14.7 7.91356 14.3795 7.45675 14.1903C6.99993 14.0011 6.49727 13.9516 6.01231 14.048C5.52736 14.1445 5.0819 14.3826 4.73227 14.7322C4.38264 15.0819 4.14454 15.5273 4.04808 16.0123C3.95161 16.4972 4.00112 16.9999 4.19034 17.4567C4.37956 17.9135 4.69999 18.304 5.11111 18.5787C5.52224 18.8534 6.00559 19 6.50004 19C7.16308 19 7.79896 18.7366 8.26781 18.2678C8.73665 17.7989 9.00004 17.163 9.00004 16.5Z"
+                      fill={value === 1 ? "black" : "#181c3270"}
+                    />
+                  </svg>
+                }
+                iconPosition="start"
+                label={
+                  <Typography
+                    style={{ paddingLeft: "7px" }}
+                    fontWeight={500}
+                    textTransform={"capitalize"}
+                    fontSize={"1.2rem"}
+                  >
+                    {translate("Container Route")}
+                  </Typography>
+                }
+              />
+            </Tabs>
+            <IconButton onClick={handleCloseFilter}>
+              <Close fontSize="small" sx={{ fill: "#000" }} />
+            </IconButton>
           </Box>
-        </Drawer>
-      </ClickAwayListener>
+          <Divider />
+
+          <Box p={2}>
+            <TabPanel value={value} index={0}>
+              <ContainerList
+                newVechiles={newVechiles}
+                setNewVechiles={setNewVechiles}
+                setVechilesList={setVechilesList}
+                vechilesList={vechilesList}
+                containersList={containersList}
+                setContainersList={setContainersList}
+                setContainersMarkerList={setContainersMarkerList}
+                setZoom={setZoom}
+                containerSelectedFill={containerSelectedFill}
+                setContainerSelectedFill={setContainerSelectedFill}
+              />
+            </TabPanel>
+            <TabPanel value={value} index={1}>
+              <ContainerRoute
+                containersList={containersList}
+                setContainersList={setContainersList}
+                setContainersMarkerList={setContainersMarkerList}
+                setShowContainerPins={setShowContainerPins}
+                setZoom={setZoom}
+                containerPins={containerPins}
+                setContainersLiftsList={setContainersLiftsList}
+                containersLiftsList={containersLiftsList}
+              />
+            </TabPanel>
+          </Box>
+        </Box>
+      </SliderDrawer>
     );
   }
 );
@@ -2106,7 +2134,7 @@ export const WorkplanFilter = memo(
     setZoom,
   }) => {
     const dispatch = useDispatch();
-    const { selectedCity, activeMapTab } = useSelector(
+    const { selectedCity, activeMapTab, lastOpenActiveMapTab } = useSelector(
       (state) => state.mapReducer
     );
     const [open, setOpen] = useState(null);
@@ -2276,70 +2304,52 @@ export const WorkplanFilter = memo(
     }, [value, mapSearch, fetch]);
 
     return (
-      <ClickAwayListener onClickAway={handleCloseFilter}>
-        <Drawer
-          disableScrollLock={true}
-          anchor={localStorage.getItem("language") === "he" ? "left" : "right"}
-          open={activeMapTab === "workplan"}
-          onClose={() => handleCloseFilter()}
-          onOpen={() => handleClick()}
-          ModalProps={{
-            slots: { backdrop: "div" },
-            slotProps: {
-              root: {
-                //override the fixed position + the size of backdrop
-                style: {
-                  position: "absolute",
-                  top: "unset",
-                  bottom: "unset",
-                  left: "unset",
-                  right: "unset",
-                },
-              },
-            },
+      <SliderDrawer
+        activeMapTab={activeMapTab}
+        onExpand={() => setActiveMapTab(lastOpenActiveMapTab ?? "mapFilter")}
+        onCollapse={() => setActiveMapTab(null)}
+        visible={activeMapTab === "workplan"}
+      >
+        <Box
+          style={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
           }}
+          width={"585px"}
+          p={2}
         >
           <Box
-            style={{
-              direction:
-                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-            }}
-            width={"585px"}
-            p={2}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
           >
-            <Box
-              display={"flex"}
-              alignItems={"center"}
-              justifyContent={"space-between"}
-            >
-              <Box display={"flex"} alignItems={"center"} gap={"10px"}>
-                <img src={workplanFilter} alt={"map"} />
+            <Box display={"flex"} alignItems={"center"} gap={"10px"}>
+              <img src={workplanFilter} alt={"map"} />
 
-                <Typography fontSize={"19px"} fontWeight={500}>
-                  {translate("Workplan List")}
-                </Typography>
-              </Box>
-              <IconButton onClick={handleCloseFilter}>
-                <Close fontSize="small" sx={{ fill: "#000" }} />
-              </IconButton>
+              <Typography fontSize={"19px"} fontWeight={500}>
+                {translate("Workplan List")}
+              </Typography>
             </Box>
-
-            <Divider />
-            <Box>
-              <WorkplanList
-                newVechiles={newVechiles}
-                setNewVechiles={setNewVechiles}
-                setVechilesList={setVechilesList}
-                vechilesList={vechilesList}
-                containersList={containersList}
-                setContainersList={setContainersList}
-                setContainersMarkerList={setContainersMarkerList}
-                setZoom={setZoom}
-              />
-            </Box>
+            <IconButton onClick={handleCloseFilter}>
+              <Close fontSize="small" sx={{ fill: "#000" }} />
+            </IconButton>
           </Box>
-        </Drawer>
-      </ClickAwayListener>
+
+          <Divider />
+          <Box>
+            <WorkplanList
+              newVechiles={newVechiles}
+              setNewVechiles={setNewVechiles}
+              setVechilesList={setVechilesList}
+              vechilesList={vechilesList}
+              containersList={containersList}
+              setContainersList={setContainersList}
+              setContainersMarkerList={setContainersMarkerList}
+              setZoom={setZoom}
+            />
+          </Box>
+        </Box>
+      </SliderDrawer>
     );
   }
 );
@@ -2353,7 +2363,7 @@ export const TruckWeight = memo(
   }) => {
     const dispatch = useDispatch();
 
-    const { selectedCity, activeMapTab } = useSelector(
+    const { selectedCity, activeMapTab, lastOpenActiveMapTab } = useSelector(
       (state) => state.mapReducer
     );
     useEffect(() => {
@@ -2525,75 +2535,57 @@ export const TruckWeight = memo(
     }, [value, mapSearch, fetch]);
 
     return (
-      <ClickAwayListener onClickAway={handleCloseFilter}>
-        <Drawer
-          anchor={localStorage.getItem("language") === "he" ? "left" : "right"}
-          disableScrollLock={true}
-          open={activeMapTab === "truck"}
-          onClose={() => handleCloseFilter()}
-          onOpen={() => handleClick()}
-          ModalProps={{
-            slots: { backdrop: "div" },
-            slotProps: {
-              root: {
-                //override the fixed position + the size of backdrop
-                style: {
-                  position: "absolute",
-                  top: "unset",
-                  bottom: "unset",
-                  left: "unset",
-                  right: "unset",
-                },
-              },
-            },
+      <SliderDrawer
+        activeMapTab={activeMapTab}
+        onExpand={() => setActiveMapTab(lastOpenActiveMapTab ?? "mapFilter")}
+        onCollapse={() => setActiveMapTab(null)}
+        visible={activeMapTab === "truck"}
+      >
+        <Box
+          style={{
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
           }}
+          width={"585px"}
+          p={2}
         >
           <Box
-            style={{
-              direction:
-                localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-            }}
-            width={"585px"}
-            p={2}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
           >
             <Box
               display={"flex"}
               alignItems={"center"}
-              justifyContent={"space-between"}
+              gap={"10px"}
+              p={"10px 0"}
             >
-              <Box
-                display={"flex"}
-                alignItems={"center"}
-                gap={"10px"}
-                p={"10px 0"}
-              >
-                <img src={dumpTruck} alt={"map"} />
+              <img src={dumpTruck} alt={"map"} />
 
-                <Typography fontSize={"19px"} fontWeight={500}>
-                  {" "}
-                  {translate("Truck Weight")}
-                </Typography>
-              </Box>
-              <IconButton onClick={handleCloseFilter}>
-                <Close fontSize="small" sx={{ fill: "#000" }} />
-              </IconButton>
+              <Typography fontSize={"19px"} fontWeight={500}>
+                {" "}
+                {translate("Truck Weight")}
+              </Typography>
             </Box>
-
-            <Divider />
-
-            <Divider />
-
-            <Box>
-              <TruckWeightList
-                setTruckWeightList={setTruckWeightList}
-                truckWeightList={truckWeightList}
-                isLoaded={isLoaded}
-                setZoom={setZoom}
-              />
-            </Box>
+            <IconButton onClick={handleCloseFilter}>
+              <Close fontSize="small" sx={{ fill: "#000" }} />
+            </IconButton>
           </Box>
-        </Drawer>
-      </ClickAwayListener>
+
+          <Divider />
+
+          <Divider />
+
+          <Box>
+            <TruckWeightList
+              setTruckWeightList={setTruckWeightList}
+              truckWeightList={truckWeightList}
+              isLoaded={isLoaded}
+              setZoom={setZoom}
+            />
+          </Box>
+        </Box>
+      </SliderDrawer>
     );
   }
 );
