@@ -243,12 +243,7 @@ export default function Share({
             if (el?.includes("EVENT_ID")) {
               return "LIFT_ID";
             }
-            if (el?.includes('PLATE_ID')) {
-              if (dashboardType === 'input3') {
-                return 'PLATE_ID';
-              }
-              return 'LICENSE_PLATE_ID';
-            }
+            
             if (el?.includes('START_TIME')) {
               return 'EVENT_START';
             }

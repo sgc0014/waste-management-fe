@@ -96,7 +96,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         visible: inputReportsData_main_hideHeaders.includes("PLATE_ID")
           ? false
           : true,
-        sortKey: "LICENSE_PLATE_ID",
+        sortKey: "PLATE_ID",
       },
       {
         id: "SERIAL",
