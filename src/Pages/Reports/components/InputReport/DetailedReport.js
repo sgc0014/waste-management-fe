@@ -79,17 +79,17 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: 'ZONE'
       },
       {
-        id: 'LICENSE_PLATE_ID',
+        id: 'PLATE_ID',
         numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate('LICENSE_PLATE_ID'),
         visible:
           (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('LICENSE_PLATE_ID')
+            ? Object.keys(rows[0]).includes('PLATE_ID')
             : true) ?? true,
 
-        sortKey: 'LICENSE_PLATE_ID'
+        sortKey: 'PLATE_ID'
       },
       {
         id: 'EVENT_START',

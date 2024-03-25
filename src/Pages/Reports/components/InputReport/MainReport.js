@@ -42,7 +42,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: true,
       label: translate('LICENSE_PLATE_ID'),
       visible: true,
-      sortKey: 'LICENSE_PLATE_ID'
+      sortKey: 'PLATE_ID'
     },
     {
       id: 'SERIAL',
