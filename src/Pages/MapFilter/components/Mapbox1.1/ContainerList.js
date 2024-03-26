@@ -1,6 +1,7 @@
 import CustomCheckbox from "@/Components/CustomCheckbox";
 import {
   Close,
+  DateRange,
   Done,
   FilterAlt,
   KeyboardArrowDown,
@@ -44,6 +45,7 @@ import { translate } from "@/helpers/common";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { IOSSwitch } from "@/Components/StyledSwitch";
 import FilterDestinations from "./FilterDestination";
+import Expand from "./components/Expand";
 
 export default function VehicleList({ setZoom, containerSelectedFill,
   setContainerSelectedFill }) {
@@ -105,9 +107,9 @@ export default function VehicleList({ setZoom, containerSelectedFill,
   return (
     <div>
       <FilterDestinations setZoom={setZoom} handleFilter={handleFilter} />
-      <Divider />
-
-      <Box
+      <Expand
+        ExpandView={
+          <Box
         p={"18px 0"}
         display={"flex"}
         alignItems={"center"}
@@ -179,7 +181,18 @@ export default function VehicleList({ setZoom, containerSelectedFill,
           </FormGroup>
         </Box>
       </Box>
-      <Divider />
+        }
+        CollapseView={
+          <Box display={"flex"} alignItems={"center"} gap={"4px"}>
+            <DateRange />
+            <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
+              Select Date
+            </Typography>
+          </Box>
+        }
+      />
+
+     
 
       <VehicleCollapse
         pageData={containerPageData}

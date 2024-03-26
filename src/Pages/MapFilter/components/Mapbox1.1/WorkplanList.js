@@ -4,7 +4,7 @@ import {
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import { translate } from "@/helpers/common";
-import { Search } from "@mui/icons-material";
+import { DateRange, Search } from "@mui/icons-material";
 import {
   Box,
   Button,
@@ -35,6 +35,7 @@ import onlineContainer from "../../../../assets/images/onlineContainer.svg";
 import FilterCalendar from "./FilterCalendar";
 import FilterHeader from "./FilterHeader";
 import FilterDestinations from "./FilterDestination";
+import Expand from "./components/Expand";
 
 function WorkplanList({ setZoom }) {
   const {
@@ -60,15 +61,26 @@ function WorkplanList({ setZoom }) {
   return (
     <div>
       <FilterDestinations setZoom={setZoom} />
-      <Divider />
-      <Box
-        p={"18px 0"}
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"flex-start"}
-      >
-        <FilterCalendar setZoom={setZoom} />
-      </Box>
+      <Expand
+        ExpandView={
+          <Box
+            p={"18px 0"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"flex-start"}
+          >
+            <FilterCalendar setZoom={setZoom} />
+          </Box>
+        }
+        CollapseView={
+          <Box display={"flex"} alignItems={"center"} gap={"4px"}>
+            <DateRange />
+            <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
+              Select Date
+            </Typography>
+          </Box>
+        }
+      />
 
       <WorkplanListTable
         workplanType={workplanType}
@@ -167,14 +179,14 @@ const WorkplanListTable = ({
         setOpenDialog={setOpenDialog}
         noBtn={true}
       />
-         <Box display={"flex"} alignItems={"center"}>
-          <Typography fontSize={"11px"} whiteSpace={"nowrap"}>
-            {translate("Workplan List")}
-          </Typography>
-          <Box width={"100%"}>
-            <Divider />
-          </Box>
+      <Box display={"flex"} alignItems={"center"}>
+        <Typography fontSize={"11px"} whiteSpace={"nowrap"}>
+          {translate("Workplan List")}
+        </Typography>
+        <Box width={"100%"}>
+          <Divider />
         </Box>
+      </Box>
       <Box
         display={"flex"}
         alignItems={"center"}
@@ -229,7 +241,6 @@ const WorkplanListTable = ({
             </Box>
           }
         />
-     
 
         {workplanType.map((data) => (
           <FormGroup>

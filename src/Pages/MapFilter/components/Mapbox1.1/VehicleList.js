@@ -1,4 +1,4 @@
-import { Search } from "@mui/icons-material";
+import { CalendarMonth, DateRange, Search } from "@mui/icons-material";
 import ArrowForwardIosSharpIcon from "@mui/icons-material/ArrowForwardIosSharp";
 import {
   Box,
@@ -37,6 +37,7 @@ import wasteTruck from "../../../../assets/images/wasteTruck.svg";
 import FilterCalendar from "./FilterCalendar";
 import FilterDestinations from "./FilterDestination";
 import { IOSSwitch } from "@/Components/StyledSwitch";
+import Expand from "./components/Expand";
 
 const Accordion = styled((props) => (
   <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -95,8 +96,9 @@ function VehicleList({
   containerLiftHideAll,
 }) {
   console.log("newVechiles", newVechiles);
-  const { selectedVechile, vechiles, plate_event, searchValue, searchType } =
-    useSelector((state) => state.mapReducer);
+  const { selectedVechile, vechiles, searchValue, searchType } = useSelector(
+    (state) => state.mapReducer
+  );
 
   const dispatch = useDispatch();
 
@@ -271,83 +273,94 @@ function VehicleList({
   return (
     <div>
       <FilterDestinations setZoom={setZoom} />
-      <Divider />
 
-      <Box
-        p={"18px 0"}
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"space-around"}
-      >
-        <FilterCalendar setZoom={setZoom} />
-        <Box
-          display={"flex"}
-          alignItems={"center"}
-          justifyContent={"center"}
-          width={"100%"}
-          gap={"26px"}
-        >
-          <FormGroup>
-            <FormControlLabel
-              style={{
-                marginRight: "7px",
-                flexDirection: "column",
-                gap: "3px",
-              }}
-              control={
-                <IOSSwitch
-                  checked={type === "Online"}
-                  onChange={(e) => {
-                    if (type === "Online") {
-                      setType("Offline");
-                      handleChangeVehicleType("Offline");
-                      handleChangeContainerType("Offline");
-                    } else {
-                      setType("Online");
-
-                      handleChangeContainerType("Online");
-                      handleChangeVehicleType("Online");
-                    }
+      <Expand
+        ExpandView={
+          <Box
+            p={"18px 0"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-around"}
+          >
+            <FilterCalendar setZoom={setZoom} />
+            <Box
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"center"}
+              width={"100%"}
+              gap={"26px"}
+            >
+              <FormGroup>
+                <FormControlLabel
+                  style={{
+                    marginRight: "7px",
+                    flexDirection: "column",
+                    gap: "3px",
                   }}
-                />
-              }
-              label={
-                <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                  {searchType === "Online"
-                    ? translate("Online")
-                    : translate("Offline")}
-                </Typography>
-              }
-            />
-          </FormGroup>
-          <FormGroup>
-            <FormControlLabel
-              style={{
-                marginRight: "7px",
-                flexDirection: "column",
-                gap: "3px",
-              }}
-              control={
-                <IOSSwitch
-                  checked={type === "All"}
-                  onChange={(e) => {
-                    setType("All");
+                  control={
+                    <IOSSwitch
+                      checked={type === "Online"}
+                      onChange={(e) => {
+                        if (type === "Online") {
+                          setType("Offline");
+                          handleChangeVehicleType("Offline");
+                          handleChangeContainerType("Offline");
+                        } else {
+                          setType("Online");
 
-                    handleChangeVehicleType("All");
-                    handleChangeVehicleType("All");
-                  }}
+                          handleChangeContainerType("Online");
+                          handleChangeVehicleType("Online");
+                        }
+                      }}
+                    />
+                  }
+                  label={
+                    <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                      {searchType === "Online"
+                        ? translate("Online")
+                        : translate("Offline")}
+                    </Typography>
+                  }
                 />
-              }
-              label={
-                <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                  {translate("All")}
-                </Typography>
-              }
-            />
-          </FormGroup>
-        </Box>
-      </Box>
-      <Divider />
+              </FormGroup>
+              <FormGroup>
+                <FormControlLabel
+                  style={{
+                    marginRight: "7px",
+                    flexDirection: "column",
+                    gap: "3px",
+                  }}
+                  control={
+                    <IOSSwitch
+                      checked={type === "All"}
+                      onChange={(e) => {
+                        setType("All");
+
+                        handleChangeVehicleType("All");
+                        handleChangeVehicleType("All");
+                      }}
+                    />
+                  }
+                  label={
+                    <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                      {translate("All")}
+                    </Typography>
+                  }
+                />
+              </FormGroup>
+            </Box>
+          </Box>
+        }
+        CollapseView={
+          <Box display={"flex"} alignItems={"center"} gap={"4px"}>
+            <DateRange />
+            <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
+              Select Date
+            </Typography>
+          </Box>
+        }
+      />
+
       <Box
         mt={"8px"}
         display={"flex"}

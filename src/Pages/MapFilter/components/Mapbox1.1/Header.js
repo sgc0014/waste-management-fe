@@ -1643,9 +1643,7 @@ export const MapFilter = memo(
                     }
                   />
                 </Tabs>
-                <IconButton onClick={handleCloseFilter}>
-                  <Close fontSize="small" sx={{ fill: "#000" }} />
-                </IconButton>
+               
               </Box>
               <Divider />
               <Box p={2}>
@@ -1685,12 +1683,7 @@ export const MapFilter = memo(
                   />
                 </TabPanel>
 
-                <TabPanel value={value} index={3}>
-                  <TruckWeightTab
-                    truckWeightList={truckWeightList}
-                    setZoom={setZoom}
-                  />
-                </TabPanel>
+              
               </Box>
             </Box>
           )}
