@@ -1,4 +1,4 @@
-import { translate } from '@/helpers/common'
+import { translate } from "@/helpers/common";
 import {
   Box,
   Checkbox,
@@ -8,18 +8,19 @@ import {
   Grid,
   Typography,
   TextField,
-  InputAdornment
-} from '@mui/material'
-import { useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import pinDrop from '../../../../assets/images/pin.svg'
-import routeImg from '../../../../assets/images/route.svg'
-import FilterCalendar from './FilterCalendar'
-import FilterDestinations from './FilterDestination'
-import { IOSSwitch } from '@/Components/StyledSwitch'
-import { Search } from '@mui/icons-material'
+  InputAdornment,
+} from "@mui/material";
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import pinDrop from "../../../../assets/images/pin.svg";
+import routeImg from "../../../../assets/images/route.svg";
+import FilterCalendar from "./FilterCalendar";
+import FilterDestinations from "./FilterDestination";
+import { IOSSwitch } from "@/Components/StyledSwitch";
+import { DateRange, Search } from "@mui/icons-material";
+import Expand from "./components/Expand";
 
-function VehicleRoute ({
+function VehicleRoute({
   vechilesList,
   singleVehicleMode,
   handleVehicleClick,
@@ -27,145 +28,139 @@ function VehicleRoute ({
   setShowPins,
   route,
   setShowRoute,
-  setZoom
+  setZoom,
 }) {
-  const dispatch = useDispatch()
-  const [checked1, setchecked1] = useState(false)
-  const [checked2, setchecked2] = useState(true)
-  const [selectAll, setSelectAll] = useState(true)
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = useState("");
 
-  const {
-    selectedVechile,
-    vechiles,
-    selectedDate: { dateFrom }
-  } = useSelector(state => state.mapReducer)
+  const { searchValue } = useSelector((state) => state.mapReducer);
 
-  const filteredData = vechilesList.filter(el =>
+  const filteredData = vechilesList.filter((el) =>
     !!search.length
       ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) ||
         el?.name?.toLowerCase()?.includes(search?.toLowerCase())
       : true
-  )
+  );
 
   return (
     <Box>
-      <Box display={'flex'} alignItems={'center'}></Box>
-      <FilterDestinations setZoom={setZoom} />
-      <Divider />
+      <Box display={"flex"} alignItems={"center"}></Box>
+    <FilterDestinations setZoom={setZoom} />
 
-      <Box
-        p={'18px 0'}
-        display={'flex'}
-        alignItems={'center'}
-        justifyContent={'flex-start'}
-      >
-        <FilterCalendar setZoom={setZoom} />
-      </Box>
-
-      <Divider />
-      <Box p={'10px 25px'} sx={{ marginTop: '7px' }}>
-        <Typography fontSize={'13px'}>
-          {translate('Vehicle Route Visualization')}
-        </Typography>
-
-        <Box
-          p={'18px 0'}
-          marginLeft={'18px'}
-          display={'flex'}
-          alignItems={'center'}
-          gap={'35px'}
-          justifyContent={'flex-start'}
-        >
-          <FormGroup>
-            <FormControlLabel
-              style={{
-                marginRight: '7px',
-                gap: '3px'
-              }}
-              control={
-                <IOSSwitch
-                  checked={pins}
-                  onChange={e => {
-                    setShowPins(!pins)
+      <Expand
+        ExpandView={
+          <Box
+            p={"18px 0"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-around"}
+          >
+            <FilterCalendar setZoom={setZoom} />
+            <Box
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"center"}
+              width={"100%"}
+              gap={"26px"}
+            >
+              <FormGroup>
+                <FormControlLabel
+                  style={{
+                    marginRight: "7px",
+                    gap: "3px",
                   }}
+                  control={
+                    <IOSSwitch
+                      checked={pins}
+                      onChange={(e) => {
+                        setShowPins(!pins);
+                      }}
+                    />
+                  }
+                  label={
+                    <Box
+                      display="inline-flex"
+                      alignItems={"center"}
+                      textAlign={"center"}
+                      gap={"10px"}
+                    >
+                      <Box display="inline-flex" flexDirection={"column"}></Box>
+                      <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                        {translate("Pins")}
+                      </Typography>
+                    </Box>
+                  }
                 />
-              }
-              label={
-                <Box
-                  display='inline-flex'
-                  alignItems={'center'}
-                  textAlign={'center'}
-                  gap={'10px'}
-                >
-                  <Box display='inline-flex' flexDirection={'column'}></Box>
-                  <Typography sx={{ opacity: '0.4', fontSize: '12px' }}>
-                    {translate('Pins')}
-                  </Typography>
-                </Box>
-              }
-            />
-          </FormGroup>
-          <FormGroup>
-            <FormControlLabel
-              style={{
-                marginRight: '7px',
-                gap: '3px'
-              }}
-              control={
-                <IOSSwitch
-                  checked={route}
-                  onChange={() => setShowRoute(!route)}
+              </FormGroup>
+              <FormGroup>
+                <FormControlLabel
+                  style={{
+                    marginRight: "7px",
+                    gap: "3px",
+                  }}
+                  control={
+                    <IOSSwitch
+                      checked={route}
+                      onChange={() => setShowRoute(!route)}
+                    />
+                  }
+                  label={
+                    <Box
+                      display="inline-flex"
+                      alignItems={"center"}
+                      textAlign={"center"}
+                      gap={"10px"}
+                    >
+                      <Box display="inline-flex" flexDirection={"column"}></Box>
+                      <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                        {translate("Route")}
+                      </Typography>
+                    </Box>
+                  }
                 />
-              }
-              label={
-                <Box
-                  display='inline-flex'
-                  alignItems={'center'}
-                  textAlign={'center'}
-                  gap={'10px'}
-                >
-                  <Box display='inline-flex' flexDirection={'column'}></Box>
-                  <Typography sx={{ opacity: '0.4', fontSize: '12px' }}>
-                    {translate('Route')}
-                  </Typography>
-                </Box>
-              }
-            />
-          </FormGroup>
-        </Box>
-      </Box>
-      <Divider />
-      <Box p={'20px 15px'}>
+              </FormGroup>
+            </Box>
+          </Box>
+        }
+        CollapseView={
+          <Box display={"flex"} alignItems={"center"} gap={"4px"}>
+            <DateRange />
+            <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
+              Select Date
+            </Typography>
+          </Box>
+        }
+      />
+
+      <Box p={"20px 15px"}>
         <Grid container>
           <Grid container item xs={12}>
-            <Box display={'inline-flex'} alignItems={'start'} gap={'5px'}>
+            <Box display={"inline-flex"} alignItems={"start"} gap={"5px"}>
               {/* <FormGroup style={{ transform: 'translateY(-8px) translateX(13px)' }}>
                 <FormControlLabel control={<Checkbox size='small' color={'success'} checked={selectAll} onChange={() => setSelectAll(prev => !prev)} />} />
               </FormGroup> */}
-              <Box display={'flex'} gap={'10px'} alignItems={'center'}>
-                <Typography fontSize={'13px'}>
-                  {translate('Vehicle Route Duration')}
+              <Box display={"flex"} gap={"10px"} alignItems={"center"}>
+                <Typography fontSize={"13px"}>
+                  {translate("Vehicle Route Duration")}
                 </Typography>
                 <TextField
                   sx={{
-                    maxWidth: '160px',
-                    mr: '10px'
+                    maxWidth: "160px",
+                    mr: "10px",
                   }}
                   value={search}
-                  onChange={e => setSearch(e.target.value)}
-                  variant='outlined'
-                  placeholder={translate('Search')}
+                  onChange={(e) => setSearch(e.target.value)}
+                  variant="outlined"
+                  placeholder={translate("Search")}
                   InputProps={{
                     startAdornment: (
-                      <InputAdornment position='start'>
+                      <InputAdornment position="start">
                         <Search />
                       </InputAdornment>
                     ),
                     style: {
-                      height: '35px',
-                      borderRadius: '6px'
-                    }
+                      height: "35px",
+                      borderRadius: "6px",
+                    },
                   }}
                 />
               </Box>
@@ -180,24 +175,24 @@ function VehicleRoute ({
             <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time worked')}</Typography>
 
           </Grid> */}
-          <Box pt={'10px'} maxHeight={'450px'} overflow={'auto'}>
+          <Box pt={"10px"} maxHeight={"450px"} overflow={"auto"}>
             <Grid container spacing={1}>
               {filteredData &&
-                filteredData?.map(data => (
+                filteredData?.map((data) => (
                   <>
                     <Grid item xs={12}>
-                      <Box display={'flex'} flexDirection={'column'}>
+                      <Box display={"flex"} flexDirection={"column"}>
                         <Box
-                          display={'flex'}
-                          alignItems={'center'}
-                          gap={'10px'}
+                          display={"flex"}
+                          alignItems={"center"}
+                          gap={"10px"}
                         >
-                          <FormGroup style={{ transform: 'translateX(13px)' }}>
+                          <FormGroup style={{ transform: "translateX(13px)" }}>
                             <FormControlLabel
                               control={
                                 <Checkbox
-                                  size={'small'}
-                                  color={'success'}
+                                  size={"small"}
+                                  color={"success"}
                                   checked={singleVehicleMode === data?.name}
                                   onChange={() =>
                                     handleVehicleClick(
@@ -210,14 +205,14 @@ function VehicleRoute ({
                               }
                             />
                           </FormGroup>
-                          <Typography fontSize={'small'}>
+                          <Typography fontSize={"small"}>
                             {data?.name}
                           </Typography>
-                          <Typography color={'grey.main'} fontSize={'small'}>
+                          <Typography color={"grey.main"} fontSize={"small"}>
                             {(data?.device_gps_data &&
                             data?.device_gps_data[0]?.latitude
-                              ? translate('ONLINE')
-                              : translate('OFFLINE')) ?? translate('OFFLINE')}
+                              ? translate("ONLINE")
+                              : translate("OFFLINE")) ?? translate("OFFLINE")}
                           </Typography>
                         </Box>
                       </Box>
@@ -235,7 +230,7 @@ function VehicleRoute ({
         </Grid>
       </Box>
     </Box>
-  )
+  );
 }
 
-export default VehicleRoute
+export default VehicleRoute;

@@ -18,7 +18,6 @@ import {
   IconButton,
   styled,
   Popover,
-
 } from "@mui/material";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import moment from "moment";
@@ -42,6 +41,7 @@ import { translate } from "@/helpers/common";
 import FilterDestinations from "./FilterDestination";
 import { IOSSwitch } from "@/Components/StyledSwitch";
 import {
+  DateRange,
   Done,
   Filter,
   FilterAlt,
@@ -52,6 +52,7 @@ import {
 } from "@mui/icons-material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { isArray } from "lodash";
+import Expand from "./components/Expand";
 
 const Typography5 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -148,7 +149,7 @@ function VehicleRoute({
   const [search, setSearch] = useState("");
 
   const [anchorEl, setAnchorEl] = React.useState(null);
- 
+
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -220,80 +221,89 @@ function VehicleRoute({
     );
   };
 
-
   return (
     <Box>
       <Box>
         <Box display={"flex"} alignItems={"center"}></Box>
         <FilterDestinations setZoom={setZoom} />
-        <Divider />
-
-        <Box
-          p={"18px 0"}
-          display={"flex"}
-          alignItems={"center"}
-          justifyContent={"space-around"}
-        >
-          <FilterCalendar setZoom={setZoom} />
-          <Box
-            display={"flex"}
-            alignItems={"center"}
-            justifyContent={"center"}
-            width={"100%"}
-            gap={"26px"}
-          >
-            <FormGroup>
-              <FormControlLabel
-                style={{
-                  marginRight: "7px",
-                  flexDirection: "column",
-                  gap: "3px",
-                }}
-                control={
-                  <IOSSwitch
-                    checked={searchType === "collected"}
-                    onChange={(e) => {
-                      if (searchType === "collected") {
-                        handleChangeType("notCollected");
-                      } else {
-                        handleChangeType("collected");
-                      }
+        <Expand
+          ExpandView={
+            <Box
+              p={"18px 0"}
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-around"}
+            >
+              <FilterCalendar setZoom={setZoom} />
+              <Box
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                width={"100%"}
+                gap={"26px"}
+              >
+                <FormGroup>
+                  <FormControlLabel
+                    style={{
+                      marginRight: "7px",
+                      flexDirection: "column",
+                      gap: "3px",
                     }}
+                    control={
+                      <IOSSwitch
+                        checked={searchType === "collected"}
+                        onChange={(e) => {
+                          if (searchType === "collected") {
+                            handleChangeType("notCollected");
+                          } else {
+                            handleChangeType("collected");
+                          }
+                        }}
+                      />
+                    }
+                    label={
+                      <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                        {searchType === "collected"
+                          ? translate("Collected")
+                          : translate("Uncollected")}
+                      </Typography>
+                    }
                   />
-                }
-                label={
-                  <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                    {searchType === "collected"
-                      ? translate("Collected")
-                      : translate("Uncollected")}
-                  </Typography>
-                }
-              />
-            </FormGroup>
-            <FormGroup>
-              <FormControlLabel
-                style={{
-                  marginRight: "7px",
-                  flexDirection: "column",
-                  gap: "3px",
-                }}
-                control={
-                  <IOSSwitch
-                    checked={searchType === "All"}
-                    onChange={(e) => {
-                      handleChangeType("All");
+                </FormGroup>
+                <FormGroup>
+                  <FormControlLabel
+                    style={{
+                      marginRight: "7px",
+                      flexDirection: "column",
+                      gap: "3px",
                     }}
+                    control={
+                      <IOSSwitch
+                        checked={searchType === "All"}
+                        onChange={(e) => {
+                          handleChangeType("All");
+                        }}
+                      />
+                    }
+                    label={
+                      <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                        {translate("All")}
+                      </Typography>
+                    }
                   />
-                }
-                label={
-                  <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                    {translate("All")}
-                  </Typography>
-                }
-              />
-            </FormGroup>
-          </Box>
-        </Box>
+                </FormGroup>
+              </Box>
+            </Box>
+          }
+          CollapseView={
+            <Box display={"flex"} alignItems={"center"} gap={"4px"}>
+              <DateRange />
+              <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
+                Select Date
+              </Typography>
+            </Box>
+          }
+        />
       </Box>
       <Box p={"10px 0"} sx={{ marginTop: "7px" }}>
         <Box display={"flex"} alignItems={"center"}>
@@ -318,7 +328,7 @@ function VehicleRoute({
               startIcon={<FilterAlt />}
             >
               <Typography fontSize={"14px"} textTransform={"none"}>
-                {translate('Filter')}
+                {translate("Filter")}
               </Typography>
             </Button>
             <Popover
@@ -484,7 +494,7 @@ function VehicleRoute({
           </Box>
         </Box>
       </Box>
-     
+
       <Box maxHeight={"calc(100vh - 518px)"} sx={{ overflowX: "auto" }}>
         <Table stickyHeader>
           <TableHead>
@@ -594,6 +604,5 @@ function VehicleRoute({
     </Box>
   );
 }
-
 
 export default VehicleRoute;

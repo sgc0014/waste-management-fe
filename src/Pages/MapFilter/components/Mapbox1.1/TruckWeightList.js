@@ -1,5 +1,5 @@
 import { translate } from "@/helpers/common";
-import { Search } from "@mui/icons-material";
+import { DateRange, Search } from "@mui/icons-material";
 import {
   Box,
   Divider,
@@ -9,7 +9,7 @@ import {
   TableCell,
   TableHead,
   TableRow,
-  TextField
+  TextField,
 } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import moment from "moment-timezone";
@@ -25,6 +25,7 @@ import offlineDump from "../../../../assets/images/offlineDump.svg";
 import onlineDump from "../../../../assets/images/onlineDump.svg";
 import FilterCalendar from "./FilterCalendar";
 import FilterDestinations from "./FilterDestination";
+import Expand from "./components/Expand";
 
 const OfflineTruck = () => {
   return (
@@ -78,15 +79,27 @@ export default function TruckWeightList({
     <div>
       <Box p={"10px"}></Box>
       <FilterDestinations setZoom={setZoom} />
-      <Divider />
-      <Box
-        p={"18px 0"}
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"flex-start"}
-      >
-        <FilterCalendar setZoom={setZoom} />
-      </Box>
+      <Expand
+        ExpandView={
+          <Box
+            p={"18px 0"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"flex-start"}
+          >
+            <FilterCalendar setZoom={setZoom} />
+          </Box>
+        }
+        CollapseView={
+          <Box display={"flex"} alignItems={"center"} gap={"4px"}>
+            <DateRange />
+            <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
+              Select Date
+            </Typography>
+          </Box>
+        }
+      />
+
       <Box display={"flex"} alignItems={"center"}>
         <Typography fontSize={"11px"} whiteSpace={"nowrap"}>
           {translate("Truck Weight")}
