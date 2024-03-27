@@ -47,7 +47,7 @@ export const IOSSwitch = styled((props) => (
     },
     '& .MuiSwitch-track': {
       borderRadius: 26 / 2,
-      backgroundColor:disableColor ? disableColor : '#EF0C1A',
+      backgroundColor:disableColor ? disableColor : '#B2B3B5',
       opacity: 1,
       transition: theme.transitions.create(['background-color'], {
         duration: 500,

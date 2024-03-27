@@ -131,7 +131,7 @@ function VehicleRoute({
         }
       />
 
-      <Box p={"20px 15px"}>
+      <Box p={"0px 15px 20px 15px"}>
         <Grid container>
           <Grid container item xs={12}>
             <Box display={"inline-flex"} alignItems={"start"} gap={"5px"}>

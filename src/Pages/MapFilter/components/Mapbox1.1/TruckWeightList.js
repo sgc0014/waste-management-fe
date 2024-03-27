@@ -104,9 +104,7 @@ export default function TruckWeightList({
         <Typography fontSize={"11px"} whiteSpace={"nowrap"}>
           {translate("Truck Weight")}
         </Typography>
-        <Box width={"100%"}>
-          <Divider />
-        </Box>
+      
       </Box>
       <TruckWeightListTable
         workplanType={workplanType}
@@ -175,7 +173,7 @@ const TruckWeightListTable = ({
         setOpenDialog={setOpenDialog}
         noBtn={true}
       />
-      <Box display={"flex"} pt={"30px"}>
+      <Box display={"flex"} pt={"13px"}>
         <TextField
           sx={{
             maxWidth: "220px",
@@ -197,66 +195,7 @@ const TruckWeightListTable = ({
             },
           }}
         />
-        {/* <FormGroup>
-          <FormControlLabel
-            control={
-              <CustomCheckbox
-                checked={type === "All"}
-                onChange={() => {
-                  handleChangeType("All");
-                }}
-              />
-            }
-            label={
-              <Typography sx={{ opacity: true ? 1 : "0.4", fontSize: "12px" }}>
-                {translate("ALL")}
-              </Typography>
-            }
-          />
-        </FormGroup>  */}
-        {/*<Box
-          display={"flex"}
-          alignItems={"center"}
-          justifyContent={"space-around"}
-        >
-          {workplanType.map((data) => (
-            <FormGroup>
-              <FormControlLabel
-                control={
-                  <CustomCheckbox
-                    checked={type === data?.value}
-                    onChange={() => {
-                      if (type === data?.value) {
-                        handleChangeType("All");
-                        return;
-                      }
-                      handleChangeType(data?.value);
-                    }}
-                  />
-                }
-                label={
-                  <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                     <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '10px', color: data?.color }} >{data?.label}
-                  </Typography>
-                    <Box display={"flex"} alignItems={"center"} gap={"10px"}>
-                      {data?.value === "online" ? (
-                        <OnlineTruck />
-                      ) : (
-                        <OfflineTruck />
-                      )}
-                       <Typography fontSize={'small'} >{data?.label ?? ''}</Typography>
-                      <Typography color={"grey.main"} fontSize={"small"}>
-                        {(data?.value === "online"
-                          ? translate("ONLINE")
-                          : translate("OFFLINE")) ?? translate("OFFLINE")}
-                      </Typography>
-                    </Box>
-                  </Box>
-                }
-              />
-            </FormGroup>
-          ))}
-        </Box>*/}
+       
       </Box>
       <Box maxHeight={"700px"} sx={{ overflowX: "auto", mt: "10px" }}>
         <Table>

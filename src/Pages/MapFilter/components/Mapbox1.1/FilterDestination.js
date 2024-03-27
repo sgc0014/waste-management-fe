@@ -196,7 +196,7 @@ function FilterDestinations({ setZoom }) {
               {options.map((d) => (
                 <StyledChip
                   label={d?.name}
-                  style={{ fontSize: "1rem" }}
+                  style={{ fontSize: "14px" }}
                   active={active.toLowerCase() === d?.id?.toLowerCase()}
                   onClick={() => {
                     setActive(d?.name);
