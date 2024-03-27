@@ -488,6 +488,7 @@ export const VehicleCollapse = ({
             width: "209px",
           },
         }}
+        sx={{zIndex:99999}}
       >
         <Box display={"flex"} flexDirection={"column"}>
           <Box
@@ -583,7 +584,11 @@ export const VehicleCollapse = ({
                               padding: "8px 4px 5px 4px",
                               width: "170px",
                               position: "relative",
+                              zIndex:99999
                             },
+                          }}
+                          sx={{
+                            zIndex:99999
                           }}
                         >
                           <AnchorPopOver
@@ -863,6 +868,10 @@ const AnchorPopOver = ({
             width: "110px",
           },
         }}
+        sx={{
+          zIndex:99999
+
+        }}
       >
         <List>
           {options.map((data) => (
@@ -873,6 +882,8 @@ const AnchorPopOver = ({
                 } else {
                   handleClickOption(data);
                 }
+                handleClose()
+
               }}
               style={{ paddingLeft: "5px", paddingRight: "5px" }}
             >

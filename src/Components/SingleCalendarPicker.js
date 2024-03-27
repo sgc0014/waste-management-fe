@@ -265,7 +265,7 @@ function SingleCalendarPicker({
               anchorEl={anchorRef.current}
               transition
               placement="bottom-start"
-              sx={{ zIndex: 1700 }}
+              sx={{ zIndex: 99999 }}
             >
               {({ TransitionProps }) => (
                 <Grow {...TransitionProps} timeout={350}>

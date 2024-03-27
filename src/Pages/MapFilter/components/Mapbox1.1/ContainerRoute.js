@@ -349,6 +349,7 @@ function VehicleRoute({
                   width: "209px",
                 },
               }}
+              sx={{zIndex:99999}}
             >
               <Box display={"flex"} flexDirection={"column"}>
                 <Box
