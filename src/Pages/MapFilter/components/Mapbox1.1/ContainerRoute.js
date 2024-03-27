@@ -310,9 +310,7 @@ function VehicleRoute({
           <Typography fontSize={"11px"} whiteSpace={"nowrap"}>
             {translate("Container Route Visualization")}
           </Typography>
-          <Box width={"100%"}>
-            <Divider />
-          </Box>
+        
         </Box>
         <Box
           display={"flex"}
