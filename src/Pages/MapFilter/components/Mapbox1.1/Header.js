@@ -344,28 +344,7 @@ function Header({
                 alignItems={"center"}
                 gap={"5px"}
               >
-                <Box
-                  display={"flex"}
-                  flexDirection={"column"}
-                  justifyContent={"start"}
-                  alignItems={"start"}
-                >
-                  <Typography
-                    level="h2"
-                    fontSize="lg"
-                    sx={{ mb: 0.5, margin: "0 5px" }}
-                  >
-                    {lastOpenActiveMapTab === "mapFilter"
-                      ? translate("Map Filter")
-                      : lastOpenActiveMapTab === "container"
-                      ? translate("Containers")
-                      : lastOpenActiveMapTab === "workplan"
-                      ? translate("Workplan")
-                      : lastOpenActiveMapTab === "truck"
-                      ? translate("Truck Weight")
-                      : translate("Map Filter")}
-                  </Typography>
-                </Box>
+                
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
@@ -610,28 +589,7 @@ function Header({
                 alignItems={"center"}
                 gap={"5px"}
               >
-                <Box
-                  display={"flex"}
-                  flexDirection={"column"}
-                  justifyContent={"start"}
-                  alignItems={"start"}
-                >
-                  <Typography
-                    level="h2"
-                    fontSize="lg"
-                    sx={{ mb: 0.5, margin: "0 5px" }}
-                  >
-                    {lastOpenActiveMapTab === "mapFilter"
-                      ? translate("Map Filter")
-                      : lastOpenActiveMapTab === "container"
-                      ? translate("Containers")
-                      : lastOpenActiveMapTab === "workplan"
-                      ? translate("Workplan")
-                      : lastOpenActiveMapTab === "truck"
-                      ? translate("Truck Weight")
-                      : translate("Map Filter")}
-                  </Typography>
-                </Box>
+             
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
@@ -724,28 +682,7 @@ function Header({
                 alignItems={"center"}
                 gap={"5px"}
               >
-                <Box
-                  display={"flex"}
-                  flexDirection={"column"}
-                  justifyContent={"start"}
-                  alignItems={"start"}
-                >
-                  <Typography
-                    level="h2"
-                    fontSize="lg"
-                    sx={{ mb: 0.5, margin: "0 5px" }}
-                  >
-                    {lastOpenActiveMapTab === "mapFilter"
-                      ? translate("Map Filter")
-                      : lastOpenActiveMapTab === "container"
-                      ? translate("Containers")
-                      : lastOpenActiveMapTab === "workplan"
-                      ? translate("Workplan")
-                      : lastOpenActiveMapTab === "truck"
-                      ? translate("Truck Weight")
-                      : translate("Map Filter")}
-                  </Typography>
-                </Box>
+              
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover
@@ -815,28 +752,7 @@ function Header({
                 alignItems={"center"}
                 gap={"5px"}
               >
-                <Box
-                  display={"flex"}
-                  flexDirection={"column"}
-                  justifyContent={"start"}
-                  alignItems={"start"}
-                >
-                  <Typography
-                    level="h2"
-                    fontSize="lg"
-                    sx={{ mb: 0.5, margin: "0 5px" }}
-                  >
-                    {lastOpenActiveMapTab === "mapFilter"
-                      ? translate("Map Filter")
-                      : lastOpenActiveMapTab === "container"
-                      ? translate("Containers")
-                      : lastOpenActiveMapTab === "workplan"
-                      ? translate("Workplan")
-                      : lastOpenActiveMapTab === "truck"
-                      ? translate("Truck Weight")
-                      : translate("Map Filter")}
-                  </Typography>
-                </Box>
+              
                 <FilterCalendar headerDesign={true} />
 
                 <WhatPopover

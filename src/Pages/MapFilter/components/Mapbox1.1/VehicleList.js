@@ -360,12 +360,12 @@ function VehicleList({
           </Box>
         }
       />
-
       <Box
         mt={"8px"}
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-between"}
+        mb={'14px'}
       >
         <ParentSwitch
           type={expanded}
@@ -395,6 +395,8 @@ function VehicleList({
           img={containerSvg}
         />
       </Box>
+      <Divider />
+
       <Box>
         <VehicleCollapse
           handleChangeType={handleChangeVehicleType}
@@ -611,7 +613,7 @@ export const VehicleShow = ({
 
   return (
     <Box
-      pl={"7px"}
+      pl={"4px"}
       gap={"10px"}
       display={"flex"}
       justifyContent={"space-between"}
@@ -623,41 +625,43 @@ export const VehicleShow = ({
         {/* <Typography color={'grey.main'} fontSize={'small'} >{(isOnline ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography> */}
       </Box>
       <Box display={"flex"} alignItems={"center"} gap={"10px"}>
-
-      <FormGroup>
-        <FormControlLabel
-          sx={{ flexDirection: "row-reverse" }}
-          control={
-            <StyledCheckbox
-              color={"success"}
-              checked={show}
-              onChange={handleShowHide}
-            />
-          }
-          label={
-            <Typography sx={{ opacity: show ? 1 : "0.4" }} fontSize={"small"}>
-              {translate("Show")}
-            </Typography>
-          }
-        />
-      </FormGroup>
-      <FormGroup>
-        <FormControlLabel
-          sx={{ flexDirection: "row-reverse" }}
-          control={
-            <StyledCheckbox
-              color={"success"}
-              checked={!show}
-              onChange={handleShowHide}
-            />
-          }
-          label={
-            <Typography sx={{ opacity: !show ? 1 : "0.4" }} fontSize={"small"}>
-              {translate("Hide")}
-            </Typography>
-          }
-        />
-      </FormGroup>
+        <FormGroup>
+          <FormControlLabel
+            sx={{ flexDirection: "row-reverse" }}
+            control={
+              <StyledCheckbox
+                color={"success"}
+                checked={show}
+                onChange={handleShowHide}
+              />
+            }
+            label={
+              <Typography sx={{ opacity: show ? 1 : "0.4" }} fontSize={"small"}>
+                {translate("Show")}
+              </Typography>
+            }
+          />
+        </FormGroup>
+        <FormGroup>
+          <FormControlLabel
+            sx={{ flexDirection: "row-reverse" }}
+            control={
+              <StyledCheckbox
+                color={"success"}
+                checked={!show}
+                onChange={handleShowHide}
+              />
+            }
+            label={
+              <Typography
+                sx={{ opacity: !show ? 1 : "0.4" }}
+                fontSize={"small"}
+              >
+                {translate("Hide")}
+              </Typography>
+            }
+          />
+        </FormGroup>
       </Box>
     </Box>
   );
@@ -705,7 +709,7 @@ function ParentSwitch({
             >
               <Box display="inline-flex" flexDirection={"column"}>
                 <img src={img} alt="waste" />
-                <Typography sx={{ opacity: "0.4", fontSize: "9px" }}>
+                <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
                   {count}
                 </Typography>
               </Box>

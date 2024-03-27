@@ -183,15 +183,13 @@ const WorkplanListTable = ({
         <Typography fontSize={"11px"} whiteSpace={"nowrap"}>
           {translate("Workplan List")}
         </Typography>
-        <Box width={"100%"}>
-          <Divider />
-        </Box>
+      
       </Box>
       <Box
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-around"}
-        pt={"15px"}
+        pt={"13px"}
       >
         <TextField
           sx={{
