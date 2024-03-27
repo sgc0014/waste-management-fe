@@ -201,6 +201,9 @@ function FilterDestinations({ setZoom }) {
                   onClick={() => {
                     setActive(d?.name);
                     dispatch(setAllFilter({ searchMode: d?.id.toLowerCase() }));
+                    if (d?.id.toLowerCase() === "country") {
+                      dispatch(filterDestinationStart());
+                    }
                   }}
                 />
               ))}

@@ -20,6 +20,7 @@ function SliderDrawer({
             bottom: 0,
             zIndex: 99999,
             boxShadow: "0px 0px 40px 0px #523F6926",
+            overflowY:'auto'
           }}
           bgcolor={"white"}
         >

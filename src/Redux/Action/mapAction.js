@@ -985,6 +985,12 @@ export const onFetchContainerStart =
                       ? undefined
                       : "'" + searchValue + "'"
                     : undefined ?? undefined,
+                    zone:
+                    searchMode === "zone"
+                      ? searchValue === null
+                        ? undefined
+                        : "'" + searchValue + "'"
+                      : undefined ?? undefined,
                 container_offline:
                   searchType && searchType.toLowerCase() === "offline"
                     ? "1"
@@ -1074,6 +1080,12 @@ export const onFetchContainerStart =
                   ? undefined
                   : "'" + searchValue + "'"
                 : undefined ?? undefined,
+                zone:
+                searchMode === "zone"
+                  ? searchValue === null
+                    ? undefined
+                    : "'" + searchValue + "'"
+                  : undefined ?? undefined,
             container_offline:
               searchType && searchType.toLowerCase() === "offline"
                 ? "1"
