@@ -611,7 +611,7 @@ export const VehicleShow = ({
 
   return (
     <Box
-      pl={"20px"}
+      pl={"7px"}
       gap={"10px"}
       display={"flex"}
       justifyContent={"space-between"}
@@ -622,6 +622,8 @@ export const VehicleShow = ({
         <Typography fontSize={"small"}>{translate(name) ?? ""}</Typography>
         {/* <Typography color={'grey.main'} fontSize={'small'} >{(isOnline ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography> */}
       </Box>
+      <Box display={"flex"} alignItems={"center"} gap={"10px"}>
+
       <FormGroup>
         <FormControlLabel
           sx={{ flexDirection: "row-reverse" }}
@@ -656,6 +658,7 @@ export const VehicleShow = ({
           }
         />
       </FormGroup>
+      </Box>
     </Box>
   );
 };
