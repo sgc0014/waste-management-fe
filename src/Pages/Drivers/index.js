@@ -969,21 +969,7 @@ function Drivers (props) {
                       </div>
                     ) : (
                       <>
-                        <CustomizedButton
-                          variant=""
-                          className="btn btn-opacity"
-                          onClick={() => {
-                            if (!exporting) {
-                              handleDownloadCsv(setExporting);
-                            }
-                          }}
-                          style={{ justifyContent: "center" }}
-                          name={
-                            exporting
-                              ? translate("Exporting")
-                              : translate("Export List")
-                          }
-                        />
+                      
                         {!isExpired && (
                           <CustomizedButton
                             variant=''

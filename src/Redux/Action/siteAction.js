@@ -34,14 +34,11 @@ export const handleDownloadCsv = async (setExporting) => {
     if(setExporting){
       setExporting(true)
     }
-    const response = await axios.get(`site_area/exportAllSitesCsv/`);
-    if (!response.ok) {
-      throw new Error('Network response was not ok');
-    }
-    const csvData = await response.text();
+    const response = await axios.get(`site_area/download_file/site_template.csv`);
+    
 
     // Create a blob from the CSV data
-    const blob = new Blob([csvData], { type: 'text/csv' });
+    const blob = new Blob([response?.data], { type: 'text/csv' });
 
     // Create a temporary URL to the blob
     const url = window.URL.createObjectURL(blob);

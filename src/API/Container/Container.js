@@ -156,14 +156,11 @@ export const handleDownloadContainerCsv = async (setExporting) => {
     if(setExporting){
       setExporting(true)
     }
-    const response = await axios.get(`container/exportAllContainersCsv/`);
-    if (!response.ok) {
-      throw new Error('Network response was not ok');
-    }
-    const csvData = await response.text();
+    const response = await axios.get(`container/download_file/container_template.csv`);
+    
 
     // Create a blob from the CSV data
-    const blob = new Blob([csvData], { type: 'text/csv' });
+    const blob = new Blob([response?.data], { type: 'text/csv' });
 
     // Create a temporary URL to the blob
     const url = window.URL.createObjectURL(blob);
