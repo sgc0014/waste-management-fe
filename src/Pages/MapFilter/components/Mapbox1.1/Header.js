@@ -150,13 +150,10 @@ function Header({
   };
 
   const wasteTruckShowAll = () => {
-   
     setNewVechiles(newVechiles.map((el) => ({ ...el, show: true })));
-
   };
   const wasteTruckHideAll = () => {
     setNewVechiles(newVechiles.map((el) => ({ ...el, show: false })));
-
   };
   const wasteCollectShowAll = () => {
     setVechilesList(vechilesList.map((el) => ({ ...el, show: true })));
