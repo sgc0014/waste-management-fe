@@ -45,7 +45,9 @@ export const handleDownloadCsv = async (setExporting) => {
     if(setExporting){
       setExporting(true)
     }
-    const response = await axios.get(`location/download_file/location_template.csv/
+    const {data} = await axios.get(`location/exportAllLocationsCsv/
+    `);
+    const response = await axios.get(`location/download_file/${data?.file_name}
     `);
    
 

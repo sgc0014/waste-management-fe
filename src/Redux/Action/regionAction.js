@@ -22,28 +22,30 @@ import {
   UPDATE_SINGLE_REGION_DETAIL_REQUEST,
   GET_REGION_DETAILS,
 } from "./types.js";
-import {  toast } from "react-toastify";
+import { toast } from "react-toastify";
 
 export const handleDownloadCsv = async (setExporting) => {
   try {
-    if(setExporting){
-      setExporting(true)
+    if (setExporting) {
+      setExporting(true);
     }
-    const response = await axios.get(`/region/download_file/region_template.csv
+    const {data} = await axios.get(`region/exportAllRegionsCsv/
     `);
-   
+    const response = await axios.get(`/region/download_file/${data?.file_name}
+    `);
+
     // const csvData = await response.text();
 
     // Create a blob from the CSV data
-    const blob = new Blob([response?.data], { type: 'text/csv' });
+    const blob = new Blob([response?.data], { type: "text/csv" });
 
     // Create a temporary URL to the blob
     const url = window.URL.createObjectURL(blob);
 
     // Create a link element
-    const link = document.createElement('a');
+    const link = document.createElement("a");
     link.href = url;
-    link.setAttribute('download', 'all_regions.csv');
+    link.setAttribute("download", "all_regions.csv");
 
     // Simulate a click on the link to initiate the download
     document.body.appendChild(link);
@@ -52,16 +54,15 @@ export const handleDownloadCsv = async (setExporting) => {
     // Clean up
     document.body.removeChild(link);
     window.URL.revokeObjectURL(url);
-    if(setExporting){
-      setExporting(false)
+    if (setExporting) {
+      setExporting(false);
     }
-    toast.success('File downloaded')
-
+    toast.success("File downloaded");
   } catch (error) {
-    console.error('Error downloading CSV:', error);
-    toast.error('Something went wrong.')
-    if(setExporting){
-      setExporting(false)
+    console.error("Error downloading CSV:", error);
+    toast.error("Something went wrong.");
+    if (setExporting) {
+      setExporting(false);
     }
   }
 };
@@ -144,8 +145,10 @@ export const getRegionLinked = (ids, customerIds) => (dispatch) => {
     .get(`/region/allPlacesRegion/`, {
       params: {
         region_id: ids.join(","),
-        customer_id: customerIds && !!customerIds.length ? customerIds.join(",") : undefined,
-
+        customer_id:
+          customerIds && !!customerIds.length
+            ? customerIds.join(",")
+            : undefined,
       },
     })
     .then((response) => {

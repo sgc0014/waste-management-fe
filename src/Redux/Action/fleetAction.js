@@ -41,7 +41,9 @@ export const handleDownloadCsv = async (setExporting) => {
     if(setExporting){
       setExporting(true)
     }
-    const response = await axios.get(`fleet/download_file/vehicle_template.csv`);
+    const {data} = await axios.get(`fleet/exportAllVehiclesCsv/ 
+    `);
+    const response = await axios.get(`fleet/download_file/${data?.file_name}`);
  
 
     // Create a blob from the CSV data

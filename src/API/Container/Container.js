@@ -156,7 +156,9 @@ export const handleDownloadContainerCsv = async (setExporting) => {
     if(setExporting){
       setExporting(true)
     }
-    const response = await axios.get(`container/download_file/container_template.csv`);
+    const {data} = await axios.get(`container/exportAllContainersCsv/`);
+
+    const response = await axios.get(`container/download_file/${data?.file_name}`);
     
 
     // Create a blob from the CSV data
