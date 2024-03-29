@@ -33,6 +33,7 @@ import {
   deleteLocationByModelId,
   deleteSelectedLocations,
   getAllCreatedByLocation,
+  handleDownloadCsv,
 } from "../../Redux/Action/locationAction";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -149,6 +150,8 @@ function Location() {
   const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
+  const [exporting, setExporting] = useState(false);
+
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
     useState([]);
   const [LocationCreatedByFilter, setLocationCreatedByFilter] = useState([]);
@@ -662,6 +665,21 @@ function Location() {
                       </div>
                     ) : (
                       <>
+                         <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            if (!exporting) {
+                              handleDownloadCsv(setExporting);
+                            }
+                          }}
+                          style={{ justifyContent: "center" }}
+                          name={
+                            exporting
+                              ? translate("Exporting")
+                              : translate("Export List")
+                          }
+                        />
                         {!isExpired && (
                           <CustomizedButton
                             variant=""

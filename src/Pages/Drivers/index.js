@@ -39,7 +39,8 @@ import {
   setInitialVal,
   getDeletedSingleDriver,
   getDeletedSelectedDriver,
-  inviteDriver
+  inviteDriver,
+  handleDownloadCsv
 } from '../../Redux/Action/driverAction'
 import {
   getAllVehicleByCustomer,
@@ -130,6 +131,8 @@ function Drivers (props) {
   const [error, setError] = useState('')
   const debouncedSearch = useDebounce(searchString, 600)
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false)
+  const [exporting, setExporting] = useState(false);
+
   const { Vehicles } = useSelector(state => state.fleetReducer)
   const {
     allDrivers,
@@ -966,6 +969,7 @@ function Drivers (props) {
                       </div>
                     ) : (
                       <>
+                      
                         {!isExpired && (
                           <CustomizedButton
                             variant=''

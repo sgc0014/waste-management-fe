@@ -37,6 +37,51 @@ import {
   REMOVE_ALL_LOCATIONS,
   UPDATE_ALL_LOCATIONS,
 } from "./types.js";
+import {  toast } from "react-toastify";
+
+
+export const handleDownloadCsv = async (setExporting) => {
+  try {
+    if(setExporting){
+      setExporting(true)
+    }
+    const {data} = await axios.get(`location/exportAllLocationsCsv/
+    `);
+    const response = await axios.get(`location/download_file/${data?.file_name}
+    `);
+   
+
+    // Create a blob from the CSV data
+    const blob = new Blob([response?.data], { type: 'text/csv' });
+
+    // Create a temporary URL to the blob
+    const url = window.URL.createObjectURL(blob);
+
+    // Create a link element
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'all_locations.csv');
+
+    // Simulate a click on the link to initiate the download
+    document.body.appendChild(link);
+    link.click();
+
+    // Clean up
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+    if(setExporting){
+      setExporting(false)
+    }
+    toast.success('File downloaded')
+
+  } catch (error) {
+    console.error('Error downloading CSV:', error);
+    toast.error('Something went wrong.')
+    if(setExporting){
+      setExporting(false)
+    }
+  }
+};
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
 export const getLocationDetail =
