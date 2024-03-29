@@ -123,62 +123,7 @@ export default function VehicleList({ setZoom, containerSelectedFill,
           width={"100%"}
           gap={"26px"}
         >
-          <FormGroup>
-            <FormControlLabel
-              style={{
-                marginRight: "7px",
-                flexDirection: "column",
-                gap: "3px",
-              }}
-              control={
-                <IOSSwitch
-                  checked={searchType === "Online"}
-                  onChange={(e) => {
-                    if (searchType === "Online") {
-                      handleChangeType("Offline");
-                    } else {
-                      handleChangeType("Online");
-                    }
-                  }}
-                />
-              }
-              label={
-                <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                  {searchType === "Online"
-                    ? translate("Online")
-                    : translate("Offline")}
-                </Typography>
-              }
-            />
-          </FormGroup>
-          <FormGroup>
-            <FormControlLabel
-              style={{
-                marginRight: "7px",
-                flexDirection: "column",
-                gap: "3px",
-              }}
-              control={
-                <IOSSwitch
-                  checked={searchType === "collected"}
-                  onChange={(e) => {
-                    if (searchType === "collected") {
-                      handleChangeType("notCollected");
-                    } else {
-                      handleChangeType("collected");
-                    }
-                  }}
-                />
-              }
-              label={
-                <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                  {searchType === "collected"
-                    ? translate("Collected")
-                    : translate("Uncollected")}
-                </Typography>
-              }
-            />
-          </FormGroup>
+         
         </Box>
       </Box>
         }
