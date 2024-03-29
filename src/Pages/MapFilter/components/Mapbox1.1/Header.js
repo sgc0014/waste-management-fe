@@ -330,6 +330,7 @@ function Header({
                 display={"flex"}
                 alignItems={"center"}
                 gap={"5px"}
+                flexWrap={'wrap'}
               >
                 <FilterCalendar headerDesign={true} />
 
@@ -545,6 +546,7 @@ function Header({
                   }}
                   selected={[searchType]}
                 />
+                <FilterHeader headerDesign={true} />
                 <Box
                   display={"inline-flex"}
                   gap={"3px"}
