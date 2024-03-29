@@ -290,64 +290,7 @@ function VehicleList({
               width={"100%"}
               gap={"26px"}
             >
-              <FormGroup>
-                <FormControlLabel
-                  style={{
-                    marginRight: "7px",
-                    flexDirection: "column",
-                    gap: "3px",
-                  }}
-                  control={
-                    <IOSSwitch
-                      checked={type === "Online"}
-                      onChange={(e) => {
-                        if (type === "Online") {
-                          setType("Offline");
-                          handleChangeVehicleType("Offline");
-                          handleChangeContainerType("Offline");
-                        } else {
-                          setType("Online");
-
-                          handleChangeContainerType("Online");
-                          handleChangeVehicleType("Online");
-                        }
-                      }}
-                    />
-                  }
-                  label={
-                    <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                      {searchType === "Online"
-                        ? translate("Online")
-                        : translate("Offline")}
-                    </Typography>
-                  }
-                />
-              </FormGroup>
-              <FormGroup>
-                <FormControlLabel
-                  style={{
-                    marginRight: "7px",
-                    flexDirection: "column",
-                    gap: "3px",
-                  }}
-                  control={
-                    <IOSSwitch
-                      checked={type === "All"}
-                      onChange={(e) => {
-                        setType("All");
-
-                        handleChangeVehicleType("All");
-                        handleChangeVehicleType("All");
-                      }}
-                    />
-                  }
-                  label={
-                    <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                      {translate("All")}
-                    </Typography>
-                  }
-                />
-              </FormGroup>
+            
             </Box>
           </Box>
         }

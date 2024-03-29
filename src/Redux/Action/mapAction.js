@@ -507,7 +507,6 @@ export const filterDestinationStart =
 
     dispatch(setAllFilter({ searchId: id }));
     dispatch(filterDestinationBegin());
-
     // dispatch(filterBegin());
 
     try {
@@ -515,7 +514,7 @@ export const filterDestinationStart =
         onFetchContainerStart(
           filterState.searchMode === "country"
             ? undefined
-            : filterState.searchId,
+            : id,
           1,
           10,
           filterState.searchType,
@@ -537,7 +536,7 @@ export const filterDestinationStart =
         onFetchVehicleStart(
           filterState.searchMode === "country"
             ? undefined
-            : filterState.searchId,
+            : id,
           1,
           10,
           filterState?.searchType,
@@ -548,7 +547,7 @@ export const filterDestinationStart =
         onFetchTruckWeight(
           filterState.searchMode === "country"
             ? undefined
-            : filterState.searchId,
+            : id,
           1,
           10,
           filterState?.searchType,
