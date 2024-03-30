@@ -687,6 +687,8 @@ const CustomMarker1 = (props) => {
           onLoad={onLoad}
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
+          key={polygons}
+
         >
           {mapLoading && (
             <Box

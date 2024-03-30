@@ -819,6 +819,7 @@ const VechileMarker = (props) => {
           onLoad={onLoad}
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
+          key={polygons + polygonObj}
         >
           {mapLoading && (
             <Box
