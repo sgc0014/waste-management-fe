@@ -667,6 +667,8 @@ export default function WorkplanMap({
           onLoad={onLoad}
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
+          key={workplanContainerRoute + workplanRoutePolygon}
+
         >
           {mapLoading && (
             <Box
