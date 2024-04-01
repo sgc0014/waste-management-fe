@@ -3885,6 +3885,10 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     selectSerial: getDataFromQuery("selectSerial")
       ? getDataFromQuery("selectSerial")
       : [],
+      selectedCityId: getDataFromQuery("selectedCityId"),
+      selectedSiteId: getDataFromQuery("selectedSiteId"),
+      selectedRegionId: getDataFromQuery("selectedRegionId"),
+      selectedZoneId: getDataFromQuery("selectedZoneId"),
     selectBinPositionOptions: getDataFromQuery("selectBinPositionOptions"),
     selectBinColorOptions: getDataFromQuery("selectBinColorOptions"),
     selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),
