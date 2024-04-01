@@ -165,11 +165,11 @@ function AddLocation(props) {
       link_city: cities,
       link_zone: zones,
       link_region: region,
-      entrance_point: entrance_point[0]?.id ?? 1,
-      exit_point: exit_point[0]?.id
-    };
-  };
-  function createLocation() {
+      entrance_point: entrance_point[0]?.id ?? null,
+      exit_point: exit_point[0]?.id ?? null
+    }
+  }
+  function createLocation () {
     const isValidLocationDetails = validateSiteDetails({
       name,
       locationType,
