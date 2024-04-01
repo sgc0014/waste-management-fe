@@ -144,8 +144,8 @@ function AddLocation(props) {
       customer: customerIds,
       link_city: cities,
       link_zone: zones,
-      entrance_point: entrance_point[0]?.id ?? 1,
-      exit_point: exit_point[0]?.id
+      entrance_point: entrance_point[0]?.id ?? null,
+      exit_point: exit_point[0]?.id ?? null
     };
   };
   const validateLocationDetails = (locationDetailsProps = {}) => {
