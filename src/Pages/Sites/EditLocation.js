@@ -70,7 +70,7 @@ function AddLocation(props) {
     setDescription(siteDetails?.description)
     setCities(siteDetails?.link_city ? siteDetails?.link_city : [])
     setZones(siteDetails?.link_zone ? siteDetails?.link_zone : [])
-    setRegion(siteDetails?.link_region ? [siteDetails?.link_region] : [])
+    setRegion(siteDetails?.link_region ? siteDetails?.link_region : [])
 
     setExit_point([siteDetails?.exit_point] ?? [])
     setEntrance_point([siteDetails?.entrance_point] ?? [])
@@ -189,7 +189,7 @@ function AddLocation(props) {
         customerIds,
         cities: cities ? cities.map(d =>d?.id) : null,
         zones: zones ? zones.map(d =>d?.id) : null,
-        region: region ? region[0]?.id : null,
+        region: region ? region.map(d =>d?.id) : null,
         entrance_point: entrance_point,
         exit_point: exit_point
       });
