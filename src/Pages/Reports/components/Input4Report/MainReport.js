@@ -51,7 +51,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       sortKey: 'SERIAL'
     },
     {
-      id: 'START_TIME',
+      id: 'EVENT_START',
       numeric: true,
       disablePadding: false,
       sortable: true,
@@ -60,7 +60,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       sortKey: 'EVENT_START'
     },
     {
-      id: 'END_TIME',
+      id: 'EVENT_END',
       numeric: true,
       disablePadding: false,
       sortable: true,
