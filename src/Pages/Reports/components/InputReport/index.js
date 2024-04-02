@@ -314,14 +314,15 @@ export default function Input3Report() {
             />
           </TabPanel>
           <TabPanel value={tabValue} index={1}>
-            <DetailedReport
+          <MainReport
               tabValue={tabValue}
               setTabValue={setTabValue}
               filterParamsData={filterParamsData}
             />
           </TabPanel>
           <TabPanel value={tabValue} index={2}>
-            <MainReport
+            
+             <DetailedReport
               tabValue={tabValue}
               setTabValue={setTabValue}
               filterParamsData={filterParamsData}
@@ -1261,7 +1262,7 @@ export function EnhancedTableToolbar(props) {
         sort={orderBy}
         rowsPerPage={rowsPerPage}
         detailedReports={detailedReports}
-        type={tabValue === 0 ? "summary" : tabValue === 1 ? "detailed" : "main"}
+        type={tabValue === 0 ? "summary" : tabValue === 1 ? "main" : "detailed"}
         altEvent={altEvent}
         headers={headers}
         allowAll={allowAll}
