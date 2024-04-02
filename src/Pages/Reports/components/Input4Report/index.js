@@ -53,7 +53,10 @@ import { ToastContainer, toast } from "react-toastify";
 
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import moment from "moment";
-import { getLanguageBasedAlignmentTable, translate } from "../../../../helpers/common";
+import {
+  getLanguageBasedAlignmentTable,
+  translate,
+} from "../../../../helpers/common";
 import DetailedReport from "./DetailedReport";
 import SummaryReport from "./SummaryReport";
 import MainReport from "./MainReport";
@@ -176,15 +179,13 @@ export default function Input4Report() {
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
-      const finalVehicleId =
+    const finalVehicleId =
       !!selectedVechile.length && !!Vehicles.length
         ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
             .length &&
-          Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
-            (el) => el?.id
-          )
-          .reduce((f, s) => `${f}','${s}`)
-  
+          Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+            .map((el) => el?.id)
+            .reduce((f, s) => `${f}','${s}`)
         : undefined;
     const finalRegion = !!selectedRegion.length
       ? selectedRegion.reduce((f, s) => `${f}','${s}`)
@@ -244,7 +245,7 @@ export default function Input4Report() {
       zone_id_list: finalZoneId ? "'" + finalZoneId + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
       city_id_list: finalCityId ? "'" + finalCityId + "'" : undefined,
-    vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
+      vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
 
       site: finalSite ? "'" + finalSite + "'" : undefined,
       site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
@@ -326,14 +327,14 @@ export default function Input4Report() {
             />
           </TabPanel>
           <TabPanel value={tabValue} index={1}>
-            <DetailedReport
+            <MainReport
               tabValue={tabValue}
               setTabValue={setTabValue}
               filterParamsData={filterParamsData}
             />
           </TabPanel>
           <TabPanel value={tabValue} index={2}>
-            <MainReport
+            <DetailedReport
               tabValue={tabValue}
               setTabValue={setTabValue}
               filterParamsData={filterParamsData}
@@ -564,7 +565,13 @@ export function TreeTable(props) {
           ?.filter((el) => el?.visible)
           .map((head) =>
             head?.id === "EVENT_ID" ? (
-              <TableCell  style={getLanguageBasedAlignmentTable()}component="th" id={labelId} scope="row" padding="none">
+              <TableCell
+                style={getLanguageBasedAlignmentTable()}
+                component="th"
+                id={labelId}
+                scope="row"
+                padding="none"
+              >
                 {
                   <>
                     <ExpandMore
@@ -585,9 +592,11 @@ export function TreeTable(props) {
                 </IconButton>
               </TableCell>
             ) : head?.id === "TOTAL_BINS" ? (
-              <TableCell  style={getLanguageBasedAlignmentTable()}>{row["TOTAL_BINS"] ?? "-"}</TableCell>
+              <TableCell style={getLanguageBasedAlignmentTable()}>
+                {row["TOTAL_BINS"] ?? "-"}
+              </TableCell>
             ) : head?.id === "actions" ? (
-              <TableCell  style={getLanguageBasedAlignmentTable()}>
+              <TableCell style={getLanguageBasedAlignmentTable()}>
                 <Button
                   id="demo-customized-button"
                   aria-controls={open ? "demo-customized-menu" : undefined}
@@ -632,11 +641,14 @@ export function TreeTable(props) {
               head?.id.includes("END_TIME") ||
               head?.id.includes("EVENT_START") ||
               head?.id.includes("EVENT_END") ? (
-              <TableCell  style={getLanguageBasedAlignmentTable()}>
-                {moment(row[head?.id]).format("YYYY-MM-DD, HH:mm:ss")}
+              <TableCell style={getLanguageBasedAlignmentTable()}>
+                {/* {moment(row[head?.id]).format("YYYY-MM-DD, HH:mm:ss")} */}
+                {row[head?.id]}
               </TableCell>
             ) : (
-              <TableCell  style={getLanguageBasedAlignmentTable()}>{row[head?.id]}</TableCell>
+              <TableCell style={getLanguageBasedAlignmentTable()}>
+                {row[head?.id]}
+              </TableCell>
             )
           )}
 
@@ -712,13 +724,27 @@ export function TreeTable(props) {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell style={getLanguageBasedAlignmentTable()}>{translate("Lift Status")}</TableCell>
-                  <TableCell style={getLanguageBasedAlignmentTable()}>{translate("Position")}</TableCell>
-                  <TableCell style={getLanguageBasedAlignmentTable()}>{translate("Capacity")}</TableCell>
-                  <TableCell style={getLanguageBasedAlignmentTable()}>{translate("Color")}</TableCell>
-                  <TableCell style={getLanguageBasedAlignmentTable()}>{translate("Size")}</TableCell>
-                  <TableCell style={getLanguageBasedAlignmentTable()}>{translate("Category Picture Url")}</TableCell>
-                  <TableCell style={getLanguageBasedAlignmentTable()}>{translate("Category Video Url")}</TableCell>
+                  <TableCell style={getLanguageBasedAlignmentTable()}>
+                    {translate("Lift Status")}
+                  </TableCell>
+                  <TableCell style={getLanguageBasedAlignmentTable()}>
+                    {translate("Position")}
+                  </TableCell>
+                  <TableCell style={getLanguageBasedAlignmentTable()}>
+                    {translate("Capacity")}
+                  </TableCell>
+                  <TableCell style={getLanguageBasedAlignmentTable()}>
+                    {translate("Color")}
+                  </TableCell>
+                  <TableCell style={getLanguageBasedAlignmentTable()}>
+                    {translate("Size")}
+                  </TableCell>
+                  <TableCell style={getLanguageBasedAlignmentTable()}>
+                    {translate("Category Picture Url")}
+                  </TableCell>
+                  <TableCell style={getLanguageBasedAlignmentTable()}>
+                    {translate("Category Video Url")}
+                  </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -732,11 +758,21 @@ export function TreeTable(props) {
                     })
                     .map((event) => (
                       <TableRow>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["LIFT_STATUS"] ?? "-"}</TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["BIN_POSITION"] ?? "-"}</TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["BIN_CAPACITY"] ?? "-"}</TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["BIN_COLOR"] ?? "-"}</TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["BIN_SIZE"] ?? "-"}</TableCell>
+                        <TableCell style={getLanguageBasedAlignmentTable()}>
+                          {event["LIFT_STATUS"] ?? "-"}
+                        </TableCell>
+                        <TableCell style={getLanguageBasedAlignmentTable()}>
+                          {event["BIN_POSITION"] ?? "-"}
+                        </TableCell>
+                        <TableCell style={getLanguageBasedAlignmentTable()}>
+                          {event["BIN_CAPACITY"] ?? "-"}
+                        </TableCell>
+                        <TableCell style={getLanguageBasedAlignmentTable()}>
+                          {event["BIN_COLOR"] ?? "-"}
+                        </TableCell>
+                        <TableCell style={getLanguageBasedAlignmentTable()}>
+                          {event["BIN_SIZE"] ?? "-"}
+                        </TableCell>
                         <TableCell style={getLanguageBasedAlignmentTable()}>
                           {(event["BIN_COLOR_URL"] ||
                             event["BIN_POSITION_URL"] ||
@@ -877,7 +913,11 @@ export function EnhancedTableToolbar(props) {
 
     await axios1
       .post(
-        dashboardType === "input3"
+        dashboardType === "input4"
+          ? allEvents
+            ? "/api/input4/summary_report/mass"
+            : "/api/input4/summary_report/download"
+          : dashboardType === "input3"
           ? allEvents
             ? "/api/input3/summary_report/mass"
             : "/api/input3/summary_report/download"
@@ -1273,7 +1313,7 @@ export function EnhancedTableToolbar(props) {
         sort={orderBy}
         rowsPerPage={rowsPerPage}
         detailedReports={detailedReports}
-        type={tabValue === 0 ? "summary" : tabValue === 1 ? "detailed" : "main"}
+        type={tabValue === 0 ? "summary" : tabValue === 1 ? "main" : "detailed"}
         altEvent={altEvent}
         headers={headers}
         allowAll={allowAll}
