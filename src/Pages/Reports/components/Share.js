@@ -243,9 +243,9 @@ export default function Share({
             if (el?.includes("EVENT_ID")) {
               return "LIFT_ID";
             }
-            
-            if (el?.includes('START_TIME')) {
-              return 'EVENT_START';
+
+            if (el?.includes("START_TIME")) {
+              return "EVENT_START";
             }
             if (el?.includes("END_TIME")) {
               return "EVENT_END";
