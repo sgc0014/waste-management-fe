@@ -56,13 +56,20 @@ export const EditContainerDialog = (props) => {
     empty_alarm: props?.singleContainer?.empty_alarm ?? "",
     description: props?.singleContainer?.description ?? "",
   });
+  console.log("props==>", form);
+
+
   const [coords, setCoords] = useState({
     lat: props?.singleContainer?.latitude ? parseFloat(props?.singleContainer?.latitude) : '',
     lng: props?.singleContainer?.latitude ? parseFloat(props?.singleContainer?.longitude) : '',
   });
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [address, setAddress] = useState(form?.address);
-  const [geofenceRadius, setGeofenceRadius] = useState(500);
+  const [geofenceRadius, setGeofenceRadius] = useState(
+    (props?.singleContainer?.geofence_radius
+      ? props?.singleContainer?.geofence_radius
+      : 500) ?? 500
+  );
   const [types, setTypes] = useState([form?.container_type]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [VehicleCustomer, setVehicleCustomer] = useState(
@@ -134,7 +141,7 @@ export const EditContainerDialog = (props) => {
       zone: [],
       region: [],
       site: [],
-      location: []
+      location: [],
     });
   };
   const handleAssignZones = (selectedZoneList = []) => {
@@ -160,7 +167,7 @@ export const EditContainerDialog = (props) => {
 
     setForm({
       ...form,
-      waste_fraction: OperationalStatusIds ?? []
+      waste_fraction: OperationalStatusIds ?? [],
     });
   };
   const handleAssignRegion = (selectedZoneList = []) => {
@@ -171,7 +178,6 @@ export const EditContainerDialog = (props) => {
       (selectedZoneDetails) => selectedZoneDetails.id
     );
     setForm({ ...form, ["region"]: ZoneIds, site: [], location: [] });
-
   };
   const handleAssignSite = (selectedZoneList = []) => {
     setSite(selectedZoneList);
@@ -182,7 +188,6 @@ export const EditContainerDialog = (props) => {
       (selectedZoneDetails) => selectedZoneDetails.id
     );
     setForm({ ...form, ["site"]: ZoneIds, location: [] });
-
   };
   const handleAssignOperationalStatus = (
     selectedOperationalStatusList = []
@@ -257,7 +262,7 @@ export const EditContainerDialog = (props) => {
     props.setContainerOnAction()
   };
   const onHandleSubmit = (e) => {
-    form.geofence_radius = 0;
+    form.geofence_radius = geofenceRadius;
     const DeepCopy = JSON.parse(JSON.stringify(form));
     const validationStatus = validateContainerDetails({ ...DeepCopy, cities, zones, region, site, locations });
     if (validationStatus) {
@@ -691,7 +696,7 @@ export const EditContainerDialog = (props) => {
 
 
                                 }}
-                                inputProps={{ 'aria-label': 'controlled' }}
+                                inputProps={{ "aria-label": "controlled" }}
                               />
                             }
                           />
@@ -754,30 +759,40 @@ export const EditContainerDialog = (props) => {
                       </div>
                     </div>
                   </div>
-                  {/* <Col lg={6} className="my-3">
-                  <Form.Label>{translate("Geofence_radius")}</Form.Label>
-                  <Form.Select
-                    value={geofenceRadius}
-                    onChange={(e) => {
-                      setGeofenceRadius(parseInt(e.target.value));
-                      setForm({
-                        ...form,
-                        geofence_radius: parseInt(e.target.value),
-                      });
-                    }}
-                  >
-                    <option value={500}>{translate("500_meters")}</option>
-                    <option value={1000}>{translate("1000_meters")}</option>
-                    <option value={1500}>{translate("1500_meters")}</option>
-                  </Form.Select>
-                </Col> */}
-                  {/* <Col lg={6} className="my-3">
-                  <p className="model-text-details">
-                    {translate(
-                      `The_geofence_radius_is_used_to_determine_the_location_entries_that_are_associated_to_this_place.`
-                    )}
-                  </p>
-                </Col> */}
+                  <Col lg={12} className="my-3">
+                    <label className="form-label">
+                      {translate("Geofence_radius Alarm")}
+                    </label>
+                    <input
+                      placeholder={translate("Geofence_radius")}
+                      name="geofenceRadius"
+                      type="number"
+                      id=""
+                      min="0"
+                      className="form-control"
+                      value={geofenceRadius}
+                      onChange={(e) => {
+                        const inputValue = parseInt(e.target.value, 10);
+                        if (/^\d+$/.test(inputValue)) {
+                          // Round off the number and set the state
+                          setGeofenceRadius(
+                            Math.round(parseInt(inputValue, 10))
+                          );
+                        } else {
+                          // If the input is not a valid positive integer without a decimal point, you can handle it accordingly
+                          // Here, I'm setting it to 0 as an example, but you can adjust this based on your requirements.
+                          setGeofenceRadius(0);
+                        }
+                      }}
+                    />
+                  </Col>
+                  <Col lg={6} className="my-3">
+                    <p className="model-text-details">
+                      {translate(
+                        `The_geofence_radius_is_used_to_determine_the_location_entries_that_are_associated_to_this_place.`
+                      )}
+                    </p>
+                  </Col>
                   {/* <p className="map-container">
                   Drag n’ drop the pin on map to select address
                 </p> */}
@@ -868,7 +883,6 @@ export const EditContainerDialog = (props) => {
                   </div>
                   <div className="col-lg-6">
                     <div className="mb-6">
-
                       <Form.Label>{translate("Link Region")}</Form.Label>
                       <CustomMultiSelect
                         singleSelect
@@ -903,7 +917,7 @@ export const EditContainerDialog = (props) => {
                                 ? Sites
                                 : allSite?.results
                         }
-                        displayValue={'name'}
+                        displayValue={"name"}
                         selectedValues={site}
                         onSelect={(data) => handleAssignSite(data)}
                         onRemove={(data) => handleAssignSite(data)}
