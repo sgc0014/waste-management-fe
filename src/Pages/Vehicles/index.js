@@ -27,7 +27,8 @@ import {
   deleteSingleVehicle,
   deleteSelectedVehicles,
   getAllCreatedByVehicles,
-  getVehicalSchedules
+  getVehicalSchedules,
+  handleDownloadCsv
 } from '../../Redux/Action/fleetAction.js'
 import { ToastContainer, toast } from 'react-toastify'
 import CustomPagination from '../../CustomPagination'
@@ -164,7 +165,9 @@ function Vehicles () {
   const [queryString, setQueryString] = useState('')
   const [searchString, setSearchString] = useState('')
   const debouncedSearch = useDebounce(searchString, 600)
-  const [uploadCsvVisible, setUploadCsvVisible] = useState(false)
+  const [uploadCsvVisible, setUploadCsvVisible] = useState(false) 
+   const [exporting, setExporting] = useState(false);
+
   const [singleVehicle, setSingleVehicle] = useState({})
   const [initial, setInitial] = useState(true)
   const [region, setRegion] = useState([])
@@ -2077,8 +2080,21 @@ function Vehicles () {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible('add', 'vehicle') && (
                           <>
+                          <Button
+                                    variant=''
+                                    className='btn invite-user-btn'
+                                    onClick={() => {
+                                      if (!exporting) {
+                                        handleDownloadCsv(setExporting);
+                                      }
+                                    }}
+                                  >
+                                   {exporting
+                              ? translate("Exporting")
+                              : translate("Export List")}
+                                  </Button>
+                         
                             {CheckIsItAccessible('add', 'vehicle') && (
                               <>
                                 {!isExpired && (
@@ -2105,7 +2121,6 @@ function Vehicles () {
                               </>
                             )}
                           </>
-                        )}
                       </>
                     )}
                   </div>

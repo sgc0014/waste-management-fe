@@ -62,6 +62,7 @@ import {
   getAllSites,
   getSiteList,
   getSiteTypesList,
+  handleDownloadCsv,
 } from "@/Redux/Action/siteAction.js";
 import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction.js";
 let PageSize = 10;
@@ -146,6 +147,7 @@ function Location() {
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const debouncedSearch = useDebounce(searchString, 600);
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const [initial, setInitial] = useState(false);
@@ -749,6 +751,22 @@ function Location() {
                       </div>
                     ) : (
                       <>
+                       <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        onClick={() => {
+                          if (!exporting) {
+                            handleDownloadCsv(setExporting);
+                          }
+                        }}
+                        style={{justifyContent:'center'}}
+
+                        name={
+                          exporting
+                            ? translate("Exporting")
+                            : translate("Export List")
+                        }
+                      />
                         {!isExpired && CheckIsItAccessible("add", "site") && (
                           <>
                             <CustomizedButton

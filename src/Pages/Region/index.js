@@ -61,6 +61,7 @@ import {
   deleteSingleRegion,
   getRegionList,
   getRegionTypesList,
+  handleDownloadCsv,
 } from "@/Redux/Action/regionAction.js";
 let PageSize = 10;
 
@@ -82,6 +83,8 @@ function Location() {
 
   const [typeModalStatus, setTypeModalStatus] = useState(false);
   const [orderByAsc, setOrderByAsc] = useState(false);
+  const [exporting, setExporting] = useState(false);
+
   const [visibilityAddLocationModel, setVisibilityAddLocationModel] =
     useState(false);
 
@@ -755,6 +758,21 @@ function Location() {
                       </div>
                     ) : (
                       <>
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            if (!exporting) {
+                              handleDownloadCsv(setExporting);
+                            }
+                          }}
+                          style={{ justifyContent: "center" }}
+                          name={
+                            exporting
+                              ? translate("Exporting")
+                              : translate("Export List")
+                          }
+                        />
                         {!isExpired && CheckIsItAccessible("add", "region") && (
                           <>
                             <CustomizedButton
