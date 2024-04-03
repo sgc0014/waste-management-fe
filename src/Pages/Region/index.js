@@ -282,6 +282,14 @@ function Location() {
   }, [successUpdateLocation]);
 
   useEffect(() => {
+   if(!visibilityEditLocationModel){
+    setLocationDetailsForEdit({});
+
+   }
+  }, [visibilityEditLocationModel])
+  
+
+  useEffect(() => {
     if (SuccessDeleteRegion?.id) {
       toast.success(translate("Region_added_to_group_Successfully."));
       setLocationGroup("");
@@ -631,14 +639,22 @@ function Location() {
                 <EditLocationModal
                   visibility={visibilityEditLocationModel}
                   onSave={(locationDetails) => editLocation(locationDetails)}
-                  onHide={() => setVisibilityEditLocationModel(false)}
+                  onHide={() => {
+                    setVisibilityEditLocationModel(false);
+                    setLocationDetailsForEdit({});
+                  }}
                   createNewType={handleCreateNewLocationTypeShow}
-                  onCancel={() => setVisibilityEditLocationModel(false)}
+                  onCancel={() => {
+                    setVisibilityEditLocationModel(false);
+                    setLocationDetailsForEdit({});
+                  }}
                   onDelete={(data) => {
                     setLocationDetailsForDelete(data);
                     setVisibilityDeleteLocationModel(true);
                     setVisibilityEditLocationModel(false);
                     setDeleteLocationTypeModelBase("EDIT");
+                    setLocationDetailsForEdit({});
+
                   }}
                   regionDetails={locationDetailsForEdit}
                 />
