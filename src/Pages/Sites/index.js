@@ -150,6 +150,13 @@ function Location() {
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const [initial, setInitial] = useState(false);
 
+  useEffect(() => {
+    if(!visibilityEditLocationModel){
+     setLocationDetailsForEdit({});
+ 
+    }
+   }, [visibilityEditLocationModel])
+
   const handleSaveLocationGroup = () => {
     if (locationGroup !== "") {
       const requestData = { locationId: editId, groupId: locationGroup };
@@ -625,14 +632,22 @@ function Location() {
                 <EditLocationModal
                   visibility={visibilityEditLocationModel}
                   onSave={(locationDetails) => editLocation(locationDetails)}
-                  onHide={() => setVisibilityEditLocationModel(false)}
+                  onHide={() => {
+                    setVisibilityEditLocationModel(false);
+                    setLocationDetailsForEdit({});
+                  }}
                   createNewType={handleCreateNewLocationTypeShow}
-                  onCancel={() => setVisibilityEditLocationModel(false)}
+                  onCancel={() => {
+                    setVisibilityEditLocationModel(false);
+                    setLocationDetailsForEdit({});
+                  }}
                   onDelete={(data) => {
                     setLocationDetailsForDelete(data);
                     setVisibilityDeleteLocationModel(true);
                     setVisibilityEditLocationModel(false);
                     setDeleteLocationTypeModelBase("EDIT");
+                    setLocationDetailsForEdit({});
+
                   }}
                   siteDetails={locationDetailsForEdit}
                 />

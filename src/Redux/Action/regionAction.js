@@ -178,7 +178,7 @@ export const getSitedeletedSuccess = (AddedZone) => {
 };
 
 // get single zone details
-export const getSingleSite = (id) => (dispatch) =>
+export const getSingleRegion = (id) => (dispatch) =>
   axios
     .get(`region/accessSingleRegion/${id}/`)
     .then((response) => dispatch(getSingleSiteResponse(response.data)));
@@ -207,6 +207,7 @@ export const updateSingleRegion = (id, data) => (dispatch) => {
         updatedData["id"] = id;
         dispatch({ type: UPDATE_ALL_ZONES, payload: updatedData });
         dispatch(getUpdateSingleSiteResponse(response));
+        dispatch(getSingleSiteResponse(response?.data));
       } else {
         dispatch(updateSingleSiteError(response));
       }
