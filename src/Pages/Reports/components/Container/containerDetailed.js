@@ -83,7 +83,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CITY",
         numeric: false,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+       
         label: translate("CITY"),
         visible: containerReport_detailed_hideHeaders?.includes("CITY")
           ? false
@@ -94,7 +95,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "ZONE",
         numeric: false,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+       
         label: translate("ZONE"),
         visible: containerReport_detailed_hideHeaders?.includes("ZONE")
           ? false
@@ -105,7 +107,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "REGION",
         numeric: false,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+       
         label: translate("REGION"),
         visible: containerReport_detailed_hideHeaders?.includes("REGION")
           ? false
@@ -116,7 +119,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "SITE",
         numeric: false,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+       
         label: translate("SITE"),
         visible: containerReport_detailed_hideHeaders?.includes("SITE")
           ? false
@@ -127,7 +131,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CODE_ID",
         numeric: false,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+       
         label: translate("CODE_ID"),
         visible: containerReport_detailed_hideHeaders?.includes("CODE_ID")
           ? false
@@ -139,7 +144,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CONTAINER_NAME",
         numeric: false,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+       
         label: translate("CONTAINER_NAME"),
         visible: containerReport_detailed_hideHeaders?.includes(
           "CONTAINER_NAME"
@@ -153,7 +159,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "IMEI",
         numeric: false,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+       
         label: translate("CONTAINER_ID"),
         visible: containerReport_detailed_hideHeaders?.includes("IMEI")
           ? false
@@ -164,7 +171,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "SENSOR_ID",
         numeric: false,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+       
         label: translate("SENSOR_ID"),
         visible: containerReport_detailed_hideHeaders?.includes("SENSOR_ID")
           ? false
@@ -176,7 +184,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CONTAINER_ADDRESS",
         numeric: false,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+       
         label: translate("ADDRESS"),
         visible: containerReport_detailed_hideHeaders?.includes(
           "CONTAINER_ADDRESS"
@@ -200,7 +209,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "SITE_ID",
         numeric: false,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+       
         label: translate("SITE_ID"),
         visible: containerReport_detailed_hideHeaders?.includes("SITE_ID")
           ? false
@@ -279,7 +289,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CONTAINER_TYPE",
         numeric: false,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+       
         label: translate("CONTAINER_TYPE"),
         visible: containerReport_detailed_hideHeaders?.includes(
           "CONTAINER_TYPE"
@@ -289,37 +300,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "CONTAINER_TYPE",
       },
 
-      // {
-      //   id: 'MAX_WASTE_WEIGHT',
-      //   numeric: false,
-      //   disablePadding: false,
-      //   sortable: false,
-      //   label: translate('Max Weight(KG)'),
-      //   visible: containerReport_detailed_hideHeaders?.includes('MAX_WASTE_WEIGHT')?false:true,
-      //   sortKey: 'MAX_WASTE_WEIGHT'
-
-      // },
-      // {
-      //   id: 'FULL_ALARM',
-      //   numeric: false,
-      //   disablePadding: false,
-      //   sortable: false,
-      //   label: translate('FULL_ALARM'),
-      //   visible: containerReport_detailed_hideHeaders?.includes('FULL_ALARM')?false:true,
-      //   sortKey: 'FULL_ALARM'
-
-      // },
-
-      // {
-      //   id: 'actions',
-      //   numeric: false,
-      //   sortable: false,
-      //   disablePadding: false,
-      //   label: 'Actions',
-      //   visible: containerReport_detailed_hideHeaders?.includes('actions')?false:true
-
-      // }
-    ]);
+        ]);
   }, [reportsData?.data]);
 
   const dispatch = useDispatch();

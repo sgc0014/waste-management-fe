@@ -71,7 +71,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "LIFT_ID",
         numeric: false,
         disablePadding: true,
-        sortable: false,
+        sortable: true,
+        
         label: translate("LIFT_ID"),
         visible: reportsData_detailed_hideHeaders.includes("LIFT_ID")
           ? false
@@ -86,7 +87,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CITY",
         numeric: false,
         disablePadding: true,
-        sortable: false,
+        sortable: true,
+        
         label: translate("City"),
         visible: reportsData_detailed_hideHeaders.includes("CITY")
           ? false
@@ -100,7 +102,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "ZONE",
         numeric: false,
         disablePadding: true,
-        sortable: false,
+        sortable: true,
+        
         label: translate("ZONE"),
         visible: reportsData_detailed_hideHeaders.includes("ZONE")
           ? false
@@ -114,7 +117,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "LICENSE_PLATE_ID",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+        
         label: translate("LICENSE_PLATE_ID"),
         visible: reportsData_detailed_hideHeaders.includes("LICENSE_PLATE_ID")
           ? false
@@ -157,7 +161,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "ADDRESS",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+        
         label: translate("ADDRESS"),
         visible: reportsData_detailed_hideHeaders.includes("ADDRESS")
           ? false
@@ -171,7 +176,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "GPS_LOCATION",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+        
         label: translate("GPS_LOCATION"),
         visible: reportsData_detailed_hideHeaders.includes("GPS_LOCATION")
           ? false
@@ -201,7 +207,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "BEGIN_URL",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+        
         label: translate("BEGIN_URL"),
         visible: reportsData_detailed_hideHeaders.includes("BEGIN_URL")
           ? false
@@ -214,7 +221,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "MIDDLE_URL",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+        
         label: translate("MIDDLE_URL"),
         visible: reportsData_detailed_hideHeaders.includes("MIDDLE_URL")
           ? false
@@ -228,7 +236,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         id: "END_URL",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
+        
         label: translate("END_URL"),
         visible: reportsData_detailed_hideHeaders.includes("END_URL")
           ? false
