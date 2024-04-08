@@ -21,6 +21,7 @@ import {
   DeleteSingleContainerGroup,
   getAllContainerGroup,
   getAllContainerGroupUser,
+  getSingleContainerGroupDetail,
 } from "../../API/Container/ContainerGroup.js";
 import { getContainerTypeLimited } from "../../API/Container/ContainerType.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
@@ -580,8 +581,11 @@ const Test = () => {
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
-                                          setSingleContainerGroup(item);
-                                          setEditContainerGroupDialogShow(true);
+                                          getSingleContainerGroupDetail(item?.id).then(res=>{
+                                            setSingleContainerGroup(res?.data);
+                                            setEditContainerGroupDialogShow(true);
+                                          })
+                                         
                                         }}
                                       >
                                         {translate("Edit")}{" "}

@@ -195,7 +195,7 @@ export const getAllCitiesByCustomer =
   (customerIds = []) =>
     (dispatch) => {
       dispatch(getAllCitiesRequest());
-      let baseurl = `/city/allCityByCustomer/${customerIds.join(",")}`;
+      let baseurl = `/city/allCityByCustomer/${customerIds.join(",")}/`;
       axios
         .get(baseurl)
         .then((response) => {

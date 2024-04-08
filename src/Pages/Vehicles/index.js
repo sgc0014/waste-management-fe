@@ -28,7 +28,8 @@ import {
   deleteSelectedVehicles,
   getAllCreatedByVehicles,
   getVehicalSchedules,
-  handleDownloadCsv
+  handleDownloadCsv,
+  getSingleVehicle
 } from '../../Redux/Action/fleetAction.js'
 import { ToastContainer, toast } from 'react-toastify'
 import CustomPagination from '../../CustomPagination'
@@ -81,6 +82,7 @@ import {
   getAllSitesWithLimitedData
 } from '@/Redux/Action/siteAction'
 import { getAllVehicleTypes } from '@/Redux/Action/fleetTypeAction'
+import { isEmpty } from 'lodash'
 
 let PageSize = 10
 
@@ -114,7 +116,8 @@ function Vehicles () {
     updateVehicleError,
     currentAction,
     createdByOfVehiclesList,
-    vehicleSchedule
+    vehicleSchedule,
+    singleVehicle:storeSingleVehicle
   } = useSelector(state => state.fleetReducer)
   const { total = 0, page = 1 } = allVehicle
   const [showDeleteModal, deleteModaSetShow] = useState(false)
@@ -588,16 +591,25 @@ function Vehicles () {
   const handleViewEditAction = (type, id, vehicle) => {
     dispatch(getVehicalSchedules())
     setSingleVehicle(vehicle)
-    setSingleVehicleDetails(vehicle)
     handleShow()
     setActionId(id)
     setActionType(type)
+    dispatch(getSingleVehicle(id))
   }
 
   const handleDeleteVehicle = id => {
     deleteModalhandleShow()
     setActionId(id)
   }
+
+  useEffect(() => {
+   if(storeSingleVehicle && !isEmpty(storeSingleVehicle)){
+
+    setSingleVehicleDetails(storeSingleVehicle)
+
+   }
+  }, [storeSingleVehicle])
+  
 
   const setSingleVehicleDetails = singleVehicle => {
     if (singleVehicle) {

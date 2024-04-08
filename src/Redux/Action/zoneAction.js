@@ -35,7 +35,7 @@ export const getZoneTypesListByCustomer =
   (customerIds = []) =>
   (dispatch) => {
     axios
-      .get(`/zone/allZoneTypeByCustomer/${customerIds.join(",")}`)
+      .get(`/zone/allZoneTypeByCustomer/${customerIds.join(",")}/`)
       .then((response) => {
         return dispatch({
           type: GET_ALL_ZONE_TYPE_BY_CUSTOMER,
@@ -89,7 +89,7 @@ export const getAllZonesWithLimitedData = () => (dispatch) => {
 export const allZoneByCustomer =
   (customerIds = []) =>
   (dispatch) => {
-    let baseurl = `/zone/allZoneByCustomer/${customerIds.join(",")}`;
+    let baseurl = `/zone/allZoneByCustomer/${customerIds.join(",")}/`;
     axios.get(baseurl).then((response) => dispatch(getAllZones(response.data)));
   };
 

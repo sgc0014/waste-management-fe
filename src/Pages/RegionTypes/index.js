@@ -237,7 +237,7 @@ function Zones() {
     axios
       .get(
         process.env.REACT_APP_BASE_API_URL +
-          `region/accessSingleRegionType/${id}`,
+          `region/accessSingleRegionType/${id}/`,
         config
       )
       .then((response) => {

@@ -108,7 +108,7 @@ export const getAllVehicleGroupLimited = () => (dispatch) => {
 export const getAllVehicleByCustomer =
   (customerIds = []) =>
     (dispatch) => {
-      let baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(",")}`;
+      let baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(",")}/`;
       axios
         .get(baseurl)
         .then((response) => dispatch(getAllVehiclesResponse(response.data)))
@@ -127,7 +127,7 @@ export const getAllVehicleGroupByCustomer =
   (customerIds = []) =>
     (dispatch) =>
       axios
-        .get(`/fleet/allVehicleGroupByCustomer/${customerIds.join(",")}`)
+        .get(`/fleet/allVehicleGroupByCustomer/${customerIds.join(",")}/`)
         .then((response) => {
           dispatch(getAllVehicleGroupsResponse(response.data));
         })
@@ -178,7 +178,7 @@ export const getAddedVehicleGroupsResponse = (AddedVehicle) => {
 };
 
 export const allVehicleByCustomer = (customerIds = []) => (dispatch) => {
-  var baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(',')}`;
+  var baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(',')}/`;
   axios.get(baseurl).then((response) => {
     return dispatch({
       type: GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
