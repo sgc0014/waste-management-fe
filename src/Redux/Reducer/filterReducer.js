@@ -77,19 +77,19 @@ const initialState = {
     { name: "Site", value: "site" },
   ],
   containerFilterBy: [
-    { name: "City", value: "city" },
-    { name: "Zone", value: "zone" },
-    { name: "Vehicle", value: "SENSOR_OR_WORK_PLAN_LICENCE_PLATE" },
-    { name: "Driver", value: "SENSOR_OR_WORK_PLAN_DRIVER_NAME" },
-    { name: "Region", value: "region" },
-    { name: "Site", value: "site" },
+    { name: 'City', value: 'city' },
+    { name: 'Zone', value: 'zone' },
+    { name: 'Vehicle', value: 'plate' },
+    { name: 'Driver', value: 'SENSOR_OR_WORK_PLAN_DRIVER_NAME' },
+    { name: 'Region', value: 'region' },
+    { name: 'Site', value: 'site' }
   ],
   input3FilterBy: [
-    { name: "City", value: "city" },
-    { name: "Zone", value: "zone" },
-    { name: "Vehicle", value: "plate_id" },
-    { name: "Region", value: "region" },
-    { name: "Site", value: "site" },
+    { name: 'City', value: 'city' },
+    { name: 'Zone', value: 'zone' },
+    { name: 'Vehicle', value: 'plate' },
+    { name: 'Region', value: 'region' },
+    { name: 'Site', value: 'site' }
   ],
   truckWeightFilterBy: [
     { name: "City", value: "city" },
