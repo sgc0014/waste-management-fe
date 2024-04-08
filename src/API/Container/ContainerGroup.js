@@ -59,9 +59,11 @@ export const DeleteSelectedContainerGroup = async (ids) => {
 export const updateSingleContainerGroup = async (id, data) => {
   return await axios.patch(`container/updateSingleContainerGroup/${id}/`, data);
 };
-
+export const getSingleContainerGroupDetail = async (id) => {
+  return await axios.get(`container/accessSingleContainerGroup/${id}/`);
+};
 export const getAllContainerGroupUser = async () => {
-  return await axios.get(`container/allUserOfContainerGroup`);
+  return await axios.get(`container/allUserOfContainerGroup/`);
 };
 
 export const allContainersByCustomer = async (customerIds = []) => {

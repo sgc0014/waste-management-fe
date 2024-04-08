@@ -59,7 +59,9 @@ export const getAllContainerPostion = async () => {
 export const updateSingleContainerType = async (id, data) => {
   return await axios.patch(`container/updateSingleContainerType/${id}/`, data)
 }
-
+export const getSingleContainerTypeDetail = async (id) => {
+  return await axios.get(`container/accessSingleContainerType/${id}/`);
+};
 export const getContainerManufacture = () => {
   return axios.get(`/container/getContainerManufacturer/`);
 }

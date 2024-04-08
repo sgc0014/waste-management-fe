@@ -75,7 +75,7 @@ export const getSiteTypesListByCustomer =
   (customerIds = []) =>
     (dispatch) => {
       axios
-        .get(`/site_area/allSiteTypeByCustomer/${customerIds.join(",")}`)
+        .get(`/site_area/allSiteTypeByCustomer/${customerIds.join(",")}/`)
         .then((response) => {
           return dispatch({ type: GET_ALL_SITE_TYPE_BY_CUSTOMER, payload: response.data });
         })
@@ -150,7 +150,7 @@ export const getAllSitesWithLimitedData = () => (dispatch) => {
 export const allSiteByCustomer =
   (customerIds = []) =>
     (dispatch) => {
-      let baseurl = `/site_area/allSiteByCustomer/${customerIds.join(",")}`;
+      let baseurl = `/site_area/allSiteByCustomer/${customerIds.join(",")}/`;
       axios.get(baseurl).then((response) => dispatch(getAllSites(response.data)));
     };
 
@@ -243,7 +243,7 @@ export const getUpdateSingleSiteResponse = (updateSingleZone) => {
 
 // delete all zone types
 export const deleteSelectedSiteType = (id) => (dispatch) =>
-  axios
+id &&  axios
     .delete(`site_area/deleteSelectedSiteType/${id}/`)
     .then((response) => dispatch(getDeleteSiteTypeResponse(response.status)));
 
@@ -331,7 +331,7 @@ export const fetchSiteDefault = () => async (dispatch, getState) => {
   try {
     const userDetails = authState?.AuthData?.userDetails;
 
-    const allSiteResponse = await axios3.get(`site_area/allSitesByUser/${authState?.AuthData?.user_id}`);
+    const allSiteResponse = await axios3.get(`site_area/allSitesByUser/${authState?.AuthData?.user_id}/`);
 
     let siteIdOptions = [];
 

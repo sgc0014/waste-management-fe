@@ -123,6 +123,9 @@ export const DeleteSelectedContainer = async (ids) => {
   return response;
 };
 
+export const getSingleContainerDetail = async (id) => {
+  return await axios.get(`container/accessSingleContainer/${id}/`);
+};
 export const updateSingleContainer = async (id, data) => {
   return await axios.patch(`container/updateSingleContainer/${id}/`, data);
 };
@@ -143,11 +146,11 @@ export const getContainerLimited = async () => {
 };
 
 export const getContainerSiteIds = async (id) => {
-  return await axios.get(`site_area/allSitesByUser/${id}`);
+  return await axios.get(`site_area/allSitesByUser/${id}/`);
 }
 
 export const getContainerLocations = async (page, pageSize) => {
-  return await axios.get(`location/allLocationsLimited`);
+  return await axios.get(`location/allLocationsLimited/`);
 }
 
 

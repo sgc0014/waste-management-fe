@@ -3,6 +3,7 @@ import {
   GET_ALL_VEHICLE_TYPES,
   GET_ALL_VEHICLE_GROUPS,
   GET_SINGLE_VEHICLE,
+  GET_SINGLE_VEHICLE_TYPE,
   GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE,
   DELETE_SINGLE_VEHICLES_TYPE,
   DELETE_MULTIPLE_VEHICLES_TYPE,
@@ -42,6 +43,7 @@ const initialState = {
   addNewVehicleTypeSucess: {},
   allVehicleGroup: {},
   singleVehicle: {},
+  singleVehicleType: {},
   successUpdatedVehicleType: {},
   deletedSingleVehicleType: {},
   deletedSelectedVehicles: {},
@@ -129,6 +131,11 @@ const fleetReducer = (state = initialState, action) => {
         currentAction: action.type
       };
 
+    case GET_SINGLE_VEHICLE_TYPE:
+      return {
+        ...state,
+        singleVehicleType: action.payload,
+      };
     case GET_SINGLE_VEHICLE:
       return {
         ...state,

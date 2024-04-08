@@ -197,7 +197,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       ]);
     try {
       allSiteIdResponse = await axios3.get(
-        `site_area/allSitesByUser/${authState?.AuthData?.user_id}`
+        `site_area/allSitesByUser/${authState?.AuthData?.user_id}/`
       );
     } catch (error) {
       console.log("error", error);

@@ -13,10 +13,11 @@ import { CheckIsItAccessible } from '../../Helper';
 import { validateLocationTypeDetails } from '../../helpers/Validation';
 
 import { updateSingleLocationTypeDetails } from '../../Redux/Action/locationAction';
-import { getAllDisposalTypes, updateVehicleType } from '../../Redux/Action/fleetTypeAction';
+import { getAllDisposalTypes, getSingleVehicleType, updateVehicleType } from '../../Redux/Action/fleetTypeAction';
 import { getAllCustomerNamesList, getAllCustomers } from '../../Redux/Action/userAction';
 import { EDIT_LOCATION_TYPE_REQUEST, GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE } from '../../Redux/Action/types';
 import { translate } from '../../helpers/common';
+import { isEmpty } from 'lodash';
 
 function EditLocationTypeModal(props) {
   const dispatch = useDispatch();
@@ -25,7 +26,7 @@ function EditLocationTypeModal(props) {
 
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
 
-  const { successUpdatedVehicleType } = useSelector((state) => state.fleetTypeReducer);
+  const { successUpdatedVehicleType,singleVehicleType } = useSelector((state) => state.fleetTypeReducer);
 
   const { allDisposalType, allVehicleManufacturer } = useSelector((state) => state.fleetTypeReducer);
 
@@ -59,21 +60,36 @@ function EditLocationTypeModal(props) {
   }, [allCustomerNamesList]);
 
   useEffect(() => {
-    setVehicleTypeName(locationTypeDetails?.name);
-    setDisposalType(locationTypeDetails?.disposal_type || []);
-    setCustomerGroups(
-      locationTypeDetails?.customer?.map((data) => ({
-        id: data.id,
-        name: data.customer_name,
-      })));
-    setTruckMinWeight(locationTypeDetails?.truck_min_weight)
-    setTruckMaxWeight(locationTypeDetails?.truck_max_weight)
-    setDescription(locationTypeDetails?.description)
-    if (locationTypeDetails?.vehicle_manufacturer) {
-      setManufacturer([locationTypeDetails?.vehicle_manufacturer])
+   
+    if(locationTypeDetails){
+      dispatch(getSingleVehicleType(locationTypeDetails?.id))
     }
 
   }, [locationTypeDetails]);
+  useEffect(() => {
+    if(singleVehicleType && !isEmpty(singleVehicleType)){
+
+    
+    setVehicleTypeName(singleVehicleType?.name);
+    setDisposalType(singleVehicleType?.disposal_type || []);
+    setCustomerGroups(
+      singleVehicleType?.customer?.map((data) => ({
+        id: data.id,
+        name: data.customer_name,
+      })));
+    setTruckMinWeight(singleVehicleType?.truck_min_weight)
+    setTruckMaxWeight(singleVehicleType?.truck_max_weight)
+    setDescription(singleVehicleType?.description)
+    if (singleVehicleType?.vehicle_manufacturer) {
+      setManufacturer([singleVehicleType?.vehicle_manufacturer])
+    }
+
+   
+  }
+
+  
+
+  }, [singleVehicleType]);
 
   useEffect(() => {
     if (successUpdatedVehicleType && successUpdatedVehicleType === 200) {

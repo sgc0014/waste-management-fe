@@ -71,7 +71,7 @@ export const getRegionTypesListByCustomer =
   (customerIds = []) =>
   (dispatch) => {
     axios
-      .get(`/region/allRegionTypeByCustomer/${customerIds.join(",")}`)
+      .get(`/region/allRegionTypeByCustomer/${customerIds.join(",")}/`)
       .then((response) =>
         dispatch({
           type: GET_ALL_REGION_TYPE_BY_CUSTOMER,
@@ -171,7 +171,7 @@ export const getAllRegionWithLimitedData = () => (dispatch) => {
 export const allRegionByCustomer =
   (customerIds = []) =>
   (dispatch) => {
-    let baseurl = `/region/allRegionByCustomer/${customerIds.join(",")}`;
+    let baseurl = `/region/allRegionByCustomer/${customerIds.join(",")}/`;
     axios
       .get(baseurl)
       .then((response) => dispatch(getAllRegion(response.data)));

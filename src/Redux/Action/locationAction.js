@@ -110,7 +110,7 @@ export const getAllLocationWithLimitedData = () => (dispatch) => {
 };
 
 export const getLocationByCustomer = (customer_id) => (dispatch) => {
-  var baseurl = `/location/allLocationsByCustomer/${customer_id}`;
+  var baseurl = `/location/allLocationsByCustomer/${customer_id}/`;
   axios.get(baseurl).then((response) => {
     return dispatch({
       type: GET_ALL_LOCATION_BY_CUSTOMER_SUCCESS,
@@ -169,7 +169,7 @@ export const getLocationTypesList =
               (page || page_size
                 ? `&page=${pageNo}&page_size=${page_size}`
                 : ``)
-          : "/location/allLocationTypes"
+          : "/location/allLocationTypes/"
       )
       .then((response) => dispatch(getAllLocationTypes(response.data)));
   };
@@ -181,7 +181,7 @@ export const getAllLocationTypes = (allLocationTypes) => {
 // Get location types customers wise
 export const getLocationTypesListByCustomer = (ids) => (dispatch) =>
   axios
-    .get("/location/allLocationTypesByCustomer/" + ids)
+    .get("/location/allLocationTypesByCustomer/" + ids+'/')
     .then((response) => dispatch(getAllcustomersLocationTypes(response.data)));
 
 export const getAllcustomersLocationTypes = (allLocationTypes) => {

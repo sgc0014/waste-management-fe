@@ -23,6 +23,7 @@ import {
   getContainerDetails,
   getContainerLocations,
   getContainerSiteIds,
+  getSingleContainerDetail,
   handleDownloadContainerCsv,
   updateContainerLatLng,
 } from "../../API/Container/Container.js";
@@ -471,8 +472,12 @@ const ContainerList = () => {
       });
   };
   const openEditContainerModal = (data) => {
-    setSingleContainer(data);
+    getSingleContainerDetail(data?.id).then(response => {
+      setSingleContainer(response?.data);
     setEditContainerDialogShow(true);
+
+
+    })
   };
 
   const setScheduleData = (id) => {
