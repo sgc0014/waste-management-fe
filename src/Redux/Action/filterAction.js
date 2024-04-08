@@ -1617,11 +1617,7 @@ export const containerFilterQueryParams = (
       ? "'" + finalContainerFullness + "'"
       : undefined,
     group_by: group_by
-      ? `${
-          group_by?.value === "plate"
-            ? "SENSOR_OR_WORK_PLAN_LICENCE_PLATE"
-            : group_by?.value
-        }`
+      ? group_by?.value
       : undefined,
     finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined,
     show_only_pickup_reason: finalShowPickup
@@ -2993,14 +2989,7 @@ export const filterReport =
               order,
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                "CITY",
-                "PLATE_ID",
-                "EVENT_START",
-                "SERIAL",
-                "TOTAL_LIFTS",
-                "TOTAL_BINS",
-              ],
+             
             });
             summary = {
               count: summaryResponse.data.count,
@@ -3134,14 +3123,7 @@ export const filterReport =
               order,
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                "CITY",
-                "PLATE_ID",
-                "EVENT_START",
-                "SERIAL",
-                "TOTAL_LIFTS",
-                "TOTAL_BINS",
-              ],
+              
             });
             summary = {
               count: summaryResponse.data.count,

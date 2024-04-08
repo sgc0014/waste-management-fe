@@ -78,7 +78,7 @@ const initialState = {
   containerFilterBy: [
     { name: 'City', value: 'city' },
     { name: 'Zone', value: 'zone' },
-    { name: 'Vehicle', value: 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE' },
+    { name: 'Vehicle', value: 'plate' },
     { name: 'Driver', value: 'SENSOR_OR_WORK_PLAN_DRIVER_NAME' },
     { name: 'Region', value: 'region' },
     { name: 'Site', value: 'site' }
@@ -86,7 +86,7 @@ const initialState = {
   input3FilterBy: [
     { name: 'City', value: 'city' },
     { name: 'Zone', value: 'zone' },
-    { name: 'Vehicle', value: 'plate_id' },
+    { name: 'Vehicle', value: 'plate' },
     { name: 'Region', value: 'region' },
     { name: 'Site', value: 'site' }
   ],
