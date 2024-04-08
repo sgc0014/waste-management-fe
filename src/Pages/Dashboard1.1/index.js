@@ -1331,7 +1331,6 @@ function Dashboard() {
                       _.chain(binData)
                         .filter((item) => !_.isNil(item['VALUE']))
                         .map((item) => item['VALUE'])
-                        .uniq()
                         .sum()
                         .value() ?? 0
                     }
