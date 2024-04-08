@@ -63,7 +63,7 @@ export const getSingleContainerGroupDetail = async (id) => {
   return await axios.get(`container/accessSingleContainerGroup/${id}/`);
 };
 export const getAllContainerGroupUser = async () => {
-  return await axios.get(`container/allUserOfContainerGroup`);
+  return await axios.get(`container/allUserOfContainerGroup/`);
 };
 
 export const allContainersByCustomer = async (customerIds = []) => {
