@@ -5,7 +5,7 @@ import {
   TablePagination
 } from '@mui/material';
 import { isEmpty, uniq } from 'lodash';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { filterReport } from '../../../../Redux/Action/filterAction';
 import { translate } from '../../../../helpers/common';
@@ -16,102 +16,117 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     reportsData: { main: reportsData },
     dashboardType
   } = useSelector((state) => state.filterReducer);
+
+  const keyValues = !isEmpty(reportsData?.data)
+  ? Object.keys(reportsData?.data) ?? []
+  : [];
+const rows =
+reportsData?.data;
+console.log('tt',rows && !!rows.length &&  Object.keys(rows[0]).includes('ZONE'))
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('EVENT_START');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: 'LIFT_ID',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label:'LIFT_ID',
-      visible: true,
-      sortKey: 'LIFT_ID'
-    },
-    {
-      id: 'PLATE_ID',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('LICENSE_PLATE_ID'),
-      visible: true,
-      sortKey: 'LICENSE_PLATE_ID'
-    },
-    {
-      id: 'SERIAL',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CONTAINER_SERIAL'),
-      visible: true,
-      sortKey: 'SERIAL'
-    },
-    {
-      id: 'EVENT_START',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EVENT_START'),
-      visible: true,
-      sortKey: 'EVENT_START'
-    },
-    {
-      id: 'EVENT_END',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EVENT_END'),
-      visible: true,
-      sortKey: 'EVENT_END'
-    },
-    {
-      id: 'CITY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('City'),
-      visible: true,
-      sortKey: 'CITY'
-    },
-    {
-      id: 'ZONE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('ZONE'),
-      visible: true,
-      sortKey: 'ZONE'
-    },
+  const [headCells, setHeadCells] = React.useState([]);
 
-    {
-      id: 'TOTAL_BINS',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label:'Containers',
-      visible: true,
-      sortKey: 'TOTAL_BINS'
-    }
-    // {
-    //   id: 'actions',
-    //   numeric: true,
-    //   sortable: false,
-    //   disablePadding: false,
-    //   label: 'Actions',
-    //   visible: true
+  useEffect(() => {
+    setHeadCells(
+      [
+        {
+          id: 'LIFT_ID',
+          numeric: false,
+          disablePadding: true,
+          sortable: true,
+          label:'LIFT_ID',
+          visible: true,
+          sortKey: 'LIFT_ID'
+        },
+        {
+          id: 'PLATE_ID',
+          numeric: true,
+          disablePadding: false,
+          sortable: true,
+          label: translate('LICENSE_PLATE_ID'),
+          visible: true,
+          sortKey: 'LICENSE_PLATE_ID'
+        },
+        {
+          id: 'SERIAL',
+          numeric: true,
+          disablePadding: false,
+          sortable: true,
+          label: translate('CONTAINER_SERIAL'),
+          visible: true,
+          sortKey: 'SERIAL'
+        },
+        {
+          id: 'EVENT_START',
+          numeric: true,
+          disablePadding: false,
+          sortable: true,
+          label: translate('EVENT_START'),
+          visible: true,
+          sortKey: 'EVENT_START'
+        },
+        {
+          id: 'EVENT_END',
+          numeric: true,
+          disablePadding: false,
+          sortable: true,
+          label: translate('EVENT_END'),
+          visible: true,
+          sortKey: 'EVENT_END'
+        },
+        {
+          id: 'CITY',
+          numeric: false,
+          disablePadding: true,
+          sortable: true,
+          label: translate('City'),
+          visible:
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes('CITY')
+            : false) ?? false,
+          sortKey: 'CITY'
+        },
+        {
+          id: 'ZONE',
+          numeric: false,
+          disablePadding: true,
+          sortable: true,
+          label: translate('ZONE'),
+         
+          visible:
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes('ZONE')
+            : false) ?? false,
+          sortKey: 'ZONE'
+        },
+    
+        {
+          id: 'TOTAL_BINS',
+          numeric: true,
+          disablePadding: false,
+          sortable: false,
+          label:'Containers',
+          visible: true,
+          sortKey: 'TOTAL_BINS'
+        }
+        // {
+        //   id: 'actions',
+        //   numeric: true,
+        //   sortable: false,
+        //   disablePadding: false,
+        //   label: 'Actions',
+        //   visible: true
+    
+        // }
+      ]);
+  }, [reportsData?.data]);
 
-    // }
-  ]);
 
-  const keyValues = !isEmpty(reportsData?.data)
-    ? Object.keys(reportsData?.data) ?? []
-    : [];
-  const rows =
-  reportsData?.data;
 
   console.log('MAIN REPORTS ROW==>>', reportsData);
 

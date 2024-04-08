@@ -53,7 +53,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           (rows && !!rows.length
             ? Object.keys(rows[0]).includes('CITY')
-            : true) ?? true,
+            : false) ?? false,
 
         sortKey: 'CITY'
       },
@@ -66,7 +66,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           (rows && !!rows.length
             ? Object.keys(rows[0]).includes('ZONE')
-            : true) ?? true,
+            : false) ?? false,
 
         sortKey: 'ZONE'
       },

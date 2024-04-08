@@ -66,8 +66,20 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         visible:
           (rows && !!rows.length
             ? Object.keys(rows[0]).includes('CITY')
-            : true) ?? true,
+            : true) ?? false,
         sortKey: 'CITY'
+      },
+      {
+        id: 'ZONE',
+        numeric: false,
+        disablePadding: true,
+        sortable: true,
+        label: translate('ZONE'),
+        visible:
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes('ZONE')
+            : true) ?? false,
+        sortKey: 'ZONE'
       },
       {
         id: 'EVENT_START',

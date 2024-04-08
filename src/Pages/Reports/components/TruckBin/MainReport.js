@@ -5,7 +5,7 @@ import {
   TablePagination
 } from '@mui/material';
 import { isEmpty, uniq } from 'lodash';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from './index';
 import { translate } from '@/helpers/common';
@@ -16,13 +16,26 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     reportsData: { main: reportsData },
     dashboardType
   } = useSelector((state) => state.filterReducer);
+  const keyValues = !isEmpty(reportsData?.data)
+    ? Object.keys(reportsData?.data) ?? []
+    : [];
+  const rows =
+    dashboardType === 'input3'
+      ? reportsData?.data
+      : keyValues.length > 0
+      ? keyValues.map((key) => reportsData?.data[key][0]) ?? []
+      : [];
+
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('EVENT_START');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
-  const [headCells, setHeadCells] = React.useState([
+  const [headCells, setHeadCells] = React.useState([]
+    );
+    useEffect(() => {
+   setHeadCells([
     {
       id: 'EVENT_ID',
       numeric: false,
@@ -66,7 +79,11 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       disablePadding: true,
       sortable: true,
       label: translate('City'),
-      visible: true,
+     
+      visible:
+      (rows && !!rows.length
+        ? Object.keys(rows[0]).includes('CITY')
+        : false) ?? false,
       sortKey: 'CITY'
     },
     {
@@ -75,7 +92,10 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       disablePadding: true,
       sortable: true,
       label: translate('ZONE'),
-      visible: true,
+      visible:
+      (rows && !!rows.length
+        ? Object.keys(rows[0]).includes('ZONE')
+        : false) ?? false,
       sortKey: 'ZONE'
     },
 
@@ -96,17 +116,11 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     //   visible: true
 
     // }
-  ]);
+  ])
+    }, [reportsData?.data])
+    
 
-  const keyValues = !isEmpty(reportsData?.data)
-    ? Object.keys(reportsData?.data) ?? []
-    : [];
-  const rows =
-    dashboardType === 'input3'
-      ? reportsData?.data
-      : keyValues.length > 0
-      ? keyValues.map((key) => reportsData?.data[key][0]) ?? []
-      : [];
+  
 
   console.log('MAIN REPORTS ROW==>>', reportsData);
 
