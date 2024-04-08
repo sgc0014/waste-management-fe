@@ -51,6 +51,7 @@ import moment from "moment";
 import axios from "../../axiosConfig1";
 import axios3 from "../../axiosConfig3";
 import { logout } from "./authAction";
+import { filterHeaderByGroupBy } from "@/Helper";
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -2843,6 +2844,20 @@ export const filterReport =
         }
         if (type === "All" || type === "detailed") {
           try {
+            let columns_headers = [
+              "LIFT_ID",
+              "CITY",
+              "ZONE",
+              "PLATE_ID",
+              "EVENT_START",
+              "EVENT_END",
+              "ADDRESS",
+              "GPS_LOCATION",
+              "TOTAL_BINS",
+              "BEGIN_URL",
+              "MIDDLE_URL",
+              "END_URL",
+            ]
             detailedResponse = await axios.post(`api/details_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
@@ -2850,20 +2865,8 @@ export const filterReport =
               order,
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                "LIFT_ID",
-                "CITY",
-                "ZONE",
-                "PLATE_ID",
-                "EVENT_START",
-                "EVENT_END",
-                "ADDRESS",
-                "GPS_LOCATION",
-                "TOTAL_BINS",
-                "BEGIN_URL",
-                "MIDDLE_URL",
-                "END_URL",
-              ],
+              columns_headers:filterHeaderByGroupBy(columns_headers,filterState.group_by)
+              
             });
             detailed = {
               count: detailedResponse.data.count,
@@ -2937,6 +2940,19 @@ export const filterReport =
           limit: 10,
         };
         if (type === "All" || type === "detailed") {
+          let columns_headers = [
+            "LIFT_ID",
+            "CITY",
+            "ZONE",
+            "LICENSE_PLATE_ID",
+            "EVENT_START",
+            "EVENT_END",
+            "ADDRESS",
+            "GPS_LOCATION",
+            "TOTAL_BINS",
+            "SERIAL_URL",
+            "SERIAL",
+          ]
           try {
             detailedResponse = await axios.post(`api/input4/details_report`, {
               ...queryParams,
@@ -2945,19 +2961,8 @@ export const filterReport =
               order,
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                "LIFT_ID",
-                "CITY",
-                "ZONE",
-                "LICENSE_PLATE_ID",
-                "EVENT_START",
-                "EVENT_END",
-                "ADDRESS",
-                "GPS_LOCATION",
-                "TOTAL_BINS",
-                "SERIAL_URL",
-                "SERIAL",
-              ],
+              columns_headers:filterHeaderByGroupBy(columns_headers,filterState.group_by)
+
             });
 
             detailed = {
@@ -3011,6 +3016,16 @@ export const filterReport =
         }
         if (type === "All" || type === "main") {
           try {
+            let columns_headers =  [
+              "LIFT_ID",
+              "PLATE_ID",
+              "EVENT_START",
+              "SERIAL",
+              "EVENT_END",
+              "CITY",
+              "ZONE",
+              "TOTAL_BINS",
+            ]
             mainResponse = await axios.post(`api/input4/main_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
@@ -3018,16 +3033,9 @@ export const filterReport =
               order,
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                "LIFT_ID",
-                "PLATE_ID",
-                "EVENT_START",
-                "SERIAL",
-                "EVENT_END",
-                "CITY",
-                "ZONE",
-                "TOTAL_BINS",
-              ],
+              columns_headers:filterHeaderByGroupBy(columns_headers,filterState.group_by)
+
+            
             });
           } catch (error) {
             console.log("error==>", error);
@@ -3072,6 +3080,19 @@ export const filterReport =
         };
         if (type === "All" || type === "detailed") {
           try {
+            let columns_headers = [
+              "LIFT_ID",
+              "CITY",
+              "ZONE",
+              "PLATE_ID",
+              "EVENT_START",
+              "EVENT_END",
+              "ADDRESS",
+              "GPS_LOCATION",
+              "TOTAL_BINS",
+              "SERIAL_URL",
+              "SERIAL",
+            ]
             detailedResponse = await axios.post(`api/input3/details_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
@@ -3079,19 +3100,9 @@ export const filterReport =
               order,
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                "LIFT_ID",
-                "CITY",
-                "ZONE",
-                "PLATE_ID",
-                "EVENT_START",
-                "EVENT_END",
-                "ADDRESS",
-                "GPS_LOCATION",
-                "TOTAL_BINS",
-                "SERIAL_URL",
-                "SERIAL",
-              ],
+         
+              columns_headers:filterHeaderByGroupBy(columns_headers,filterState.group_by)
+
             });
 
             detailed = {
@@ -3145,6 +3156,16 @@ export const filterReport =
         }
         if (type === "All" || type === "main") {
           try {
+            let columns_headers = [
+              "LIFT_ID",
+              "PLATE_ID",
+              "EVENT_START",
+              "SERIAL",
+              "EVENT_END",
+              "CITY",
+              "ZONE",
+              "TOTAL_BINS",
+            ]
             mainResponse = await axios.post(`api/input3/main_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
@@ -3152,16 +3173,8 @@ export const filterReport =
               order,
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                "LIFT_ID",
-                "PLATE_ID",
-                "EVENT_START",
-                "SERIAL",
-                "EVENT_END",
-                "CITY",
-                "ZONE",
-                "TOTAL_BINS",
-              ],
+              columns_headers:filterHeaderByGroupBy(columns_headers,filterState.group_by)
+
             });
           } catch (error) {
             console.log("error==>", error);

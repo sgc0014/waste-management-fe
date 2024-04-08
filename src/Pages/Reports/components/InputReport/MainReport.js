@@ -16,6 +16,17 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     reportsData: { main: reportsData },
     dashboardType
   } = useSelector((state) => state.filterReducer);
+
+  const keyValues = !isEmpty(reportsData?.data)
+  ? Object.keys(reportsData?.data) ?? []
+  : [];
+const rows =
+  dashboardType === 'input3'
+    ? reportsData?.data
+    : keyValues.length > 0
+    ? keyValues.map((key) => reportsData?.data[key][0]) ?? []
+    : [];
+
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('EVENT_START');
   const [selected, setSelected] = React.useState([]);
@@ -77,7 +88,11 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       disablePadding: true,
       sortable: true,
       label: translate('City'),
-      visible: true,
+     
+      visible:
+      (rows && !!rows.length
+        ? Object.keys(rows[0]).includes("CITY")
+        : false) ?? false,
       sortKey: 'CITY'
     },
     {
@@ -86,7 +101,10 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       disablePadding: true,
       sortable: true,
       label: translate('ZONE'),
-      visible: true,
+      visible:
+      (rows && !!rows.length
+        ? Object.keys(rows[0]).includes("ZONE")
+        : false) ?? false,
       sortKey: 'ZONE'
     },
 
@@ -113,15 +131,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     // }
   ]);
 
-  const keyValues = !isEmpty(reportsData?.data)
-    ? Object.keys(reportsData?.data) ?? []
-    : [];
-  const rows =
-    dashboardType === 'input3'
-      ? reportsData?.data
-      : keyValues.length > 0
-      ? keyValues.map((key) => reportsData?.data[key][0]) ?? []
-      : [];
+ 
 
   console.log('MAIN REPORTS ROW==>>', reportsData);
 
