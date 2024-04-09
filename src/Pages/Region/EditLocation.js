@@ -1,7 +1,7 @@
 import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect.js";
 import "@/Css/LocationTable.css";
 import { CheckIsItAccessible } from "@/Helper.js";
-import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction.js";
+import { getAllCitiesByCustomer, getCityLinked } from "@/Redux/Action/cityAction.js";
 import { getLocationByCustomer } from "@/Redux/Action/locationAction";
 import {
   getRegionTypesList,
@@ -11,7 +11,7 @@ import {
 } from "@/Redux/Action/regionAction";
 import { getSiteTypesListByCustomer } from "@/Redux/Action/siteAction.js";
 import { SUCCESS_ADD_REGION } from "@/Redux/Action/types.js";
-import { allZoneByCustomer } from "@/Redux/Action/zoneAction.js";
+import { allZoneByCustomer, getLinkedZone } from "@/Redux/Action/zoneAction.js";
 import { translate } from "@/helpers/common.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { isEmpty } from "lodash";
@@ -33,8 +33,8 @@ function AddLocation(props) {
     getAllRegionTypeResponse,
   } = useSelector((state) => state.regionReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
-  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+  const { Zones, allZone,singleZone } = useSelector((state) => state.zoneReducer);
+  const { Cities, allCity,selectedCityDetails } = useSelector((state) => state.cityReducer);
   const { Locations, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
@@ -87,6 +87,28 @@ function AddLocation(props) {
   }, [singleRegion]);
 
   useEffect(() => {
+    if (cities && cities.length) {
+      const cityIds = cities.map((v) => v.id);
+      const zoneIds = zones.map((v) => v.id);
+      const customerIds = customerGroups.map((customer) => customer.id);
+
+      dispatch(getCityLinked(cityIds, customerIds));
+      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
+    }
+  }, [cities]);
+
+  useEffect(() => {
+    if (zones && zones.length) {
+      const cityIds = cities.map((v) => v.id);
+      const zoneIds = zones.map((v) => v.id);
+      const customerIds = customerGroups.map((customer) => customer.id);
+      console.log("customerIds", customerGroups);
+      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
+      dispatch(getLinkedZone(zoneIds, customerIds));
+    }
+  }, [zones]);
+
+  useEffect(() => {
     if (regionDetails && !isEmpty(regionDetails)) {
       dispatch(getSingleRegion(regionDetails?.id));
     } else {
@@ -130,6 +152,7 @@ function AddLocation(props) {
 
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
+    setZones([]);
 
     const cityIds = selectedTypeList.map(
       (selectedCityDetails) => selectedCityDetails.id
@@ -275,7 +298,11 @@ function AddLocation(props) {
               {console.log("customerGroups", customerGroups, Cities, allCity)}
               <CustomMultiSelect
                 options={
-                  customerGroups.length === 0 ? Cities : allCity?.results
+                  zones.length !== 0
+                  ? singleZone?.results?.linked_cities
+                  : customerGroups.length === 0
+                  ? Cities
+                  : allCity?.results
                 }
                 displayValue={"name"}
                 selectedValues={cities}
@@ -286,7 +313,12 @@ function AddLocation(props) {
             <Col lg={12} className="my-3">
               <Form.Label>{translate("Link Zone")}</Form.Label>
               <CustomMultiSelect
-                options={customerGroups.length === 0 ? Zones : allZone?.results}
+                options={
+                  cities.length !== 0
+                  ? selectedCityDetails?.results?.linked_zones
+                  : customerGroups.length === 0
+                  ? Zones
+                  : allZone?.results}
                 displayValue={"name"}
                 selectedValues={zones}
                 onSelect={(data) => handleAssignZones(data)}

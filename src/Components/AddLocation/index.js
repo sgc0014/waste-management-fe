@@ -20,10 +20,10 @@ import {
   getLanguageBasedAlignmentTable,
   translate,
 } from "../../helpers/common.js";
-import { allZoneByCustomer } from "@/Redux/Action/zoneAction.js";
-import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction.js";
-import { allRegionByCustomer } from "@/Redux/Action/regionAction.js";
-import { allSiteByCustomer } from "@/Redux/Action/siteAction.js";
+import { allZoneByCustomer, getLinkedZone } from "@/Redux/Action/zoneAction.js";
+import { getAllCitiesByCustomer, getCityLinked } from "@/Redux/Action/cityAction.js";
+import { allRegionByCustomer, getRegionLinked } from "@/Redux/Action/regionAction.js";
+import { allSiteByCustomer, getSiteLinked } from "@/Redux/Action/siteAction.js";
 import { toast } from "react-toastify";
 
 function AddLocation(props) {
@@ -33,9 +33,9 @@ function AddLocation(props) {
     (state) => state.locationReducer
   );
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
-  const { Cities, allCity } = useSelector((state) => state.cityReducer);
-  const { allRegion, Region } = useSelector((state) => state.regionReducer);
+  const { Zones, allZone ,singleZone} = useSelector((state) => state.zoneReducer);
+  const { Cities, allCity ,selectedCityDetails} = useSelector((state) => state.cityReducer);
+  const { allRegion, Region,selectedRegionDetails } = useSelector((state) => state.regionReducer);
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
   
 
@@ -103,6 +103,47 @@ function AddLocation(props) {
   useEffect(() => {
     dispatch(getLocationTypesList());
   }, []);
+
+  useEffect(() => {
+    if (cities && cities.length) {
+      const cityIds = cities.map((v) => v.id);
+      const zoneIds = zones.map((v) => v.id);
+      const customerIds = customerGroups.map((customer) => customer.id);
+
+      dispatch(getCityLinked(cityIds, customerIds));
+      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
+    }
+  }, [cities]);
+
+  useEffect(() => {
+    if (zones && zones.length) {
+      const cityIds = cities.map((v) => v.id);
+      const zoneIds = zones.map((v) => v.id);
+      const customerIds = customerGroups.map((customer) => customer.id);
+
+      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
+      dispatch(getLinkedZone(zoneIds, customerIds));
+    }
+  }, [zones]);
+
+  useEffect(() => {
+    if (site && site.length) {
+      const siteIds = site.map((v) => v.id);
+      const customerIds = customerGroups.map((customer) => customer.id);
+
+      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
+    }
+  }, [site]);
+
+  useEffect(() => {
+    if (region && region.length) {
+      const regionIds = region.map((v) => v.id);
+      const customerIds = customerGroups.map((customer) => customer.id);
+
+      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
+    }
+  }, [region]);
+
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
@@ -336,7 +377,11 @@ function AddLocation(props) {
               <CustomMultiSelect
                 singleSelect
                 options={
-                  customerGroups.length === 0 ? Cities : allCity?.results
+                  zones.length !== 0
+                  ? singleZone?.results?.linked_cities
+                  : customerGroups.length === 0
+                  ? Cities
+                  : allCity?.results
                 }
                 displayValue={"name"}
                 selectedValues={cities}
@@ -348,7 +393,12 @@ function AddLocation(props) {
               <Form.Label>{translate("Link Zone")}</Form.Label>
               <CustomMultiSelect
                 singleSelect
-                options={customerGroups.length === 0 ? Zones : allZone?.results}
+                options={
+                  cities.length !== 0
+                  ? selectedCityDetails?.results?.linked_zones
+                  : customerGroups.length === 0
+                  ? Zones
+                  : allZone?.results}
                 displayValue={"name"}
                 selectedValues={zones}
                 onSelect={(data) => handleAssignZones(data)}
@@ -360,7 +410,13 @@ function AddLocation(props) {
               <CustomMultiSelect
                 singleSelect
                 options={
-                  customerGroups.length === 0 ? Region : allRegion?.results
+                  zones.length !== 0
+                    ? singleZone?.results?.linked_regions
+                    : cities.length !== 0
+                    ? selectedCityDetails?.results?.linked_regions
+                    : customerGroups.length === 0
+                    ? Region
+                    : allRegion?.results
                 }
                 displayValue={"name"}
                 selectedValues={region}
@@ -372,7 +428,16 @@ function AddLocation(props) {
               <Form.Label>{translate("Link Site")}</Form.Label>
               <CustomMultiSelect
                 singleSelect
-                options={customerGroups.length === 0 ? Sites : allSite?.results}
+                options={
+                  region.length !== 0
+                  ? selectedRegionDetails?.results?.linked_sites
+                  : zones.length !== 0
+                  ? singleZone?.results?.linked_sites
+                  : cities.length !== 0
+                  ? selectedCityDetails?.results?.linked_sites
+                  : customerGroups.length === 0
+                  ? Sites
+                  : allSite?.results}
                 displayValue={"name"}
                 selectedValues={site}
                 onSelect={(data) => handleAssignSite(data)}

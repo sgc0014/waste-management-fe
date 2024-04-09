@@ -143,7 +143,7 @@ export const EditContainerDialog = (props) => {
     (state) => state.containerReducer
   );
   const { Vehicles } = useSelector((state) => state.fleetReducer);
-  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
+  const { Zones, allZone ,singleZone} = useSelector((state) => state.zoneReducer);
   const { Cities, allCity, selectedCityDetails } = useSelector(
     (state) => state.cityReducer
   );
@@ -445,25 +445,23 @@ export const EditContainerDialog = (props) => {
     if (VehicleCustomer && VehicleCustomer.length) {
       const customerIds = VehicleCustomer.map((customer) => customer?.id);
       if (customerIds.length) {
-        
         dispatch(allZoneByCustomer(customerIds));
         dispatch(getLocationByCustomer(customerIds.join(",")));
         dispatch(getAllCitiesByCustomer(customerIds));
         dispatch(allRegionByCustomer(customerIds));
         dispatch(allSiteByCustomer(customerIds));
-       
       }
     }
     const customerIds = VehicleCustomer.map((customer) => customer.id);
 
     getContainerTypeLimited(customerIds ? customerIds.join(",") : null)
-    .then((response) => {
-      dispatch({
-        type: ALL_CONTAINER_TYPE,
-        payload: response?.data,
-      });
-    })
-    .catch((error) => {});
+      .then((response) => {
+        dispatch({
+          type: ALL_CONTAINER_TYPE,
+          payload: response?.data,
+        });
+      })
+      .catch((error) => {});
   }, [VehicleCustomer]);
 
   useEffect(() => {
@@ -581,9 +579,7 @@ export const EditContainerDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       {console.log("wasteFractions", wasteFractions)}
-                      <Form.Label>
-                        {translate("Waste_Fraction")}
-                      </Form.Label>
+                      <Form.Label>{translate("Waste_Fraction")}</Form.Label>
                       <CustomMultiSelect
                         singleSelect
                         options={allWasteFractions}
@@ -950,7 +946,13 @@ export const EditContainerDialog = (props) => {
                       </Form.Label>
                       <CustomMultiSelect
                         singleSelect
-                        options={Cities}
+                        options={
+                          zones.length !== 0
+                            ? singleZone?.results?.linked_cities
+                            : customerGroups.length === 0
+                            ? Cities
+                            : allCity?.results
+                        }
                         displayValue={"name"}
                         selectedValues={cities}
                         onSelect={(data) => {
@@ -1030,7 +1032,9 @@ export const EditContainerDialog = (props) => {
                       <CustomMultiSelect
                         singleSelect
                         options={
-                          cities.length !== 0
+                          zones.length !== 0
+                            ? singleZone?.results?.linked_regions
+                            : cities.length !== 0
                             ? selectedCityDetails?.results?.linked_regions
                             : customerGroups.length === 0
                             ? Region
@@ -1074,6 +1078,8 @@ export const EditContainerDialog = (props) => {
                         options={
                           region.length !== 0
                             ? selectedRegionDetails?.results?.linked_sites
+                            : zones.length !== 0
+                            ? singleZone?.results?.linked_sites
                             : cities.length !== 0
                             ? selectedCityDetails?.results?.linked_sites
                             : customerGroups.length === 0

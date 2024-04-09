@@ -91,7 +91,7 @@ function VehicleGroups() {
   const { allVehicleByCustomer: allVehicleByCustomerDetails } = useSelector(
     (state) => state.fleetReducer
   );
-  const { Cities, selectedCityDetails } = useSelector(
+  const { Cities, selectedCityDetails, allCity} = useSelector(
     (state) => state.cityReducer
   );
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -100,7 +100,7 @@ function VehicleGroups() {
   const { Locations, allLocationType } = useSelector(
     (state) => state.locationReducer
   );
-  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Zones ,singleZone} = useSelector((state) => state.zoneReducer);
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -1100,7 +1100,11 @@ function VehicleGroups() {
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Link_City")}</Form.Label>
                           <CustomMultiSelect
-                            options={Cities}
+                            options={VehicleZone.length !== 0
+                              ? singleZone?.results?.linked_cities
+                              : VehicleCustomer.length === 0
+                              ? Cities
+                              : allCity?.results}
                             displayValue="name"
                             selectedValues={VehicleCity}
                             onSelect={(data) => {
@@ -1109,6 +1113,8 @@ function VehicleGroups() {
                                 return;
                               }
                               setVehicleCity(data);
+                              setVehicleZone([]);
+
                             }}
                             onRemove={(data) => {
                               if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
@@ -1116,6 +1122,8 @@ function VehicleGroups() {
                                 return;
                               }
                               setVehicleCity(data);
+                              setVehicleZone([]);
+
                             }}
                             // disablePreSelectedValues={ActionType === "view"}
                             // disable={ActionType === "view"}
@@ -1128,8 +1136,9 @@ function VehicleGroups() {
                           <CustomMultiSelect
                             options={
                               VehicleCity.length !== 0
-                                ? selectedCityDetails?.results?.linked_zones
-                                : Zones
+                              ? selectedCityDetails?.results?.linked_zones
+                              : Zones
+
                             }
                             displayValue="name"
                             selectedValues={VehicleZone}
@@ -1139,6 +1148,8 @@ function VehicleGroups() {
                                 return;
                               }
                               setVehicleZone(data);
+                              setRegion([])
+                              setSite([])
                             }}
                             onRemove={(data) => {
                               if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
@@ -1146,6 +1157,8 @@ function VehicleGroups() {
                                 return;
                               }
                               setVehicleZone(data);
+                              setRegion([])
+                              setSite([])
                             }}
                             // disablePreSelectedValues={ActionType === "view"}
                             disable={ActionType === "view"}
@@ -1204,11 +1217,13 @@ function VehicleGroups() {
                         <Form.Label>{translate("Link Region")}</Form.Label>
                         <CustomMultiSelect
                           options={
-                            VehicleCity.length !== 0
-                              ? selectedCityDetails?.results?.linked_regions
-                              : VehicleCustomer.length === 0
-                              ? Region
-                              : allRegion?.results
+                            VehicleZone.length !== 0
+                            ? singleZone?.results?.linked_regions
+                            : VehicleCity.length !== 0
+                            ? selectedCityDetails?.results?.linked_regions
+                            : VehicleCustomer.length === 0
+                            ? Region
+                            : allRegion?.results
                           }
                           displayValue={"name"}
                           selectedValues={region}
@@ -1230,12 +1245,14 @@ function VehicleGroups() {
                         <CustomMultiSelect
                           options={
                             region.length !== 0
-                              ? selectedRegionDetails?.results?.linked_sites
-                              : VehicleCity.length !== 0
-                              ? selectedCityDetails?.results?.linked_sites
-                              : VehicleCustomer.length === 0
-                              ? Sites
-                              : allSite?.results
+                            ? selectedRegionDetails?.results?.linked_sites
+                            : VehicleZone.length !== 0
+                            ? singleZone?.results?.linked_sites
+                            : VehicleCity.length !== 0
+                            ? selectedCityDetails?.results?.linked_sites
+                            : VehicleCustomer.length === 0
+                            ? Sites
+                            : allSite?.results
                           }
                           displayValue={"name"}
                           selectedValues={site}

@@ -79,7 +79,8 @@ import {
 } from '@/Redux/Action/regionAction'
 import {
   allSiteByCustomer,
-  getAllSitesWithLimitedData
+  getAllSitesWithLimitedData,
+  getSiteLinked
 } from '@/Redux/Action/siteAction'
 import { getAllVehicleTypes } from '@/Redux/Action/fleetTypeAction'
 import { isEmpty } from 'lodash'
@@ -103,7 +104,7 @@ function Vehicles () {
   const { allCustomer, allCustomerNamesList } = useSelector(
     state => state.userReducer
   )
-  const { Cities, selectedCityDetails } = useSelector(
+  const { Cities, selectedCityDetails,allCity } = useSelector(
     state => state.cityReducer
   )
   const { Drivers } = useSelector(state => state.driverReducer)
@@ -516,6 +517,47 @@ function Vehicles () {
     }
   }, [CheckboxList])
   /* end checkbox */
+
+
+  useEffect(() => {
+    if (VehicleCity && VehicleCity.length) {
+      const cityIds = VehicleCity.map((v) => v.id);
+      const zoneIds = VehicleZone.map((v) => v.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      dispatch(getCityLinked(cityIds, customerIds));
+      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
+    }
+  }, [VehicleCity]);
+
+  useEffect(() => {
+    if (VehicleZone && VehicleZone.length) {
+      const cityIds = VehicleCity.map((v) => v.id);
+      const zoneIds = VehicleZone.map((v) => v.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+      console.log("customerIds", VehicleCustomer);
+      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
+      dispatch(getLinkedZone(zoneIds, customerIds));
+    }
+  }, [VehicleZone]);
+
+  useEffect(() => {
+    if (site && site.length) {
+      const siteIds = site.map((v) => v.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
+    }
+  }, [site]);
+
+  useEffect(() => {
+    if (region && region.length) {
+      const regionIds = region.map((v) => v.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
+    }
+  }, [region]);
 
   /* start working hours checkbox */
   const handleWorkingHoursChange = (e, type) => {
@@ -1258,7 +1300,11 @@ function Vehicles () {
                         <Form.Group className='mb-3' controlId=''>
                           <Form.Label>{translate('Link_City')}</Form.Label>
                           <CustomMultiSelect
-                            options={Cities}
+                            options={ VehicleZone.length !== 0
+                              ? singleZone?.results?.linked_cities
+                              : VehicleCustomer.length === 0
+                              ? Cities
+                              : allCity?.results}
                             displayValue='name'
                             selectedValues={VehicleCity}
                             onSelect={data => {
@@ -1296,8 +1342,9 @@ function Vehicles () {
                           <CustomMultiSelect
                             options={
                               VehicleCity.length !== 0
-                                ? selectedCityDetails?.results?.linked_zones
-                                : zoneData
+                              ? selectedCityDetails?.results?.linked_zones
+                              : Zones
+
                             }
                             displayValue='name'
                             selectedValues={VehicleZone}
@@ -1313,9 +1360,13 @@ function Vehicles () {
                                 return
                               }
                               setVehicleZone(data)
+                              setRegion([])
+                              setSite([])
                             }}
                             onRemove={data => {
                               setVehicleZone(data)
+                              setRegion([])
+                              setSite([])
                             }}
                             onIt={true}
 
@@ -1328,11 +1379,13 @@ function Vehicles () {
                         <Form.Label>{translate('Link Region')}</Form.Label>
                         <CustomMultiSelect
                           options={
-                            VehicleCity.length !== 0
-                              ? selectedCityDetails?.results?.linked_regions
-                              : VehicleCustomer.length === 0
-                              ? Region
-                              : allRegion?.results
+                            VehicleZone.length !== 0
+                            ? singleZone?.results?.linked_regions
+                            : VehicleCity.length !== 0
+                            ? selectedCityDetails?.results?.linked_regions
+                            : VehicleCustomer.length === 0
+                            ? Region
+                            : allRegion?.results
                           }
                           displayValue={'name'}
                           selectedValues={region}
@@ -1370,12 +1423,14 @@ function Vehicles () {
                         <CustomMultiSelect
                           options={
                             region.length !== 0
-                              ? selectedRegionDetails?.results?.linked_sites
-                              : VehicleCity.length !== 0
-                              ? selectedCityDetails?.results?.linked_sites
-                              : VehicleCustomer.length === 0
-                              ? Sites
-                              : allSite?.results
+                            ? selectedRegionDetails?.results?.linked_sites
+                            : VehicleZone.length !== 0
+                            ? singleZone?.results?.linked_sites
+                            : VehicleCity.length !== 0
+                            ? selectedCityDetails?.results?.linked_sites
+                            : VehicleCustomer.length === 0
+                            ? Sites
+                            : allSite?.results
                           }
                           displayValue={'name'}
                           selectedValues={site}

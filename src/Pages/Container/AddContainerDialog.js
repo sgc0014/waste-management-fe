@@ -89,7 +89,7 @@ export const AddContainerDialog = (props) => {
   const [vehicles, setVehicles] = useState([]);
   const [disableSave, setDisableSave] = useState(false);
   const [locationBy, setLocationBy] = useState("");
- 
+
   const { allRegion, Region, selectedRegionDetails } = useSelector(
     (state) => state.regionReducer
   );
@@ -99,7 +99,9 @@ export const AddContainerDialog = (props) => {
 
   const { allContainerType } = useSelector((state) => state.containerReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
-  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
+  const { Zones, allZone, singleZone } = useSelector(
+    (state) => state.zoneReducer
+  );
   const { Cities, allCity, selectedCityDetails } = useSelector(
     (state) => state.cityReducer
   );
@@ -201,7 +203,6 @@ export const AddContainerDialog = (props) => {
     );
     setForm({ ...form, ["waste_fraction"]: WasteFractionsIds[0] });
   };
- 
 
   const handleAssignOperationalStatus = (
     selectedOperationalStatusList = []
@@ -342,18 +343,17 @@ export const AddContainerDialog = (props) => {
       dispatch(allRegionByCustomer(customerIds));
       dispatch(allSiteByCustomer(customerIds));
       dispatch(allSiteByCustomer(customerIds));
-     
     }
     const customerIds = VehicleCustomer.map((customer) => customer.id);
 
     getContainerTypeLimited(customerIds ? customerIds.join(",") : null)
-    .then((response) => {
-      dispatch({
-        type: ALL_CONTAINER_TYPE,
-        payload: response?.data,
-      });
-    })
-    .catch((error) => {});
+      .then((response) => {
+        dispatch({
+          type: ALL_CONTAINER_TYPE,
+          payload: response?.data,
+        });
+      })
+      .catch((error) => {});
   }, [VehicleCustomer]);
 
   useEffect(() => {
@@ -869,7 +869,11 @@ export const AddContainerDialog = (props) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        VehicleCustomer.length === 0 ? Cities : allCity?.results
+                        zones.length !== 0
+                          ? singleZone?.results?.linked_cities
+                          : customerGroups.length === 0
+                          ? Cities
+                          : allCity?.results
                       }
                       displayValue={"name"}
                       selectedValues={cities}
@@ -954,7 +958,9 @@ export const AddContainerDialog = (props) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        cities.length !== 0
+                        zones.length !== 0
+                          ? singleZone?.results?.linked_regions
+                          : cities.length !== 0
                           ? selectedCityDetails?.results?.linked_regions
                           : customerGroups.length === 0
                           ? Region
@@ -1000,6 +1006,8 @@ export const AddContainerDialog = (props) => {
                       options={
                         region.length !== 0
                           ? selectedRegionDetails?.results?.linked_sites
+                          : zones.length !== 0
+                          ? singleZone?.results?.linked_sites
                           : cities.length !== 0
                           ? selectedCityDetails?.results?.linked_sites
                           : customerGroups.length === 0
