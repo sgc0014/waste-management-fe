@@ -39,8 +39,6 @@ import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import useDebounce from "../../Components/useDebounce/useDebounce";
 import { updateLocationDetail } from "./../../Redux/Action/locationAction";
-import { validateLocationDetails } from "../../helpers/Validation";
-import AddLocationModal from "./AddLocationModal";
 import DeleteAllLocationModal from "./DeleteAllLocationModal";
 import DeleteLocationModal from "./DeleteLocationModal";
 import EditLocationModal from "./EditLocationModal";
