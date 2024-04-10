@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from "./index";
 import { translate } from "@/helpers/common";
 import { filterReport, setAllFilter } from "@/Redux/Action/filterAction";
+import { conditionForVisibility } from "@/Helper";
 
 function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const {
@@ -18,6 +19,10 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     reportsData_main_hideHeaders,
     reportsData_detailed_hideHeaders,
     reportsData_summary_hideHeaders,
+    selectedCity,
+    selectedZone,
+    selectedRegion,
+    selectedSite,
   } = useSelector((state) => state.filterReducer);
 
   const [order, setOrder] = React.useState("desc");
@@ -26,8 +31,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
-  const [headCells, setHeadCells] = React.useState(
-   []);
+  const [headCells, setHeadCells] = React.useState([]);
 
   useEffect(() => {
     if (headCells) {
@@ -82,7 +86,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: true,
         disablePadding: false,
         sortable: true,
-        
+
         label: translate("LICENSE_PLATE_ID"),
         visible: reportsData_main_hideHeaders.includes("PLATE_ID")
           ? false
@@ -119,7 +123,28 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
 
         label: translate("City"),
-        visible: reportsData_main_hideHeaders.includes("CITY") ? false : true,
+
+        visible:
+          (rows && !!rows.length
+            ? conditionForVisibility(
+                "city",
+                selectedCity,
+                selectedZone,
+                selectedRegion,
+                selectedSite
+              )
+              ? reportsData_main_hideHeaders.includes("CITY")
+                ? false
+                : Object.keys(rows[0]).includes("CITY")
+              : false
+            : conditionForVisibility(
+                "city",
+                selectedCity,
+                selectedZone,
+                selectedRegion,
+                selectedSite
+              )) ?? true,
+
         sortKey: "CITY",
       },
       {
@@ -127,9 +152,27 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: false,
         disablePadding: true,
         sortable: true,
-        
+
         label: translate("ZONE"),
-        visible: reportsData_main_hideHeaders.includes("ZONE") ? false : true,
+        visible: (rows && !!rows.length
+            ? conditionForVisibility(
+                "zone",
+                selectedCity,
+                selectedZone,
+                selectedRegion,
+                selectedSite
+              )
+              ? reportsData_main_hideHeaders.includes("ZONE")
+                ? false
+                : Object.keys(rows[0]).includes("ZONE")
+              : false
+            : conditionForVisibility(
+                "zone",
+                selectedCity,
+                selectedZone,
+                selectedRegion,
+                selectedSite
+              )) ?? true,
         sortKey: "ZONE",
       },
 
@@ -139,11 +182,13 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_BINS"),
-        visible: reportsData_main_hideHeaders.includes("TOTAL_BINS") ? false : true,
+        visible: reportsData_main_hideHeaders.includes("TOTAL_BINS")
+          ? false
+          : true,
         sortKey: "TOTAL_BINS",
       },
     ]);
-  }, [ reportsData?.data]);
+  }, [reportsData?.data]);
 
   const keyValues = !isEmpty(reportsData?.data)
     ? Object.keys(reportsData?.data) ?? []

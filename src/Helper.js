@@ -186,6 +186,27 @@ export const MenuProps = {
     }
   }
 };
+export const conditionForVisibility = (type,selectedCity,selectedZone,selectedRegion,selectedSite) => {
+  if (selectedCity.length === 0 && selectedZone.length === 0 && selectedRegion.length === 0 && selectedSite.length === 0) {
+    return true;
+  }
+  if (selectedCity.length !== 0 && selectedZone.length !== 0 && selectedRegion.length !== 0 && selectedSite.length !== 0) {
+    return true;
+  }
+  if (selectedCity.length !== 0 && type === "city") {
+    return true;
+  }
+  if (selectedZone.length !== 0 && type !== "city" && selectedRegion.length === 0 && selectedSite.length === 0) {
+    return true;
+  }
+  if (selectedRegion.length !== 0 && type === "region") {
+    return true;
+  }
+  if (selectedSite.length !== 0 && type === "site") {
+    return true;
+  }
+  return null;
+};
 
 // From https://bitbucket.org/atlassian/atlaskit-mk-2/raw/4ad0e56649c3e6c973e226b7efaeb28cb240ccb0/packages/core/select/src/data/countries.js
 export const countries = [

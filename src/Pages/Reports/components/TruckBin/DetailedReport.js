@@ -10,6 +10,7 @@ import { uniq } from "lodash";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from "./index";
+import { conditionForVisibility } from "@/Helper";
 
 function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -24,7 +25,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
     dashboardType,
     reportsData_detailed_hideHeaders,
     reportsData_main_hideHeaders,
-    reportsData_summary_hideHeaders
+    reportsData_summary_hideHeaders,
+    selectedCity,
+    selectedZone,
+    selectedRegion,
+    selectedSite
   } = useSelector((state) => state.filterReducer);
 
   const rows = reportsData?.data ?? [];
@@ -90,11 +95,25 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
         
         label: translate("City"),
-        visible: reportsData_detailed_hideHeaders.includes("CITY")
-          ? false
-          : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("CITY")
-              : true) ?? true,
+        visible:   (rows && !!rows.length
+          ? conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? reportsData_main_hideHeaders.includes("CITY")
+              ? false
+              : Object.keys(rows[0]).includes("CITY")
+            : false
+          : conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
 
         sortKey: "CITY",
       },
@@ -105,11 +124,25 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
         
         label: translate("ZONE"),
-        visible: reportsData_detailed_hideHeaders.includes("ZONE")
-          ? false
-          : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("ZONE")
-              : true) ?? true,
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? reportsData_main_hideHeaders.includes("ZONE")
+              ? false
+              : Object.keys(rows[0]).includes("ZONE")
+            : false
+          : conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
 
         sortKey: "ZONE",
       },
