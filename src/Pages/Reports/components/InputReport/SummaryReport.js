@@ -14,6 +14,7 @@ import {
 } from "../../../../Redux/Action/filterAction";
 import { translate } from "../../../../helpers/common";
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from ".";
+import { conditionForVisibility } from "@/Helper";
 
 function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -28,6 +29,10 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
     inputReportsData_summary_hideHeaders,
     inputReportsData_main_hideHeaders,
     inputReportsData_detailed_hideHeaders,
+    selectedCity,
+    selectedZone,
+    selectedRegion,
+    selectedSite
   } = useSelector((state) => state.filterReducer);
   const rows = reportsData?.data ?? [];
 
@@ -92,15 +97,61 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CITY",
         numeric: false,
         disablePadding: true,
-        sortable: false,
-        label: translate("CITY"),
-        visible: inputReportsData_summary_hideHeaders.includes("CITY")
-          ? false
-          : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("CITY")
-              : true) ?? true,
+        sortable: true,
+        
+        label: translate("City"),
+        visible:   (rows && !!rows.length
+          ? conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? inputReportsData_summary_hideHeaders.includes("CITY")
+              ? false
+              : Object.keys(rows[0]).includes("CITY")
+            : false
+          : conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
         sortKey: "CITY",
       },
+      {
+        id: "ZONE",
+        numeric: false,
+        disablePadding: true,
+        sortable: true,
+        
+        label: translate("ZONE"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? inputReportsData_summary_hideHeaders.includes("ZONE")
+              ? false
+              : Object.keys(rows[0]).includes("ZONE")
+            : false
+          : conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
+        sortKey: "ZONE",
+      },
+      
       {
         id: "EVENT_START",
         numeric: true,

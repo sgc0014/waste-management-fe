@@ -18,6 +18,7 @@ import {
   filterReport,
   setAllFilter,
 } from "../../../../Redux/Action/filterAction";
+import { conditionForVisibility } from "@/Helper";
 
 function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -33,6 +34,10 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     containerReport_detailed_hideHeaders,
     containerReport_summaryCity_hideHeaders,
     containerReport_summaryWorkplan_hideHeaders,
+    selectedCity,
+    selectedZone,
+    selectedRegion,
+    selectedSite
   } = useSelector((state) => state.filterReducer);
   console.log("reportsData", reportsData);
   const rows = reportsData?.data ?? [];
@@ -94,45 +99,117 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "CITY",
         numeric: false,
-        disablePadding: false,
-        sortable: false,
-        label: translate("CITY"),
-        visible: containerReport_main_hideHeaders?.includes("CITY")
-          ? false
-          : true,
+        disablePadding: true,
+        sortable: true,
+        
+        label: translate("City"),
+        visible:   (rows && !!rows.length
+          ? conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? containerReport_main_hideHeaders.includes("CITY")
+              ? false
+              : Object.keys(rows[0]).includes("CITY")
+            : false
+          : conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
         sortKey: "CITY",
       },
       {
         id: "ZONE",
         numeric: false,
-        disablePadding: false,
-        sortable: false,
+        disablePadding: true,
+        sortable: true,
+        
         label: translate("ZONE"),
-        visible: containerReport_main_hideHeaders?.includes("ZONE")
-          ? false
-          : true,
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? containerReport_main_hideHeaders.includes("ZONE")
+              ? false
+              : Object.keys(rows[0]).includes("ZONE")
+            : false
+          : conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
         sortKey: "ZONE",
       },
       {
         id: "REGION",
         numeric: false,
-        disablePadding: false,
-        sortable: false,
+        disablePadding: true,
+        sortable: true,
+        
         label: translate("REGION"),
-        visible: containerReport_main_hideHeaders?.includes("REGION")
-          ? false
-          : true,
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "region",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? containerReport_main_hideHeaders.includes("REGION")
+              ? false
+              : Object.keys(rows[0]).includes("REGION")
+            : false
+          : conditionForVisibility(
+              "region",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
         sortKey: "REGION",
       },
       {
         id: "SITE",
         numeric: false,
-        disablePadding: false,
-        sortable: false,
+        disablePadding: true,
+        sortable: true,
+        
         label: translate("SITE"),
-        visible: containerReport_main_hideHeaders?.includes("SITE")
-          ? false
-          : true,
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "site",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? containerReport_main_hideHeaders.includes("SITE")
+              ? false
+              : Object.keys(rows[0]).includes("SITE")
+            : false
+          : conditionForVisibility(
+              "site",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
         sortKey: "SITE",
       },
       // {
