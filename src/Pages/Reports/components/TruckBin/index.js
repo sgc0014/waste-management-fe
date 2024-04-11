@@ -429,7 +429,7 @@ export function EnhancedTableHead(props) {
       </TableRow>
 
       {nestedFlow && (
-        <TableRow>
+        <TableRow sx={{position:'sticky',top:'87px'}}>
           {!noCheckbox && <TableCell padding="checkbox"></TableCell>}
           {headCells
             .filter((elem) => elem?.visible)

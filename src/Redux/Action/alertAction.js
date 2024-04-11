@@ -94,6 +94,25 @@ export const fetchAlertRuleSave = (cb) => async (dispatch, getState) => {
   }
 };
 
+export const toggleAlert = ({id,is_active}) => async (dispatch, getState) => {
+  try {
+   
+    const { data } = await axios3.post(`/alert/setOnOffAlert/${id}`,{
+      "is_active": is_active
+
+    });
+
+    dispatch(fetchAlertRuleSuccess(data));
+
+  } catch (error) {
+    console.log("workplan save error", error);
+    if (error && error?.response && error?.response?.status === 403) {
+      toast.error("You do not have permission to perform this action.");
+    }
+   
+  }
+};
+
 export const fetchAlertRuleStart = (value) => {
   return {
     type: alertAction?.FETCH_ALERT_RULE_START,
