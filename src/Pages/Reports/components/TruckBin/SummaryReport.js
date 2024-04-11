@@ -80,7 +80,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "PLATE_ID",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
         label: translate("PLATE_ID"),
         visible: reportsData_summary_hideHeaders.includes("PLATE_ID")
           ? false
@@ -92,8 +92,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "CITY",
-        numeric: false,
-        disablePadding: true,
+        numeric: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("City"),
@@ -121,8 +121,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "ZONE",
-        numeric: false,
-        disablePadding: true,
+        numeric: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("ZONE"),
@@ -218,7 +218,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "POSITION_OPEN",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
         label: translate("POSITION_OPEN"),
         visible: reportsData_summary_hideHeaders.includes("POSITION_OPEN")
           ? false
@@ -244,7 +244,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "POSITION_CLOSE",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
         label: translate("POSITION_CLOSE"),
         visible: reportsData_summary_hideHeaders.includes("POSITION_CLOSE")
           ? false
@@ -467,7 +467,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CAPACITY_100",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
         label: translate("CAPACITY_100"),
         visible: reportsData_summary_hideHeaders.includes("CAPACITY_100")
           ? false
@@ -577,13 +577,14 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         allowAll={true}
       />
 
-      <TableContainer>
+      <TableContainer  sx={{ maxHeight: 'calc(100vh - 279px)' }}>
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
           size={"medium"}
           stickyHeader
           key={rows.length}
+          
         >
           <EnhancedTableHead
             numSelected={selected.length}
