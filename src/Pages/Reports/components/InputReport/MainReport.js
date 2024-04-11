@@ -77,7 +77,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "LIFT_ID",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: false,
         label: inputReportsData_main_hideHeaders.includes("LIFT_ID")
           ? false
@@ -136,7 +136,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "CITY",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("City"),
@@ -165,7 +165,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "ZONE",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("ZONE"),
@@ -307,12 +307,13 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         headers={headCells.filter((head) => head?.visible).map((el) => el?.id)}
         allowAll={true}
       />
-      <TableContainer>
+      <TableContainer  sx={{ maxHeight: 'calc(100vh - 279px)' }}>
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
           size={"medium"}
           key={rows.length}
+          stickyHeader
         >
           <EnhancedTableHead
             numSelected={selected.length}

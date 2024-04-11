@@ -88,7 +88,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "CITY",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("City"),
@@ -117,7 +117,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "ZONE",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("ZONE"),
@@ -146,7 +146,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "REGION",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("REGION"),
@@ -175,7 +175,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "SITE",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("SITE"),
@@ -544,12 +544,13 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         altEvent={true}
         headers={headCells.filter((head) => head?.visible).map((el) => el?.id)}
       />
-      <TableContainer>
+      <TableContainer >
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
           size={"medium"}
           key={rows.length}
+          stickyHeader
         >
           <EnhancedTableHead
             numSelected={selected.length}

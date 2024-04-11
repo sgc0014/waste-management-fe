@@ -361,7 +361,7 @@ export function EnhancedTableHead(props) {
   };
 
   return (
-    <TableHead>
+    <TableHead >
       <TableRow>
         {!noCheckbox && (
           <TableCell padding="checkbox">
@@ -397,9 +397,7 @@ export function EnhancedTableHead(props) {
               }
               sx={{
                 borderLeft:
-                  headCell.nestedLayout && !!headCell.nestedLayout.length
-                    ? "1px solid rgba(224, 224, 224, 1)"
-                    : "none",
+                "1px solid rgba(224, 224, 224, 1)",
               }}
             >
               {headCell.sortable ? (
@@ -473,7 +471,10 @@ export function EnhancedTableHead(props) {
                     </TableCell>
                   ))
               ) : (
-                <TableCell></TableCell>
+                <TableCell   sx={{
+                  borderLeft:
+                  "1px solid rgba(224, 224, 224, 1)",
+                }} ></TableCell>
               )
             )}
         </TableRow>
@@ -1148,7 +1149,11 @@ export function TreeTable(props) {
                   </TableCell>
                 ))
             ) : head?.id === "EVENT_ID" ? (
-              <TableCell component="th" id={labelId} scope="row" padding="none">
+              <TableCell sx={{
+                borderLeft:
+                  "1px solid rgba(224, 224, 224, 1)" ,
+               
+              }}  component="th" id={labelId} scope="row" padding="none">
                 {
                   <>
                     <ExpandMore
@@ -1169,7 +1174,11 @@ export function TreeTable(props) {
                 </IconButton>
               </TableCell>
             ) : head?.id === "TOTAL_BINS" ? (
-              <TableCell align="right">{row["TOTAL_BINS"] ?? "-"}</TableCell>
+              <TableCell  sx={{
+                borderLeft:
+                  "1px solid rgba(224, 224, 224, 1)" ,
+              
+              }} align="right">{row["TOTAL_BINS"] ?? "-"}</TableCell>
             ) : head?.id === "actions" ? (
               <TableCell align="right">
                 <Button
@@ -1216,11 +1225,19 @@ export function TreeTable(props) {
               head?.id.includes("END_TIME") ||
               head?.id.includes("EVENT_START") ||
               head?.id.includes("EVENT_END") ? (
-              <TableCell align="right">
+              <TableCell sx={{
+                borderLeft:
+                  "1px solid rgba(224, 224, 224, 1)" ,
+               
+              }}  align="right">
                 {moment(row[head?.id]).format("YYYY-MM-DD, HH:mm:ss")}
               </TableCell>
             ) : (
-              <TableCell align="right">{row[head?.id]}</TableCell>
+              <TableCell sx={{
+                borderLeft:
+                  "1px solid rgba(224, 224, 224, 1)" ,
+              
+              }}  align="right">{row[head?.id]}</TableCell>
             )
           )}
       </TableRow>

@@ -96,7 +96,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "CITY",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("City"),
@@ -125,7 +125,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "ZONE",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("ZONE"),
@@ -285,13 +285,14 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         hidePageEvents={true}
         allowAll={true}
       />
-      <TableContainer>
+      <TableContainer  sx={{ maxHeight: 'calc(100vh - 279px)' }}>
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
           size={"medium"}
           stickyHeader
           key={rows.length}
+          
         >
           <EnhancedTableHead
             numSelected={selected.length}

@@ -87,7 +87,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "CITY",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("City"),
@@ -116,7 +116,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "ZONE",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("ZONE"),
@@ -145,7 +145,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "REGION",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("REGION"),
@@ -174,7 +174,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       {
         id: "SITE",
         numeric: false,
-        disablePadding: true,
+        disablePadding: false,
         sortable: true,
         
         label: translate("SITE"),
@@ -452,11 +452,12 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         altEvent={true}
         headers={headCells.filter((head) => head?.visible).map((el) => el?.id)}
       />
-      <TableContainer>
+      <TableContainer  sx={{ maxHeight: 'calc(100vh - 279px)' }}>
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
           size={"medium"}
+          stickyHeader
           key={rows.length}
         >
           <EnhancedTableHead

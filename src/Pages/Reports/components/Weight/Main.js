@@ -260,12 +260,13 @@ function Main({ tabValue, setTabValue, filterParamsData }) {
         headCells,
         headCells.filter((head) => head?.visible).map((el) => el?.id)
       )}
-      <TableContainer>
+      <TableContainer  sx={{ maxHeight: 'calc(100vh - 279px)' }}>
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
           size={"medium"}
           key={rows.length}
+          stickyHeader
         >
           <EnhancedTableHead
             numSelected={selected.length}
