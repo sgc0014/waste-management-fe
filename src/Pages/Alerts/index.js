@@ -13,7 +13,13 @@ import {
 import { BiSearch } from "react-icons/bi";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import CustomPagination from "@/CustomPagination";
-import { Divider, styled, Typography } from "@mui/material";
+import {
+  Divider,
+  FormControlLabel,
+  FormGroup,
+  styled,
+  Typography,
+} from "@mui/material";
 import { HiFilter } from "react-icons/hi";
 import LayoutContainer from "@/Containers/DashboardLayout";
 import { useDispatch, useSelector } from "react-redux";
@@ -45,9 +51,12 @@ import {
   fetchAlertSave,
   fetchSingleAlertSave,
   setSelectedAlert,
+  toggleAlert,
 } from "@/Redux/Action/alertAction";
 import moment from "moment";
 import CustomDialog from "@/Components/CustomDialog";
+import { IOSSwitch } from "@/Components/StyledSwitch";
+import { translate } from "@/helpers/common";
 
 let PageSize = 10;
 
@@ -213,6 +222,7 @@ const Alerts = () => {
                             </span>{" "}
                           </th>
                           <th>SEVERITY</th>
+                          <th>Enabled</th>
                           <th>ACTIONS</th>
                         </tr>
                       </thead>
@@ -419,6 +429,9 @@ const Alerts = () => {
                                 </Button>
                               </td>
                               <td>
+                                <Toggler data={data} />
+                              </td>
+                              <td>
                                 <Dropdown
                                   className="action-dropdown"
                                   style={{ width: "0" }}
@@ -567,6 +580,50 @@ const Alerts = () => {
         </div>
       </LayoutContainer>
     </div>
+  );
+};
+
+const Toggler = ({ data }) => {
+  const dispatch = useDispatch()
+  const [Enabled, setEnabled] = useState(true);
+
+  useEffect(() => {
+    setEnabled(data?.is_active);
+  }, []);
+
+  return (
+    <Box
+      display={"flex"}
+      alignItems={"center"}
+      justifyContent={"center"}
+      width={"100%"}
+      gap={"26px"}
+    >
+      <FormGroup>
+        <FormControlLabel
+          style={{
+            marginRight: "7px",
+            flexDirection: "column",
+            gap: "3px",
+          }}
+          control={
+            <IOSSwitch
+              checked={Enabled}
+              onChange={(e) => {
+                setEnabled((prev) => !prev);
+                console.log('data',data)
+                dispatch(toggleAlert({id:data?.id, is_active:!Enabled}))
+              }}
+            />
+          }
+          label={
+            <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+              {Enabled ? translate("Enabled") : translate("Disabled")}
+            </Typography>
+          }
+        />
+      </FormGroup>
+    </Box>
   );
 };
 
