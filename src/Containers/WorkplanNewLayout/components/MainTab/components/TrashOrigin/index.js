@@ -16,7 +16,7 @@ import { fetchDefaultSuccess, filterVehicles } from '@/Redux/Action/workplanActi
 import { getAllSitesWithLimitedData, getSiteList } from '@/Redux/Action/siteAction'
 import { getAllRegionWithLimitedData, getRegionList } from '@/Redux/Action/regionAction'
 import { getAllContainers, getAllContainersLimited } from '@/API/Container/Container'
-import { GET_ALL_CONTAINER_SUCCESS } from '@/Redux/Action/types'
+import { GET_ALL_CONTAINER_LIMITED_SUCCESS, GET_ALL_CONTAINER_SUCCESS } from '@/Redux/Action/types'
 import { getAllCities, getAllCitiesWithLimitedData } from '@/Redux/Action/cityAction'
 import { getAllZones, getAllZonesWithLimitedData, getZoneList } from '@/Redux/Action/zoneAction'
 import { getAllVehicleLimited, getAllVehicles } from '@/Redux/Action/fleetAction'
@@ -169,12 +169,14 @@ function TrashOrigin ({
     )
       .then((response) => {
         dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
+          type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
           payload: response?.data?.results,
         });
       })
       .catch((error) => {
       });
+
+      
 
       setActiveTab('analytic')
 
@@ -251,24 +253,7 @@ function TrashOrigin ({
                 search={search}
                 handleFilter={handleFilter}
               />
-              {/* <Vehicles
-                selectedCity={selectedCity}
-                selectedZone={selectedZone}
-                selectedVechile={selectedVechile}
-                setSelectedCity={setSelectedCity}
-                setSelectedZone={setSelectedZone}
-                setSelectedVechile={setSelectedVechile}
-                selectedLocation={selectedLocation}
-                setSelectedLocation={setSelectedLocation}
-                stateSelectedSite={stateSelectedSite}
-                setSelectedSite={setSelectedSite}
-                stateSelectedRegion={stateSelectedRegion}
-                setSelectedRegion={setSelectedRegion}
-                stateDashboardType={stateDashboardType}
-                search={search}
-                handleFilter={handleFilter}
-              /> */}
-              {/* <Rules /> */}
+             
             </Box>
             <Box m={'10px 15px 0 0'}>
               <ContainedButton

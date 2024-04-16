@@ -46,7 +46,8 @@ function Target({ setActiveTab }) {
     total_planned
   } = target;
 
-  console.log("ut", collectedContainerNumber, collectedContainerPercentage);
+  const { allContainersLimited: allContainers, allContainersGroupLimited } =
+  useSelector((state) => state.containerReducer);
 
   const taskList = [
     {
@@ -54,7 +55,7 @@ function Target({ setActiveTab }) {
       range: collectedContainerNumber,
       id: "collectedContainerNumber",
       customMinValue: 0,
-      customMaxValue: total_planned,
+      customMaxValue: allContainers.length ,
     },
     // {
     //   name: "Collected Containers (%)",
@@ -78,6 +79,9 @@ function Target({ setActiveTab }) {
       customMaxValue: 18,
     },
   ];
+
+  console.log("taskList", taskList,allContainers);
+
 
   const handleValueChange = (value, field) => {
     dispatch(

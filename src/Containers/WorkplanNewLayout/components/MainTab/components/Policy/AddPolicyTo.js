@@ -95,13 +95,12 @@ export const AddPolicyTo = memo(
         </svg>
       );
     };
-
     const menuItems = [
       {
         name: "Container",
         options:
-          allContainers && allContainers?.results ?
-          allContainers?.results.map((d) => ({ ...d, name: d?.container_name })): [],
+          allContainers ?
+          allContainers?.map((d) => ({ ...d, name: d?.container_name })): [],
         selected: containers ?? [],
       },
       {
@@ -150,6 +149,8 @@ export const AddPolicyTo = memo(
         selected: containerSite ?? [],
       },
     ];
+console.log('menuItems',menuItems)
+
     return (
       <>
         {altDesign ? (
