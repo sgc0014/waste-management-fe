@@ -949,6 +949,8 @@ export const EditContainerDialog = (props) => {
                         options={
                           zones.length !== 0
                             ? singleZone?.results?.linked_cities
+                           : region.length !== 0
+                            ? selectedRegionDetails?.results?.linked_cities
                             : customerGroups.length === 0
                             ? Cities
                             : allCity?.results
@@ -994,7 +996,10 @@ export const EditContainerDialog = (props) => {
                         options={
                           cities.length !== 0
                             ? selectedCityDetails?.results?.linked_zones
-                            : Zones
+                            : region.length !== 0
+                            ? selectedRegionDetails?.results?.linked_zones
+                            :
+                            Zones
                         }
                         displayValue={"name"}
                         selectedValues={zones}

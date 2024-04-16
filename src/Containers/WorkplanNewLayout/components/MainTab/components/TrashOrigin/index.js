@@ -2,7 +2,7 @@ import { Typography as MuiTypography, Paper, styled } from '@mui/material'
 import { Box } from '@mui/system'
 import clsx from 'clsx'
 import React, { useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { translate } from '../../../../../../helpers/common'
 import styles from '../../../../layout.module.css'
 import SourceOrigin from '../Source'
@@ -12,6 +12,15 @@ import Detail from './components/Detail'
 import Vehicles from './components/Vehicles'
 import { ContainedButton } from '@/Components/Buttons'
 import Rules from './components/List'
+import { fetchDefaultSuccess, filterVehicles } from '@/Redux/Action/workplanAction'
+import { getAllSitesWithLimitedData, getSiteList } from '@/Redux/Action/siteAction'
+import { getAllRegionWithLimitedData, getRegionList } from '@/Redux/Action/regionAction'
+import { getAllContainers, getAllContainersLimited } from '@/API/Container/Container'
+import { GET_ALL_CONTAINER_LIMITED_SUCCESS, GET_ALL_CONTAINER_SUCCESS } from '@/Redux/Action/types'
+import { getAllCities, getAllCitiesWithLimitedData } from '@/Redux/Action/cityAction'
+import { getAllZones, getAllZonesWithLimitedData, getZoneList } from '@/Redux/Action/zoneAction'
+import { getAllVehicleLimited, getAllVehicles } from '@/Redux/Action/fleetAction'
+import { getAllContainerGroupLimited } from '@/API/Container/ContainerGroup'
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'active'
@@ -45,6 +54,7 @@ function TrashOrigin ({
   setStateGroupBy,
   handleFilter
 }) {
+  const dispatch= useDispatch()
   const [search, setSearch] = useState('')
 
   const anchorRef = React.useRef(null)
@@ -55,6 +65,10 @@ function TrashOrigin ({
     selectedZone: storeSelectedZone
   } = useSelector(state => state.filterReducer)
   const { wasteOrigin } = useSelector(state => state.workplanReducer)
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
 
   const getText = () => {
     const arr = [
@@ -96,6 +110,78 @@ function TrashOrigin ({
       </svg>
     )
   }
+
+  const handleClickNext = () => {
+  
+   
+    const filterData = {
+      zone: Zones
+        ?.filter((el) => selectedZone?.includes(el?.name))
+        ?.map((el) => el?.id),
+      siteIds: Sites
+        ?.filter((el) => stateSelectedSite?.includes(el?.name))
+        ?.map((el) => el?.id),
+      city: Cities
+        ?.filter((el) => selectedCity?.includes(el?.name))
+        ?.map((el) => el?.id),
+      region: Region
+        ?.filter((el) => stateSelectedRegion?.includes(el?.name))
+        ?.map((el) => el?.id)
+    }
+    dispatch(getAllVehicleLimited(1, 999999999, null, null, filterData));
+
+    dispatch(getAllCitiesWithLimitedData(1, 999999999, null, null, filterData));
+    dispatch(getAllZonesWithLimitedData(1, 999999999, null, null, filterData));
+    dispatch(getAllSitesWithLimitedData(1, 999999999, null, null, filterData));
+    dispatch(getAllRegionWithLimitedData(1, 999999999, null, null, filterData));
+    getAllContainerGroupLimited(1, 99999999999,null,null,filterData).then((response) => {
+      dispatch(
+        fetchDefaultSuccess({
+          containerGroupOptions:
+            response?.data?.results.map((elem) => ({
+              name: elem?.name,
+              value: elem?.id,
+            })) ?? [],
+          containergroupResponse: response?.data?.results ?? [],
+        })
+      )
+    })
+    getAllContainersLimited(
+      1,
+      99999999999,
+      null,
+      null,
+      null,
+      null,
+      null,
+      Sites
+        ?.filter((el) => stateSelectedSite?.includes(el?.name))
+        ?.map((el) => el?.id),
+      Region
+        ?.filter((el) => stateSelectedRegion?.includes(el?.name))
+        ?.map((el) => el?.id),
+      Cities
+        ?.filter((el) => selectedCity?.includes(el?.name))
+        ?.map((el) => el?.id),
+      Zones
+        ?.filter((el) => selectedZone?.includes(el?.name))
+        ?.map((el) => el?.id)
+    )
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
+          payload: response?.data?.results,
+        });
+      })
+      .catch((error) => {
+      });
+
+      
+
+      setActiveTab('analytic')
+
+    
+  };
 
   return (
     <div ref={anchorRef}>
@@ -167,29 +253,12 @@ function TrashOrigin ({
                 search={search}
                 handleFilter={handleFilter}
               />
-              {/* <Vehicles
-                selectedCity={selectedCity}
-                selectedZone={selectedZone}
-                selectedVechile={selectedVechile}
-                setSelectedCity={setSelectedCity}
-                setSelectedZone={setSelectedZone}
-                setSelectedVechile={setSelectedVechile}
-                selectedLocation={selectedLocation}
-                setSelectedLocation={setSelectedLocation}
-                stateSelectedSite={stateSelectedSite}
-                setSelectedSite={setSelectedSite}
-                stateSelectedRegion={stateSelectedRegion}
-                setSelectedRegion={setSelectedRegion}
-                stateDashboardType={stateDashboardType}
-                search={search}
-                handleFilter={handleFilter}
-              /> */}
-              {/* <Rules /> */}
+             
             </Box>
             <Box m={'10px 15px 0 0'}>
               <ContainedButton
                 onClick={() => {
-                  setActiveTab('analytic')
+                  handleClickNext()
                 }}
               >
                 {translate('Set Workplan Policy')}

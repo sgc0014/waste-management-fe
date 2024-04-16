@@ -140,7 +140,9 @@ export const getRegionList =
       .then((response) => dispatch(getAllRegion(response.data)));
   };
 
-export const getRegionLinked = (ids, customerIds) => (dispatch) => {
+export const getRegionLinked = (ids, customerIds) => (dispatch,getState) => {
+  const {AuthData} = getState().authReducer
+
   axios
     .get(`/region/allPlacesRegion/`, {
       params: {
@@ -148,7 +150,7 @@ export const getRegionLinked = (ids, customerIds) => (dispatch) => {
         customer_id:
           customerIds && !!customerIds.length
             ? customerIds.join(",")
-            : undefined,
+            :AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id : undefined,
       },
     })
     .then((response) => {
@@ -162,8 +164,21 @@ export const getRegionDetailsResponse = (city) => {
   return { type: GET_REGION_DETAILS, payload: city };
 };
 
-export const getAllRegionWithLimitedData = () => (dispatch) => {
-  axios.get(`region/allRegionsLimited/`).then((response) => {
+export const getAllRegionWithLimitedData = (page, page_size, queryString = "", searchString = "",filterData) =>
+ (dispatch) => {
+  const pageNo = (page - 1) * page_size;
+  let baseurl =
+    `/region/allRegionsLimited/?` +
+    (searchString ? `&q=${searchString}` : ``) +
+    (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `site_id=${filterData?.siteIds}&` : ``) +
+    (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
+    (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
+    (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
+    (filterData?.site_type && filterData?.site_type?.length > 0 ? `&type=${filterData?.site_type}` : ``) +
+    (filterData?.customer_id && filterData?.customer_id?.length > 0 ? `&customer=${filterData?.customer_id}` : ``) +
+    (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+
+  axios.get(baseurl).then((response) => {
     return dispatch({ type: ALL_REGION, payload: response?.data?.results });
   });
 };

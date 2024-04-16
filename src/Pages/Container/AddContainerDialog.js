@@ -90,6 +90,9 @@ export const AddContainerDialog = (props) => {
   const [disableSave, setDisableSave] = useState(false);
   const [locationBy, setLocationBy] = useState("");
 
+  const { userDetails } = useSelector(
+    (state) => state.authReducer
+  );
   const { allRegion, Region, selectedRegionDetails } = useSelector(
     (state) => state.regionReducer
   );
@@ -322,7 +325,7 @@ export const AddContainerDialog = (props) => {
 
   useEffect(() => {
     if (VehicleCustomer && VehicleCustomer.length) {
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id); 
       setZones([]);
       setCities([]);
       setSite([]);
@@ -871,7 +874,10 @@ export const AddContainerDialog = (props) => {
                       options={
                         zones.length !== 0
                           ? singleZone?.results?.linked_cities
-                          : customerGroups.length === 0
+                          :  region.length !== 0
+                          ? selectedRegionDetails?.results?.linked_cities :
+                          
+                          customerGroups.length === 0
                           ? Cities
                           : allCity?.results
                       }
@@ -916,6 +922,8 @@ export const AddContainerDialog = (props) => {
                       options={
                         cities.length !== 0
                           ? selectedCityDetails?.results?.linked_zones
+                          :region.length !== 0
+                          ? selectedRegionDetails?.results?.linked_zones 
                           : VehicleCustomer.length === 0
                           ? Zones
                           : allZone

@@ -22,19 +22,26 @@ export const getAllContainerGroup = async (
 export const getAllContainerGroupLimited = async (
   page,
   pageSize,
-  customer,
-  createdBy,
-  container,
-  search
+  queryString = "", searchString = "",
+  filterData
 ) => {
+ 
   const pageNo = (page - 1) * pageSize;
-  let url = `/container/allContainerGroupLimited/?page=${pageNo}&page_size=${pageSize}`;
-  if (customer) url += `&customer=${customer}`;
-  if (createdBy) url += `&created_by=${createdBy}`;
-  if (container) url += `&container_id=${container}`;
-  if (search) url += `&search=${search}`;
+  let baseurl =
+    `/container/allContainerGroupLimited/?` +
+    (searchString ? `&search=${searchString}` : ``) +
+    (filterData?.container ? `&container_id=${filterData?.container}` : ``) +
+    (filterData?.createdBy ? `&created_by=${filterData?.createdBy}` : ``) +
+    (filterData?.customer_id ? `&customer=${filterData?.customer_id}` : ``) +
+    (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `site_id=${filterData?.siteIds}&` : ``) +
+    (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
+    (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
+    (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
+    (filterData?.site_type && filterData?.site_type?.length > 0 ? `&type=${filterData?.site_type}` : ``)+
+    (page || pageSize ? `&page=${pageNo}&page_size=${pageSize}` : ``);
+
   const response = await axios.get(
-    page && pageSize ? url : `container/allContainersGroup/`
+    page && pageSize ? baseurl : `container/allContainersGroup/`
   );
   return response;
 };
