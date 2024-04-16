@@ -116,7 +116,7 @@ export const getSiteList =
       let baseurl =
         `/site_area/allSites/?` +
         (searchString ? `&q=${searchString}` : ``) +
-        (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `&site_id=${filterData?.siteIds}` : ``) +
+        (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `site_id=${filterData?.siteIds}&` : ``) +
         (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
         (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
         (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
@@ -125,24 +125,38 @@ export const getSiteList =
         (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
       axios.get(baseurl).then((response) => dispatch(getAllSites(response.data)));
     };
-export const getSiteLinked = (ids,cutomer_ids) => (dispatch) => {
+export const getSiteLinked = (ids,cutomer_ids) => (dispatch,getState) => {
+ {
+  const {AuthData} = getState().authReducer
+  
   axios
-    .get(`/site_area/allPlacesSite/?site_id=${ids.join(',')}&customer_id=${cutomer_ids && cutomer_ids.length ? cutomer_ids.join(','):undefined}`)
+    .get(`/site_area/allPlacesSite/?site_id=${ids.join(',')}&customer_id=${cutomer_ids && cutomer_ids.length ? cutomer_ids.join(','):  AuthData?.userDetails?.customer_id ?  AuthData?.userDetails?.customer_id :undefined}`)
     .then((response) => {
       if (response.status === 200) {
         dispatch(getSiteDetailsResponse(response.data));
       }
     })
     .catch((e) => {
-    });
+    });}
 };
 
 export const getSiteDetailsResponse = (city) => {
   return { type: GET_SITE_DETAILS, payload: city };
 };
 
-export const getAllSitesWithLimitedData = () => (dispatch) => {
-  axios.get(`site_area/allSitesLimited/`).then((response) => {
+export const getAllSitesWithLimitedData = (page, page_size, queryString = "", searchString = "", filterData) => (dispatch) => {
+  const pageNo = (page - 1) * page_size;
+  let baseurl =
+    `/site_area/allSitesLimited/?` +
+    (searchString ? `&q=${searchString}` : ``) +
+    (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `site_id=${filterData?.siteIds}&` : ``) +
+    (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
+    (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
+    (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
+    (filterData?.site_type && filterData?.site_type?.length > 0 ? `&type=${filterData?.site_type}` : ``) +
+    (filterData?.customer_id && filterData?.customer_id?.length > 0 ? `&customer=${filterData?.customer_id}` : ``) +
+    (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+  axios.get(baseurl).then((response) => {
     return dispatch({ type: ALL_SITES, payload: response?.data?.results });
   });
 };

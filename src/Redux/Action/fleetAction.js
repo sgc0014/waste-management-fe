@@ -80,21 +80,72 @@ export const handleDownloadCsv = async (setExporting) => {
 
 // Get all vehicles
 export const getAllVehicles =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "",filterData) =>
     (dispatch) => {
       const pageNo = (page - 1) * page_size;
       let baseurl =
         `/fleet/allVehicles/?` +
         queryString +
         (searchString ? `&q=${searchString}` : ``) +
+        (filterData?.siteIds && filterData?.siteIds?.length > 0
+          ? `&site_id=${filterData?.siteIds}`
+          : ``) +
+        (filterData?.city && filterData?.city?.length > 0
+          ? `&city_id=${filterData?.city}`
+          : ``) +
+        (filterData?.zone && filterData?.zone?.length > 0
+          ? `&zone_id=${filterData?.zone}`
+          : ``) +
+        (filterData?.region && filterData?.region?.length > 0
+          ? `&region_id=${filterData?.region}`
+          : ``) +
+        (filterData?.location && filterData?.location?.length > 0
+          ? `&location_id=${filterData?.location}`
+          : ``) +
+        (filterData?.customer_id && filterData?.customer_id?.length > 0
+          ? `&customer=${filterData?.customer_id}`
+          : ``) +
+        (filterData?.region_type && filterData?.region_type?.length > 0
+          ? `&region_type=${filterData?.region_type}`
+          : ``) +
         (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
       axios
         .get(baseurl)
         .then((response) => dispatch(getAllVehiclesResponse(response.data)));
     };
 
-export const getAllVehicleLimited = () => (dispatch) => {
-  axios.get(`/fleet/allVehiclesLimited/`).then((response) => {
+export const getAllVehicleLimited =
+(page, page_size, queryString = "", searchString = "",filterData) =>
+(dispatch) => {
+  const pageNo = (page - 1) * page_size;
+      let baseurl =
+        `/fleet/allVehiclesLimited/?` +
+        queryString +
+        (searchString ? `&q=${searchString}` : ``) +
+        (filterData?.siteIds && filterData?.siteIds?.length > 0
+          ? `&site_id=${filterData?.siteIds}`
+          : ``) +
+        (filterData?.city && filterData?.city?.length > 0
+          ? `&city_id=${filterData?.city}`
+          : ``) +
+        (filterData?.zone && filterData?.zone?.length > 0
+          ? `&zone_id=${filterData?.zone}`
+          : ``) +
+        (filterData?.region && filterData?.region?.length > 0
+          ? `&region_id=${filterData?.region}`
+          : ``) +
+        (filterData?.location && filterData?.location?.length > 0
+          ? `&location_id=${filterData?.location}`
+          : ``) +
+        (filterData?.customer_id && filterData?.customer_id?.length > 0
+          ? `&customer=${filterData?.customer_id}`
+          : ``) +
+        (filterData?.region_type && filterData?.region_type?.length > 0
+          ? `&region_type=${filterData?.region_type}`
+          : ``) +
+        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+
+  axios.get(baseurl).then((response) => {
     return dispatch({ type: ALL_VEHICLE, payload: response.data });
   });
 };
