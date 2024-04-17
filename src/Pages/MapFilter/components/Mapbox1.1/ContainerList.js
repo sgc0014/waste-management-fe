@@ -108,6 +108,8 @@ export default function VehicleList({ setZoom, containerSelectedFill,
     <div>
       <FilterDestinations setZoom={setZoom} handleFilter={handleFilter} />
       <Expand
+          defaultValue={true}
+
         ExpandView={
           <Box
         p={"18px 0"}

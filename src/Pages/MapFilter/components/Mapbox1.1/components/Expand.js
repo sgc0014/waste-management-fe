@@ -23,8 +23,8 @@ const CustomButton = styled(Button)({
   },
 });
 
-function Expand({ ExpandView, CollapseView }) {
-  const [isCollapse, setCollapse] = useState(false);
+function Expand({ ExpandView, CollapseView,defaultValue=false }) {
+  const [isCollapse, setCollapse] = useState(defaultValue);
   return (
     <div>
       <Collapse in={!isCollapse} collapsedSize={25}>
