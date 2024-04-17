@@ -1430,8 +1430,8 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
         regions: finalRegion,
         zones: finalZone,
         customer: finalCustomer,
-        // occurence_from: searchDateFrom,
-        // occurence_to: searchDateTo,
+        occurence_from: searchDateFrom,
+        occurence_to: searchDateTo,
         last_executed_date: searchExecutedDate,
         workplan_name: !!searchWord.length ? searchWord : undefined,
         status: !!searchStatus.length
