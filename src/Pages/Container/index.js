@@ -1072,33 +1072,31 @@ const ContainerList = () => {
                               .map((el) =>
                                 el?.id === "city" ? (
                                   <td style={getLanguageBasedAlignmentTable()}>
-                                    {item?.city
-                                      ? item?.city.map((e) => e?.name).join(",")
+                                    {item?.link_city
+                                      ? item?.link_city?.name
                                       : "-"}
                                   </td>
                                 ) : el?.id === "zone" ? (
                                   <td style={getLanguageBasedAlignmentTable()}>
-                                    {item?.zone
-                                      ? item?.zone.map((e) => e?.name).join(",")
+                                    {item?.link_zone
+                                      ? item?.link_zone?.name
                                       : "-"}
                                   </td>
                                 ) : el?.id === "region" ? (
                                   <td style={getLanguageBasedAlignmentTable()}>
-                                    {item?.region
-                                      ? item?.region
-                                          .map((e) => e?.name)
-                                          .join(",")
+                                    {item?.link_region
+                                      ? item?.link_region?.name
                                       : "-"}
                                   </td>
                                 ) : el?.id === "site" ? (
                                   <td style={getLanguageBasedAlignmentTable()}>
-                                    {item?.site
-                                      ? item?.site.map((e) => e?.name).join(",")
+                                    {item?.link_site
+                                      ? item?.link_site?.name
                                       : "-"}
                                   </td>
                                 ) : el?.id === "location" ? (
                                   <td style={getLanguageBasedAlignmentTable()}>
-                                    {item?.location?.name}
+                                    {item?.link_location ? item?.link_location?.name : '-'}
                                   </td>
                                 ) : el?.id === "customer" ? (
                                   <td
