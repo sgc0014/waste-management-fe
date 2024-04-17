@@ -69,14 +69,12 @@ function AddLocation(props) {
   useEffect(() => {
     if (siteDetails && !isEmpty(siteDetails)) {
       dispatch(getSingleSite(siteDetails?.id));
-    } else {
-      resetForm();
-    }
-    return resetForm();
+    } 
   }, [siteDetails]);
 
   useEffect(() => {
     if (singleSite && !isEmpty(singleSite)) {
+      console.log('singleSite',singleSite)
       setCustomerGroups(singleSite?.customer ?? []);
       setName(singleSite?.name);
       setLocationType(singleSite?.type?.id || "");
@@ -101,10 +99,7 @@ function AddLocation(props) {
         dispatch(allRegionByCustomer(customerIds));
         dispatch(getLocationByCustomer(customerIds));
       }
-    } else {
-      resetForm();
-    }
-    return resetForm();
+    } 
   }, [singleSite]);
 
   useEffect(() => {
