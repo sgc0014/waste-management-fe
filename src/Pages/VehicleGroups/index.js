@@ -232,7 +232,6 @@ function VehicleGroups() {
       Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
       Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
       dispatch(getAllCustomers());
-      dispatch(getAllObjects());
       dispatch(getLocationTypesList());
       Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
       Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
