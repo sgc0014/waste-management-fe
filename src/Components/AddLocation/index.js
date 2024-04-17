@@ -145,6 +145,19 @@ function AddLocation(props) {
   }, [region]);
 
 
+  useEffect(() => {
+    if (customerGroups && customerGroups.length) {
+      
+      const customerIds = customerGroups.map((customer) => customer.id);
+      dispatch(allZoneByCustomer(customerIds));
+      dispatch(getAllCitiesByCustomer(customerIds));
+      dispatch(allRegionByCustomer(customerIds));
+      dispatch(allSiteByCustomer(customerIds));
+    
+    }
+  }, [customerGroups]);
+
+
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
     setZones([]);
@@ -154,16 +167,7 @@ function AddLocation(props) {
     const customerIds = selectedCustomerList.map(
       (selectedCustomerDetails) => selectedCustomerDetails.id
     );
-    if (
-      customerIds.length > 0 &&
-      CheckIsItAccessible("assignCustomer", "customer")
-    ) {
-      dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
-      dispatch(allZoneByCustomer(customerIds));
-      dispatch(getAllCitiesByCustomer(customerIds));
-      dispatch(allRegionByCustomer(customerIds));
-      dispatch(allSiteByCustomer(customerIds));
-    }
+   
   };
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
