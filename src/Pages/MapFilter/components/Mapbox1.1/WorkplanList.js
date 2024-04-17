@@ -62,6 +62,8 @@ function WorkplanList({ setZoom }) {
     <div>
       <FilterDestinations setZoom={setZoom} />
       <Expand
+    defaultValue={true}
+
         ExpandView={
           <Box
             p={"18px 0"}

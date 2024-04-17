@@ -227,6 +227,8 @@ function VehicleRoute({
         <Box display={"flex"} alignItems={"center"}></Box>
         <FilterDestinations setZoom={setZoom} />
         <Expand
+    defaultValue={true}
+
           ExpandView={
             <Box
               p={"18px 0"}

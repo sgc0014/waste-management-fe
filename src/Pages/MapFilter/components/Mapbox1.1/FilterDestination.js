@@ -20,6 +20,7 @@ import { styled } from "@mui/system";
 import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Expand from "./components/Expand";
+import Places from "../../../../assets/images/Places.svg";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -49,7 +50,7 @@ const Typography3 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
   fontSize: "16px",
-  fontWeight: 600,
+  fontWeight: 500,
   lineHeight: "36px",
 }));
 function FilterDestinations({ setZoom }) {
@@ -176,6 +177,7 @@ function FilterDestinations({ setZoom }) {
 
   return (
     <Expand
+      defaultValue={true}
       ExpandView={
         <Box ml={"8px"}>
           <Box
@@ -210,14 +212,14 @@ function FilterDestinations({ setZoom }) {
             </Box>
           </Box>
           <Box position={"relative"}>
-            <Box position={"absolute"} left={"-15px"} top={"21px"}>
+            <Box position={"absolute"} left={"-15px"} top={"-5px"}>
               {/* {isScrollable && ( */}
               <IconButton onClick={scrollToRight}>
                 <KeyboardArrowLeft />
               </IconButton>
               {/* )} */}
             </Box>
-            <Box position={"absolute"} right={"-15px"} top={"21px"}>
+            <Box position={"absolute"} right={"-9px"} top={"-6px"}>
               {/* {isScrollable && ( */}
               <IconButton onClick={scrollToLeft}>
                 <KeyboardArrowRight />
@@ -246,98 +248,78 @@ function FilterDestinations({ setZoom }) {
                   .map((item) => {
                     let selected = searchValue;
                     return (
-                      <Box key={item?.id} sx={{ cursor: "pointer" }}>
-                        <Box
-                          display="flex"
-                          justifyContent={"center"}
-                          alignItems="center"
-                          width="72px"
-                          borderRadius={"12px"}
-                          height="72px"
-                          bgcolor="#F8F8F8"
-                          position="relative"
-                          margin={"0 auto"}
-                          sx={{
-                            border: selected?.includes(item?.name)
-                              ? "1px solid "
-                              : "none",
-                            borderColor: selected?.includes(item?.name)
-                              ? "success.main"
-                              : "none",
-                          }}
-                          onClick={() => {
-                            console.log("selected", selected, item);
-                            if (activeData?.id !== "Country") {
-                              if (selected?.includes(item?.name)) {
-                                handleSearchInput();
-                              } else {
-                                handleSearchInput(item?.name);
-                              }
+                      <Tooltip PopperProps={{style:{zIndex:99999}}} sx={{zIndex:99999}} title={item?.name}>
+                        <Box key={item?.id} sx={{ cursor: "pointer" }}>
+                          <Box
+                            display="flex"
+                            justifyContent={"center"}
+                            alignItems="center"
+                            minWidth={
+                              selected?.includes(item?.name) ? "104px" : "75px"
                             }
-
-                            // handleFilter(false)
-                          }}
-                        >
-                          <Typography3
-                            color={
-                              selected?.includes(item?.name)
-                                ? "success.main"
-                                : "black"
+                            borderRadius={"5px"}
+                            height="31px"
+                            bgcolor={
+                              selected?.includes(item?.name) ? "#fff" : "#eee"
                             }
-                            variant="body1"
-                            sx={{ fontSize: "1.5rem" }}
-                          >
-                            {translate(item?.name).slice(0, 2).toUpperCase()}
-                          </Typography3>
-                          {selected?.includes(item?.name) && (
-                            <CheckCircle
-                              sx={{
-                                color: "success.main",
-                                position: "absolute",
-                                bottom: "6px",
-                                right: "4px",
-                              }}
-                            />
-                          )}
-                          {selected?.includes(item?.name) && (
-                            <IconButton
-                              sx={{
-                                position: "absolute",
-                                top: "2px",
-                                right: "2px",
-                                bgcolor: "#E6E6E6",
-                                padding: "4px",
-                              }}
-                            >
-                              <Close
-                                sx={{
-                                  color: "text.primary",
-                                  fontSize: "8px",
-                                }}
-                              />
-                            </IconButton>
-                          )}
-                        </Box>
-                        <Tooltip title={translate(item.name)}>
-                          <Typography
-                            color={
-                              selected?.includes(item?.name)
-                                ? "success.main"
-                                : "black"
-                            }
+                            position="relative"
+                            margin={"0 auto"}
                             sx={{
-                              fontSize: "12px",
-                              maxWidth: "97px",
-                              margin: "0 auto",
-                              fontWeight: 500,
-                              paddingLeft: "4px",
+                              border: selected?.includes(item?.name)
+                                ? "1px solid #dddd"
+                                : "1px solid #dddd",
+                            }}
+                            onClick={() => {
+                              console.log("selected", selected, item);
+                              if (activeData?.id !== "Country") {
+                                if (selected?.includes(item?.name)) {
+                                  handleSearchInput();
+                                } else {
+                                  handleSearchInput(item?.name);
+                                }
+                              }
+
+                              // handleFilter(false)
                             }}
                           >
-                            {translate(item?.name)?.slice(0, 8)}{" "}
-                            {item?.name.length >= 8 ? "..." : ""}
-                          </Typography>
-                        </Tooltip>
-                      </Box>
+                            <Typography3
+                              color={
+                                selected?.includes(item?.name)
+                                  ? "success.main"
+                                  : "black"
+                              }
+                              variant="body1"
+                              sx={{ fontSize: "12px", marginRight: "7px" }}
+                            >
+                              {item?.name?.slice(0, 5)}{" "}
+                              {item?.name.length >= 5 ? "..." : ""}
+                            </Typography3>
+                            {selected?.includes(item?.name) && (
+                              <IconButton
+                                sx={{
+                                  bgcolor: "#E6E6E6",
+                                  padding: "4px",
+                                }}
+                              >
+                                <Close
+                                  sx={{
+                                    color: "text.primary",
+                                    fontSize: "10px",
+                                  }}
+                                />
+                              </IconButton>
+                            )}
+                            {selected?.includes(item?.name) && (
+                              <CheckCircle
+                                sx={{
+                                  color: "success.main",
+                                  fontSize: "17px",
+                                }}
+                              />
+                            )}
+                          </Box>
+                        </Box>
+                      </Tooltip>
                     );
                   })}
             </Box>
@@ -346,9 +328,12 @@ function FilterDestinations({ setZoom }) {
       }
       CollapseView={
         <Box display={"flex"} alignItems={"center"} gap={"4px"}>
-          <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
-            Place:
-          </Typography>
+          <Box display={"flex"} alignItems={"center"} gap={"8px"}>
+            <img src={Places} alt="place" />
+            <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
+              Place:
+            </Typography>
+          </Box>
           <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
             {searchValue}
           </Typography>
