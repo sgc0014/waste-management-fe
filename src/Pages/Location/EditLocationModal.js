@@ -16,7 +16,7 @@ import GoogleCustomMap from "./../../Components/Map/GoogleCustomMap";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 import { CheckIsItAccessible } from "../../Helper";
-import { getLocationTypesListByCustomer } from "../../Redux/Action/locationAction";
+import { getLocationTypesListByCustomer, getSingleLocation } from "../../Redux/Action/locationAction";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 import {
   getLanguageBasedAlignmentTable,
@@ -31,7 +31,7 @@ import { toast } from "react-toastify";
 function EditLocationModel(props) {
   const { locationDetails } = props;
   const dispatch = useDispatch();
-  const { allLocationType } = useSelector((state) => state.locationReducer);
+  const { allLocationType ,singlelocationDetail} = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone ,singleZone} = useSelector((state) => state.zoneReducer);
   const { Cities, allCity, selectedCityDetails} = useSelector((state) => state.cityReducer);
@@ -91,35 +91,59 @@ function EditLocationModel(props) {
     CheckIsItAccessible("assignCustomer", "customer") &&
       dispatch(getAllCustomerNamesList());
   }, []);
+
+useEffect(() => {
+ if(locationDetails){
+  dispatch(getSingleLocation(locationDetails?.id))
+ }
+}, [locationDetails])
+
+
   useEffect(() => {
-    const customer_ids = locationDetails?.customer?.map((data) => data.id);
+    if(singlelocationDetail){
+
+    const customer_ids = singlelocationDetail?.customer?.map((data) => data.id);
     setCustomerIds(customer_ids);
-    setLocationName(locationDetails?.name);
-    setLocationType(locationDetails?.type || "");
-    setDescription(locationDetails?.description);
-    setAddress(locationDetails?.address);
+    setLocationName(singlelocationDetail?.name);
+    setLocationType(singlelocationDetail?.type || "");
+    setDescription(singlelocationDetail?.description);
+    setAddress(singlelocationDetail?.address);
     setRegion(
-      locationDetails?.link_region ? [locationDetails?.link_region] : []
+      singlelocationDetail?.link_region ? [singlelocationDetail?.link_region] : []
     );
-    setCities(locationDetails?.link_city ? [locationDetails?.link_city] : []);
-    setZones(locationDetails?.link_zone ? [locationDetails?.link_zone] : []);
-    setSite(locationDetails?.link_site ? [locationDetails?.link_site] : []);
+    setCities(singlelocationDetail?.link_city ? [singlelocationDetail?.link_city] : []);
+    setZones(singlelocationDetail?.link_zone ? [singlelocationDetail?.link_zone] : []);
+    setSite(singlelocationDetail?.link_site ? [singlelocationDetail?.link_site] : []);
     setCreatedBy(
-      locationDetails?.created_by?.username +
+      singlelocationDetail?.created_by?.username +
         " " +
-        moment(locationDetails?.createdAt).format("DD-MM-YYYY")
+        moment(singlelocationDetail?.createdAt).format("DD-MM-YYYY")
     );
-    setGeofenceRadius(locationDetails?.geofence_radius ?? 500);
+    setGeofenceRadius(singlelocationDetail?.geofence_radius ?? 500);
     setCoords({
-      lat: locationDetails?.latitude,
-      lng: locationDetails?.longitude,
+      lat: singlelocationDetail?.latitude,
+      lng: singlelocationDetail?.longitude,
     });
-    setLatitude(locationDetails?.latitude);
-    setLongitude(locationDetails?.longitude);
+    setLatitude(singlelocationDetail?.latitude);
+    setLongitude(singlelocationDetail?.longitude);
     setCustomerGroups(
-      locationDetails?.customer ? locationDetails?.customer : []
+      singlelocationDetail?.customer ? singlelocationDetail?.customer : []
     );
-  }, [locationDetails]);
+  }
+  }, [singlelocationDetail]);
+
+  useEffect(() => {
+    if (customerGroups && customerGroups.length) {
+      
+      const customerIds = customerGroups.map((customer) => customer.id);
+      dispatch(allZoneByCustomer(customerIds));
+      dispatch(getAllCitiesByCustomer(customerIds));
+      dispatch(allRegionByCustomer(customerIds));
+      dispatch(allSiteByCustomer(customerIds));
+    
+    }
+  }, [customerGroups]);
+
 
   useEffect(() => {
     if (cities && cities.length) {
@@ -168,20 +192,7 @@ function EditLocationModel(props) {
     setCities([]);
     setSite([]);
     setSite([]);
-    const customerIds = selectedCustomerList.map(
-      (selectedCustomerDetails) => selectedCustomerDetails.id
-    );
-    setCustomerIds(customerIds);
-    if (
-      customerIds?.length > 0 &&
-      CheckIsItAccessible("assignCustomer", "customer")
-    ) {
-      dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
-      dispatch(allRegionByCustomer(customerIds));
-      dispatch(allZoneByCustomer(customerIds));
-      dispatch(getAllCitiesByCustomer(customerIds));
-      dispatch(allSiteByCustomer(customerIds));
-    }
+   
   };
 
   const handleAssignCities = (selectedTypeList = []) => {
@@ -379,10 +390,13 @@ function EditLocationModel(props) {
                 singleSelect
                 options={
                   zones.length !== 0
-                    ? singleZone?.results?.linked_cities
-                    : customerGroups.length === 0
-                    ? Cities
-                    : allCity?.results
+                  ? singleZone?.results?.linked_cities
+                 : region.length !== 0
+                  ? selectedRegionDetails?.results?.linked_cities
+                  : customerGroups.length === 0
+                  ? Cities
+                  : allCity?.results
+                
                 }
                 displayValue={"name"}
                 selectedValues={cities}
@@ -395,11 +409,13 @@ function EditLocationModel(props) {
               <CustomMultiSelect
                 singleSelect
                 options={
-                  cities.length !== 0
+               
+                    cities.length !== 0
                     ? selectedCityDetails?.results?.linked_zones
-                    : customerGroups.length === 0
-                    ? Zones
-                    : allZone?.results
+                    : region.length !== 0
+                    ? selectedRegionDetails?.results?.linked_zones
+                    :
+                    Zones
                 }
                 displayValue={"name"}
                 selectedValues={zones}

@@ -36,6 +36,7 @@ import {
   ADD_ALL_LOCATIONS,
   REMOVE_ALL_LOCATIONS,
   UPDATE_ALL_LOCATIONS,
+  GET_SINGLE_LOCATION_DETAIL,
 } from "./types.js";
 import {  toast } from "react-toastify";
 
@@ -188,6 +189,18 @@ export const getAllcustomersLocationTypes = (allLocationTypes) => {
   return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };
 };
 
+// Get single location group
+export const getSingleLocation = (id) => (dispatch) =>
+  axios
+    .get("/location/accessSingleLocation/" + id + "/")
+    .then((response) => dispatch(getSingleLocationDetail(response.data)));
+
+export const getSingleLocationDetail = (SingleLocationGroup) => {
+  return {
+    type: GET_SINGLE_LOCATION_DETAIL,
+    payload: SingleLocationGroup,
+  };
+};
 // Get single location group
 export const getSingleLocationGroup = (id) => (dispatch) =>
   axios

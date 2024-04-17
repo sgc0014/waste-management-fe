@@ -1257,6 +1257,7 @@ export function TreeTable(props) {
                 </TableRow>
               </TableHead>
               <TableBody>
+                {console.log('reportsData',reportsData,reportsData[row["EVENT_ID"]])}
                 {reportsData[row["EVENT_ID"]] &&
                   reportsData[row["EVENT_ID"]]
                     .sort((a, b) => {
