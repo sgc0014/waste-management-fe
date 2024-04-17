@@ -33,6 +33,7 @@ import {
   getVehicalSchedules,
   getAllVehicleLimited,
   allVehicleByCustomer,
+  getSingleVehicleGroup,
 } from "../../Redux/Action/fleetAction.js";
 import {
   getAllCitiesWithLimitedData,
@@ -76,10 +77,12 @@ import { Divider } from "@mui/material";
 import {
   allRegionByCustomer,
   getAllRegionWithLimitedData,
+  getRegionLinked,
 } from "@/Redux/Action/regionAction";
 import {
   allSiteByCustomer,
   getAllSitesWithLimitedData,
+  getSiteLinked,
 } from "@/Redux/Action/siteAction";
 
 let PageSize = 10;
@@ -100,7 +103,8 @@ function VehicleGroups() {
   const { Locations, allLocationType } = useSelector(
     (state) => state.locationReducer
   );
-  const { Zones ,singleZone} = useSelector((state) => state.zoneReducer);
+  const { Zones ,singleZone,allZone} = useSelector((state) => state.zoneReducer);
+
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -113,6 +117,7 @@ function VehicleGroups() {
     deletedSelectedVehicleGroup,
     createdByOfVehiclesGroupsList,
     vehicleSchedule,
+    singleVehicleGroup:storeSingleVehicleGroup
   } = useSelector((state) => state.fleetReducer);
 
   const { allRegion, Region, selectedRegionDetails } = useSelector(
@@ -382,10 +387,10 @@ function VehicleGroups() {
       return false;
     }
     if (
-      city.length === 0 &&
-      zone.length === 0 &&
-      region.length === 0 &&
-      site.length === 0
+      city && city.length === 0 &&
+      zone && zone.length === 0 &&
+      region && region.length === 0 &&
+      site && site.length === 0
     ) {
       toast.error("Please select atleast one city or zone or region or site");
       return false;
@@ -498,9 +503,16 @@ function VehicleGroups() {
 
   const handleUpdateVehicleGroup = () => {
     const validateStatus = validateVehicleGroupDetails({
+   
       VehicleGroupName,
       SelectedVehicle,
       VehicleCustomer,
+      currency,
+      hourlyCost,
+      city: VehicleCity,
+      site,
+      region,
+      zone: VehicleZone,
     });
     // let tempCities = [];
     let tempCustomers = [];
@@ -586,6 +598,48 @@ function VehicleGroups() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdatedVehicleGroup]);
 
+
+  useEffect(() => {
+    if (VehicleCity && VehicleCity.length) {
+      const cityIds = VehicleCity.map((v) => v.id);
+      const zoneIds = VehicleZone.map((v) => v.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      dispatch(getCityLinked(cityIds, customerIds));
+      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
+    }
+  }, [VehicleCity]);
+
+  useEffect(() => {
+    if (VehicleZone && VehicleZone.length) {
+      const cityIds = VehicleCity.map((v) => v.id);
+      const zoneIds = VehicleZone.map((v) => v.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+      console.log("customerIds", VehicleCustomer);
+      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
+      dispatch(getLinkedZone(zoneIds, customerIds));
+    }
+  }, [VehicleZone]);
+
+  useEffect(() => {
+    if (site && site.length) {
+      const siteIds = site.map((v) => v.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
+    }
+  }, [site]);
+
+  useEffect(() => {
+    if (region && region.length) {
+      const regionIds = region.map((v) => v.id);
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
+    }
+  }, [region]);
+
+
   useEffect(() => {
     var tempCustomers = [];
     allCustomer?.results?.forEach((custData) => {
@@ -628,12 +682,21 @@ function VehicleGroups() {
   };
   /* end working hours checkbox */
 
+  useEffect(() => {
+  if(storeSingleVehicleGroup){
+    setSingleVehicleGroup(storeSingleVehicleGroup);
+
+  }else{
+    setSingleVehicleGroup({})
+  }
+  }, [storeSingleVehicleGroup])
+  
+
   const handleEditViewAction = (type, id, data) => {
     setActionId(id);
     setActionType(type);
     handleShow();
-    setSingleVehicleGroup(data);
-    // dispatch(getSingleVehicleGroup(id));
+    dispatch(getSingleVehicleGroup(id));
   };
 
   const handleDeleteAction = (id) => {
@@ -1135,9 +1198,13 @@ function VehicleGroups() {
                           <Form.Label>{translate("Link Zone")}</Form.Label>
                           <CustomMultiSelect
                             options={
+                             
+
                               VehicleCity.length !== 0
                               ? selectedCityDetails?.results?.linked_zones
-                              : Zones
+                              : VehicleCustomer.length === 0
+                              ? Zones
+                              : allZone?.results
 
                             }
                             displayValue="name"

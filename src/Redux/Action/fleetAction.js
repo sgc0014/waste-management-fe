@@ -245,6 +245,7 @@ export const getAddVehicleGroupErrorResponse = (AddedVehicle) => {
   };
 };
 
+
 // Get single vehicle group
 export const getSingleVehicleGroup = (id) => (dispatch) =>
   axios
