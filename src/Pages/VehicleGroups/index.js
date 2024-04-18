@@ -562,7 +562,7 @@ function VehicleGroups() {
       link_region: tempRegion,
       link_site: tempSite,
       link_location_type: tempLocationType,
-      link_location: tempLocation,
+      // link_location: tempLocation,
       link_object: tempObject,
       driver: driver,
       hourly_cost: hourlyCost,
