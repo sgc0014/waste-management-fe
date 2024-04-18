@@ -100,7 +100,7 @@ export const AddPolicyTo = memo(
         name: "Container",
         options:
           allContainers ?
-          allContainers?.map((d) => ({ ...d, name: d?.container_name })): [],
+          allContainers?.map((d) => ({ ...d, name: d?.container_name ?? d?.name })): [],
         selected: containers ?? [],
       },
       {

@@ -361,7 +361,7 @@ export const validateContainerDetails = (containerProps) => {
     toast.error('Please enter empty alarm');
     return false;
   }
-  if (!customer) {
+  if (  CheckIsItAccessible('assignCustomer', 'customer') && !customer) {
     toast.error('Please select customer');
     return false;
   }
@@ -462,7 +462,7 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
     toast.error('Please enter empty alarm');
     return false;
   }
-  if (!customer) {
+  if (  CheckIsItAccessible('assignCustomer', 'customer') && !customer) {
     toast.error('Please select customer');
     return false;
   }

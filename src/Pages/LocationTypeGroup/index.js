@@ -584,7 +584,7 @@ function LocationTypeGroup() {
                               <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.username}</td>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="date-data">
-                                  {moment(data.updated_at).format(
+                                  {moment(data.created_at).format(
                                     'DD-MM-YYYY hh:mm:ss'
                                   )}
                                 </p>

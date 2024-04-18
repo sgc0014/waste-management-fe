@@ -326,7 +326,7 @@ useEffect(() => {
         locationType: locationId,
         customerIds,
         city: cities ? cities[0]?.id : null,
-        zones: zones ? zones[0]?.id : null,
+        zone: zones ? zones[0]?.id : null,
         region: region ? region[0]?.id : null,
         site: site ? site[0]?.id : null,
       });
