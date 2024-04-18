@@ -64,7 +64,7 @@ export const DeleteSelectedContainerGroup = async (ids) => {
 };
 
 export const updateSingleContainerGroup = async (id, data) => {
-  return await axios.patch(`container/updateSingleContainerGroup/${id}/`, data);
+  return await axios.put(`container/updateSingleContainerGroup/${id}/`, data);
 };
 export const getSingleContainerGroupDetail = async (id) => {
   return await axios.get(`container/accessSingleContainerGroup/${id}/`);
