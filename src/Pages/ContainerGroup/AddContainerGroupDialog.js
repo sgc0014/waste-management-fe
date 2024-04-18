@@ -62,7 +62,7 @@ export const AddContainerGroupDialog = (props) => {
   const { allSite, Sites, selectedSiteDetails } = useSelector(
     (state) => state.siteReducer
   );
-  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
+  const { Zones, allZone,singleZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity, selectedCityDetails } = useSelector(
     (state) => state.cityReducer
   );
@@ -274,45 +274,6 @@ export const AddContainerGroupDialog = (props) => {
     }
   }, [VehicleCustomer]);
 
-  useEffect(() => {
-    if (selectedCity && selectedCity.length) {
-      const cityIds = selectedCity.map((v) => v.id);
-      const zoneIds = selectedZone.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      dispatch(getCityLinked(cityIds, customerIds));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [selectedCity]);
-
-  useEffect(() => {
-    if (selectedZone && selectedZone.length) {
-      const cityIds = selectedCity.map((v) => v.id);
-      const zoneIds = selectedZone.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
-      dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [selectedZone]);
-
-  useEffect(() => {
-    if (selectedSiteId && selectedSiteId.length) {
-      const siteIds = selectedSiteId.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
-    }
-  }, [selectedSiteId]);
-
-  useEffect(() => {
-    if (selectedRegion && selectedRegion.length) {
-      const regionIds = selectedRegion.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
-    }
-  }, [selectedRegion]);
 
   const { allContainerType } = useSelector((state) => state.containerReducer);
   const handleAddOption = (data, type) => {
@@ -363,6 +324,7 @@ export const AddContainerGroupDialog = (props) => {
       e?.preventDefault();
     }
     setLoading(true);
+    console.log('selectedSiteId',selectedSiteId,'selectedRegion',selectedRegion)
     getAllContainersLimited(
       1,
       99999999,
@@ -371,10 +333,8 @@ export const AddContainerGroupDialog = (props) => {
         ? selectedContainerType?.map((el) => el?.id)?.join(",")
         : null,
       null,
-
       name,
       null,
-
       selectedSiteId ? selectedSiteId?.map((el) => el?.id)?.join(",") : null,
       selectedRegion ? selectedRegion?.map((el) => el?.id).join(",") : null,
       selectedCity ? selectedCity?.map((el) => el?.id).join(",") : null,
@@ -630,9 +590,7 @@ export const AddContainerGroupDialog = (props) => {
                     <div>
                       <CustomMultiSelect
                         options={
-                          selectedCity.length !== 0
-                            ? selectedCityDetails?.results?.linked_zones
-                            : customerGroups.length === 0
+                          customerGroups.length === 0
                             ? Zones
                             : allZone?.results
                         }
@@ -662,15 +620,13 @@ export const AddContainerGroupDialog = (props) => {
                     <div>
                       <CustomMultiSelect
                         options={
-                          selectedCity.length !== 0
-                            ? selectedCityDetails?.results?.linked_regions
-                            : customerGroups.length === 0
-                            ? Region
-                            : allRegion?.results
+                         customerGroups.length === 0
+                          ? Region
+                          : allRegion?.results
                         }
                         displayValue="name"
                         placeholder={"Region"}
-                        title={"Reason"}
+                        title={"Region"}
                         selectedValues={selectedRegion}
                         onSelect={(data) => {
                           if (
@@ -691,16 +647,13 @@ export const AddContainerGroupDialog = (props) => {
                     </div>
                   </div>
                   <div className="col-lg-4" style={{ marginBottom: "10px" }}>
+                    {console.log('selectedSiteId',selectedSiteId,selectedZone)}
                     <div style={{ marginBottom: "10px" }}>
                       <CustomMultiSelect
                         options={
-                          selectedRegion.length !== 0
-                            ? selectedRegionDetails?.results?.linked_sites
-                            : selectedCity.length !== 0
-                            ? selectedCityDetails?.results?.linked_sites
-                            : customerGroups.length === 0
-                            ? Sites
-                            : allSite?.results
+                         customerGroups.length === 0
+                          ? Sites
+                          : allSite?.results
                         }
                         displayValue="name"
                         placeholder={"SiteID"}
