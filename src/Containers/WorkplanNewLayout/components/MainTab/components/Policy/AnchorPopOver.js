@@ -28,7 +28,7 @@ export const AnchorPopOver = ({
   name,
 }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
-  console.log("previewMode", previewMode);
+  console.log("options", options);
 
   const open = Boolean(anchorEl);
 
@@ -155,9 +155,10 @@ export const AnchorPopOver = ({
 
             {options &&
               isArray(options) &&
+              !!options.length &&
               options
                 .filter((el) =>
-                  nestedOptions
+                  nestedOptions && el?.name
                     ? el?.name.toLowerCase().includes(search.toLowerCase())
                     : el.toLowerCase().includes(search.toLowerCase())
                 )

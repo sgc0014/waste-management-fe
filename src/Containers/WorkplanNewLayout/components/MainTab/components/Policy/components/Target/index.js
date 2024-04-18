@@ -7,7 +7,7 @@ import {
   styled,
   Button,
 } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import CustomSlider from "../Threshold/CustomSlider";
 import SliderItem from "../SliderItem";
 import { ContainedButton } from "@/Components/Buttons";
@@ -19,6 +19,7 @@ import {
 import { max } from "lodash";
 import { translate } from "@/helpers/common";
 import { toast } from "react-toastify";
+import { getAllContainersCount } from "@/API/Container/Container";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -29,59 +30,104 @@ const Typography3 = styled(MuiTypography, {
   color: active ? theme.palette.success.main : "black",
   whiteSpace: "nowrap",
 }));
-function Target({ setActiveTab }) {
+function Target({
+  containerGroup,
+  containerCities,
+  containerZones,
+  containerRegion,
+  containerSite,
+  containers,
+}) {
   const dispatch = useDispatch();
 
-  const { previewMode, target, selectedRuleList,
-    containersCount, thresholdList
-  } = useSelector(
-    (state) => state.workplanReducer
-  );
+  const {
+    previewMode,
+    target,
+    selectedRuleList,
+    containersCount,
+    thresholdList,
+  } = useSelector((state) => state.workplanReducer);
   const {
     collectedContainerNumber,
     collectedContainerPercentage,
     collectedWeight,
     workingHours,
     stateActiveTasks = [],
-    total_planned
+    total_planned,
   } = target;
 
   const { allContainersLimited: allContainers, allContainersGroupLimited } =
-  useSelector((state) => state.containerReducer);
+    useSelector((state) => state.containerReducer);
 
-  const taskList = [
-    {
-      name:translate("Collected Containers (num)"),
-      range: collectedContainerNumber,
-      id: "collectedContainerNumber",
-      customMinValue: 0,
-      customMaxValue: allContainers.length ,
-    },
-    // {
-    //   name: "Collected Containers (%)",
-    //   range: collectedContainerPercentage,
-    //   id: "collectedContainerPercentage",
-    //   customMinValue: 0,
-    //   customMaxValue: 100,
-    // },
-    {
-      name: translate("Collected Weight(Tn)"),
-      range: collectedWeight,
-      id: "collection_container_weight",
-      customMinValue: 0,
-      customMaxValue: 30,
-    },
-    {
-      name: translate("Working Hours (Hr)"),
-      range: workingHours,
-      id: "workingHours",
-      customMinValue: 0,
-      customMaxValue: 18,
-    },
-  ];
+    const taskList = [
+      {
+        name: translate("Collected Containers (num)"),
+        range: collectedContainerNumber,
+        id: "collectedContainerNumber",
+        customMinValue: 0,
+        customMaxValue: containersCount,
+      },
+      // {
+      //   name: "Collected Containers (%)",
+      //   range: collectedContainerPercentage,
+      //   id: "collectedContainerPercentage",
+      //   customMinValue: 0,
+      //   customMaxValue: 100,
+      // },
+      {
+        name: translate("Collected Weight(Tn)"),
+        range: collectedWeight,
+        id: "collection_container_weight",
+        customMinValue: 0,
+        customMaxValue: 30,
+      },
+      {
+        name: translate("Working Hours (Hr)"),
+        range: workingHours,
+        id: "workingHours",
+        customMinValue: 0,
+        customMaxValue: 18,
+      },
+    ];
 
-  console.log("taskList", taskList,allContainers);
+  useEffect(() => {
+   
+    getAllContainersCount({
+      site: containerSite ? containerSite.map(el => el?.id).join(","):[],
+      region: containerRegion ? containerRegion.map(el => el?.id).join(","):[],
+      group: containerGroup ? containerGroup.map(el => el?.id).join(","):[],
+      container: containers ? containers.map(el => el?.id).join(","):[],
+    })
+      .then((res) => {
+        dispatch(
+          setWorkplanAllFilter({
+            containersCount: res?.data?.container_count,
+            
+          })
+        );
 
+      
+    
+      })
+      .catch((err) => {
+        dispatch(
+          setWorkplanAllFilter({
+            containersCount: 0,
+            
+          })
+        )
+        
+      });
+  }, [ containerGroup,
+    containerCities,
+    containerZones,
+    containerRegion,
+    containerSite,
+    containers,]);
+
+ 
+
+  console.log("taskList", taskList, allContainers);
 
   const handleValueChange = (value, field) => {
     dispatch(
@@ -97,7 +143,7 @@ function Target({ setActiveTab }) {
 
   return (
     <Box
-      mt={'6px'}
+      mt={"6px"}
       pb={"1rem"}
       sx={{
         display: "flex",
@@ -167,7 +213,6 @@ function Target({ setActiveTab }) {
             ))}
         </Box>
       </Box>
-     
     </Box>
   );
 }

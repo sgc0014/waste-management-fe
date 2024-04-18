@@ -573,6 +573,12 @@ function CreatePolicy({
                     stateSelectedMeasure={stateSelectedMeasure}
                     setSelectedMeasure={setSelectedMeasure}
                     setActiveTab={setActiveTab}
+                    containerGroup={containerGroup}
+                    containerCities={containerCities}
+                    containerZones={containerZones}
+                    containerRegion={containerRegion}
+                    containerSite={containerSite}
+                    containers={containers}
                   />
                 </>
               ) : value === 2 ? (
