@@ -38,6 +38,8 @@ function Target({
   containerSite,
   containers,
 }) {
+  {console.log('containerCities',containerCities)}
+
   const dispatch = useDispatch();
 
   const {
@@ -55,6 +57,8 @@ function Target({
     stateActiveTasks = [],
     total_planned,
   } = target;
+  const { AuthData } = useSelector((state) => state.authReducer);
+
 
   const { allContainersLimited: allContainers, allContainersGroupLimited } =
     useSelector((state) => state.containerReducer);
@@ -93,10 +97,13 @@ function Target({
   useEffect(() => {
    
     getAllContainersCount({
+      city: containerCities ? containerCities.map(el => el?.id).join(","):[],
+      zone: containerZones ? containerZones.map(el => el?.id).join(","):[],
       site: containerSite ? containerSite.map(el => el?.id).join(","):[],
       region: containerRegion ? containerRegion.map(el => el?.id).join(","):[],
       group: containerGroup ? containerGroup.map(el => el?.id).join(","):[],
       container: containers ? containers.map(el => el?.id).join(","):[],
+      customerId:AuthData?.userDetails?.customer_id ?? null
     })
       .then((res) => {
         dispatch(
