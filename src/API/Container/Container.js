@@ -72,7 +72,7 @@ export const getAllContainersCount = async (
 ) => {
   let url = `/container/total_container_count/?`;
 
-  if (customerId && customerId?.length > 0) url += `&customer_id=${customerId}`;
+  if (customerId) url += `&customer_id=${customerId}`;
   if (city && city?.length > 0) url += `&city=${city}`;
   if (zone && zone?.length > 0) url += `&zone=${zone}`;
   if (site && site?.length > 0) url += `&site=${site}`;
