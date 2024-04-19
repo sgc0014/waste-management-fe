@@ -112,23 +112,23 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "SERIAL",
       },
       {
-        id: "START_TIME",
+        id: "EVENT_START",
         numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("EVENT_START"),
-        visible: inputReportsData_main_hideHeaders.includes("START_TIME")
+        visible: inputReportsData_main_hideHeaders.includes("EVENT_START")
           ? false
           : true,
         sortKey: "EVENT_START",
       },
       {
-        id: "END_TIME",
+        id: "EVENT_END",
         numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("EVENT_END"),
-        visible: inputReportsData_main_hideHeaders.includes("END_TIME")
+        visible: inputReportsData_main_hideHeaders.includes("EVENT_END")
           ? false
           : true,
         sortKey: "EVENT_END",
