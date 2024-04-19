@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import {
   Col,
   Row,
@@ -84,6 +84,10 @@ import {
 } from '@/Redux/Action/siteAction'
 import { getAllVehicleTypes } from '@/Redux/Action/fleetTypeAction'
 import { isEmpty } from 'lodash'
+import useCityList from '@/hooks/useCityPlaces'
+import useZonePlaces from '@/hooks/useZonePlaces'
+import useRegionPlaces from '@/hooks/useRegionPlaces'
+import useSitePlaces from '@/hooks/useSitePlaces'
 
 let PageSize = 10
 
@@ -100,11 +104,11 @@ function Vehicles () {
   const { Locations, allLocationType, allLocationByCustomer } = useSelector(
     state => state.locationReducer
   )
-  const { Zones, singleZone } = useSelector(state => state.zoneReducer)
+  const { Zones,allZone } = useSelector(state => state.zoneReducer)
   const { allCustomer, allCustomerNamesList } = useSelector(
     state => state.userReducer
   )
-  const { Cities, selectedCityDetails,allCity } = useSelector(
+  const { Cities,allCity } = useSelector(
     state => state.cityReducer
   )
   const { Drivers } = useSelector(state => state.driverReducer)
@@ -176,7 +180,7 @@ function Vehicles () {
   const [initial, setInitial] = useState(true)
   const [region, setRegion] = useState([])
   const [site, setSite] = useState([])
-  const { allRegion, Region, selectedRegionDetails } = useSelector(
+  const { allRegion, Region,  } = useSelector(
     state => state.regionReducer
   )
   const { allSite, Sites } = useSelector(state => state.siteReducer)
@@ -203,6 +207,40 @@ function Vehicles () {
   }
   const [AddVehicleWorkingHours, setAddVehicleWorkingHours] =
     useState(scheValue)
+
+
+  const memoizedZone = useMemo(() => VehicleZone || [], [VehicleZone]);
+  const memoizedSite = useMemo(() => site || [], [site]);
+  const memoizedRegion = useMemo(() => region || [], [region]);
+  const memoizedCustomer = useMemo(
+    () => VehicleCustomer || [],
+    [VehicleCustomer]
+  );
+
+  const { linkedCity } = useCityList(
+    memoizedZone,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedZone } = useZonePlaces(
+    VehicleCity,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedRegion } = useRegionPlaces(
+    VehicleCity,
+    memoizedSite,
+    memoizedZone,
+    memoizedCustomer
+  );
+  const { linkedSite } = useSitePlaces(
+    VehicleCity,
+    memoizedRegion,
+    memoizedZone,
+    memoizedCustomer
+  );
 
   const deleteModalHandleClose = () => deleteModaSetShow(false)
   const deleteModalhandleShow = () => deleteModaSetShow(true)
@@ -518,46 +556,6 @@ function Vehicles () {
   }, [CheckboxList])
   /* end checkbox */
 
-
-  useEffect(() => {
-    if (VehicleCity && VehicleCity.length) {
-      const cityIds = VehicleCity.map((v) => v.id);
-      const zoneIds = VehicleZone.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      dispatch(getCityLinked(cityIds, customerIds));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [VehicleCity]);
-
-  useEffect(() => {
-    if (VehicleZone && VehicleZone.length) {
-      const cityIds = VehicleCity.map((v) => v.id);
-      const zoneIds = VehicleZone.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-      console.log("customerIds", VehicleCustomer);
-      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
-      dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [VehicleZone]);
-
-  useEffect(() => {
-    if (site && site.length) {
-      const siteIds = site.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
-    }
-  }, [site]);
-
-  useEffect(() => {
-    if (region && region.length) {
-      const regionIds = region.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
-    }
-  }, [region]);
 
   /* start working hours checkbox */
   const handleWorkingHoursChange = (e, type) => {
@@ -1010,27 +1008,7 @@ function Vehicles () {
     }
   }, [VehicleCustomer])
 
-  useEffect(() => {
-    if (VehicleCity && VehicleCity.length) {
-      const cityIds = VehicleCity.map(v => v.id)
-      const zoneIds = VehicleZone.map(v => v.id)
-      const customerIds = VehicleCustomer.map(customer => customer.id)
 
-      dispatch(getCityLinked(cityIds, customerIds))
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds))
-    }
-  }, [VehicleCity])
-
-  useEffect(() => {
-    if (VehicleZone && VehicleZone.length) {
-      const cityIds = VehicleCity.map(v => v.id)
-      const zoneIds = VehicleZone.map(v => v.id)
-      const customerIds = VehicleCustomer.map(customer => customer.id)
-
-      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds))
-      dispatch(getLinkedZone(zoneIds, customerIds))
-    }
-  }, [VehicleZone])
 
   useEffect(() => {
     if (region && region.length) {
@@ -1300,8 +1278,11 @@ function Vehicles () {
                         <Form.Group className='mb-3' controlId=''>
                           <Form.Label>{translate('Link_City')}</Form.Label>
                           <CustomMultiSelect
-                            options={ VehicleZone.length !== 0
-                              ? singleZone?.results?.linked_cities
+                            options={ 
+                              VehicleZone.length !== 0 ||
+                              site.length !== 0 ||
+                              region.length !== 0
+                                ? linkedCity?.results 
                               : VehicleCustomer.length === 0
                               ? Cities
                               : allCity?.results}
@@ -1341,9 +1322,13 @@ function Vehicles () {
                           <Form.Label>{translate('Link_Zone')}</Form.Label>
                           <CustomMultiSelect
                             options={
-                              VehicleCity.length !== 0
-                              ? selectedCityDetails?.results?.linked_zones
-                              : Zones
+                              VehicleCity.length !== 0 ||
+                              site.length !== 0 ||
+                              region.length !== 0
+                                ? linkedZone?.results
+                              : VehicleCustomer.length === 0
+                              ? Zones
+                              : allZone?.results
 
                             }
                             displayValue='name'
@@ -1379,13 +1364,13 @@ function Vehicles () {
                         <Form.Label>{translate('Link Region')}</Form.Label>
                         <CustomMultiSelect
                           options={
-                            VehicleZone.length !== 0
-                            ? singleZone?.results?.linked_regions
-                            : VehicleCity.length !== 0
-                            ? selectedCityDetails?.results?.linked_regions
-                            : VehicleCustomer.length === 0
-                            ? Region
-                            : allRegion?.results
+                            VehicleCity.length !== 0 ||
+                  site.length !== 0 ||
+                  VehicleZone.length !== 0
+                    ? linkedRegion?.results
+                    : VehicleCustomer.length === 0
+                    ? Region
+                    : allRegion?.results
                           }
                           displayValue={'name'}
                           selectedValues={region}
@@ -1422,15 +1407,13 @@ function Vehicles () {
                         <Form.Label>{translate('Link Site')}</Form.Label>
                         <CustomMultiSelect
                           options={
-                            region.length !== 0
-                            ? selectedRegionDetails?.results?.linked_sites
-                            : VehicleZone.length !== 0
-                            ? singleZone?.results?.linked_sites
-                            : VehicleCity.length !== 0
-                            ? selectedCityDetails?.results?.linked_sites
-                            : VehicleCustomer.length === 0
-                            ? Sites
-                            : allSite?.results
+                            VehicleCity.length !== 0 ||
+                  region.length !== 0 ||
+                  VehicleZone.length !== 0
+                    ? linkedSite?.results
+                  : VehicleCustomer.length === 0
+                  ? Sites
+                  : allSite?.results
                           }
                           displayValue={'name'}
                           selectedValues={site}

@@ -84,6 +84,7 @@ export const handleDownloadCsv = async (setExporting) => {
   }
 };
 
+
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
 export const getLocationDetail =
   (page, page_size, queryString = "", searchString = "", orderBy = false) =>

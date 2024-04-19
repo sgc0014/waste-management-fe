@@ -43,7 +43,7 @@ const initialState = {
   loading: false,
   siteIdOptions: [],
   allSiteTypesByCustomerResponse: {},
-  selectedSiteDetails: {}
+  linkedSite: {}
 };
 
 const zoneReducer = (state = initialState, action) => {
@@ -87,7 +87,7 @@ const zoneReducer = (state = initialState, action) => {
     case GET_SITE_DETAILS:
       return {
         ...state,
-        selectedSiteDetails: action.payload,
+        linkedSite: action.payload,
       };
 
     case SUCCESS_ADD_SITE:

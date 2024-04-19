@@ -125,19 +125,28 @@ export const getSiteList =
         (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
       axios.get(baseurl).then((response) => dispatch(getAllSites(response.data)));
     };
-export const getSiteLinked = (ids,cutomer_ids) => (dispatch,getState) => {
- {
+
+export const getSiteLinked = ({zoneIds,regionIds,cityIds, customerIds}) => (dispatch,getState) => {
   const {AuthData} = getState().authReducer
-  
+
   axios
-    .get(`/site_area/allPlacesSite/?site_id=${ids.join(',')}&customer_id=${cutomer_ids && cutomer_ids.length ? cutomer_ids.join(','):  AuthData?.userDetails?.customer_id ?  AuthData?.userDetails?.customer_id :undefined}`)
+    .get(`/site_area/allSiteByPlaces/`, {
+      params: {
+        zone_id: zoneIds ? zoneIds.join(","):null,
+        region_id: regionIds ? regionIds.join(","):null,
+        city_id: cityIds && !!cityIds.length ? cityIds.join(","):null,
+        customer_id:
+          customerIds && !!customerIds.length
+            ? customerIds.join(",")
+            :AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id : undefined,
+      },
+    })
     .then((response) => {
       if (response.status === 200) {
         dispatch(getSiteDetailsResponse(response.data));
       }
     })
-    .catch((e) => {
-    });}
+    .catch((e) => {});
 };
 
 export const getSiteDetailsResponse = (city) => {
