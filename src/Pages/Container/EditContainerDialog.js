@@ -96,10 +96,10 @@ export const EditContainerDialog = (props) => {
 
   const [coords, setCoords] = useState({
     lat: props?.singleContainer?.latitude
-      ? parseFloat(props?.singleContainer?.latitude)
+      ? parseFloat(Number(props?.singleContainer?.latitude).toFixed(6))
       : "",
     lng: props?.singleContainer?.latitude
-      ? parseFloat(props?.singleContainer?.longitude)
+      ? parseFloat(Number(props?.singleContainer?.longitude).toFixed(6))
       : "",
   });
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
@@ -948,12 +948,13 @@ export const EditContainerDialog = (props) => {
                         singleSelect
                         options={
                           zones.length !== 0
-                            ? singleZone?.results?.linked_cities
-                           : region.length !== 0
-                            ? selectedRegionDetails?.results?.linked_cities
-                            : customerGroups.length === 0
-                            ? Cities
-                            : allCity?.results
+                          ? singleZone?.results?.linked_cities
+                          :  region.length !== 0
+                          ? selectedRegionDetails?.results?.linked_cities :
+                          
+                          customerGroups.length === 0
+                          ? Cities
+                          : allCity?.results
                         }
                         displayValue={"name"}
                         selectedValues={cities}
@@ -995,11 +996,12 @@ export const EditContainerDialog = (props) => {
                         singleSelect
                         options={
                           cities.length !== 0
-                            ? selectedCityDetails?.results?.linked_zones
-                            : region.length !== 0
-                            ? selectedRegionDetails?.results?.linked_zones
-                            :
-                            Zones
+                          ? selectedCityDetails?.results?.linked_zones
+                          :region.length !== 0
+                          ? selectedRegionDetails?.results?.linked_zones 
+                          : VehicleCustomer.length === 0
+                          ? Zones
+                          : allZone
                         }
                         displayValue={"name"}
                         selectedValues={zones}
@@ -1038,12 +1040,12 @@ export const EditContainerDialog = (props) => {
                         singleSelect
                         options={
                           zones.length !== 0
-                            ? singleZone?.results?.linked_regions
-                            : cities.length !== 0
-                            ? selectedCityDetails?.results?.linked_regions
-                            : customerGroups.length === 0
-                            ? Region
-                            : allRegion?.results
+                          ? singleZone?.results?.linked_regions
+                          : cities.length !== 0
+                          ? selectedCityDetails?.results?.linked_regions
+                          : customerGroups.length === 0
+                          ? Region
+                          : allRegion?.results
                         }
                         displayValue={"name"}
                         selectedValues={region}
