@@ -2878,7 +2878,7 @@ export const filterReport =
             };
 
             dispatch(
-              filterReportSuccess({
+              filterInputReportSuccess({
                 detailed,
               })
             );
@@ -2915,7 +2915,7 @@ export const filterReport =
               cid: authState?.AuthData?.user_id ?? undefined,
             };
             dispatch(
-              filterReportSuccess({
+              filterInputReportSuccess({
                 summary,
               })
             );
@@ -2957,7 +2957,7 @@ export const filterReport =
             cid: authState?.AuthData?.user_id ?? undefined,
           };
           dispatch(
-            filterReportSuccess({
+            filterInputReportSuccess({
               main,
             })
           );
