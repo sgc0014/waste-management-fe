@@ -248,7 +248,6 @@ const LayoutContainer = ({ children }) => {
     dispatch(getAllCitiesWithLimitedData());
     dispatch(getAllZonesWithLimitedData());
     dispatch(getAllVehicleLimited());
-    dispatch(getAllVehiclesTypes());
   }, []);
 
   useEffect(() => {
