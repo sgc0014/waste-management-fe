@@ -82,13 +82,16 @@ export const getCityDetails = (id) => (dispatch) => {
     });
 };
 
-export const getCityLinked = (ids,customerIds) => (dispatch,getState) => {
+export const getCityLinked = ({zoneIds,siteIds,regionIds, customerIds}) => (dispatch,getState) => {
   dispatch(getCityDetailsRequest());
   const {AuthData} = getState().authReducer
+  console.log('zoneIds',zoneIds)
   axios
-    .get(`city/allPlacesCity/`,{
+    .get(`city/allCityByPlaces/`,{
       params: {
-        city_id: ids.join(","),
+        zone_id: zoneIds && !!zoneIds.length ? zoneIds.join(","):null,
+        site_id: siteIds ? siteIds.join(","):null,
+        region_id: regionIds ? regionIds.join(","):null,
         customer_id: customerIds && !!customerIds.length ? customerIds.join(",") :
          AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id: undefined,
 

@@ -140,13 +140,15 @@ export const getRegionList =
       .then((response) => dispatch(getAllRegion(response.data)));
   };
 
-export const getRegionLinked = (ids, customerIds) => (dispatch,getState) => {
+export const getRegionLinked = ({zoneId,siteIds,cityIds, customerIds}) => (dispatch,getState) => {
   const {AuthData} = getState().authReducer
 
   axios
-    .get(`/region/allPlacesRegion/`, {
+    .get(`/region/allRegionByPlaces/`, {
       params: {
-        region_id: ids.join(","),
+        zone_id: zoneId ? zoneId.join(","):null,
+        site_id: siteIds ? siteIds.join(","):null,
+        city_id: cityIds && !!cityIds.length ? cityIds.join(","):null,
         customer_id:
           customerIds && !!customerIds.length
             ? customerIds.join(",")

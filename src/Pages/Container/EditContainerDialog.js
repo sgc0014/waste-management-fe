@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import { useDispatch, useSelector } from "react-redux";
 import { Col, Form } from "react-bootstrap";
@@ -34,21 +34,20 @@ import {
 } from "@mui/material";
 import {
   allZoneByCustomer,
-  getLinkedZone,
-  getSingleZone,
 } from "./../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../Redux/Action/locationAction";
 import {
   getAllCitiesByCustomer,
-  getCityDetails,
-  getCityLinked,
 } from "../../Redux/Action/cityAction.js";
 import {
   allRegionByCustomer,
-  getRegionLinked,
 } from "@/Redux/Action/regionAction";
-import { allSiteByCustomer, getSiteLinked } from "@/Redux/Action/siteAction";
+import { allSiteByCustomer,  } from "@/Redux/Action/siteAction";
 import { getContainerTypeLimited } from "@/API/Container/ContainerType";
+import useCityList from "@/hooks/useCityPlaces";
+import useZonePlaces from "@/hooks/useZonePlaces";
+import useRegionPlaces from "@/hooks/useRegionPlaces";
+import useSitePlaces from "@/hooks/useSitePlaces";
 
 export const EditContainerDialog = (props) => {
   console.log("props==>", props);
@@ -162,6 +161,40 @@ export const EditContainerDialog = (props) => {
     (state) => state.containerReducer
   );
   const dispatch = useDispatch();
+
+
+  const memoizedZone = useMemo(() => zones || [], [zones]);
+  const memoizedSite = useMemo(() => site || [], [site]);
+  const memoizedRegion = useMemo(() => region || [], [region]);
+  const memoizedCustomer = useMemo(
+    () => VehicleCustomer || [],
+    [VehicleCustomer]
+  );
+
+  const { linkedCity } = useCityList(
+    memoizedZone,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedZone } = useZonePlaces(
+    cities,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedRegion } = useRegionPlaces(
+    cities,
+    memoizedSite,
+    memoizedZone,
+    memoizedCustomer
+  );
+  const { linkedSite } = useSitePlaces(
+    cities,
+    memoizedRegion,
+    memoizedZone,
+    memoizedCustomer
+  );
 
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
@@ -464,45 +497,7 @@ export const EditContainerDialog = (props) => {
       .catch((error) => {});
   }, [VehicleCustomer]);
 
-  useEffect(() => {
-    if (cities && cities.length) {
-      const cityIds = cities.map((v) => v.id);
-      const zoneIds = zones.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
 
-      dispatch(getCityLinked(cityIds, customerIds));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [cities]);
-
-  useEffect(() => {
-    if (zones && zones.length) {
-      const cityIds = cities.map((v) => v.id);
-      const zoneIds = zones.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-      console.log("customerIds", VehicleCustomer);
-      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
-      dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [zones]);
-
-  useEffect(() => {
-    if (site && site.length) {
-      const siteIds = site.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
-    }
-  }, [site]);
-
-  useEffect(() => {
-    if (region && region.length) {
-      const regionIds = region.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
-    }
-  }, [region]);
 
   return (
     <>
@@ -947,10 +942,10 @@ export const EditContainerDialog = (props) => {
                       <CustomMultiSelect
                         singleSelect
                         options={
-                          zones.length !== 0
-                          ? singleZone?.results?.linked_cities
-                          :  region.length !== 0
-                          ? selectedRegionDetails?.results?.linked_cities :
+                          zones.length !== 0 ||
+                        site.length !== 0 ||
+                        region.length !== 0
+                          ? linkedCity?.results :
                           
                           customerGroups.length === 0
                           ? Cities
@@ -995,10 +990,10 @@ export const EditContainerDialog = (props) => {
                       <CustomMultiSelect
                         singleSelect
                         options={
-                          cities.length !== 0
-                          ? selectedCityDetails?.results?.linked_zones
-                          :region.length !== 0
-                          ? selectedRegionDetails?.results?.linked_zones 
+                          cities.length !== 0 ||
+                          site.length !== 0 ||
+                          region.length !== 0
+                            ? linkedZone?.results
                           : VehicleCustomer.length === 0
                           ? Zones
                           : allZone
@@ -1039,10 +1034,10 @@ export const EditContainerDialog = (props) => {
                       <CustomMultiSelect
                         singleSelect
                         options={
+                          cities.length !== 0 ||
+                          site.length !== 0 ||
                           zones.length !== 0
-                          ? singleZone?.results?.linked_regions
-                          : cities.length !== 0
-                          ? selectedCityDetails?.results?.linked_regions
+                            ? linkedRegion?.results
                           : customerGroups.length === 0
                           ? Region
                           : allRegion?.results
@@ -1083,12 +1078,10 @@ export const EditContainerDialog = (props) => {
                       <CustomMultiSelect
                         singleSelect
                         options={
-                          region.length !== 0
-                            ? selectedRegionDetails?.results?.linked_sites
-                            : zones.length !== 0
-                            ? singleZone?.results?.linked_sites
-                            : cities.length !== 0
-                            ? selectedCityDetails?.results?.linked_sites
+                          cities.length !== 0 ||
+                          region.length !== 0 ||
+                          zones.length !== 0
+                            ? linkedSite?.results
                             : customerGroups.length === 0
                             ? Sites
                             : allSite?.results

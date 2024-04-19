@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Col, Row, Form, Button, Nav, Modal } from "react-bootstrap";
 import {
   getLocationTypesList,
@@ -25,6 +25,10 @@ import { getAllCitiesByCustomer, getCityLinked } from "@/Redux/Action/cityAction
 import { allRegionByCustomer, getRegionLinked } from "@/Redux/Action/regionAction.js";
 import { allSiteByCustomer, getSiteLinked } from "@/Redux/Action/siteAction.js";
 import { toast } from "react-toastify";
+import useCityList from "@/hooks/useCityPlaces.js";
+import useZonePlaces from "@/hooks/useZonePlaces.js";
+import useRegionPlaces from "@/hooks/useRegionPlaces.js";
+import useSitePlaces from "@/hooks/useSitePlaces.js";
 
 function AddLocation(props) {
   const dispatch = useDispatch();
@@ -33,9 +37,9 @@ function AddLocation(props) {
     (state) => state.locationReducer
   );
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { Zones, allZone ,singleZone} = useSelector((state) => state.zoneReducer);
-  const { Cities, allCity ,selectedCityDetails} = useSelector((state) => state.cityReducer);
-  const { allRegion, Region,selectedRegionDetails } = useSelector((state) => state.regionReducer);
+  const { Zones, allZone ,} = useSelector((state) => state.zoneReducer);
+  const { Cities, allCity ,} = useSelector((state) => state.cityReducer);
+  const { allRegion, Region, } = useSelector((state) => state.regionReducer);
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
   
 
@@ -52,6 +56,41 @@ function AddLocation(props) {
   const [site, setSite] = useState([]);
   const [latitude, setLatitude] = useState("");
   const [longitude, setLongitude] = useState("");
+
+
+  const memoizedZone = useMemo(() => zones || [], [zones]);
+  const memoizedSite = useMemo(() => site || [], [site]);
+  const memoizedRegion = useMemo(() => region || [], [region]);
+  const memoizedCustomer = useMemo(
+    () => customerGroups || [],
+    [customerGroups]
+  );
+
+  const { linkedCity } = useCityList(
+    memoizedZone,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedZone } = useZonePlaces(
+    cities,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedRegion } = useRegionPlaces(
+    cities,
+    memoizedSite,
+    memoizedZone,
+    memoizedCustomer
+  );
+  const { linkedSite } = useSitePlaces(
+    cities,
+    memoizedRegion,
+    memoizedZone,
+    memoizedCustomer
+  );
+
 
   const resetForm = () => {
     setLocationName("");
@@ -103,46 +142,6 @@ function AddLocation(props) {
   useEffect(() => {
     dispatch(getLocationTypesList());
   }, []);
-
-  useEffect(() => {
-    if (cities && cities.length) {
-      const cityIds = cities.map((v) => v.id);
-      const zoneIds = zones.map((v) => v.id);
-      const customerIds = customerGroups.map((customer) => customer.id);
-
-      dispatch(getCityLinked(cityIds, customerIds));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [cities]);
-
-  useEffect(() => {
-    if (zones && zones.length) {
-      const cityIds = cities.map((v) => v.id);
-      const zoneIds = zones.map((v) => v.id);
-      const customerIds = customerGroups.map((customer) => customer.id);
-
-      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
-      dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [zones]);
-
-  useEffect(() => {
-    if (site && site.length) {
-      const siteIds = site.map((v) => v.id);
-      const customerIds = customerGroups.map((customer) => customer.id);
-
-      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
-    }
-  }, [site]);
-
-  useEffect(() => {
-    if (region && region.length) {
-      const regionIds = region.map((v) => v.id);
-      const customerIds = customerGroups.map((customer) => customer.id);
-
-      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
-    }
-  }, [region]);
 
 
   useEffect(() => {
@@ -381,8 +380,10 @@ function AddLocation(props) {
               <CustomMultiSelect
                 singleSelect
                 options={
-                  zones.length !== 0
-                  ? singleZone?.results?.linked_cities
+                  zones.length !== 0 ||
+                  site.length !== 0 ||
+                  region.length !== 0
+                    ? linkedCity?.results 
                   : customerGroups.length === 0
                   ? Cities
                   : allCity?.results
@@ -398,8 +399,10 @@ function AddLocation(props) {
               <CustomMultiSelect
                 singleSelect
                 options={
-                  cities.length !== 0
-                  ? selectedCityDetails?.results?.linked_zones
+                  cities.length !== 0 ||
+                  site.length !== 0 ||
+                  region.length !== 0
+                    ? linkedZone?.results
                   : customerGroups.length === 0
                   ? Zones
                   : allZone?.results}
@@ -414,10 +417,10 @@ function AddLocation(props) {
               <CustomMultiSelect
                 singleSelect
                 options={
+                  cities.length !== 0 ||
+                  site.length !== 0 ||
                   zones.length !== 0
-                    ? singleZone?.results?.linked_regions
-                    : cities.length !== 0
-                    ? selectedCityDetails?.results?.linked_regions
+                    ? linkedRegion?.results
                     : customerGroups.length === 0
                     ? Region
                     : allRegion?.results
@@ -433,12 +436,10 @@ function AddLocation(props) {
               <CustomMultiSelect
                 singleSelect
                 options={
-                  region.length !== 0
-                  ? selectedRegionDetails?.results?.linked_sites
-                  : zones.length !== 0
-                  ? singleZone?.results?.linked_sites
-                  : cities.length !== 0
-                  ? selectedCityDetails?.results?.linked_sites
+                  cities.length !== 0 ||
+                  region.length !== 0 ||
+                  zones.length !== 0
+                    ? linkedSite?.results
                   : customerGroups.length === 0
                   ? Sites
                   : allSite?.results}

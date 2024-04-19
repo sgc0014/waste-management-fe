@@ -29,6 +29,8 @@ import {
   ADD_ALL_ZONES,
   REMOVE_ALL_ZONES,
   UPDATE_ALL_ZONES,
+  GET_LINKED_ZONE,
+  GET_LINKED_ZONE_FAIL,
 } from "./types.js";
 
 export const getZoneTypesListByCustomer =
@@ -159,21 +161,34 @@ export const getSingleZone = (id) => (dispatch) =>
     .get(`zone/accessSingleZone/${id}/`)
     .then((response) => dispatch(getSingleZoneResponse(response.data)));
 
-export const getLinkedZone = (ids, customerIds) => (dispatch,getState) =>
+export const getLinkedZone = ({cityIds,siteIds,regionIds, customerIds}) => (dispatch,getState) =>
  {
   const {AuthData} = getState().authReducer
   
    axios
-    .get(`zone/allPlacesZone/`, {
+    .get(`zone/allZoneByPlaces/`, {
       params: {
-        zone_id: ids.join(","),
+        city_id: cityIds && !!cityIds.length ? cityIds.join(","):null,
+        site_id: siteIds ? siteIds.join(","):null,
+        region_id: regionIds ? regionIds.join(","):null,
         customer_id: customerIds && !!customerIds.length ? customerIds.join(",") :
-        AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id:
-        undefined,
+         AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id: undefined,
+
       },
     })
-    .then((response) => dispatch(getSingleZoneResponse(response.data)));}
+    .then((response) => dispatch(getLinkedZoneSuccess(response.data)))
+    .catch((e) => {
+      dispatch(getLinkedZoneFail(e.response));
+    });
+    ;}
+  
 
+export const getLinkedZoneFail = (singleZone) => {
+  return { type: GET_LINKED_ZONE_FAIL, payload: singleZone };
+};
+export const getLinkedZoneSuccess = (singleZone) => {
+  return { type: GET_LINKED_ZONE, payload: singleZone };
+};
 export const getSingleZoneResponse = (singleZone) => {
   return { type: GET_SINGLE_ZONE_DETAIL, payload: singleZone };
 };

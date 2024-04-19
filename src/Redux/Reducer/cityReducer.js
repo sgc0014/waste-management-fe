@@ -104,7 +104,7 @@ const cityReducer = (state = initialState, action) => {
         ...state,
         loading: true,
         singleCityLoading: true,
-        selectedCityDetails: null,
+        linkedCity: null,
         currentAction: action.type,
       };
 
@@ -123,7 +123,7 @@ const cityReducer = (state = initialState, action) => {
         loading: false,
         singleCityLoading: false,
         getCityDetailsError: null,
-        selectedCityDetails: action.payload,
+        linkedCity: action.payload,
         currentAction: action.type,
       };
 

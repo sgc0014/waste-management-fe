@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import moment from "moment";
 import {
   Col,
@@ -27,16 +27,20 @@ import { allZoneByCustomer, getLinkedZone } from "@/Redux/Action/zoneAction";
 import { getAllCitiesByCustomer, getCityLinked } from "@/Redux/Action/cityAction";
 import { allSiteByCustomer, getSiteLinked } from "@/Redux/Action/siteAction";
 import { toast } from "react-toastify";
+import useCityList from "@/hooks/useCityPlaces";
+import useZonePlaces from "@/hooks/useZonePlaces";
+import useRegionPlaces from "@/hooks/useRegionPlaces";
+import useSitePlaces from "@/hooks/useSitePlaces";
 
 function EditLocationModel(props) {
   const { locationDetails } = props;
   const dispatch = useDispatch();
   const { allLocationType ,singlelocationDetail} = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { Zones, allZone ,singleZone} = useSelector((state) => state.zoneReducer);
-  const { Cities, allCity, selectedCityDetails} = useSelector((state) => state.cityReducer);
+  const { Zones, allZone ,} = useSelector((state) => state.zoneReducer);
+  const { Cities, allCity, } = useSelector((state) => state.cityReducer);
 
-  const { allRegion, Region,selectedRegionDetails } = useSelector((state) => state.regionReducer);
+  const { allRegion, Region, } = useSelector((state) => state.regionReducer);
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
 
   const [locationName, setLocationName] = useState("");
@@ -55,6 +59,41 @@ function EditLocationModel(props) {
 
   const [latitude, setLatitude] = useState("");
   const [longitude, setLongitude] = useState("");
+
+  const memoizedZone = useMemo(() => zones || [], [zones]);
+  const memoizedSite = useMemo(() => site || [], [site]);
+  const memoizedRegion = useMemo(() => region || [], [region]);
+  const memoizedCustomer = useMemo(
+    () => customerGroups || [],
+    [customerGroups]
+  );
+
+  const { linkedCity } = useCityList(
+    memoizedZone,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedZone } = useZonePlaces(
+    cities,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedRegion } = useRegionPlaces(
+    cities,
+    memoizedSite,
+    memoizedZone,
+    memoizedCustomer
+  );
+  const { linkedSite } = useSitePlaces(
+    cities,
+    memoizedRegion,
+    memoizedZone,
+    memoizedCustomer
+  );
+
+
 
   const getAddressFromLatLng = (latitude, longitude) => {
     var geocoder = new window.google.maps.Geocoder();
@@ -145,45 +184,7 @@ useEffect(() => {
   }, [customerGroups]);
 
 
-  useEffect(() => {
-    if (cities && cities.length) {
-      const cityIds = cities.map((v) => v.id);
-      const zoneIds = zones.map((v) => v.id);
-      const customerIds = customerGroups.map((customer) => customer.id);
-
-      dispatch(getCityLinked(cityIds, customerIds));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [cities]);
-
-  useEffect(() => {
-    if (zones && zones.length) {
-      const cityIds = cities.map((v) => v.id);
-      const zoneIds = zones.map((v) => v.id);
-      const customerIds = customerGroups.map((customer) => customer.id);
-
-      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
-      dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [zones]);
-
-  useEffect(() => {
-    if (site && site.length) {
-      const siteIds = site.map((v) => v.id);
-      const customerIds = customerGroups.map((customer) => customer.id);
-
-      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
-    }
-  }, [site]);
-
-  useEffect(() => {
-    if (region && region.length) {
-      const regionIds = region.map((v) => v.id);
-      const customerIds = customerGroups.map((customer) => customer.id);
-
-      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
-    }
-  }, [region]);
+;
 
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
@@ -389,10 +390,10 @@ useEffect(() => {
               <CustomMultiSelect
                 singleSelect
                 options={
-                  zones.length !== 0
-                  ? singleZone?.results?.linked_cities
-                 : region.length !== 0
-                  ? selectedRegionDetails?.results?.linked_cities
+                  zones.length !== 0 ||
+                  site.length !== 0 ||
+                  region.length !== 0
+                    ? linkedCity?.results 
                   : customerGroups.length === 0
                   ? Cities
                   : allCity?.results
@@ -409,13 +410,13 @@ useEffect(() => {
               <CustomMultiSelect
                 singleSelect
                 options={
-               
-                    cities.length !== 0
-                    ? selectedCityDetails?.results?.linked_zones
-                    : region.length !== 0
-                    ? selectedRegionDetails?.results?.linked_zones
-                    :
-                    Zones
+                  cities.length !== 0 ||
+                  site.length !== 0 ||
+                  region.length !== 0
+                    ? linkedZone?.results
+                  : customerGroups.length === 0
+                  ? Zones
+                  : allZone?.results
                 }
                 displayValue={"name"}
                 selectedValues={zones}
@@ -428,10 +429,10 @@ useEffect(() => {
               <CustomMultiSelect
                 singleSelect
                 options={
+                  cities.length !== 0 ||
+                  site.length !== 0 ||
                   zones.length !== 0
-                    ? singleZone?.results?.linked_regions
-                    : cities.length !== 0
-                    ? selectedCityDetails?.results?.linked_regions
+                    ? linkedRegion?.results
                     : customerGroups.length === 0
                     ? Region
                     : allRegion?.results
@@ -447,15 +448,13 @@ useEffect(() => {
               <CustomMultiSelect
                 singleSelect
                 options={
-                  region.length !== 0
-                    ? selectedRegionDetails?.results?.linked_sites
-                    : zones.length !== 0
-                    ? singleZone?.results?.linked_sites
-                    : cities.length !== 0
-                    ? selectedCityDetails?.results?.linked_sites
-                    : customerGroups.length === 0
-                    ? Sites
-                    : allSite?.results
+                  cities.length !== 0 ||
+                  region.length !== 0 ||
+                  zones.length !== 0
+                    ? linkedSite?.results
+                  : customerGroups.length === 0
+                  ? Sites
+                  : allSite?.results
                 }
                 displayValue={"name"}
                 selectedValues={site}
