@@ -544,7 +544,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         altEvent={true}
         headers={headCells.filter((head) => head?.visible).map((el) => el?.id)}
       />
-      <TableContainer >
+      <TableContainer sx={{ maxHeight: 'calc(100vh - 279px)' }} >
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"

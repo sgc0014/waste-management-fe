@@ -184,16 +184,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       getState
     );
     let allSiteIdResponse = null;
-    const [userFilterData, allVehicleResponse, groupResponse] =
+    const [userFilterData,] =
       await Promise.all([
         axios3.get(`user/user_live_data/`),
-        axios3.get(`fleet/allVehicles/`, {
-          params: {
-            page: 0,
-            page_size: 999999,
-          },
-        }),
-        axios3.get(`user/getContainerAndVehicleGroups/`),
+      
       ]);
     try {
       allSiteIdResponse = await axios3.get(
@@ -203,21 +197,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       console.log("error", error);
     }
     let containerSensorData = [];
-    // if (
-    //   userFilterData?.data?.containers &&
-    //   !!userFilterData?.data?.containers.length
-    // ) {
-    //   const finalContainer = userFilterData?.data?.containers
-    //     .map((elem) => elem?.container_id)
-    //     .reduce((f, s) => `${f}','${s}`);
-
-    //   const [containerSensorResponse] = await Promise.all([
-    //     axios.post(`/api/container/latest_container_details`, {
-    //       imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-    //     }),
-    //   ]);
-    //   containerSensorData = containerSensorResponse?.data ?? [];
-    // }
+   
     let city_list = [],
       zone_list = [],
       vechiles = [],
@@ -239,13 +219,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     //   plate_event = formattedValue
     // }
 
-    if (groupResponse?.data) {
-      containerGroupOptions = groupResponse?.data?.container_groups.map(
-        (el) => ({ name: el.name, value: el.name })
-      );
-
-      console.log("ffff", containerGroupOptions);
-    }
+    
 
     if (allSiteIdResponse?.data) {
       containerSiteOptions = allSiteIdResponse?.data?.results?.map((el) => ({
@@ -292,10 +266,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       );
     }
 
-    if (allVehicleResponse?.data?.results) {
-      trucKDetails = allVehicleResponse?.data?.results;
-    }
-
+  
     const cityPolygon = !!city_list.length
       ? city_list.map((data) => data?.city_coordinates)
       : [];
@@ -859,15 +830,7 @@ export const onFetchContainerStart =
           containers && containers.length
             ? containers?.map((elem) => elem).reduce((f, s) => `${f}','${s}`)
             : undefined;
-        console.log(
-          "searchType",
-          searchType,
-          searchType === "All" || !pageData,
-          pageData,
-          finalContainerIds,
-          containers,
-          containerHeadCells
-        );
+       
         let containerMarker = null;
 
           try {

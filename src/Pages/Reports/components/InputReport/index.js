@@ -378,6 +378,10 @@ export function EnhancedTableHead(props) {
               align={headCell.numeric ? "right" : "left"}
               padding={headCell.disablePadding ? "none" : "normal"}
               sortDirection={orderBy === headCell.id ? order : false}
+              sx={{
+                borderLeft:
+                "1px solid rgba(224, 224, 224, 1)",
+              }}
             >
               {headCell.sortable ? (
                 <TableSortLabel
@@ -553,7 +557,9 @@ export function TreeTable(props) {
           ?.filter((el) => el?.visible)
           .map((head) =>
             head?.id === "EVENT_ID" ? (
-              <TableCell component="th" id={labelId} scope="row" padding="none">
+              <TableCell sx={{
+                borderLeft:  "1px solid rgba(224, 224, 224, 1)"
+              }} component="th" id={labelId} scope="row" padding="none">
                 {
                   <>
                     <ExpandMore
@@ -574,9 +580,13 @@ export function TreeTable(props) {
                 </IconButton>
               </TableCell>
             ) : head?.id === "TOTAL_BINS" ? (
-              <TableCell align="right">{row["TOTAL_BINS"] ?? "-"}</TableCell>
+              <TableCell sx={{
+                borderLeft:  "1px solid rgba(224, 224, 224, 1)"
+              }} align="right">{row["TOTAL_BINS"] ?? "-"}</TableCell>
             ) : head?.id === "actions" ? (
-              <TableCell align="right">
+              <TableCell sx={{
+                borderLeft:  "1px solid rgba(224, 224, 224, 1)"
+              }} align="right">
                 <Button
                   id="demo-customized-button"
                   aria-controls={open ? "demo-customized-menu" : undefined}
@@ -621,11 +631,15 @@ export function TreeTable(props) {
               head?.id.includes("END_TIME") ||
               head?.id.includes("EVENT_START") ||
               head?.id.includes("EVENT_END") ? (
-              <TableCell align="right">
+              <TableCell sx={{
+                borderLeft:  "1px solid rgba(224, 224, 224, 1)"
+              }} align="right">
                 {moment(row[head?.id]).format("YYYY-MM-DD, HH:mm:ss")}
               </TableCell>
             ) : (
-              <TableCell align="right">{row[head?.id]}</TableCell>
+              <TableCell sx={{
+                borderLeft:  "1px solid rgba(224, 224, 224, 1)"
+              }} align="right">{row[head?.id]}</TableCell>
             )
           )}
 
