@@ -4,6 +4,8 @@ import { styled } from '@mui/system';
 
 import { Search } from '@mui/icons-material';
 import { translate } from '@/helpers/common';
+import { useDispatch } from 'react-redux';
+import { toast } from 'react-toastify';
 
 const Typography1 = styled((props) => {
   const { ...other } = props;
@@ -83,7 +85,12 @@ const ParentCard = ({
       height={'147px'}
       bgcolor={'#EEEEEE'}
       onClick={() => {
-        onSetDashboard(data?.type);
+        if(data?.id === 'SMART_DUMPSTERS'){
+
+          onSetDashboard(data?.type);
+        }else{
+          toast.info('Currently we only support smart dumpsters.')
+        }
       }}
       position={'relative'}
       borderRadius={'8px'}

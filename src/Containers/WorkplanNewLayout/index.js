@@ -152,7 +152,7 @@ const LayoutContainer = ({ children }) => {
     name: "City",
     value: "city",
   });
-  const [stateDashboardType, setStateDashboardType] = useState("truck");
+  const [stateDashboardType, setStateDashboardType] = useState("container");
   const [stateSelectedContainer, setSelectedContainer] = useState([]);
   const [stateSelectedPickup, setSelectedPickup] = useState([]);
   const [stateContainerGroup, setStateContainerGroup] = useState([]);
