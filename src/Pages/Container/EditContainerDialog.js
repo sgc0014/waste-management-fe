@@ -48,6 +48,7 @@ import useCityList from "@/hooks/useCityPlaces";
 import useZonePlaces from "@/hooks/useZonePlaces";
 import useRegionPlaces from "@/hooks/useRegionPlaces";
 import useSitePlaces from "@/hooks/useSitePlaces";
+import useLocationPlaces from "@/hooks/useLocationPlaces";
 
 export const EditContainerDialog = (props) => {
   console.log("props==>", props);
@@ -193,6 +194,14 @@ export const EditContainerDialog = (props) => {
     cities,
     memoizedRegion,
     memoizedZone,
+    memoizedCustomer
+  );
+
+  const { linkedLocation } = useLocationPlaces(
+    cities,
+    memoizedZone,
+    memoizedSite,
+    memoizedRegion,
     memoizedCustomer
   );
 
@@ -1124,12 +1133,11 @@ export const EditContainerDialog = (props) => {
                       <CustomMultiSelect
                         singleSelect
                         options={
-                          site.length !== 0
-                            ? selectedSiteDetails?.results?.linked_locations
-                            : region.length !== 0
-                            ? selectedRegionDetails?.results?.linked_locations
-                            : cities.length !== 0
-                            ? selectedCityDetails?.results?.linked_locations
+                          site.length !== 0 ||
+                          cities.length !== 0 ||
+                          region.length !== 0 ||
+                          zones.length !== 0
+                            ? linkedLocation?.results
                             : VehicleCustomer.length === 0
                             ? Locations
                             : allLocationByCustomer

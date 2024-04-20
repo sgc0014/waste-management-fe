@@ -38,7 +38,9 @@ function Target({
   containerSite,
   containers,
 }) {
-  {console.log('containerCities',containerCities)}
+  {
+    console.log("containerCities", containerCities);
+  }
 
   const dispatch = useDispatch();
 
@@ -59,80 +61,76 @@ function Target({
   } = target;
   const { AuthData } = useSelector((state) => state.authReducer);
 
-
   const { allContainersLimited: allContainers, allContainersGroupLimited } =
     useSelector((state) => state.containerReducer);
 
-    const taskList = [
-      {
-        name: translate("Collected Containers (num)"),
-        range: collectedContainerNumber,
-        id: "collectedContainerNumber",
-        customMinValue: 0,
-        customMaxValue: containersCount,
-      },
-      // {
-      //   name: "Collected Containers (%)",
-      //   range: collectedContainerPercentage,
-      //   id: "collectedContainerPercentage",
-      //   customMinValue: 0,
-      //   customMaxValue: 100,
-      // },
-      {
-        name: translate("Collected Weight(Tn)"),
-        range: collectedWeight,
-        id: "collection_container_weight",
-        customMinValue: 0,
-        customMaxValue: 30,
-      },
-      {
-        name: translate("Working Hours (Hr)"),
-        range: workingHours,
-        id: "workingHours",
-        customMinValue: 0,
-        customMaxValue: 18,
-      },
-    ];
+  const taskList = [
+    {
+      name: translate("Collected Containers (num)"),
+      range: collectedContainerNumber,
+      id: "collectedContainerNumber",
+      customMinValue: 0,
+      customMaxValue: containersCount,
+    },
+    // {
+    //   name: "Collected Containers (%)",
+    //   range: collectedContainerPercentage,
+    //   id: "collectedContainerPercentage",
+    //   customMinValue: 0,
+    //   customMaxValue: 100,
+    // },
+    {
+      name: translate("Collected Weight(Tn)"),
+      range: collectedWeight,
+      id: "collection_container_weight",
+      customMinValue: 0,
+      customMaxValue: 30,
+    },
+    {
+      name: translate("Working Hours (Hr)"),
+      range: workingHours,
+      id: "workingHours",
+      customMinValue: 0,
+      customMaxValue: 18,
+    },
+  ];
 
   useEffect(() => {
-   
     getAllContainersCount({
-      city: containerCities ? containerCities.map(el => el?.id).join(","):[],
-      zone: containerZones ? containerZones.map(el => el?.id).join(","):[],
-      site: containerSite ? containerSite.map(el => el?.id).join(","):[],
-      region: containerRegion ? containerRegion.map(el => el?.id).join(","):[],
-      group: containerGroup ? containerGroup.map(el => el?.id).join(","):[],
-      container: containers ? containers.map(el => el?.id).join(","):[],
-      customerId:AuthData?.userDetails?.customer_id ?? null
+      city: containerCities
+        ? containerCities.map((el) => el?.id).join(",")
+        : [],
+      zone: containerZones ? containerZones.map((el) => el?.id).join(",") : [],
+      site: containerSite ? containerSite.map((el) => el?.id).join(",") : [],
+      region: containerRegion
+        ? containerRegion.map((el) => el?.id).join(",")
+        : [],
+      group: containerGroup ? containerGroup.map((el) => el?.id).join(",") : [],
+      container: containers ? containers.map((el) => el?.id).join(",") : [],
+      customerId: AuthData?.userDetails?.customer_id ?? null,
     })
       .then((res) => {
         dispatch(
           setWorkplanAllFilter({
             containersCount: res?.data?.container_count,
-            
           })
         );
-
-      
-    
       })
       .catch((err) => {
         dispatch(
           setWorkplanAllFilter({
             containersCount: 0,
-            
           })
-        )
-        
+        );
       });
-  }, [ containerGroup,
+  }, [
+    containerGroup,
     containerCities,
     containerZones,
     containerRegion,
     containerSite,
-    containers,]);
-
- 
+    containers,
+  ]);
 
   console.log("taskList", taskList, allContainers);
 

@@ -37,6 +37,7 @@ import {
   REMOVE_ALL_LOCATIONS,
   UPDATE_ALL_LOCATIONS,
   GET_SINGLE_LOCATION_DETAIL,
+  GET_LINKED_LOCATION,
 } from "../Action/types.js";
 
 const initialState = {
@@ -60,11 +61,17 @@ const initialState = {
   successAddLocation: {},
   successUpdateLocation: false,
   successUpdateLocationType: false,
-  singlelocationDetail:null
+  singlelocationDetail:null,
+  linkedLocation:null
 };
 
 const locationReducer = (state = initialState, action) => {
   switch (action.type) {
+    case GET_LINKED_LOCATION:
+    return{
+      ...state,
+      linkedLocation: action.payload,
+    }
     case GET_SINGLE_LOCATION_DETAIL:
       return {
         ...state,
