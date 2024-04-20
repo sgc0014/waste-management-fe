@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
 
@@ -35,6 +35,11 @@ import { saveAlertSave } from "@/Redux/Action/alertAction";
 import { validateAlertDetails } from "@/helpers/Validation";
 import moment from "moment";
 import Rules from "@/Containers/WorkplanNewLayout/components/MainTab/components/TrashOrigin/components/List";
+import useCityList from "@/hooks/useCityPlaces";
+import useZonePlaces from "@/hooks/useZonePlaces";
+import useRegionPlaces from "@/hooks/useRegionPlaces";
+import useSitePlaces from "@/hooks/useSitePlaces";
+import useLocationPlaces from "@/hooks/useLocationPlaces";
 
 export const CreateAlert = ({ visibility, onHide }) => {
   const { Vehicles } = useSelector((state) => state.fleetReducer);
@@ -100,6 +105,47 @@ export const CreateAlert = ({ visibility, onHide }) => {
   const handleCheckboxChange = (event) => {
     setChecked(event.target.checked);
   };
+
+
+  const memoizedZone = useMemo(() => zones || [], [zones]);
+  const memoizedSite = useMemo(() => site || [], [site]);
+  const memoizedRegion = useMemo(() => region || [], [region]);
+  const memoizedCustomer = useMemo(
+    () => customerGroups || [],
+    [customerGroups]
+  );
+
+  const { linkedCity } = useCityList(
+    memoizedZone,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedZone } = useZonePlaces(
+    cities,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedRegion } = useRegionPlaces(
+    cities,
+    memoizedSite,
+    memoizedZone,
+    memoizedCustomer
+  );
+  const { linkedSite } = useSitePlaces(
+    cities,
+    memoizedRegion,
+    memoizedZone,
+    memoizedCustomer
+  );
+  const { linkedLocation } = useLocationPlaces(
+    cities,
+    memoizedZone,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
 
   useEffect(() => {
     if (selectedAlert) {
@@ -304,6 +350,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
     }
   };
 
+
   return (
     <>
       <Dialog onClose={onHide} open={visibility}>
@@ -392,6 +439,10 @@ export const CreateAlert = ({ visibility, onHide }) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
+                        zones.length !== 0 ||
+                        site.length !== 0 ||
+                        region.length !== 0
+                          ? linkedCity?.results:
                         customerGroups.length === 0 ? Cities : allCity?.results
                       }
                       displayValue={"name"}
@@ -434,9 +485,12 @@ export const CreateAlert = ({ visibility, onHide }) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        cities.length !== 0
-                          ? selectedCityDetails?.results?.linked_zones
-                          : customerGroups.length === 0
+                        cities.length !== 0 ||
+                        site.length !== 0 ||
+                        region.length !== 0
+                          ? linkedZone?.results
+                          :
+                        customerGroups.length === 0
                           ? Zones
                           : allZone
                       }
@@ -478,9 +532,12 @@ export const CreateAlert = ({ visibility, onHide }) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        cities.length !== 0
-                          ? selectedCityDetails?.results?.linked_regions
-                          : customerGroups.length === 0
+                        cities.length !== 0 ||
+                        site.length !== 0 ||
+                        zones.length !== 0
+                          ? linkedRegion?.results
+                          : 
+                        customerGroups.length === 0
                           ? Region
                           : allRegion?.results
                       }
@@ -522,11 +579,12 @@ export const CreateAlert = ({ visibility, onHide }) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        region.length !== 0
-                          ? selectedRegionDetails?.results?.linked_sites
-                          : cities.length !== 0
-                          ? selectedCityDetails?.results?.linked_sites
-                          : customerGroups.length === 0
+                        cities.length !== 0 ||
+                        region.length !== 0 ||
+                        zones.length !== 0
+                          ? linkedSite?.results
+                          :
+                       customerGroups.length === 0
                           ? Sites
                           : allSite?.results
                       }
@@ -568,13 +626,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        site.length !== 0
-                          ? selectedSiteDetails?.results?.linked_locations
-                          : region.length !== 0
-                          ? selectedRegionDetails?.results?.linked_locations
-                          : cities.length !== 0
-                          ? selectedCityDetails?.results?.linked_locations
-                          : customerGroups.length === 0
+                         customerGroups.length === 0
                           ? Locations
                           : allLocationByCustomer
                       }

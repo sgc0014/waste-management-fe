@@ -37,6 +37,7 @@ import {
   REMOVE_ALL_LOCATIONS,
   UPDATE_ALL_LOCATIONS,
   GET_SINGLE_LOCATION_DETAIL,
+  GET_LINKED_LOCATION,
 } from "./types.js";
 import {  toast } from "react-toastify";
 
@@ -84,6 +85,33 @@ export const handleDownloadCsv = async (setExporting) => {
   }
 };
 
+export const getLocationLinked = ({zoneIds,regionIds,cityIds,siteIds, customerIds}) => (dispatch,getState) => {
+  const {AuthData} = getState().authReducer
+
+  axios
+    .get(`/location/allLocationByPlaces/`, {
+      params: {
+        site_id: siteIds ? siteIds.join(","):null,
+        zone_id: zoneIds ? zoneIds.join(","):null,
+        region_id: regionIds ? regionIds.join(","):null,
+        city_id: cityIds && !!cityIds.length ? cityIds.join(","):null,
+        customer_id:
+          customerIds && !!customerIds.length
+            ? customerIds.join(",")
+            :AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id : undefined,
+      },
+    })
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getLocationDetailsResponse(response.data));
+      }
+    })
+    .catch((e) => {});
+};
+
+export const getLocationDetailsResponse = (city) => {
+  return { type: GET_LINKED_LOCATION, payload: city };
+};
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
 export const getLocationDetail =
