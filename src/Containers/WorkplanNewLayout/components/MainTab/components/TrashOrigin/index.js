@@ -130,10 +130,6 @@ function TrashOrigin ({
     }
     dispatch(getAllVehicleLimited(1, 999999999, null, null, filterData));
 
-    dispatch(getAllCitiesWithLimitedData(1, 999999999, null, null, filterData));
-    dispatch(getAllZonesWithLimitedData(1, 999999999, null, null, filterData));
-    dispatch(getAllSitesWithLimitedData(1, 999999999, null, null, filterData));
-    dispatch(getAllRegionWithLimitedData(1, 999999999, null, null, filterData));
     getAllContainerGroupLimited(1, 99999999999,null,null,filterData).then((response) => {
       dispatch(
         fetchDefaultSuccess({

@@ -1,9 +1,14 @@
 import { Popover, Typography, styled, Button } from "@mui/material";
 import { Box } from "@mui/system";
-import React, { memo, useEffect, useState } from "react";
+import React, { memo, useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AnchorPopOver } from "./AnchorPopOver";
 import { saveWorkplanPolicySave } from "@/Redux/Action/workplanAction";
+import useCityList from "@/hooks/useCityPlaces";
+import useZonePlaces from "@/hooks/useZonePlaces";
+import useRegionPlaces from "@/hooks/useRegionPlaces";
+import useSitePlaces from "@/hooks/useSitePlaces";
+import useLocationPlaces from "@/hooks/useLocationPlaces";
 
 const StyledButton = styled((props) => {
   const { ...other } = props;
@@ -95,6 +100,60 @@ export const AddPolicyTo = memo(
         </svg>
       );
     };
+    const memoizedCities = useMemo(() => {
+      return Cities.filter(d => selectedCity.includes(d?.name)) || [];
+    }, [Cities, selectedCity]);
+    
+    const memoizedZone = useMemo(() => {
+      return Zones.filter(d => selectedZone.includes(d?.name)) || [];
+    }, [Zones, selectedZone]);
+    
+    const memoizedSite = useMemo(() => {
+      return Sites.filter(d => stateSelectedSite.includes(d?.name)) || [];
+    }, [Sites, stateSelectedSite]);
+    
+    const memoizedRegion = useMemo(() => {
+      return Region.filter(d => stateSelectedRegion.includes(d?.name)) || [];
+    }, [Region, stateSelectedRegion]);
+  const memoizedCustomer = useMemo(
+    () =>  [],
+    []
+  );
+
+  
+
+  const { linkedCity } = useCityList(
+    memoizedZone,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedZone } = useZonePlaces(
+    memoizedCities,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedRegion } = useRegionPlaces(
+    memoizedCities,
+    memoizedSite,
+    memoizedZone,
+    memoizedCustomer
+  );
+  const { linkedSite } = useSitePlaces(
+    memoizedCities,
+    memoizedRegion,
+    memoizedZone,
+    memoizedCustomer
+  );
+  const { linkedLocation } = useLocationPlaces(
+    memoizedCities,
+    memoizedZone,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const memoizedMenuItems = useMemo(() => {
     const menuItems = [
       {
         name: "Container",
@@ -108,9 +167,16 @@ export const AddPolicyTo = memo(
         options: allContainersGroupLimited,
         selected: containerGroup ?? [],
       },
+     
       {
         name: "Container City",
-        options: Cities
+        options: 
+        stateSelectedSite.length !== 0 ||
+        stateSelectedRegion.length !== 0 ||
+        selectedZone.length !== 0
+        ?
+        linkedCity?.results:
+        Cities
           ? Cities.filter((d) =>
               !!selectedCity.length ? selectedCity.includes(d?.name) : true
             )
@@ -119,7 +185,13 @@ export const AddPolicyTo = memo(
       },
       {
         name: "Container Zone",
-        options: Zones
+        options: 
+        stateSelectedSite.length !== 0 ||
+        selectedCity.length !== 0 ||
+        stateSelectedRegion.length !== 0 
+        ?
+        linkedZone?.results:
+        Zones
           ? Zones.filter((d) =>
               !!selectedZone.length ? selectedZone.includes(d?.name) : true
             )
@@ -128,7 +200,13 @@ export const AddPolicyTo = memo(
       },
       {
         name: "Container Region",
-        options: Region
+        options: 
+        stateSelectedSite.length !== 0 ||
+        selectedCity.length !== 0 ||
+        selectedZone.length !== 0
+        ?
+        linkedRegion?.results:
+        Region
           ? Region.filter((d) =>
               !!stateSelectedRegion.length
                 ? stateSelectedRegion?.includes(d?.name)
@@ -139,7 +217,13 @@ export const AddPolicyTo = memo(
       },
       {
         name: "Container Site",
-        options: Sites
+        options:
+        selectedCity.length !== 0 ||
+        stateSelectedRegion.length !== 0 ||
+        selectedZone.length !== 0
+        ?
+        linkedSite?.results:
+        Sites
           ? Sites.filter((d) =>
               !!stateSelectedSite.length
                 ? stateSelectedSite.includes(d?.name)
@@ -149,7 +233,32 @@ export const AddPolicyTo = memo(
         selected: containerSite ?? [],
       },
     ];
-console.log('menuItems',menuItems)
+    return menuItems;
+  }, [
+    // List all dependencies here
+    allContainers,
+    allContainersGroupLimited,
+    linkedCity,
+    linkedZone,
+    linkedRegion,
+    linkedSite,
+    linkedLocation,
+    Cities,
+    Zones,
+    Sites,
+    Region,
+    selectedCity,
+    selectedZone,
+    stateSelectedSite,
+    stateSelectedRegion,
+    containers,
+    containerGroup,
+    containerCities,
+    containerZones,
+    containerRegion,
+    containerSite,
+  ]);
+console.log('menuItems',memoizedMenuItems)
 
     return (
       <>
@@ -262,7 +371,7 @@ console.log('menuItems',menuItems)
             },
           }}
         >
-          {menuItems.map((menuData) => {
+          {memoizedMenuItems.map((menuData) => {
             return (
               <AnchorPopOver
                 title={"Add " + menuData?.name}

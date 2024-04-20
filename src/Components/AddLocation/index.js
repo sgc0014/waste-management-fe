@@ -129,6 +129,7 @@ function AddLocation(props) {
         lat: parseFloat(latitude),
         lng: parseFloat(longitude),
       });
+      
     }
   }, [latitude, longitude]);
 
@@ -198,8 +199,11 @@ function AddLocation(props) {
   };
 
   const handleAddressCoords = (data) => {
+    console.log("data",data)
     setAddress(data.address);
     setCoords({ lat: data.lat, lng: data.lng });
+    setLatitude(data.lat)
+    setLongitude(data.lng)
   };
 
   const showPosition = (position) => {

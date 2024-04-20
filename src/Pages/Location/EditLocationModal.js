@@ -228,6 +228,8 @@ useEffect(() => {
   const handleAddressCoords = (data) => {
     setAddress(data.address);
     setCoords({ lat: data.lat, lng: data.lng });
+    setLatitude(data.lat)
+    setLongitude(data.lng)
   };
 
   const showPosition = (position) => {
