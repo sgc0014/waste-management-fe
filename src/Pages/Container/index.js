@@ -130,6 +130,7 @@ const ContainerList = () => {
   } = useSelector((state) => state.containerReducer);
   const [exporting, setExporting] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [containerDate, setContainerDate] = useState(null)
   const [selectedCustomer, setSelectedCustomer] = useState([]);
   const [selectedSiteId, setSelectedSiteId] = useState([]);
   const [selectedRegion, setSelectedRegion] = useState([]);
@@ -514,7 +515,8 @@ const ContainerList = () => {
       siteIds.join(","),
       regionIds.join(","),
       cityIds.join(","),
-      zoneIds.join(",")
+      zoneIds.join(","),
+containerDate
     )
       .then((response) => {
         console.log("all containers====>", response?.data?.results);
@@ -869,6 +871,8 @@ const ContainerList = () => {
                       {filterContainerDialogShow && (
                         <FilterContainerDialog
                           onHide={() => setFilterContainerDialogShow(false)}
+                          containerDate={containerDate}
+                          setContainerDate={setContainerDate}
                           selectedCustomer={selectedCustomer}
                           setSelectedCustomer={setSelectedCustomer}
                           selectedLocation={selectedLocation}
