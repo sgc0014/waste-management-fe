@@ -20,6 +20,7 @@ import LayoutContainer from "@/Containers/WorkplanNewLayout";
 import { setPreviewEditStatus } from "@/Redux/Action/newWorkplanAction";
 import {
   executeWorkplanSave,
+  fetchWorkplan,
   fetchWorkplanPerformance,
   onSelectCurrentWorkplan,
   resetWorkplan,
@@ -406,6 +407,7 @@ function PreviewWorkplan() {
       saveWorkplanSave(() => {
         if (!editWorkplan) {
           navigate("/newWorkplan");
+          dispatch(fetchWorkplan())
           dispatch(
             setWorkplanAllFilter({
               previewMode: false,
@@ -1156,9 +1158,7 @@ function PreviewWorkplan() {
                       style={{ marginRight: "5px" }}
                     />
                   )}
-                  {true
-                    ? translate("Save to My List")
-                    : translate("Delete Workplan")}
+                  {translate("Save to My List")}
                 </Typography>
                 <Typography
                   sx={{
