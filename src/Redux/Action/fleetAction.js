@@ -33,6 +33,7 @@ import {
   SET_DRIVER_PASSWORD,
   GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
   ALL_VEHICLE_GROUP_LIMITED,
+  GET_LINKED_VEHICLE,
 } from "./types.js";
 import {  toast } from "react-toastify";
 
@@ -469,12 +470,37 @@ export const setInitialVal = () => (dispatch) => {
   ]);
 };
 
+export const getLinkedVehicle = ({cityIds,zoneIds,siteIds,regionIds, customerIds}) => (dispatch,getState) =>{
+  const {AuthData} = getState().authReducer
+
+  axios
+  .get(`/fleet/allVehicleByPlaces/`,{
+    params: {
+      zone_id: zoneIds && !!zoneIds.length ? zoneIds.join(","):null,
+      city_id: cityIds ? cityIds.join(","):null,
+      site_id: siteIds ? siteIds.join(","):null,
+      region_id: regionIds ? regionIds.join(","):null,
+      customer_id: customerIds && !!customerIds.length ? customerIds.join(",") :
+       AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id: undefined,
+
+    },
+  })
+  .then((response) =>
+    dispatch(getLinkedVehicleSuccess(response?.data?.results))
+  );
+}
+ 
+
+    export const getLinkedVehicleSuccess = (vehicleSchedule) => {
+      return { type: GET_LINKED_VEHICLE, payload: vehicleSchedule };
+    };
 export const getVehicalSchedules = () => (dispatch) =>
   axios
     .get(`/fleet/getVehicleSchedules/`)
     .then((response) =>
       dispatch(getVehicalSchedulesResponse(response?.data?.results))
     );
+
 
 export const getVehicalSchedulesResponse = (vehicleSchedule) => {
   return { type: GET_VEHICLE_SCHEDULE, payload: vehicleSchedule };

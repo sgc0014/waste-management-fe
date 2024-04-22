@@ -970,16 +970,7 @@ export const EditContainerDialog = (props) => {
                             toast.error("Please select a customer.");
                             return;
                           }
-                          if (
-                            zones.length !== 0 ||
-                            region.length !== 0 ||
-                            site.length !== 0
-                          ) {
-                            toast.error(
-                              "You can either select city or region or site."
-                            );
-                            return;
-                          }
+                         
 
                           handleAssignCities(data);
                         }}

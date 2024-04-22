@@ -65,7 +65,7 @@ const CustomTextField = styled((props) => (
             },
           }
         : {
-            width: "314px",
+            width: "300px",
             "& .MuiOutlinedInput-root": {
               borderRadius: "23px",
 
@@ -162,6 +162,8 @@ function SingleCalendarPicker({
   label,
   placeholder = null,
   headerDesign = false,
+  showChip = true,
+  clearAction=false
 }) {
   const dispatch = useDispatch();
   const anchorRef = React.useRef(null);
@@ -278,6 +280,12 @@ function SingleCalendarPicker({
                       displayStaticWrapperAs="desktop"
                       ref={anchorRef}
                       value={date}
+                      componentsProps={{
+
+                        actionBar:{
+                          actions:clearAction ?['clear']:[]
+                        }
+                      }}
                       onChange={(newValue) => {
                         setOpen(false);
                         onChange(newValue);
@@ -303,7 +311,7 @@ function SingleCalendarPicker({
                         />
                       )}
                     />
-                    <Box
+                   {showChip && <Box
                       p={"16px 10px"}
                       display={"flex"}
                       gap={"4px"}
@@ -329,7 +337,7 @@ function SingleCalendarPicker({
                           }
                         />
                       ))}
-                    </Box>
+                    </Box>}
                   </Box>
                 </Grow>
               )}

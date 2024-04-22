@@ -8,11 +8,13 @@ import {
   styled,
 } from "@mui/material";
 import { Box } from "@mui/system";
-import React, { memo } from "react";
+import React, { memo, useMemo } from "react";
 import { Close, Search } from "@mui/icons-material";
 import { isArray } from "lodash";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { translate } from "@/helpers/common";
+import { useSelector } from "react-redux";
+import useVehiclePlaces from "@/hooks/useVehiclePlaces";
 
 const StyledButton = styled((props) => {
   const { ...other } = props;
@@ -49,7 +51,16 @@ export const AddMoreTypes = memo(
     selectHeader,
     viewMode = false,
     displayValue,
+    selectedCity = [],
+    stateSelectedRegion = [],
+    stateSelectedSite = [],
+    selectedZone = [],
   }) => {
+    const { Sites } = useSelector((state) => state.siteReducer);
+    const { Region } = useSelector((state) => state.regionReducer);
+    const { Cities } = useSelector((state) => state.cityReducer);
+    const { Zones } = useSelector((state) => state.zoneReducer);
+
     const [anchorEl, setAnchorEl] = React.useState(null);
 
     const open = Boolean(anchorEl);
@@ -98,6 +109,50 @@ export const AddMoreTypes = memo(
     };
 
     const [search, setSearch] = React.useState("");
+
+    const memoizedCities = useMemo(() => {
+      return Cities.filter((d) => selectedCity.includes(d?.name)) || [];
+    }, [Cities, selectedCity]);
+
+    const memoizedZone = useMemo(() => {
+      return Zones.filter((d) => selectedZone.includes(d?.name)) || [];
+    }, [Zones, selectedZone]);
+
+    const memoizedSite = useMemo(() => {
+      return Sites.filter((d) => stateSelectedSite.includes(d?.name)) || [];
+    }, [Sites, stateSelectedSite]);
+
+    const memoizedRegion = useMemo(() => {
+      return Region.filter((d) => stateSelectedRegion.includes(d?.name)) || [];
+    }, [Region, stateSelectedRegion]);
+    const memoizedCustomer = useMemo(() => [], []);
+
+    const { linkedVehicle } = useVehiclePlaces(
+      memoizedCities,
+      memoizedZone,
+      memoizedSite,
+      memoizedRegion,
+      memoizedCustomer,
+      open
+    );
+
+
+      const finalOptions = useMemo(() => {
+        return  driver
+        ? options
+        : selectedCity.length !== 0 ||
+          stateSelectedSite.length !== 0 ||
+          stateSelectedRegion.length !== 0 ||
+          selectedZone.length !== 0
+        ? linkedVehicle
+          ? linkedVehicle.map((d) => ({
+              ...d,
+              name: String(d?.vehicle_name),
+              value: String(d?.vehicle_name),
+            }))
+          : []
+        : options;
+      }, [driver, options,selectedCity,stateSelectedSite,stateSelectedRegion,selectedZone,linkedVehicle]);
 
     return (
       <>
@@ -222,7 +277,6 @@ export const AddMoreTypes = memo(
                               handleClickOption(newOption);
 
                               setSelectedOptions(newOption);
-
                             }}
                           />
                         </Box>
@@ -262,9 +316,9 @@ export const AddMoreTypes = memo(
                   display={"flex"}
                   flexDirection={"column"}
                 >
-                  {options &&
-                    isArray(options) &&
-                    options
+                  {finalOptions &&
+                    isArray(finalOptions) &&
+                    finalOptions
                       .filter((el) =>
                         nestedOptions
                           ? el?.name

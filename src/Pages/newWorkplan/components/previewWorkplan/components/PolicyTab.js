@@ -269,6 +269,11 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
         <Grid item container xs={4}>
           <Box width={"100%"}>
             <AddMoreTypes
+               selectedCity={selectedCity}
+               stateSelectedRegion={selectedRegion}
+               stateSelectedSite={selectedSite}
+               selectedZone={selectedZone}
+               container_groups_selected={containerGroup}
               altDesign={true}
               title={"Add Vehicle Id"}
               selected={vehicle}
@@ -292,6 +297,10 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
               }}
             />
             <AddMoreTypes
+              selectedCity={selectedCity}
+              stateSelectedRegion={selectedRegion}
+              stateSelectedSite={selectedSite}
+              selectedZone={selectedZone}
               altDesign={true}
               title={"Add Driver"}
               selected={driver}

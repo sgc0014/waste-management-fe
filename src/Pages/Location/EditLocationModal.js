@@ -115,8 +115,8 @@ function EditLocationModel(props) {
     if (latitude && longitude) {
       getAddressFromLatLng(latitude, longitude);
       setCoords({
-        lat: parseFloat(latitude),
-        lng: parseFloat(longitude),
+        lat: (latitude),
+        lng: (longitude),
       });
     }
   }, [latitude, longitude]);
@@ -163,8 +163,8 @@ useEffect(() => {
       lat: singlelocationDetail?.latitude,
       lng: singlelocationDetail?.longitude,
     });
-    setLatitude(singlelocationDetail?.latitude);
-    setLongitude(singlelocationDetail?.longitude);
+    setLatitude((singlelocationDetail?.latitude.toFixed(6)));
+    setLongitude((singlelocationDetail?.longitude.toFixed(6)));
     setCustomerGroups(
       singlelocationDetail?.customer ? singlelocationDetail?.customer : []
     );
