@@ -32,17 +32,11 @@ function AddLocation(props) {
   const { allRegionType, SuccessAddRegion, getAllRegionTypeResponse } =
     useSelector((state) => state.regionReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { Zones, allZone,  } = useSelector(
-    (state) => state.zoneReducer
-  );
-  const { Cities, allCity,  } = useSelector(
-    (state) => state.cityReducer
-  );
+  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
+  const { Cities, allCity } = useSelector((state) => state.cityReducer);
   const { Locations, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
-
-  
 
   console.log("Cities, allCity", Cities, allCity);
   console.log("Zones, allZone", Zones, allZone);
@@ -62,19 +56,33 @@ function AddLocation(props) {
     [customerGroups]
   );
 
-  const { linkedCity } = useCityList(
-    memoizedZone,
-    [],
-    [],
-    memoizedCustomer
-  );
-  const { linkedZone } = useZonePlaces(
-    cities,
-    [],
-    [],
-    memoizedCustomer
-  );
+  const { linkedCity } = useSelector((state) => state.cityReducer);
+  useEffect(() => {
+    if (!!zones.length) {
+      dispatch(
+        getCityLinked({
+          zoneIds: zones ? zones.map((d) => d?.id) : [],
+          siteIds: [],
+          regionIds: [],
+          customerIds: customerGroups ? customerGroups.map((d) => d?.id) : [],
+        })
+      );
+    }
+  }, [dispatch, zones, customerGroups]);
 
+  const { linkedZone } = useSelector((state) => state.zoneReducer);
+  useEffect(() => {
+    if (!!cities.length) {
+      dispatch(
+        getLinkedZone({
+          cityIds: cities ? cities.map((d) => d?.id) : [],
+          regionIds: [],
+          siteIds: [],
+          customerIds: customerGroups ? customerGroups.map((d) => d?.id) : [],
+        })
+      );
+    }
+  }, [dispatch, cities, customerGroups]);
 
   const resetForm = () => {
     setName("");
@@ -95,11 +103,6 @@ function AddLocation(props) {
   useEffect(() => {
     dispatch(getRegionTypesList());
   }, []);
-
-
-
-
-
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
@@ -125,7 +128,6 @@ function AddLocation(props) {
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
     setZones([]);
-   
 
     const cityIds = selectedTypeList.map(
       (selectedCityDetails) => selectedCityDetails.id
@@ -304,8 +306,8 @@ function AddLocation(props) {
 
               <CustomMultiSelect
                 options={
-                  zones.length !== 0 
-                    ? linkedCity?.results 
+                  zones.length !== 0
+                    ? linkedCity?.results
                     : customerGroups.length === 0
                     ? Cities
                     : allCity?.results
@@ -320,7 +322,7 @@ function AddLocation(props) {
               <Form.Label>{translate("Link Zone")}</Form.Label>
               <CustomMultiSelect
                 options={
-                  cities.length !== 0 
+                  cities.length !== 0
                     ? linkedZone?.results
                     : customerGroups.length === 0
                     ? Zones

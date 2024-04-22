@@ -104,7 +104,6 @@ const cityReducer = (state = initialState, action) => {
     return{
        ...state,
       linkedCity: action.payload,
-      currentAction: action.type,
     };
 
     case GET_CITY_DETAILS_REQUEST:
