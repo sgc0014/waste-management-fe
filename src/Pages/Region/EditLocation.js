@@ -52,26 +52,35 @@ function AddLocation(props) {
   const [zones, setZones] = useState([]);
   const [entrance_point, setEntrance_point] = useState([]);
   const [exit_point, setExit_point] = useState([]);
+  const { linkedCity } = useSelector((state) => state.cityReducer);
+  useEffect(() => {
 
-  const memoizedZone = useMemo(() => zones || [], [zones]);
-  const memoizedCustomer = useMemo(
-    () => customerGroups || [],
-    [customerGroups]
-  );
+    if (!!zones.length){
+       dispatch(
+        getCityLinked({
+          zoneIds: zones ? zones.map((d) => d?.id) : [],
+          siteIds:[],
+          regionIds: [],
+          customerIds: customerGroups ? customerGroups.map((d) => d?.id) : [],
+        })
+      )
+    }
+  }, [dispatch,zones, customerGroups]);
 
-  const { linkedCity } = useCityList(
-    memoizedZone,
-    [],
-    [],
-    memoizedCustomer
-  );
-  const { linkedZone } = useZonePlaces(
-    cities,
-    [],
-    [],
-    memoizedCustomer
-  );
+   const { linkedZone } = useSelector((state) => state.zoneReducer);
+  useEffect(() => {
+    if (( !!cities.length)){
 
+    dispatch(
+      getLinkedZone({
+        cityIds: cities ? cities.map((d) => d?.id) : [],
+        regionIds:  [],
+        siteIds:  [],
+        customerIds: customerGroups ? customerGroups.map((d) => d?.id) : [],
+      })
+    );
+    }
+  }, [dispatch, cities, customerGroups]);
 
   const resetForm = () => {
     setName("");

@@ -1,7 +1,10 @@
 import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect.js";
 import "@/Css/LocationTable.css";
 import { CheckIsItAccessible } from "@/Helper.js";
-import { getAllCitiesByCustomer, getCityLinked } from "@/Redux/Action/cityAction.js";
+import {
+  getAllCitiesByCustomer,
+  getCityLinked,
+} from "@/Redux/Action/cityAction.js";
 import { getLocationByCustomer } from "@/Redux/Action/locationAction";
 import {
   allRegionByCustomer,
@@ -36,12 +39,8 @@ function AddLocation(props) {
   const { allRegion, Region } = useSelector((state) => state.regionReducer);
 
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { Zones, allZone } = useSelector(
-    (state) => state.zoneReducer
-  );
-  const { Cities, allCity } = useSelector(
-    (state) => state.cityReducer
-  );
+  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
+  const { Cities, allCity } = useSelector((state) => state.cityReducer);
   const { Locations, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
@@ -58,33 +57,53 @@ function AddLocation(props) {
   const [entrance_point, setEntrance_point] = useState([]);
   const [exit_point, setExit_point] = useState([]);
 
- 
   const memoizedZone = useMemo(() => zones || [], [zones]);
   const memoizedRegion = useMemo(() => region || [], [region]);
   const memoizedCustomer = useMemo(
     () => customerGroups || [],
     [customerGroups]
   );
+  const { linkedCity } = useSelector((state) => state.cityReducer);
+  useEffect(() => {
+    if (!!zones.length || !!region.length) {
+      dispatch(
+        getCityLinked({
+          zoneIds: zones ? zones.map((d) => d?.id) : [],
+          siteIds: [],
+          regionIds: region ? region.map((d) => d?.id) : [],
+          customerIds: customerGroups ? customerGroups.map((d) => d?.id) : [],
+        })
+      );
+    }
+  }, [dispatch, zones, region, customerGroups]);
 
-  const { linkedCity } = useCityList(
-    memoizedZone,
-    [],
-    memoizedRegion,
-    memoizedCustomer
-  );
-  const { linkedZone } = useZonePlaces(
-    cities,
-    [],
-    memoizedRegion,
-    memoizedCustomer
-  );
-  const { linkedRegion } = useRegionPlaces(
-    cities,
-    [],
-    memoizedZone,
-    memoizedCustomer
-  );
- 
+  const { linkedZone } = useSelector((state) => state.zoneReducer);
+  useEffect(() => {
+    if (!!region.length || !!cities.length) {
+      dispatch(
+        getLinkedZone({
+          cityIds: cities ? cities.map((d) => d?.id) : [],
+          regionIds: region ? region.map((d) => d?.id) : [],
+          siteIds: [],
+          customerIds: customerGroups ? customerGroups.map((d) => d?.id) : [],
+        })
+      );
+    }
+  }, [dispatch, cities, region, customerGroups]);
+  const { linkedRegion } = useSelector((state) => state.regionReducer);
+
+  useEffect(() => {
+    if (!!zones.length || !!cities.length) {
+      dispatch(
+        getRegionLinked({
+          cityIds: cities ? cities.map((d) => d?.id) : [],
+          siteIds: [],
+          zoneId: zones ? zones.map((d) => d?.id) : [],
+          customerIds: customerGroups ? customerGroups.map((d) => d?.id) : [],
+        })
+      );
+    }
+  }, [dispatch, cities, zones, customerGroups]);
 
   const resetForm = () => {
     setName("");
@@ -107,16 +126,9 @@ function AddLocation(props) {
     dispatch(getRegionList());
   }, []);
 
-
-
-  
-
-  
-
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
-    setZones([]);
-    setCities([]);
+
     setLocationType([]);
     const customerIds = selectedCustomerList.map((el) => el?.id);
 
@@ -135,26 +147,12 @@ function AddLocation(props) {
 
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
-    setZones([]);
-    setRegion([])
-
-    const cityIds = selectedTypeList.map(
-      (selectedCityDetails) => selectedCityDetails.id
-    );
   };
   const handleAssignZones = (selectedZoneList = []) => {
     setZones(selectedZoneList);
-    setRegion([])
-    const ZoneIds = selectedZoneList.map(
-      (selectedZoneDetails) => selectedZoneDetails.id
-    );
   };
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList);
-
-    const ZoneIds = selectedZoneList.map(
-      (selectedZoneDetails) => selectedZoneDetails.id
-    );
   };
 
   const handleAssignEntrancePoint = (selectedZoneList = []) => {
@@ -303,9 +301,8 @@ function AddLocation(props) {
               {console.log("customerGroups", customerGroups, Cities, allCity)}
               <CustomMultiSelect
                 options={
-                  zones.length !== 0 ||
-                  region.length !== 0
-                    ? linkedCity?.results 
+                  zones.length !== 0 || region.length !== 0
+                    ? linkedCity?.results
                     : customerGroups.length === 0
                     ? Cities
                     : allCity?.results
@@ -320,8 +317,7 @@ function AddLocation(props) {
               <Form.Label>{translate("Link Zone")}</Form.Label>
               <CustomMultiSelect
                 options={
-                  cities.length !== 0 ||
-                  region.length !== 0
+                  cities.length !== 0 || region.length !== 0
                     ? linkedZone?.results
                     : customerGroups.length === 0
                     ? Zones
@@ -338,8 +334,7 @@ function AddLocation(props) {
               <CustomMultiSelect
                 singleSelect
                 options={
-                  cities.length !== 0 ||
-                  zones.length !== 0
+                  cities.length !== 0 || zones.length !== 0
                     ? linkedRegion?.results
                     : customerGroups.length === 0
                     ? Region

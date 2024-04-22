@@ -57,33 +57,47 @@ function AddLocation(props) {
   const [entrance_point, setEntrance_point] = useState([]);
   const [exit_point, setExit_point] = useState([]);
 
+  const { linkedCity } = useSelector((state) => state.cityReducer);
+  useEffect(() => {
+    if (!!zones.length || !!region.length) {
+      dispatch(
+        getCityLinked({
+          zoneIds: zones ? zones.map((d) => d?.id) : [],
+          siteIds: [],
+          regionIds: region ? region.map((d) => d?.id) : [],
+          customerIds: customerGroups ? customerGroups.map((d) => d?.id) : [],
+        })
+      );
+    }
+  }, [dispatch, zones, region, customerGroups]);
 
-  const memoizedZone = useMemo(() => zones || [], [zones]);
-  const memoizedRegion = useMemo(() => region || [], [region]);
-  const memoizedCustomer = useMemo(
-    () => customerGroups || [],
-    [customerGroups]
-  );
+  const { linkedZone } = useSelector((state) => state.zoneReducer);
+  useEffect(() => {
+    if (!!region.length || !!cities.length) {
+      dispatch(
+        getLinkedZone({
+          cityIds: cities ? cities.map((d) => d?.id) : [],
+          regionIds: region ? region.map((d) => d?.id) : [],
+          siteIds: [],
+          customerIds: customerGroups ? customerGroups.map((d) => d?.id) : [],
+        })
+      );
+    }
+  }, [dispatch, cities, region, customerGroups]);
+  const { linkedRegion } = useSelector((state) => state.regionReducer);
 
-  const { linkedCity } = useCityList(
-    memoizedZone,
-    [],
-    memoizedRegion,
-    memoizedCustomer
-  );
-  const { linkedZone } = useZonePlaces(
-    cities,
-    [],
-    memoizedRegion,
-    memoizedCustomer
-  );
-  const { linkedRegion } = useRegionPlaces(
-    cities,
-    [],
-    memoizedZone,
-    memoizedCustomer
-  );
- 
+  useEffect(() => {
+    if (!!zones.length || !!cities.length) {
+      dispatch(
+        getRegionLinked({
+          cityIds: cities ? cities.map((d) => d?.id) : [],
+          siteIds: [],
+          zoneId: zones ? zones.map((d) => d?.id) : [],
+          customerIds: customerGroups ? customerGroups.map((d) => d?.id) : [],
+        })
+      );
+    }
+  }, [dispatch, cities, zones, customerGroups]);
 
 
   const resetForm = () => {
