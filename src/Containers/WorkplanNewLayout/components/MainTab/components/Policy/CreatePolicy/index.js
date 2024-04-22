@@ -205,6 +205,10 @@ function CreatePolicy({
                     <Typography>Assign Vehicle</Typography>
 
                     <AddMoreTypes
+                      selectedCity={selectedCity}
+                      stateSelectedRegion={selectedRegion}
+                      stateSelectedSite={selectedSite}
+                      selectedZone={selectedZone}
                       options={
                         Vehicles
                           ? Vehicles.map((d) => ({
@@ -227,7 +231,11 @@ function CreatePolicy({
                   <Stack gap={"4px"} width={"100%"}>
                     <Typography>Assign Driver</Typography>
 
-                    <AddMoreTypes
+                    <AddMoreTypes 
+                     selectedCity={selectedCity}
+               stateSelectedRegion={selectedRegion}
+               stateSelectedSite={selectedSite}
+               selectedZone={selectedZone}
                       title={"Add Driver"}
                       selectHeader={"Driver"}
                       header={""}
@@ -409,6 +417,10 @@ function CreatePolicy({
                 <Stack pt={"5px"} width={"100%"}>
                   <Stack width={"100%"}>
                     <AddMoreTypes
+                      selectedCity={selectedCity}
+                      stateSelectedRegion={selectedRegion}
+                      stateSelectedSite={selectedSite}
+                      selectedZone={selectedZone}
                       options={
                         Vehicles
                           ? Vehicles.map((d) => ({
@@ -431,6 +443,10 @@ function CreatePolicy({
                   </Stack>
                   <Stack width={"100%"}>
                     <AddMoreTypes
+                      selectedCity={selectedCity}
+                      stateSelectedRegion={selectedRegion}
+                      stateSelectedSite={selectedSite}
+                      selectedZone={selectedZone}
                       viewMode={true}
                       title={"Add Driver"}
                       selectHeader={`Assigned Drivers (${driver.length})`}

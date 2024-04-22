@@ -228,6 +228,11 @@ export const SinglePolicy = ({
       </Stack>
       <Stack mt={"10px"} flexDirection={"row"} gap={"5px"}>
         <AddMoreTypes
+            selectedCity={selectedCity}
+            stateSelectedRegion={stateSelectedRegion}
+            stateSelectedSite={stateSelectedSite}
+            selectedZone={selectedZone}
+            container_groups_selected={containerGroup}
           title={"Add Vehicle Id"}
           selected={vehicle}
           options={
@@ -250,6 +255,11 @@ export const SinglePolicy = ({
           }}
         />
         <AddMoreTypes
+          selectedCity={selectedCity}
+          stateSelectedRegion={stateSelectedRegion}
+          stateSelectedSite={stateSelectedSite}
+          selectedZone={selectedZone}
+          container_groups_selected={containerGroup}
           title={"Add Driver"}
           selected={driver}
           options={

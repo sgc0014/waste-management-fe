@@ -2,12 +2,12 @@ import { getLinkedZone } from "@/Redux/Action/zoneAction";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-const useZonePlaces = (cities, site, region, VehicleCustomer) => {
+const useZonePlaces = (cities, site, region, VehicleCustomer,enable=true) => {
   const dispatch = useDispatch();
   const { linkedZone } = useSelector((state) => state.zoneReducer);
 
   useEffect(() => {
-    if (!!site.length || !!region.length || !!cities.length){
+    if ((!!site.length || !!region.length || !!cities.length)  && enable){
 
     dispatch(
       getLinkedZone({
@@ -18,7 +18,7 @@ const useZonePlaces = (cities, site, region, VehicleCustomer) => {
       })
     );
     }
-  }, [dispatch, cities, site, region, VehicleCustomer]);
+  }, [dispatch, cities, site, region, VehicleCustomer,enable]);
 
   return { linkedZone };
 };

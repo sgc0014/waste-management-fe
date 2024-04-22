@@ -126,33 +126,44 @@ export const AddPolicyTo = memo(
     memoizedZone,
     memoizedSite,
     memoizedRegion,
-    memoizedCustomer
+    memoizedCustomer,
+    open
   );
   const { linkedZone } = useZonePlaces(
     memoizedCities,
     memoizedSite,
     memoizedRegion,
-    memoizedCustomer
+    memoizedCustomer,
+    open
+
   );
   const { linkedRegion } = useRegionPlaces(
     memoizedCities,
     memoizedSite,
     memoizedZone,
-    memoizedCustomer
+    memoizedCustomer,
+    open
+
   );
   const { linkedSite } = useSitePlaces(
     memoizedCities,
     memoizedRegion,
     memoizedZone,
-    memoizedCustomer
+    memoizedCustomer,
+    open
+
   );
   const { linkedLocation } = useLocationPlaces(
     memoizedCities,
     memoizedZone,
     memoizedSite,
     memoizedRegion,
-    memoizedCustomer
+    memoizedCustomer,
+    open
+
   );
+
+  
   const memoizedMenuItems = useMemo(() => {
     const menuItems = [
       {

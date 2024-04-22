@@ -2,12 +2,12 @@ import { getSiteLinked } from "@/Redux/Action/siteAction";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-const useSitePlaces = (cities, region, zones, VehicleCustomer) => {
+const useSitePlaces = (cities, region, zones, VehicleCustomer,enable=true) => {
   const dispatch = useDispatch();
   const { linkedSite } = useSelector((state) => state.siteReducer);
 
   useEffect(() => {
-    if (!!zones.length || !!region.length || !!cities.length){
+    if ((!!zones.length || !!region.length || !!cities.length)  && enable){
 
     dispatch(
       getSiteLinked({
@@ -18,7 +18,7 @@ const useSitePlaces = (cities, region, zones, VehicleCustomer) => {
       })
     );
     }
-  }, [dispatch, cities, region, zones, VehicleCustomer]);
+  }, [dispatch, cities, region, zones, VehicleCustomer,enable]);
 
   return { linkedSite };
 };
