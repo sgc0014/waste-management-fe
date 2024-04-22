@@ -34,6 +34,7 @@ import {
   ADD_ALL_CITIES,
   REMOVE_ALL_CITIES,
   UPDATE_ALL_CITIES,
+  GET_LINKED_CITY,
 } from "../Action/types.js";
 
 const initialState = {
@@ -99,12 +100,19 @@ const cityReducer = (state = initialState, action) => {
     //       currentAction: action.type,
     //     };
 
+    case GET_LINKED_CITY:
+    return{
+       ...state,
+      linkedCity: action.payload,
+      currentAction: action.type,
+    };
+
     case GET_CITY_DETAILS_REQUEST:
       return {
         ...state,
         loading: true,
         singleCityLoading: true,
-        linkedCity: null,
+        selectedCityDetails: null,
         currentAction: action.type,
       };
 
@@ -123,8 +131,9 @@ const cityReducer = (state = initialState, action) => {
         loading: false,
         singleCityLoading: false,
         getCityDetailsError: null,
-        linkedCity: action.payload,
+        selectedCityDetails: action.payload,
         currentAction: action.type,
+        
       };
 
     case GET_CITY_CONTACTS:

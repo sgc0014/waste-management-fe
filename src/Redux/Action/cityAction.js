@@ -37,6 +37,7 @@ import {
   ADD_ALL_CITIES,
   REMOVE_ALL_CITIES,
   UPDATE_ALL_CITIES,
+  GET_LINKED_CITY,
 } from "./types.js";
 
 export const getAllCityOperators = () => (dispatch) => {
@@ -99,14 +100,18 @@ export const getCityLinked = ({zoneIds,siteIds,regionIds, customerIds}) => (disp
     })
     .then((response) => {
       if (response.status === 200) {
-        dispatch(getCityDetailsResponse(response.data));
-      } else dispatch(getCityDetailsError(response));
+        dispatch(getLinkedCity(response.data));
+      }
     })
     .catch((e) => {
-      dispatch(getCityDetailsError(e.response));
     });
 };
 
+// Update city details
+export const getLinkedCity = (payload) => ({
+  type: GET_LINKED_CITY,
+  payload:payload
+});
 // Update city details
 export const updateCityDetailsRequest = () => ({
   type: GET_UPDATED_CITY_DETAILS_REQUEST,
