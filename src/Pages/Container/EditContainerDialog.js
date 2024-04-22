@@ -1008,16 +1008,7 @@ export const EditContainerDialog = (props) => {
                             toast.error("Please select a customer.");
                             return;
                           }
-                          if (
-                            site.length !== 0 ||
-                            region.length !== 0 ||
-                            cities.length !== 0
-                          ) {
-                            toast.error(
-                              "You can either select city or region or site."
-                            );
-                            return;
-                          }
+                         
 
                           handleAssignZones(data);
                         }}
@@ -1052,16 +1043,7 @@ export const EditContainerDialog = (props) => {
                             toast.error("Please select a customer.");
                             return;
                           }
-                          if (
-                            zones.length !== 0 ||
-                            site.length !== 0 ||
-                            cities.length !== 0
-                          ) {
-                            toast.error(
-                              "You can either select city or region or site."
-                            );
-                            return;
-                          }
+                         
 
                           handleAssignRegion(data);
                         }}
@@ -1096,16 +1078,7 @@ export const EditContainerDialog = (props) => {
                             toast.error("Please select a customer.");
                             return;
                           }
-                          if (
-                            zones.length !== 0 ||
-                            region.length !== 0 ||
-                            cities.length !== 0
-                          ) {
-                            toast.error(
-                              "You can either select city or region or site."
-                            );
-                            return;
-                          }
+                         
                           handleAssignSite(data);
                         }}
                         onRemove={(data) => {

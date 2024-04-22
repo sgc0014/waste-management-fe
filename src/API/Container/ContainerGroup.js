@@ -1,5 +1,30 @@
 import axios from '../../axiosConfig';
 
+export const getLinkedContainersGroups = async (
+  customerIds,
+  city,
+  zone,
+  region,
+  siteIds,
+  AuthData
+) => {
+ 
+  const response = await axios.get(
+    `container/allContainerGroupByPlaces/`,{
+      params:{
+        city_id: city && !!city.length ? city.join(","):null,
+        zone_id: zone && !!zone.length ? zone.join(","):null,
+        site_id: siteIds ? siteIds.join(","):null,
+        region_id: region ? region.join(","):null,
+        customer_id: customerIds && !!customerIds.length ? customerIds.join(",") :
+         AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id: undefined,
+
+      }
+    }
+  );
+  return response;
+};
+
 export const getAllContainerGroup = async (
   page,
   pageSize,

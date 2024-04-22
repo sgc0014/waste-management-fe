@@ -181,7 +181,7 @@ function Policy({
       <Box>
         <Box
           onClick={() => {
-            setActiveTab(activeTab === "analytic" ? null : "analytic");
+            setActiveTab(activeTab === "where" ? null : "where");
 
             setTimeout(() => {
               toggleExpand(activeTab ? false : true);
