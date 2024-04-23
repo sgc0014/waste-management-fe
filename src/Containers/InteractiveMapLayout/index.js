@@ -105,7 +105,8 @@ const LayoutContainer = ({ children }) => {
           open={open}
           sx={{
             width: `calc(100% - ${drawerWidth}px)`,
-            ml: `${drawerWidth}px`
+            ml: localStorage.getItem("language") === "he" ?'unset': `${drawerWidth}px`,
+            mr: localStorage.getItem("language") === "he" ? `${drawerWidth}px`:'unset'
           }}
         >
           <Toolbar>

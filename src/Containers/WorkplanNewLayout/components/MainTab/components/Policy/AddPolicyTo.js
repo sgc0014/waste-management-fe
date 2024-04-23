@@ -64,10 +64,10 @@ export const AddPolicyTo = memo(
 
     const { allContainersLimited: allContainers, allContainersGroupLimited } =
       useSelector((state) => state.containerReducer);
-    const { Sites } = useSelector((state) => state.siteReducer);
-    const { Region } = useSelector((state) => state.regionReducer);
-    const { Cities } = useSelector((state) => state.cityReducer);
-    const { Zones } = useSelector((state) => state.zoneReducer);
+    const { Sites ,linkedSite} = useSelector((state) => state.siteReducer);
+    const { Region,linkedRegion } = useSelector((state) => state.regionReducer);
+    const { Cities,linkedCity } = useSelector((state) => state.cityReducer);
+    const { Zones ,linkedZone} = useSelector((state) => state.zoneReducer);
 
     const [anchorEl, setAnchorEl] = React.useState(null);
     console.log("previewMode", previewMode);
@@ -100,69 +100,7 @@ export const AddPolicyTo = memo(
         </svg>
       );
     };
-    const memoizedCities = useMemo(() => {
-      return Cities.filter(d => selectedCity.includes(d?.name)) || [];
-    }, [Cities, selectedCity]);
-    
-    const memoizedZone = useMemo(() => {
-      return Zones.filter(d => selectedZone.includes(d?.name)) || [];
-    }, [Zones, selectedZone]);
-    
-    const memoizedSite = useMemo(() => {
-      return Sites.filter(d => stateSelectedSite.includes(d?.name)) || [];
-    }, [Sites, stateSelectedSite]);
-    
-    const memoizedRegion = useMemo(() => {
-      return Region.filter(d => stateSelectedRegion.includes(d?.name)) || [];
-    }, [Region, stateSelectedRegion]);
-  const memoizedCustomer = useMemo(
-    () =>  [],
-    []
-  );
-
   
-
-  const { linkedCity } = useCityList(
-    memoizedZone,
-    memoizedSite,
-    memoizedRegion,
-    memoizedCustomer,
-    open
-  );
-  const { linkedZone } = useZonePlaces(
-    memoizedCities,
-    memoizedSite,
-    memoizedRegion,
-    memoizedCustomer,
-    open
-
-  );
-  const { linkedRegion } = useRegionPlaces(
-    memoizedCities,
-    memoizedSite,
-    memoizedZone,
-    memoizedCustomer,
-    open
-
-  );
-  const { linkedSite } = useSitePlaces(
-    memoizedCities,
-    memoizedRegion,
-    memoizedZone,
-    memoizedCustomer,
-    open
-
-  );
-  const { linkedLocation } = useLocationPlaces(
-    memoizedCities,
-    memoizedZone,
-    memoizedSite,
-    memoizedRegion,
-    memoizedCustomer,
-    open
-
-  );
-
   
   const memoizedMenuItems = useMemo(() => {
     const menuItems = [
@@ -253,7 +191,6 @@ export const AddPolicyTo = memo(
     linkedZone,
     linkedRegion,
     linkedSite,
-    linkedLocation,
     Cities,
     Zones,
     Sites,

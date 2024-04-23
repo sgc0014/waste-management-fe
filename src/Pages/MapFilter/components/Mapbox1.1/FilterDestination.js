@@ -331,7 +331,7 @@ function FilterDestinations({ setZoom }) {
           <Box display={"flex"} alignItems={"center"} gap={"8px"}>
             <img src={Places} alt="place" />
             <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
-              Place:
+              {translate('Place')}:
             </Typography>
           </Box>
           <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>

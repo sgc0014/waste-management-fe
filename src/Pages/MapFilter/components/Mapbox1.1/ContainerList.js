@@ -133,7 +133,9 @@ export default function VehicleList({ setZoom, containerSelectedFill,
           <Box display={"flex"} alignItems={"center"} gap={"4px"}>
             <DateRange />
             <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
-              Select Date
+        
+              {translate('Select Date')}
+
             </Typography>
           </Box>
         }
@@ -431,8 +433,10 @@ export const VehicleCollapse = ({
             boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
             borderRadius: "6px",
             marginTop: "6px",
-            padding: "24px 2px 2px 19px",
+            padding:localStorage.getItem('language') === 'he' ?"24px 24px 2px 2px" : "24px 2px 2px 19px",
             width: "209px",
+            direction:localStorage.getItem('language') === 'he' ?'rtl':'ltr'
+            
           },
         }}
         sx={{zIndex:99999}}
@@ -531,7 +535,8 @@ export const VehicleCollapse = ({
                               padding: "8px 4px 5px 4px",
                               width: "170px",
                               position: "relative",
-                              zIndex:99999
+                              zIndex:99999,
+                              direction:localStorage.getItem('language') === 'he' ?'rtl':'ltr'
                             },
                           }}
                           sx={{
@@ -588,7 +593,7 @@ export const VehicleCollapse = ({
                             />
                             {selectedOption === "In Between" && (
                               <>
-                                <Typography fontSize={"12px"}>and</Typography>
+                                <Typography fontSize={"12px"}>{translate('and')}</Typography>
                                 <TextField
                                   value={search}
                                   onChange={(e) => setSearch(e.target.value)}
@@ -785,7 +790,7 @@ const AnchorPopOver = ({
                     : theme.palette.grey4.main,
               }}
             >
-              {selected ? selected : translate("Select Measure")}
+              {selected ? translate(selected) : translate("Select Measure")}
             </Typography>
             {selected ? <Done fontSize="small" color="success" /> : <></>}
           </Box>

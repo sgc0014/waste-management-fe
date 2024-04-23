@@ -10,12 +10,13 @@ function SliderDrawer({
   onCollapse,
 }) {
   return (
-    <Box>
-      <Slide direction="left" in={expand}>
+    <Box sx={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'}}>
+      <Slide direction={localStorage.getItem('language') === 'he' ?"right":"left"} in={expand}>
         <Box
           position="fixed"
           sx={{
-            right: 0,
+            right: localStorage.getItem('language') === 'he' ? 'unset':0,
+            left: localStorage.getItem('language') === 'he' ? 0:'unset',
             top: 0,
             bottom: 0,
             zIndex: 99998,

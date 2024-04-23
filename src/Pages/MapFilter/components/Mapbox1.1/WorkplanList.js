@@ -78,7 +78,7 @@ function WorkplanList({ setZoom }) {
           <Box display={"flex"} alignItems={"center"} gap={"4px"}>
             <DateRange />
             <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
-              Select Date
+              {translate('Select Date')}
             </Typography>
           </Box>
         }
@@ -282,27 +282,27 @@ const WorkplanListTable = ({
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell sortDirection={"asc"}>
+              <TableCell  align={localStorage.getItem('language') === 'he' ? "right" : "left"} sortDirection={"asc"}>
                 <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
                   {translate("Workplan name")}
                 </Typography>
               </TableCell>
-              <TableCell align="left">
+              <TableCell align={localStorage.getItem('language') === 'he' ? "right" : "left"}>
                 <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
                   {translate("Assign To Driver")}
                 </Typography>
               </TableCell>
-              <TableCell align="left">
+              <TableCell align={localStorage.getItem('language') === 'he' ? "right" : "left"}>
                 <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
                   {translate("Assign To Vehicle")}
                 </Typography>
               </TableCell>
-              <TableCell align="left">
+              <TableCell align={localStorage.getItem('language') === 'he' ? "right" : "left"}>
                 <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
                   {translate("Results")}
                 </Typography>
               </TableCell>
-              <TableCell align="left"></TableCell>
+              <TableCell align={localStorage.getItem('language') === 'he' ? "right" : "left"}></TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -351,7 +351,7 @@ const WorkplanListTable = ({
                         handleEditWorkplan(data);
                       }}
                     >
-                      Edit
+                      {translate('Edit')}
                     </Button>
                   </TableCell>
                 </TableRow>

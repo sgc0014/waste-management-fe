@@ -357,7 +357,9 @@ function VehicleList({
           <Box display={"flex"} alignItems={"center"} gap={"4px"}>
             <DateRange />
             <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
-              Select Date
+           
+              {translate('Select Date')}
+
             </Typography>
           </Box>
         }

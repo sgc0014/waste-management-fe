@@ -60,6 +60,7 @@ export const AddMoreTypes = memo(
     const { Region } = useSelector((state) => state.regionReducer);
     const { Cities } = useSelector((state) => state.cityReducer);
     const { Zones } = useSelector((state) => state.zoneReducer);
+    const { linkedVehicle } = useSelector((state) => state.fleetReducer);
 
     const [anchorEl, setAnchorEl] = React.useState(null);
 
@@ -110,31 +111,7 @@ export const AddMoreTypes = memo(
 
     const [search, setSearch] = React.useState("");
 
-    const memoizedCities = useMemo(() => {
-      return Cities.filter((d) => selectedCity.includes(d?.name)) || [];
-    }, [Cities, selectedCity]);
 
-    const memoizedZone = useMemo(() => {
-      return Zones.filter((d) => selectedZone.includes(d?.name)) || [];
-    }, [Zones, selectedZone]);
-
-    const memoizedSite = useMemo(() => {
-      return Sites.filter((d) => stateSelectedSite.includes(d?.name)) || [];
-    }, [Sites, stateSelectedSite]);
-
-    const memoizedRegion = useMemo(() => {
-      return Region.filter((d) => stateSelectedRegion.includes(d?.name)) || [];
-    }, [Region, stateSelectedRegion]);
-    const memoizedCustomer = useMemo(() => [], []);
-
-    const { linkedVehicle } = useVehiclePlaces(
-      memoizedCities,
-      memoizedZone,
-      memoizedSite,
-      memoizedRegion,
-      memoizedCustomer,
-      open
-    );
 
 
       const finalOptions = useMemo(() => {

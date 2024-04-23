@@ -255,12 +255,29 @@ function Header({
           setZoom={setZoom}
         />
         {
-          <Slide timeout={500} direction="right" in={true}>
+          <Slide
+            timeout={500}
+            direction={
+              localStorage.getItem("language") === "he" ? "left" : "right"
+            }
+            in={true}
+          >
             <Box>
               <Button
                 sx={{
                   position: "fixed",
-                  right: activeMapTab !== null ? "558px" : "20px",
+                  right:
+                    localStorage.getItem("language") === "he"
+                      ? "unset"
+                      : activeMapTab !== null
+                      ? "558px"
+                      : "20px",
+                  left:
+                    localStorage.getItem("language") !== "he"
+                      ? "unset"
+                      : activeMapTab !== null
+                      ? "558px"
+                      : "20px",
                   top: "20px",
                   zIndex: 8888,
                 }}
@@ -289,7 +306,13 @@ function Header({
                     background: "#fff",
                   }}
                 >
-                  {activeMapTab !== null ? (
+                  {localStorage.getItem("language") === "he" ? (
+                    activeMapTab !== null ? (
+                      <ArrowBack sx={{ fill: "#666666" }} />
+                    ) : (
+                      <ArrowForward sx={{ fill: "#666666" }} />
+                    )
+                  ) : activeMapTab !== null ? (
                     <ArrowForward sx={{ fill: "#666666" }} />
                   ) : (
                     <ArrowBack sx={{ fill: "#666666" }} />
@@ -300,7 +323,10 @@ function Header({
                 <Box
                   position="fixed"
                   sx={{
-                    right: 0,
+                    right:
+                      localStorage.getItem("language") === "he" ? "unset" : 0,
+                    left:
+                      localStorage.getItem("language") === "he" ? 0 : "unset",
                     top: 0,
                     bottom: 0,
                     zIndex: 99999,
@@ -330,7 +356,7 @@ function Header({
                 display={"flex"}
                 alignItems={"center"}
                 gap={"5px"}
-                flexWrap={'wrap'}
+                flexWrap={"wrap"}
               >
                 <FilterCalendar headerDesign={true} />
 
