@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Box, Divider, Button, styled, Collapse, Fade } from "@mui/material";
 import { KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
+import { translate } from "@/helpers/common";
 
 const CustomButton = styled(Button)({
   background: "#DEDEDE",
@@ -40,7 +41,7 @@ function Expand({ ExpandView, CollapseView,defaultValue=false }) {
           endIcon={isCollapse ? <KeyboardArrowDown /> : <KeyboardArrowUp />}
           size="small"
         >
-          {isCollapse ? "Expand" : "Collapse"}
+          {isCollapse ? translate("Expand") : translate("Collapse")}
         </CustomButton>
       </Box>
     </div>
