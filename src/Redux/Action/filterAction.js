@@ -3130,6 +3130,7 @@ export const filterReport =
             "TOTAL_BINS",
             "SERIAL_URL",
             "SERIAL",
+            
           ]
           try {
             detailedResponse = await axios.post(`api/input4/details_report`, {
