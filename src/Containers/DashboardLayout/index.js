@@ -35,7 +35,10 @@ import {
   getAllRegionWithLimitedData,
   getRegionList,
 } from "@/Redux/Action/regionAction";
-import { getAllVehicleTypes, getAllVehiclesTypes } from "@/Redux/Action/fleetTypeAction";
+import {
+  getAllVehicleTypes,
+  getAllVehiclesTypes,
+} from "@/Redux/Action/fleetTypeAction";
 import {
   GET_ALL_CONTAINER_LIMITED_SUCCESS,
   GET_ALL_CONTAINER_SUCCESS,
@@ -114,6 +117,11 @@ const LayoutContainer = ({ children }) => {
   const dispatch = useDispatch();
   const router = useLocation();
   const { favorite, vechiles } = useSelector((state) => state.filterReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const [open, setOpen] = React.useState(false);
   const [openFavModal, setOpenFavModal] = React.useState(false);
@@ -176,20 +184,40 @@ const LayoutContainer = ({ children }) => {
   );
   const { allVehicleType } = useSelector((state) => state.fleetTypeReducer);
 
-  // useEffect(() => {
-  //   handleFilter(false);
-  // }, [
-  //   stateSelectedCity,
-  //   stateSelectedRegion,
-  //   stateSelectedSite,
-  //   stateSelectedVechile,
-  //   stateSelectedLocation,
-  //   stateSelectedMeasure,
-  //   stateSelectedContainerMeasures,
-  //   stateGroupBy,
-  // ]);
+  const handleFilter = () => {
+    const selectedZoneId =
+      !!stateSelectedZone.length && !!Zones.length
+        ? !!Zones.filter((d) => stateSelectedZone?.includes(d?.name)).length &&
+          Zones.filter((d) => stateSelectedZone?.includes(d?.name))
+            .map((el) => el?.id)
+           
+        : [];
+    const selectedCityId =
+      !!stateSelectedCity.length && !!Cities.length
+        ? !!Cities.filter((d) => stateSelectedCity?.includes(d?.name)).length &&
+          Cities.filter((d) => stateSelectedCity?.includes(d?.name))
+            .map((el) => el?.id)
+           
+        : [];
 
-  const handleFilter = (loading = true) => {
+    const selectedSiteId =
+      !!stateSelectedSite.length && !!Sites.length
+        ? !!Sites.filter((d) => stateSelectedSite?.includes(d?.name)).length &&
+          Sites.filter((d) => stateSelectedSite?.includes(d?.name))
+            .map((el) => el?.id)
+           
+        : [];
+
+    const selectedRegionId =
+      !!stateSelectedRegion.length && !!Region.length
+        ? !!Region.filter((d) => stateSelectedRegion?.includes(d?.name))
+            .length &&
+          Region.filter((d) => stateSelectedRegion?.includes(d?.name))
+            .map((el) => el?.id)
+           
+        : [];
+        
+
     dispatch(
       setAllFilter({
         selectedVechileType:selectedVechileType,
@@ -211,6 +239,10 @@ const LayoutContainer = ({ children }) => {
         selectPickup: stateSelectedPickup,
         selectedContainerGroup: stateContainerGroup,
         selectedVehicleGroup: stateVehicleGroup,
+        selectedZoneId,
+        selectedCityId,
+        selectedSiteId,
+        selectedRegionId,
       })
     );
 
@@ -251,7 +283,7 @@ const LayoutContainer = ({ children }) => {
   }, []);
 
   useEffect(() => {
-    if (activeTab) {
+    if (expand) {
       dispatch(getAllLocationWithLimitedData());
       getAllContainersLimited(1, 99999999999).then((response) => {
         dispatch({
@@ -260,7 +292,7 @@ const LayoutContainer = ({ children }) => {
         });
       });
     }
-  }, [activeTab]);
+  }, [expand]);
 
   return (
     <Box>

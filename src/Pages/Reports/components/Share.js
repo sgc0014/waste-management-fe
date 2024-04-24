@@ -243,14 +243,9 @@ export default function Share({
             if (el?.includes("EVENT_ID")) {
               return "LIFT_ID";
             }
-            if (el?.includes('PLATE_ID')) {
-              if (dashboardType === 'input3') {
-                return 'PLATE_ID';
-              }
-              return 'LICENSE_PLATE_ID';
-            }
-            if (el?.includes('START_TIME')) {
-              return 'EVENT_START';
+
+            if (el?.includes("START_TIME")) {
+              return "EVENT_START";
             }
             if (el?.includes("END_TIME")) {
               return "EVENT_END";
@@ -314,15 +309,15 @@ export default function Share({
         .post(
           reportType === "detailed"
             ? allEvents && allowAll && type === "csv"
-              ? "/api/input3/details_report/mass"
-              : "/api/input3/details_report/download"
+              ? "/api/input3/main_report/mass"
+              : "/api/input3/main_report/download"
             : reportType === "summary"
             ? allEvents && allowAll && type === "csv"
               ? "/api/input3/summary_report/mass"
               : "/api/input3/summary_report/download"
             : allEvents && allowAll && type === "csv"
-            ? "/api/input3/main_report/mass"
-            : "/api/input3/main_report/download",
+            ? "/api/input3/details_report/mass"
+            : "/api/input3/details_report/download",
           {
             ...finalQuery,
           }

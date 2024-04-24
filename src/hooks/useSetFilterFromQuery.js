@@ -18,6 +18,8 @@ export default function useSetFilterFromQuery() {
   const { vechiles, defaultLoading } = useSelector((state) => state.filterReducer);
   const { vechiles: mapVechiles } = useSelector((state) => state.mapReducer);
 
+
+
   let [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
@@ -43,6 +45,10 @@ export default function useSetFilterFromQuery() {
       const queryParams = {
         isDynamicDate: getDataFromQuery("isDynamicDate", false, true),
         isFlexible: searchParams.get("isFlexible") === "true" ? true : false,
+        selectedCityId:  getDataFromQuery("selectedCityId"),
+        selectedSiteId:  getDataFromQuery("selectedSiteId"),
+        selectedRegionId:  getDataFromQuery("selectedRegionId"),
+        selectedZoneId:  getDataFromQuery("selectedZoneId"),
         selectedZone:
           getDataFromQuery("selectedZone") ? !getDataFromQuery("selectedZone")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedZone") : null : null,
         selectedCity: getDataFromQuery("selectedCity") ? !getDataFromQuery("selectedCity")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedCity") : null : null,

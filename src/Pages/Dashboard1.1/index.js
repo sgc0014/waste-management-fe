@@ -1285,7 +1285,8 @@ function Dashboard() {
                 </Grid>
               )}
             </Grid>
-          ) : dashboardType === 'input3' ? (
+          ) : 
+          dashboardType === 'input3' ? (
             <Grid
               container
               spacing={2}
@@ -1332,6 +1333,126 @@ function Dashboard() {
                         .filter((item) => !_.isNil(item['VALUE']))
                         .map((item) => item['VALUE'])
                         .uniq()
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    chartConfig={binSource.chart}
+                    data={binSource?.data}
+                    options={liftData?.map((el) => ({
+                      name: el['LABEL']
+                    }))}
+                    name={name}
+                    handleFilter={handleFilter}
+                    filterTitle={translate('Select Vehicle')}
+                    currentFilterStateData={selectedVechile}
+                    average={binSource?.average}
+                    current={binSource?.current}
+                  />
+                </Grid>
+              )}
+              {/* Serial lifts */}
+              {totalSerial && (
+                <Grid item xs={6} md={3}>
+                  <CardOverview
+                    title={translate('Serial Distribution')}
+                    total={
+                      _.chain(serialData)
+                        .filter((item) => !_.isNil(item['VALUE']))
+                        .map((item) => item['VALUE'])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    chartConfig={serialSource.chart}
+                    data={serialSource.data}
+                    options={serialData?.map((el) => ({
+                      name: el['LABEL']
+                    }))}
+                    name={'selectSerial'}
+                    handleFilter={handleFilter}
+                    filterTitle={translate('Select Serial')}
+                    currentFilterStateData={[]}
+                    average={serialSource?.average}
+                    current={serialSource?.current}
+                  />
+                </Grid>
+              )}
+
+              {/* Bin Color */}
+              {binColor && (
+                <Grid item xs={6} md={3}>
+                  <CardOverview
+                    title={translate('Containers Color')}
+                    total={
+                      _.chain(colorData)
+                        .filter((item) => !_.isNil(item['value']))
+                        .map((item) => item['value'])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    data={colorSource?.data}
+                    options={binColorOptions}
+                    chartConfig={colorSource.chart}
+                    name={'selectBinColorOptions'}
+                    handleFilter={handleFilter}
+                    filterTitle={translate('Select Color')}
+                    currentFilterStateData={selectBinColorOptions}
+                    type={'multilevel'}
+                    average={colorSource?.average}
+                    current={colorSource?.current}
+                  />
+                </Grid>
+              )}
+            </Grid>
+          ):
+          dashboardType === 'input4' ? (
+            <Grid
+              container
+              spacing={2}
+              sx={{
+                padding: '2rem 0'
+              }}
+            >
+              {/* Total Lifts */}
+              {totalLifts && (
+                <Grid item xs={6} md={3}>
+                  <CardOverview
+                    title={translate('Total Lifts')}
+                    total={
+                      _.chain(liftData)
+                        .filter((item) => !_.isNil(item['VALUE']))
+                        .uniqBy('LABEL')
+                        .map((item) => item['VALUE'])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    chartConfig={liftSource.chart}
+                    data={liftSource.data}
+                    options={liftData?.map((el) => ({
+                      name: el['LABEL']
+                    }))}
+                    name={name}
+                    handleFilter={handleFilter}
+                    filterTitle={translate('Select Vehicle')}
+                    currentFilterStateData={selectedVechile}
+                    average={liftSource?.average}
+                    current={liftSource?.current}
+                  />
+                </Grid>
+              )}
+
+              {/* Total Bins */}
+              {totalBins && (
+                <Grid item xs={6} md={3}>
+                  <CardOverview
+                    title={translate('Total Containers')}
+                    total={
+                      _.chain(binData)
+                        .filter((item) => !_.isNil(item['VALUE']))
+                        .map((item) => item['VALUE'])
                         .sum()
                         .value() ?? 0
                     }
@@ -1608,7 +1729,46 @@ function Dashboard() {
                 </Grid>
               )}
             </Grid>
-          ) : dashboardType === 'input3' ? (
+          ) : 
+          dashboardType === 'input4' ? (
+            <Grid
+              container
+              spacing={2}
+              sx={{
+                padding: '2rem 0'
+              }}
+            >
+              {/* Average */}
+              {average && (
+                <Grid item xs={6} md={4}>
+                  <AverageChart
+                    averageBin={averageBin}
+                    averageLift={averageLift}
+                    name={name}
+                  />
+                </Grid>
+              )}
+              {/* Total Vehicle */}
+              {totalVechile && (
+                <Grid item xs={6} md={4}>
+                  <TotalChart liftData={liftData} name={name} />
+                </Grid>
+              )}
+              {/* Vehicle Performance */}
+              {vechilePerformance && (
+                <Grid item xs={6} md={4}>
+                  <VechileChart
+                    vechileBin={vechileBin}
+                    vechileLift={vechileLift}
+                    vechileWorkingDays={vechileWorkingDays}
+                    vechileWorkingHours={vechileWorkingHours}
+                    name={name}
+                  />
+                </Grid>
+              )}
+            </Grid>
+          ):
+          dashboardType === 'input3' ? (
             <Grid
               container
               spacing={2}

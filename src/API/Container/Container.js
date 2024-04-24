@@ -158,8 +158,10 @@ export const getSingleContainerDetail = async (id) => {
 export const updateSingleContainer = async (id, data) => {
   return await axios.patch(`container/updateSingleContainer/${id}/`, data);
 };
-export const updateContainerLatLng = async (id, data) => {
-  return await axios.post(`container/updateAllContainerLatLon/`,{});
+export const updateContainerLatLng = async (containerIds) => {
+  return await axios.post(`container/updateAllContainerLatLon/`,{
+    container_id:containerIds.length ? containerIds : []
+  });
 };
 
 export const getCustomer = async () => {
