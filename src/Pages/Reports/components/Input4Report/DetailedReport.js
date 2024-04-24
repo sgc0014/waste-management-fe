@@ -32,8 +32,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
     setHeadCells([
       {
         id: "LIFT_ID",
-        numeric: false,
-        disablePadding: true,
+        numeric: true,
+        disablePadding: false,
         sortable: false,
         label: translate("LIFT_ID"),
         visible:
@@ -54,8 +54,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "CITY",
-        numeric: false,
-        disablePadding: true,
+        numeric: true,
+        disablePadding: false,
         sortable: true,
         label: translate("CITY"),
         visible:
@@ -67,8 +67,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "ZONE",
-        numeric: false,
-        disablePadding: true,
+        numeric: true,
+        disablePadding: false,
         sortable: true,
         label: translate("ZONE"),
         visible:
@@ -275,12 +275,14 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         headers={headCells.filter((head) => head?.visible).map((el) => el?.id)}
         allowAll={reportsData?.count ?? 9999999999}
       />
-      <TableContainer>
+      <TableContainer sx={{ maxHeight: 'calc(100vh - 279px)' }}>
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
           size={"medium"}
           key={rows.length}
+          stickyHeader
+
         >
           <EnhancedTableHead
             numSelected={selected.length}

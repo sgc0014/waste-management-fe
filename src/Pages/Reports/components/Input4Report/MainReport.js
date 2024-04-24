@@ -36,8 +36,8 @@ console.log('tt',rows && !!rows.length &&  Object.keys(rows[0]).includes('ZONE')
       [
         {
           id: 'LIFT_ID',
-          numeric: false,
-          disablePadding: true,
+          numeric: true,
+          disablePadding: false,
           sortable: true,
           label:'LIFT_ID',
           visible: true,
@@ -81,8 +81,8 @@ console.log('tt',rows && !!rows.length &&  Object.keys(rows[0]).includes('ZONE')
         },
         {
           id: 'CITY',
-          numeric: false,
-          disablePadding: true,
+          numeric: true,
+          disablePadding: false,
           sortable: true,
           label: translate('City'),
           visible:
@@ -93,8 +93,8 @@ console.log('tt',rows && !!rows.length &&  Object.keys(rows[0]).includes('ZONE')
         },
         {
           id: 'ZONE',
-          numeric: false,
-          disablePadding: true,
+          numeric: true,
+          disablePadding: false,
           sortable: true,
           label: translate('ZONE'),
          
@@ -207,12 +207,13 @@ console.log('tt',rows && !!rows.length &&  Object.keys(rows[0]).includes('ZONE')
         headers={headCells.filter((head) => head?.visible).map((el) => el?.id)}
         allowAll={true}
       />
-      <TableContainer>
+      <TableContainer  sx={{ maxHeight: 'calc(100vh - 279px)' }}>
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
           size={'medium'}
           key={rows ? rows.length : 0}
+          stickyHeader
         >
           <EnhancedTableHead
             numSelected={selected.length}
