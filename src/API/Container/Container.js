@@ -130,10 +130,6 @@ export const getAllOerationalStatus = async () => {
   return response;
 };
 
-export const getAllWorkPlan = async () => {
-  const response = await axios.get(`container/getWorkPlans/`);
-  return response;
-};
 
 export const addContainer = async (data) => {
   const response = await axios.post(`container/addContainer/`, data);

@@ -19,7 +19,6 @@ import {
   getAllContainers,
   getAllOerationalStatus,
   getAllWasteFractions,
-  getAllWorkPlan,
   getContainerDetails,
   getContainerLocations,
   getContainerSiteIds,
@@ -324,17 +323,7 @@ const ContainerList = () => {
           .catch((error) => {
             toast.error("Something went wrong. Please try again!!");
           });
-      allWorkPlan?.length === 0 &&
-        getAllWorkPlan()
-          .then((response) => {
-            dispatch({
-              type: GET_ALL_WORK_PLAN_SUCCESS,
-              payload: response?.data?.results,
-            });
-          })
-          .catch((error) => {
-            toast.error("Something went wrong. Please try again!!");
-          });
+     
       Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
     }
   }, [initial]);
