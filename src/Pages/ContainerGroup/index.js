@@ -14,7 +14,6 @@ import {
   getAllContainersLimited,
   getAllOerationalStatus,
   getAllWasteFractions,
-  getAllWorkPlan
 } from "../../API/Container/Container.js";
 import {
   DeleteSelectedContainerGroup,
@@ -255,17 +254,7 @@ const Test = () => {
     !Object.keys(AllCustomer)?.includes("results") &&
       dispatch(allCustomersList());
 
-    allWorkPlan?.length === 0 &&
-      getAllWorkPlan()
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_WORK_PLAN_SUCCESS,
-            payload: response?.data?.results,
-          });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
+   
   }, []);
   const handlePageChange = (page) => {
     if (page !== currentPage) {
