@@ -809,6 +809,8 @@ export const onFetchContainerStart =
         searchContainer,
         containerHeadCells,
         containerSelectedFill,
+        containerRangeSymbol,
+        containerRangeValue,
       } = getState().mapReducer;
 
       const authState = getState().authReducer;
@@ -918,6 +920,9 @@ export const onFetchContainerStart =
                 containerSelectedFill && !!containerSelectedFill.length
                   ? containerSelectedFill.toUpperCase()
                   : null,
+                  containerRangeSymbol:containerRangeSymbol ? containerRangeSymbol : null,
+                  containerRangeStartValue:containerRangeValue[0] ? containerRangeValue[0] : null,
+                  containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
               }
             );
             containerMarker = data
@@ -974,6 +979,14 @@ export const onFetchContainerStart =
                   authState?.AuthData?.is_customer_administrator_user,
                 is_customer: authState?.AuthData?.is_customer,
                 user_id: authState?.AuthData?.user_id ?? undefined,
+                filter:
+                containerSelectedFill && !!containerSelectedFill.length
+                  ? containerSelectedFill.toUpperCase()
+                  : null,
+                containerRangeSymbol:containerRangeSymbol ? containerRangeSymbol : null,
+                containerRangeStartValue:containerRangeValue[0] ? containerRangeValue[0] : null,
+                containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
+
               }
             );
             dispatch(setAllFilter({
@@ -1078,6 +1091,10 @@ export const onFetchContainerStart =
               containerSelectedFill && !!containerSelectedFill.length
                 ? containerSelectedFill.toUpperCase()
                 : null,
+               
+              containerRangeSymbol:containerRangeSymbol ? containerRangeSymbol : null,
+              containerRangeStartValue:containerRangeValue[0] ? containerRangeValue[0] : null,
+              containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
           }
         );
 

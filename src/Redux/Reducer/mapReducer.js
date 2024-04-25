@@ -323,6 +323,8 @@ const initialState = {
   selectedTruckWeightDetail: null,
   activeMapTab: null,
   lastOpenActiveMapTab: "mapFilter",
+  containerRangeSymbol:"",
+  containerRangeValue:0
 };
 
 const mapReducer = (state = initialState, action) => {
