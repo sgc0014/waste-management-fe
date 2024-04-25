@@ -231,6 +231,7 @@ export default function Input4Report() {
           (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
         )
       : undefined;
+      console.log('finalLiftStatus',finalLiftStatus)
     const finalLiftType = !!selectLiftTypeOptions.length
       ? selectLiftTypeOptions.reduce(
           (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`

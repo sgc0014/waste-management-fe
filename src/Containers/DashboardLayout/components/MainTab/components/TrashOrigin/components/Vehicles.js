@@ -92,7 +92,7 @@ function Vehicles({
           translate("Licence Plate") +
           `(${
             selectedVechile.length === 0
-              ? Vehicles.length
+              ? stateDashboardType === "truck" ? Vehicles.length : inputVechiles.length
               : selectedVechile.length
           })`,
         value: "plate",

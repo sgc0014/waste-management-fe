@@ -495,9 +495,9 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
     const userDetails = authState?.AuthData?.userDetails;
 
-    const [userFilterData, containerTypeResponse, groupResponse] =
+    const [ containerTypeResponse, groupResponse] =
       await Promise.all([
-        axios3.get(`user/user_live_data/`),
+        // axios3.get(`user/user_live_data/`),
         axios3.get(`container/allContainerTypeLimitedDashboard/`),
         axios3.get(`user/getContainerAndVehicleGroups/`),
       ]);
@@ -627,37 +627,37 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       }));
     }
 
-    if (userFilterData?.data?.city_output) {
-      city_list = userFilterData?.data?.city_output.map((elem) => elem?.name);
-    }
-    if (userFilterData?.data?.zone_output) {
-      zone_list = userFilterData?.data?.zone_output.map((elem) => elem?.name);
-    }
-    if (userFilterData?.data?.liscense_plate) {
-      vechiles = userFilterData?.data?.liscense_plate;
-      if (inputVechiles && !!inputVechiles.length) {
-        vechiles = vechiles.filter((el) => !inputVechiles.includes(el));
-      }
-      if (input4Vechiles && !!input4Vechiles.length) {
-        vechiles = vechiles.filter((el) => !input4Vechiles.includes(el));
-      }
-    }
+    // if (userFilterData?.data?.city_output) {
+    //   city_list = userFilterData?.data?.city_output.map((elem) => elem?.name);
+    // }
+    // if (userFilterData?.data?.zone_output) {
+    //   zone_list = userFilterData?.data?.zone_output.map((elem) => elem?.name);
+    // }
+    // if (userFilterData?.data?.liscense_plate) {
+    //   vechiles = userFilterData?.data?.liscense_plate;
+    //   if (inputVechiles && !!inputVechiles.length) {
+    //     vechiles = vechiles.filter((el) => !inputVechiles.includes(el));
+    //   }
+    //   if (input4Vechiles && !!input4Vechiles.length) {
+    //     vechiles = vechiles.filter((el) => !input4Vechiles.includes(el));
+    //   }
+    // }
 
-    if (userFilterData?.data?.location_output) {
-      locations = userFilterData?.data?.location_output.map(
-        (elem) => elem?.name
-      );
-    }
-    if (userFilterData?.data?.containers) {
-      containers = userFilterData?.data?.containers.map(
-        (elem) => elem?.container_id
-      );
-    }
-    if (userFilterData?.data?.containers) {
-      containers = userFilterData?.data?.containers.map(
-        (elem) => elem?.container_id
-      );
-    }
+    // if (userFilterData?.data?.location_output) {
+    //   locations = userFilterData?.data?.location_output.map(
+    //     (elem) => elem?.name
+    //   );
+    // }
+    // if (userFilterData?.data?.containers) {
+    //   containers = userFilterData?.data?.containers.map(
+    //     (elem) => elem?.container_id
+    //   );
+    // }
+    // if (userFilterData?.data?.containers) {
+    //   containers = userFilterData?.data?.containers.map(
+    //     (elem) => elem?.container_id
+    //   );
+    // }
 
     const cityPolygon = !!city_list.length
       ? city_list.map((data) => data?.city_coordinates)
@@ -668,13 +668,13 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         destinations: _.uniq(city_list),
         zones: zone_list,
         vechiles: vechiles,
-        cityData: userFilterData?.data?.city_output,
+        // cityData: userFilterData?.data?.city_output,
         locations,
-        locationsData: userFilterData?.data?.location_output,
-        zonesData: userFilterData?.data?.zone_output,
-        vss_plates: userFilterData?.data?.vss_plates,
+        // locationsData: userFilterData?.data?.location_output,
+        // zonesData: userFilterData?.data?.zone_output,
+        // vss_plates: userFilterData?.data?.vss_plates,
         containers,
-        containersData: userFilterData?.data?.containers,
+        // containersData: userFilterData?.data?.containers,
         containerWeightOptions,
         containerTypeOptions,
         containerTypeData,
@@ -916,12 +916,15 @@ export const filterQueryParams = (
     : undefined;
   const finalLiftStatus = !!selectLiftStatusOptions.length
     ? selectLiftStatusOptions.reduce(
-        (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
-      )
+      (acc, curr) => `${acc}${acc ? ",'" : ""}${curr.toUpperCase()}`, // Add separator only if there's a prior value
+      ""
+    )
     : undefined;
+    
   const finalLiftType = !!selectLiftTypeOptions.length
     ? selectLiftTypeOptions.reduce(
-        (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+        (acc, curr) => `${acc}${acc ? ",'" : ""}${curr.toUpperCase()}`, // Add separator only if there's a prior value
+        ""
       )
     : undefined;
 
