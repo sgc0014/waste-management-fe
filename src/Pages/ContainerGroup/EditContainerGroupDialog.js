@@ -257,49 +257,10 @@ export const EditContainerGroupDialog = (props) => {
     }
   }, [customerGroups]);
 
-  useEffect(() => {
-    if (selectedCity && selectedCity.length) {
-      const cityIds = selectedCity.map((v) => v.id);
-      const zoneIds = selectedZone.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      dispatch(getCityLinked(cityIds, customerIds));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [selectedCity]);
-
-  useEffect(() => {
-    if (selectedZone && selectedZone.length) {
-      const cityIds = selectedCity.map((v) => v.id);
-      const zoneIds = selectedZone.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
-      dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [selectedZone]);
-
-  useEffect(() => {
-    if (selectedSiteId && selectedSiteId.length) {
-      const siteIds = selectedSiteId.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
-    }
-  }, [selectedSiteId]);
-
-  useEffect(() => {
-    if (selectedRegion && selectedRegion.length) {
-      const regionIds = selectedRegion.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
-    }
-  }, [selectedRegion]);
+  
 
   const handleAddOption = (data, type) => {
     if (type === "container_type") {
-      console.log("addremove", data);
       setSelectedContainerType(data);
     }
     if (type === "city") {
@@ -606,11 +567,10 @@ export const EditContainerGroupDialog = (props) => {
                     <div>
                       <CustomMultiSelect
                         options={
-                          selectedCity.length !== 0
-                            ? selectedCityDetails?.results?.linked_zones
-                            : customerGroups.length === 0
+                          customerGroups.length === 0
                             ? Zones
                             : allZone?.results
+                            
                         }
                         displayValue="name"
                         placeholder={"Zone"}
@@ -636,11 +596,11 @@ export const EditContainerGroupDialog = (props) => {
 
                   <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div>
+                      {console.log('selectedRegion',selectedRegion)}
                       <CustomMultiSelect
-                        options={Region?.map((el) => ({
-                          id: el?.id,
-                          name: el?.name,
-                        }))}
+                        options={customerGroups.length === 0
+                          ? Region
+                          : allRegion?.results}
                         displayValue="name"
                         placeholder={"Region"}
                         title={"Reason"}
@@ -658,10 +618,11 @@ export const EditContainerGroupDialog = (props) => {
                   <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div style={{ marginBottom: "10px" }}>
                       <CustomMultiSelect
-                        options={Sites?.map((el) => ({
-                          id: el?.id,
-                          name: el?.name,
-                        }))}
+                        options={
+                          customerGroups.length === 0
+                          ? Sites
+                          : allSite?.results
+                      }
                         displayValue="name"
                         placeholder={"SiteID"}
                         title={"Site ID"}

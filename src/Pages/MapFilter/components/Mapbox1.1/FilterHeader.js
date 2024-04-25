@@ -18,7 +18,7 @@ import { translate } from '@/helpers/common';
 import { getSiteList } from '@/Redux/Action/siteAction';
 import { getRegionList } from '@/Redux/Action/regionAction';
 
-function FilterHeader({ handleFilter, setZoom, headerDesign = false }) {
+function FilterHeader({  setZoom, headerDesign = false }) {
   const dispatch = useDispatch();
   const { destinations, zones, locations, searchMode, searchValue, cityData, zonesData } =
     useSelector((state) => state.mapReducer);

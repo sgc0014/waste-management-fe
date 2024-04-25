@@ -28,6 +28,8 @@ import {
   ADD_ALL_ZONES,
   REMOVE_ALL_ZONES,
   UPDATE_ALL_ZONES,
+  GET_LINKED_ZONE,
+  GET_LINKED_ZONE_FAIL,
 } from "../Action/types.js";
 
 const initialState = {
@@ -47,6 +49,7 @@ const initialState = {
   SuccessDeleteZoneGroup: {},
 
   allZoneTypesByCustomerResponse: {},
+  linkedZone:null
 };
 
 const zoneReducer = (state = initialState, action) => {
@@ -271,6 +274,19 @@ const zoneReducer = (state = initialState, action) => {
         ...state,
         Zones: newData,
       };
+
+      case GET_LINKED_ZONE:
+      return{
+        ...state,
+      linkedZone:action?.payload
+    }
+
+      case GET_LINKED_ZONE_FAIL:
+      return{
+        ...state,
+        linkedZone:null
+      }
+
 
     default:
       return state;

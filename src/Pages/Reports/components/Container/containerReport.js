@@ -46,7 +46,7 @@ import axios1, { API } from "../../../../axiosConfig1";
 import CustomSwitch from "../CustomSwitch";
 
 import moment from "moment";
-import { getLanguageBasedAlignmentTable, translate } from "../../../../helpers/common";
+import { translate } from "../../../../helpers/common";
 import MainReport from "./containerMainReport";
 import DetailedReport from "./containerDetailed";
 import SummaryCityReport from "./ContainerSummaryCityReport";
@@ -214,11 +214,9 @@ export default function ContainerReport() {
         : undefined;
     const finalVehicleId =
       !!selectedVechile.length && !!Vehicles.length
-        ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
-            .length &&
-          Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
-            .map((el) => el?.id)
-            .reduce((f, s) => `${f}','${s}`)
+        ? Vehicles.filter((d) =>
+            selectedVechile?.includes(d?.vehicle_name)
+          ).map((el) => el?.id)
         : undefined;
     const finalDriverClass = !!selectedDriverClass.length
       ? selectedDriverClass.reduce((f, s) => `${f}','${s}`)
@@ -321,7 +319,6 @@ export default function ContainerReport() {
 
       driver_list: finalDriverClass ? "'" + finalDriverClass + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-      vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
       occurence_to: selectedDate?.dateTo ?? "2022-01-01",
       total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,
@@ -437,8 +434,13 @@ export function EnhancedTableHead(props) {
           .map((headCell) => (
             <TableCell
               key={headCell.id}
+              align={headCell.numeric ? "right" : "left"}
               padding={headCell.disablePadding ? "none" : "normal"}
               sortDirection={orderBy === headCell.id ? order : false}
+              sx={{
+                borderLeft:
+                "1px solid rgba(224, 224, 224, 1)",
+              }}
             >
               {headCell.sortable ? (
                 <TableSortLabel
@@ -1019,7 +1021,7 @@ export function TreeTable(props) {
         selected={isItemSelected}
       >
         {!noCheckbox && (
-          <TableCell padding="checkbox">
+          <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}} padding="checkbox">
             <Checkbox
               onClick={(event) => onClick(event, row.EVENT_ID ?? row.LIFT_ID)}
               color="primary"
@@ -1034,7 +1036,7 @@ export function TreeTable(props) {
           ?.filter((el) => el?.visible)
           .map((head) =>
             head?.id === "EVENT_ID" ? (
-              <TableCell style={getLanguageBasedAlignmentTable()} component="th" id={labelId} scope="row" padding="none">
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}} component="th" id={labelId} scope="row" padding="none">
                 {
                   <>
                     <ExpandMore
@@ -1055,9 +1057,9 @@ export function TreeTable(props) {
                 </IconButton>
               </TableCell>
             ) : head?.id === "TOTAL_BINS" ? (
-              <TableCell style={getLanguageBasedAlignmentTable()}>{row["TOTAL_BINS"] ?? "-"}</TableCell>
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}}>{row["TOTAL_BINS"] ?? "-"}</TableCell>
             ) : head?.id === "actions" ? (
-              <TableCell style={getLanguageBasedAlignmentTable()}>
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}}>
                 <Button
                   id="demo-customized-button"
                   aria-controls={open ? "demo-customized-menu" : undefined}
@@ -1102,11 +1104,11 @@ export function TreeTable(props) {
               head?.id.includes("END_TIME") ||
               head?.id.includes("EVENT_START") ||
               head?.id.includes("EVENT_END") ? (
-              <TableCell style={getLanguageBasedAlignmentTable()}>
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}}>
                 {moment(row[head?.id]).format("YYYY-MM-DD, HH:mm:ss")}
               </TableCell>
             ) : (
-              <TableCell style={getLanguageBasedAlignmentTable()}>{row[head?.id]}</TableCell>
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}}>{row[head?.id]}</TableCell>
             )
           )}
       </TableRow>
@@ -1136,12 +1138,12 @@ export function TreeTable(props) {
                     })
                     .map((event) => (
                       <TableRow>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["LIFT_STATUS"] ?? "-"}</TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["BIN_POSITION"] ?? "-"}</TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["BIN_CAPACITY"] ?? "-"}</TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["BIN_COLOR"] ?? "-"}</TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>{event["BIN_SIZE"] ?? "-"}</TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>
+                        <TableCell>{event["LIFT_STATUS"] ?? "-"}</TableCell>
+                        <TableCell>{event["BIN_POSITION"] ?? "-"}</TableCell>
+                        <TableCell>{event["BIN_CAPACITY"] ?? "-"}</TableCell>
+                        <TableCell>{event["BIN_COLOR"] ?? "-"}</TableCell>
+                        <TableCell>{event["BIN_SIZE"] ?? "-"}</TableCell>
+                        <TableCell>
                           {(event["BIN_COLOR_URL"] ||
                             event["BIN_POSITION_URL"] ||
                             event["BIN_SIZE_URL"] ||

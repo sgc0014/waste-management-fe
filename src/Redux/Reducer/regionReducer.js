@@ -39,7 +39,7 @@ const initialState = {
   SuccessDeleteRegionGroup: {},
 
   allRegionTypesByCustomerResponse: {},
-  selectedRegionDetails:{}
+  linkedRegion:{}
 };
 
 const zoneReducer = (state = initialState, action) => {
@@ -82,7 +82,7 @@ const zoneReducer = (state = initialState, action) => {
       case GET_REGION_DETAILS:
         return {
           ...state,
-          selectedRegionDetails: action.payload,
+          linkedRegion: action.payload,
         };
 
     case GET_SINGLE_REGION_DETAIL:

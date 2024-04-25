@@ -130,6 +130,7 @@ const LayoutContainer = ({ children }) => {
   const [activeTab, setActiveTab] = React.useState(null);
 
   const [stateSelectedCity, setSelectedCity] = useState([]);
+  const [selectedVechileType, setSelectedVechileType] = useState([]);
   const [stateSelectedRegion, setSelectedRegion] = useState([]);
   const [stateSelectedSite, setSelectedSite] = useState([]);
   const [stateSelectedZone, setSelectedZone] = useState([]);
@@ -164,9 +165,7 @@ const LayoutContainer = ({ children }) => {
   const handleDrawerOpen = () => {
     setOpen(true);
   };
-  const toggleExpand = () => {
-    setExpand((prev) => !prev);
-    setActiveTab(null);
+  const toggleExpand = (value) => {
   };
 
   const handleClickAway = (event) => {
@@ -175,9 +174,7 @@ const LayoutContainer = ({ children }) => {
     }
 
     setActiveTab(null);
-    setTimeout(() => {
-      setExpand(false);
-    }, 200);
+   
   };
   const { loading, favoriteLoading, defaultLoading } = useSelector(
     (state) => state.filterReducer
@@ -223,6 +220,7 @@ const LayoutContainer = ({ children }) => {
 
     dispatch(
       setAllFilter({
+        selectedVechileType:selectedVechileType,
         selectedDate: stateSelectedDate,
         selectedRange: stateSelectedRange,
         selectedRegion: stateSelectedRegion,
@@ -249,11 +247,13 @@ const LayoutContainer = ({ children }) => {
     );
 
     if (router.pathname === "/dashboard") {
-      dispatch(filterStart());
+      dispatch(filterStart(loading));
     } else if (router.pathname === "/reports") {
       dispatch(filterReport());
     }
-    handleClickAway();
+    if (loading) {
+      handleClickAway();
+    }
   };
 
   useEffect(() => {
@@ -280,7 +280,6 @@ const LayoutContainer = ({ children }) => {
     dispatch(getAllCitiesWithLimitedData());
     dispatch(getAllZonesWithLimitedData());
     dispatch(getAllVehicleLimited());
-    dispatch(getAllVehiclesTypes());
   }, []);
 
   useEffect(() => {
@@ -297,7 +296,8 @@ const LayoutContainer = ({ children }) => {
 
   return (
     <Box>
-      {(mapLoading || loading || defaultLoading) && <Loader />}
+      {(mapLoading || loading || defaultLoading) &&
+        !router.pathname.includes("notifications") && !router.pathname.includes("alerts") && <Loader />}
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
@@ -309,7 +309,7 @@ const LayoutContainer = ({ children }) => {
         <ClickAwayListener onClickAway={handleClickAway}>
           <AppBar
             position="fixed"
-            expand={expand}
+            expand={activeTab}
             open={open}
             sx={{
               width: `calc(100% - ${drawerWidth}px)`,
@@ -326,7 +326,7 @@ const LayoutContainer = ({ children }) => {
             <Toolbar>
               <Box
                 position="relative"
-                bottom={expand ? "0px" : "41px"}
+                bottom={activeTab ? "0px" : "41px"}
                 width={"100%"}
                 display={"flex"}
                 justifyContent={"center"}
@@ -335,7 +335,7 @@ const LayoutContainer = ({ children }) => {
                 {
                   <Box
                     display={"flex"}
-                    flexDirection={!expand ? "row" : "column"}
+                    flexDirection={!activeTab ? "row" : "column"}
                     position={"absolute"}
                     bottom={"23px"}
                     left={
@@ -347,14 +347,21 @@ const LayoutContainer = ({ children }) => {
                         : undefined
                     }
                     gap={"11px"}
-                    alignItems={expand ? "initial" : "center"}
+                    alignItems={activeTab ? "initial" : "center"}
                   >
                     <Typography color={"text.primary"}>
-                      {router.pathname.includes("notifications") ? (
-                        <h5>Notifications List (23)</h5>
-                      ) : (
-                        favorite?.name ?? translate("Dashboard")
+                      {router.pathname.includes("alerts") && (
+                        <h5>Alert List (23)</h5>
                       )}
+
+                      {router.pathname.includes("notifications") && (
+                        <h5>Notifications List (23)</h5>
+                      )}
+
+                      {router.pathname.includes("alerts") ||
+                      router.pathname.includes("notifications")
+                        ? ""
+                        : favorite?.name ?? translate("Dashboard")}
                     </Typography>
                   </Box>
                 }
@@ -405,6 +412,8 @@ const LayoutContainer = ({ children }) => {
                   setSelectedRegion={setSelectedRegion}
                   stateSelectedSite={stateSelectedSite}
                   setSelectedSite={setSelectedSite}
+                  selectedVechileType={selectedVechileType}
+                  setSelectedVechileType={setSelectedVechileType}
                 />
               </Box>
             </Toolbar>

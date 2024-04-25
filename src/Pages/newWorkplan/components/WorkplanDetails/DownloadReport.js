@@ -9,63 +9,63 @@ import {
   TextField,
   Typography,
   styled
-} from '@mui/material';
-import downloadSvg from '../../../../assets/images/download.svg';
-import emailFilledSvg from '../../../../assets/images/email-filled.svg';
-import emailLightSvg from '../../../../assets/images/emailLight.svg';
-import excelDarkSvg from '../../../../assets/images/excelDark.svg';
-import excelLightSvg from '../../../../assets/images/file-excel.svg';
-import printDarkSvg from '../../../../assets/images/printDark.svg';
-import printLightSvg from '../../../../assets/images/printer.svg';
+} from '@mui/material'
+import downloadSvg from '../../../../assets/images/download.svg'
+import emailFilledSvg from '../../../../assets/images/email-filled.svg'
+import emailLightSvg from '../../../../assets/images/emailLight.svg'
+import excelDarkSvg from '../../../../assets/images/excelDark.svg'
+import excelLightSvg from '../../../../assets/images/file-excel.svg'
+import printDarkSvg from '../../../../assets/images/printDark.svg'
+import printLightSvg from '../../../../assets/images/printer.svg'
 
-import { OutlinedButton } from '@/Components/Buttons';
-import { translate } from '@/helpers/common';
-import { useSelector } from 'react-redux';
-import { Fragment, useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
-import axios1, { API } from '../../../../axiosConfig1';
-import { DateRange, KeyboardArrowRight } from '@mui/icons-material';
+import { OutlinedButton } from '@/Components/Buttons'
+import { translate } from '@/helpers/common'
+import { useSelector } from 'react-redux'
+import { Fragment, useEffect, useState } from 'react'
+import { toast } from 'react-toastify'
+import axios1, { API } from '../../../../axiosConfig1'
+import { DateRange, KeyboardArrowRight } from '@mui/icons-material'
 import {
   LocalizationProvider,
   PickersDay,
   StaticDateRangePicker
-} from '@/Components/DatePickers';
-import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
-import moment from 'moment';
+} from '@/Components/DatePickers'
+import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment'
+import moment from 'moment'
 
-const StyledTypo = styled((props) => {
-  const { ...other } = props;
-  return <Typography {...other} />;
+const StyledTypo = styled(props => {
+  const { ...other } = props
+  return <Typography {...other} />
 })(({ theme }) => ({
   color: theme.palette.grey3.main,
   textTransform: 'uppercase',
   fontSize: '14px',
   fontWeight: 600
-}));
+}))
 
-const CheckboxLabel = styled((props) => {
-  const { ...other } = props;
-  return <Typography {...other} />;
+const CheckboxLabel = styled(props => {
+  const { ...other } = props
+  return <Typography {...other} />
 })(({ theme }) => ({
   fontWeight: 400,
   fontSize: '14px',
   lineHeight: '19px',
   color: '#7E8299',
   textTransform: 'uppercase'
-}));
+}))
 
 const Typography5 = styled(Typography, {
-  shouldForwardProp: (prop) => prop !== 'active'
+  shouldForwardProp: prop => prop !== 'active'
 })(({ theme, active }) => ({
   fontSize: '12px',
   fontWeight: 400,
   lineHeight: '21.45px',
   color: '#B5B5C3'
-}));
+}))
 
-const StyledBox = styled((props) => {
-  const { color, ...other } = props;
-  return <Box {...other} />;
+const StyledBox = styled(props => {
+  const { color, ...other } = props
+  return <Box {...other} />
 })(({ color, theme }) => ({
   padding: '10px',
   fontSize: '12px',
@@ -75,19 +75,19 @@ const StyledBox = styled((props) => {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center'
-}));
+}))
 
-const StyledBox1 = styled((props) => {
-  const { ...other } = props;
-  return <Box {...other} />;
+const StyledBox1 = styled(props => {
+  const { ...other } = props
+  return <Box {...other} />
 })(({ theme }) => ({
   display: 'flex',
   gap: '14px',
   margin: '.4rem 0',
   cursor: 'pointer'
-}));
+}))
 
-function DownloadReport() {
+function DownloadReport () {
   const {
     activeWorkplanResult,
     selectedWorkplan,
@@ -96,49 +96,49 @@ function DownloadReport() {
     workplanType,
     completedDetails,
     currentWpReportDate
-  } = useSelector((state) => state.workplanReducer);
-  const [email, setEmail] = useState(null);
-  const [exportType, setExportType] = useState('email');
-  const [pendingTask, setPendingTask] = useState(null);
-  const [expand, setExpand] = useState(false);
+  } = useSelector(state => state.workplanReducer)
+  const [email, setEmail] = useState(null)
+  const [exportType, setExportType] = useState('email')
+  const [pendingTask, setPendingTask] = useState(null)
+  const [expand, setExpand] = useState(false)
 
   useEffect(() => {
     if (pendingTask) {
-      toast.info('Please wait preparing your file.');
+      toast.info('Please wait preparing your file.')
 
-      getLinkForPending();
+      getLinkForPending()
     }
-  }, [pendingTask]);
+  }, [pendingTask])
 
   const getLinkForPending = async () => {
-    setPendingTask(null);
-    window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
-  };
+    setPendingTask(null)
+    window.open(API.slice(0, -1) + pendingTask?.path, '_blank')
+  }
 
-  const [exportEl, setExportEl] = useState(null);
-  const exportOpen = Boolean(exportEl);
+  const [exportEl, setExportEl] = useState(null)
+  const exportOpen = Boolean(exportEl)
 
-  const handleExportClick = (e) => {
-    setExportEl(e.currentTarget);
-  };
+  const handleExportClick = e => {
+    setExportEl(e.currentTarget)
+  }
   const handleExportClose = () => {
-    setExportEl(null);
-  };
+    setExportEl(null)
+  }
   const handleSendReport = () => {
     if (email && !!email.length) {
-      handleExportClose();
-      sendDoc(email, selectedWorkplan ?? activeWorkplanResult);
+      handleExportClose()
+      sendDoc(email, selectedWorkplan ?? activeWorkplanResult)
     } else {
-      toast.error('Please enter a valid email.');
+      toast.error('Please enter a valid email.')
     }
-  };
+  }
   const generateDoc = async (workplan, dateRange) => {
-    handleExportClose();
+    handleExportClose()
 
     if (selectedWorkplan || activeWorkplanResult) {
-      const link = document.createElement('a');
-      link.target = '_blank';
-      link.download = 'report_' + new Date().getTime();
+      const link = document.createElement('a')
+      link.target = '_blank'
+      link.download = 'report_' + new Date().getTime()
 
       await axios1
         .post(
@@ -153,19 +153,19 @@ function DownloadReport() {
           },
           { responseType: 'json' }
         )
-        .then((res) => {
-          setPendingTask(res.data);
+        .then(res => {
+          setPendingTask(res.data)
         })
-        .catch((err) => {
-          console.log(err);
-        });
+        .catch(err => {
+          console.log(err)
+        })
     } else {
-      toast.error('Please select one workplan.');
+      toast.error('Please select one workplan.')
     }
-  };
+  }
 
   const sendDoc = async (email, workplan) => {
-    handleExportClose();
+    handleExportClose()
 
     if (selectedWorkplan || activeWorkplanResult) {
       await axios1
@@ -180,21 +180,23 @@ function DownloadReport() {
           },
           { responseType: 'json' }
         )
-        .then((res) => {
-          toast.success('Email sent successfully');
+        .then(res => {
+          toast.success('Email sent successfully')
         })
-        .catch((err) => {
-          console.log(err);
-        });
+        .catch(err => {
+          console.log(err)
+        })
     } else {
-      toast.error('Please select one workplan.');
+      toast.error('Please select one workplan.')
     }
-  };
+  }
+  const isRtl = localStorage.getItem("language") === "he";
+
   return (
     <div>
       {' '}
       <IconButton onClick={handleExportClick}>
-        <img src={downloadSvg} alt="download" />
+        <img src={downloadSvg} alt='download' />
       </IconButton>
       <Popover
         id={'1'}
@@ -217,16 +219,18 @@ function DownloadReport() {
           }
         }}
       >
-        <Box display={'flex'} flexDirection={'column'}>
+        <Box  display={'flex'} flexDirection={'column'}
+        dir={isRtl ? 'rtl' : 'ltr'}
+        >
           <Box>
             <StyledBox1
               onClick={() => {
-                setExpand((prev) => !prev);
+                setExpand(prev => !prev)
               }}
             >
               <img
                 src={exportType === 'excel' ? excelLightSvg : excelDarkSvg}
-                alt="excel"
+                alt='excel'
               />
               <Typography sx={{ fontSize: '10px' }}>
                 {' '}
@@ -238,14 +242,14 @@ function DownloadReport() {
               <List style={{ paddingLeft: '14px' }}>
                 <li
                   onClick={() => {
-                    generateDoc(selectedWorkplan ?? activeWorkplanResult);
-                    setExportType('excel');
+                    generateDoc(selectedWorkplan ?? activeWorkplanResult)
+                    setExportType('excel')
                   }}
                 >
-                  <Button sx={{ color: (theme) => theme.palette.grey12.main }}>
+                  <Button sx={{ color: theme => theme.palette.grey12.main }}>
                     <KeyboardArrowRight
                       style={{ marginRight: '4px' }}
-                      fontSize="small"
+                      fontSize='small'
                     />
                     <Typography
                       sx={{ fontSize: '10px', textTransform: 'capitalize' }}
@@ -255,12 +259,12 @@ function DownloadReport() {
                   </Button>
                 </li>
                 <InnerPopover
-                  onClick={(dateRange) => {
+                  onClick={dateRange => {
                     generateDoc(
                       selectedWorkplan ?? activeWorkplanResult,
                       dateRange
-                    );
-                    setExportType('excel');
+                    )
+                    setExportType('excel')
                   }}
                 />
               </List>
@@ -270,7 +274,7 @@ function DownloadReport() {
           <StyledBox1 onClick={() => setExportType('print')}>
             <img
               src={exportType === 'print' ? printLightSvg : printDarkSvg}
-              alt="printer"
+              alt='printer'
             />
             <Typography sx={{ fontSize: '10px' }}>
               {' '}
@@ -280,7 +284,7 @@ function DownloadReport() {
           <StyledBox1 onClick={() => setExportType('email')}>
             <img
               src={exportType === 'email' ? emailLightSvg : emailFilledSvg}
-              alt="excel"
+              alt='excel'
             />
             <Typography sx={{ fontSize: '10px' }}>
               {' '}
@@ -308,10 +312,10 @@ function DownloadReport() {
                   }
                 }}
                 value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
+                onChange={e => {
+                  setEmail(e.target.value)
                 }}
-                variant="outlined"
+                variant='outlined'
                 placeholder={translate('Email Here')}
                 InputProps={{
                   style: { height: '100%', fontSize: '10px' }
@@ -326,49 +330,49 @@ function DownloadReport() {
         </Box>
       </Popover>
     </div>
-  );
+  )
 }
 
-function InnerPopover({ onClick }) {
-  const [anchorEl, setAnchorEl] = useState(null);
-  const [date, setDate] = useState([null, null]);
+function InnerPopover ({ onClick }) {
+  const [anchorEl, setAnchorEl] = useState(null)
+  const [date, setDate] = useState([null, null])
   const { activeWorkplanResult, selectedWorkplan } = useSelector(
-    (state) => state.workplanReducer
-  );
+    state => state.workplanReducer
+  )
 
-  const handleClick = (event) => {
+  const handleClick = event => {
     if (selectedWorkplan || activeWorkplanResult) {
-      setAnchorEl(event.currentTarget);
+      setAnchorEl(event.currentTarget)
     } else {
-      toast.error('Please select one workplan.');
+      toast.error('Please select one workplan.')
     }
-  };
+  }
 
   const handleClose = () => {
-    setAnchorEl(null);
-  };
+    setAnchorEl(null)
+  }
 
   const renderWeekPickerDay = (day, DateRangeDayProps) => {
-    return <PickersDay {...DateRangeDayProps} />;
-  };
+    return <PickersDay {...DateRangeDayProps} />
+  }
 
   return (
     <div>
       <li onClick={handleClick}>
-        <Button sx={{ color: (theme) => theme.palette.grey12.main }}>
+        <Button sx={{ color: theme => theme.palette.grey12.main }}>
           <DateRange
             style={{
               width: '14px',
               height: '14px',
               marginRight: '9px'
             }}
-            fontSize="small"
+            fontSize='small'
           />
           <Typography
             sx={{
               fontSize: '10px',
               textTransform: 'capitalize',
-              color: (theme) => theme.palette.primary.main,
+              color: theme => theme.palette.primary.main,
               textDecoration: 'underline'
             }}
           >
@@ -378,7 +382,7 @@ function InnerPopover({ onClick }) {
       </li>
 
       <Popover
-        id="inner-popover"
+        id='inner-popover'
         open={Boolean(anchorEl)}
         anchorEl={anchorEl}
         onClose={handleClose}
@@ -386,17 +390,17 @@ function InnerPopover({ onClick }) {
         <LocalizationProvider dateAdapter={AdapterMoment}>
           <StaticDateRangePicker
             disableFuture
-            displayStaticWrapperAs="desktop"
+            displayStaticWrapperAs='desktop'
             value={date}
             calendars={1}
             sx={{ minHeight: '200px' }}
             slotProps={{ textField: { size: 'small' } }}
             renderDay={renderWeekPickerDay}
-            onChange={(newValue) => {
+            onChange={newValue => {
               if (newValue[0] && !newValue[1]) {
-                setDate([newValue[0], newValue[0]]);
+                setDate([newValue[0], newValue[0]])
               } else {
-                setDate(newValue);
+                setDate(newValue)
               }
             }}
             renderInput={(startProps, endProps) => (
@@ -410,7 +414,7 @@ function InnerPopover({ onClick }) {
         </LocalizationProvider>
         <Box padding={'3px 1px 7px 30px'}>
           <Button
-            color="primary"
+            color='primary'
             variant={'outlined'}
             onClick={() => {
               if (selectedWorkplan || activeWorkplanResult) {
@@ -418,12 +422,12 @@ function InnerPopover({ onClick }) {
                   onClick({
                     from_date: moment(date[0]).format('YYYY-MM-DD'),
                     to_date: moment(date[1]).format('YYYY-MM-DD')
-                  });
+                  })
                 } else {
-                  toast.error('Please select two dates.');
+                  toast.error('Please select two dates.')
                 }
               } else {
-                toast.error('Please select one workplan.');
+                toast.error('Please select one workplan.')
               }
             }}
           >
@@ -432,7 +436,7 @@ function InnerPopover({ onClick }) {
         </Box>
       </Popover>
     </div>
-  );
+  )
 }
 
-export default DownloadReport;
+export default DownloadReport

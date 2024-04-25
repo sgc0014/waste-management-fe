@@ -184,40 +184,20 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       getState
     );
     let allSiteIdResponse = null;
-    const [userFilterData, allVehicleResponse, groupResponse] =
+    const [userFilterData,] =
       await Promise.all([
         axios3.get(`user/user_live_data/`),
-        axios3.get(`fleet/allVehicles/`, {
-          params: {
-            page: 0,
-            page_size: 999999,
-          },
-        }),
-        axios3.get(`user/getContainerAndVehicleGroups/`),
+      
       ]);
     try {
       allSiteIdResponse = await axios3.get(
-        `site_area/allSitesByUser/${authState?.AuthData?.user_id}`
+        `site_area/allSitesByUser/${authState?.AuthData?.user_id}/`
       );
     } catch (error) {
       console.log("error", error);
     }
     let containerSensorData = [];
-    // if (
-    //   userFilterData?.data?.containers &&
-    //   !!userFilterData?.data?.containers.length
-    // ) {
-    //   const finalContainer = userFilterData?.data?.containers
-    //     .map((elem) => elem?.container_id)
-    //     .reduce((f, s) => `${f}','${s}`);
-
-    //   const [containerSensorResponse] = await Promise.all([
-    //     axios.post(`/api/container/latest_container_details`, {
-    //       imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-    //     }),
-    //   ]);
-    //   containerSensorData = containerSensorResponse?.data ?? [];
-    // }
+   
     let city_list = [],
       zone_list = [],
       vechiles = [],
@@ -239,13 +219,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     //   plate_event = formattedValue
     // }
 
-    if (groupResponse?.data) {
-      containerGroupOptions = groupResponse?.data?.container_groups.map(
-        (el) => ({ name: el.name, value: el.name })
-      );
-
-      console.log("ffff", containerGroupOptions);
-    }
+    
 
     if (allSiteIdResponse?.data) {
       containerSiteOptions = allSiteIdResponse?.data?.results?.map((el) => ({
@@ -292,10 +266,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       );
     }
 
-    if (allVehicleResponse?.data?.results) {
-      trucKDetails = allVehicleResponse?.data?.results;
-    }
-
+  
     const cityPolygon = !!city_list.length
       ? city_list.map((data) => data?.city_coordinates)
       : [];
@@ -326,7 +297,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       })
     );
     dispatch(filterDestinationStart());
-
   } catch (error) {
     console.log("error", error);
     dispatch(fetchDefaultFail());
@@ -356,7 +326,6 @@ export const filterQueryParams = (
     defaultDateFrom,
   } = filterState;
 
-
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -367,8 +336,8 @@ export const filterQueryParams = (
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : !!vechiles.length
-      ? vechiles.reduce((f, s) => `${f}','${s}`)
-      : undefined;
+    ? vechiles.reduce((f, s) => `${f}','${s}`)
+    : undefined;
   console.log("finalVechile", finalVechile, vechiles, selectedVechile);
 
   const params = {
@@ -411,8 +380,8 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
         ? "'" + address?.name + "'"
         : undefined
       : name
-        ? "'" + name + "'"
-        : "'" + finalCity + "'";
+      ? "'" + name + "'"
+      : "'" + finalCity + "'";
 
     const [vechileList] = await Promise.all([
       axios.get(`api/plate_id_list_by_event_date`, {
@@ -445,8 +414,8 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
     const filteredCity =
       !!filterState?.selectedCity.length && filterState?.cityData.length
         ? _.filter(filterState?.cityData, (el) =>
-          filterState?.selectedCity.includes(el?.name)
-        )
+            filterState?.selectedCity.includes(el?.name)
+          )
         : [];
     const cityPolygon = !!filteredCity.length
       ? filteredCity.map((data) => data?.city_coordinates)
@@ -454,7 +423,6 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
 
     dispatch(fetchCity(cityPolygon));
     dispatch(setAllFilter({ plate_event }));
-
   } catch (error) {
     console.log("error", error);
     dispatch(filterFail("lift"));
@@ -487,7 +455,7 @@ export const filterDestinationStart =
       filterState.searchMode === "country"
         ? undefined
         : filterState.searchMode === "city"
-          ? filterState?.cityData.find(
+        ? filterState?.cityData.find(
             (el) => el?.name === filterState?.searchValue
           )?.id
           : filterState.searchMode === "zone"
@@ -510,7 +478,6 @@ export const filterDestinationStart =
 
     dispatch(setAllFilter({ searchId: id }));
     dispatch(filterDestinationBegin());
-
     // dispatch(filterBegin());
 
     try {
@@ -518,7 +485,7 @@ export const filterDestinationStart =
         onFetchContainerStart(
           filterState.searchMode === "country"
             ? undefined
-            : filterState.searchId,
+            : id,
           1,
           10,
           filterState.searchType,
@@ -540,7 +507,7 @@ export const filterDestinationStart =
         onFetchVehicleStart(
           filterState.searchMode === "country"
             ? undefined
-            : filterState.searchId,
+            : id,
           1,
           10,
           filterState?.searchType,
@@ -551,7 +518,7 @@ export const filterDestinationStart =
         onFetchTruckWeight(
           filterState.searchMode === "country"
             ? undefined
-            : filterState.searchId,
+            : id,
           1,
           10,
           filterState?.searchType,
@@ -644,31 +611,32 @@ export const onFetchWorkplanStart =
         const { allRegion } = getState().regionReducer;
         const { Zones } = getState().zoneReducer;
 
-        const authState = getState().authReducer;
-        dispatch(fetchWorkplanListStart());
+      const authState = getState().authReducer;
+      dispatch(fetchWorkplanListStart());
 
-        // const { data } = await axios.get(
-        //   `api/work_plan/work_plan_with_filter_v2`,
-        //   {
-        //     params: {
-        //       city_list: city,
-        //       page: page ?? 1,
-        //       max: 10 ?? 0,
-        //       cid: authState?.AuthData?.user_id,
-        //       name: !!search.length ? search : undefined,
-        //       occurence_from: dateFrom,
-        //       occurence_to: dateTo,
-        //     },
-        //   }
-        // );
+      // const { data } = await axios.get(
+      //   `api/work_plan/work_plan_with_filter_v2`,
+      //   {
+      //     params: {
+      //       city_list: city,
+      //       page: page ?? 1,
+      //       max: 10 ?? 0,
+      //       cid: authState?.AuthData?.user_id,
+      //       name: !!search.length ? search : undefined,
+      //       occurence_from: dateFrom,
+      //       occurence_to: dateTo,
+      //     },
+      //   }
+      // );
 
-        const finalCity =
-          cityData && cityData.length && city
-            ? cityData
+      const finalCity =
+        cityData && cityData.length && city
+          ? cityData
               ?.filter((elem) => elem?.name === city)
               .map((el) => el?.id)
               .join(",")
             : undefined;
+       
         const finalZone =
           Zones && Zones.length && city
             ? Zones
@@ -682,14 +650,16 @@ export const onFetchWorkplanStart =
               ?.filter((elem) => elem?.name === city)
               .map((el) => el?.id)
               .join(",")
-            : undefined;
-        const finalRegion =
-          allRegion?.results && allRegion?.results.length
-            ? allRegion.results
+          : undefined;
+      const finalRegion =
+        allRegion?.results && allRegion?.results.length
+          ? allRegion.results
               ?.filter((elem) => elem?.name === city)
               .map((el) => el?.id)
               .join(",")
             : undefined;
+        console.log('city', city, 'zonesData', zonesData, 'finalZone', finalZone)
+
         const { data } = await axios3.get(`/workplan/interactive_map`, {
           params: {
             page_size: 10 ?? 0,
@@ -752,7 +722,6 @@ const filterQueryForDjango = (getState, page, page_size, type, search) => {
     link_location = searchId;
   } else if (searchMode === "site") {
     link_site = searchId;
-
   } else if (searchMode === "region") {
     link_region = searchId;
   } else {
@@ -776,37 +745,37 @@ const filterQueryForDjango = (getState, page, page_size, type, search) => {
 };
 export const onFetchVehicleStart =
   (id = undefined, page = 0, page_size = 999999, type, search = "") =>
-    async (dispatch, getState) => {
-      try {
-        dispatch(
-          fetchVehicleStart(
-            (id = undefined),
-            page,
-            page_size,
+  async (dispatch, getState) => {
+    try {
+      dispatch(
+        fetchVehicleStart(
+          (id = undefined),
+          page,
+          page_size,
+          type,
+          (search = "")
+        )
+      );
+
+      const { data } = await axios3.get(`fleet/allVehicles/`, {
+        params: {
+          ...filterQueryForDjango(
+            getState,
+            (page = 0),
+            (page_size = 999999),
             type,
             (search = "")
-          )
-        );
+          ),
+          status: !type || type === "All" ? undefined : type.toLowerCase(),
+        },
+      });
 
-        const { data } = await axios3.get(`fleet/allVehicles/`, {
-          params: {
-            ...filterQueryForDjango(
-              getState,
-              (page = 0),
-              (page_size = 999999),
-              type,
-              (search = "")
-            ),
-            status: !type || type === "All" ? undefined : type.toLowerCase(),
-          },
-        });
-
-        dispatch(fetchVehicleSuccess(data));
-      } catch (error) {
-        console.log("error", error);
-        dispatch(fetchVehicleFail(error));
-      }
-    };
+      dispatch(fetchVehicleSuccess(data));
+    } catch (error) {
+      console.log("error", error);
+      dispatch(fetchVehicleFail(error));
+    }
+  };
 
 export const fetchVehicleStart = (value) => {
   return {
@@ -829,48 +798,41 @@ export const fetchVehicleFail = (value) => {
 };
 export const onFetchContainerStart =
   (city = undefined, page = 1, page_size = 10, type = "All", search = "") =>
-    async (dispatch, getState) => {
-      try {
-        const {
-          containerPageData: pageData,
-          searchMode,
-          searchValue,
-          searchType,
-          containers,
-          selectedDate: { dateFrom, dateTo },
-          searchContainer,
-          containerHeadCells
-        } = getState().mapReducer;
+  async (dispatch, getState) => {
+    try {
+      const {
+        containerPageData: pageData,
+        searchMode,
+        searchValue,
+        searchType,
+        containers,
+        selectedDate: { dateFrom, dateTo },
+        searchContainer,
+        containerHeadCells,
+        containerSelectedFill,
+      } = getState().mapReducer;
 
-        const authState = getState().authReducer;
+      const authState = getState().authReducer;
 
-        console.log("city_list", city);
+      console.log("city_list", containers, city);
 
-        if (!!containers.length) {
-          dispatch(
-            fetchContainerStart(
-              (city = undefined),
-              page,
-              page_size,
-              searchType,
-              (search = "")
-            )
-          );
-
-          const finalContainerIds =
-            containers && containers.length
-              ? containers?.map((elem) => elem).reduce((f, s) => `${f}','${s}`)
-              : undefined;
-          console.log(
-            "searchType",
+      if (!!containers.length) {
+        dispatch(
+          fetchContainerStart(
+            (city = undefined),
+            page,
+            page_size,
             searchType,
-            searchType === "All" || !pageData,
-            pageData,
-            finalContainerIds,
-            containers,
-            containerHeadCells
-          );
-          let containerMarker = null;
+            (search = "")
+          )
+        );
+
+        const finalContainerIds =
+          containers && containers.length
+            ? containers?.map((elem) => elem).reduce((f, s) => `${f}','${s}`)
+            : undefined;
+       
+        let containerMarker = null;
 
           try {
             const { data } = await axios1.post(
@@ -921,6 +883,12 @@ export const onFetchContainerStart =
                       ? undefined
                       : "'" + searchValue + "'"
                     : undefined ?? undefined,
+                    zone:
+                    searchMode === "zone"
+                      ? searchValue === null
+                        ? undefined
+                        : "'" + searchValue + "'"
+                      : undefined ?? undefined,
                 container_offline:
                   searchType && searchType.toLowerCase() === "offline"
                     ? "1"
@@ -947,6 +915,10 @@ export const onFetchContainerStart =
                   authState?.AuthData?.is_customer_administrator_user,
                 is_customer: authState?.AuthData?.is_customer,
                 user_id: authState?.AuthData?.user_id ?? undefined,
+                filter:
+                containerSelectedFill && !!containerSelectedFill.length
+                  ? containerSelectedFill.toUpperCase()
+                  : null,
               }
             );
             containerMarker = data
@@ -976,6 +948,12 @@ export const onFetchContainerStart =
                       ? undefined
                       : "'" + searchValue + "'"
                     : undefined ?? undefined,
+                    zone:
+                    searchMode === "zone"
+                      ? searchValue === null
+                        ? undefined
+                        : "'" + searchValue + "'"
+                      : undefined ?? undefined,
                 container_offline:
                   searchType && searchType.toLowerCase() === "offline"
                     ? "1"
@@ -1007,97 +985,110 @@ export const onFetchContainerStart =
           }
 
 
-          const { data } = await axios1.post(
-            `/api/container/list_all_containers`,
-            {
-              type_ahead_string: searchContainer ? searchContainer : undefined,
-              search_keyword: containerHeadCells.filter(el => el?.visible).length !== 0 ?
-                containerHeadCells.filter(el => el?.visible).map(el => (el?.id === 'CONTAINER_ID' ? 'IMEI' : el?.id === 'ADDRESS' ? 'CONTAINER_ADDRESS' : el?.id)) :
-                [
-                  "IMEI",
-                  "ADDRESS",
-                  "SENSOR_ID",
-                  "SITE",
-                  "CITY",
-                  "ZONE",
-                  "REGION",
-                  "DESCRIPTION",
-                  "UPDATED_AT",
-                  "LAST_PICKUP_DATE",
-                  "CREATED_AT_DATE",
-                  "CONTAINER_TYPE",
-                  "CONTAINER_NAME",
-                  "DAYS",
-                  "ACTUAL_VOLUME",
-                  "LATITUDE",
-                  "LONGITUDE",
-                  "FULL_ALARM",
-                  "EMPTY_ALARM_THRESHOLD",
-                  "TAG_COLLECTED",
-                  "CONTAINER_ONLINE",
-                  "CONTAINER_OFFLINE",
-                  "IS_COLLECTED"],
-              city_list:
-                searchMode === "city"
-                  ? searchValue === null
-                    ? "all"
-                    : "'" + searchValue + "'"
-                  : undefined ?? undefined,
-              site:
-                searchMode === "site"
+        const { data } = await axios1.post(
+          `/api/container/list_all_containers`,
+          {
+            type_ahead_string: searchContainer ? searchContainer : undefined,
+            search_keyword:
+              containerHeadCells.filter((el) => el?.visible).length !== 0
+                ? containerHeadCells
+                    .filter((el) => el?.visible)
+                    .map((el) =>
+                      el?.id === "CONTAINER_ID"
+                        ? "IMEI"
+                        : el?.id === "ADDRESS"
+                        ? "CONTAINER_ADDRESS"
+                        : el?.id
+                    )
+                : [
+                    "IMEI",
+                    "ADDRESS",
+                    "SENSOR_ID",
+                    "SITE",
+                    "CITY",
+                    "ZONE",
+                    "REGION",
+                    "DESCRIPTION",
+                    "UPDATED_AT",
+                    "LAST_PICKUP_DATE",
+                    "CREATED_AT_DATE",
+                    "CONTAINER_TYPE",
+                    "CONTAINER_NAME",
+                    "DAYS",
+                    "ACTUAL_VOLUME",
+                    "LATITUDE",
+                    "LONGITUDE",
+                    "FULL_ALARM",
+                    "EMPTY_ALARM_THRESHOLD",
+                    "TAG_COLLECTED",
+                    "CONTAINER_ONLINE",
+                    "CONTAINER_OFFLINE",
+                    "IS_COLLECTED",
+                  ],
+            city_list:
+              searchMode === "city"
+                ? searchValue === null
+                  ? "all"
+                  : "'" + searchValue + "'"
+                : undefined ?? undefined,
+            site:
+              searchMode === "site"
+                ? searchValue === null
+                  ? undefined
+                  : "'" + searchValue + "'"
+                : undefined ?? undefined,
+            region:
+              searchMode === "region"
+                ? searchValue === null
+                  ? undefined
+                  : "'" + searchValue + "'"
+                : undefined ?? undefined,
+                zone:
+                searchMode === "zone"
                   ? searchValue === null
                     ? undefined
                     : "'" + searchValue + "'"
                   : undefined ?? undefined,
-              region:
-                searchMode === "region"
-                  ? searchValue === null
-                    ? undefined
-                    : "'" + searchValue + "'"
-                  : undefined ?? undefined,
-                  zone:
-                  searchMode === "zone"
-                    ? searchValue === null
-                      ? undefined
-                      : "'" + searchValue + "'"
-                    : undefined ?? undefined,
-              container_offline:
-                searchType && searchType.toLowerCase() === "offline"
-                  ? "1"
-                  : undefined,
-              container_online:
-                searchType && searchType.toLowerCase() === "online"
-                  ? "1"
-                  : undefined,
-              container_collected:
-                searchType && searchType.toLowerCase() === "collected"
-                  ? "1"
-                  : undefined,
-              container_not_collected:
-                searchType && searchType === "notCollected" ? "1" : undefined,
-              page: page,
-              offset: 10,
-              containers_ids: finalContainerIds
-                ? "'" + finalContainerIds + "'"
+            container_offline:
+              searchType && searchType.toLowerCase() === "offline"
+                ? "1"
                 : undefined,
-              occurence_from: dateFrom,
-              occurence_to: dateTo,
-              is_customer_admin: authState?.AuthData?.is_customer_admin,
-              is_customer_user_administrator:
-                authState?.AuthData?.is_customer_administrator_user,
-              is_customer: authState?.AuthData?.is_customer,
-              user_id: authState?.AuthData?.user_id ?? undefined,
-            }
-          );
+            container_online:
+              searchType && searchType.toLowerCase() === "online"
+                ? "1"
+                : undefined,
+            container_collected:
+              searchType && searchType.toLowerCase() === "collected"
+                ? "1"
+                : undefined,
+            container_not_collected:
+              searchType && searchType === "notCollected" ? "1" : undefined,
+            page: page,
+            offset: 10,
+            containers_ids: finalContainerIds
+              ? "'" + finalContainerIds + "'"
+              : undefined,
+            occurence_from: dateFrom,
+            occurence_to: dateTo,
+            is_customer_admin: authState?.AuthData?.is_customer_admin,
+            is_customer_user_administrator:
+              authState?.AuthData?.is_customer_administrator_user,
+            is_customer: authState?.AuthData?.is_customer,
+            user_id: authState?.AuthData?.user_id ?? undefined,
+            filter:
+              containerSelectedFill && !!containerSelectedFill.length
+                ? containerSelectedFill.toUpperCase()
+                : null,
+          }
+        );
 
-
-          dispatch(fetchContainerSuccess(data, containerMarker?.data ?? []));
-        }
-      } catch (error) {
-        console.log("error", error);
-        dispatch(fetchContainerFail(error));
+        dispatch(fetchContainerSuccess(data, containerMarker?.data ?? []));
       }
-    };
+    } catch (error) {
+      console.log("error", error);
+      dispatch(fetchContainerFail(error));
+    }
+  };
 
 export const fetchContainerStart = (value) => {
   return {
@@ -1154,43 +1145,43 @@ export const getDataFromClickedContainer = (data) => {
 
 export const onFetchTruckWeight =
   (city = undefined, page = 0, page_size = 10, type, search = "") =>
-    async (dispatch, getState) => {
-      try {
-        const workplanState = getState().workplanReducer;
-        const { truckWeightPageData: pageData, vechiles } = getState().mapReducer;
+  async (dispatch, getState) => {
+    try {
+      const workplanState = getState().workplanReducer;
+      const { truckWeightPageData: pageData, vechiles } = getState().mapReducer;
 
-        const finalVehicle = !!vechiles.length
-          ? vechiles.reduce((f, s) => `${f}','${s}`)
-          : undefined;
+      const finalVehicle = !!vechiles.length
+        ? vechiles.reduce((f, s) => `${f}','${s}`)
+        : undefined;
 
-        dispatch(fetchTruckWeightStart());
-        console.log("type", type, type === "All" || !pageData, pageData);
+      dispatch(fetchTruckWeightStart());
+      console.log("type", type, type === "All" || !pageData, pageData);
 
-        let weightSensorData = [];
-        let weightSensorList = [];
-        const [weightSensorDataResponse] = await Promise.all([
-          axios.get(`/api/truck_weight/list_truck_weight_data`, {
-            params: {
-              ...filterQueryForDjango(
-                getState,
-                (page = 0),
-                (page_size = 999999),
-                type,
-                (search = "")
-              ),
-              plate_id: finalVehicle ? "'" + finalVehicle + "'" : undefined,
-            },
-          }),
-        ]);
+      let weightSensorData = [];
+      let weightSensorList = [];
+      const [weightSensorDataResponse] = await Promise.all([
+        axios.get(`/api/truck_weight/list_truck_weight_data`, {
+          params: {
+            ...filterQueryForDjango(
+              getState,
+              (page = 0),
+              (page_size = 999999),
+              type,
+              (search = "")
+            ),
+            plate_id: finalVehicle ? "'" + finalVehicle + "'" : undefined,
+          },
+        }),
+      ]);
 
-        weightSensorData = weightSensorDataResponse?.data ?? [];
+      weightSensorData = weightSensorDataResponse?.data ?? [];
 
-        dispatch(fetchTruckWeightSuccess(weightSensorData));
-      } catch (error) {
-        console.log("error", error);
-        fetchTruckWeightFail(error);
-      }
-    };
+      dispatch(fetchTruckWeightSuccess(weightSensorData));
+    } catch (error) {
+      console.log("error", error);
+      fetchTruckWeightFail(error);
+    }
+  };
 
 export const fetchTruckWeightStart = (data) => ({
   type: FETCH_TRUCK_WEIGHT_LIST_START,
@@ -1206,33 +1197,33 @@ export const fetchTruckWeightSuccess = (data, weightSensorList) => ({
 
 export const onFetchTruckWeighDetailtList =
   (city = undefined, page = 0, page_size = 10, type, search = "") =>
-    async (dispatch, getState) => {
-      try {
-        const {
-          truckWeightPageData: pageData,
-          truckDetails,
-          selectedTruckWeight,
-          vechiles,
-        } = getState().mapReducer;
+  async (dispatch, getState) => {
+    try {
+      const {
+        truckWeightPageData: pageData,
+        truckDetails,
+        selectedTruckWeight,
+        vechiles,
+      } = getState().mapReducer;
 
-        dispatch(fetchTruckWeighDetailListtStart());
+      dispatch(fetchTruckWeighDetailListtStart());
 
-        const { data } = await axios1.get(`/api/truck_weight/graph_data`, {
-          params: {
-            date: moment(selectedTruckWeight?.TRUCK_UPDATE_TIME).format(
-              "YYYY-MM-DD"
-            ),
-            vehicle_device_id:
-              selectedTruckWeight?.SENSOR_WEIGHT_ID ?? "350317178670695",
-          },
-        });
+      const { data } = await axios1.get(`/api/truck_weight/graph_data`, {
+        params: {
+          date: moment(selectedTruckWeight?.TRUCK_UPDATE_TIME).format(
+            "YYYY-MM-DD"
+          ),
+          vehicle_device_id:
+            selectedTruckWeight?.SENSOR_WEIGHT_ID ?? "350317178670695",
+        },
+      });
 
-        dispatch(fetchTruckWeightDetailListSuccess(data));
-      } catch (error) {
-        console.log("error", error);
-        fetchTruckWeightDetailListFail(error);
-      }
-    };
+      dispatch(fetchTruckWeightDetailListSuccess(data));
+    } catch (error) {
+      console.log("error", error);
+      fetchTruckWeightDetailListFail(error);
+    }
+  };
 
 export const fetchTruckWeighDetailListtStart = (data) => ({
   type: FETCH_TRUCK_WEIGHT_DETAIL_LIST_START,

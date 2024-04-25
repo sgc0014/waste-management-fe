@@ -1,9 +1,8 @@
-import CustomCheckbox from "@/Components/CustomCheckbox";
-import { Search } from "@mui/icons-material";
+import { translate } from "@/helpers/common";
+import { DateRange, Search } from "@mui/icons-material";
 import {
   Box,
-  FormControlLabel,
-  FormGroup,
+  Divider,
   InputAdornment,
   Table,
   TableBody,
@@ -12,23 +11,21 @@ import {
   TableRow,
   TextField,
 } from "@mui/material";
-import Pagination from "@mui/material/Pagination";
 import Typography from "@mui/material/Typography";
+import moment from "moment-timezone";
 import * as React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import Detail from "../../../../Components/TruckWeightDialog";
 import TruckDetail from "../../../../Components/TruckDetail";
 import {
   onFetchTruckWeighDetailtList,
   setAllFilter,
 } from "../../../../Redux/Action/mapAction";
-import onlineDump from "../../../../assets/images/onlineDump.svg";
-import offlineDump from "../../../../assets/images/offlineDump.svg";
 import dumpTruck from "../../../../assets/images/dumpTruck.svg";
-import FilterHeader from "./FilterHeader";
+import offlineDump from "../../../../assets/images/offlineDump.svg";
+import onlineDump from "../../../../assets/images/onlineDump.svg";
 import FilterCalendar from "./FilterCalendar";
-import { translate } from "@/helpers/common";
-import moment from "moment-timezone";
+import FilterDestinations from "./FilterDestination";
+import Expand from "./components/Expand";
 
 const OfflineTruck = () => {
   return (
@@ -81,16 +78,36 @@ export default function TruckWeightList({
   return (
     <div>
       <Box p={"10px"}></Box>
-      <FilterHeader setZoom={setZoom} />
-      <Box
-        p={"18px 0"}
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"flex-start"}
-      >
-        <FilterCalendar setZoom={setZoom} />
-      </Box>
+      <FilterDestinations setZoom={setZoom} />
+      <Expand
+        ExpandView={
+          <Box
+            p={"18px 0"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"flex-start"}
+          >
+            <FilterCalendar setZoom={setZoom} />
+          </Box>
+        }
+        CollapseView={
+          <Box display={"flex"} alignItems={"center"} gap={"4px"}>
+            <DateRange />
+            <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
+             
+              {translate('Select Date')}
 
+            </Typography>
+          </Box>
+        }
+      />
+
+      <Box display={"flex"} alignItems={"center"}>
+        <Typography fontSize={"11px"} whiteSpace={"nowrap"}>
+          {translate("Truck Weight")}
+        </Typography>
+      
+      </Box>
       <TruckWeightListTable
         workplanType={workplanType}
         page={page}
@@ -158,7 +175,7 @@ const TruckWeightListTable = ({
         setOpenDialog={setOpenDialog}
         noBtn={true}
       />
-      <Box display={"flex"} pt={"30px"}>
+      <Box display={"flex"} pt={"13px"}>
         <TextField
           sx={{
             maxWidth: "220px",
@@ -180,113 +197,33 @@ const TruckWeightListTable = ({
             },
           }}
         />
-        {/* <FormGroup>
-          <FormControlLabel
-            control={
-              <CustomCheckbox
-                checked={type === "All"}
-                onChange={() => {
-                  handleChangeType("All");
-                }}
-              />
-            }
-            label={
-              <Typography sx={{ opacity: true ? 1 : "0.4", fontSize: "12px" }}>
-                {translate("ALL")}
-              </Typography>
-            }
-          />
-        </FormGroup>  */}
-        {/*<Box
-          display={"flex"}
-          alignItems={"center"}
-          justifyContent={"space-around"}
-        >
-          {workplanType.map((data) => (
-            <FormGroup>
-              <FormControlLabel
-                control={
-                  <CustomCheckbox
-                    checked={type === data?.value}
-                    onChange={() => {
-                      if (type === data?.value) {
-                        handleChangeType("All");
-                        return;
-                      }
-                      handleChangeType(data?.value);
-                    }}
-                  />
-                }
-                label={
-                  <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                     <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '10px', color: data?.color }} >{data?.label}
-                  </Typography>
-                    <Box display={"flex"} alignItems={"center"} gap={"10px"}>
-                      {data?.value === "online" ? (
-                        <OnlineTruck />
-                      ) : (
-                        <OfflineTruck />
-                      )}
-                       <Typography fontSize={'small'} >{data?.label ?? ''}</Typography>
-                      <Typography color={"grey.main"} fontSize={"small"}>
-                        {(data?.value === "online"
-                          ? translate("ONLINE")
-                          : translate("OFFLINE")) ?? translate("OFFLINE")}
-                      </Typography>
-                    </Box>
-                  </Box>
-                }
-              />
-            </FormGroup>
-          ))}
-        </Box>*/}
+       
       </Box>
       <Box maxHeight={"700px"} sx={{ overflowX: "auto", mt: "10px" }}>
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell
-                align={
-                  localStorage.getItem("language") === "he" ? "right" : "left"
-                }
-                sortDirection={"asc"}
-              >
+              <TableCell sortDirection={"asc"}>
                 <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
                   {translate("Truck Weight ID")}
                 </Typography>
               </TableCell>
-              <TableCell
-                align={
-                  localStorage.getItem("language") === "he" ? "right" : "left"
-                }
-              >
+              <TableCell align="left">
                 <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
                   {translate("Name")}{" "}
                 </Typography>
               </TableCell>
-              <TableCell
-                align={
-                  localStorage.getItem("language") === "he" ? "right" : "left"
-                }
-              >
+              <TableCell align="left">
                 <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
                   {translate("Net")}
                 </Typography>
               </TableCell>
-              <TableCell
-                align={
-                  localStorage.getItem("language") === "he" ? "right" : "left"
-                }
-              >
+              <TableCell align="left">
                 <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
                   {translate("Gross")}
                 </Typography>
               </TableCell>
-              <TableCell
-                align={
-                  localStorage.getItem("language") === "he" ? "right" : "left"
-                }
-              >
+              <TableCell align="left">
                 <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
                   {translate("Update at")}
                 </Typography>
@@ -297,14 +234,7 @@ const TruckWeightListTable = ({
             {filteredData &&
               filteredData.map((data) => (
                 <TableRow hover onClick={() => handleClickWorkplan(data)}>
-                  <TableCell
-                    align={
-                      localStorage.getItem("language") === "he"
-                        ? "right"
-                        : "left"
-                    }
-                    key={data?.SENSOR_WEIGHT_ID}
-                  >
+                  <TableCell key={data?.SENSOR_WEIGHT_ID}>
                     <Box display={"flex"} alignItems={"center"} gap={"10px"}>
                       <img
                         src={isOnline(data) ? onlineDump : offlineDump}
@@ -317,40 +247,10 @@ const TruckWeightListTable = ({
                       </Typography>
                     </Box>
                   </TableCell>
-                  <TableCell
-                    align={
-                      localStorage.getItem("language") === "he"
-                        ? "right"
-                        : "left"
-                    }
-                  >
-                    {data?.NAME ?? ""}
-                  </TableCell>
-                  <TableCell
-                    align={
-                      localStorage.getItem("language") === "he"
-                        ? "right"
-                        : "left"
-                    }
-                  >
-                    {data?.WEIGHT_DATA_NET ?? ""}
-                  </TableCell>
-                  <TableCell
-                    align={
-                      localStorage.getItem("language") === "he"
-                        ? "right"
-                        : "left"
-                    }
-                  >
-                    {data?.WEIGHT_DATA_GROSS ?? ""}
-                  </TableCell>
-                  <TableCell
-                    align={
-                      localStorage.getItem("language") === "he"
-                        ? "right"
-                        : "left"
-                    }
-                  >
+                  <TableCell>{data?.NAME ?? ""}</TableCell>
+                  <TableCell>{data?.WEIGHT_DATA_NET ?? ""}</TableCell>
+                  <TableCell>{data?.WEIGHT_DATA_GROSS ?? ""}</TableCell>
+                  <TableCell>
                     {moment
                       .utc(data?.TRUCK_UPDATE_TIME, "YYYY/MM/DD HH:mm:ss")
                       .tz("Israel")

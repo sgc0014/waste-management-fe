@@ -29,34 +29,41 @@ import {
   ADD_ALL_ZONES,
   REMOVE_ALL_ZONES,
   UPDATE_ALL_ZONES,
+  GET_LINKED_ZONE,
+  GET_LINKED_ZONE_FAIL,
 } from "./types.js";
 
-export const getZoneTypesListByCustomer = (customerIds = []) => {
-  axios
-    .get(`/zone/allZoneByCustomer/${customerIds.join(",")}`)
-    .then((response) => {
-      return { type: GET_ALL_ZONE_TYPE_BY_CUSTOMER, payload: response.data };
-    })
-    .catch((error) => ({
-      type: GET_ALL_ZONE_TYPE_BY_CUSTOMER,
-      payload: error.response,
-    }));
-};
+export const getZoneTypesListByCustomer =
+  (customerIds = []) =>
+  (dispatch) => {
+    axios
+      .get(`/zone/allZoneTypeByCustomer/${customerIds.join(",")}/`)
+      .then((response) => {
+        return dispatch({
+          type: GET_ALL_ZONE_TYPE_BY_CUSTOMER,
+          payload: response.data,
+        });
+      })
+      .catch((error) => ({
+        type: GET_ALL_ZONE_TYPE_BY_CUSTOMER,
+        payload: error.response,
+      }));
+  };
 
 // Get zone types
 export const getZoneTypesList =
   (page, page_size, queryString = "", searchString = "") =>
-    (dispatch) => {
-      const pageNo = (page - 1) * page_size;
-      axios
-        .get(
-          "/zone/allZoneTypes/?" +
+  (dispatch) => {
+    const pageNo = (page - 1) * page_size;
+    axios
+      .get(
+        "/zone/allZoneTypes/?" +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
           (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
-        )
-        .then((response) => dispatch(getAllZoneTypes(response.data)));
-    };
+      )
+      .then((response) => dispatch(getAllZoneTypes(response.data)));
+  };
 
 export const getAllZoneTypes = (allZoneTypes) => {
   return { type: GET_ALL_ZONE_TYPE_DETAIL, payload: allZoneTypes };
@@ -64,29 +71,49 @@ export const getAllZoneTypes = (allZoneTypes) => {
 
 // Get zones
 export const getZoneList =
-  (page, page_size, queryString = "", searchString = "") =>
-    (dispatch) => {
-      const pageNo = (page - 1) * page_size;
-      let baseurl =
-        `/zone/allZones/?` +
-        queryString +
-        (searchString ? `&q=${searchString}` : ``) +
-        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
-      axios.get(baseurl).then((response) => dispatch(getAllZones(response.data)));
-    };
+  (page, page_size, queryString = "", searchString = "",filterData) =>
+  (dispatch) => {
+    const pageNo = (page - 1) * page_size;
+    let baseurl =
+      `/zone/allZones/?` +
+      queryString +
+      (searchString ? `&q=${searchString}` : ``) +
+      (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `site_id=${filterData?.siteIds}&` : ``) +
+      (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
+      (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
+      (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
+      (filterData?.site_type && filterData?.site_type?.length > 0 ? `&type=${filterData?.site_type}` : ``) +
+      (filterData?.customer_id && filterData?.customer_id?.length > 0 ? `&customer=${filterData?.customer_id}` : ``) +
+     
+      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+    axios.get(baseurl).then((response) => dispatch(getAllZones(response.data)));
+  };
 
-export const getAllZonesWithLimitedData = () => (dispatch) => {
-  axios.get(`zone/allZonesLimited/`).then((response) => {
+export const getAllZonesWithLimitedData = (page, page_size, queryString = "", searchString = "",filterData) => (dispatch) => {
+  const pageNo = (page - 1) * page_size;
+  let baseurl =
+    `/zone/allZonesLimited/?` +
+    queryString +
+    (searchString ? `&q=${searchString}` : ``) +
+    (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `site_id=${filterData?.siteIds}&` : ``) +
+    (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
+    (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
+    (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
+    (filterData?.site_type && filterData?.site_type?.length > 0 ? `&type=${filterData?.site_type}` : ``) +
+    (filterData?.customer_id && filterData?.customer_id?.length > 0 ? `&customer=${filterData?.customer_id}` : ``) +
+   
+    (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+  axios.get(baseurl).then((response) => {
     return dispatch({ type: ALL_ZONES, payload: response?.data?.results });
   });
 };
 
 export const allZoneByCustomer =
   (customerIds = []) =>
-    (dispatch) => {
-      let baseurl = `/zone/allZoneByCustomer/${customerIds.join(",")}`;
-      axios.get(baseurl).then((response) => dispatch(getAllZones(response.data)));
-    };
+  (dispatch) => {
+    let baseurl = `/zone/allZoneByCustomer/${customerIds.join(",")}/`;
+    axios.get(baseurl).then((response) => dispatch(getAllZones(response.data)));
+  };
 
 export const getAllZones = (allZones) => {
   return { type: GET_ALL_ZONE_DETAIL, payload: allZones };
@@ -134,11 +161,34 @@ export const getSingleZone = (id) => (dispatch) =>
     .get(`zone/accessSingleZone/${id}/`)
     .then((response) => dispatch(getSingleZoneResponse(response.data)));
 
-export const getLinkedZone = (ids) => (dispatch) =>
-  axios
-    .get(`zone/allPlacesZone/?zone_id=${ids.join(',')}`)
-    .then((response) => dispatch(getSingleZoneResponse(response.data)));
+export const getLinkedZone = ({cityIds,siteIds,regionIds, customerIds}) => (dispatch,getState) =>
+ {
+  const {AuthData} = getState().authReducer
+  
+   axios
+    .get(`zone/allZoneByPlaces/`, {
+      params: {
+        city_id: cityIds && !!cityIds.length ? cityIds.join(","):null,
+        site_id: siteIds ? siteIds.join(","):null,
+        region_id: regionIds ? regionIds.join(","):null,
+        customer_id: customerIds && !!customerIds.length ? customerIds.join(",") :
+         AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id: undefined,
 
+      },
+    })
+    .then((response) => dispatch(getLinkedZoneSuccess(response.data)))
+    .catch((e) => {
+      dispatch(getLinkedZoneFail(e.response));
+    });
+    ;}
+  
+
+export const getLinkedZoneFail = (singleZone) => {
+  return { type: GET_LINKED_ZONE_FAIL, payload: singleZone };
+};
+export const getLinkedZoneSuccess = (singleZone) => {
+  return { type: GET_LINKED_ZONE, payload: singleZone };
+};
 export const getSingleZoneResponse = (singleZone) => {
   return { type: GET_SINGLE_ZONE_DETAIL, payload: singleZone };
 };
@@ -200,17 +250,17 @@ export const getDeleteZoneGroupResponse = (updateSingleZone) => {
 // get zone gorup list
 export const getZoneGroupList =
   (page, page_size, queryString = "", searchString = "") =>
-    (dispatch) => {
-      const pageNo = (page - 1) * page_size;
-      axios
-        .get(
-          "/zone/allZoneGroups/?" +
+  (dispatch) => {
+    const pageNo = (page - 1) * page_size;
+    axios
+      .get(
+        "/zone/allZoneGroups/?" +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
           (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
-        )
-        .then((response) => dispatch(getAllZoneGroups(response.data)));
-    };
+      )
+      .then((response) => dispatch(getAllZoneGroups(response.data)));
+  };
 
 export const getAllZoneGroups = (allZoneGroups) => {
   return { type: GET_ALL_ZONE_GROUP_DETAIL, payload: allZoneGroups };

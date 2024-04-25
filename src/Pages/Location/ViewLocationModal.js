@@ -14,13 +14,19 @@ import { useDispatch, useSelector } from "react-redux";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 import { CheckIsItAccessible } from "../../Helper";
 import ViewGroupModal from "./ViewGroupModal";
-import { translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect";
 
 function ViewLocationModel(props) {
   const { locationDetails } = props;
   const dispatch = useDispatch();
 
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
+  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
+  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+
+  const { allRegion, Region } = useSelector((state) => state.regionReducer);
+  const { allSite, Sites } = useSelector((state) => state.siteReducer);
 
   const [locationName, setLocationName] = useState("");
   const [locationType, setLocationType] = useState("");
@@ -31,10 +37,42 @@ function ViewLocationModel(props) {
   const [coords, setCoords] = useState({});
   const [customerIds, setCustomerIds] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
+  const [latitude, setLatitude] = useState('');
+  const [longitude, setLongitude] = useState('');
+  const [cities, setCities] = useState([]);
+  const [zones, setZones] = useState([]);
+  const [region, setRegion] = useState([]);
+  const [site, setSite] = useState([]);
+
 
   useEffect(() => {
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
   }, []);
+  const getAddressFromLatLng = (latitude, longitude) => {
+    var geocoder = new window.google.maps.Geocoder();
+    var latlng = new window.google.maps.LatLng(latitude, longitude);
+    geocoder.geocode({ latLng: latlng }, function (results, status) {
+      if (status === window.google.maps.GeocoderStatus.OK) {
+        if (results[0]) {
+          var formattedAddress = results[0].formatted_address;
+          setAddress(formattedAddress);
+        } else {
+          console.log('No results found');
+        }
+      } else {
+        console.log('Geocoder failed due to: ' + status);
+      }
+    });
+  };
+  useEffect(() => {
+    if (latitude && longitude) {
+      getAddressFromLatLng(latitude, longitude);
+      setCoords({
+        lat: parseFloat(latitude),
+        lng: parseFloat(longitude)
+      });
+    }
+  }, [latitude, longitude]);
 
   useEffect(() => {
     const customer_ids = locationDetails?.customer?.map((data) => data.id);
@@ -43,6 +81,13 @@ function ViewLocationModel(props) {
     setLocationType(locationDetails?.type?.name || "");
     setDescription(locationDetails?.description);
     setAddress(locationDetails?.address);
+    setRegion(locationDetails?.link_region ? [locationDetails?.link_region] : []);
+    setCities(locationDetails?.link_city ? [locationDetails?.link_city] : []);
+    setZones(locationDetails?.link_zone ? [locationDetails?.link_zone] : []);
+    setSite(locationDetails?.link_site ? [locationDetails?.link_site] : []);
+    setLatitude(locationDetails?.latitude);
+    setLongitude(locationDetails?.longitude);
+   
     setCreatedBy(
       locationDetails?.created_by?.username +
       " " +
@@ -65,6 +110,36 @@ function ViewLocationModel(props) {
       })
     );
   }, [locationDetails]);
+
+
+  const handleAssignCities = (selectedTypeList = []) => {
+    setCities(selectedTypeList);
+
+    const cityIds = selectedTypeList.map(
+      (selectedCityDetails) => selectedCityDetails.id
+    );
+  };
+  const handleAssignZones = (selectedZoneList = []) => {
+    setZones(selectedZoneList);
+
+    const ZoneIds = selectedZoneList.map(
+      (selectedZoneDetails) => selectedZoneDetails.id
+    );
+  };
+  const handleAssignRegion = (selectedZoneList = []) => {
+    setRegion(selectedZoneList);
+
+    const ZoneIds = selectedZoneList.map(
+      (selectedZoneDetails) => selectedZoneDetails.id
+    );
+  };
+  const handleAssignSite = (selectedZoneList = []) => {
+    setSite(selectedZoneList);
+
+    const ZoneIds = selectedZoneList.map(
+      (selectedZoneDetails) => selectedZoneDetails.id
+    );
+  };
 
   return (
     <Modal
@@ -134,7 +209,55 @@ function ViewLocationModel(props) {
                 </Form.Group>
               </Col>
             )}
-
+    <Col lg={12} className="my-3">
+              <Form.Label>{translate('Link City')}</Form.Label>
+              {console.log('customerGroups', customerGroups, Cities, allCity)}
+              <CustomMultiSelect
+                singleSelect
+                options={
+                  customerGroups.length === 0 ? Cities : allCity?.results
+                }
+                displayValue={'name'}
+                selectedValues={cities}
+                onSelect={(data) => handleAssignCities(data)}
+                onRemove={(data) => handleAssignCities(data)}
+              />
+            </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate('Link Zone')}</Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length === 0 ? Zones : allZone?.results}
+                displayValue={'name'}
+                selectedValues={zones}
+                onSelect={(data) => handleAssignZones(data)}
+                onRemove={(data) => handleAssignZones(data)}
+              />
+            </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate('Link Region')}</Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={
+                  customerGroups.length === 0 ? Region : allRegion?.results
+                }
+                displayValue={'name'}
+                selectedValues={region}
+                onSelect={(data) => handleAssignRegion(data)}
+                onRemove={(data) => handleAssignRegion(data)}
+              />
+            </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate('Link Site')}</Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length === 0 ? Sites : allSite?.results}
+                displayValue={'name'}
+                selectedValues={site}
+                onSelect={(data) => handleAssignSite(data)}
+                onRemove={(data) => handleAssignSite(data)}
+              />
+            </Col>
             <Col lg={12}>
               <Form.Group className=" ">
                 <Form.Label>
@@ -164,6 +287,45 @@ function ViewLocationModel(props) {
                   />
                 </FloatingLabel>
               </Form.Group>
+            </Col>
+            <Form.Label>
+              {translate('GeoLocation')} <span className="require-star">*</span>
+            </Form.Label>
+            <Col lg={6}>
+              <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                <input
+                  placeholder={translate('Container Lat')}
+                  name="latitude"
+                  type="name"
+                  id=""
+                  className="form-control"
+                  value={latitude}
+                  onChange={(e) => {
+                    setLatitude(e.target.value);
+                    if (e.target.value === '' && longitude === '') {
+                    }
+                  }}
+                />
+              </div>
+            </Col>
+            <Col lg={6}>
+              <div className="mb-3" style={getLanguageBasedAlignmentTable()}>
+                <input
+                  placeholder={translate('Container Lng')}
+                  name="longitude"
+                  type="name"
+                  id=""
+                  className="form-control"
+                  value={longitude}
+                  onChange={(e) => {
+                    setLongitude(e.target.value);
+
+                    if (e.target.value === '' && longitude === '') {
+                      // setLocationBy("");
+                    }
+                  }}
+                />
+              </div>
             </Col>
             <Col lg={12}>
               <div className="add-location mb-4">

@@ -1,43 +1,20 @@
+import { filterReport, setAllFilter } from "@/Redux/Action/filterAction";
+import { translate } from "@/helpers/common";
 import {
   Box,
-  Button,
-  Checkbox,
-  Divider,
-  IconButton,
   Menu,
-  MenuItem,
   Table,
   TableBody,
-  TableCell,
   TableContainer,
-  TableHead,
   TablePagination,
-  TableRow,
-  TableSortLabel,
   alpha,
   styled,
 } from "@mui/material";
-import PropTypes from "prop-types";
-import _, { uniq } from "lodash";
+import { uniq } from "lodash";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from "./index";
-import { translate } from "@/helpers/common";
-import { filterReport } from "@/Redux/Action/filterAction";
-import { visuallyHidden } from "@mui/utils";
-
-import {
-  Archive,
-  ContentCopy,
-  Edit,
-  FileCopy,
-  KeyboardArrowDown,
-  MoreHoriz,
-} from "@mui/icons-material";
-import moment from "moment";
-import { LazyLoadImage } from "react-lazy-load-image-component";
-import { toast } from "react-toastify";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { conditionForVisibility } from "@/Helper";
 
 function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -48,15 +25,54 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
   const {
-    reportsData: { summary: reportsData },
+    loading,
+    reportsData_summary_hideHeaders,
+    reportsData_detailed_hideHeaders,
+    reportsData_main_hideHeaders,
     selectedCity,
     selectedZone,
     selectedRegion,
     selectedSite,
+    reportsData: { summary: reportsData },
   } = useSelector((state) => state.filterReducer);
   const rows = reportsData?.data ?? [];
+
   console.log(" SUMMARY row==>>", reportsData);
   const [headCells, setHeadCells] = React.useState([]);
+  useEffect(() => {
+    if (headCells) {
+      console.log("test==>", headCells);
+      let filteredCells = headCells
+        .filter((el) => !el?.visible)
+        .map((d) => d?.id);
+
+      let queryParams = {
+        reportsData_summary_hideHeaders: filteredCells,
+        reportsData_detailed_hideHeaders,
+    reportsData_main_hideHeaders
+      };
+      dispatch(setAllFilter({
+        reportsData_summary_hideHeaders: filteredCells,
+        
+
+      }))
+
+      if (!!filteredCells.length) {
+        const queryString = Object.keys(queryParams)
+          .filter((key) => queryParams[key] !== undefined)
+          .map((key) => key + "=" + queryParams[key].join(":"))
+          .join("&");
+        let currentURL =
+          window &&
+          window.location.protocol +
+            "//" +
+            window.location.host +
+            window.location.pathname +
+            `${window.location.search + "&" + queryString}`;
+        window.history.pushState({ path: currentURL }, "", currentURL);
+      }
+    }
+  }, [headCells, reportsData?.data]);
 
   const conditionForVisibility = (type) => {
     if (selectedCity.length === 0 && selectedZone.length === 0 && selectedRegion.length === 0 && selectedSite.length === 0) {
@@ -89,25 +105,41 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("PLATE_ID"),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("PLATE_ID")
-            : true) ?? true,
-        sortKey: 'PLATE_ID',
-        nestedLayout: []
+        visible: reportsData_summary_hideHeaders.includes("PLATE_ID")
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("PLATE_ID")
+              : true) ?? true,
+        sortKey: "PLATE_ID",
+        nestedLayout: [],
       },
       {
         id: "CITY",
         numeric: true,
         disablePadding: false,
         sortable: true,
+        
         label: translate("City"),
-        visible:
-          (rows && !!rows.length
-            ? conditionForVisibility("city")
-              ? Object.keys(rows[0]).includes("CITY")
-              : false
-            : conditionForVisibility("city")) ?? true,
+        visible:   (rows && !!rows.length
+          ? conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? reportsData_summary_hideHeaders.includes("CITY")
+              ? false
+              : Object.keys(rows[0]).includes("CITY")
+            : false
+          : conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
         sortKey: "CITY",
       },
       {
@@ -115,55 +147,44 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("Zone"),
-        visible:
-          (rows && !!rows.length
-            ? conditionForVisibility("zone")
-              ? Object.keys(rows[0]).includes("ZONE")
-              : false
-            : conditionForVisibility("zone")) ?? true,
+        
+        label: translate("ZONE"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? reportsData_summary_hideHeaders.includes("ZONE")
+              ? false
+              : Object.keys(rows[0]).includes("ZONE")
+            : false
+          : conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
         sortKey: "ZONE",
       },
-      {
-        id: "REGION",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("Region"),
-        visible:
-          (rows && !!rows.length
-            ? conditionForVisibility("region")
-              ? Object.keys(rows[0]).includes("REGION")
-              : false
-            : conditionForVisibility("region")) ?? true,
-        sortKey: "REGION",
-      },
-      {
-        id: "SITE",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("Site"),
-        visible:
-          (rows && !!rows.length
-            ? conditionForVisibility("site")
-              ? Object.keys(rows[0]).includes("SITE")
-              : false
-            : conditionForVisibility("site")) ?? true,
-        sortKey: "SITE",
-      },
+      
       {
         id: "EVENT_START",
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("Event_Start"),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("EVENT_START")
-            : true) ?? true,
-        sortKey: 'EVENT_START',
-        nestedLayout: []
+        label: translate("EVENT_START"),
+        visible: reportsData_summary_hideHeaders.includes("EVENT_START")
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("EVENT_START")
+              : true) ?? true,
+        sortKey: "EVENT_START",
+        nestedLayout: [],
       },
 
       {
@@ -172,7 +193,9 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_LIFTS"),
-        visible: true,
+        visible: reportsData_summary_hideHeaders.includes("TOTAL_LIFTS")
+          ? false
+          : true,
         sortKey: "TOTAL_LIFTS",
         nestedLayout: [
           {
@@ -194,8 +217,10 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("Total_Bins"),
-        visible: true,
+        label: translate("TOTAL_BINS"),
+        visible: reportsData_summary_hideHeaders.includes("TOTAL_BINS")
+          ? false
+          : true,
         sortKey: "TOTAL_BINS",
         nestedLayout: [
           {
@@ -218,7 +243,9 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("POSITION_OPEN"),
-        visible: true,
+        visible: reportsData_summary_hideHeaders.includes("POSITION_OPEN")
+          ? false
+          : true,
         sortKey: "POSITION_OPEN",
         nestedLayout: [
           {
@@ -242,7 +269,9 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("POSITION_CLOSE"),
-        visible: true,
+        visible: reportsData_summary_hideHeaders.includes("POSITION_CLOSE")
+          ? false
+          : true,
         sortKey: "POSITION_CLOSE",
         nestedLayout: [
           {
@@ -266,7 +295,9 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("COLOR_GREEN"),
-        visible: true,
+        visible: reportsData_summary_hideHeaders.includes("PLATE_ID")
+          ? false
+          : true,
         sortKey: "COLOR_GREEN",
         nestedLayout: [
           {
@@ -289,7 +320,9 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("COLOR_BLUE"),
-        visible: true,
+        visible: reportsData_summary_hideHeaders.includes("COLOR_BLUE")
+          ? false
+          : true,
         sortKey: "COLOR_BLUE",
         nestedLayout: [
           {
@@ -312,7 +345,9 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("COLOR_ORANGE"),
-        visible: true,
+        visible: reportsData_summary_hideHeaders.includes("COLOR_ORANGE")
+          ? false
+          : true,
         sortKey: "COLOR_ORANGE",
         nestedLayout: [
           {
@@ -330,73 +365,50 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         ],
       },
       {
-        id: "COLOR_BLACK",
+        id: 'COLOR_BLACK',
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("Color Black"),
+        label: translate('Color Black'),
         visible: true,
-        sortKey: "COLOR_BLACK",
+        sortKey: 'COLOR_BLACK',
         nestedLayout: [
           {
-            id: "COLOR_BLACK_240_360",
-            sortKey: "COLOR_BLACK_240_360",
-            label: "240/360",
-            visible: true,
+            id: 'COLOR_BLACK_240_360',
+            sortKey: 'COLOR_BLACK_240_360',
+            label: '240/360',
+            visible: true
           },
           {
-            id: "COLOR_BLACK_770_1100",
-            sortKey: "COLOR_BLACK_770_1100",
-            label: "770/1100",
-            visible: true,
-          },
-        ],
+            id: 'COLOR_BLACK_770_1100',
+            sortKey: 'COLOR_BLACK_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
       },
       {
-        id: "COLOR_GRAY",
+        id: 'COLOR_GRAY',
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("Color Gray"),
+        label: translate('Color Gray'),
         visible: true,
-        sortKey: "COLOR_GRAY",
+        sortKey: 'COLOR_GRAY',
         nestedLayout: [
           {
-            id: "COLOR_GRAY_240_360",
-            sortKey: "COLOR_GRAY_240_360",
-            label: "240/360",
-            visible: true,
+            id: 'COLOR_GRAY_240_360',
+            sortKey: 'COLOR_GRAY_240_360',
+            label: '240/360',
+            visible: true
           },
           {
-            id: "COLOR_GRAY_770_1100",
-            sortKey: "COLOR_GRAY_770_1100",
-            label: "770/1100",
-            visible: true,
-          },
-        ],
-      },
-      {
-        id: "COLOR_BROWN",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("Color Brown"),
-        visible: true,
-        sortKey: "COLOR_BROWN",
-        nestedLayout: [
-          {
-            id: "COLOR_BROWN_240_360",
-            sortKey: "COLOR_BROWN_240_360",
-            label: "240/360",
-            visible: true,
-          },
-          {
-            id: "COLOR_BROWN_770_1100",
-            sortKey: "COLOR_BROWN_770_1100",
-            label: "770/1100",
-            visible: true,
-          },
-        ],
+            id: 'COLOR_GRAY_770_1100',
+            sortKey: 'COLOR_GRAY_770_1100',
+            label: '770/1100',
+            visible: true
+          }
+        ]
       },
       {
         id: "COLOR_UNKNOWN",
@@ -404,7 +416,10 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("COLOR_UNKNOWN"),
-        visible: true,
+        visible: reportsData_summary_hideHeaders.includes("COLOR_UNKNOWN")
+          ? false
+          : true,
+
         sortKey: "COLOR_UNKNOWN",
         nestedLayout: [
           {
@@ -427,7 +442,9 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("CAPACITY_0"),
-        visible: true,
+        visible: reportsData_summary_hideHeaders.includes("CAPACITY_0")
+          ? false
+          : true,
         sortKey: "CAPACITY_0",
         nestedLayout: [
           {
@@ -450,7 +467,9 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("CAPACITY_50"),
-        visible: true,
+        visible: reportsData_summary_hideHeaders.includes("CAPACITY_50")
+          ? false
+          : true,
         sortKey: "CAPACITY_50",
         nestedLayout: [
           {
@@ -471,9 +490,11 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         id: "CAPACITY_100",
         numeric: true,
         disablePadding: false,
-        sortable: false,
+        sortable: true,
         label: translate("CAPACITY_100"),
-        visible: true,
+        visible: reportsData_summary_hideHeaders.includes("CAPACITY_100")
+          ? false
+          : true,
         sortKey: "CAPACITY_100",
         nestedLayout: [
           {
@@ -579,13 +600,14 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         allowAll={true}
       />
 
-      <TableContainer>
+      <TableContainer  sx={{ maxHeight: 'calc(100vh - 279px)' }}>
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
           size={"medium"}
           stickyHeader
           key={rows.length}
+          
         >
           <EnhancedTableHead
             numSelected={selected.length}

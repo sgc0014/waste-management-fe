@@ -36,7 +36,82 @@ import {
   ADD_ALL_LOCATIONS,
   REMOVE_ALL_LOCATIONS,
   UPDATE_ALL_LOCATIONS,
+  GET_SINGLE_LOCATION_DETAIL,
+  GET_LINKED_LOCATION,
 } from "./types.js";
+import {  toast } from "react-toastify";
+
+
+export const handleDownloadCsv = async (setExporting) => {
+  try {
+    if(setExporting){
+      setExporting(true)
+    }
+    const {data} = await axios.get(`location/exportAllLocationsCsv/
+    `);
+    const response = await axios.get(`location/download_file/${data?.file_name}
+    `);
+   
+
+    // Create a blob from the CSV data
+    const blob = new Blob([response?.data], { type: 'text/csv' });
+
+    // Create a temporary URL to the blob
+    const url = window.URL.createObjectURL(blob);
+
+    // Create a link element
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'all_locations.csv');
+
+    // Simulate a click on the link to initiate the download
+    document.body.appendChild(link);
+    link.click();
+
+    // Clean up
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+    if(setExporting){
+      setExporting(false)
+    }
+    toast.success('File downloaded')
+
+  } catch (error) {
+    console.error('Error downloading CSV:', error);
+    toast.error('Something went wrong.')
+    if(setExporting){
+      setExporting(false)
+    }
+  }
+};
+
+export const getLocationLinked = ({zoneIds,regionIds,cityIds,siteIds, customerIds}) => (dispatch,getState) => {
+  const {AuthData} = getState().authReducer
+
+  axios
+    .get(`/location/allLocationByPlaces/`, {
+      params: {
+        site_id: siteIds ? siteIds.join(","):null,
+        zone_id: zoneIds ? zoneIds.join(","):null,
+        region_id: regionIds ? regionIds.join(","):null,
+        city_id: cityIds && !!cityIds.length ? cityIds.join(","):null,
+        customer_id:
+          customerIds && !!customerIds.length
+            ? customerIds.join(",")
+            :AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id : undefined,
+      },
+    })
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getLocationDetailsResponse(response.data));
+      }
+    })
+    .catch((e) => {});
+};
+
+export const getLocationDetailsResponse = (city) => {
+  return { type: GET_LINKED_LOCATION, payload: city };
+};
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
 export const getLocationDetail =
@@ -65,7 +140,7 @@ export const getAllLocationWithLimitedData = () => (dispatch) => {
 };
 
 export const getLocationByCustomer = (customer_id) => (dispatch) => {
-  var baseurl = `/location/allLocationsByCustomer/${customer_id}`;
+  var baseurl = `/location/allLocationsByCustomer/${customer_id}/`;
   axios.get(baseurl).then((response) => {
     return dispatch({
       type: GET_ALL_LOCATION_BY_CUSTOMER_SUCCESS,
@@ -124,7 +199,7 @@ export const getLocationTypesList =
               (page || page_size
                 ? `&page=${pageNo}&page_size=${page_size}`
                 : ``)
-          : "/location/allLocationTypes"
+          : "/location/allLocationTypes/"
       )
       .then((response) => dispatch(getAllLocationTypes(response.data)));
   };
@@ -136,13 +211,25 @@ export const getAllLocationTypes = (allLocationTypes) => {
 // Get location types customers wise
 export const getLocationTypesListByCustomer = (ids) => (dispatch) =>
   axios
-    .get("/location/allLocationTypesByCustomer/" + ids)
+    .get("/location/allLocationTypesByCustomer/" + ids+'/')
     .then((response) => dispatch(getAllcustomersLocationTypes(response.data)));
 
 export const getAllcustomersLocationTypes = (allLocationTypes) => {
   return { type: GET_ALL_LOCATION_TYPE_DETAIL, payload: allLocationTypes };
 };
 
+// Get single location group
+export const getSingleLocation = (id) => (dispatch) =>
+  axios
+    .get("/location/accessSingleLocation/" + id + "/")
+    .then((response) => dispatch(getSingleLocationDetail(response.data)));
+
+export const getSingleLocationDetail = (SingleLocationGroup) => {
+  return {
+    type: GET_SINGLE_LOCATION_DETAIL,
+    payload: SingleLocationGroup,
+  };
+};
 // Get single location group
 export const getSingleLocationGroup = (id) => (dispatch) =>
   axios

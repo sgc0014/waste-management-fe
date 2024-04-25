@@ -39,9 +39,8 @@ export const AddDriver = ({ setShowPopup }) => {
     phone: "",
     work_status: "Off Work",
     vehicles: [],
-    customer: [],
     login_type: "",
-    currency: ""
+    currency: "",
   });
   useEffect(() => {
     VehicleData?.length === 0 && dispatch(getAllVehicleLimited());
@@ -120,6 +119,10 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Customer");
       return requiredCheck;
     }
+    if (!DriverVehicle?.length) {
+      toast.error("Please Select Vehicle");
+      return requiredCheck;
+    }
 
     return false;
   };
@@ -132,9 +135,11 @@ export const AddDriver = ({ setShowPopup }) => {
     const vehicalId = [];
     DriverVehicle && DriverVehicle?.map((data) => vehicalId.push(data.id));
     DriverData.vehicles = vehicalId;
-    const customerId = [];
-    Customers && Customers?.map((data) => customerId.push(data.id));
-    DriverData.customer = customerId;
+    let customerId = null;
+    Customers ? (customerId = Customers[0]?.id) : (customerId = null);
+    if (customerId) {
+      DriverData.customer = customerId[0];
+    }
     DriverData.is_invited = false;
     dispatch(saveDriver(DriverData, type));
   };
@@ -148,7 +153,7 @@ export const AddDriver = ({ setShowPopup }) => {
       work_status: "Off Work",
       vehicles: [],
       customer: [],
-      currency: ""
+      currency: "",
     });
     setCustomers([]);
     setDriverVehicle([]);
@@ -184,13 +189,14 @@ export const AddDriver = ({ setShowPopup }) => {
       onHide={() => {
         setShowPopup(false);
       }}
-      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
-
+      dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
     >
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_New_Driver")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+      <Modal.Body
+        dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+      >
         <Form>
           <Row>
             <Col lg={6}>
@@ -243,8 +249,14 @@ export const AddDriver = ({ setShowPopup }) => {
                   <input type="radio" name="invite" id="email_primary" />
                   <Form.Label
                     style={{
-                      marginLeft: localStorage.getItem('language') === 'he' ? '0' : '10px',
-                      paddingRight: localStorage.getItem('language') === 'he' ? '21px' : '0',
+                      marginLeft:
+                        localStorage.getItem("language") === "he"
+                          ? "0"
+                          : "10px",
+                      paddingRight:
+                        localStorage.getItem("language") === "he"
+                          ? "21px"
+                          : "0",
 
                       marginBottom: "0px",
                       fontSize: "12px",
@@ -289,8 +301,14 @@ export const AddDriver = ({ setShowPopup }) => {
                   <input type="radio" name="invite" id="phone_primary" />
                   <Form.Label
                     style={{
-                      marginLeft: localStorage.getItem('language') === 'he' ? '0' : '10px',
-                      paddingRight: localStorage.getItem('language') === 'he' ? '21px' : '0',
+                      marginLeft:
+                        localStorage.getItem("language") === "he"
+                          ? "0"
+                          : "10px",
+                      paddingRight:
+                        localStorage.getItem("language") === "he"
+                          ? "21px"
+                          : "0",
 
                       marginBottom: "0px",
                       fontSize: "12px",
@@ -390,20 +408,27 @@ export const AddDriver = ({ setShowPopup }) => {
                 <>
                   <br />
                   <Form.Group className="" controlId="">
-                    <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                    <Form.Label>
+                      {translate("Assign_Customer(s)")}
+                      <span className="require-star">*</span>
+                    </Form.Label>
                     <CustomMultiSelect
+                      singleSelect
                       options={CustomersOptions}
                       displayValue="name"
                       selectedValues={Customers}
                       onSelect={(data) => setCustomers(data)}
                       onRemove={(data) => setCustomers(data)}
-                    // disable={ActionType=='view'}
+                      // disable={ActionType=='view'}
                     />
                   </Form.Group>
                 </>
               )}
               <Form.Group className="" controlId="">
-                <Form.Label>{translate("Assign_Vehicle(s)")}</Form.Label>
+                <Form.Label>
+                  {translate("Assign_Vehicle(s)")}
+                  <span className="require-star">*</span>
+                </Form.Label>
                 <div className="custom-search">
                   <CustomMultiSelect
                     options={VehicleData}
@@ -418,7 +443,9 @@ export const AddDriver = ({ setShowPopup }) => {
           </Row>
         </Form>
       </Modal.Body>
-      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+      <Modal.Footer
+        dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+      >
         <div className="model-footer-left">
           <Button
             className="btn-null"

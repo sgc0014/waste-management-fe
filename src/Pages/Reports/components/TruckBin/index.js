@@ -152,10 +152,9 @@ export default function TruckReport() {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalZoneId =
+      const finalZoneId =
       !!selectedZone.length && !!Zones.length
-        ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length &&
-          Zones.filter((d) => selectedZone?.includes(d?.name))
+        ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length && Zones.filter((d) => selectedZone?.includes(d?.name))
             .map((el) => el?.id)
             .reduce((f, s) => `${f}','${s}`)
         : undefined;
@@ -196,14 +195,13 @@ export default function TruckReport() {
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
-
     const finalVehicleId =
       !!selectedVechile.length && !!Vehicles.length
         ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
             .length &&
-          Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
-            .map((el) => el?.id)
-            .reduce((f, s) => `${f}','${s}`)
+          Vehicles.filter((d) =>
+            selectedVechile?.includes(d?.vehicle_name)
+          ).map((el) => el?.id)
         : undefined;
     const finalMeasure = !!selectedMeasures.length
       ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
@@ -242,7 +240,7 @@ export default function TruckReport() {
       region: finalRegion ? "'" + finalRegion + "'" : undefined,
       region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-      vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
+      vehicle_ids: finalVehicleId ? finalVehicleId : undefined,
 
       occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
       occurence_to: selectedDate?.dateTo ?? "2022-01-01",
@@ -363,7 +361,7 @@ export function EnhancedTableHead(props) {
   };
 
   return (
-    <TableHead>
+    <TableHead >
       <TableRow>
         {!noCheckbox && (
           <TableCell padding="checkbox">
@@ -399,9 +397,7 @@ export function EnhancedTableHead(props) {
               }
               sx={{
                 borderLeft:
-                  headCell.nestedLayout && !!headCell.nestedLayout.length
-                    ? "1px solid rgba(224, 224, 224, 1)"
-                    : "none",
+                "1px solid rgba(224, 224, 224, 1)",
               }}
             >
               {headCell.sortable ? (
@@ -433,7 +429,7 @@ export function EnhancedTableHead(props) {
       </TableRow>
 
       {nestedFlow && (
-        <TableRow>
+        <TableRow sx={{position:'sticky',top:'87px'}}>
           {!noCheckbox && <TableCell padding="checkbox"></TableCell>}
           {headCells
             .filter((elem) => elem?.visible)
@@ -475,7 +471,10 @@ export function EnhancedTableHead(props) {
                     </TableCell>
                   ))
               ) : (
-                <TableCell></TableCell>
+                <TableCell   sx={{
+                  borderLeft:
+                  "1px solid rgba(224, 224, 224, 1)",
+                }} ></TableCell>
               )
             )}
         </TableRow>
@@ -1159,7 +1158,11 @@ export function TreeTable(props) {
                   </TableCell>
                 ))
             ) : head?.id === "EVENT_ID" ? (
-              <TableCell component="th" id={labelId} scope="row" padding="none">
+              <TableCell sx={{
+                borderLeft:
+                  "1px solid rgba(224, 224, 224, 1)" ,
+               
+              }}  component="th" id={labelId} scope="row" padding="none">
                 {
                   <>
                     <ExpandMore
@@ -1180,7 +1183,11 @@ export function TreeTable(props) {
                 </IconButton>
               </TableCell>
             ) : head?.id === "TOTAL_BINS" ? (
-              <TableCell align="right">{row["TOTAL_BINS"] ?? "-"}</TableCell>
+              <TableCell  sx={{
+                borderLeft:
+                  "1px solid rgba(224, 224, 224, 1)" ,
+              
+              }} align="right">{row["TOTAL_BINS"] ?? "-"}</TableCell>
             ) : head?.id === "actions" ? (
               <TableCell align="right">
                 <Button
@@ -1227,79 +1234,21 @@ export function TreeTable(props) {
               head?.id.includes("END_TIME") ||
               head?.id.includes("EVENT_START") ||
               head?.id.includes("EVENT_END") ? (
-              <TableCell align="right">
+              <TableCell sx={{
+                borderLeft:
+                  "1px solid rgba(224, 224, 224, 1)" ,
+               
+              }}  align="right">
                 {moment(row[head?.id]).format("YYYY-MM-DD, HH:mm:ss")}
               </TableCell>
             ) : (
-              <TableCell align="right">{row[head?.id]}</TableCell>
+              <TableCell sx={{
+                borderLeft:
+                  "1px solid rgba(224, 224, 224, 1)" ,
+              
+              }}  align="right">{row[head?.id]}</TableCell>
             )
           )}
-
-        {/* <TableCell component="th" id={labelId} scope="row" padding="none">
-          {row['PIC_URLS'] && row['PIC_URLS'].length > 0 ? (
-            <>
-              <ExpandMore
-                expand={expanded}
-                onClick={handleExpandClick}
-                endIcon={<ExpandMoreIcon />}
-                aria-expanded={expanded}
-                aria-label="show more"
-                disableRipple
-              >
-                {row['EVENT_ID']}
-              </ExpandMore>
-            </>
-          ) : (
-            row['EVENT_ID']
-          )}
-        </TableCell>
-        <TableCell align="right">{row['CITY']}</TableCell>
-        <TableCell align="right">{row['ZONE']}</TableCell>
-        <TableCell align="right">{row['PLATE_ID']}</TableCell>
-        <TableCell align="right">{row['START_TIME']}</TableCell>
-        <TableCell align="right">{row['END_TIME']}</TableCell>
-        <TableCell align="right">{row['BIN_UNIQUE']}</TableCell>
-        <TableCell align="right">
-          <Button
-            id="demo-customized-button"
-            aria-controls={open ? 'demo-customized-menu' : undefined}
-            aria-haspopup="true"
-            aria-expanded={open ? 'true' : undefined}
-            variant="contained"
-            disableElevation
-            onClick={handleClick}
-            endIcon={<KeyboardArrowDownIcon />}
-          >
-            Options
-          </Button>
-          <StyledMenu
-            id="demo-customized-menu"
-            MenuListProps={{
-              'aria-labelledby': 'demo-customized-button'
-            }}
-            anchorEl={anchorEl}
-            open={open}
-            onClose={handleClose}
-          >
-            <MenuItem onClick={handleClose} disableRipple>
-              <EditIcon />
-              Edit
-            </MenuItem>
-            <MenuItem onClick={handleClose} disableRipple>
-              <FileCopyIcon />
-              Duplicate
-            </MenuItem>
-            <Divider sx={{ my: 0.5 }} />
-            <MenuItem onClick={handleClose} disableRipple>
-              <ArchiveIcon />
-              Archive
-            </MenuItem>
-            <MenuItem onClick={handleClose} disableRipple>
-              <MoreHorizIcon />
-              More
-            </MenuItem>
-          </StyledMenu>
-        </TableCell> */}
       </TableRow>
       {expanded ? (
         <TableRow>
@@ -1317,6 +1266,7 @@ export function TreeTable(props) {
                 </TableRow>
               </TableHead>
               <TableBody>
+                {console.log('reportsData',reportsData,reportsData[row["EVENT_ID"]])}
                 {reportsData[row["EVENT_ID"]] &&
                   reportsData[row["EVENT_ID"]]
                     .sort((a, b) => {

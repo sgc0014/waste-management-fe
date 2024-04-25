@@ -132,6 +132,8 @@ const LayoutContainer = ({ children }) => {
     (state) => state.containerReducer
   );
 
+
+
   const {
     previewEditStatus: { enableEdit, activeTabEdit },
   } = useSelector((state) => state.newWorkplanReducer);
@@ -232,7 +234,6 @@ const LayoutContainer = ({ children }) => {
   };
 
 
-
   console.log("finalTest", enableEdit, activeTabEdit);
   useEffect(() => {
     setExpand(enableEdit);
@@ -273,20 +274,14 @@ const LayoutContainer = ({ children }) => {
   }, [activeTab]);
 
   useEffect(() => {
-    if (_.isEmpty(Vehicles)) {
-      dispatch(getAllVehicleLimited());
-    }
-    if (_.isEmpty(Cities)) {
-      dispatch(getAllCitiesWithLimitedData());
-    }
-    if (_.isEmpty(Sites)) {
+    if (expand && activeTab === "where") {
+
       dispatch(getAllSitesWithLimitedData());
-    }
-    if (_.isEmpty(Zones)) {
-      dispatch(getAllZonesWithLimitedData());
-    }
-    if (_.isEmpty(Region)) {
       dispatch(getAllRegionWithLimitedData());
+      dispatch(getAllCitiesWithLimitedData());
+      dispatch(getAllZonesWithLimitedData());
+      dispatch(getAllCustomers())
+     
     }
    
     if (!allCustomer?.results || _.isEmpty(allCustomer?.results)) {

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import { useDispatch, useSelector } from "react-redux";
 import { Col, Form } from "react-bootstrap";
@@ -14,7 +14,10 @@ import {
   getLanguageBasedAlignmentTable,
   translate,
 } from "../../helpers/common";
-import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
+import {
+  ALL_CONTAINER_TYPE,
+  GET_ALL_CONTAINER_SUCCESS,
+} from "../../Redux/Action/types";
 import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
@@ -27,20 +30,21 @@ import {
 } from "@mui/material";
 import {
   allZoneByCustomer,
-  getLinkedZone,
-  getSingleZone,
 } from "./../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../Redux/Action/locationAction";
 import {
   getAllCitiesByCustomer,
-  getCityDetails,
-  getCityLinked,
 } from "../../Redux/Action/cityAction.js";
 import {
   allRegionByCustomer,
-  getRegionLinked,
 } from "@/Redux/Action/regionAction";
-import { allSiteByCustomer, getSiteLinked } from "@/Redux/Action/siteAction";
+import { allSiteByCustomer,  } from "@/Redux/Action/siteAction";
+import { getContainerTypeLimited } from "@/API/Container/ContainerType";
+import useCityList from "@/hooks/useCityPlaces";
+import useZonePlaces from "@/hooks/useZonePlaces";
+import useRegionPlaces from "@/hooks/useRegionPlaces";
+import useSitePlaces from "@/hooks/useSitePlaces";
+import useLocationPlaces from "@/hooks/useLocationPlaces";
 
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
@@ -60,8 +64,8 @@ export const AddContainerDialog = (props) => {
     waste_fraction: null,
     address: "",
     collection_day: [],
-    latitude: "",
-    longitude: "",
+    latitude: null,
+    longitude: null,
     currency: "",
     full_alarm: "",
     empty_alarm: "",
@@ -75,6 +79,8 @@ export const AddContainerDialog = (props) => {
   const [cities, setCities] = useState([]);
   const [zones, setZones] = useState([]);
   const [locations, setLocations] = useState([]);
+  const [region, setRegion] = useState([]);
+  const [site, setSite] = useState([]);
   const [wasteFractions, setWasteFractions] = useState([]);
   const [operationalStatus, setOperationalStatus] = useState([]);
   const [workPlan, setWorkPlan] = useState([]);
@@ -83,8 +89,8 @@ export const AddContainerDialog = (props) => {
   const [vehicles, setVehicles] = useState([]);
   const [disableSave, setDisableSave] = useState(false);
   const [locationBy, setLocationBy] = useState("");
-  const [region, setRegion] = useState([]);
-  const [site, setSite] = useState([]);
+
+  const { userDetails } = useSelector((state) => state.authReducer);
   const { allRegion, Region, selectedRegionDetails } = useSelector(
     (state) => state.regionReducer
   );
@@ -94,10 +100,51 @@ export const AddContainerDialog = (props) => {
 
   const { allContainerType } = useSelector((state) => state.containerReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
-  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
-  const { Cities, allCity, selectedCityDetails } = useSelector(
-    (state) => state.cityReducer
+  const { Zones, allZone, singleZone } = useSelector(
+    (state) => state.zoneReducer
   );
+  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+
+  const memoizedZone = useMemo(() => zones || [], [zones]);
+  const memoizedSite = useMemo(() => site || [], [site]);
+  const memoizedRegion = useMemo(() => region || [], [region]);
+  const memoizedCustomer = useMemo(
+    () => VehicleCustomer || [],
+    [VehicleCustomer]
+  );
+
+  const { linkedCity } = useCityList(
+    memoizedZone,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedZone } = useZonePlaces(
+    cities,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+  const { linkedRegion } = useRegionPlaces(
+    cities,
+    memoizedSite,
+    memoizedZone,
+    memoizedCustomer
+  );
+  const { linkedSite } = useSitePlaces(
+    cities,
+    memoizedRegion,
+    memoizedZone,
+    memoizedCustomer
+  );
+  const { linkedLocation } = useLocationPlaces(
+    cities,
+    memoizedZone,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
+
   const { Locations, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
@@ -175,14 +222,6 @@ export const AddContainerDialog = (props) => {
     );
     setForm({ ...form, ["location"]: LocationIds[0] });
   };
-  const handleAssignWasteFractions = (selectedWasteFractionsList = []) => {
-    setWasteFractions(selectedWasteFractionsList);
-
-    const WasteFractionsIds = selectedWasteFractionsList.map(
-      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
-    );
-    setForm({ ...form, ["waste_fraction"]: WasteFractionsIds[0] });
-  };
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList);
     setSite([]);
@@ -195,6 +234,14 @@ export const AddContainerDialog = (props) => {
     setLocations([]);
 
     setForm({ ...form, ["site"]: selectedZoneList });
+  };
+  const handleAssignWasteFractions = (selectedWasteFractionsList = []) => {
+    setWasteFractions(selectedWasteFractionsList);
+
+    const WasteFractionsIds = selectedWasteFractionsList.map(
+      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
+    );
+    setForm({ ...form, ["waste_fraction"]: WasteFractionsIds[0] });
   };
 
   const handleAssignOperationalStatus = (
@@ -265,14 +312,22 @@ export const AddContainerDialog = (props) => {
   };
   const onSubmit = async (e) => {
     e.preventDefault();
-    const validationStatus = await validateContainerDetails({ ...form, cities, zones, region, site, locations });
+    const validationStatus = await validateContainerDetails({
+      ...form,
+      cities,
+      zones,
+      region,
+      site,
+      locations,
+      customer: VehicleCustomer,
+    });
     if (validationStatus) {
       setDisableSave(true);
       form.geofence_radius = geofenceRadius;
-      form["city"] = cities && !!cities?.length ? [cities[0]?.id] : []
-      form["zone"] = zones && !!zones?.length ? [zones[0]?.id] : []
-      form["region"] = region && !!region?.length ? [region[0]?.id] : []
-      form["site"] = site && !!site?.length ? [site[0]?.id] : []
+      form["city"] = cities && !!cities?.length ? cities[0]?.id : null;
+      form["zone"] = zones && !!zones?.length ? zones[0]?.id : null;
+      form["region"] = region && !!region?.length ? region[0]?.id : null;
+      form["site"] = site && !!site?.length ? site[0]?.id : null;
       form["customer"] = VehicleCustomer?.map((item) => item?.id);
 
       addContainer(form)
@@ -308,46 +363,38 @@ export const AddContainerDialog = (props) => {
   useEffect(() => {
     if (VehicleCustomer && VehicleCustomer.length) {
       const customerIds = VehicleCustomer.map((customer) => customer.id);
+      setZones([]);
+      setCities([]);
+      setSite([]);
+      setRegion([]);
+      setTypes([]);
+      setForm({
+        ...form,
+        ["region"]: [],
+        ["site"]: [],
+        ["zone"]: [],
+        ["city"]: [],
+        ["container_type"]: [],
+      });
+
       dispatch(allZoneByCustomer(customerIds));
       dispatch(getLocationByCustomer(customerIds.join(",")));
       dispatch(getAllCitiesByCustomer(customerIds));
       dispatch(allRegionByCustomer(customerIds));
       dispatch(allSiteByCustomer(customerIds));
+      dispatch(allSiteByCustomer(customerIds));
     }
+    const customerIds = VehicleCustomer.map((customer) => customer.id);
+
+    getContainerTypeLimited(customerIds ? customerIds.join(",") : null)
+      .then((response) => {
+        dispatch({
+          type: ALL_CONTAINER_TYPE,
+          payload: response?.data,
+        });
+      })
+      .catch((error) => {});
   }, [VehicleCustomer]);
-
-  useEffect(() => {
-    if (cities && cities.length) {
-      const cityIds = cities.map((v) => v.id);
-      const zoneIds = zones.map((v) => v.id);
-
-      dispatch(getCityLinked(cityIds));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds));
-    }
-  }, [cities]);
-
-  useEffect(() => {
-    if (zones && zones.length) {
-      const cityIds = cities.map((v) => v.id);
-      const zoneIds = zones.map((v) => v.id);
-      !!cityIds.length && dispatch(getCityLinked(cityIds));
-      dispatch(getLinkedZone(zoneIds));
-    }
-  }, [zones]);
-
-  useEffect(() => {
-    if (site && site.length) {
-      const siteIds = site.map((v) => v.id);
-      !!siteIds.length && dispatch(getSiteLinked(siteIds));
-    }
-  }, [site]);
-
-  useEffect(() => {
-    if (region && region.length) {
-      const regionIds = region.map((v) => v.id);
-      !!regionIds.length && dispatch(getRegionLinked(regionIds));
-    }
-  }, [region]);
 
   return (
     <div
@@ -802,6 +849,7 @@ export const AddContainerDialog = (props) => {
                   >
                     <label className="form-label">
                       {translate("Customer(s)")}
+                      <span className="require-star">*</span>
                     </label>
                     <CustomMultiSelect
                       options={CustomersOptions}
@@ -821,12 +869,31 @@ export const AddContainerDialog = (props) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        VehicleCustomer.length === 0 ? Cities : allCity?.results
+                        zones.length !== 0 ||
+                        site.length !== 0 ||
+                        region.length !== 0
+                          ? linkedCity?.results
+                          : customerGroups.length === 0
+                          ? Cities
+                          : allCity?.results
                       }
                       displayValue={"name"}
                       selectedValues={cities}
-                      onSelect={(data) => handleAssignCities(data)}
-                      onRemove={(data) => handleAssignCities(data)}
+                      onSelect={(data) => {
+                        if (
+                          CheckIsItAccessible("assignCustomer", "customer") &&
+                          VehicleCustomer.length === 0
+                        ) {
+                          toast.error("Please select a customer.");
+                          return;
+                        }
+                        
+
+                        handleAssignCities(data);
+                      }}
+                      onRemove={(data) => {
+                        handleAssignCities(data);
+                      }}
                       onIt={true}
                     />
                   </div>
@@ -840,16 +907,30 @@ export const AddContainerDialog = (props) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        cities.length !== 0
-                          ? selectedCityDetails?.results?.linked_zones
+                        cities.length !== 0 ||
+                        site.length !== 0 ||
+                        region.length !== 0
+                          ? linkedZone?.results
                           : VehicleCustomer.length === 0
                           ? Zones
-                          : allZone
+                          : allZone?.results
                       }
                       displayValue={"name"}
                       selectedValues={zones}
-                      onSelect={(data) => handleAssignZones(data)}
-                      onRemove={(data) => handleAssignZones(data)}
+                      onSelect={(data) => {
+                        if (
+                          CheckIsItAccessible("assignCustomer", "customer") &&
+                          VehicleCustomer.length === 0
+                        ) {
+                          toast.error("Please select a customer.");
+                          return;
+                        }
+                        
+                        handleAssignZones(data);
+                      }}
+                      onRemove={(data) => {
+                        handleAssignZones(data);
+                      }}
                       onIt={true}
                     />
                   </div>
@@ -863,16 +944,30 @@ export const AddContainerDialog = (props) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        cities.length !== 0
-                          ? selectedCityDetails?.results?.linked_regions
+                        cities.length !== 0 ||
+                        site.length !== 0 ||
+                        zones.length !== 0
+                          ? linkedRegion?.results
                           : customerGroups.length === 0
                           ? Region
                           : allRegion?.results
                       }
                       displayValue={"name"}
                       selectedValues={region}
-                      onSelect={(data) => handleAssignRegion(data)}
-                      onRemove={(data) => handleAssignRegion(data)}
+                      onSelect={(data) => {
+                        if (
+                          CheckIsItAccessible("assignCustomer", "customer") &&
+                          VehicleCustomer.length === 0
+                        ) {
+                          toast.error("Please select a customer.");
+                          return;
+                        }
+                        
+                        handleAssignRegion(data);
+                      }}
+                      onRemove={(data) => {
+                        handleAssignRegion(data);
+                      }}
                       onIt={true}
                     />
                   </div>
@@ -886,19 +981,31 @@ export const AddContainerDialog = (props) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        region.length !== 0
-                          ? selectedRegionDetails?.results?.linked_sites
-                          : cities.length !== 0
-                          ? selectedCityDetails?.results?.linked_sites
+                        cities.length !== 0 ||
+                        region.length !== 0 ||
+                        zones.length !== 0
+                          ? linkedSite?.results
                           : customerGroups.length === 0
                           ? Sites
                           : allSite?.results
                       }
                       displayValue={"name"}
                       selectedValues={site}
-                      onSelect={(data) => handleAssignSite(data)}
+                      onSelect={(data) => {
+                        if (
+                          CheckIsItAccessible("assignCustomer", "customer") &&
+                          VehicleCustomer.length === 0
+                        ) {
+                          toast.error("Please select a customer.");
+                          return;
+                        }
+                        
+                        handleAssignSite(data);
+                      }}
                       onIt={true}
-                      onRemove={(data) => handleAssignSite(data)}
+                      onRemove={(data) => {
+                        handleAssignSite(data);
+                      }}
                     />
                   </div>
                 </div>
@@ -911,12 +1018,11 @@ export const AddContainerDialog = (props) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        site.length !== 0
-                          ? selectedSiteDetails?.results?.linked_locations
-                          : region.length !== 0
-                          ? selectedRegionDetails?.results?.linked_locations
-                          : cities.length !== 0
-                          ? selectedCityDetails?.results?.linked_locations
+                        site.length !== 0 ||
+                        cities.length !== 0 ||
+                        region.length !== 0 ||
+                        zones.length !== 0
+                          ? linkedLocation?.results
                           : VehicleCustomer.length === 0
                           ? Locations
                           : allLocationByCustomer

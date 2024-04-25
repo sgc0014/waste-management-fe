@@ -276,8 +276,6 @@ export default function ContainerReport() {
           Vehicles.filter((d) =>
             selectedVechile?.includes(d?.vehicle_name)
           ).map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
-
         : undefined;
     const finalShowColor = !!selectBinColorOptions.length
       ? selectBinColorOptions.reduce((f, s) => `${f}','${s}`)
@@ -340,8 +338,7 @@ export default function ContainerReport() {
       site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
       region: finalRegion ? "'" + finalRegion + "'" : undefined,
       region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
-    vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
-
+      vehicle_ids: finalVehicleId ? finalVehicleId : undefined,
      entrance_locations: finalEntrance ? "'" + finalEntrance + "'" : undefined,
       exit_locations: finalExit ? "'" + finalExit + "'" : undefined,
       serial:
@@ -397,8 +394,7 @@ export default function ContainerReport() {
       group_by: group_by ? group_by?.value : undefined,
       lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
       lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
-    country: userCountry ?? 'Israel'
-
+      country: userCountry ?? 'Israel'
     };
 
     return params;
@@ -481,6 +477,10 @@ export function EnhancedTableHead(props) {
               align={headCell.numeric ? 'right' : 'left'}
               padding={headCell.disablePadding ? 'none' : 'normal'}
               sortDirection={orderBy === headCell.id ? order : false}
+              sx={{
+                borderLeft:
+                "1px solid rgba(224, 224, 224, 1)",
+              }}
             >
               {headCell.sortable ? (
                 <TableSortLabel
@@ -899,7 +899,7 @@ export function EnhancedTableToolbar(props) {
         >
           {pendingTask || containerPendingProcess
             ? 'Generating'
-            : translate('Save_as_XLS')}
+            : translate('Download Report')}
         </Button>
       )}
     </Toolbar>
@@ -1048,7 +1048,7 @@ export function TreeTable(props) {
           ?.filter((el) => el?.visible)
           .map((head) =>
             head?.id === 'EVENT_ID' ? (
-              <TableCell component="th" id={labelId} scope="row" padding="none">
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}} component="th" id={labelId} scope="row" padding="none">
                 {
                   <>
                     <ExpandMore
@@ -1069,9 +1069,9 @@ export function TreeTable(props) {
                 </IconButton>
               </TableCell>
             ) : head?.id === 'TOTAL_BINS' ? (
-              <TableCell>{row['TOTAL_BINS'] ?? '-'}</TableCell>
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}}>{row['TOTAL_BINS'] ?? '-'}</TableCell>
             ) : head?.id === 'actions' ? (
-              <TableCell>
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}}>
                 <Button
                   id="demo-customized-button"
                   aria-controls={open ? 'demo-customized-menu' : undefined}
@@ -1116,17 +1116,17 @@ export function TreeTable(props) {
               head?.id.includes('END_TIME') ||
               head?.id.includes('EVENT_START') ||
               head?.id.includes('EVENT_END') ? (
-              <TableCell>
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}}>
                 {moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}
               </TableCell>
             ) : (
-              <TableCell>{row[head?.id]}</TableCell>
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}}>{row[head?.id]}</TableCell>
             )
           )}
       </TableRow>
       {expanded ? (
         <TableRow>
-          <TableCell colSpan="8">
+          <TableCell  colSpan="8">
             <Table>
               <TableHead>
                 <TableRow>

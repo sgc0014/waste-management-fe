@@ -14,13 +14,13 @@ import {
   getAllContainersLimited,
   getAllOerationalStatus,
   getAllWasteFractions,
-  getAllWorkPlan
 } from "../../API/Container/Container.js";
 import {
   DeleteSelectedContainerGroup,
   DeleteSingleContainerGroup,
   getAllContainerGroup,
   getAllContainerGroupUser,
+  getSingleContainerGroupDetail,
 } from "../../API/Container/ContainerGroup.js";
 import { getContainerTypeLimited } from "../../API/Container/ContainerType.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
@@ -44,7 +44,7 @@ import {
   REMOVE_CONTAINER_GROUP,
   REMOVE_SINGLE_CONTAINER_GROUP_SUCCESS
 } from "../../Redux/Action/types.js";
-import { allCustomersList } from "../../Redux/Action/userAction.js";
+import { allCustomersList, getAllCustomers } from "../../Redux/Action/userAction.js";
 import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
@@ -226,6 +226,8 @@ const Test = () => {
   };
   useEffect(() => {
     // getAllContainerGroupList();
+    CheckIsItAccessible("assignCustomer", "customer") &&
+    dispatch(getAllCustomers());
     !Object.keys(allContainersLimited)?.includes("results") &&
       getAllContainersLimited()
         .then((response) => {
@@ -252,17 +254,7 @@ const Test = () => {
     !Object.keys(AllCustomer)?.includes("results") &&
       dispatch(allCustomersList());
 
-    allWorkPlan?.length === 0 &&
-      getAllWorkPlan()
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_WORK_PLAN_SUCCESS,
-            payload: response?.data?.results,
-          });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
+   
   }, []);
   const handlePageChange = (page) => {
     if (page !== currentPage) {
@@ -578,8 +570,11 @@ const Test = () => {
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
-                                          setSingleContainerGroup(item);
-                                          setEditContainerGroupDialogShow(true);
+                                          getSingleContainerGroupDetail(item?.id).then(res=>{
+                                            setSingleContainerGroup(res?.data);
+                                            setEditContainerGroupDialogShow(true);
+                                          })
+                                         
                                         }}
                                       >
                                         {translate("Edit")}{" "}

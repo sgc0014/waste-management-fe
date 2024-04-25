@@ -51,14 +51,7 @@ export const ContainedButton = ({
           },
         }}
       >
-        {children}{" "}
-        {showIcon ? (
-          localStorage.getItem("language") === "he" ? (
-            <ChevronLeft />
-          ) : (
-            <ChevronRightIcon />
-          )
-        ) : null}
+        {children} {showIcon ? localStorage.getItem('language') === 'he' ?  <ChevronLeftIcon /> : <ChevronRightIcon /> : null}
       </Typography>
     </Box>
   );
@@ -89,12 +82,7 @@ export const BackButton = ({ onClick }) => {
           textDecoration: "underline",
         }}
       >
-        {localStorage.getItem("language") === "he" ? (
-          <ChevronRight />
-        ) : (
-          <ChevronLeftIcon />
-        )}{" "}
-        {translate("Back")}
+       { localStorage.getItem('language') === 'he' ?  <ChevronRightIcon /> : <ChevronLeftIcon />} {translate("Back")}
       </Typography>
     </Box>
   );

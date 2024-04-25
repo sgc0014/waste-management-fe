@@ -65,6 +65,7 @@ import { EditCityModal } from "./EditCityModal";
 import { postAddOperatorToCity } from "./../../Redux/Action/cityAction";
 import { translate } from "../../helpers/common";
 import DeleteAllCityModal from "./DeleteAllCityModal";
+import { getAllVehicleByCustomer } from "@/Redux/Action/fleetTypeAction";
 
 let PageSize = 10;
 
@@ -102,7 +103,7 @@ function Cities() {
   const { allCustomer, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { allVehicle,Vehicles } = useSelector((state) => state.fleetReducer);
   const [addCityshow, setaddCityshow] = useState(false);
   const [editCityshow, seteditCityshow] = useState(false);
   const [addCityContactshow, setaddCityContactshow] = useState(false);
@@ -329,6 +330,17 @@ function Cities() {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
+
+  let vehiclesList =!!CityCustomer.length ? Vehicles : allVehicle?.results
+  useEffect(() => {
+    if (showVehicleModal) {
+      if (!!CityCustomer.length) {
+        dispatch(getAllVehicleByCustomer(CityCustomer.map((d) => d?.id)));
+      } else {
+        dispatch(getAllVehicles(1, 99999));
+      }
+    }
+  }, [showVehicleModal]);
 
   useEffect(() => {
     let vehicles = 0;
@@ -1051,7 +1063,7 @@ function Cities() {
                                 aria-label="option 1"
                                 value="all"
                                 checked={
-                                  allVehicle?.results?.length ===
+                                  vehiclesList?.length ===
                                     selectedVehicles.length &&
                                   selectedVehicles.length > 0
                                 }
@@ -1059,7 +1071,7 @@ function Cities() {
                                   handleChecked(
                                     e,
                                     selectedVehicles,
-                                    allVehicle?.results,
+                                    vehiclesList,
                                     setSelectedVehicles
                                   )
                                 }
@@ -1074,7 +1086,7 @@ function Cities() {
                           </tr>
                         </thead>
                         <tbody>
-                          {allVehicle?.results?.map((vehicle, index) => {
+                          {vehiclesList?.map((vehicle, index) => {
                             return (
                               <tr key={index}>
                                 <td>
@@ -1089,7 +1101,7 @@ function Cities() {
                                       handleChecked(
                                         e,
                                         selectedVehicles,
-                                        allVehicle?.results,
+                                        vehiclesList,
                                         setSelectedVehicles
                                       )
                                     }
@@ -2296,7 +2308,6 @@ function Cities() {
                                               className="btn btn-fill"
                                               onClick={() => {
                                                 setshowVehicleModal(true);
-                                                dispatch(getAllVehicles());
                                               }}
                                               disabled={ActionType === "view"}
                                             >

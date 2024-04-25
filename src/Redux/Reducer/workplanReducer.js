@@ -1,4 +1,10 @@
 import moment from "moment";
+
+import regular from "@/assets/images/regular.png";
+import crane from "@/assets/images/crane.png";
+import largeContainer from "@/assets/images/largeContainer.png";
+import weight from "@/assets/images/weight.png";
+import container from "@/assets/images/container.png";
 import {
   ADD_NOTE_WORKPLAN_FAIL,
   ADD_NOTE_WORKPLAN_START,
@@ -9,6 +15,12 @@ import {
   COMPARE_WORKPLAN_FAIL,
   COMPARE_WORKPLAN_START,
   COMPARE_WORKPLAN_SUCCESS,
+  DELETE_WORKPLAN_POLICY_FAIL,
+  DELETE_WORKPLAN_POLICY_START,
+  DELETE_WORKPLAN_POLICY_SUCCESS,
+  DELETE_WORKPLAN_ROUTES_FAIL,
+  DELETE_WORKPLAN_ROUTES_START,
+  DELETE_WORKPLAN_ROUTES_SUCCESS,
   DELETE_WORKPLAN_RULE_FAIL,
   DELETE_WORKPLAN_RULE_START,
   DELETE_WORKPLAN_RULE_SUCCESS,
@@ -38,6 +50,12 @@ import {
   FETCH_WORKPLAN_PERFORMANCE_FAIL,
   FETCH_WORKPLAN_PERFORMANCE_START,
   FETCH_WORKPLAN_PERFORMANCE_SUCCESS,
+  FETCH_WORKPLAN_POLICY_FAIL,
+  FETCH_WORKPLAN_POLICY_START,
+  FETCH_WORKPLAN_POLICY_SUCCESS,
+  FETCH_WORKPLAN_ROUTES_FAIL,
+  FETCH_WORKPLAN_ROUTES_START,
+  FETCH_WORKPLAN_ROUTES_SUCCESS,
   FETCH_WORKPLAN_RULE_FAIL,
   FETCH_WORKPLAN_RULE_START,
   FETCH_WORKPLAN_RULE_SUCCESS,
@@ -57,7 +75,14 @@ import {
   REMOVE_WORKPLAN_FILTER_DATA,
   RESET_WORKPLAN,
   RESET_WORKPLAN_FILTER,
+  RESET_WORKPLAN_POLICY,
   SAVE_WORKPLAN_FAIL,
+  SAVE_WORKPLAN_POLICY_FAIL,
+  SAVE_WORKPLAN_POLICY_START,
+  SAVE_WORKPLAN_POLICY_SUCCESS,
+  SAVE_WORKPLAN_ROUTES_FAIL,
+  SAVE_WORKPLAN_ROUTES_START,
+  SAVE_WORKPLAN_ROUTES_SUCCESS,
   SAVE_WORKPLAN_RULE_FAIL,
   SAVE_WORKPLAN_RULE_START,
   SAVE_WORKPLAN_RULE_SUCCESS,
@@ -83,7 +108,8 @@ const initialState = {
   driverList: [],
   zones: [],
   containers: [],
-
+  expand: false,
+  createPolicy: false,
   containerOptions: [],
 
   vechiles: [],
@@ -257,7 +283,7 @@ const initialState = {
     {
       id: "INACTIVE",
       value: "INACTIVE",
-      name: translate("IN ACTIVE"),
+      name: translate("INACTIVE"),
       color: "#FFBC51",
     }, //workplan currently in_progress
     {
@@ -269,7 +295,7 @@ const initialState = {
     {
       id: "IN_PROGRESS",
       value: "IN_PROGRESS",
-      name: translate("IN_PROGRESS"),
+      name: translate("IN PROGRESS"),
       color: "#9B35CB",
     }, //workplan not scheduled for today or not executed
   ],
@@ -295,10 +321,10 @@ const initialState = {
   },
   threshold: {
     name: "", // required
-    threshold_type: "Full", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
+    threshold_type: "FULL", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
     active: false,
     work_plan: null,
-    thresholdValue: [30, 100],
+    threshold_value: [0, 100],
     since_last_pickup_repeat_type: "DAY", // "WEEK"/"MONTH"
     since_last_pickup_repeat: 1,
     thresholdUnit: "null",
@@ -345,7 +371,59 @@ const initialState = {
   editWorkplanPressed: true,
   completedDetails: null,
   activeWorkplanResult: null,
-  plannedContainerCount:0
+  activeTab: null,
+  wasteOrigin: [
+    {
+      title: "Residential Containers",
+      name: "Residential Containers",
+      id: "RESIDENTIAL_CONTAINERS",
+      img: regular,
+      type: "truck",
+    },
+    {
+      title: "Smart Dumpsters",
+      name: "Smart Dumpsters",
+      id: "SMART_DUMPSTERS",
+      img: container,
+      type: "container",
+    },
+    {
+      title: "Commercial Dumpster",
+      name: "Commercial Dumpster",
+      id: "COMMERCIAL_DUMPSTER",
+      img: largeContainer,
+      type: "input3",
+    },
+    {
+      title: "Weight-Monitor Trucks",
+      name: "Weight-Monitor Trucks",
+      id: "WEIGHT_MONITOR_TRUCKS",
+      img: weight,
+      type: "weightDisposal",
+    },
+    {
+      title: "Crane Truck",
+      name: "Crane Truck",
+
+      img: crane,
+      type: "crane",
+    },
+  ],
+  is_overwrite_container_full_alarm: false,
+  policyName: "",
+  workplanPolicy: [],
+  editWorkplanPolicy: null,
+  selectedPolicy: [],
+  managedRoute: [],
+  selectedManagedRoute: [],
+  assigned_containerCities: [],
+  assigned_containerZones: [],
+  assigned_containerGroup: [],
+  assigned_containerRegion: [],
+  assigned_containerSite: [],
+  assigned_containers: [],
+  assigned_vehicle: [],
+  assigned_driver: [],
 };
 
 const workplanReducer = (state = initialState, action) => {
@@ -394,6 +472,12 @@ const workplanReducer = (state = initialState, action) => {
 
         selectedDriver: initialState?.selectedDriver,
         selectedVechile: initialState?.selectedVechile,
+        selectedPolicy: initialState?.selectedPolicy,
+        selectedWorkplan: initialState?.selectedWorkplan,
+
+        activeDriver: initialState.activeDriver ?? null,
+        dashboardType: initialState.dashboardType,
+        editWorkplan: null,
       };
     case RESET_WORKPLAN_FILTER:
       return {
@@ -571,8 +655,6 @@ const workplanReducer = (state = initialState, action) => {
           }
           return elem;
         });
-      } else {
-        finalWorkplan = [action.payload, ...state.searchWorkplanList];
       }
       return {
         ...state,
@@ -758,7 +840,7 @@ const workplanReducer = (state = initialState, action) => {
         thresholdList: [...state.thresholdList, action.payload],
         threshold: {
           name: "", // required
-          threshold_type: "Full", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
+          threshold_type: "FULL", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
           min_threshold_value: 0,
           max_threshold_value: 20,
           since_last_pickup_repeat_type: "DAY", // "WEEK"/"MONTH"
@@ -846,7 +928,7 @@ const workplanReducer = (state = initialState, action) => {
         thresholdList: action.payload,
         threshold: {
           name: "", // required
-          threshold_type: "Full", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
+          threshold_type: "FULL", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
           min_threshold_value: 12,
           max_threshold_value: 21,
           since_last_pickup_repeat_type: "DAY", // "WEEK"/"MONTH"
@@ -863,6 +945,176 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         thresholdLoading: false,
+      };
+
+    case FETCH_WORKPLAN_ROUTES_START:
+      return {
+        ...state,
+        managedRouteLoading: true,
+      };
+    case FETCH_WORKPLAN_ROUTES_SUCCESS:
+      return {
+        ...state,
+        managedRouteLoading: false,
+        managedRoute: action.payload,
+      };
+    case FETCH_WORKPLAN_ROUTES_FAIL:
+      return {
+        ...state,
+        managedRouteLoading: false,
+      };
+    case SAVE_WORKPLAN_ROUTES_START:
+      return {
+        ...state,
+        managedRouteLoading: true,
+      };
+    case DELETE_WORKPLAN_ROUTES_START:
+      return {
+        ...state,
+        managedRouteLoading: true,
+      };
+    case DELETE_WORKPLAN_ROUTES_SUCCESS:
+      return {
+        ...state,
+        managedRouteLoading: false,
+        managedRoute: state.managedRoute.filter(
+          (el) => el?.id !== action?.payload?.id
+        ),
+      };
+    case DELETE_WORKPLAN_ROUTES_FAIL:
+      return {
+        ...state,
+        managedRouteLoading: false,
+      };
+    case SAVE_WORKPLAN_ROUTES_START:
+      return {
+        ...state,
+        managedRouteLoading: true,
+      };
+    case SAVE_WORKPLAN_ROUTES_SUCCESS:
+      let routeIndex = state.managedRoute?.findIndex(
+        (d) => d?.id === action.payload?.id
+      );
+      let oldRoute = state.managedRoute;
+      if (routeIndex !== -1) {
+        oldRoute[routeIndex] = action?.payload;
+      }
+
+      return {
+        ...state,
+        managedRouteLoading: false,
+        managedRoute:
+          routeIndex !== -1
+            ? [...oldRoute]
+            : [action.payload, ...state.managedRoute],
+      };
+
+    case SAVE_WORKPLAN_ROUTES_FAIL:
+      return {
+        ...state,
+        managedRouteLoading: false,
+      };
+    case SAVE_WORKPLAN_POLICY_START:
+      return {
+        ...state,
+        workplanPolicyLoading: true,
+      };
+
+    case SAVE_WORKPLAN_POLICY_SUCCESS:
+      let policyIndex = state.workplanPolicy?.findIndex(
+        (d) => d?.id === action.payload?.id
+      );
+      let oldPolicy = state.workplanPolicy;
+      if (policyIndex !== -1) {
+        oldPolicy[policyIndex] = action?.payload;
+      }
+      console.log("policyIndex", policyIndex, action.payload, oldPolicy);
+
+      return {
+        ...state,
+        workplanPolicyLoading: false,
+        workplanPolicy:
+          policyIndex !== -1
+            ? [...oldPolicy]
+            : [action.payload, ...state.workplanPolicy],
+        selectedPolicy:   policyIndex !== -1 ?  state.selectedPolicy.map((d) =>
+          d?.id === action.payload?.id ? action.payload : d
+        ):state.selectedPolicy,
+        editWorkplanPolicy: null,
+        selectedManagedRoute: [],
+        policyName: initialState?.name,
+        is_overwrite_container_full_alarm:
+          initialState?.is_overwrite_container_full_alarm,
+        selectedDriver: initialState?.selectedDriver ?? [],
+        selectedVechile: initialState?.selectedVechile ?? [],
+        threshold: initialState.threshold,
+        bestRoute: initialState?.collection_container_number,
+        target: initialState.target,
+        containers: initialState?.containers,
+        container_groups: initialState?.container_groups,
+      };
+    case SAVE_WORKPLAN_POLICY_FAIL:
+      return {
+        ...state,
+        workplanPolicyLoading: false,
+        error: action.payload,
+      };
+    case RESET_WORKPLAN_POLICY:
+      return {
+        ...state,
+        workplanPolicyLoading: false,
+        editWorkplanPolicy: null,
+        selectedManagedRoute: [],
+        policyName: initialState?.name,
+        is_overwrite_container_full_alarm:
+          initialState?.is_overwrite_container_full_alarm,
+        selectedDriver: initialState?.selectedDriver ?? [],
+        selectedVechile: initialState?.selectedVechile ?? [],
+        threshold: initialState.threshold,
+        bestRoute: initialState?.collection_container_number,
+        target: initialState.target,
+        containers: initialState?.containers,
+        container_groups: initialState?.container_groups,
+      };
+
+    case FETCH_WORKPLAN_POLICY_START:
+      return {
+        ...state,
+        workplanPolicyLoading: true,
+      };
+
+    case FETCH_WORKPLAN_POLICY_SUCCESS:
+      return {
+        ...state,
+        workplanPolicyLoading: false,
+        workplanPolicy: action.payload,
+      };
+    case FETCH_WORKPLAN_POLICY_FAIL:
+      return {
+        ...state,
+        workplanPolicyLoading: false,
+        error: action.payload,
+      };
+
+    case DELETE_WORKPLAN_POLICY_START:
+      return {
+        ...state,
+        workplanPolicyLoading: true,
+      };
+
+    case DELETE_WORKPLAN_POLICY_SUCCESS:
+      return {
+        ...state,
+        workplanPolicyLoading: false,
+        workplanPolicy: state.workplanPolicy.filter(
+          (el) => el?.id !== action?.payload?.id
+        ),
+      };
+    case DELETE_WORKPLAN_POLICY_FAIL:
+      return {
+        ...state,
+        workplanPolicyLoading: false,
+        error: action.payload,
       };
     default:
       return state;
