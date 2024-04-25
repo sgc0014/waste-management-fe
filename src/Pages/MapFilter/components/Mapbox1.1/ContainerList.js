@@ -262,8 +262,14 @@ export const VehicleCollapse = ({
   const handleClose = () => {
     setAnchorEl(null);
   };
-
-  const [selectedOption, setSelectedOption] = React.useState("");
+const options = [
+  {name:"Greater Than",value:">"},
+  {name:"Less Than",value:"<"},
+ {name: "Is Equal To",value:"="},
+  {name:"In Between",value:"><"},
+]
+  const [containerValue, setContainerValue] = React.useState([null,null]);
+  const [rangeValue, setRangeValue] = React.useState("");
 
   const [anchorEl1, setAnchorEl2] = React.useState(null);
 
@@ -276,6 +282,8 @@ export const VehicleCollapse = ({
 
   const open = Boolean(anchorEl);
   const open1 = Boolean(anchorEl1);
+
+ 
   return (
     <Box>
       <Detail
@@ -565,24 +573,20 @@ export const VehicleCollapse = ({
                           <AnchorPopOver
                             title={"Add "}
                             name={"Greater than"}
-                            selected={selectedOption}
-                            options={[
-                              "Greater Than",
-                              "Less Than",
-                              "Is Equal To",
-                              "In Between",
-                            ]}
+                            selected={rangeValue?.name}
+                            options={options}
+                            nestedOptions={true}
                             handleClickRemove={(head) => {
-                              setSelectedOption("");
+                              setRangeValue("");
                             }}
                             handleClickOption={(data) => {
-                              setSelectedOption(data);
+                              setRangeValue(data);
                             }}
                           />
                           <Box padding={"3px 10px"}>
                             <TextField
-                              value={search}
-                              onChange={(e) => setSearch(e.target.value)}
+                              value={containerValue[0]}
+                              onChange={(e) => setContainerValue(prev => [e.target.value,prev[1]])}
                               InputProps={{
                                 style: {
                                   borderRadius: "7px",
@@ -591,12 +595,13 @@ export const VehicleCollapse = ({
                               size="small"
                               placeholder={translate("60")}
                             />
-                            {selectedOption === "In Between" && (
+                            {rangeValue?.name === "In Between" && (
                               <>
                                 <Typography fontSize={"12px"}>{translate('and')}</Typography>
                                 <TextField
-                                  value={search}
-                                  onChange={(e) => setSearch(e.target.value)}
+                                  value={containerValue[1]}
+                              onChange={(e) => setContainerValue(prev => [prev[0],e.target.value])}
+
                                   InputProps={{
                                     style: {
                                       borderRadius: "7px",
@@ -621,6 +626,14 @@ export const VehicleCollapse = ({
                                 onClick={() => {
                                   handleClose1();
                                   setContainerSelectedFill(selectedFill)
+                                  dispatch(
+                                    setAllFilter({
+                                      containerRangeSymbol: rangeValue ?rangeValue?.value : null,
+                                      containerRangeValue:containerValue
+                                    })
+                                  );
+    dispatch(onFetchContainerStart());
+
                                 }}
                                 style={{padding:'8px 0',marginTop:'5px'}}
                               >
@@ -739,7 +752,7 @@ export const VehicleCollapse = ({
 const AnchorPopOver = ({
   options,
   selected,
-  nestedOptions = true,
+  nestedOptions = false,
   singleSelect = false,
   previewMode = false,
   handleClickRemove,
@@ -829,7 +842,7 @@ const AnchorPopOver = ({
           {options.map((data) => (
             <ListItemButton
               onClick={() => {
-                if (selected === data) {
+                if (nestedOptions ?  selected === data?.name : selected === data) {
                   handleClickRemove(data);
                 } else {
                   handleClickOption(data);
@@ -843,7 +856,7 @@ const AnchorPopOver = ({
                 fontSize={"12px"}
                 sx={{ color: (theme) => theme.palette.grey4.main }}
               >
-                {translate(data)}
+                {nestedOptions ? translate(data?.name): translate(data)}
               </Typography>
             </ListItemButton>
           ))}
