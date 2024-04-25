@@ -993,12 +993,10 @@ export default function Index() {
     activeMapTab,
     lastOpenActiveMapTab,
     containerSelectedFill,
-    zonePolygons
+    zonePolygons,
+    containerRangeSymbol
   } = useSelector((state) => state.mapReducer);
 
-  React.useEffect(() => {
-    dispatch(onFetchContainerStart());
-  }, [containerSelectedFill]);
 
   const setContainerSelectedFill = (value) => {
     dispatch(

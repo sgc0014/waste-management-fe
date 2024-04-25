@@ -209,16 +209,6 @@ export const conditionForVisibility = (type,selectedCity,selectedZone,selectedRe
 };
 
 
-export const filterHeaderByGroupBy=(arr,group_by)=>{
-  if(group_by?.value === 'zone'){
-   return arr.filter(d => d !== 'CITY')
-  }
-  if(group_by?.value === 'city'){
-    return arr.filter(d => d !== 'ZONE')
-   }
-
-   return arr
-} 
 
 
 export const filterHeaderByGroupBy=(arr,group_by)=>{
