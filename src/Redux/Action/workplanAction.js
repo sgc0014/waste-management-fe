@@ -226,10 +226,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   console.log("defaulttesting");
 
   try {
-    const [ruleListResponse, vehicleListResponse] = await Promise.all([
-      axios3.get(`/workplan/waste_category/`),
-      // axios3.get(`/fleet/allVehicles/?&page=0&page_size=999999`)
-    ]);
+   
     let vehicleResponse = null;
     const userDetails = authState?.AuthData?.userDetails;
 
@@ -272,50 +269,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       inputVechiles = vehicleResponse?.data.map((elem) => elem?.PLATE_ID);
     }
 
-    console.log("vehicleListResponse", vehicleListResponse);
-
-    if (ruleListResponse?.data) {
-      ruleList = ruleListResponse?.data.map((data) => ({
-        ...data,
-        containers: !!data?.containers.length
-          ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
-          : [],
-        container_groups: !!data?.container_groups.length
-          ? data?.container_groups.map((el) => ({
-              name: el?.name,
-              value: el?.id,
-            }))
-          : [],
-        container_regions: !!data?.container_regions.length
-          ? data?.container_regions.map((el) => ({
-              name: el?.name,
-              value: el?.id,
-            }))
-          : [],
-        container_sites: !!data?.container_sites.length
-          ? data?.container_sites.map((el) => ({
-              name: el?.name,
-              value: el?.id,
-            }))
-          : [],
-        larger_container_vehicles: !!data?.larger_container_vehicles.length
-          ? data?.larger_container_vehicles.map((el) => ({
-              name: el?.vehicle_name,
-              value: el?.id,
-            }))
-          : [],
-        regular_bin_vehicles: !!data?.regular_bin_vehicles.length
-          ? data?.regular_bin_vehicles.map((el) => ({
-              name: el?.vehicle_name,
-              value: el?.id,
-            }))
-          : [],
-      }));
-    }
-
-    if (vehicleListResponse?.data?.results) {
-      vehicleListing = vehicleListResponse?.data?.results;
-    }
+   
 
     console.log("rrulelist", ruleList);
     // if (vechileList?.data) {
