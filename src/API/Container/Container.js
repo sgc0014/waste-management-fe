@@ -75,8 +75,7 @@ export const getAllContainersLimited = async (
   zone,
 
 ) => {
-  const pageNo = (page - 1) * pageSize;
-  let url = `container/allContainersLimited/?page=${pageNo}&page_size=${pageSize}`;
+  let url = `container/allContainersLimited/?`;
   if (customerIds) url += `&customer_id=${customerIds}`;
   if (locationIds) url += `&location=${locationIds}`;
 

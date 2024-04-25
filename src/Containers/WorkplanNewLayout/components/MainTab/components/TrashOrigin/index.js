@@ -198,7 +198,7 @@ function TrashOrigin({
         cityIds: Cities?.filter((el) => selectedCity?.includes(el?.name))?.map(
           (el) => el?.id
         ),
-        zoneIds: Zones?.filter((el) => selectedZone?.includes(el?.name))?.map(
+        zoneId: Zones?.filter((el) => selectedZone?.includes(el?.name))?.map(
           (el) => el?.id
         ),
         siteIds: Sites?.filter((el) =>
@@ -254,16 +254,17 @@ function TrashOrigin({
     });
     getLinkedContainers(
       [],
-      Cities?.filter((el) => selectedCity?.includes(el?.name))?.map(
-        (el) => el?.id
-      ),
-      Zones?.filter((el) => selectedZone?.includes(el?.name))?.map(
+      Sites?.filter((el) => stateSelectedSite?.includes(el?.name))?.map(
         (el) => el?.id
       ),
       Region?.filter((el) => stateSelectedRegion?.includes(el?.name))?.map(
         (el) => el?.id
       ),
-      Sites?.filter((el) => stateSelectedSite?.includes(el?.name))?.map(
+     
+      Cities?.filter((el) => selectedCity?.includes(el?.name))?.map(
+        (el) => el?.id
+      ),
+      Zones?.filter((el) => selectedZone?.includes(el?.name))?.map(
         (el) => el?.id
       ),
       AuthData

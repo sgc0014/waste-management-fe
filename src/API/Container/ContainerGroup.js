@@ -62,8 +62,7 @@ export const getAllContainerGroupLimited = async (
     (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
     (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
     (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
-    (filterData?.site_type && filterData?.site_type?.length > 0 ? `&type=${filterData?.site_type}` : ``)+
-    (page || pageSize ? `&page=${pageNo}&page_size=${pageSize}` : ``);
+    (filterData?.site_type && filterData?.site_type?.length > 0 ? `&type=${filterData?.site_type}` : ``)
 
   const response = await axios.get(
     page && pageSize ? baseurl : `container/allContainersGroup/`
