@@ -1037,9 +1037,9 @@ const workplanReducer = (state = initialState, action) => {
           policyIndex !== -1
             ? [...oldPolicy]
             : [action.payload, ...state.workplanPolicy],
-        selectedPolicy: state.selectedPolicy.map((d) =>
+        selectedPolicy:   policyIndex !== -1 ?  state.selectedPolicy.map((d) =>
           d?.id === action.payload?.id ? action.payload : d
-        ),
+        ):state.selectedPolicy,
         editWorkplanPolicy: null,
         selectedManagedRoute: [],
         policyName: initialState?.name,
