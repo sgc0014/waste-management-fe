@@ -259,6 +259,14 @@ function Detail({
       return el;
     });
   const newOptions4 = !craneMeasure ? [] :craneMeasure.map((el) => {
+    if (el?.name?.toLowerCase().includes("color")) {
+      return {
+        ...el,
+        options: binColorOptions,
+
+        showOnlyName: "selectBinColorOptions",
+      };
+    }
     if (el?.name?.toLowerCase().includes("status")) {
       return {
         ...el,
@@ -283,8 +291,10 @@ function Detail({
         showOnlyName: "selectSerial",
       };
     }
+   
     return el;
   });
+  console.log('newOptions4',newOptions4)
   const newOptions3 = truckWeightMeasureOptions?.map((el) => {
     if (el?.value === "vehicleType") {
       return {
@@ -320,48 +330,47 @@ function Detail({
 
   useEffect(() => {
     setActive(
-      stateDashboardType === "input3" || stateDashboardType === "input4"
+      stateDashboardType === "input3"
         ? newOptions2[0]?.name
         : stateDashboardType === "weightDisposal"
         ? newOptions3[0]?.name
         : stateDashboardType === "truck"
         ? newOptions[0]?.name
-        : stateDashboardType === "crane"
+        : stateDashboardType === "input4"
         ? newOptions4[0]?.name
         : newOptions1[0]?.name
     );
   }, [stateDashboardType]);
   useEffect(() => {
     let opt =
-      stateDashboardType === "input3" || stateDashboardType === "input4"
+      stateDashboardType === "input3"
         ? newOptions2
         : stateDashboardType === "weightDisposal"
         ? newOptions3
         : stateDashboardType === "truck"
         ? newOptions
-        : stateDashboardType === "crane"
+        : stateDashboardType === "input4"
         ? newOptions4
         : newOptions1;
     const defaultValue =
-      stateDashboardType === "input3" || stateDashboardType === "input4"
+      stateDashboardType === "input3" 
         ? newOptions2[0]
         : stateDashboardType === "weightDisposal"
         ? newOptions3[0]
         : stateDashboardType === "truck"
         ? newOptions[0]
-        : stateDashboardType === "crane"
+        : stateDashboardType === "input4"
         ? newOptions4[0]
         : newOptions1[0];
-    setActiveData(opt.find((el) => el?.name === active) ?? defaultValue);
+    setActiveData(opt.find((el) => el?.name.toLowerCase() === active.toLowerCase()) ?? defaultValue);
   }, [stateDashboardType, active]);
 
-  console.log("activeData", activeData, stateDashboardType,newOptions1,newOptions2);
 
   return (
     <Box>
       <Box margin={"12px 0"}>
         <Typography1>
-          {stateDashboardType === "crane"
+          {stateDashboardType === "input4"
             ? translate("Dumpster Info")
             : stateDashboardType === "weightDisposal"
             ? translate("Weight Info")
@@ -387,7 +396,7 @@ function Detail({
                 }}
               />
             ))
-          : stateDashboardType === "input3" || stateDashboardType === "input4"
+          : stateDashboardType === "input3" 
           ? newOptions2.map((d) => (
               <StyledChip
                 label={translate(d?.name)}
@@ -407,8 +416,9 @@ function Detail({
                 }}
               />
             ))
-          : stateDashboardType === "crane"
+          : stateDashboardType === "input4"
           ? newOptions4.map((d) => (
+            <>
               <StyledChip
                 label={translate(d?.name)}
                 active={active === d?.name}
@@ -416,6 +426,7 @@ function Detail({
                   setActive(d?.name);
                 }}
               />
+              </>
             ))
           : newOptions1.map((d) => (
               <StyledChip

@@ -647,7 +647,7 @@ function CreatePolicy({
                               setWorkplanAllFilter({
                                 assigned_containerCities: containerCities,
                                 assigned_containerZones: containerZones,
-                                assigned_containerGroup: containerCities,
+                                assigned_containerGroup: containerGroup,
                                 assigned_containerRegion: containerRegion,
                                 assigned_containerSite: containerSite,
                                 assigned_containers: containers,

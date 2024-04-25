@@ -181,6 +181,10 @@ const initialState = {
       value: "Lift_Status",
     },
     {
+      name: "Color",
+      value: "selectBinColorOptions",
+    },
+    {
       name: "Lift Type",
       value: "Lift_Type",
     },

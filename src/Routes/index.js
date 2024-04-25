@@ -123,9 +123,9 @@ export default function RoutesWrapper () {
     loading: mapLoading
   } = useSelector(state => state.mapReducer)
 
-  useEffect(() => {
-    dispatch(checkIfTokenExpired(user_id))
-  }, [user_id])
+  // useEffect(() => {
+  //   dispatch(checkIfTokenExpired(user_id))
+  // }, [user_id])
 
   useEffect(() => {
     if (

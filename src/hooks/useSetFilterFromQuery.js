@@ -41,7 +41,9 @@ export default function useSetFilterFromQuery() {
         }
         return null;
       };
-
+console.log('tttt', getDataFromQuery("selectedDateName", false) &&
+getDataFromQuery("dateFrom", false) &&
+getDataFromQuery("dateTo", false))
       const queryParams = {
         isDynamicDate: getDataFromQuery("isDynamicDate", false, true),
         isFlexible: searchParams.get("isFlexible") === "true" ? true : false,
