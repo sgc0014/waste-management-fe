@@ -412,6 +412,8 @@ export default function MapHeader() {
             ? Cities.map((e) => e?.name)
             : group_by?.name === "Vehicle"
             ? vechiles
+            : group_by?.name === "Zone"
+            ? Zones.map((e) => e?.name)
             : group_by?.name === "Region"
             ? Region.map((e) => e?.name)
             : Sites.map((e) => e?.name)
@@ -421,6 +423,8 @@ export default function MapHeader() {
             ? selectedCity
             : group_by?.name === "Vehicle"
             ? selectedVechile
+            : group_by?.name === "Zone"
+            ? Zones.map((e) => e?.name)
             : group_by?.name === "Region"
             ? selectedRegion
             : selectedSite
@@ -433,6 +437,8 @@ export default function MapHeader() {
               ? "selectedCity"
               : group_by?.name === "Vehicle"
               ? "selectedVechile"
+              : group_by?.name === "Zone"
+              ? 'selectedZone'
               : group_by?.name === "Region"
               ? "selectedRegion"
               : "selectedSite";

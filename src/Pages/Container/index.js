@@ -487,6 +487,7 @@ const ContainerList = () => {
   };
 
   const handleApply = () => {
+    setFilterContainerDialogShow(false)
     const customerIds = selectedCustomer.map(
       (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
     );

@@ -38,6 +38,7 @@ import {
 } from "@/Redux/Action/workplanAction";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import CustomDialog from "@/Components/CustomDialog";
+import { toast } from "react-toastify";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -98,11 +99,16 @@ export const SingleRoute = ({ route, setRouteList }) => {
   };
 
   const handleAdd = () => {
-    dispatch(
-      setWorkplanAllFilter({
-        selectedManagedRoute: [...selectedManagedRoute, route],
-      })
-    );
+    if(selectedManagedRoute.length === 0){
+      dispatch(
+        setWorkplanAllFilter({
+          selectedManagedRoute: [...selectedManagedRoute, route],
+        })
+      );
+    }else{
+      toast.error('Only one managed route can be selected')
+    }
+   
   };
   const handleRemove = () => {
     dispatch(

@@ -692,9 +692,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           : null,
 
       //  managed_route:[1],
-      assigned_drivers: workplanState?.selectedDriver?.map((el) => el?.value),
-      assigned_vehicles: workplanState?.selectedVechile?.map((el) => el?.value),
-
+    
       start_time_type: workplanState?.start_time?.type,
       start_date_gmt: "UTC",
 
@@ -774,7 +772,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       }
 
       if (cb) {
-        cb();
+        cb(data);
       }
     } else {
       const { data } = await axios3.post(
@@ -787,7 +785,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       dispatch(saveWorkplanSuccess(data));
 
       if (cb) {
-        cb();
+        cb(data);
       }
     }
   } catch (error) {
@@ -2004,6 +2002,8 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
       selectedSites,
       selectedRegions,
       selectedZones,
+      searchDateFrom,
+      searchDateTo
     } = getState().workplanReducer;
     dispatch(fetchWorkplanPerformanceStart());
 
@@ -2046,8 +2046,8 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
             group_by:
               performanceGroupBy === "daily" ? "day" : performanceGroupBy,
             container_collection: performanceContainerCollection,
-            occurence_from: selectedDate?.dateFrom,
-            occurence_to: selectedDate?.dateTo,
+            occurence_from: searchDateFrom,
+            occurence_to: searchDateTo,
             work_plan_id: finalWorkplan,
           },
         }
@@ -2078,8 +2078,8 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
             work_plan_id: finalWorkplan,
             group_by: performanceGroupBy,
             container_collection: performanceContainerCollection,
-            occurence_from: selectedDate?.dateFrom,
-            occurence_to: selectedDate?.dateTo,
+            occurence_from: searchDateFrom,
+            occurence_to: searchDateTo,
             zones: finalZones ? finalZones : undefined,
             sites: finalSites ? finalSites : undefined,
             cities: finalCities ? finalCities : undefined,
@@ -2216,7 +2216,7 @@ export const fetchWorkplanActualRoute = () => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
     const { selectedWorkplan } = getState().workplanReducer;
-    if (selectedWorkplan) {
+    if (selectedWorkplan && selectedWorkplan?.id !== 'new') {
       dispatch(fetchWorkplanActualRouteStart());
 
       const { data: containerData } = await axios.get(
