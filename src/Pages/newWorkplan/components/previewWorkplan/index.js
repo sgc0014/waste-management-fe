@@ -419,6 +419,14 @@ const saveWorkplanAndExecute=()=>{
       handleClose();
       dispatch(executeWorkplanSave(workplan));
 
+      navigate("/newWorkplan");
+      dispatch(fetchWorkplan())
+      dispatch(
+        setWorkplanAllFilter({
+          previewMode: false,
+        })
+      );
+
     })
   );
 
