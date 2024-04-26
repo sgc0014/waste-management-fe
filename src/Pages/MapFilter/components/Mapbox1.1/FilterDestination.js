@@ -211,15 +211,18 @@ function FilterDestinations({ setZoom }) {
               ))}
             </Box>
           </Box>
+          <Box>
+
+          </Box>
           <Box position={"relative"}>
-            <Box position={"absolute"} left={"-15px"} top={"-5px"}>
+            <Box position={"absolute"} left={"-15px"} top={"50px"}>
               {/* {isScrollable && ( */}
               <IconButton onClick={scrollToRight}>
                 <KeyboardArrowLeft />
               </IconButton>
               {/* )} */}
             </Box>
-            <Box position={"absolute"} right={"-9px"} top={"-6px"}>
+            <Box position={"absolute"} right={"-9px"} top={"51px"}>
               {/* {isScrollable && ( */}
               <IconButton onClick={scrollToLeft}>
                 <KeyboardArrowRight />
@@ -227,6 +230,25 @@ function FilterDestinations({ setZoom }) {
               {/* )} */}
             </Box>
             {console.log("activeData", activeData)}
+            <Box textAlign={'left'} mb={'20px'}>
+            <TextField
+          sx={{ maxWidth: '160px' }}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Search />
+              </InputAdornment>
+            ),
+            style: {
+              height: '33px'
+            }
+          }}
+          placeholder={translate('Search')}
+        />
+              </Box>
+
             <Box
               ml={"35px"}
               mr={"51px"}
