@@ -412,11 +412,13 @@ const saveWorkplanAndExecute=()=>{
     })
   );
   dispatch(
-    saveWorkplanSave(() => {
+    saveWorkplanSave((workplan) => {
+      console.log('workplan',)
       toast.info("Please wait. Workplan Saved, now executing")
 
       handleClose();
-      handleConfirmExecute()
+      dispatch(executeWorkplanSave(workplan));
+
     })
   );
 

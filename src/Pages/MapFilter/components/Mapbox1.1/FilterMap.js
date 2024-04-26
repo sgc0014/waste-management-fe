@@ -471,8 +471,8 @@ const ContainerMarker = (props) => {
                     fontSize={"medium"}
                     fontWeight={"400"}
                   >
-                    {containerAllDetails?.UPDATED_AT
-                      ? momentTz(containerAllDetails?.UPDATED_AT)
+                       {containerAllDetails?.UPDATED_AT
+                      ? momentTz.utc(containerAllDetails?.UPDATED_AT)
                           .tz("Israel")
                           .format("LT ddd, MMM DD") ?? "-"
                       : "-"}

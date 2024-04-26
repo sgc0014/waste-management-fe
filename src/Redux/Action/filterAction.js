@@ -923,7 +923,7 @@ export const filterQueryParams = (
     
   const finalLiftType = !!selectLiftTypeOptions.length
     ? selectLiftTypeOptions.reduce(
-        (acc, curr) => `${acc}${acc ? ",'" : ""}${curr.toUpperCase()}`, // Add separator only if there's a prior value
+        (acc, curr) => `${acc}${acc ? ",'" : ""}${curr}`, // Add separator only if there's a prior value
         ""
       )
     : undefined;

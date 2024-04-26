@@ -258,7 +258,7 @@ function FilterDestinations({ setZoom }) {
                               selected?.includes(item?.name) ? "104px" : "75px"
                             }
                             borderRadius={"5px"}
-                            height="31px"
+                            height="36px"
                             bgcolor={
                               selected?.includes(item?.name) ? "#fff" : "#eee"
                             }
@@ -268,6 +268,8 @@ function FilterDestinations({ setZoom }) {
                               border: selected?.includes(item?.name)
                                 ? "1px solid #dddd"
                                 : "1px solid #dddd",
+                                padding:"0px 0px 0px 8px",
+                                whiteSpace:"nowrap"
                             }}
                             onClick={() => {
                               console.log("selected", selected, item);
@@ -291,8 +293,7 @@ function FilterDestinations({ setZoom }) {
                               variant="body1"
                               sx={{ fontSize: "12px", marginRight: "7px" }}
                             >
-                              {item?.name?.slice(0, 5)}{" "}
-                              {item?.name.length >= 5 ? "..." : ""}
+                              {item?.name}{" "}
                             </Typography3>
                             {selected?.includes(item?.name) && (
                               <IconButton

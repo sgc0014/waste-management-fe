@@ -273,7 +273,8 @@ function Policy({
                       pt={"20px"}
                       maxHeight={"337px"}
                       overflow={"auto"}
-                      pr={"30px"}
+                      pr={localStorage.getItem('language') === 'he' ? 0: "30px"}
+                      pl={localStorage.getItem('language') === 'he' ?  "30px":0}
                     >
                       {workplanPolicy &&
                         workplanPolicy.map((policy) => (
@@ -325,7 +326,7 @@ function Policy({
                     color="primary"
                   >
                     <Typography textTransform={"none"} color="white">
-                      Create New Policy
+                     {translate('Create New Policy')}
                     </Typography>
                   </Button>
                 </Box>
