@@ -332,8 +332,8 @@ const ThresholdAdd = ({}) => {
                 />
               }
               label={
-                <Typography>
-                  Overwrite Container <br /> Setting Full Alarm
+                <Typography sx={{maxWidth:'162px'}}>
+                  {translate('Overwrite Container Setting Full Alarm')}
                 </Typography>
               }
             />
@@ -362,7 +362,7 @@ const ThresholdAdd = ({}) => {
                       flexDirection={"column"}
                     >
                       <Typography fontSize={"10px"} sx={{ color: "#222222" }}>
-                        Min
+                        {translate('Min')}
                       </Typography>
                       <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
                         {finaltMax}
@@ -384,7 +384,7 @@ const ThresholdAdd = ({}) => {
                       flexDirection={"column"}
                     >
                       <Typography fontSize={"10px"} sx={{ color: "#222222" }}>
-                        Max
+                        {translate('Max')}
                       </Typography>
                       <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
                         {finaltMax}
@@ -498,7 +498,7 @@ const ThresholdAdd = ({}) => {
           <>
             <Box mt={"14px"}>
               <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-                Set a rule with container that is {threshold_type}
+                {translate(`Set a rule with container that is ${threshold_type}`)}
               </Typography>
             </Box>
             <Box mt={"21px"}>
@@ -622,7 +622,7 @@ export const TypeButton = ({
           fontSize: active ? "13px" : "14px",
         }}
       >
-        {title ?? "Full"}
+        {translate(title) ?? "Full"}
       </Typography>
     </Box>
   );

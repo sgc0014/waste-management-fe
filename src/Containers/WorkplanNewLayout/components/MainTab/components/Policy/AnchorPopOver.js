@@ -91,7 +91,7 @@ export const AnchorPopOver = ({
           justifyContent={"space-between"}
           onClick={handleClick}
         >
-          <Typography>{name}</Typography>
+          <Typography>{translate(name)}</Typography>
           <KeyboardArrowRight />
         </Box>
       </Box>
@@ -131,7 +131,7 @@ export const AnchorPopOver = ({
               ? translate("DESELECT ALL")
               : translate("SELECT ALL")}
           </Button>} */}
-              <Typography fontSize={"12px"}>{title ?? ""}</Typography>
+              <Typography fontSize={"12px"}>{translate(title) ?? ""}</Typography>
             </Box>
 
             <Box padding={"5px 0 10px 0"}>
@@ -201,7 +201,7 @@ export const AnchorPopOver = ({
                 handleClickOption(selectedOptions);
               }}
             >
-              Apply
+              {translate('Apply')}
             </Button>
           </Box>
         </Box>

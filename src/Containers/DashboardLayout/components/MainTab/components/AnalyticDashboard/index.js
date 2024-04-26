@@ -161,6 +161,7 @@ function AnalyticDashboard({
               e.stopPropagation()
 
                 handleFilter(e)
+                setActiveTab(null)
               }
                 }
             >
