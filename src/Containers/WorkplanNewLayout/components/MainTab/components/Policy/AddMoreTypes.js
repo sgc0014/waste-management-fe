@@ -159,7 +159,7 @@ export const AddMoreTypes = memo(
                       : "rgba(50, 146, 235, 1)",
                 }}
               >
-                {header ?? (driver ? "Assign Driver" : "Assign Vehicle ID")}
+                {(header) ?? (driver ? translate("Assign Driver") : translate("Assign Vehicle ID"))}
               </Typography>
 
               <StyledButton viewMode={viewMode} onClick={handleClick}>
@@ -173,7 +173,7 @@ export const AddMoreTypes = memo(
                         : "rgba(50, 146, 235, 1)",
                   }}
                 >
-                  {selectHeader ?? "Select"}
+                  {(selectHeader) ?? translate("Select")}
                 </Typography>
               </StyledButton>
             </Box>
@@ -186,7 +186,7 @@ export const AddMoreTypes = memo(
                   color: "rgba(50, 146, 235, 1)",
                 }}
               >
-                {driver ? "Driver +" : "Vehicle ID +"}
+                {driver ? translate("Driver") + " +" :translate("Vehicle ID") + " +"}
               </Typography>
             </StyledButton>
           )}
@@ -263,10 +263,10 @@ export const AddMoreTypes = memo(
               </Box>
             </Box>
           ) : (
-            <Box>
+            <Box  sx={{direction:localStorage.getItem('language') === 'he' ? 'rtl': "ltr"}}>
               <Box display={"flex"} flexDirection={"column"}>
                 <Box padding={"5px 0 10px 0"}>
-                  <Typography fontSize={"12px"}>{title ?? ""}</Typography>
+                  <Typography fontSize={"12px"}>{translate(title) ?? ""}</Typography>
                 </Box>
 
                 <Box padding={"5px 0 10px 0"}>
@@ -343,7 +343,7 @@ export const AddMoreTypes = memo(
                     handleClickOption(selectedOptions);
                   }}
                 >
-                  Apply
+                  {translate("Apply")}
                 </Button>
               </Box>
             </Box>

@@ -222,8 +222,8 @@ export const SinglePolicy = ({
             }}
           >
             {selectedPolicy?.find((d) => d?.id === policy?.id)
-              ? "Selected"
-              : "Select"}
+              ? translate("Selected")
+              : translate("Select")}
           </Button>
         </Stack>
       </Stack>
