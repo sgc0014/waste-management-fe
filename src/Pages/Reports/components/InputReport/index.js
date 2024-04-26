@@ -31,6 +31,7 @@ import TableSortLabel from "@mui/material/TableSortLabel";
 import Toolbar from "@mui/material/Toolbar";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import showingIcon from "@/assets/images/showing.svg";
+import downloadReport from "@/assets/images/downloadReport.svg";
 
 import {
   FormControlLabel,
@@ -1290,16 +1291,18 @@ export function EnhancedTableToolbar(props) {
       </Button> */}
 
       {tabValue === 0 && (
+       
         <Button
-          variant="outlined"
-          sx={{ ml: 2, textDecoration: "none" }}
-          onClick={() => generateDoc()}
-          disabled={pendingTask || loading || checkPendingProcess()}
-        >
-          {pendingTask || checkPendingProcess()
-            ? 'Generating'
-            : translate('Download Report')}
-        </Button>
+        variant="outlined"
+        endIcon={<img src={downloadReport} alt={'icon'} />}
+        sx={{ ml: 2, textDecoration: "none",whiteSpace:'nowrap' }}
+        onClick={() => generateDoc()}
+        disabled={pendingTask || loading || checkPendingProcess()}
+      >
+   {pendingTask || checkPendingProcess()
+          ? "Generating"
+          : translate("Download")}
+      </Button>
       )}
     </Toolbar>
   );

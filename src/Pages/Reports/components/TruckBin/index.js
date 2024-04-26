@@ -8,8 +8,6 @@ import ArchiveIcon from "@mui/icons-material/Archive";
 import EditIcon from "@mui/icons-material/Edit";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import FileCopyIcon from "@mui/icons-material/FileCopy";
-import FilterListIcon from "@mui/icons-material/FilterList";
-import ImageIcon from "@mui/icons-material/Image";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import Avatar from "@mui/material/Avatar";
@@ -31,6 +29,7 @@ import TableSortLabel from "@mui/material/TableSortLabel";
 import Toolbar from "@mui/material/Toolbar";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import showingIcon from "@/assets/images/showing.svg";
+import downloadReport from "@/assets/images/downloadReport.svg";
 
 import {
   FormControl,
@@ -52,7 +51,7 @@ import LayoutContainer from "@/Containers/DashboardLayout";
 import axios1, { API } from "@/axiosConfig1";
 import CustomSwitch from "../CustomSwitch";
 import Share from "../Share";
-import { CheckBox, ContentCopy, FilterAlt } from "@mui/icons-material";
+import { CheckBox, ContentCopy, Favorite, FavoriteBorder, FilterAlt } from "@mui/icons-material";
 import { ToastContainer, toast } from "react-toastify";
 
 import { CopyToClipboard } from "react-copy-to-clipboard";
@@ -984,15 +983,17 @@ export function EnhancedTableToolbar(props) {
       {tabValue === 0 && (
         <Button
           variant="outlined"
-          sx={{ ml: 2, textDecoration: "none" }}
+          endIcon={<img src={downloadReport} alt={'icon'} />}
+          sx={{ ml: 2, textDecoration: "none",whiteSpace:'nowrap' }}
           onClick={() => generateDoc()}
           disabled={pendingTask || loading || checkPendingProcess()}
         >
           {pendingTask || checkPendingProcess()
             ? "Generating"
-            : translate("Download Report")}
+            : translate("Download")}
         </Button>
       )}
+      
     </Toolbar>
   );
 }

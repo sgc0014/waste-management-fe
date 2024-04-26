@@ -55,6 +55,8 @@ import Share from "../Share";
 import { setAllFilter } from "@/Redux/Action/filterAction";
 import JsFileDownloader from "js-file-downloader";
 import ReportFilter from "./ReportFilter";
+import downloadReport from "@/assets/images/downloadReport.svg";
+
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -879,16 +881,18 @@ export function EnhancedTableToolbar(props) {
         allowAll={true}
       />
       {tabValue === 0 && (
-        <Button
-          variant="outlined"
-          sx={{ ml: 2, textDecoration: "none" }}
-          onClick={() => generateDoc()}
-          disabled={loading || pendingTask || containerPendingProcess}
-        >
-          {pendingTask || containerPendingProcess
-            ? "Generating"
-            : translate("Download Report")}
-        </Button>
+       
+         <Button
+         variant="outlined"
+         endIcon={<img src={downloadReport} alt={'icon'} />}
+         sx={{ ml: 2, textDecoration: "none",whiteSpace:'nowrap' }}
+         onClick={() => generateDoc()}
+         disabled={loading || pendingTask || containerPendingProcess}
+       >
+       {pendingTask || containerPendingProcess
+           ? "Generating"
+           : translate("Download")}
+       </Button>
       )}
     </Toolbar>
   );

@@ -2,7 +2,6 @@ import { CalendarMonth, DateRange, Search } from "@mui/icons-material";
 import ArrowForwardIosSharpIcon from "@mui/icons-material/ArrowForwardIosSharp";
 import {
   Box,
-  Checkbox,
   FormControlLabel,
   FormGroup,
   InputAdornment,
@@ -525,12 +524,13 @@ const VehicleCollapse = ({
   );
 
   return (
+    
     expanded.includes(expandedValue) && (
       <Box mt={"16px"} paddingBottom={"7px"}>
         <Box>
           <Box pl={"5px"} gap={"54px"} display={"flex"} alignItems={"center"}>
             <Box display={"flex"} gap={"10px"} alignItems={"center"}>
-              <Typography fontSize={"small"}>
+              <Typography style={{width:'180px',textAlign:'left'}} fontSize={"small"}>
                 {translate(name) ?? translate("Vehicle")} {`(${data.length})`}
               </Typography>
               <TextField
@@ -687,6 +687,7 @@ function ParentSwitch({
       justifyContent={"space-between"}
       sx={{ background: "#F5F8FA" }}
       borderRadius={"6px"}
+      height={'76px'}
     >
       <FormGroup>
         <FormControlLabel

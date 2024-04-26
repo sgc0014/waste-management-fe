@@ -30,6 +30,7 @@ import {
   favoriteDashboardDelete,
   onSelectFavorite,
   resetFilterAndFilter,
+  setAllFilter,
   setFilterTabValue,
 } from "../../../../Redux/Action/filterAction";
 import { translate } from "../../../../helpers/common";
@@ -105,14 +106,18 @@ function MainTab({
   selectedVechileType,
   setSelectedVechileType,
 }) {
-  const [openFavModal, setOpenFavModal] = React.useState(false);
 
   const dispatch = useDispatch();
   const router = useLocation();
-  const { favorite, favoriteList, filterTabValue, vechiles } = useSelector(
+  const { favorite, favoriteList, filterTabValue, vechiles ,openFavModal} = useSelector(
     (state) => state.filterReducer
   );
 
+  const setOpenFavModal = (value)=>{
+    dispatch(setAllFilter({
+      openFavModal:value
+    }))
+  }
   const handleChange = (event, newValue) => {
     setActiveTab("where");
     dispatch(setFilterTabValue(newValue));
