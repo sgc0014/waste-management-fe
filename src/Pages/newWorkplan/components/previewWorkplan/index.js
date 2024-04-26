@@ -415,10 +415,20 @@ const saveWorkplanAndExecute=()=>{
   );
   dispatch(
     saveWorkplanSave((workplan) => {
+      console.log('workplan',)
       toast.info("Please wait. Workplan Saved, now executing")
 
       handleClose();
-      handleConfirmExecute(workplan)
+      dispatch(executeWorkplanSave(workplan));
+
+      navigate("/newWorkplan");
+      dispatch(fetchWorkplan())
+      dispatch(
+        setWorkplanAllFilter({
+          previewMode: false,
+        })
+      );
+
     })
   );
 

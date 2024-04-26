@@ -234,7 +234,7 @@ console.log('menuItems',memoizedMenuItems)
                   color: "rgba(113, 113, 113, 1)",
                 }}
               >
-                {header ?? translate( "Apply Policy to") + ".."}
+                {(header) ?? translate( "Apply Policy to") + ".."}
               </Typography>
               {selectHeader ? (
                 <StyledButton
@@ -249,7 +249,7 @@ console.log('menuItems',memoizedMenuItems)
                       color: "rgba(113, 113, 113, 1)",
                     }}
                   >
-                    {selectHeader ?? ""}
+                    {(selectHeader) ?? ""}
                   </Typography>
                 </StyledButton>
               ) : (
@@ -266,7 +266,7 @@ console.log('menuItems',memoizedMenuItems)
                       color: "rgba(113, 113, 113, 1)",
                     }}
                   >
-                    {"Select.."}
+                    {translate("Select") + '..'}
                   </Typography>
                 </StyledButton>
               )}
@@ -295,7 +295,7 @@ console.log('menuItems',memoizedMenuItems)
                   color: "rgba(113, 113, 113, 1)",
                 }}
               >
-                {selectHeader ?? translate( "Apply Policy to") + ".."}
+                {(selectHeader) ?? translate( "Apply Policy to") + ".."}
               </Typography>
             </StyledButton>
           </Box>
