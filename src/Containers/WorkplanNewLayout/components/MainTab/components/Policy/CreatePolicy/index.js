@@ -260,7 +260,7 @@ function CreatePolicy({
                     />
                   </Stack>
                   <Stack gap={"4px"} width={"100%"}>
-                    <Typography>Apply Policy to...</Typography>
+                    <Typography>{translate('Apply Policy to')}...</Typography>
                     {console.log(
                       "data",
                       containerGroup,

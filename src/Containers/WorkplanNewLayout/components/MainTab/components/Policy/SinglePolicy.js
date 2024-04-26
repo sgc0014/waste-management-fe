@@ -16,6 +16,7 @@ import moment from "moment";
 import CustomDialog from "@/Components/CustomDialog";
 import { AddMoreTypes } from "./AddMoreTypes";
 import { AddPolicyTo } from "./AddPolicyTo";
+import { translate } from "@/helpers/common";
 
 export const SinglePolicy = ({
   Vehicles,
@@ -75,7 +76,7 @@ export const SinglePolicy = ({
           onClose={handleCloseDeleteModal}
           open={openDelete}
           onConfirm={handleConfirmDelete}
-          title={"Are you sure you want to delete the policy?"}
+          title={translate("Are you sure you want to delete the policy")+'?'}
         />
         <Box
           onClick={() => {}}
@@ -197,7 +198,7 @@ export const SinglePolicy = ({
               </>
             </Box>
             <Typography style={{ fontSize: "12px" }} color={"grey"}>
-              Created {moment(policy?.created_at).format("DD/MM/YYYY")}
+              {translate('Created')} {moment(policy?.created_at).format("DD/MM/YYYY")}
             </Typography>
           </Box>
           <Button

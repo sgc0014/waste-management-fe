@@ -9,6 +9,7 @@ import useZonePlaces from "@/hooks/useZonePlaces";
 import useRegionPlaces from "@/hooks/useRegionPlaces";
 import useSitePlaces from "@/hooks/useSitePlaces";
 import useLocationPlaces from "@/hooks/useLocationPlaces";
+import { translate } from "@/helpers/common";
 
 const StyledButton = styled((props) => {
   const { ...other } = props;
@@ -233,7 +234,7 @@ console.log('menuItems',memoizedMenuItems)
                   color: "rgba(113, 113, 113, 1)",
                 }}
               >
-                {header ?? "Apply Policy to.."}
+                {header ?? translate( "Apply Policy to") + ".."}
               </Typography>
               {selectHeader ? (
                 <StyledButton
@@ -294,7 +295,7 @@ console.log('menuItems',memoizedMenuItems)
                   color: "rgba(113, 113, 113, 1)",
                 }}
               >
-                {selectHeader ?? "Apply Policy to.."}
+                {selectHeader ?? translate( "Apply Policy to") + ".."}
               </Typography>
             </StyledButton>
           </Box>

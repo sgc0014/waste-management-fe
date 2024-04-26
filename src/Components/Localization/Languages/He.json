@@ -1672,5 +1672,13 @@
   "Expand":"הרחב",
   "Collapse":"מזער",
   "Place":"אזור עבודה",
-  "and":"לבין"
+  "and":"לבין",
+  "Workplan Policy":"חוקיות תוכניות עבודה",
+  "Set Workplan Policy":" הגדר חוקיות",
+  "Apply Policy to":"החל חוקיות על",
+  "Create New Policy":"צור חוקיות",
+  "Created":"תאריך יצירה",
+  "Set Scheduler":" הגדר לוחות זמנים",
+  "Are you sure you want to delete the policy":"האם אתה בטוח שברצונך למחוק את החוקיות הנבחרת",
+  "Add Vehicle Id":"הוסף רכב"
 }

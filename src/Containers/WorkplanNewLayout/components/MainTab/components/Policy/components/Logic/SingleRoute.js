@@ -430,7 +430,7 @@ export const DotPopper = ({ setEditMode, managed_route, handleDeleteNew }) => {
           onClose={handleCloseDeleteModal}
           open={openDelete}
           onConfirm={handleConfirmDelete}
-          title={"Are you sure you want to delete the policy?"}
+          title={translate("Are you sure you want to delete the policy")+"?"}
         />
         <img
           src={dotsSvg}
