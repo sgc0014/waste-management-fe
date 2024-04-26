@@ -145,6 +145,16 @@ export function convertFileToBase64(file, callback) {
   reader.readAsDataURL(file);
 }
 
+export const filterHeaderByGroupBy=(arr,group_by)=>{
+  if(group_by?.value === 'zone'){
+   return arr.filter(d => d !== 'CITY')
+  }
+  if(group_by?.value === 'city'){
+    return arr.filter(d => d !== 'ZONE')
+   }
+
+   return arr
+} 
 export const randomId = function (length = 6) {
   return Math.random()
     .toString(36)
