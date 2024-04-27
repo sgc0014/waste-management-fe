@@ -95,58 +95,7 @@ function Target({
     },
   ];
 
-  useEffect(() => {
-    getAllContainersCount({
-      city: containerCities
-        ? containerCities.map((el) => el?.id).join(",")
-        : [],
-      zone: containerZones ? containerZones.map((el) => el?.id).join(",") : [],
-      site: containerSite ? containerSite.map((el) => el?.id).join(",") : [],
-      region: containerRegion
-        ? containerRegion.map((el) => el?.id).join(",")
-        : [],
-      group: containerGroup ? containerGroup.map((el) => el?.id).join(",") : [],
-      container: containers ? containers.map((el) => el?.id).join(",") : [],
-      customerId: AuthData?.userDetails?.customer_id ?? null,
-    })
-      .then((res) => {
-        dispatch(
-          setWorkplanAllFilter({
-            containersCount: res?.data?.max_container_count,
-          })
-        );
-        dispatch(
-          setWorkplanAllFilter({
-            target: {
-              ...target,
-              collectedContainerNumber: [res?.data?.max_container_count,res?.data?.max_container_count],
-            },
-          })
-        );
-      })
-      .catch((err) => {
-        dispatch(
-          setWorkplanAllFilter({
-            containersCount: 0,
-          })
-        );
-        dispatch(
-          setWorkplanAllFilter({
-            target: {
-              ...target,
-              collectedContainerNumber: [0,0],
-            },
-          })
-        );
-      });
-  }, [
-    containerGroup,
-    containerCities,
-    containerZones,
-    containerRegion,
-    containerSite,
-    containers,
-  ]);
+ 
 
   console.log("taskList", taskList, allContainers);
 

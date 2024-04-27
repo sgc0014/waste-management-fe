@@ -424,6 +424,7 @@ const initialState = {
   assigned_containers: [],
   assigned_vehicle: [],
   assigned_driver: [],
+  containersCountLoading:false,
 };
 
 const workplanReducer = (state = initialState, action) => {

@@ -31,6 +31,7 @@ import Target from "../components/Target";
 import ThresholdAdd from "../components/Threshold/AddThreshold";
 import { AddMoreTypes } from "../AddMoreTypes";
 import { AddPolicyTo } from "../AddPolicyTo";
+import { getAllContainersCount } from "@/API/Container/Container";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -76,7 +77,9 @@ function CreatePolicy({
   selectedZone = [],
 }) {
   const { Vehicles } = useSelector((state) => state.fleetReducer);
-  const { driverList } = useSelector((state) => state.workplanReducer);
+  const { driverList, containersCountLoading } = useSelector(
+    (state) => state.workplanReducer
+  );
   const dispatch = useDispatch();
   const {
     wasteOrigin,
@@ -86,7 +89,10 @@ function CreatePolicy({
     managedRoute,
   } = useSelector((state) => state.workplanReducer);
 
-  const { thresholdTab: value } = useSelector((state) => state.workplanReducer);
+  const { thresholdTab: value, target } = useSelector(
+    (state) => state.workplanReducer
+  );
+  const { AuthData } = useSelector((state) => state.authReducer);
 
   const [vehicle, setVehicle] = useState([]);
   const [driver, setDriver] = useState([]);
@@ -159,6 +165,87 @@ function CreatePolicy({
       })
     );
   };
+  useEffect(() => {
+    dispatch(
+      setWorkplanAllFilter({
+        containersCountLoading: true,
+      })
+    );
+    if (
+      containerCities.length ||
+      containerZones.length ||
+      containerSite.length ||
+      containerRegion.length ||
+      containerGroup.length ||
+      containers.lengh
+    ) {
+      getAllContainersCount({
+        city: containerCities
+          ? containerCities.map((el) => el?.id).join(",")
+          : [],
+        zone: containerZones
+          ? containerZones.map((el) => el?.id).join(",")
+          : [],
+        site: containerSite ? containerSite.map((el) => el?.id).join(",") : [],
+        region: containerRegion
+          ? containerRegion.map((el) => el?.id).join(",")
+          : [],
+        group: containerGroup
+          ? containerGroup.map((el) => el?.id).join(",")
+          : [],
+        container: containers ? containers.map((el) => el?.id).join(",") : [],
+        customerId: AuthData?.userDetails?.customer_id ?? null,
+      })
+        .then((res) => {
+          dispatch(
+            setWorkplanAllFilter({
+              containersCount: res?.data?.max_container_count,
+              containersCountLoading: false,
+            })
+          );
+
+          dispatch(
+            setWorkplanAllFilter({
+              target: {
+                ...target,
+                collectedContainerNumber: editWorkplanPolicy
+                  ? editWorkplanPolicy?.collection_container_number >
+                    res?.data?.max_container_count
+                    ? [0, res?.data?.max_container_count]
+                    : [0, editWorkplanPolicy?.collection_container_number]
+                  : [
+                      res?.data?.collected_containers,
+                      res?.data?.max_container_count,
+                    ],
+              },
+              containersCountLoading: false,
+            })
+          );
+        })
+        .catch((err) => {
+          dispatch(
+            setWorkplanAllFilter({
+              containersCount: 0,
+            })
+          );
+          dispatch(
+            setWorkplanAllFilter({
+              target: {
+                ...target,
+                collectedContainerNumber: [0, 0],
+              },
+            })
+          );
+        });
+    }
+  }, [
+    containerGroup,
+    containerCities,
+    containerZones,
+    containerRegion,
+    containerSite,
+    containers,
+  ]);
 
   return (
     <Box display={"flex"} alignItems={"start"} pr={"10px"}>
@@ -231,11 +318,11 @@ function CreatePolicy({
                   <Stack gap={"4px"} width={"100%"}>
                     <Typography>Assign Driver</Typography>
 
-                    <AddMoreTypes 
-                     selectedCity={selectedCity}
-               stateSelectedRegion={selectedRegion}
-               stateSelectedSite={selectedSite}
-               selectedZone={selectedZone}
+                    <AddMoreTypes
+                      selectedCity={selectedCity}
+                      stateSelectedRegion={selectedRegion}
+                      stateSelectedSite={selectedSite}
+                      selectedZone={selectedZone}
                       title={"Add Driver"}
                       selectHeader={"Driver"}
                       header={""}
@@ -260,7 +347,7 @@ function CreatePolicy({
                     />
                   </Stack>
                   <Stack gap={"4px"} width={"100%"}>
-                    <Typography>{translate('Apply Policy to')}...</Typography>
+                    <Typography>{translate("Apply Policy to")}...</Typography>
                     {console.log(
                       "data",
                       containerGroup,
@@ -528,7 +615,7 @@ function CreatePolicy({
         position={"relative"}
       >
         <Box position={"relative"}>
-          {disableField && (
+          {(disableField || containersCountLoading) && (
             <Box
               position={"absolute"}
               zIndex={999999}
@@ -538,9 +625,13 @@ function CreatePolicy({
               right={0}
               style={{ background: "#ffffff8a" }}
               onClick={() => {
-                toast.info(
-                  "Please provide the all basic policy info and save "
-                );
+                if (containersCountLoading) {
+                  toast.info("Collectd Container count loading Please wait ");
+                } else {
+                  toast.info(
+                    "Please provide the all basic policy info and save "
+                  );
+                }
               }}
             ></Box>
           )}
@@ -634,15 +725,15 @@ function CreatePolicy({
                   <ContainedButton
                     bgColor={value === 2 ? "#5E5E5E" : undefined}
                     onClick={() => {
-                      if (value !== 2) {
-                        dispatch(
-                          setWorkplanAllFilter({
-                            thresholdTab: value + 1,
-                          })
-                        );
-                      } else {
-                        if (!workplanPolicyLoading) {
-                          if (managedRoute.length !== 0) {
+                      if (!containersCountLoading) {
+                        if (value !== 2) {
+                          dispatch(
+                            setWorkplanAllFilter({
+                              thresholdTab: value + 1,
+                            })
+                          );
+                        } else {
+                          if (!workplanPolicyLoading) {
                             dispatch(
                               setWorkplanAllFilter({
                                 assigned_containerCities: containerCities,
@@ -660,12 +751,12 @@ function CreatePolicy({
                                 setCreate(false);
                               })
                             );
-                          } else {
-                            toast.info(
-                              "Please select atleast one managed route before saving"
-                            );
                           }
                         }
+                      } else {
+                        toast.info(
+                          "Collected container is loading. Please wait"
+                        );
                       }
                     }}
                   >

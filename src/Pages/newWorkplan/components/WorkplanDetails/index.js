@@ -497,41 +497,40 @@ function WorkplanDetails() {
           </StyledBox1>
         )}
         {console.log("workplan==>", workplan)}
-        {(!workplan || (workplan && workplan?.assigned_drivers)) && (
+        {(!workplan || (workplan?.policies && !!workplan?.policies.length)) && (
           <StyledBox1>
             <StyledTypo1>
               {StyledImg(person1Svg)}
               {translate("Assigned to")}
             </StyledTypo1>{" "}
             <StyledTypo2>
-              {workplan
-                ? workplan?.assigned_drivers
-                  ? isArray(workplan?.assigned_drivers)
-                    ? workplan?.assigned_drivers
-                        ?.map((el) => `${el?.first_name} ${el?.last_name}`)
-                        .join(", ")
-                    : workplan?.assigned_drivers
-                  : "-"
-                : "-"}
+              {workplan?.policies
+                ?.map((p) =>
+                p?.assigned_drivers ? p?.assigned_drivers.map(
+                    (el) => `${el?.first_name} ${el?.last_name}`
+                  )
+                  :[]
+                )
+                .join(", ")}
             </StyledTypo2>
           </StyledBox1>
         )}
-        {(!workplan || (workplan && workplan?.assigned_vehicles)) && (
+        {(!workplan || (workplan?.policies && !!workplan?.policies.length)) && (
           <StyledBox1>
             <StyledTypo1>
               {StyledImg(person1Svg)}
               {translate("Assigned Vehicle")}
             </StyledTypo1>{" "}
             <StyledTypo2>
-              {workplan
-                ? workplan?.assigned_vehicles
-                  ? isArray(workplan?.assigned_vehicles)
-                    ? workplan?.assigned_vehicles
-                        ?.map((el) => `${el?.vehicle_name} `)
-                        .join(", ")
-                    : workplan?.assigned_vehicles
-                  : "-"
-                : "-"}
+             
+                 {workplan?.policies
+                ?.map((p) =>
+                p?.assigned_vehicles ? p?.assigned_vehicles.map(
+                    (el) => `${el?.vehicle_name}`
+                  )
+                  :[]
+                )
+                .join(", ")}
             </StyledTypo2>
           </StyledBox1>
         )}
