@@ -346,9 +346,9 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
       if (cb) {
         cb(uniqData, cityData);
       }
-     
-    }
-     else if (filterState.dashboardType === "input3") {
+
+      dispatch(fetchMarkerSuccess(uniqData));
+    } else if (filterState.dashboardType === "input3") {
       const { data } = await axios.get(`api/input3/map_list_input3`, {
         params: {
           ...queryParams,
@@ -577,11 +577,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       input4VehicleResponse?.data &&
       input4VehicleResponse?.data.length
     ) {
-      input4Vechiles = input4VehicleResponse?.data.map((elem) => elem?.PLATE_ID);
+      input4Vechiles = input4VehicleResponse?.data.map(
+        (elem) => elem?.PLATE_ID
+      );
     }
-   
-
-   
 
     if (
       vehicleResponse &&
@@ -627,38 +626,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       }));
     }
 
-    // if (userFilterData?.data?.city_output) {
-    //   city_list = userFilterData?.data?.city_output.map((elem) => elem?.name);
-    // }
-    // if (userFilterData?.data?.zone_output) {
-    //   zone_list = userFilterData?.data?.zone_output.map((elem) => elem?.name);
-    // }
-    // if (userFilterData?.data?.liscense_plate) {
-    //   vechiles = userFilterData?.data?.liscense_plate;
-    //   if (inputVechiles && !!inputVechiles.length) {
-    //     vechiles = vechiles.filter((el) => !inputVechiles.includes(el));
-    //   }
-    //   if (input4Vechiles && !!input4Vechiles.length) {
-    //     vechiles = vechiles.filter((el) => !input4Vechiles.includes(el));
-    //   }
-    // }
-
-    // if (userFilterData?.data?.location_output) {
-    //   locations = userFilterData?.data?.location_output.map(
-    //     (elem) => elem?.name
-    //   );
-    // }
-    // if (userFilterData?.data?.containers) {
-    //   containers = userFilterData?.data?.containers.map(
-    //     (elem) => elem?.container_id
-    //   );
-    // }
-    // if (userFilterData?.data?.containers) {
-    //   containers = userFilterData?.data?.containers.map(
-    //     (elem) => elem?.container_id
-    //   );
-    // }
-
+  
     const cityPolygon = !!city_list.length
       ? city_list.map((data) => data?.city_coordinates)
       : [];
@@ -897,6 +865,8 @@ export const filterQueryParams = (
         Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
           (el) => el?.id
         )
+        .reduce((f, s) => `${f}','${s}`)
+
       : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
@@ -951,7 +921,7 @@ export const filterQueryParams = (
         ? "'" + finalSerial + "'"
         : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-    vehicle_ids: finalVehicleId ? finalVehicleId : undefined,
+    vehicle_ids: finalVehicleId ?"'" +  finalVehicleId  + "'": undefined,
     occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
     occurence_to: selectedDate?.dateTo ?? "2022-01-01",
     blue_count: selectBinColorOptions?.includes("color_blue") ? 1 : undefined,
@@ -1188,9 +1158,9 @@ export const filterWeightQueryParams = (
     !!selectedVechile.length && !!Vehicles.length
       ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
           .length &&
-        Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
-          (el) => el?.id
-        )
+        Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
       : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
@@ -1239,6 +1209,8 @@ export const filterWeightQueryParams = (
         ? "'" + finalSerial + "'"
         : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
+    vehicle_ids: finalVehicleId ?"'" +  finalVehicleId  + "'": undefined,
+
     occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
     occurence_to: selectedDate?.dateTo ?? "2022-01-01",
     blue_count: selectBinColorOptions?.includes("color_blue") ? 1 : undefined,
@@ -1531,9 +1503,9 @@ export const containerFilterQueryParams = (
     !!selectedVechile.length && !!Vehicles.length
       ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
           .length &&
-        Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
-          (el) => el?.id
-        )
+        Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+          .map((el) => el?.id)
+          .reduce((f, s) => `${f}','${s}`)
       : undefined;
   const finalDriverClass = !!selectedDriverClass.length
     ? selectedDriverClass.reduce((f, s) => `${f}','${s}`)
@@ -1789,6 +1761,16 @@ export const filterStart =
             })
           );
         }
+
+        console.log(
+          "RESPONSES=========>",
+          liftResponse,
+          binResponse,
+          mapResponse,
+          filterResponse,
+          averageResponse,
+          vechilePerformanceResponse
+        );
 
         //vechile performance data sanitize
         let vechileBin = [];
@@ -3870,7 +3852,11 @@ export const favoriteDashboard =
             ...body,
             ...queryParams,
             favorite_type:
-              filterState?.dashboardType === "truck" ? "container" : "input3",
+              filterState?.dashboardType === "truck"
+                ? "container"
+                : filterState?.dashboardType === "input3"
+                ? "input4"
+                : "input3",
           }
         );
 
@@ -4264,8 +4250,12 @@ export const onFetchTruckWeightMarker =
     try {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;
-      const queryParams1 = filterWeightQueryParams(authState, filterState,false,getState);
-
+      const queryParams1 = filterWeightQueryParams(
+        authState,
+        filterState,
+        false,
+        getState
+      );
 
       const { truckWeightPageData: pageData, vechiles } = getState().mapReducer;
 
