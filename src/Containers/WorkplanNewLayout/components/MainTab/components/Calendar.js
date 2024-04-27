@@ -1,0 +1,785 @@
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import CloseIcon from "@mui/icons-material/Close";
+import DoneIcon from "@mui/icons-material/Done";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { translate } from "@/helpers/common";
+import {
+  Chip,
+  ClickAwayListener,
+  IconButton,
+  MenuItem,
+  Typography as MuiTypography,
+  Select,
+  TextField,
+  styled,
+  Button,
+} from "@mui/material";
+import { Box } from "@mui/system";
+import moment from "moment";
+import React, { Fragment, useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick-theme.css";
+import "slick-carousel/slick/slick.css";
+import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
+import {
+  DatePicker,
+  LocalizationProvider,
+  DateRangePickerDay as PickersDay,
+  StaticDateRangePicker,
+} from "@/Components/DatePickers";
+import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import CalendarTodayIcon from "@/assets/images/calendar.svg";
+import { BackButton, ContainedButton } from "@/Components/Buttons";
+import SingleCalendarPicker from "@/Components/SingleCalendarPicker";
+import { toast } from "react-toastify";
+import Icon from "@/assets/images/instant.svg";
+const Typography = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== "open",
+})(({ theme, open, expand }) => ({
+  fontSize: "15px",
+  fontWeight: 500,
+  lineHeight: "23.5px",
+}));
+
+const Typography4 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== "open",
+})(({ theme, open, expand }) => ({
+  fontSize: "13px",
+  fontWeight: 400,
+  lineHeight: "23.5px",
+}));
+
+const CustomPickersDay = styled(PickersDay, {
+  shouldForwardProp: (prop) =>
+    prop !== "isExact" && prop !== "isFirstDay" && prop !== "isLastDay",
+})(({ theme, dayIsBetween, isFirstDay, isLastDay, isExact }) => ({
+  ...(!isExact && {
+    ".Mui-selected": {
+      background: "#8260CA",
+      color: "#fff",
+    },
+    "&.Mui-selected:hover": {
+      background: "#8260CA",
+      color: "#fff",
+    },
+    "&.Mui-selected:focus": {
+      background: "#8260CA",
+      color: "#fff",
+    },
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
+      {
+        background:
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+        color: "#fff",
+        "&>div>button": {
+          color: "#fff",
+        },
+      },
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover":
+      {
+        background:
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+        color: "#fff",
+        "&>div>button": {
+          color: "#fff",
+        },
+      },
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus":
+      {
+        background:
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+        color: "#fff",
+        "&>div>button": {
+          color: "#fff",
+        },
+      },
+  }),
+
+  ...(isExact && {
+    ".Mui-selected": {
+      background: "#000000",
+      color: "#fff",
+    },
+    ".Mui-selected:hover": {
+      background: "#000000",
+      color: "#fff",
+    },
+    ".Mui-selected:focus": {
+      background: "#000000",
+      color: "#fff",
+    },
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
+      {
+        background: "#F1F1F1",
+        color: "#000",
+      },
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval":
+      {
+        color: "#000",
+      },
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:hover":
+      {
+        color: "#000",
+      },
+    "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:focus":
+      {
+        color: "#000",
+      },
+  }),
+}));
+function Calendar({
+ setActiveTab,
+  
+  handleShow
+}) {
+  const dispatch = useDispatch();
+  const {
+    selectedDate: { dateFrom, dateTo, name },
+    isFlexible,
+    start_date,
+    start_time,
+    repeat,
+    period,
+    day_week_month,
+    previewMode,
+    end_date,
+  } = useSelector((state) => state.workplanReducer);
+
+  const [value, setValue] = useState(0);
+  
+  useEffect(() => {
+    if (repeat) {
+      if (repeat === "DAY") {
+        setValue(0);
+      } else if (repeat === "WEEK") {
+        setValue(1);
+      } else {
+        setValue(2);
+      }
+    }
+  }, []);
+
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+    if (newValue === 0) {
+      dispatch(
+        setWorkplanAllFilter({
+          repeat: "DAY",
+          day_week_month: [],
+        })
+      );
+    } else if (newValue === 1) {
+      dispatch(
+        setWorkplanAllFilter({
+          repeat: 'WEEK',
+          day_week_month: ['Sunday']
+        })
+      );
+    } else {
+      dispatch(
+        setWorkplanAllFilter({
+          repeat: "INSTANT",
+          day_week_month: [],
+        })
+      );
+    }
+  };
+
+  const weekOrder = {
+    Sunday: 0,
+    Monday: 1,
+    Tuesday: 2,
+    Wednesday: 3,
+    Thursday: 4,
+    Friday: 5,
+    Saturday: 6,
+  };
+  const monthOrder = {
+    January: 0,
+    February: 1,
+    March: 2,
+    April: 3,
+    May: 4,
+    June: 5,
+    July: 6,
+    August: 7,
+    September: 8,
+    October: 9,
+    November: 10,
+    December: 11,
+  };
+  const handleSetSelectedDate = (name) => {
+    let final = [];
+    if (day_week_month.find((el) => el === name)) {
+      final = day_week_month.filter((el) => el !== name);
+      if (repeat === "WEEK") {
+        final = final.sort((a, b) => weekOrder[a] - weekOrder[b]);
+      } else if (repeat === "MONTH") {
+        final = final.sort((a, b) => monthOrder[a] - monthOrder[b]);
+      }
+
+      dispatch(
+        setWorkplanAllFilter({
+          day_week_month: final,
+        })
+      );
+    } else {
+      final = [...day_week_month, name];
+      if (repeat === "WEEK") {
+        final = final.sort((a, b) => weekOrder[a] - weekOrder[b]);
+      } else if (repeat === "MONTH") {
+        final = final.sort((a, b) => monthOrder[a] - monthOrder[b]);
+      }
+
+      dispatch(
+        setWorkplanAllFilter({
+          day_week_month: final,
+        })
+      );
+    }
+  };
+  const handleChangeHour = (event) => {
+    dispatch(
+      setWorkplanAllFilter({
+        start_time: {
+          ...start_time,
+          hours: event.target.value,
+        },
+      })
+    );
+  };
+  const handleChangeMin = (event) => {
+    dispatch(
+      setWorkplanAllFilter({
+        start_time: {
+          ...start_time,
+          minutes: event.target.value,
+        },
+      })
+    );
+  };
+  const handleChangeType = (event) => {
+    dispatch(
+      setWorkplanAllFilter({
+        start_time: {
+          ...start_time,
+          type: event.target.value,
+        },
+      })
+    );
+  };
+ 
+
+  
+  const weekName = () => {
+    var date = moment();
+    let dayNumber = 7;
+    let weekName = [];
+    for (let index = 1; index <= 7; index++) {
+      let dayString = date.day(index).format("dddd");
+      const data = {
+        name: dayString,
+        year: moment().year(),
+        dateFrom: moment(`${moment().year()}-${index + 1}-01`)
+          .startOf("month")
+          .format("YYYY-MM-DD"),
+        dateTo: moment(`${moment().year()}-${index + 1}-01`)
+          .endOf("month")
+          .format("YYYY-MM-DD"),
+      };
+      weekName.push(data);
+    }
+
+    return weekName;
+  };
+  function SampleNextArrow(props) {
+    const { className, style, onClick } = props;
+    return (
+      <ArrowForwardIcon
+        className={className}
+        style={{ ...style, display: "block", fill: "#000" }}
+        onClick={onClick}
+      />
+    );
+  }
+
+  function SamplePrevArrow(props) {
+    const { className, style, onClick } = props;
+    return (
+      <ArrowBackIcon
+        className={className}
+        style={{ ...style, display: "block", fill: "#000" }}
+        onClick={onClick}
+      />
+    );
+  }
+  const settings = {
+    dots: false,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 5,
+    slidesToScroll: 1,
+    nextArrow: <SampleNextArrow />,
+    prevArrow: <SamplePrevArrow />,
+  };
+
+  const checkIfFuture = (dateToCheck) => {
+    return moment().isAfter(moment(dateToCheck));
+  };
+  const [isOpen, setIsOpen] = useState(false);
+  const [isOpenEnd, setIsOpenEnd] = useState(false);
+ 
+  const anchorRef = React.useRef(null);
+  const handleClose = (event) => {
+    console.log("a", event, "event", "anchorRef", anchorRef);
+
+    if (
+      anchorRef.current &&
+      event &&
+      anchorRef.current.contains(event.target)
+    ) {
+      return;
+    }
+
+    setIsOpen(false);
+  };
+  const handleCloseEnd = (event) => {
+   
+
+    setIsOpenEnd(false);
+  };
+
+
+
+  const TimePart = () => {
+    return (
+      <Box
+        display={"flex"}
+        justifyContent={"center"}
+        flexDirection={"column"}
+        alignItems={"center"}
+        gap={"10px"}
+        flexWrap={"wrap"}
+      >
+        <Typography
+          sx={{
+            width: "100%",
+            textAlign:
+              localStorage.getItem("language") === "he" ? "right" : "left",
+            paddingBottom: "10px",
+          }}
+        >
+          {translate("Set Start & End Date for the Workplan")} ?
+        </Typography>
+        <Box>
+          <Box display={"flex"} alignItems={"center"} gap={"20px"}>
+            <Box>
+              <LocalizationProvider dateAdapter={AdapterMoment}>
+                <ClickAwayListener onClickAway={handleClose}>
+                  <SingleCalendarPicker
+                    date={start_date}
+                    label={translate("Start Date")}
+                    onChange={(newValue) => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          start_date: moment(newValue).format("YYYY-MM-DD"),
+                        })
+                      );
+                      setIsOpen(false);
+                    }}
+                  />
+                </ClickAwayListener>
+              </LocalizationProvider>
+            </Box>
+            <Box>
+              <Typography sx={{ fontSize: "13px", fontWeight: 400 }}>
+                {translate("Start Time")}
+              </Typography>
+              <Box display={"flex"} alignItems={"center"} gap={"6px"}>
+                <Select
+                  value={start_time?.hours}
+                  onChange={handleChangeHour}
+                  disablePortal
+                  style={{ height: "35px" }}
+                  IconComponent={KeyboardArrowDownIcon}
+                >
+                  <MenuItem value={"01"}>01</MenuItem>
+                  <MenuItem value={"02"}>02</MenuItem>
+                  <MenuItem value={"03"}>03</MenuItem>
+                  <MenuItem value={"04"}>04</MenuItem>
+                  <MenuItem value={"05"}>05</MenuItem>
+                  <MenuItem value={"06"}>06</MenuItem>
+                  <MenuItem value={"07"}>07</MenuItem>
+                  <MenuItem value={"08"}>08</MenuItem>
+                  <MenuItem value={"09"}>09</MenuItem>
+                  <MenuItem value={"10"}>10</MenuItem>
+                  <MenuItem value={"11"}>11</MenuItem>
+                  <MenuItem value={"12"}>12</MenuItem>
+                </Select>
+                <Select
+                  value={start_time?.minutes}
+                  onChange={handleChangeMin}
+                  disablePortal
+                  IconComponent={KeyboardArrowDownIcon}
+                  style={{ height: "35px" }}
+                >
+                  <MenuItem value={"00"}>00</MenuItem>
+                  <MenuItem value={"10"}>10</MenuItem>
+                  <MenuItem value={"20"}>20</MenuItem>
+                  <MenuItem value={"30"}>30</MenuItem>
+                  <MenuItem value={"40"}>40</MenuItem>
+                  <MenuItem value={"50"}>50</MenuItem>
+                  <MenuItem value={"60"}>60</MenuItem>
+                </Select>
+                <Select
+                  value={start_time?.type}
+                  onChange={handleChangeType}
+                  disablePortal
+                  IconComponent={KeyboardArrowDownIcon}
+                  style={{ height: "35px" }}
+                >
+                  <MenuItem value={"am"}>AM</MenuItem>
+                  <MenuItem value={"pm"}>PM</MenuItem>
+                </Select>
+              </Box>
+            </Box>
+          </Box>
+
+          <Box>
+            <Box pt={"13px"}>
+              <LocalizationProvider dateAdapter={AdapterMoment}>
+                <ClickAwayListener onClickAway={handleCloseEnd}>
+                  <SingleCalendarPicker
+                    date={end_date}
+                    label={translate("End Date")}
+                    onChange={(newValue) => {
+                      if (
+                        start_date &&
+                        moment(start_date).isAfter(moment(newValue))
+                      ) {
+                        toast.error(
+                          "Start date cannot be later than end date."
+                        );
+                        setIsOpen(false);
+
+                        return;
+                      }
+                      dispatch(
+                        setWorkplanAllFilter({
+                          end_date: moment(newValue).format("YYYY-MM-DD"),
+                        })
+                      );
+                      setIsOpen(false);
+                    }}
+                  />
+                </ClickAwayListener>
+              </LocalizationProvider>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+    );
+  };
+
+  return (
+    <Box p={"20px 0"}>
+      <Box p={"0 20px"}>
+        <StyledTabs customWidth={"679px"} value={value} onChange={handleChange}>
+          <StyledTab whereSection={true} label={translate("Daily")} />
+          <StyledTab whereSection={true} label={translate("Weekly")} />
+          <StyledTab
+            whereSection={true}
+            label={
+              <Typography sx={{ fontWeight: "400" }}>
+                <img style={{ marginRight: "5px" }} src={Icon} alt={"icon"} />
+                {translate("Instant")}
+              </Typography>
+            }
+          />
+        </StyledTabs>
+      </Box>
+      {value === 0 ? (
+        <Box
+          pt={"32px "}
+          maxHeight={"500px"}
+          minHeight={"323px"}
+          overflow={"auto"}
+        >
+          <Box
+            padding={"16px 11px"}
+            display={"flex"}
+            alignItems={"flex-start"}
+            justifyContent={"center"}
+            gap={"20px"}
+          >
+            <TimePart />
+          </Box>
+        </Box>
+      ) : value === 1 ? (
+        <Box
+          pt={"32px "}
+          maxHeight={"500px"}
+          minHeight={"323px"}
+          overflow={"auto"}
+        >
+          <Box
+            padding={"16px 11px"}
+            display={"flex"}
+            alignItems={"flex-start"}
+            justifyContent={"center"}
+            gap={"20px"}
+          >
+            <Box
+              display={"flex"}
+              justifyContent={"center"}
+              flexDirection={"column"}
+              alignItems={"flex-start"}
+              gap={"10px"}
+              flexWrap={"wrap"}
+            >
+              <TimePart />
+
+              <Box>
+                <Typography
+                  sx={{
+                    paddingBottom: "10px",
+                    textAlign: "center",
+                  }}
+                >
+                  {translate("Set Work Days")}
+                </Typography>
+                <Box
+                  display={"flex"}
+                  justifyContent={"center"}
+                  gap={"8px"}
+                  position={"relative"}
+                  width={"100%"}
+                  p={"1px 9px 9px"}
+                >
+                  {weekName()
+                    .slice(0, 4)
+                    .map((data) => (
+                      <div>
+                        <Box
+                          sx={{ cursor: "pointer" }}
+                          height={"55px"}
+                          borderRadius={"12px"}
+                          border={"1px solid #EBEBEB"}
+                          width={"100px"}
+                          display={"flex"}
+                          justifyContent={"center"}
+                          flexDirection={"column"}
+                          alignItems={"center"}
+                          bgcolor={"transparent"}
+                          position={"relative"}
+                          onClick={() => {
+                            handleSetSelectedDate(data?.name);
+                          }}
+                        >
+                          <Box
+                            display={"flex"}
+                            justifyContent={"space-between"}
+                            alignItems={"center"}
+                            flexDirection={"row"}
+                            width={"100%"}
+                            padding={"1px 6px"}
+                            height={"22px"}
+                            position={"absolute"}
+                            top={"0px"}
+                          >
+                            {day_week_month.includes(data?.name) && (
+                              <Fragment>
+                                <IconButton
+                                  sx={{
+                                    width: "14px",
+                                    height: "14px",
+                                    background: "#E6E6E6",
+                                  }}
+                                >
+                                  <CloseIcon
+                                    sx={{ width: "7px ", height: "7px" }}
+                                  />
+                                </IconButton>
+                                <IconButton
+                                  sx={{
+                                    width: "14px",
+                                    height: "14px",
+                                    bgcolor: "success.main",
+                                  }}
+                                >
+                                  <DoneIcon
+                                    sx={{
+                                      width: "7px ",
+                                      height: "7px",
+                                      color: "#fff",
+                                    }}
+                                  />
+                                </IconButton>
+                              </Fragment>
+                            )}
+                          </Box>
+                          <MonthTypo>{translate(data?.name)}</MonthTypo>
+                          {/* <MonthTypo>{data?.year}</MonthTypo> */}
+                        </Box>
+                      </div>
+                    ))}
+                </Box>
+                <Box
+                  display={"flex"}
+                  justifyContent={"center"}
+                  gap={"8px"}
+                  position={"relative"}
+                  width={"100%"}
+                  p={"10px 9px 10px"}
+                >
+                  {weekName()
+                    .slice(4)
+                    .map((data) => (
+                      <div>
+                        <Box
+                          sx={{ cursor: "pointer" }}
+                          height={"55px"}
+                          borderRadius={"12px"}
+                          border={"1px solid #EBEBEB"}
+                          width={"100px"}
+                          display={"flex"}
+                          justifyContent={"center"}
+                          flexDirection={"column"}
+                          alignItems={"center"}
+                          bgcolor={"transparent"}
+                          position={"relative"}
+                          onClick={() => {
+                            handleSetSelectedDate(data?.name);
+                          }}
+                        >
+                          <Box
+                            display={"flex"}
+                            justifyContent={"space-between"}
+                            alignItems={"center"}
+                            flexDirection={"row"}
+                            width={"100%"}
+                            padding={"1px 6px"}
+                            height={"22px"}
+                            position={"absolute"}
+                            top={"0px"}
+                          >
+                            {day_week_month.includes(data?.name) && (
+                              <Fragment>
+                                <IconButton
+                                  sx={{
+                                    width: "15px",
+                                    height: "15px",
+                                    background: "#E6E6E6",
+                                  }}
+                                >
+                                  <CloseIcon
+                                    sx={{ width: "7px ", height: "7px" }}
+                                  />
+                                </IconButton>
+                                <IconButton
+                                  sx={{
+                                    width: "15px",
+                                    height: "15px",
+                                    bgcolor: "success.main",
+                                  }}
+                                >
+                                  <DoneIcon
+                                    sx={{
+                                      width: "7px ",
+                                      height: "7px",
+                                      color: "#fff",
+                                    }}
+                                  />
+                                </IconButton>
+                              </Fragment>
+                            )}
+                          </Box>
+                          <MonthTypo>{translate(data?.name)}</MonthTypo>
+                          {/* <MonthTypo>{data?.year}</MonthTypo> */}
+                        </Box>
+                      </div>
+                    ))}
+                </Box>
+              </Box>
+            </Box>
+          </Box>
+        </Box>
+      ) : (
+        <Box
+          display={"flex"}
+          alignItems={"center"}
+          flexDirection={"column"}
+          justifyContent={"start"}
+          minHeight={"300px"}
+          pt={"35px"}
+        >
+          <Typography>{translate("Set Instant WorkPlan")}</Typography>
+          <img
+            style={{ marginTop: "20px", width: "83px" }}
+            src={Icon}
+            alt={"icon"}
+          />
+        </Box>
+      )}
+
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+        p={"0 20px"}
+      >
+        {!previewMode && <BackButton onClick={() => setActiveTab("where")} />}{" "}
+        {!previewMode && (
+          <Button
+            variant="contained"
+            color="primary"
+            sx={{
+              width:'131px',
+              height:'41px',
+              borderRadius: '40px',
+              background:
+                'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+              flexDirection:
+                localStorage.getItem('language') === 'he'
+                  ? 'row-reverse'
+                  : 'row',
+                  textTransform:'capitalize'
+            }}
+            onClick={() => {
+              handleShow()
+            }}
+          >
+            {translate("Show")}
+          </Button>
+        )}
+      </Box>
+    </Box>
+  );
+}
+
+const Typography1 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== "open",
+})(({ theme, open, expand }) => ({
+  fontSize: "16px",
+  fontWeight: 400,
+  lineHeight: "24px",
+  color: "#717171",
+}));
+
+const MonthTypo = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== "open",
+})(({ theme, open, expand }) => ({
+  fontSize: "13px",
+  fontWeight: 400,
+  lineHeight: "23.4px",
+  color: "text.primary",
+  paddingTop: "0",
+}));
+
+export default Calendar;

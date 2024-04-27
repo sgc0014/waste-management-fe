@@ -31,6 +31,7 @@ import TableSortLabel from "@mui/material/TableSortLabel";
 import Toolbar from "@mui/material/Toolbar";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import showingIcon from "@/assets/images/showing.svg";
+import downloadReport from "@/assets/images/downloadReport.svg";
 
 import {
   FormControlLabel,
@@ -231,6 +232,7 @@ export default function Input4Report() {
           (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
         )
       : undefined;
+      console.log('finalLiftStatus',finalLiftStatus)
     const finalLiftType = !!selectLiftTypeOptions.length
       ? selectLiftTypeOptions.reduce(
           (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
@@ -370,7 +372,10 @@ export function EnhancedTableHead(props) {
     <TableHead>
       <TableRow>
         {!noCheckbox && (
-          <TableCell padding="checkbox">
+          <TableCell   sx={{
+            borderLeft:
+            "1px solid rgba(224, 224, 224, 1)",
+          }} padding="checkbox">
             <Checkbox
               color="primary"
               indeterminate={numSelected > 0 && numSelected < rowCount}
@@ -390,6 +395,10 @@ export function EnhancedTableHead(props) {
               align={headCell.numeric ? "right" : "left"}
               padding={headCell.disablePadding ? "none" : "normal"}
               sortDirection={orderBy === headCell.id ? order : false}
+              sx={{
+                borderLeft:
+                "1px solid rgba(224, 224, 224, 1)",
+              }}
             >
               {headCell.sortable ? (
                 <TableSortLabel
@@ -550,7 +559,10 @@ export function TreeTable(props) {
         selected={isItemSelected}
       >
         {!noCheckbox && (
-          <TableCell padding="checkbox">
+          <TableCell   sx={{
+            borderLeft:
+            "1px solid rgba(224, 224, 224, 1)",
+          }} padding="checkbox">
             <Checkbox
               onClick={(event) => onClick(event, row.EVENT_ID ?? row.LIFT_ID)}
               color="primary"
@@ -571,6 +583,10 @@ export function TreeTable(props) {
                 id={labelId}
                 scope="row"
                 padding="none"
+                sx={{
+                  borderLeft:
+                  "1px solid rgba(224, 224, 224, 1)",
+                }}
               >
                 {
                   <>
@@ -592,11 +608,17 @@ export function TreeTable(props) {
                 </IconButton>
               </TableCell>
             ) : head?.id === "TOTAL_BINS" ? (
-              <TableCell style={getLanguageBasedAlignmentTable()}>
+              <TableCell   sx={{
+                borderLeft:
+                "1px solid rgba(224, 224, 224, 1)",
+              }} style={getLanguageBasedAlignmentTable()}>
                 {row["TOTAL_BINS"] ?? "-"}
               </TableCell>
             ) : head?.id === "actions" ? (
-              <TableCell style={getLanguageBasedAlignmentTable()}>
+              <TableCell   sx={{
+                borderLeft:
+                "1px solid rgba(224, 224, 224, 1)",
+              }} style={getLanguageBasedAlignmentTable()}>
                 <Button
                   id="demo-customized-button"
                   aria-controls={open ? "demo-customized-menu" : undefined}
@@ -641,12 +663,18 @@ export function TreeTable(props) {
               head?.id.includes("END_TIME") ||
               head?.id.includes("EVENT_START") ||
               head?.id.includes("EVENT_END") ? (
-              <TableCell style={getLanguageBasedAlignmentTable()}>
+              <TableCell   sx={{
+                borderLeft:
+                "1px solid rgba(224, 224, 224, 1)",
+              }} style={getLanguageBasedAlignmentTable()}>
                 {/* {moment(row[head?.id]).format("YYYY-MM-DD, HH:mm:ss")} */}
                 {row[head?.id]}
               </TableCell>
             ) : (
-              <TableCell style={getLanguageBasedAlignmentTable()}>
+              <TableCell   sx={{
+                borderLeft:
+                "1px solid rgba(224, 224, 224, 1)",
+              }} style={getLanguageBasedAlignmentTable()}>
                 {row[head?.id]}
               </TableCell>
             )
@@ -1327,16 +1355,18 @@ export function EnhancedTableToolbar(props) {
       </Button> */}
 
       {tabValue === 0 && (
-        <Button
-          variant="outlined"
-          sx={{ ml: 2, textDecoration: "none" }}
-          onClick={() => generateDoc()}
-          disabled={pendingTask || loading || checkPendingProcess()}
-        >
-          {pendingTask || checkPendingProcess()
-            ? "Generating"
-            : translate("Save_as_XLS")}
-        </Button>
+       
+         <Button
+         variant="outlined"
+         endIcon={<img src={downloadReport} alt={'icon'} />}
+         sx={{ ml: 2, textDecoration: "none",whiteSpace:'nowrap' }}
+         onClick={() => generateDoc()}
+         disabled={pendingTask || loading || checkPendingProcess()}
+       >
+    {pendingTask || checkPendingProcess()
+           ? "Generating"
+           : translate("Download")}
+       </Button>
       )}
     </Toolbar>
   );

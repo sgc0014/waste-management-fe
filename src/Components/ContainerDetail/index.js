@@ -172,8 +172,7 @@ function SimpleDialog(props) {
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Last updated')}</StyledTypo1>
                 <StyledTypo2>
-                  {console.log('containerAllDetails?.UPDATED_AT', containerAllDetails?.UPDATED_AT)}
-                  {moment.utc(containerAllDetails?.UPDATED_AT)
+                 {moment.utc(containerAllDetails?.UPDATED_AT)
                     .tz("Israel")
                     .format("LT ddd, MMM DD") ?? "-"}
                 </StyledTypo2>
@@ -280,6 +279,14 @@ function SimpleDialog(props) {
               justifyContent={"space-between"}
             >
               <Box sx={{ display: "flex", gap: "10px" }}>
+                <StyledTypo4
+                  onClick={() => handlePeriodChange("daily")}
+                  sx={{ color: `${period === "daily" && "#7D5AF9"}` }}
+                >
+
+                  {translate('Daily')}
+
+                </StyledTypo4>
                 <StyledTypo4
                   onClick={() => handlePeriodChange("week")}
                   sx={{ color: `${period === "week" && "#7D5AF9"}` }}

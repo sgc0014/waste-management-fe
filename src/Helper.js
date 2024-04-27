@@ -8,6 +8,7 @@ export const thresholdType = [
   // { label: 'Pickup', value: 'SINCE_LAST_PICKUP' }
 ];
 
+
 export const pickUpRepeat = [
   { label: 'Day', value: 'DAY' },
   { label: 'Week', value: 'WEEK' },
@@ -40,6 +41,7 @@ export function CheckIsItAccessible(type, module) {
   //   if (type === "menu" && permissions?.[module]) {
   if (type === 'menu' && permissions?.view) {
     res = true;
+    
   } else if (type === 'add' && permissions?.add) {
     res = true;
   } else if (type === 'change' && permissions?.change) {
@@ -143,6 +145,16 @@ export function convertFileToBase64(file, callback) {
   reader.readAsDataURL(file);
 }
 
+export const filterHeaderByGroupBy=(arr,group_by)=>{
+  if(group_by?.value === 'zone'){
+   return arr.filter(d => d !== 'CITY')
+  }
+  if(group_by?.value === 'city'){
+    return arr.filter(d => d !== 'ZONE')
+   }
+
+   return arr
+} 
 export const randomId = function (length = 6) {
   return Math.random()
     .toString(36)
@@ -178,22 +190,38 @@ export const MenuProps = {
   PaperProps: {
     style: {
       maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250
+      width: 250,
+      direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'
+
     }
   }
 };
-
-
-export const filterHeaderByGroupBy=(arr,group_by)=>{
-  if(group_by?.value === 'zone'){
-   return arr.filter(d => d !== 'CITY')
+export const conditionForVisibility = (type,selectedCity,selectedZone,selectedRegion,selectedSite) => {
+  if (selectedCity.length === 0 && selectedZone.length === 0 && selectedRegion.length === 0 && selectedSite.length === 0) {
+    return true;
   }
-  if(group_by?.value === 'city'){
-    return arr.filter(d => d !== 'ZONE')
-   }
+  if (selectedCity.length !== 0 && selectedZone.length !== 0 && selectedRegion.length !== 0 && selectedSite.length !== 0) {
+    return true;
+  }
+  if (selectedCity.length !== 0 && type === "city") {
+    return true;
+  }
+  if (selectedZone.length !== 0 && type !== "city" && selectedRegion.length === 0 && selectedSite.length === 0) {
+    return true;
+  }
+  if (selectedRegion.length !== 0 && type === "region") {
+    return true;
+  }
+  if (selectedSite.length !== 0 && type === "site") {
+    return true;
+  }
+  return null;
+};
 
-   return arr
-} 
+
+
+
+ 
 
 // From https://bitbucket.org/atlassian/atlaskit-mk-2/raw/4ad0e56649c3e6c973e226b7efaeb28cb240ccb0/packages/core/select/src/data/countries.js
 export const countries = [

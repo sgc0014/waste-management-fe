@@ -42,11 +42,18 @@ export const EditZone = ({
   const dispatch = useDispatch();
 
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
+  const { getAllZoneTypeResponse } = useSelector((state) => state.zoneReducer);
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setEditCustomers(selectedCustomerList);
+    setEditSelectedVehicle([])
+    seteditSelectedVehicleGroups([])
+    setEditCities([])
     const customerIds = selectedCustomerList.map((el) => el?.id);
-
+    seteditSelectedVehicleGroups([])
+    setEditSelectedVehicle([])
+    setEditCities([])
+    setEditZoneType('')
     if (
       customerIds.length > 0 &&
       CheckIsItAccessible('assignCustomer', 'customer')
@@ -77,19 +84,25 @@ export const EditZone = ({
             aria-label="Default select example"
             onChange={(e) => setEditZoneType(e.target.value)}
             disabled={!MapEditMode}
+            value={EditZoneType}
           >
             <option>{translate('Select_Zone_Type')}</option>
-            {allZoneType?.results?.map((data, index) => {
-              return (
-                <option
-                  key={index}
-                  value={data.id}
-                  selected={EditZoneType === data.id}
-                >
-                  {data.name}
-                </option>
-              );
-            })}
+            {
+                  EditCustomers && !!EditCustomers.length ?
+                  getAllZoneTypeResponse?.results?.map((data, index) => {
+                    return (
+                      <option key={index} value={data.id}>
+                        {data.name}
+                      </option>
+                    );
+                  }):
+                  allZoneType?.results?.map((data, index) => {
+                    return (
+                      <option key={index} value={data.id}>
+                        {data.name}
+                      </option>
+                    );
+                  })}
           </Form.Select>
         </div>
         <div className="zone-map-right">

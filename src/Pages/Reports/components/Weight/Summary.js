@@ -10,7 +10,7 @@ import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '.';
 import { translate } from '../../../../helpers/common';
-import { filterReport } from '../../../../Redux/Action/filterAction';
+import { filterReport, setAllFilter } from '../../../../Redux/Action/filterAction';
 
 function Summary({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState('desc');
@@ -22,79 +22,51 @@ function Summary({ tabValue, setTabValue, filterParamsData }) {
 
   const {
     weightReport: { summary: reportsData },
-    group_by
+    group_by,
+    weightReport_detailed_hideHeaders,
+    weightReport_main_hideHeaders,
+    weightReport_summary_hideHeaders,
   } = useSelector((state) => state.filterReducer);
 
   const rows = reportsData?.data ?? [];
 
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: group_by?.value.toUpperCase(),
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate(group_by?.value.toUpperCase()),
-      visible: true,
-      sortKey: group_by?.value.toUpperCase()
-    },
-    {
-      id: 'SITE_ENTRANCE',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('SITE_ENTRANCE'),
-      visible: true,
-      sortKey: 'SITE_ENTRANCE'
-    },
-    {
-      id: 'SITE_EXIT',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('SITE_EXIT'),
-      visible: true,
-      sortKey: 'SITE_EXIT'
-    },
-    {
-      id: 'ENTER_TIMESTAMP',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('ENTER_TIMESTAMP'),
-      visible: true,
-      sortKey: 'ENTER_TIMESTAMP'
-    },
+  const [headCells, setHeadCells] = React.useState(
+  []);
 
-    {
-      id: 'EXIT_TIMESTAMP',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EXIT_TIMESTAMP'),
-      visible: true,
-      sortKey: 'EXIT_TIMESTAMP'
-    },
+  useEffect(() => {
+    if (headCells) {
+      let filteredCells = headCells
+        .filter((el) => !el?.visible)
+        .map((d) => d?.id);
 
-    {
-      id: 'TOTAL_NET_COLLECTED',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('TOTAL_NET_COLLECTED'),
-      visible: true,
-      sortKey: 'TOTAL_NET_COLLECTED'
-    },
-    {
-      id: 'TOTAL COLLECTED',
-      numeric: false,
-      disablePadding: false,
-      sortable: true,
-      label: translate('NET_COLLECTED'),
-      visible: true,
-      sortKey: 'NET_COLLECTED'
+      let queryParams = {
+        weightReport_summary_hideHeaders: filteredCells,
+        weightReport_detailed_hideHeaders,
+        weightReport_main_hideHeaders,
+        
+      };
+      dispatch(
+        setAllFilter({
+          weightReport_summary_hideHeaders: filteredCells,
+        })
+      );
+
+      if (!!filteredCells.length) {
+        const queryString = Object.keys(queryParams)
+          .filter((key) => queryParams[key] !== undefined)
+          .map((key) => key + "=" + queryParams[key].join(":"))
+          .join("&");
+        let currentURL =
+          window &&
+          window.location.protocol +
+            "//" +
+            window.location.host +
+            window.location.pathname +
+            `${window.location.search + "&" + queryString}`;
+        window.history.pushState({ path: currentURL }, "", currentURL);
+      }
     }
-  ]);
-
+  }, [headCells, reportsData?.data]);
   useEffect(() => {
     setHeadCells([
       {
@@ -103,7 +75,7 @@ function Summary({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate(group_by?.value.toUpperCase()),
-        visible: true,
+        visible: weightReport_summary_hideHeaders?.includes(group_by?.value.toUpperCase())?false:true,
         sortKey: group_by?.value.toUpperCase()
       },
       {
@@ -112,7 +84,7 @@ function Summary({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate('SITE_ENTRANCE'),
-        visible: true,
+        visible: weightReport_summary_hideHeaders?.includes("SITE_ENTRANCE")?false:true,
         sortKey: 'SITE_ENTRANCE'
       },
       {
@@ -121,7 +93,7 @@ function Summary({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate('SITE_EXIT'),
-        visible: true,
+        visible: weightReport_summary_hideHeaders?.includes("SITE_EXIT")?false:true,
         sortKey: 'SITE_EXIT'
       },
       {
@@ -130,7 +102,7 @@ function Summary({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate('ENTER_TIMESTAMP'),
-        visible: true,
+        visible: weightReport_summary_hideHeaders?.includes("ENTER_TIMESTAMP")?false:true,
         sortKey: 'ENTER_TIMESTAMP'
       },
 
@@ -140,7 +112,7 @@ function Summary({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate('EXIT_TIMESTAMP'),
-        visible: true,
+        visible: weightReport_summary_hideHeaders?.includes("EXIT_TIMESTAMP")?false:true,
         sortKey: 'EXIT_TIMESTAMP'
       },
 
@@ -150,7 +122,7 @@ function Summary({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate('TOTAL_NET_COLLECTED'),
-        visible: true,
+        visible: weightReport_summary_hideHeaders?.includes("TOTAL_NET_COLLECTED")?false:true,
         sortKey: 'TOTAL_NET_COLLECTED'
       },
       {
@@ -159,11 +131,11 @@ function Summary({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate('TOTAL_COLLECTED'),
-        visible: true,
+        visible: weightReport_summary_hideHeaders?.includes("NET_COLLECTED")?false:true,
         sortKey: 'NET_COLLECTED'
       }
     ]);
-  }, [group_by]);
+  }, [group_by,reportsData?.data]);
 
   const dispatch = useDispatch();
 
@@ -246,12 +218,13 @@ function Summary({ tabValue, setTabValue, filterParamsData }) {
         headCells,
         headCells.filter((head) => head?.visible).map((el) => el?.id)
       )}
-      <TableContainer>
+      <TableContainer  sx={{ maxHeight: 'calc(100vh - 279px)' }}>
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
           size={'medium'}
           key={rows.length}
+          stickyHeader
         >
           <EnhancedTableHead
             numSelected={selected.length}

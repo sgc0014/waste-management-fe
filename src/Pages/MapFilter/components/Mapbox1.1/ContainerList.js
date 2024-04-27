@@ -1,5 +1,12 @@
 import CustomCheckbox from "@/Components/CustomCheckbox";
-import { Close, FilterAlt, Search } from "@mui/icons-material";
+import {
+  Close,
+  DateRange,
+  Done,
+  FilterAlt,
+  KeyboardArrowDown,
+  Search,
+} from "@mui/icons-material";
 import {
   Box,
   Button,
@@ -18,6 +25,8 @@ import {
   TableRow,
   TextField,
   styled,
+  List,
+  ListItemButton,
 } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import moment from "moment";
@@ -30,19 +39,23 @@ import {
 } from "../../../../Redux/Action/mapAction";
 import offlineContainer from "../../../../assets/images/offlineContainer.svg";
 import onlineContainer from "../../../../assets/images/onlineContainer.svg";
-import FilterHeader from "./FilterHeader";
 import FilterCalendar from "./FilterCalendar";
 import CustomSwitch from "@/Pages/Reports/components/CustomSwitch";
 import { translate } from "@/helpers/common";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
+import { IOSSwitch } from "@/Components/StyledSwitch";
+import FilterDestinations from "./FilterDestination";
+import Expand from "./components/Expand";
 
-export default function VehicleList({ setZoom }) {
+export default function VehicleList({ setZoom, containerSelectedFill,
+  setContainerSelectedFill }) {
   const {
     container: { total, containerlist: containersList },
     searchContainer: search,
     searchType,
     containerPageData,
     containerHeadCells: headCells,
+   
   } = useSelector((state) => state.mapReducer);
   console.log("search", search);
   const dispatch = useDispatch();
@@ -79,20 +92,56 @@ export default function VehicleList({ setZoom }) {
     dispatch(setAllFilter({ searchContainer: word }));
   };
 
+  const handleChangeType = (newType) => {
+    console.log("newType", newType);
+    dispatch(
+      setAllFilter({
+        searchType: newType,
+
+        containerPageData: true,
+      })
+    );
+
+    dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType));
+  };
   return (
     <div>
-      <Box p={"10px"} mb={"10px"}></Box>
-      <Divider />
+      <FilterDestinations setZoom={setZoom} handleFilter={handleFilter} />
+      <Expand
+          defaultValue={true}
 
-      <FilterHeader setZoom={setZoom} handleFilter={handleFilter} />
-      <Box
+        ExpandView={
+          <Box
         p={"18px 0"}
         display={"flex"}
         alignItems={"center"}
-        justifyContent={"flex-start"}
+        justifyContent={"space-around"}
       >
         <FilterCalendar setZoom={setZoom} />
+        <Box
+          display={"flex"}
+          alignItems={"center"}
+          justifyContent={"center"}
+          width={"100%"}
+          gap={"26px"}
+        >
+         
+        </Box>
       </Box>
+        }
+        CollapseView={
+          <Box display={"flex"} alignItems={"center"} gap={"4px"}>
+            <DateRange />
+            <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
+        
+              {translate('Select Date')}
+
+            </Typography>
+          </Box>
+        }
+      />
+
+     
 
       <VehicleCollapse
         pageData={containerPageData}
@@ -106,6 +155,8 @@ export default function VehicleList({ setZoom }) {
         setSearch={setSearch}
         headCells={headCells}
         setHeadCells={setHeadCells}
+        setContainerSelectedFill={setContainerSelectedFill}
+        containerSelectedFill={containerSelectedFill}
       />
     </div>
   );
@@ -142,10 +193,14 @@ export const VehicleCollapse = ({
   pageData,
   headCells,
   setHeadCells,
+  setContainerSelectedFill,
+  containerSelectedFill
+ 
 }) => {
   const dispatch = useDispatch();
   const [openDialog, setOpenDialog] = React.useState(false);
   const [pageEvents, setPageEvents] = React.useState(false);
+  const [selectedFill, setSelectedFill] = React.useState(containerSelectedFill);
 
   const handlePagination = (e, value) => {
     console.log("value", value);
@@ -207,8 +262,28 @@ export const VehicleCollapse = ({
   const handleClose = () => {
     setAnchorEl(null);
   };
+const options = [
+  {name:"Greater Than",value:">"},
+  {name:"Less Than",value:"<"},
+ {name: "Is Equal To",value:"="},
+  {name:"In Between",value:"><"},
+]
+  const [containerValue, setContainerValue] = React.useState([null,null]);
+  const [rangeValue, setRangeValue] = React.useState("");
+
+  const [anchorEl1, setAnchorEl2] = React.useState(null);
+
+  const handleClick1 = (event) => {
+    setAnchorEl2(event.currentTarget);
+  };
+  const handleClose1 = () => {
+    setAnchorEl2(null);
+  };
 
   const open = Boolean(anchorEl);
+  const open1 = Boolean(anchorEl1);
+
+ 
   return (
     <Box>
       <Detail
@@ -222,10 +297,24 @@ export const VehicleCollapse = ({
         justifyContent={"space-around"}
         pt={"30px"}
       >
+        <div className="filter-box">
+          <Button
+            type="button"
+            className="btn btn-filter btn"
+            onClick={handleClick}
+            style={{ width: "100px" }}
+            startIcon={<FilterAlt />}
+          >
+            <Typography fontSize={"14px"} textTransform={"none"}>
+              {translate('Filter')}
+            </Typography>
+          </Button>
+        </div>
         <TextField
           sx={{
-            maxWidth: "160px",
+            width: "534px",
             mr: "10px",
+            ml: "10px",
           }}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -238,7 +327,7 @@ export const VehicleCollapse = ({
               </InputAdornment>
             ),
             style: {
-              height: "35px",
+              height: "44px",
               borderRadius: "7px",
             },
           }}
@@ -247,12 +336,17 @@ export const VehicleCollapse = ({
           display={"flex"}
           alignItems={"center"}
           justifyContent={"space-around"}
+          width={"100%"}
         >
           <FormGroup>
             <FormControlLabel
-              style={{ marginRight: "7px" }}
+              style={{
+                marginRight: "7px",
+                flexDirection: "column",
+                gap: "3px",
+              }}
               control={
-                <CustomCheckbox
+                <IOSSwitch
                   checked={type === "All"}
                   onChange={() => {
                     handleChangeType("All");
@@ -260,105 +354,65 @@ export const VehicleCollapse = ({
                 />
               }
               label={
-                <Typography
-                  sx={{ opacity: true ? 1 : "0.4", fontSize: "12px" }}
-                >
-                  {translate("ALL")}
+                <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                  {translate("All")}
                 </Typography>
               }
             />
           </FormGroup>
           <FormGroup>
             <FormControlLabel
-              style={{ marginRight: "7px" }}
+              style={{
+                marginRight: "7px",
+                flexDirection: "column",
+                gap: "3px",
+              }}
               control={
-                <CustomCheckbox
+                <IOSSwitch
                   checked={type === "Online"}
-                  onChange={() => {
-                    handleChangeType("Online");
+                  onChange={(e) => {
+                    if (type === "Online") {
+                      handleChangeType("Offline");
+                    } else {
+                      handleChangeType("Online");
+                    }
                   }}
                 />
               }
               label={
-                <Box display={"flex"} gap={"2px"} alignItems={"center"}>
-                  <img src={onlineContainer} alt="logo-img" />
-                  <Typography
-                    sx={{ opacity: false ? 1 : "0.4", fontSize: "10px" }}
-                  >
-                    {translate("ONLINE")}
-                  </Typography>
-                </Box>
+                <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                  {type === "Online"
+                    ? translate("Online")
+                    : translate("Offline")}
+                </Typography>
               }
             />
           </FormGroup>
           <FormGroup>
             <FormControlLabel
-              style={{ marginRight: "7px" }}
+              style={{
+                marginRight: "7px",
+                flexDirection: "column",
+                gap: "3px",
+              }}
               control={
-                <CustomCheckbox
-                  color={"success"}
-                  checked={type === "Offline"}
-                  onChange={() => {
-                    handleChangeType("Offline");
-                  }}
-                />
-              }
-              label={
-                <Box display={"flex"} gap={"2px"} alignItems={"center"}>
-                  <img src={offlineContainer} alt="logo-img" />
-                  <Typography
-                    sx={{ opacity: false ? 1 : "0.4", fontSize: "10px" }}
-                  >
-                    {translate("OFFLINE")}
-                  </Typography>
-                </Box>
-              }
-            />
-          </FormGroup>
-          <FormGroup>
-            <FormControlLabel
-              style={{ marginRight: "7px" }}
-              control={
-                <CustomCheckbox
+                <IOSSwitch
                   checked={type === "collected"}
-                  onChange={() => {
-                    handleChangeType("collected");
+                  onChange={(e) => {
+                    if (type === "collected") {
+                      handleChangeType("notCollected");
+                    } else {
+                      handleChangeType("collected");
+                    }
                   }}
                 />
               }
               label={
-                <Box display={"flex"} gap={"2px"} alignItems={"center"}>
-                  <img src={onlineContainer} alt="logo-img" />
-                  <Typography
-                    sx={{ opacity: false ? 1 : "0.4", fontSize: "10px" }}
-                  >
-                    {translate("Collected")}{" "}
-                  </Typography>
-                </Box>
-              }
-            />
-          </FormGroup>
-          <FormGroup>
-            <FormControlLabel
-              style={{ marginRight: "7px" }}
-              control={
-                <CustomCheckbox
-                  color={"success"}
-                  checked={type === "notCollected"}
-                  onChange={() => {
-                    handleChangeType("notCollected");
-                  }}
-                />
-              }
-              label={
-                <Box display={"flex"} gap={"2px"} alignItems={"center"}>
-                  <img src={offlineContainer} alt="logo-img" />
-                  <Typography
-                    sx={{ opacity: false ? 1 : "0.4", fontSize: "10px" }}
-                  >
-                    {translate("Not Collected")}{" "}
-                  </Typography>
-                </Box>
+                <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                  {type === "collected"
+                    ? translate("Collected")
+                    : translate("Uncollected")}
+                </Typography>
               }
             />
           </FormGroup>
@@ -371,50 +425,7 @@ export const VehicleCollapse = ({
         pt={"10px"}
       >
         <div />
-        {/* {type !== "All" && (
-          <Box
-            display={"flex"}
-            alignItems={"center"}
-            justifyContent={"space-around"}
-          >
-            <FormGroup>
-              <Stack direction="row" spacing={1} alignItems="center">
-                <Typography
-                  sx={{ opacity: false ? 1 : "0.4", fontSize: "10px" }}
-                >
-                  {"All data"}
-                </Typography>
-
-                <CustomSwitch
-                  checked={pageData}
-                  onChange={() => {
-                    dispatch(setAllFilter({ containerPageData: !pageData }));
-                    dispatch(
-                      onFetchContainerStart(city, page, (page - 1) * 10, type)
-                    );
-                  }}
-                  inputProps={{ "aria-label": "ant design" }}
-                />
-                <Typography
-                  sx={{ opacity: false ? 1 : "0.4", fontSize: "10px" }}
-                >
-                  {"Page data"}
-                </Typography>
-              </Stack>
-            </FormGroup>
-          </Box>
-        )} */}
       </Box>
-      <div className="filter-box">
-        <Button
-          type="button"
-          className="btn btn-filter btn"
-          onClick={handleClick}
-          style={{ width: "64px" }}
-        >
-          <FilterAlt />
-        </Button>
-      </div>
 
       <Popover
         open={open}
@@ -430,10 +441,13 @@ export const VehicleCollapse = ({
             boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
             borderRadius: "6px",
             marginTop: "6px",
-            padding: "24px 2px 2px 19px",
+            padding:localStorage.getItem('language') === 'he' ?"24px 24px 2px 2px" : "24px 2px 2px 19px",
             width: "209px",
+            direction:localStorage.getItem('language') === 'he' ?'rtl':'ltr'
+            
           },
         }}
+        sx={{zIndex:99999}}
       >
         <Box display={"flex"} flexDirection={"column"}>
           <Box
@@ -469,27 +483,182 @@ export const VehicleCollapse = ({
           ))}
         </Box>
       </Popover>
-      <Box maxHeight={"50vh"} sx={{ overflowX: "auto" }}>
-        <Table>
+      <Box maxHeight={"calc(100vh - 520px)"} sx={{ overflowX: "auto" }}>
+        <Table stickyHeader>
           <TableHead>
             <TableRow>
               {headCells
                 ?.filter((el) => el?.visible)
-                .map((head) => (
-                  <TableCell
-                    style={{
-                      textAlign:
-                        localStorage.getItem("language") === "he"
-                          ? "right"
-                          : "left",
-                    }}
-                    sortDirection={"asc"}
-                  >
-                    <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                      {head?.label}
-                    </Typography>
-                  </TableCell>
-                ))}
+                .map((head) =>
+                  head?.id === "ACTUAL_VOLUME" ? (
+                    <TableCell sortDirection={"asc"}>
+                      <Box display={'flex'} alignItems={'center'} gap={'2px'}>
+
+                      <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
+                        {head?.label}
+                      </Typography>
+                      <Box>
+                        <Box
+                          width={"100%"}
+                          justifyContent={"end"}
+                          flex={1}
+                          display={"flex"}
+                          alignItems={"center"}
+                          gap={"0"}
+                          sx={{ padding: "3px 10px" }}
+                        >
+                          <IconButton
+                            disableRipple={true}
+                            onClick={handleClick1}
+                            style={{ flex: 1 }}
+                          >
+                            <svg
+                              width="12"
+                              height="8"
+                              viewBox="0 0 12 8"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M0 4.66667H8V3.33333H0M0 0V1.33333H12V0M0 8H4V6.66667H0V8Z"
+                                fill="black"
+                              />
+                            </svg>
+                          </IconButton>
+                        </Box>
+                        <Popover
+                          open={open1}
+                          anchorEl={anchorEl1}
+                          onClose={handleClose1}
+                          anchorOrigin={{
+                            vertical: "bottom",
+                            horizontal: "left",
+                          }}
+                          disableScrollLock={true}
+                          PaperProps={{
+                            sx: {
+                              boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                              borderRadius: "6px",
+                              marginTop: "6px",
+                              padding: "8px 4px 5px 4px",
+                              width: "170px",
+                              position: "relative",
+                              zIndex:99999,
+                              direction:localStorage.getItem('language') === 'he' ?'rtl':'ltr'
+                            },
+                          }}
+                          sx={{
+                            zIndex:99999
+                          }}
+                        >
+                          <AnchorPopOver
+                            title={"Add"}
+                            name={"Empty"}
+                            selected={selectedFill}
+                            options={["Empty", "Partial", "Full"]}
+                            handleClickRemove={() => {
+                              setSelectedFill("");
+
+                            }}
+                            handleClickOption={(data) => {
+                              setSelectedFill(data);
+
+                            }}
+                         
+                           
+                          />
+                          <Box p={"5px 0"}>
+                            <Divider />
+                          </Box>
+                          <AnchorPopOver
+                            title={"Add "}
+                            name={"Greater than"}
+                            selected={rangeValue?.name}
+                            options={options}
+                            nestedOptions={true}
+                            handleClickRemove={(head) => {
+                              setRangeValue("");
+                            }}
+                            handleClickOption={(data) => {
+                              setRangeValue(data);
+                            }}
+                          />
+                          <Box padding={"3px 10px"}>
+                            <TextField
+                              value={containerValue[0]}
+                              onChange={(e) => setContainerValue(prev => [e.target.value,prev[1]])}
+                              InputProps={{
+                                style: {
+                                  borderRadius: "7px",
+                                },
+                              }}
+                              size="small"
+                              placeholder={translate("60")}
+                            />
+                            {rangeValue?.name === "In Between" && (
+                              <>
+                                <Typography fontSize={"12px"}>{translate('and')}</Typography>
+                                <TextField
+                                  value={containerValue[1]}
+                              onChange={(e) => setContainerValue(prev => [prev[0],e.target.value])}
+
+                                  InputProps={{
+                                    style: {
+                                      borderRadius: "7px",
+                                      border: "1px solid #E9E9ED",
+                                    },
+                                  }}
+                                  size="small"
+                                  placeholder={translate("60")}
+                                />
+                              </>
+                            )}
+                            <Box
+                              display={"flex"}
+                              gap={"10px"}
+                              alignItems={"center"}
+                              p={"10px 0 0 0"}
+                            >
+                              <Button
+                                fullWidth
+                                variant={"outlined"}
+                                color="primary"
+                                onClick={() => {
+                                  handleClose1();
+                                  setContainerSelectedFill(selectedFill)
+                                  dispatch(
+                                    setAllFilter({
+                                      containerRangeSymbol: rangeValue ?rangeValue?.value : null,
+                                      containerRangeValue:containerValue
+                                    })
+                                  );
+    dispatch(onFetchContainerStart());
+
+                                }}
+                                style={{padding:'8px 0',marginTop:'5px'}}
+                              >
+                                <Typography
+                                  fontSize={"14px"}
+                                  textTransform={"none"}
+                                >
+                                  {translate('Apply')}
+                                </Typography>
+                              </Button>
+                            </Box>
+                          </Box>
+                        </Popover>
+                      </Box>
+                      </Box>
+
+                    </TableCell>
+                  ) : (
+                    <TableCell sortDirection={"asc"}>
+                      <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
+                        {head?.label}
+                      </Typography>
+                    </TableCell>
+                  )
+                )}
             </TableRow>
           </TableHead>
           <TableBody>
@@ -500,71 +669,28 @@ export const VehicleCollapse = ({
                     .filter((el) => el?.visible)
                     .map((head) =>
                       head?.id === "UPDATED_AT" ? (
-                        <TableCell
-                        
-                        style={{
-                          textAlign:
-                            localStorage.getItem("language") === "he"
-                              ? "right"
-                              : "left",
-                        }}>
+                        <TableCell>
                           {moment(data?.UPDATED_AT).format("LT ddd, MMM DD") ??
                             "-"}
                         </TableCell>
                       ) : head?.id === "LAST_PICKUP_DATE" ? (
-                        <TableCell
-                        style={{
-                          textAlign:
-                            localStorage.getItem("language") === "he"
-                              ? "right"
-                              : "left",
-                        }}>
+                        <TableCell>
                           {moment(data?.LAST_PICKUP_DATE).format(
                             "LT ddd, MMM DD"
                           ) ?? "-"}
                         </TableCell>
                       ) : head?.id === "CUSTOMER_NAME" ? (
-                        <TableCell
-                        style={{
-                          textAlign:
-                            localStorage.getItem("language") === "he"
-                              ? "right"
-                              : "left",
-                        }}>{data?.CUSTOMER_NAME ?? "-"}</TableCell>
+                        <TableCell>{data?.CUSTOMER_NAME ?? "-"}</TableCell>
                       ) : head?.id === "ACTUAL_VOLUME" ? (
-                        <TableCell
-                        style={{
-                          textAlign:
-                            localStorage.getItem("language") === "he"
-                              ? "right"
-                              : "left",
-                        }}>
+                        <TableCell>
                           {Math.round(data?.ACTUAL_VOLUME) ?? "-"}%
                         </TableCell>
                       ) : head?.id === "address" ? (
-                        <TableCell
-                        style={{
-                          textAlign:
-                            localStorage.getItem("language") === "he"
-                              ? "right"
-                              : "left",
-                        }}>{data?.CONTAINER_ADDRESS ?? "-"}</TableCell>
+                        <TableCell>{data?.CONTAINER_ADDRESS ?? "-"}</TableCell>
                       ) : head?.id === "CONTAINER_TYPE" ? (
-                        <TableCell
-                        style={{
-                          textAlign:
-                            localStorage.getItem("language") === "he"
-                              ? "right"
-                              : "left",
-                        }}>{data?.CONTAINER_TYPE ?? "-"}</TableCell>
+                        <TableCell>{data?.CONTAINER_TYPE ?? "-"}</TableCell>
                       ) : head?.id === "container_id" ? (
-                        <TableCell
-                        style={{
-                          textAlign:
-                            localStorage.getItem("language") === "he"
-                              ? "right"
-                              : "left",
-                        }} key={data?.container_id}>
+                        <TableCell key={data?.container_id}>
                           <Box
                             display={"flex"}
                             alignItems={"center"}
@@ -626,5 +752,122 @@ export const VehicleCollapse = ({
         </Box>
       }
     </Box>
+  );
+};
+
+const AnchorPopOver = ({
+  options,
+  selected,
+  nestedOptions = false,
+  singleSelect = false,
+  previewMode = false,
+  handleClickRemove,
+  handleClickOption,
+}) => {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  console.log("previewMode", previewMode);
+
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const [selectedOptions, setSelectedOptions] = React.useState([]);
+  React.useEffect(() => {
+    if (selected) {
+      setSelectedOptions(selected);
+    }
+  }, [selected]);
+
+
+  const [search, setSearch] = React.useState("");
+
+  return (
+    <>
+      <Box width={"100%"} sx={{ padding: "3px 10px" }}>
+        <Box
+          bgcolor={"grey2.main"}
+          padding={"10px 3px"}
+          display={"flex"}
+          alignItems={"center"}
+          justifyContent={"space-between"}
+          onClick={handleClick}
+          borderRadius={"5px"}
+        >
+          <Box display={"flex"} pl={"4px"} alignItems={"center"} gap={"4px"}>
+            <Typography
+              fontSize={"12px"}
+              sx={{
+                color: (theme) =>
+                  selected
+                    ? theme.palette.success.main
+                    : theme.palette.grey4.main,
+              }}
+            >
+              {selected ? translate(selected) : translate("Select Measure")}
+            </Typography>
+            {selected ? <Done fontSize="small" color="success" /> : <></>}
+          </Box>
+          <KeyboardArrowDown />
+        </Box>
+      </Box>
+      <Popover
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "left",
+        }}
+        disableScrollLock={true}
+        PaperProps={{
+          sx: {
+            boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+            borderRadius: "6px",
+            marginTop: "6px",
+            padding: "13px 10px 8px 10px",
+
+            width: "110px",
+          },
+        }}
+        sx={{
+          zIndex:99999
+
+        }}
+      >
+        <List>
+          {options.map((data) => (
+            <ListItemButton
+              onClick={() => {
+                if (nestedOptions ?  selected === data?.name : selected === data) {
+                  handleClickRemove(data);
+                } else {
+                  handleClickOption(data);
+                }
+                handleClose()
+
+              }}
+              style={{ paddingLeft: "5px", paddingRight: "5px" }}
+            >
+              <Typography
+                fontSize={"12px"}
+                sx={{ color: (theme) => theme.palette.grey4.main }}
+              >
+                {nestedOptions ? translate(data?.name): translate(data)}
+              </Typography>
+            </ListItemButton>
+          ))}
+        </List>
+      </Popover>
+    </>
   );
 };

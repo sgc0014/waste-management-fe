@@ -41,7 +41,9 @@ export default function useSetFilterFromQuery() {
         }
         return null;
       };
-
+console.log('tttt', getDataFromQuery("selectedDateName", false) &&
+getDataFromQuery("dateFrom", false) &&
+getDataFromQuery("dateTo", false))
       const queryParams = {
         isDynamicDate: getDataFromQuery("isDynamicDate", false, true),
         isFlexible: searchParams.get("isFlexible") === "true" ? true : false,
@@ -111,6 +113,24 @@ export default function useSetFilterFromQuery() {
         defaultDateFrom: getDataFromQuery("defaultDateFrom", false),
         selectLiftStatusOptions: getDataFromQuery("selectLiftStatusOptions"),
         dashboardType: getDataFromQuery("dashboardType", false),
+        reportsData_summary_hideHeaders: getDataFromQuery("reportsData_summary_hideHeaders") ? getDataFromQuery("reportsData_summary_hideHeaders")  : [],
+        reportsData_detailed_hideHeaders: getDataFromQuery("reportsData_detailed_hideHeaders") ? getDataFromQuery("reportsData_detailed_hideHeaders")  : [],
+        reportsData_main_hideHeaders: getDataFromQuery("reportsData_main_hideHeaders") ? getDataFromQuery("reportsData_main_hideHeaders")  : [],
+      
+        weightReport_detailed_hideHeaders: getDataFromQuery("weightReport_detailed_hideHeaders") ? getDataFromQuery("weightReport_detailed_hideHeaders")  : [],
+        weightReport_main_hideHeaders: getDataFromQuery("weightReport_main_hideHeaders") ? getDataFromQuery("weightReport_main_hideHeaders")  : [],
+        weightReport_summary_hideHeaders: getDataFromQuery("weightReport_summary_hideHeaders") ? getDataFromQuery("weightReport_summary_hideHeaders")  : [],
+      
+        containerReport_main_hideHeaders: getDataFromQuery("containerReport_main_hideHeaders") ? getDataFromQuery("containerReport_main_hideHeaders")  : [],
+        containerReport_detailed_hideHeaders: getDataFromQuery("containerReport_detailed_hideHeaders") ? getDataFromQuery("containerReport_detailed_hideHeaders")  : [],
+        containerReport_summaryCity_hideHeaders: getDataFromQuery("containerReport_summaryCity_hideHeaders") ? getDataFromQuery("containerReport_summaryCity_hideHeaders")  : [],
+        containerReport_summaryWorkplan_hideHeaders: getDataFromQuery("containerReport_summaryWorkplan_hideHeaders") ? getDataFromQuery("containerReport_summaryWorkplan_hideHeaders")  : [],
+       
+        inputReportsData_summary_hideHeaders: getDataFromQuery("inputReportsData_summary_hideHeaders") ? getDataFromQuery("inputReportsData_summary_hideHeaders")  : [],
+        inputReportsData_main_hideHeaders: getDataFromQuery("inputReportsData_main_hideHeaders") ? getDataFromQuery("inputReportsData_main_hideHeaders")  : [],
+        inputReportsData_detailed_hideHeaders: getDataFromQuery("inputReportsData_detailed_hideHeaders") ? getDataFromQuery("inputReportsData_detailed_hideHeaders")  : [],
+
+
       };
       if (
         queryParams?.isDynamicDate &&
@@ -146,7 +166,7 @@ export default function useSetFilterFromQuery() {
         dispatch(onSelectFavorite(getDataFromQuery("id", false)));
       }
 
-      if (router.pathname.includes("dashboard")) {
+      if (router.pathname.includes("dashboard")  ) {
         dispatch(filterStart());
         // dispatch(fetchWasteBinMore())
       } else if (router.pathname.includes("reports")) {

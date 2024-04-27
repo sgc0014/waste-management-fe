@@ -229,6 +229,7 @@ function WorkpanListHeader({
 
     debouncedFunction();
   };
+  const isRtl = localStorage.getItem("language") === "he";
 
 
   return (
@@ -299,12 +300,16 @@ function WorkpanListHeader({
                 boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
                 borderRadius: "6px",
                 marginTop: "6px",
-                padding: "10px 2px 2px 19px",
+            padding:isRtl ? "10px 19px 2px 2px" : "10px 2px 2px 19px",
+
                 width: "263px",
               },
             }}
           >
-            <Box display={"flex"} flexDirection={"column"}>
+            <Box display={"flex"} flexDirection={"column"}
+        dir={isRtl ? 'rtl' : 'ltr'}
+            
+            >
               <Box
                 display={"flex"}
                 gap={"10px"}

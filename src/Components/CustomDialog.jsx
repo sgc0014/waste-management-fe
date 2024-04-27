@@ -33,9 +33,7 @@ function SimpleDialog(props) {
         <Button variant="outlined" onClick={handleClose} color="error">
           <Typography fontSize={'14px'} textTransform={'capitalize'}>
             {' '}
-            
             {translate('Decline')}
-
           </Typography>
         </Button>
       </Box>

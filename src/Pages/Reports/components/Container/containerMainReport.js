@@ -1,180 +1,295 @@
-import { Headset } from '@mui/icons-material';
-import { Table, TableBody, TableContainer, TablePagination } from '@mui/material';
-import { uniq } from 'lodash';
-import React from 'react'
-import { useDispatch, useSelector } from 'react-redux';
-import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from './containerReport';
-import { translate } from '../../../../helpers/common';
-import { filterReport } from '../../../../Redux/Action/filterAction';
+import { Headset } from "@mui/icons-material";
+import {
+  Table,
+  TableBody,
+  TableContainer,
+  TablePagination,
+} from "@mui/material";
+import { uniq } from "lodash";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  EnhancedTableHead,
+  EnhancedTableToolbar,
+  TreeTable,
+} from "./containerReport";
+import { translate } from "../../../../helpers/common";
+import {
+  filterReport,
+  setAllFilter,
+} from "../../../../Redux/Action/filterAction";
+import { conditionForVisibility } from "@/Helper";
 
-function MainReport({
-  tabValue,
-  setTabValue, filterParamsData }) {
-  const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
+function MainReport({ tabValue, setTabValue, filterParamsData }) {
+  const [order, setOrder] = React.useState("desc");
+  const [orderBy, setOrderBy] = React.useState("CREATED_AT_DATE");
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
-
-
-
   const {
-    zones,
-    destinations,
-    vechiles,
-    selectedDate,
+    containerReport: { main: reportsData },
+    containerReport_main_hideHeaders,
+    containerReport_detailed_hideHeaders,
+    containerReport_summaryCity_hideHeaders,
+    containerReport_summaryWorkplan_hideHeaders,
     selectedCity,
     selectedZone,
-    selectedVechile,
-    selectBinPosition,
-    selectBinColorOptions,
-    selectBinSizeOptions,
-    selectedCapacityOptions,
-    containerReport: {
-      main: reportsData
-    },
-    selectedMeasures,
-    selectBinPositionOptions,
-    group_by
+    selectedRegion,
+    selectedSite
   } = useSelector((state) => state.filterReducer);
-  console.log('reportsData', reportsData)
+  console.log("reportsData", reportsData);
   const rows = reportsData?.data ?? [];
 
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: 'CREATED_AT_DATE',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DATE'),
-      visible: true,
-      sortKey: 'CREATED_AT_DATE'
-    },
-    {
-      id: 'CITY',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('City'),
-      visible: true,
-      sortKey: 'CITY'
+  const [headCells, setHeadCells] = React.useState([]);
 
+  useEffect(() => {
+    if (headCells) {
+      console.log("test==>", headCells);
+      let filteredCells = headCells
+        .filter((el) => !el?.visible)
+        .map((d) => d?.id);
 
-    },
-    {
-      id: 'ZONE',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('Zone'),
-      visible: true,
-      sortKey: 'ZONE'
+      let queryParams = {
+        containerReport_main_hideHeaders: filteredCells,
+        containerReport_detailed_hideHeaders,
+        containerReport_summaryCity_hideHeaders,
+        containerReport_summaryWorkplan_hideHeaders,
+      };
+      dispatch(
+        setAllFilter({
+          containerReport_main_hideHeaders: filteredCells,
+          containerReport_detailed_hideHeaders,
+          containerReport_summaryCity_hideHeaders,
+          containerReport_summaryWorkplan_hideHeaders,
+        })
+      );
 
+      if (!!filteredCells.length) {
+        const queryString = Object.keys(queryParams)
+          .filter((key) => queryParams[key] !== undefined)
+          .map((key) => key + "=" + queryParams[key].join(":"))
+          .join("&");
+        let currentURL =
+          window &&
+          window.location.protocol +
+            "//" +
+            window.location.host +
+            window.location.pathname +
+            `${window.location.search + "&" + queryString}`;
+        window.history.pushState({ path: currentURL }, "", currentURL);
+      }
+    }
+  }, [headCells, reportsData?.data]);
 
-    },
-    {
-      id: 'REGION',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('Region'),
-      visible: true,
-      sortKey: 'REGION'
+  useEffect(() => {
+    setHeadCells([
+      {
+        id: "CREATED_AT_DATE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("DATE"),
+        visible: containerReport_main_hideHeaders?.includes("CREATED_AT_DATE")
+          ? false
+          : true,
+        sortKey: "CREATED_AT_DATE",
+      },
+      {
+        id: "CITY",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        
+        label: translate("City"),
+        visible:   (rows && !!rows.length
+          ? conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? containerReport_main_hideHeaders.includes("CITY")
+              ? false
+              : Object.keys(rows[0]).includes("CITY")
+            : false
+          : conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
 
+        sortKey: "CITY",
+      },
+      {
+        id: "ZONE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        
+        label: translate("ZONE"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? containerReport_main_hideHeaders.includes("ZONE")
+              ? false
+              : Object.keys(rows[0]).includes("ZONE")
+            : false
+          : conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
 
-    },
-    {
-      id: 'SITE',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('Site'),
-      visible: true,
-      sortKey: 'SITE'
+        sortKey: "ZONE",
+      },
+      {
+        id: "REGION",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        
+        label: translate("REGION"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "region",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? containerReport_main_hideHeaders.includes("REGION")
+              ? false
+              : Object.keys(rows[0]).includes("REGION")
+            : false
+          : conditionForVisibility(
+              "region",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
 
+        sortKey: "REGION",
+      },
+      {
+        id: "SITE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        
+        label: translate("SITE"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "site",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? containerReport_main_hideHeaders.includes("SITE")
+              ? false
+              : Object.keys(rows[0]).includes("SITE")
+            : false
+          : conditionForVisibility(
+              "site",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
 
-    },
-    // {
-    //   id: 'CODE_ID',
-    //   numeric: true,
-    //   disablePadding: false,
-    //   sortable: true,
-    //   label: translate('CODE_ID'),
-    //   visible: true,
-    //   sortKey: 'CODE_ID'
+        sortKey: "SITE",
+      },
+      // {
+      //   id: 'CODE_ID',
+      //   numeric: false,
+      //   disablePadding: false,
+      //   sortable: true,
+      //   label: translate('CODE_ID'),
+      //   visible: containerReport_main_hideHeaders?.includes('CODE_ID')?false:true,
+      //   sortKey: 'CODE_ID'
 
+      // },
 
-    // },
-
-
-    {
-      id: 'TOTAL_CONTAINERS',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('TOTAL_CONTAINERS'),
-      visible: true,
-      sortKey: 'TOTAL_CONTAINERS'
-
-
-    },
-    {
-      id: 'TOTAL_STATUS_EMPTY',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('TOTAL_STATUS_EMPTY'),
-      visible: true,
-      sortKey: 'TOTAL_STATUS_EMPTY'
-
-
-    },
-    {
-      id: 'TOTAL_STATUS_FULL',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('TOTAL_STATUS_FULL'),
-      visible: true,
-      sortKey: 'TOTAL_STATUS_FULL'
-
-
-    },
-    {
-      id: 'TOTAL_STATUS_PARTIAL',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('TOTAL_STATUS_PARTIAL'),
-      visible: true,
-      sortKey: 'TOTAL_STATUS_PARTIAL'
-
-
-    },
-
-
-  ]
-  )
+      {
+        id: "TOTAL_CONTAINERS",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("TOTAL_CONTAINERS"),
+        visible: containerReport_main_hideHeaders?.includes("TOTAL_CONTAINERS")
+          ? false
+          : true,
+        sortKey: "TOTAL_CONTAINERS",
+      },
+      {
+        id: "TOTAL_STATUS_EMPTY",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("TOTAL_STATUS_EMPTY"),
+        visible: containerReport_main_hideHeaders?.includes(
+          "TOTAL_STATUS_EMPTY"
+        )
+          ? false
+          : true,
+        sortKey: "TOTAL_STATUS_EMPTY",
+      },
+      {
+        id: "TOTAL_STATUS_FULL",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("TOTAL_STATUS_FULL"),
+        visible: containerReport_main_hideHeaders?.includes("TOTAL_STATUS_FULL")
+          ? false
+          : true,
+        sortKey: "TOTAL_STATUS_FULL",
+      },
+      {
+        id: "TOTAL_STATUS_PARTIAL",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("TOTAL_STATUS_PARTIAL"),
+        visible: containerReport_main_hideHeaders?.includes(
+          "TOTAL_STATUS_PARTIAL"
+        )
+          ? false
+          : true,
+        sortKey: "TOTAL_STATUS_PARTIAL",
+      },
+    ]);
+  }, [reportsData?.data]);
 
   const dispatch = useDispatch();
 
-
-
-
   const handleRequestSort = async (event, property) => {
-    const isAsc = orderBy === property && order === 'asc';
-    setOrder(isAsc ? 'desc' : 'asc');
+    const isAsc = orderBy === property && order === "asc";
+    setOrder(isAsc ? "desc" : "asc");
     setOrderBy(property);
     setPage(1);
 
-    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'main'));
+    dispatch(
+      filterReport(1, rowsPerPage, isAsc ? "desc" : "asc", property, "main")
+    );
   };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n['LIFT_ID']);
+      const newSelected = rows.map((n) => n["LIFT_ID"]);
 
       setSelected(uniq([...selected, ...newSelected]));
       return;
@@ -183,7 +298,7 @@ function MainReport({
   };
 
   const handleClick = (event, LIFT_ID) => {
-    console.log('LIFT_ID', LIFT_ID)
+    console.log("LIFT_ID", LIFT_ID);
     const selectedIndex = selected.indexOf(LIFT_ID);
     let newSelected = [];
     if (selectedIndex === -1) {
@@ -205,14 +320,14 @@ function MainReport({
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'main'));
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, "main"));
   };
 
   const handleChangeRowsPerPage = (event) => {
     const newRowsPerPage = parseInt(event.target.value, 10);
     setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'main'));
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy, "main"));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
@@ -233,20 +348,19 @@ function MainReport({
         tabValue={tabValue}
         setTabValue={setTabValue}
         altEvent={true}
-        headers={headCells.filter(head => head?.visible).map(el => el?.id)}
+        headers={headCells.filter((head) => head?.visible).map((el) => el?.id)}
       />
-      <TableContainer>
+      <TableContainer  sx={{ maxHeight: 'calc(100vh - 279px)' }}>
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
-          size={'medium'}
-          key={rows.length}
+          size={"medium"}
+          key={rows.length} stickyHeader
         >
           <EnhancedTableHead
             numSelected={selected.length}
             selected={selected}
-            reportsData={rows ? rows?.map(el => el?.LIFT_ID) : []}
-
+            reportsData={rows ? rows?.map((el) => el?.LIFT_ID) : []}
             order={order}
             orderBy={orderBy}
             onSelectAllClick={handleSelectAllClick}
@@ -263,14 +377,13 @@ function MainReport({
               return (
                 <TreeTable
                   noCheckbox
-                  key={row['LIFT_ID']}
+                  key={row["LIFT_ID"]}
                   row={row}
                   onClick={handleClick}
-                  isItemSelected={isSelected(row['LIFT_ID'])}
+                  isItemSelected={isSelected(row["LIFT_ID"])}
                   labelId={`enhanced-table-checkbox-${index}`}
                   headCells={headCells}
                   reportsData={reportsData?.data}
-
                 />
               );
             })}
@@ -286,8 +399,8 @@ function MainReport({
         onPageChange={handleChangePage}
         onRowsPerPageChange={handleChangeRowsPerPage}
       />
-    </div >
-  )
+    </div>
+  );
 }
 
-export default MainReport
+export default MainReport;

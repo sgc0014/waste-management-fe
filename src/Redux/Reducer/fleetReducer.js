@@ -30,7 +30,8 @@ import {
   REMOVE_ALL_VEHICLE,
   SET_DRIVER_PASSWORD,
   GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
-  ALL_VEHICLE_GROUP_LIMITED
+  ALL_VEHICLE_GROUP_LIMITED,
+  GET_LINKED_VEHICLE
 } from '../Action/types.js';
 
 const initialState = {
@@ -52,7 +53,8 @@ const initialState = {
   vehicleSchedule: [],
   getVehicleListRequestFail: false,
   DriverPassword: {},
-  allVehicleGroupsLimited:[]
+  allVehicleGroupsLimited:[],
+  linkedVehicle:null,
 };
 
 const fleetReducer = (state = initialState, action) => {
@@ -306,7 +308,11 @@ const fleetReducer = (state = initialState, action) => {
         ...state,
         DriverPassword: action.payload
       };
-
+    case GET_LINKED_VEHICLE:
+    return {
+      ...state,
+      linkedVehicle:action.payload
+    }
     default:
       return state;
   }

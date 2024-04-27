@@ -87,6 +87,7 @@ function FilterMenu({ handleClose, selectedSort, setSelectedSort }) {
                 setSelectedMenu(value)
 
               }}
+             
               renderInput={(params) => (
                 <TextField
                   {...params}

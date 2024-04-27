@@ -384,7 +384,7 @@ export const ViewContainerDialog = (props) => {
                           readonly=""
                           id=""
                           className="form-control"
-                          value={!!data?.city.length ? data?.city[0]?.name : ''}
+                          value={data?.link_city ? data?.link_city?.name : ''}
 
                         />
                       </div>
@@ -401,7 +401,7 @@ export const ViewContainerDialog = (props) => {
                           readonly=""
                           id=""
                           className="form-control"
-                          value={!!data?.zone.length ? data?.zone[0]?.name : ''}
+                          value={data?.link_zone ? data?.link_zone?.name : ''}
 
                         />
                       </div>
@@ -419,7 +419,7 @@ export const ViewContainerDialog = (props) => {
                           readonly=""
                           id=""
                           className="form-control"
-                          value={!!data?.region.length ? data?.region[0]?.name : ''}
+                          value={data?.link_region ? data?.link_region?.name : ''}
                         />
                       </div>
                     </div>
@@ -434,7 +434,7 @@ export const ViewContainerDialog = (props) => {
                           readonly=""
                           id=""
                           className="form-control"
-                          value={!!data?.site.length ? data?.site[0]?.name : ''}
+                          value={data?.link_site ? data?.link_site?.name : ''}
 
                         />
                       </div>

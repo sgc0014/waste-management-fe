@@ -1,0 +1,363 @@
+import logicSvg from "@/assets/images/logic.svg";
+import thresholdSvg from "@/assets/images/threshold.svg";
+import { translate } from "@/helpers/common";
+import { Box, Grid, Typography } from "@mui/material";
+import { useEffect, useState } from "react";
+
+import { AddMoreTypes } from "@/Containers/WorkplanNewLayout/components/MainTab/components/Policy/AddMoreTypes";
+import { AddPolicyTo } from "@/Containers/WorkplanNewLayout/components/MainTab/components/Policy/AddPolicyTo";
+import {
+  saveWorkplanPolicySave,
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
+import { useDispatch, useSelector } from "react-redux";
+
+function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
+  const { selectedZone, selectedCity, selectedRegion, selectedSite } =
+    useSelector((state) => state.workplanReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
+  const { driverList } = useSelector((state) => state.workplanReducer);
+  const dispatch = useDispatch();
+
+  const [vehicle, setVehicle] = useState([]);
+  const [driver, setDriver] = useState([]);
+  const [containerCities, setContainerCities] = useState([]);
+  const [containerZones, setContainerZones] = useState([]);
+  const [containerGroup, setContainerGroup] = useState([]);
+  const [containerRegion, setContainerRegion] = useState([]);
+  const [containerSite, setContainerSite] = useState([]);
+  const [containers, setContainers] = useState([]);
+
+  useEffect(() => {
+    if (policy) {
+      setVehicle(policy?.assigned_vehicles);
+      setDriver(policy?.assigned_drivers);
+      setContainerCities(policy?.cities);
+      setContainerZones(policy?.zones);
+      setContainerGroup(policy?.container_groups);
+      setContainerRegion(policy?.regions);
+      setContainerSite(policy?.sites);
+      setContainers(policy?.containers);
+    }
+  }, [policy]);
+
+  return (
+    <div>
+      {" "}
+      <Grid container spacing={4}>
+        <Grid item container xs={4}>
+          <Box width={"100%"}>
+            <Box
+              display={"flex"}
+              justifyContent={"space-between"}
+              alignItems={"center"}
+            >
+              <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+                <img
+                  src={thresholdSvg}
+                  alt="clock"
+                  style={{ marginRight: "7px" }}
+                />
+                <Typography> {translate("Reason")}</Typography>
+              </Box>
+              <Typography
+                sx={{
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                  textAlign: "right",
+                }}
+                id="edit"
+                onClick={() => {
+                  handleWorkplanPolicy(policy);
+                  handleEdit("analytic");
+                  dispatch(
+                    setWorkplanAllFilter({
+                      thresholdTab: 0,
+                    })
+                  );
+                }}
+              >
+                {translate("Edit")}
+              </Typography>
+            </Box>
+
+            <Box>
+              <Box pt={"15px"} component={"ul"} color={"lightgrey"}>
+                <li
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "5px",
+                  }}
+                >
+                  <Typography color="grey.dark" fontSize={"15px"}>
+                    Collection Reason:
+                  </Typography>
+                  <span style={{ color: "lightgrey" }}>
+                    {(policy?.reason_choice
+                      ? policy?.reason_choice?.includes("FULL")
+                        ? "Full"
+                        : "Must Collected"
+                      : "") ?? ""}
+                  </span>
+                </li>
+                <li
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "5px",
+                  }}
+                >
+                  {policy?.reason_choice &&
+                  policy?.reason_choice?.includes("FULL") ? (
+                    <>
+                      <Typography color="grey.dark" fontSize={"15px"}>
+                        Full container:
+                      </Typography>
+                      <span style={{ color: "lightgrey" }}>
+                        {policy?.full_range}%
+                      </span>
+                    </>
+                  ) : (
+                    <></>
+                  )}
+                </li>
+              </Box>
+            </Box>
+          </Box>
+          <Box width={"100%"}>
+            <Box>
+              <Box
+                display={"flex"}
+                justifyContent={"space-between"}
+                alignItems={"center"}
+              >
+                <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+                  <img
+                    src={thresholdSvg}
+                    alt="clock"
+                    style={{ marginRight: "7px" }}
+                  />
+                  <Typography> {translate("Target")}</Typography>
+                </Box>
+
+                <Typography
+                  sx={{
+                    textDecoration: "underline",
+                    cursor: "pointer",
+                    textAlign: "right",
+                  }}
+                  id="edit"
+                  onClick={() => {
+                    handleEdit("analytic");
+                    handleWorkplanPolicy(policy);
+                    dispatch(
+                      setWorkplanAllFilter({
+                        thresholdTab: 1,
+                      })
+                    );
+                  }}
+                >
+                  {translate("Edit")}
+                </Typography>
+              </Box>
+
+              <Box>
+                <Box pt={"5px"} component={"ul"} color={"lightgrey"}>
+                  {taskList.map((task) => (
+                    <li
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "5px",
+                      }}
+                    >
+                      <Typography color="grey.dark" fontSize={"15px"}>
+                        {task?.name}:
+                      </Typography>
+                      <span style={{ color: "lightgrey" }}>
+                        {policy[task?.value] ?? ""}
+                      </span>
+                    </li>
+                  ))}
+                </Box>
+              </Box>
+            </Box>
+          </Box>
+        </Grid>
+
+        <Grid item container xs={4}>
+          <Box width={"100%"}>
+            <Box>
+              <Box
+                display={"flex"}
+                justifyContent={"space-between"}
+                alignItems={"center"}
+              >
+                <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+                  <img
+                    src={logicSvg}
+                    alt="clock"
+                    style={{ marginRight: "7px" }}
+                  />
+
+                  <Typography> {translate("Logic")}</Typography>
+                </Box>
+                <Typography
+                  sx={{
+                    textDecoration: "underline",
+                    cursor: "pointer",
+                    textAlign: "right",
+                  }}
+                  id="edit"
+                  onClick={() => {
+                    handleEdit("analytic");
+                    handleWorkplanPolicy(policy);
+                    dispatch(
+                      setWorkplanAllFilter({
+                        thresholdTab: 2,
+                      })
+                    );
+                  }}
+                >
+                  {translate("Edit")}
+                </Typography>
+              </Box>
+
+              <Box>
+                <Box pt={"5px"} component={"ul"} color={"lightgrey"}>
+                  <li
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "5px",
+                      paddingBottom: "5px",
+                    }}
+                  >
+                    <Typography color="grey.dark" fontSize={"15px"}>
+                      Fastest Route:
+                    </Typography>
+                    <span style={{ color: "lightgrey" }}>
+                      {policy?.fastest_route ? "Enable" : "Disable"}
+                    </span>
+                  </li>
+                  <li
+                    style={{
+                      display: "flex",
+                      alignItems: "start",
+                      flexDirection: "column",
+                      gap: "5px",
+                      paddingBottom: "5px",
+                    }}
+                  >
+                    <Typography color="grey.dark" fontSize={"15px"}>
+                      Managed Route:
+                    </Typography>
+                    {policy?.managed_routes &&
+                      policy?.managed_routes.map((route) => (
+                        <span style={{ color: "lightgrey" }}>
+                          start: {route?.start_point_address?.name ?? ""} | end:{" "}
+                          {route?.end_point_address?.name ?? ""}
+                        </span>
+                      ))}
+                  </li>
+                </Box>
+              </Box>
+            </Box>
+          </Box>
+        </Grid>
+        <Grid item container xs={4}>
+          <Box width={"100%"}>
+            <AddMoreTypes
+               selectedCity={selectedCity}
+               stateSelectedRegion={selectedRegion}
+               stateSelectedSite={selectedSite}
+               selectedZone={selectedZone}
+               container_groups_selected={containerGroup}
+              altDesign={true}
+              title={"Add Vehicle Id"}
+              selected={vehicle}
+              options={
+                Vehicles
+                  ? Vehicles.map((d) => ({
+                      ...d,
+                      name: String(d?.vehicle_name),
+                      id: String(d?.id),
+                    }))
+                  : []
+              }
+              handleClickOption={(data) => {
+                let finlalPolicy = {
+                  ...policy,
+                  assigned_vehicles: data,
+                };
+                console.log("vehicle 1", data, finlalPolicy);
+                setVehicle(data);
+                dispatch(saveWorkplanPolicySave(finlalPolicy));
+              }}
+            />
+            <AddMoreTypes
+              selectedCity={selectedCity}
+              stateSelectedRegion={selectedRegion}
+              stateSelectedSite={selectedSite}
+              selectedZone={selectedZone}
+              altDesign={true}
+              title={"Add Driver"}
+              selected={driver}
+              options={
+                driverList
+                  ? driverList.map((d) => ({
+                      ...d,
+                      name: String(d?.first_name) + String(d?.last_name),
+                      id: d?.id,
+                    }))
+                  : []
+              }
+              handleClickOption={(data) => {
+                let finlalPolicy = {
+                  ...policy,
+                  assigned_drivers: data,
+                };
+                console.log("vehicle driver 1", data);
+                setDriver(data);
+                dispatch(saveWorkplanPolicySave(finlalPolicy));
+              }}
+              driver={true}
+            />
+            <AddPolicyTo
+              altDesign={true}
+              policy={policy}
+              title={"Add Driver"}
+              container_groups_selected={containerGroup}
+              selectedCity={selectedCity}
+              stateSelectedRegion={selectedRegion}
+              stateSelectedSite={selectedSite}
+              selectedZone={selectedZone}
+              cities_selected={containerCities}
+              zones_selected={containerZones}
+              regions_selected={containerRegion}
+              sites_selected={containerSite}
+              containers_selected={containers}
+              handleApply={(data) => {
+                data["container_groups"] &&
+                  setContainerGroup(data["container_groups"]);
+                data["cities"] && setContainerCities(data["cities"]);
+                data["zones"] && setContainerZones(data["zones"]);
+                data["regions"] && setContainerRegion(data["regions"]);
+                data["sites"] && setContainerSite(data["sites"]);
+                data["container"] && setContainers(data["container"]);
+                let finlalPolicy = {
+                  ...policy,
+                  [Object.keys(data)[0]]: data[Object.keys(data)[0]],
+                };
+                dispatch(saveWorkplanPolicySave(finlalPolicy));
+              }}
+            />
+          </Box>
+        </Grid>
+      </Grid>
+    </div>
+  );
+}
+
+export default PolicyTab;

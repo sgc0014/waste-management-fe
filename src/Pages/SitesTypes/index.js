@@ -237,7 +237,7 @@ function Zones() {
     axios
       .get(
         process.env.REACT_APP_BASE_API_URL +
-          `site_area/accessSingleSiteType/${id}`,
+          `site_area/accessSingleSiteType/${id}/`,
         config
       )
       .then((response) => {
@@ -554,7 +554,7 @@ function Zones() {
                                 </td>
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="date-data">
-                                    {moment(data.updated_at).format(
+                                    {moment(data.created_at).format(
                                       'DD-MM-YYYY hh:mm:ss'
                                     )}
                                   </p>

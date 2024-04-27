@@ -1,10 +1,17 @@
 import axios1 from "axios";
 import { Buffer } from "buffer";
 import axios from "../../axiosConfig.js";
-import { GET_PROFILE_DETAILS, LOGIN, LOGIN_FAIL, LOGOUT, POST_UPDATE_PROFILE_DETAILS, UPDATE_PROFILE_PICTURE } from "./types";
+import {
+  CHECK_TOKEN_VALIDITY,
+  GET_PROFILE_DETAILS,
+  LOGIN,
+  LOGIN_FAIL,
+  LOGOUT,
+  POST_UPDATE_PROFILE_DETAILS,
+  UPDATE_PROFILE_PICTURE,
+} from "./types";
 import { removeFilterData, reset } from "./filterAction.js";
 import { resetWorkplanFilter, setWorkplanAllFilter } from "./workplanAction.js";
-
 
 // login action
 export const login = (data) => (dispatch) => {
@@ -13,42 +20,50 @@ export const login = (data) => (dispatch) => {
     .then(async (response) => {
       let userDetails;
       try {
+        const { data: resData } = await axios1.get(
+          process.env.REACT_APP_BASE_API_URL + `user/user_details/`,
 
-        const { data: resData } = await axios1
-          .get(process.env.REACT_APP_BASE_API_URL + `user/user_details/`, {
+          {
             headers: {
-              'Authorization': 'Bearer ' + response.data.token.access
-            }
-          })
-        userDetails = resData
+              Authorization: "Bearer " + response.data.token.access,
+            },
+          }
+        );
+        userDetails = resData;
       } catch (error) {
-        console.log('error', error)
+        console.log("error", error);
       }
-
-      dispatch(getLoginResponse(response, userDetails))
+      dispatch(getLoginResponse(response, userDetails));
     })
     .catch((e) => {
-      console.log("error==>", e)
-      dispatch(getLoginErrorResponse(e.response))
+      console.log("error==>", e);
+      dispatch(getLoginErrorResponse(e.response));
     });
 };
 
 const getLoginResponse = (res, userDetails) => {
   if (res.status === 200) {
-
-
     localStorage.setItem("first_name", res.data.first_name);
     localStorage.setItem("last_name", res.data.last_name);
     localStorage.setItem("email", res.data.email);
     localStorage.setItem("token", res.data.token.access);
     localStorage.setItem("profileImage", res.data.profile_image);
-    localStorage.setItem("licence_plate", JSON.stringify(res.data.liscense_plate));
+    localStorage.setItem(
+      "licence_plate",
+      JSON.stringify(res.data.liscense_plate)
+    );
     localStorage.setItem("city_output", JSON.stringify(res.data.city_output));
     localStorage.setItem("zone_output", JSON.stringify(res.data.zone_output));
     localStorage.setItem("is_admin", res.data.is_admin);
-    localStorage.setItem("can_assgin_city_to_operator", Boolean(res.data.can_assgin_city_to_operator));
-    localStorage.setItem('can_acces_config', Boolean(res.data.can_acces_config));
-    localStorage.setItem('is_expired', Boolean(res.data.is_expired));
+    localStorage.setItem(
+      "can_assgin_city_to_operator",
+      Boolean(res.data.can_assgin_city_to_operator)
+    );
+    localStorage.setItem(
+      "can_acces_config",
+      Boolean(res.data.can_acces_config)
+    );
+    localStorage.setItem("is_expired", Boolean(res.data.is_expired));
 
     let base64Url = res.data.token.access.split(".")[1]; // token you get
     let base64 = base64Url.replace("-", "+").replace("_", "/");
@@ -95,13 +110,14 @@ const getLoginErrorResponse = (res) => {
 
 export const logout = () => (dispatch) => {
   localStorage.clear();
-  dispatch(removeFilterData())
+  dispatch(removeFilterData());
   dispatch(resetWorkplanFilter());
-  dispatch(setWorkplanAllFilter({
-    workplanList: []
-  }));
-  dispatch(logoutAction())
-
+  dispatch(
+    setWorkplanAllFilter({
+      workplanList: [],
+    })
+  );
+  dispatch(logoutAction());
 };
 export const logoutAction = () => {
   return { type: LOGOUT, payload: 200 };
@@ -111,8 +127,32 @@ export const logoutAction = () => {
 export const getProfileDetails = (id) => (dispatch) =>
   axios
     .get(`user/getProfile/${id}/`)
-    .then((response) => dispatch(getProfileDetailsResponse(response.data)));
+    .then((response) => {
+      dispatch(getProfileDetailsResponse(response.data));
+    })
+    .catch((err) => {
+      dispatch(logout());
+    });
+export const checkIfTokenExpired = (id) => (dispatch) => {
+  dispatch(validityStart());
+  axios
+    .get("site_area/allSitesLimited/")
+    .then((response) => {
+      console.log("valid token");
+      return {
+        type: CHECK_TOKEN_VALIDITY,
+      };
+    })
+    .catch((err) => {
+      dispatch(logout());
+    });
+};
 
+export const validityStart = () => {
+  return {
+    type: CHECK_TOKEN_VALIDITY,
+  };
+};
 export const getProfileDetailsResponse = (profile) => {
   return { type: GET_PROFILE_DETAILS, payload: profile };
 };
@@ -124,15 +164,17 @@ export const postUpdateProfileDetails = (data) => (dispatch) =>
     .then((response) => dispatch(postUpdateProfileDetailsResponse(response)));
 
 export const postUpdateProfileDetailsResponse = (profile) => {
-  return { type: POST_UPDATE_PROFILE_DETAILS, payload: { profile: profile?.data, status: profile?.status } };
+  return {
+    type: POST_UPDATE_PROFILE_DETAILS,
+    payload: { profile: profile?.data, status: profile?.status },
+  };
 };
-
 
 // Post update profile picture detials
 export const postUpdateProfilePicture = (data) => (dispatch) =>
   axios
     .post(`user/updateProfileImage/`, data)
-    .then((response) => dispatch(postUpdateProfilePictureResponse(response)))
+    .then((response) => dispatch(postUpdateProfilePictureResponse(response)));
 
 export const postUpdateProfilePictureResponse = (response) => {
   return { type: UPDATE_PROFILE_PICTURE, payload: response };

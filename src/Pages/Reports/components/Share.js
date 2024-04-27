@@ -92,7 +92,7 @@ function SimpleDialog(props) {
           </Typography>
           <Box display={"flex"} gap={"10px"}>
             <StyledTextField
-              placeholder={translate("Email")}
+              placeholder={translate('Email')}
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);

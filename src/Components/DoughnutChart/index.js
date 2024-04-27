@@ -58,6 +58,7 @@ function getStyles(name, personName, theme) {
       personName.indexOf(name) === -1
         ? theme.typography.fontWeightRegular
         : theme.typography.fontWeightMedium,
+    direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
   };
 }
 
@@ -300,17 +301,22 @@ export default function CardOverview({
 
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
+  const { showSidebar = false } = useSelector((state) => state.uiReducer);
 
   return (
     <Card
       sx={{ maxWidth: 345, position: "relative", minHeight: "413px" }}
-      key={`${total} ${
+      key={`${total} ${showSidebar} ${
         group_by?.name
-      } ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${
+      } ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode}   ${dashboardType} ${
         !!data.length ? data[0]?.label : "null"
       }`}
     >
-      <CardContent>
+      <CardContent
+        style={{
+          direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        }}
+      >
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {translate(title)}
         </MuiTypography>
@@ -430,7 +436,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {destinations &&
@@ -464,7 +474,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {zones &&
@@ -498,7 +512,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {Region &&
@@ -532,7 +550,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {Sites &&
@@ -567,7 +589,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {vechiles &&
@@ -608,7 +634,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {destinations &&
@@ -642,7 +672,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {zones &&
@@ -676,7 +710,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {Region &&
@@ -710,7 +748,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {Sites &&
@@ -751,7 +793,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {driverOptions &&
@@ -786,7 +832,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {vechiles &&
@@ -820,7 +870,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {containerTypeOptions &&
@@ -868,7 +922,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {driverOptions &&
@@ -903,7 +961,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {vechiles &&
@@ -937,7 +999,11 @@ export default function CardOverview({
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {containerTypeOptions &&
@@ -974,7 +1040,11 @@ export default function CardOverview({
                 MenuProps={MenuProps}
                 inputProps={{ "aria-label": "Without label" }}
               >
-                <MenuItem disabled value="">
+                <MenuItem
+                  disabled
+                  style={getStyles(null, personName, theme)}
+                  value=""
+                >
                   <em>{translate("Placeholder")}</em>
                 </MenuItem>
                 {options &&

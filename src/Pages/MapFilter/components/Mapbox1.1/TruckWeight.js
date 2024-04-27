@@ -206,4 +206,5 @@ function VehicleRoute({ truckWeightList, setZoom }) {
   );
 }
 
-export default VehicleRoute;
+export default React.memo(VehicleRoute)
+

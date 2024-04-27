@@ -5,13 +5,13 @@ import He from './Languages/He.json';
 export const Localization = (props) => {
   return (
     <IntlProvider
-    onError={(err) => {
-      if (err.code === 'MISSING_TRANSLATION') {
-        // console.warn('Missing translation', err.message);
-        return;
-      }
-      throw err;
-    }}
+      onError={(err) => {
+        if (err.code === 'MISSING_TRANSLATION') {
+          // console.warn('Missing translation', err.message);
+          return;
+        }
+        throw err;
+      }}
       messages={
         localStorage.getItem('language')
           ? localStorage.getItem('language') === 'en'

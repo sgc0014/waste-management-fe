@@ -247,7 +247,6 @@ export default function App() {
             ...data?.result,
           },
           selectedWorkplanCountainers: allContainers,
-          plannedContainerCount: count ?? 0,
         })
       );
     } catch (error) {

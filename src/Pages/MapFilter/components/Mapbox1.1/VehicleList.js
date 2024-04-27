@@ -1,90 +1,79 @@
-import * as React from 'react';
-import { styled } from '@mui/material/styles';
-import ArrowForwardIosSharpIcon from '@mui/icons-material/ArrowForwardIosSharp';
-import MuiAccordion from '@mui/material/Accordion';
-import MuiAccordionSummary from '@mui/material/AccordionSummary';
-import MuiAccordionDetails from '@mui/material/AccordionDetails';
-import Typography from '@mui/material/Typography';
-import {
-  AccountCircle,
-  Delete,
-  DirectionsCar,
-  Filter,
-  FilterAlt,
-  LocationOn,
-  Search
-} from '@mui/icons-material';
+import { CalendarMonth, DateRange, Search } from "@mui/icons-material";
+import ArrowForwardIosSharpIcon from "@mui/icons-material/ArrowForwardIosSharp";
 import {
   Box,
-  Button,
-  Checkbox,
-  Divider,
   FormControlLabel,
   FormGroup,
-  Input,
   InputAdornment,
-  MenuItem,
-  Select,
-  TextField
-} from '@mui/material';
-import { useDispatch, useSelector } from 'react-redux';
+  TextField,
+  Divider,
+} from "@mui/material";
+import MuiAccordion from "@mui/material/Accordion";
+import MuiAccordionDetails from "@mui/material/AccordionDetails";
+import MuiAccordionSummary from "@mui/material/AccordionSummary";
+import Typography from "@mui/material/Typography";
+import { styled } from "@mui/material/styles";
+import * as React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { StyledCheckbox } from "../../../../Components/StyledCheckbox";
 import {
   filterStart,
   onFetchContainerStart,
   onFetchVehicleStart,
-  setAllFilter
-} from '../../../../Redux/Action/mapAction';
-import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
-import containerSvg from '../../../../assets/images/container.svg';
-import onlineContainer from '../../../../assets/images/onlineContainer.svg';
+  setAllFilter,
+} from "../../../../Redux/Action/mapAction";
+import containerSvg from "../../../../assets/images/container.svg";
+import onlineContainer from "../../../../assets/images/onlineContainer.svg";
 
-import offlineContainer from '../../../../assets/images/offlineContainer.svg';
-import onlineVehicle from '../../../../assets/images/onlineVehicle.svg';
-import offlineVehicle from '../../../../assets/images/offlineVehicle.svg';
-import offlineLift from '../../../../assets/images/offlineLift.svg';
-import onlineLift from '../../../../assets/images/onlineLift.svg';
-import wasteCollect from '../../../../assets/images/wasteCollect.svg';
-import wasteTruck from '../../../../assets/images/wasteTruck.svg';
-import FilterHeader from './FilterHeader';
-import FilterCalendar from './FilterCalendar';
-import { translate } from '@/helpers/common';
+import { translate } from "@/helpers/common";
+import offlineContainer from "../../../../assets/images/offlineContainer.svg";
+import offlineLift from "../../../../assets/images/offlineLift.svg";
+import offlineVehicle from "../../../../assets/images/offlineVehicle.svg";
+import onlineLift from "../../../../assets/images/onlineLift.svg";
+import onlineVehicle from "../../../../assets/images/onlineVehicle.svg";
+import wasteCollect from "../../../../assets/images/wasteCollect.svg";
+import wasteTruck from "../../../../assets/images/wasteTruck.svg";
+import FilterCalendar from "./FilterCalendar";
+import FilterDestinations from "./FilterDestination";
+import { IOSSwitch } from "@/Components/StyledSwitch";
+import Expand from "./components/Expand";
 
 const Accordion = styled((props) => (
   <MuiAccordion disableGutters elevation={0} square {...props} />
 ))(({ theme }) => ({
-  '&:not(:last-child)': {
-    borderBottom: 0
+  "&:not(:last-child)": {
+    borderBottom: 0,
   },
-  '&:before': {
-    display: 'none'
+  "&:before": {
+    display: "none",
   },
-  backgroundColor: 'transparent',
-  border: 'none',
-  boxShadow: 'none'
+  backgroundColor: "transparent",
+  border: "none",
+  boxShadow: "none",
 }));
 
 const AccordionSummary = styled((props) => (
   <MuiAccordionSummary
-    expandIcon={<ArrowForwardIosSharpIcon sx={{ fontSize: '0.9rem' }} />}
+    expandIcon={<ArrowForwardIosSharpIcon sx={{ fontSize: "0.9rem" }} />}
     {...props}
   />
 ))(({ theme }) => ({
-  backgroundColor: 'transparent',
-  flexDirection: 'row-reverse',
-  '& .MuiAccordionSummary-expandIconWrapper.Mui-expanded': {
-    transform: 'rotate(90deg)'
-  }
+  backgroundColor: "transparent",
+  flexDirection: "row-reverse",
+  "& .MuiAccordionSummary-expandIconWrapper.Mui-expanded": {
+    transform: "rotate(90deg)",
+  },
   // '& .MuiAccordionSummary-content': {
   //   marginLeft: theme.spacing(1),
   // },
 }));
 
 const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
-  background: 'transparent',
-  boxShadow: 'none'
+  background: "transparent",
+  boxShadow: "none",
 }));
 
-export default function VehicleList({
+function VehicleList({
   newVechiles,
   setNewVechiles,
   setVechilesList,
@@ -95,34 +84,64 @@ export default function VehicleList({
   setZoom,
   setContainersLiftsList,
   containersLiftsList,
-  containersMarkerList
+  containersMarkerList,
+  expanded,
+  setExpanded,
+  wasteTruckShowAll,
+  wasteTruckHideAll,
+  wasteCollectShowAll,
+  wasteCollectHideAll,
+  containerLiftShowAll,
+  containerLiftHideAll,
 }) {
-  console.log('newVechiles', newVechiles);
-  const { selectedVechile, vechiles, plate_event, searchValue, searchType } =
-    useSelector((state) => state.mapReducer);
+  console.log("newVechiles", newVechiles);
+  const { selectedVechile, vechiles, searchValue, searchType } = useSelector(
+    (state) => state.mapReducer
+  );
 
   const dispatch = useDispatch();
 
-  const [expanded, setExpanded] = React.useState(null);
+  const [type, setType] = React.useState("All");
+  console.log("expanded", expanded);
 
-  const handleChange = (panel) => (event, newExpanded) => {
-    //block checkbox from triggering expand value
-    if (event?.target?.checked === undefined) {
-      setExpanded(newExpanded ? panel : false);
+  const handleChange = (panel) => {
+    if (expanded?.includes(panel)) {
+      console.log("expanded already");
+
+      if (panel.includes("1")) {
+        wasteTruckHideAll();
+      } else if (panel.includes("2")) {
+        wasteCollectHideAll();
+      } else {
+        containerLiftHideAll();
+      }
+      setExpanded((prev) => prev.filter((el) => el !== panel));
+      return;
     }
+    if (panel.includes("1")) {
+      wasteTruckShowAll();
+    } else if (panel.includes("2")) {
+      wasteCollectShowAll();
+    } else {
+      containerLiftShowAll();
+    }
+
+    console.log("expanded new");
+
+    setExpanded((prev) => [...prev, panel]);
   };
   const handleShowAll = (showAll) => {
     if (showAll) {
       dispatch(
         setAllFilter({
-          selectedVechile: []
+          selectedVechile: [],
         })
       );
       dispatch(filterStart());
     } else {
       dispatch(
         setAllFilter({
-          selectedVechile: vechiles
+          selectedVechile: vechiles,
         })
       );
       dispatch(filterStart());
@@ -173,8 +192,8 @@ export default function VehicleList({
     setContainersLiftsList(updatedList);
   };
 
-  const handleShowHide = (show, name, type = 'vehicle') => {
-    if (type === 'vehicle') {
+  const handleShowHide = (show, name, type = "vehicle") => {
+    if (type === "vehicle") {
       const updatedList = vechilesList.map((vechile) => {
         if (vechile?.name === name) {
           return { ...vechile, show: !vechile?.show };
@@ -248,73 +267,198 @@ export default function VehicleList({
     newVechiles?.map((data) => data?.licence_plate).includes(el?.PLATE_ID)
   );
 
-  console.log('filteredVehicles', filteredVehicles, newVechiles, vechilesList);
+  console.log("filteredVehicles", filteredVehicles, newVechiles, vechilesList);
 
   return (
     <div>
-      <FilterHeader setZoom={setZoom} />
+      <FilterDestinations setZoom={setZoom} />
+
+      <Expand
+    defaultValue={true}
+
+        ExpandView={
+          <Box
+            p={"18px 0"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-around"}
+          >
+            <FilterCalendar setZoom={setZoom} />
+            <Box
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"center"}
+              width={"100%"}
+              gap={"26px"}
+            >
+              <FormGroup>
+                <FormControlLabel
+                  style={{
+                    marginRight: "7px",
+                    flexDirection: "column",
+                    gap: "3px",
+                  }}
+                  control={
+                    <IOSSwitch
+                      checked={type === "Online"}
+                      onChange={(e) => {
+                        if (type === "Online") {
+                          setType("Offline");
+                          handleChangeVehicleType("Offline");
+                          handleChangeContainerType("Offline");
+                        } else {
+                          setType("Online");
+
+                          handleChangeContainerType("Online");
+                          handleChangeVehicleType("Online");
+                        }
+                      }}
+                    />
+                  }
+                  label={
+                    <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                      {searchType === "Online"
+                        ? translate("Online")
+                        : translate("Offline")}
+                    </Typography>
+                  }
+                />
+              </FormGroup>
+              <FormGroup>
+                <FormControlLabel
+                  style={{
+                    marginRight: "7px",
+                    flexDirection: "column",
+                    gap: "3px",
+                  }}
+                  control={
+                    <IOSSwitch
+                      checked={type === "All"}
+                      onChange={(e) => {
+                        setType("All");
+
+                        handleChangeVehicleType("All");
+                        handleChangeVehicleType("All");
+                      }}
+                    />
+                  }
+                  label={
+                    <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                      {translate("All")}
+                    </Typography>
+                  }
+                />
+              </FormGroup>
+            </Box>
+          </Box>
+        }
+        CollapseView={
+          <Box display={"flex"} alignItems={"center"} gap={"4px"}>
+            <DateRange />
+            <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
+           
+              {translate('Select Date')}
+
+            </Typography>
+          </Box>
+        }
+      />
       <Box
-        p={'18px 0'}
-        display={'flex'}
-        alignItems={'center'}
-        justifyContent={'flex-start'}
+        mt={"8px"}
+        display={"flex"}
+        alignItems={"center"}
+        justifyContent={"space-between"}
+        mb={'14px'}
       >
-        <FilterCalendar setZoom={setZoom} />
+        <ParentSwitch
+          type={expanded}
+          handleChange={() => handleChange("panel1")}
+          count={newVechiles.length}
+          firstTitle={"Waste"}
+          secondTitle={"Truck"}
+          active={"panel1"}
+          img={wasteTruck}
+        />
+        <ParentSwitch
+          type={expanded}
+          handleChange={() => handleChange("panel2")}
+          count={vechilesList.length}
+          firstTitle={"Waste"}
+          secondTitle={"Collection"}
+          active={"panel2"}
+          img={wasteCollect}
+        />
+        <ParentSwitch
+          type={expanded}
+          handleChange={() => handleChange("panel3")}
+          count={containersLiftsList.length}
+          firstTitle={"Collected"}
+          secondTitle={"Containers"}
+          active={"panel3"}
+          img={containerSvg}
+        />
       </Box>
+      <Divider />
 
-      <VehicleCollapse
-        handleChangeType={handleChangeVehicleType}
-        listType={'vehicle'}
-        name={'Waste Truck'}
-        data={newVechiles}
-        onShowAll={handleShowAllList}
-        onHideAll={handleHideAllList}
-        expandedValue={'panel1'}
-        expanded={expanded}
-        handleChange={handleChange}
-        handleShowHide={handleShowHideList}
-        selectedVechile={selectedVechile}
-        Icon={<img src={wasteTruck} />}
-      />
+      <Box>
+        <VehicleCollapse
+          handleChangeType={handleChangeVehicleType}
+          listType={"vehicle"}
+          name={translate("Waste Truck")}
+          data={newVechiles}
+          onShowAll={handleShowAllList}
+          onHideAll={handleHideAllList}
+          expandedValue={"panel1"}
+          expanded={expanded}
+          handleChange={handleChange}
+          handleShowHide={handleShowHideList}
+          selectedVechile={selectedVechile}
+          Icon={<img src={wasteTruck} />}
+        />
+        {console.log("newVechiles", newVechiles, "vechilesList", vechilesList)}
 
-      <VehicleCollapse
-        noFilter={true}
-        listType={'lift'}
-        handleChangeType={handleChangeVehicleType}
-        name={'Waste Collection'}
-        data={vechilesList}
-        onShowAll={handleShowAll}
-        onHideAll={handleHideAll}
-        expandedValue={'panel2'}
-        expanded={expanded}
-        handleChange={handleChange}
-        handleShowHide={handleShowHide}
-        selectedVechile={selectedVechile}
-        Icon={<img src={wasteCollect} />}
-      />
+        <VehicleCollapse
+          noFilter={true}
+          listType={"lift"}
+          handleChangeType={handleChangeVehicleType}
+          name={translate("Waste Collection")}
+          data={vechilesList}
+          onShowAll={handleShowAll}
+          onHideAll={handleHideAll}
+          expandedValue={"panel2"}
+          expanded={expanded}
+          handleChange={handleChange}
+          handleShowHide={handleShowHide}
+          selectedVechile={selectedVechile}
+          Icon={<img src={wasteCollect} />}
+        />
 
-      <VehicleCollapse
-        filterType={searchType}
-        listType={'container'}
-        handleChangeType={handleChangeContainerType}
-        name={'Collected Containers'}
-        data={containersLiftsList}
-        onShowAll={handleShowAllContainer}
-        onHideAll={handleHideAllContainer}
-        expandedValue={'panel3'}
-        expanded={expanded}
-        handleChange={handleChange}
-        handleShowHide={(show, name) => handleShowHide(show, name, 'container')}
-        selectedVechile={selectedVechile}
-        Icon={<img src={containerSvg} alt={'img'} />}
-      />
+        <VehicleCollapse
+          filterType={searchType}
+          listType={"container"}
+          handleChangeType={handleChangeContainerType}
+          name={"Collected Containers"}
+          data={containersLiftsList}
+          onShowAll={handleShowAllContainer}
+          onHideAll={handleHideAllContainer}
+          expandedValue={"panel3"}
+          expanded={expanded}
+          handleChange={handleChange}
+          handleShowHide={(show, name) =>
+            handleShowHide(show, name, "container")
+          }
+          selectedVechile={selectedVechile}
+          Icon={<img src={containerSvg} alt={"img"} />}
+        />
+      </Box>
     </div>
   );
 }
+export default React.memo(VehicleList);
 
-export const VehicleCollapse = ({
+const VehicleCollapse = ({
   filterType,
-  listType = 'vehicle',
+  listType = "vehicle",
   name,
   expanded,
   expandedValue,
@@ -326,13 +470,13 @@ export const VehicleCollapse = ({
   handleShowHide,
   Icon,
   handleChangeType,
-  noFilter = false
+  noFilter = false,
 }) => {
   const dispatch = useDispatch();
   const [showAll, setShowAll] = React.useState(true);
   const [hideAll, setHideAll] = React.useState(false);
-  const [type, setType] = React.useState('All');
-  const [search, setSearch] = React.useState('');
+  const [type, setType] = React.useState("All");
+  const [search, setSearch] = React.useState("");
 
   React.useEffect(() => {
     const isAllShow = data.find((el) => !el.show) ? false : true;
@@ -370,7 +514,7 @@ export const VehicleCollapse = ({
   };
 
   const isOnline = (data) =>
-    data && (data?.is_online || data?.status === 'online');
+    data && (data?.is_online || data?.status === "online");
 
   const filteredData = data.filter((el) =>
     !!search.length
@@ -380,177 +524,41 @@ export const VehicleCollapse = ({
   );
 
   return (
-    <Accordion
-      expanded={expanded === expandedValue}
-      onChange={handleChange(expandedValue)}
-    >
-      <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
-        <Box
-          pl={'5px'}
-          gap={'10px'}
-          display={'flex'}
-          justifyContent={'space-between'}
-          alignItems={'center'}
-        >
-          <Box
-            display={'flex'}
-            gap={'10px'}
-            alignItems={'center'}
-            width={'146px'}
-          >
-            {Icon}
-            <Typography fontSize={'small'}>
-              {translate(name) ?? translate('Vehicle')} {`(${data.length})`}
-            </Typography>
+    
+    expanded.includes(expandedValue) && (
+      <Box mt={"16px"} paddingBottom={"7px"}>
+        <Box>
+          <Box pl={"5px"} gap={"54px"} display={"flex"} alignItems={"center"}>
+            <Box display={"flex"} gap={"10px"} alignItems={"center"}>
+              <Typography style={{width:'180px',textAlign:'left'}} fontSize={"small"}>
+                {translate(name) ?? translate("Vehicle")} {`(${data.length})`}
+              </Typography>
+              <TextField
+                sx={{
+                  maxWidth: "160px",
+                  mr: "10px",
+                }}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                variant="outlined"
+                placeholder={translate("Search")}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search />
+                    </InputAdornment>
+                  ),
+                  style: {
+                    height: "35px",
+                    borderRadius: "6px",
+                  },
+                }}
+              />
+            </Box>
           </Box>
-
-          <FormGroup>
-            <FormControlLabel
-              sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }}
-              control={
-                <Checkbox
-                  color={'success'}
-                  checked={showAll}
-                  onChange={handleShowAll}
-                />
-              }
-              label={
-                <Typography
-                  fontWeight={400}
-                  variant="subtitle2"
-                  fontSize={'small'}
-                >
-                  {translate('Show')}
-                </Typography>
-              }
-            />
-          </FormGroup>
-          <FormGroup>
-            <FormControlLabel
-              sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }}
-              control={
-                <Checkbox
-                  color={'success'}
-                  checked={hideAll}
-                  onChange={handleHideAll}
-                />
-              }
-              label={
-                <Typography
-                  fontWeight={400}
-                  variant="subtitle2"
-                  fontSize={'small'}
-                >
-                  {translate('Hide')}
-                </Typography>
-              }
-            />
-          </FormGroup>
         </Box>
-      </AccordionSummary>
 
-      <AccordionDetails>
-        <Box
-          display={'flex'}
-          alignItems={!noFilter ? 'center' : 'left'}
-          justifyContent={'flex-start'}
-        >
-          <TextField
-            sx={{
-              maxWidth: '160px',
-              mr: '10px'
-            }}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            variant="outlined"
-            placeholder={translate('Search')}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Search />
-                </InputAdornment>
-              ),
-              style: {
-                height: '35px',
-                borderRadius: '6px'
-              }
-            }}
-          />
-          {!noFilter && (
-            <FormGroup>
-              <FormControlLabel
-                control={
-                  <StyledCheckbox
-                    checked={filterType ? filterType === 'All' : type === 'All'}
-                    onChange={() => {
-                      handleChangeType && handleChangeType('All');
-                      !filterType && setType('All');
-                    }}
-                  />
-                }
-                label={
-                  <Typography
-                    sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }}
-                  >
-                    {translate('ALL')}
-                  </Typography>
-                }
-              />
-            </FormGroup>
-          )}
-          {!noFilter && (
-            <FormGroup>
-              <FormControlLabel
-                control={
-                  <StyledCheckbox
-                    checked={
-                      filterType ? filterType === 'Online' : type === 'Online'
-                    }
-                    onChange={() => {
-                      handleChangeType && handleChangeType('Online');
-
-                      !filterType && setType('Online');
-                    }}
-                  />
-                }
-                label={
-                  <Typography
-                    sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }}
-                  >
-                    {translate('ONLINE')}
-                  </Typography>
-                }
-              />
-            </FormGroup>
-          )}
-          {!noFilter && (
-            <FormGroup>
-              <FormControlLabel
-                control={
-                  <StyledCheckbox
-                    color={'success'}
-                    checked={
-                      filterType ? filterType === 'Offline' : type === 'Offline'
-                    }
-                    onChange={() => {
-                      handleChangeType && handleChangeType('Offline');
-
-                      !filterType && setType('Offline');
-                    }}
-                  />
-                }
-                label={
-                  <Typography
-                    sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }}
-                  >
-                    {translate('OFFLINE')}
-                  </Typography>
-                }
-              />
-            </FormGroup>
-          )}
-        </Box>
-        <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
+        <Box maxHeight={"400px"} pb={"20px"} sx={{ overflowX: "auto" }}>
           {data &&
             filteredData?.map((data) => (
               <VehicleShow
@@ -565,17 +573,18 @@ export const VehicleCollapse = ({
               />
             ))}
         </Box>
-      </AccordionDetails>
-    </Accordion>
+        <Divider />
+      </Box>
+    )
   );
 };
 export const VehicleShow = ({
   data,
   handleShowHide: handleShowHideAll,
   listType,
-  filterType
+  filterType,
 }) => {
-  const name = data?.name ?? '';
+  const name = data?.name ?? "";
   const [show, setShow] = React.useState(true);
 
   React.useEffect(() => {
@@ -588,16 +597,16 @@ export const VehicleShow = ({
   };
 
   const isOnline =
-    listType === 'vehicle'
-      ? data?.online || data?.status === 'online'
-      : data?.status === 'online' || data?.is_online;
+    listType === "vehicle"
+      ? data?.online || data?.status === "online"
+      : data?.status === "online" || data?.is_online;
   const logo =
-    listType === 'vehicle'
+    listType === "vehicle"
       ? isOnline
         ? onlineVehicle
         : offlineVehicle
-      : listType === 'container'
-      ? filterType === 'Online'
+      : listType === "container"
+      ? filterType === "Online"
         ? onlineContainer
         : data?.CONTAINER_ONLINE === 1
         ? onlineContainer
@@ -608,51 +617,114 @@ export const VehicleShow = ({
 
   return (
     <Box
-      pl={'20px'}
-      gap={'10px'}
-      display={'flex'}
-      justifyContent={'space-between'}
-      alignItems={'center'}
+      pl={"4px"}
+      gap={"10px"}
+      display={"flex"}
+      justifyContent={"space-between"}
+      alignItems={"center"}
     >
-      <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+      <Box display={"flex"} alignItems={"center"} gap={"10px"}>
         <img src={logo} alt="logo-img" />
-        <Typography fontSize={'small'}>{translate(name) ?? ''}</Typography>
+        <Typography fontSize={"small"}>{translate(name) ?? ""}</Typography>
         {/* <Typography color={'grey.main'} fontSize={'small'} >{(isOnline ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography> */}
       </Box>
+      <Box display={"flex"} alignItems={"center"} gap={"10px"}>
+        <FormGroup>
+          <FormControlLabel
+            sx={{ flexDirection: "row-reverse" }}
+            control={
+              <StyledCheckbox
+                color={"success"}
+                checked={show}
+                onChange={handleShowHide}
+              />
+            }
+            label={
+              <Typography sx={{ opacity: show ? 1 : "0.4" }} fontSize={"small"}>
+                {translate("Show")}
+              </Typography>
+            }
+          />
+        </FormGroup>
+        <FormGroup>
+          <FormControlLabel
+            sx={{ flexDirection: "row-reverse" }}
+            control={
+              <StyledCheckbox
+                color={"success"}
+                checked={!show}
+                onChange={handleShowHide}
+              />
+            }
+            label={
+              <Typography
+                sx={{ opacity: !show ? 1 : "0.4" }}
+                fontSize={"small"}
+              >
+                {translate("Hide")}
+              </Typography>
+            }
+          />
+        </FormGroup>
+      </Box>
+    </Box>
+  );
+};
+function ParentSwitch({
+  type,
+  handleChange,
+  active,
+  count,
+  firstTitle,
+  secondTitle,
+  img,
+}) {
+  return (
+    <Box
+      p={"14px 16px"}
+      display={"inline-flex"}
+      alignItems={"center"}
+      justifyContent={"space-between"}
+      sx={{ background: "#F5F8FA" }}
+      borderRadius={"6px"}
+      height={'76px'}
+    >
       <FormGroup>
         <FormControlLabel
-          sx={{ flexDirection: 'row-reverse' }}
+          style={{
+            marginRight: "7px",
+            gap: "3px",
+          }}
           control={
-            <StyledCheckbox
-              color={'success'}
-              checked={show}
-              onChange={handleShowHide}
+            <IOSSwitch
+              disableColor="#A1A5B7"
+              checked={type.includes(active)}
+              onChange={(e) => {
+                console.log("expanded checked start");
+                handleChange();
+              }}
             />
           }
           label={
-            <Typography sx={{ opacity: show ? 1 : '0.4' }} fontSize={'small'}>
-              {translate('Show')}
-            </Typography>
-          }
-        />
-      </FormGroup>
-      <FormGroup>
-        <FormControlLabel
-          sx={{ flexDirection: 'row-reverse' }}
-          control={
-            <StyledCheckbox
-              color={'success'}
-              checked={!show}
-              onChange={handleShowHide}
-            />
-          }
-          label={
-            <Typography sx={{ opacity: !show ? 1 : '0.4' }} fontSize={'small'}>
-              {translate('Hide')}
-            </Typography>
+            <Box
+              display="inline-flex"
+              alignItems={"center"}
+              textAlign={"center"}
+              gap={"10px"}
+            >
+              <Box display="inline-flex" flexDirection={"column"}>
+                <img src={img} alt="waste" />
+                <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                  {count}
+                </Typography>
+              </Box>
+              <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
+                {translate(firstTitle)} <br /> {translate(secondTitle)}
+              </Typography>
+            </Box>
           }
         />
       </FormGroup>
     </Box>
   );
-};
+}

@@ -11,6 +11,7 @@ import {
   DeleteSingleContainerType,
   getAllContainer,
   getContainerTypeLimited,
+  getSingleContainerTypeDetail,
 } from "../../API/Container/ContainerType.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination.js";
@@ -39,7 +40,6 @@ import {
   getAllContainerUser,
   getAllOerationalStatus,
   getAllWasteFractions,
-  getAllWorkPlan,
   getContainerLimited,
 } from "../../API/Container/Container.js";
 import {
@@ -276,8 +276,11 @@ const Test = () => {
 
   const openEditContainerTypeModal = (data) => {
     setALLContainerPosition();
-    setSingleContainerType(data);
-    setEditContainerTypeDialogShow(true);
+    getSingleContainerTypeDetail(data?.id).then(res=>{
+      setSingleContainerType(res?.data);
+      setEditContainerTypeDialogShow(true);
+    })
+    
   };
   const handleApply = () => {
     const positionId = position.length > 0 ? position[0]?.id : "";

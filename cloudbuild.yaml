@@ -1,0 +1,69 @@
+steps:
+# Dockerhub login
+- name: 'gcr.io/cloud-builders/docker'
+  entrypoint: 'bash'
+  args: ['-c', 'docker login --username=$$USERNAME --password=$$PASSWORD']
+  secretEnv: ['USERNAME', 'PASSWORD']
+# Docker Build
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['build', 
+          '-t', 
+          'gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest', 
+          '-t', 
+          'gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}',
+          '-f', 'Dockerfile.PRE-QA' ,
+          '.']
+#### Pushing Docker Image ####
+- name: 'gcr.io/cloud-builders/docker'
+  entrypoint: /bin/sh
+  args: 
+  - -c
+  - |
+    docker push gcr.io/${PROJECT_ID}/waste-mgmt-fe:latest
+    docker push gcr.io/${PROJECT_ID}/waste-mgmt-fe:${SHORT_SHA}
+    echo ${SHORT_SHA} > /persistent_volume/file
+  volumes:
+  - name: 'myvolume'
+    path: '/persistent_volume'
+
+- name: 'gcr.io/cloud-builders/gcloud'
+  entrypoint: /bin/sh
+  secretEnv: ['GIT_ACCESS_TOKEN']
+  #   cat /persistent_volume/file
+  # commit-short-sha=$(head -n 1 /persistent_volume/file)
+  args:
+  - '-c'
+  - |
+    git clone https://projaixgit:$$GIT_ACCESS_TOKEN@github.com/ProjAIX/devops-gcp.git
+    echo "Updating image tag version ..."
+    cd devops-gcp/waste-mgmt-fe/PRE-QA
+    ls -la
+    sed -i "s|tag:.*|tag: ${SHORT_SHA}|" pre-qa-values.yaml
+    echo "Pushing changes to k8s manifest repo ..."
+    git config --global user.name "<github-user>"
+    git config --global user.email "<github-email>"
+    git add -A
+    git commit -m "[Cloud Builder] from ${PROJECT_ID} commit ${SHORT_SHA}"
+    git push https://projaixgit:$$GIT_ACCESS_TOKEN@github.com/ProjAIX/devops-gcp.git main
+  volumes:
+  - name: 'myvolume'
+    path: '/persistent_volume'
+availableSecrets:
+  secretManager:
+  - versionName: projects/$PROJECT_NUMBER/secrets/github-access-token/versions/1
+    env: 'GIT_ACCESS_TOKEN'
+  - versionName: projects/451030480661/secrets/dockerhub-password/versions/1
+    env: 'PASSWORD'
+  - versionName: projects/451030480661/secrets/dockerhub-username/versions/1
+    env: 'USERNAME'
+
+# availableSecrets:
+#   secretManager:
+  # - versionName: projects/451030480661/secrets/dockerhub-password/versions/1
+  #   env: 'PASSWORD'
+  # - versionName: projects/451030480661/secrets/dockerhub-username/versions/1
+  #   env: 'USERNAME'
+  # - versionName: projects/451030480661/secrets/argocd-password/versions/1
+  #   env: 'ARGO_PASSWORD'
+options:
+  logging: CLOUD_LOGGING_ONLY

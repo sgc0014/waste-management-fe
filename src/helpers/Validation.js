@@ -133,6 +133,50 @@ export const validateLocationDetails = (locationDetailsProps = {}) => {
 
   return true;
 };
+export const validateAlertDetails = (locationDetailsProps = {}) => {
+  const {
+    name,
+    cities,
+    zones,
+    region,
+    customerGroups,
+    status,
+    site,
+    locations,
+    Rule
+  } = locationDetailsProps;
+
+ 
+
+  if (name === '') {
+    toast.error('Please enter name');
+    return false;
+  }
+  if (status === '') {
+    toast.error('Please select alert status');
+    return false;
+  }
+
+  if (Rule.length === 0) {
+    toast.error('Please select atleast one rule');
+    return false;
+  }
+  if (cities.length === 0 && zones.length === 0 && region.length === 0 && site.length === 0 && locations.length) {
+    toast.error('Please select atleast one city or zone or region or site');
+    return false;
+  }
+
+ 
+  if (
+    CheckIsItAccessible('assignCustomer', 'customer') &&
+    customerGroups.length === 0
+  ) {
+    toast.error('Please select customer');
+    return false;
+  }
+
+  return true;
+};
 export const validateSiteDetails = (locationDetailsProps = {}) => {
   const {
     name,
@@ -283,7 +327,8 @@ export const validateContainerDetails = (containerProps) => {
     region,
     site,
     locations,
-    sensor_gps
+    sensor_gps,
+    customer,
     // collection_day,
   } = containerProps;
 
@@ -314,6 +359,10 @@ export const validateContainerDetails = (containerProps) => {
   }
   if (!empty_alarm) {
     toast.error('Please enter empty alarm');
+    return false;
+  }
+  if (  CheckIsItAccessible('assignCustomer', 'customer') && !customer) {
+    toast.error('Please select customer');
     return false;
   }
 
@@ -390,7 +439,8 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
     collection_cost,
     currency,
     full_alarm,
-    empty_alarm
+    empty_alarm,
+    customer
   } = containerGroupProps;
 
   if (name === '') {
@@ -410,6 +460,10 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
 
   if (!empty_alarm) {
     toast.error('Please enter empty alarm');
+    return false;
+  }
+  if (  CheckIsItAccessible('assignCustomer', 'customer') && !customer) {
+    toast.error('Please select customer');
     return false;
   }
 

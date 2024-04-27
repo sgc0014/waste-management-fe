@@ -31,6 +31,7 @@ import TableSortLabel from "@mui/material/TableSortLabel";
 import Toolbar from "@mui/material/Toolbar";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import showingIcon from "@/assets/images/showing.svg";
+import downloadReport from "@/assets/images/downloadReport.svg";
 
 import {
   FormControlLabel,
@@ -176,16 +177,6 @@ export default function Input3Report() {
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
-      const finalVehicleId =
-      !!selectedVechile.length && !!Vehicles.length
-        ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
-            .length &&
-          Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
-            (el) => el?.id
-          )
-          .reduce((f, s) => `${f}','${s}`)
-  
-        : undefined;
     const finalRegion = !!selectedRegion.length
       ? selectedRegion.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -244,8 +235,6 @@ export default function Input3Report() {
       zone_id_list: finalZoneId ? "'" + finalZoneId + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
       city_id_list: finalCityId ? "'" + finalCityId + "'" : undefined,
-    vehicle_ids: finalVehicleId ? "'" + finalVehicleId + "'" : undefined,
-
       site: finalSite ? "'" + finalSite + "'" : undefined,
       site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
       region: finalRegion ? "'" + finalRegion + "'" : undefined,
@@ -390,6 +379,10 @@ export function EnhancedTableHead(props) {
               align={headCell.numeric ? "right" : "left"}
               padding={headCell.disablePadding ? "none" : "normal"}
               sortDirection={orderBy === headCell.id ? order : false}
+              sx={{
+                borderLeft:
+                "1px solid rgba(224, 224, 224, 1)",
+              }}
             >
               {headCell.sortable ? (
                 <TableSortLabel
@@ -565,7 +558,9 @@ export function TreeTable(props) {
           ?.filter((el) => el?.visible)
           .map((head) =>
             head?.id === "EVENT_ID" ? (
-              <TableCell component="th" id={labelId} scope="row" padding="none">
+              <TableCell sx={{
+                borderLeft:  "1px solid rgba(224, 224, 224, 1)"
+              }} component="th" id={labelId} scope="row" padding="none">
                 {
                   <>
                     <ExpandMore
@@ -586,9 +581,13 @@ export function TreeTable(props) {
                 </IconButton>
               </TableCell>
             ) : head?.id === "TOTAL_BINS" ? (
-              <TableCell align="right">{row["TOTAL_BINS"] ?? "-"}</TableCell>
+              <TableCell sx={{
+                borderLeft:  "1px solid rgba(224, 224, 224, 1)"
+              }} align="right">{row["TOTAL_BINS"] ?? "-"}</TableCell>
             ) : head?.id === "actions" ? (
-              <TableCell align="right">
+              <TableCell sx={{
+                borderLeft:  "1px solid rgba(224, 224, 224, 1)"
+              }} align="right">
                 <Button
                   id="demo-customized-button"
                   aria-controls={open ? "demo-customized-menu" : undefined}
@@ -633,11 +632,15 @@ export function TreeTable(props) {
               head?.id.includes("END_TIME") ||
               head?.id.includes("EVENT_START") ||
               head?.id.includes("EVENT_END") ? (
-              <TableCell align="right">
+              <TableCell sx={{
+                borderLeft:  "1px solid rgba(224, 224, 224, 1)"
+              }} align="right">
                 {moment(row[head?.id]).format("YYYY-MM-DD, HH:mm:ss")}
               </TableCell>
             ) : (
-              <TableCell align="right">{row[head?.id]}</TableCell>
+              <TableCell sx={{
+                borderLeft:  "1px solid rgba(224, 224, 224, 1)"
+              }} align="right">{row[head?.id]}</TableCell>
             )
           )}
 
@@ -1288,16 +1291,18 @@ export function EnhancedTableToolbar(props) {
       </Button> */}
 
       {tabValue === 0 && (
+       
         <Button
-          variant="outlined"
-          sx={{ ml: 2, textDecoration: "none" }}
-          onClick={() => generateDoc()}
-          disabled={pendingTask || loading || checkPendingProcess()}
-        >
-          {pendingTask || checkPendingProcess()
-            ? "Generating"
-            : translate("Save_as_XLS")}
-        </Button>
+        variant="outlined"
+        endIcon={<img src={downloadReport} alt={'icon'} />}
+        sx={{ ml: 2, textDecoration: "none",whiteSpace:'nowrap' }}
+        onClick={() => generateDoc()}
+        disabled={pendingTask || loading || checkPendingProcess()}
+      >
+   {pendingTask || checkPendingProcess()
+          ? "Generating"
+          : translate("Download")}
+      </Button>
       )}
     </Toolbar>
   );

@@ -1,7 +1,10 @@
 .App {
   text-align: center;
   position: relative;
+  scrollbar-width: thin;
+  scroll-behavior: smooth;
 }
+
 /* Chrome, Safari, Edge, Opera */
 .custom-quote::-webkit-outer-spin-button,
 .custom-quote::-webkit-inner-spin-button {
@@ -13,7 +16,7 @@
   z-index: 1200 !important;
 }
 /* Firefox */
-.custom-quote[type='number'] {
+.custom-quote[type="number"] {
   -moz-appearance: textfield;
 }
 
@@ -141,7 +144,7 @@
   position: relative;
 }
 
-.contract-main .form-check-input[type='checkbox'] {
+.contract-main .form-check-input[type="checkbox"] {
   width: 40px;
   height: 40px;
 }
@@ -762,7 +765,7 @@ a.nav-link.active img {
   filter: grayscale(1);
 }
 
-.subMenu-List .accordion-header button.accordion-button[aria-expanded='true'] {
+.subMenu-List .accordion-header button.accordion-button[aria-expanded="true"] {
   background-color: transparent;
   color: #713ce6;
   border: none;
@@ -770,7 +773,7 @@ a.nav-link.active img {
 
 .subMenu-List
   .accordion-header
-  button.accordion-button[aria-expanded='true']
+  button.accordion-button[aria-expanded="true"]
   img {
   filter: inherit;
 }
@@ -843,7 +846,7 @@ h2.accordion-header .accordion-button:hover {
   background-position: center;
 }
 
-.form-check-input[type='checkbox']:checked {
+.form-check-input[type="checkbox"]:checked {
   background-color: #713ce6;
 }
 
@@ -1468,4 +1471,17 @@ img.open-arrow {
   text-decoration: none;
   font-weight: 400;
   font-size: 13px;
+}
+
+/* For Webkit browsers (Chrome, Safari) */
+::-webkit-scrollbar {
+  width: 8px; /* Set the width of the scrollbar */
+}
+
+/* For Firefox */
+/* Note: Firefox doesn't support the customization of scrollbar appearance as extensively as Webkit browsers */
+/* You can use the following properties for Firefox, but they have limited effect */
+/* You may need to enable `layout.css.scrollbar-color.enabled` and `layout.css.scrollbar-width.enabled` in Firefox about:config */
+* {
+  scrollbar-width: thin;
 }

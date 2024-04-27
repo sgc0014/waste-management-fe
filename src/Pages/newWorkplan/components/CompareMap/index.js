@@ -156,7 +156,7 @@ const CustomMarker = (props) => {
             <Box>
               <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
                 <Typography fontSize={"medium"} fontWeight={"300"}>
-                  Container:{" "}
+                {translate("Container")}:{" "}
                   <Typography
                     component={"span"}
                     fontSize={"medium"}
@@ -172,7 +172,7 @@ const CustomMarker = (props) => {
                 </StyledTypo2>
                 <Box textAlign={"left"}>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Container ID:{" "}
+                  {translate("Container ID")}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -182,7 +182,7 @@ const CustomMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Type:{" "}
+                  {translate("Type")}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -192,7 +192,7 @@ const CustomMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Last Updated at:{" "}
+                  {translate("Last Updated at")}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -202,7 +202,7 @@ const CustomMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Sensor ID:{" "}
+                  {translate("Sensor ID")}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -214,7 +214,7 @@ const CustomMarker = (props) => {
                   </StyledTypo2>
                   <Box pt={"10px"} pb={"10px"}>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      Last Collected:{" "}
+                    {translate("Last Collected")}:{" "}
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
@@ -224,7 +224,7 @@ const CustomMarker = (props) => {
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      Next Collection:{" "}
+                    {translate("Next Collection")}:{" "}
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
@@ -236,7 +236,7 @@ const CustomMarker = (props) => {
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      Volume:{" "}
+                    {translate("Volume")}:{" "}
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
@@ -246,7 +246,7 @@ const CustomMarker = (props) => {
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      Weight:{" "}
+                    {translate("Weight")}:{" "}
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
@@ -258,7 +258,7 @@ const CustomMarker = (props) => {
                   </Box>
 
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Visit Frequency:{" "}
+                  {translate("Visit Frequency")}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -412,7 +412,7 @@ const CustomMarker1 = (props) => {
             <Box>
               <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
                 <Typography fontSize={"medium"} fontWeight={"300"}>
-                  Container:{" "}
+                {translate("Container")}:{" "}
                   <Typography
                     component={"span"}
                     fontSize={"medium"}
@@ -428,7 +428,7 @@ const CustomMarker1 = (props) => {
                 </StyledTypo2>
                 <Box textAlign={"left"}>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Type:{" "}
+                  {translate("Type")}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -438,7 +438,7 @@ const CustomMarker1 = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Last Updated at:{" "}
+                  {translate("Last Updated at")}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -448,7 +448,7 @@ const CustomMarker1 = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Sensor ID:{" "}
+                  {translate("Sensor ID")}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -460,7 +460,7 @@ const CustomMarker1 = (props) => {
                   </StyledTypo2>
                   <Box pt={"10px"} pb={"10px"}>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      Last Collected:{" "}
+                    {translate("Last Collected")}:{" "}
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
@@ -470,7 +470,7 @@ const CustomMarker1 = (props) => {
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      Next Collection:{" "}
+                    {translate("Next Collection")}:{" "}
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
@@ -482,7 +482,7 @@ const CustomMarker1 = (props) => {
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      Volume:{" "}
+                    {translate("Volume")}:{" "}
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
@@ -492,7 +492,7 @@ const CustomMarker1 = (props) => {
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      Weight:{" "}
+                    {translate("Weight")}:{" "}
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
@@ -504,7 +504,7 @@ const CustomMarker1 = (props) => {
                   </Box>
 
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Visit Frequency:{" "}
+                  {translate("Visit Frequency")}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -605,7 +605,7 @@ export default function Index() {
 
   const { isLoaded } = useJsApiLoader({
     id: "google-map-script",
-    googleMapsApiKey: "AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU",
+    googleMapsApiKey: "AIzaSyCV5mF-zT8IYNoloaQLUEUpIYJd908SCgU",
   });
 
   const {
