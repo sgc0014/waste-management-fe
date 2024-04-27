@@ -112,14 +112,14 @@ function Target({
       .then((res) => {
         dispatch(
           setWorkplanAllFilter({
-            containersCount: res?.data?.max_container_count,
+            containersCount: res?.data?.collected_containers,
           })
         );
         dispatch(
           setWorkplanAllFilter({
             target: {
               ...target,
-              collectedContainerNumber: [res?.data?.max_container_count,res?.data?.max_container_count],
+              collectedContainerNumber: [res?.data?.collected_containers,res?.data?.collected_containers],
             },
           })
         );

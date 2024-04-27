@@ -642,7 +642,6 @@ function CreatePolicy({
                         );
                       } else {
                         if (!workplanPolicyLoading) {
-                          if (managedRoute.length !== 0) {
                             dispatch(
                               setWorkplanAllFilter({
                                 assigned_containerCities: containerCities,
@@ -660,11 +659,6 @@ function CreatePolicy({
                                 setCreate(false);
                               })
                             );
-                          } else {
-                            toast.info(
-                              "Please select atleast one managed route before saving"
-                            );
-                          }
                         }
                       }
                     }}
