@@ -680,7 +680,6 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       sites: finalSiteIds,
       regions: finalRegionIds,
       zones: finalZoneIds,
-      total_planned: workplanState?.target?.collectedContainerNumber[1] ?? 100,
       custom_collected_container_number:
         workplanState?.target.stateActiveTasks.includes(
           "collectedContainerNumber"
@@ -729,6 +728,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       policies: workplanState?.selectedPolicy
         ? workplanState?.selectedPolicy.map((d) => d?.id)
         : [],
+        total_planned:workplanState?.selectedPolicy
+        ? workplanState?.selectedPolicy.map((d) => d?.collected_containers ?? 0).reduce((a,b)=>a+b,0)
+        : 0,
     };
     if (workplanState?.editWorkplan) {
       console.log("workState", workplanState?.day_week_month);
@@ -984,7 +986,7 @@ export const saveWorkplanPolicySave =
             contract: authState?.AuthData?.userDetails?.contract_id,
             name: workplanState?.policyName,
 
-            total_planned: workplanState?.target?.collectedContainerNumber[1] ?? 100,
+            collected_containers: workplanState?.target?.collectedContainerNumber[1] ?? 100,
 
             custom_collected_container_number:
               workplanState?.target.stateActiveTasks.includes(
@@ -1237,7 +1239,7 @@ export const deleteWorkplanPolicyFail = (value) => {
   };
 };
 export const executeWorkplanSave =
-  (workplan, autoSelect, preSelectedWorkplan = false, cb) =>
+  (workplan, cb) =>
   async (dispatch, getState) => {
     try {
       dispatch(executeWorkplanStart());
