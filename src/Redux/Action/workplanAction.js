@@ -680,7 +680,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       sites: finalSiteIds,
       regions: finalRegionIds,
       zones: finalZoneIds,
-      total_planned: workplanState?.target?.total_planned ?? 100,
+      total_planned: workplanState?.target?.collectedContainerNumber[1] ?? 100,
       custom_collected_container_number:
         workplanState?.target.stateActiveTasks.includes(
           "collectedContainerNumber"
@@ -984,7 +984,8 @@ export const saveWorkplanPolicySave =
             contract: authState?.AuthData?.userDetails?.contract_id,
             name: workplanState?.policyName,
 
-            total_planned: workplanState?.target?.total_planned ?? 100,
+            total_planned: workplanState?.target?.collectedContainerNumber[1] ?? 100,
+
             custom_collected_container_number:
               workplanState?.target.stateActiveTasks.includes(
                 "collectedContainerNumber"
