@@ -481,8 +481,10 @@ export const fetchCity = (data) => ({
   payload: data,
 });
 export const fetchDefaultData = () => async (dispatch, getState) => {
+  
   const authState = getState().authReducer;
-
+  const {selectedDate} = getState().filterReducer;
+ 
   dispatch(fetchDefaultStart());
   try {
     // const userFilterData = await axios3.get(
@@ -531,6 +533,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           created_by_id: userDetails?.created_by_id
             ? userDetails?.created_by_id
             : undefined,
+            dateFrom: selectedDate?.dateFrom ?? undefined,
+            dateTo: selectedDate?.dateTo ?? undefined,
         },
       });
     } catch (error) {
@@ -545,6 +549,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           created_by_id: userDetails?.created_by_id
             ? userDetails?.created_by_id
             : undefined,
+            dateFrom: selectedDate?.dateFrom ?? undefined,
+            dateTo: selectedDate?.dateTo ?? undefined,
         },
       });
     } catch (error) {
