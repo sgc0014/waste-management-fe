@@ -71,13 +71,16 @@ function Vehicles({
   setSelectedVechile,
   stateDashboardType,
   handleFilter,
-  selectedVechileType, setSelectedVechileType
+  selectedVechileType,
+  setSelectedVechileType,
 }) {
   const sliderRef = useRef();
 
-  const { inputVechiles } = useSelector((state) => state.filterReducer);
+  const { inputVechiles, input4Vechiles } = useSelector(
+    (state) => state.filterReducer
+  );
   const { allVehicleType } = useSelector((state) => state.fleetTypeReducer);
-  
+
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const [active, setActive] = useState("plate");
@@ -92,11 +95,24 @@ function Vehicles({
           translate("Licence Plate") +
           `(${
             selectedVechile.length === 0
-              ? stateDashboardType === "truck" ? Vehicles.length : inputVechiles.length
+              ? stateDashboardType === "truck"
+                ? Vehicles.length
+                : stateDashboardType === "input4"
+                ? input4Vechiles.length
+                : stateDashboardType === "weightDisposal"
+                ? inputVechiles.length
+                : 0
               : selectedVechile.length
           })`,
         value: "plate",
-        options: stateDashboardType === "truck" ? Vehicles : inputVechiles,
+        options:
+          stateDashboardType === "truck"
+            ? Vehicles
+            : stateDashboardType === "input4"
+            ? input4Vechiles
+            : stateDashboardType === "weightDisposal"
+            ? inputVechiles
+            : [],
         selected: selectedVechile,
         setSelected: setSelectedVechile,
       },
@@ -109,7 +125,7 @@ function Vehicles({
         setSelected: setSelectedVechileType,
       },
     ]);
-  }, [selectedVechile, stateDashboardType,selectedVechileType]);
+  }, [selectedVechile, stateDashboardType, selectedVechileType]);
 
   useEffect(() => {
     setActiveData(options.find((el) => el?.value === active));
