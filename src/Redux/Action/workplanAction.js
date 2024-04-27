@@ -717,9 +717,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       period: workplanState?.period,
       fastest_route: workplanState?.bestRoute, //false
 
-      collection_container_number:
-        workplanState?.target?.collectedContainerNumber[1],
-
+     
       working_hour: workplanState?.target?.workingHours[1],
 
       waste_origin: workplanState?.wasteOrigin.find(

@@ -533,8 +533,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           created_by_id: userDetails?.created_by_id
             ? userDetails?.created_by_id
             : undefined,
-            dateFrom: selectedDate?.dateFrom ?? undefined,
-            dateTo: selectedDate?.dateTo ?? undefined,
+            occurence_from: selectedDate?.dateFrom ?? undefined,
+            occurence_to: selectedDate?.dateTo ?? undefined,
         },
       });
     } catch (error) {
@@ -549,8 +549,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           created_by_id: userDetails?.created_by_id
             ? userDetails?.created_by_id
             : undefined,
-            dateFrom: selectedDate?.dateFrom ?? undefined,
-            dateTo: selectedDate?.dateTo ?? undefined,
+            occurence_from: selectedDate?.dateFrom ?? undefined,
+            occurence_to: selectedDate?.dateTo ?? undefined,
         },
       });
     } catch (error) {
