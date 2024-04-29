@@ -93,10 +93,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
 
   return (
     <>
-      <Box display={"inline-flex"} gap="5px" onClick={(event) => {
-        event.stopPropagation()
-
-      }}>
+     
         <CustomDialog
           onClose={handleCloseExecuteModal}
           open={openExecute}
