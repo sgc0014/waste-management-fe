@@ -519,7 +519,7 @@ function CreatePolicy({
                       }
                       altDesign={true}
                       title={"Add Vehicle Id"}
-                      selectHeader={`Assigned Vehicles (${vehicle.length})`}
+                      selectHeader={`${translate('Assigned Vehicles')} (${vehicle.length})`}
                       header={""}
                       selected={vehicle}
                       handleClickOption={(data) => {
@@ -536,7 +536,7 @@ function CreatePolicy({
                       selectedZone={selectedZone}
                       viewMode={true}
                       title={"Add Driver"}
-                      selectHeader={`Assigned Drivers (${driver.length})`}
+                      selectHeader={`${translate('Assigned Drivers')} (${driver.length})`}
                       header={""}
                       selected={driver}
                       options={
@@ -552,7 +552,6 @@ function CreatePolicy({
                       handleClickOption={(data) => {
                         setDriver(data);
 
-                        console.log("vehicle driver 1", data);
                       }}
                       driver={true}
                       altDesign={true}
@@ -626,7 +625,7 @@ function CreatePolicy({
               style={{ background: "#ffffff8a" }}
               onClick={() => {
                 if (containersCountLoading) {
-                  toast.info("Collectd Container count loading Please wait ");
+                  toast.info("Collected Container Count loading Please wait ");
                 } else {
                   toast.info(
                     "Please provide the all basic policy info and save "
@@ -710,7 +709,7 @@ function CreatePolicy({
                   justifySelf: "flex-end",
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "right",
+                  justifyContent: localStorage.getItem("language") === "he" ? "left" : "right",
                   gap: "10px",
                   padding: "11px 0 0 0",
                   background: "#fff",
@@ -718,7 +717,7 @@ function CreatePolicy({
                 position={"absolute"}
                 bottom={"0px"}
                 width={"96%"}
-                left={0}
+                left={ 0}
                 right={"7px"}
               >
                 {

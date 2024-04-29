@@ -252,7 +252,7 @@ function DownloadReport () {
                     <Typography
                       sx={{ fontSize: '10px', textTransform: 'capitalize' }}
                     >
-                      Selected Date
+                      {translate('Selected Date')}
                     </Typography>
                   </Button>
                 </li>
@@ -374,7 +374,7 @@ function InnerPopover ({ onClick }) {
               textDecoration: 'underline'
             }}
           >
-            Select Date Range
+            {translate('Select Date Range')}
           </Typography>
         </Button>
       </li>
@@ -429,7 +429,7 @@ function InnerPopover ({ onClick }) {
               }
             }}
           >
-            Export
+            {translate('Export')}
           </Button>
         </Box>
       </Popover>

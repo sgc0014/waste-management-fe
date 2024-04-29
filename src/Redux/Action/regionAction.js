@@ -284,7 +284,7 @@ export const getUpdateSingleSiteResponse = (updateSingleZone) => {
 
 // delete all zone types
 export const deleteSelectedRegionType = (id, cb) => (dispatch) =>
-  axios.delete(`region/deleteSelectedRegionType/${id}/`).then((response) => {
+id && axios.delete(`region/deleteSelectedRegionType/${id}/`).then((response) => {
     dispatch(getDeleteRegionTypeResponse(response.status));
   });
 

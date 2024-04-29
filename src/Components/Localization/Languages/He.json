@@ -1700,5 +1700,8 @@
   "Container City":" כלי אצירה מעיר",
   "Add Container City":"הוסף כלי אצירה מעיר",
   "Container Zone":"כלי אצירה מאזור",
-  "Container Region":"כלי אצירה ממרחבים"
+  "Container Region":"כלי אצירה ממרחבים",
+  "Are you sure you want to go back? Any changes made will be discarded.":"האם ברצונך לבטל את תוכנית העבודה? השינויים לא ישמרו.",
+  "Duration(Hours)":"שעות עבודה",
+  "Hours":"שעות"
 }

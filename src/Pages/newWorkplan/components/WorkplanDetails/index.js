@@ -585,7 +585,7 @@ function WorkplanDetails() {
     <Card sx={{ height: "100%", position: "relative" }}>
       <Box p={2}>
         {completedDetailsMode ? (
-          <Box textAlign={"left"}>
+          <Box textAlign={ localStorage.getItem('language') === 'he'?"right" : "left"}>
             <Typography fontSize={"18px"}>{translate("Details")}</Typography>
             <Box
               width={"100%"}
@@ -743,7 +743,7 @@ function WorkplanDetails() {
             </Box>
           </Box>
         ) : (
-          <Box textAlign={"left"}>
+          <Box textAlign={ localStorage.getItem('language') === 'he'?"right" : "left"}>
             <Typography fontSize={"18px"}>{translate("Details")}</Typography>
             <Box
               width={"100%"}
