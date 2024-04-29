@@ -974,7 +974,7 @@ export function EnhancedTableToolbar(props) {
       {tabValue === 0 && (
         <Button
           variant="outlined"
-          endIcon={<img src={downloadReport} alt={'icon'} />}
+          endIcon={<img  src={downloadReport} alt={'icon'} />}
           sx={{ ml: 2, textDecoration: "none",whiteSpace:'nowrap' }}
           onClick={() => generateDoc()}
           disabled={pendingTask || loading || checkPendingProcess()}
@@ -1248,13 +1248,13 @@ export function TreeTable(props) {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>{translate("Lift Status")}</TableCell>
-                  <TableCell>{translate("Position")}</TableCell>
-                  <TableCell>{translate("Capacity")}</TableCell>
-                  <TableCell>{translate("Color")}</TableCell>
-                  <TableCell>{translate("Size")}</TableCell>
-                  <TableCell>{translate("Category Picture Url")}</TableCell>
-                  <TableCell>{translate("Category Video Url")}</TableCell>
+                  <TableCell align="right">{translate("Lift Status")}</TableCell>
+                  <TableCell align="right">{translate("Position")}</TableCell>
+                  <TableCell align="right">{translate("Capacity")}</TableCell>
+                  <TableCell align="right">{translate("Color")}</TableCell>
+                  <TableCell align="right">{translate("Size")}</TableCell>
+                  <TableCell align="right">{translate("Category Picture Url")}</TableCell>
+                  <TableCell align="right">{translate("Category Video Url")}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -1269,12 +1269,12 @@ export function TreeTable(props) {
                     })
                     .map((event) => (
                       <TableRow>
-                        <TableCell>{event["LIFT_STATUS"] ?? "-"}</TableCell>
-                        <TableCell>{event["BIN_POSITION"] ?? "-"}</TableCell>
-                        <TableCell>{event["BIN_CAPACITY"] ?? "-"}</TableCell>
-                        <TableCell>{event["BIN_COLOR"] ?? "-"}</TableCell>
-                        <TableCell>{event["BIN_SIZE"] ?? "-"}</TableCell>
-                        <TableCell>
+                        <TableCell align="right">{event["LIFT_STATUS"] ?? "-"}</TableCell>
+                        <TableCell align="right">{event["BIN_POSITION"] ?? "-"}</TableCell>
+                        <TableCell align="right">{event["BIN_CAPACITY"] ?? "-"}</TableCell>
+                        <TableCell align="right">{event["BIN_COLOR"] ?? "-"}</TableCell>
+                        <TableCell align="right">{event["BIN_SIZE"] ?? "-"}</TableCell>
+                        <TableCell align="right">
                           {(event["BIN_COLOR_URL"] ||
                             event["BIN_POSITION_URL"] ||
                             event["BIN_SIZE_URL"] ||

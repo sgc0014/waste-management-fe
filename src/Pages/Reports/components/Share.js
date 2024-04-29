@@ -54,7 +54,13 @@ function SimpleDialog(props) {
 
   return (
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
-      <Box sx={{ minWidth: "600px" }}>
+      <Box
+      
+      sx={{ minWidth: "600px",
+      direction:
+      localStorage.getItem("language") === "he" ? "rtl" : "ltr"
+
+      }}>
         <Box
           flexDirection={
             localStorage.getItem("language") === "he" ? "row-reverse" : "row"

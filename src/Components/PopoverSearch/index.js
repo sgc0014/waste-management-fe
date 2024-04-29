@@ -93,7 +93,7 @@ const PopoverSearch = ({
                 variant="body2"
                 color="text.secondary"
               >
-                {subtitle}
+                {subtitle ? translate(subtitle):subtitle}
               </StyledTypo>
             }
             {open ? (
