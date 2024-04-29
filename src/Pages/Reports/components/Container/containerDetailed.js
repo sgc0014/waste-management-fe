@@ -482,6 +482,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
           </TableBody>
         </Table>
       </TableContainer>
+      
       <TablePagination
         rowsPerPageOptions={[10, 25, 50]}
         component="div"
