@@ -107,7 +107,6 @@ function Zones() {
   useEffect(() => {
     CheckIsItAccessible('assignCustomer', 'customer') &&
       dispatch(getAllCustomerNamesList());
-    dispatch(deleteSelectedRegionType());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
