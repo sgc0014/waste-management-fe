@@ -256,6 +256,8 @@ console.log('tt',rows && !!rows.length &&  Object.keys(rows[0]).includes('ZONE')
       <TablePagination
         rowsPerPageOptions={[10, 25, 50]}
         component="div"
+        sx={{direction:'ltr'}}
+
         count={reportsData.count}
         rowsPerPage={rowsPerPage}
         page={page - 1}

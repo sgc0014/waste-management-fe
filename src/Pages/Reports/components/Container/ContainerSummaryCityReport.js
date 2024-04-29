@@ -491,6 +491,8 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
       <TablePagination
         rowsPerPageOptions={[10, 25, 50]}
         component="div"
+        sx={{direction:'ltr'}}
+
         count={reportsData.count}
         rowsPerPage={rowsPerPage}
         page={page - 1}

@@ -255,6 +255,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         rowsPerPageOptions={[10, 25, 50]}
         component="div"
         count={'many'}
+        sx={{direction:'ltr'}}
+
         rowsPerPage={rowsPerPage}
         page={page - 1}
         onPageChange={handleChangePage}
