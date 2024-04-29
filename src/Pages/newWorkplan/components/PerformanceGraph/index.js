@@ -360,21 +360,11 @@ export const PerformanceGraph = () => {
     console.log("payload", payload, label);
     if (active && payload && payload.length) {
       return (
-        <Card>
-          <Box p={"10px"} textAlign={"left"}>
-            <Typography
-              fontSize={"small"}
-              className="label"
-            >{`${translate('Workplan')}` `: ${payload[0].value}`}</Typography>
-            <Typography fontSize={"small"} className="label">{`${
-              performanceContainerCollection && !performanceLoading
-                ? translate("Collected")
-                : translate("Duration (Hours)")
-            } : ${payload[1].value}`}</Typography>
-            <Typography
-              fontSize={"small"}
-              className="label"
-            >{`${translate('WP Instance')}` `: ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
+        <Card >
+          <Box p={'10px'} textAlign={'left'}>
+            <Typography fontSize={'small'} className="label">{`${translate('Workplan')} : ${payload[0].value}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection && !performanceLoading ? translate('Collected') : translate("Duration(Hours)")} : ${payload[1].value}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${translate('WP Instance')} : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
           </Box>
         </Card>
       );
@@ -386,17 +376,10 @@ export const PerformanceGraph = () => {
     console.log("payload", payload, label);
     if (active && payload && payload.length) {
       return (
-        <Card>
-          <Box p={"10px"} textAlign={"left"}>
-            <Typography
-              fontSize={"small"}
-              className="label"
-            >{`Label : ${payload[0].payload?.LABEL}`}</Typography>
-            <Typography fontSize={"small"} className="label">{`${
-              performanceContainerCollection && !performanceLoading
-                ? "Collected"
-                 :translate("Duration (Hours)")
-            } : ${payload[0].payload?.VALUE}`}</Typography>
+        <Card >
+          <Box p={'10px'} textAlign={'left'}>
+            <Typography fontSize={'small'} className="label">{`${translate('Label')} : ${payload[0].payload?.LABEL}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection && !performanceLoading ? translate('Collected') : translate("Duration(Hours)")} : ${payload[0].payload?.VALUE}`}</Typography>
           </Box>
         </Card>
       );

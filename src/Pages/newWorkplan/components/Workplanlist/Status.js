@@ -93,7 +93,8 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
 
   return (
     <>
-     <CustomDialog
+     
+        <CustomDialog
           onClose={handleCloseExecuteModal}
           open={openExecute}
           onConfirm={handleConfirmExecute}

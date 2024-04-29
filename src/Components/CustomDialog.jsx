@@ -13,7 +13,9 @@ function SimpleDialog(props) {
   };
 
   return (
-    <Dialog onClose={handleClose} open={open}>
+    <Dialog PaperProps={{sx:{
+      direction: localStorage.getItem('language') === 'he'?"rtl" : "ltr"
+    }}} onClose={handleClose} open={open}>
       <DialogTitle>
         {title ?? 'Are you sure you want to end the workplan ? '}
       </DialogTitle>

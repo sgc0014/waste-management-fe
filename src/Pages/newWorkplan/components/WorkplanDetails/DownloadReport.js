@@ -431,7 +431,7 @@ function InnerPopover ({ onClick }) {
               }
             }}
           >
-            Export
+            {translate('Export')}
           </Button>
         </Box>
       </Popover>

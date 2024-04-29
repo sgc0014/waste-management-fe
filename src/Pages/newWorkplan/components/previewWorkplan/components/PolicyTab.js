@@ -91,13 +91,13 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                   }}
                 >
                   <Typography color="grey.dark" fontSize={"15px"}>
-                    Collection Reason:
+                    {translate('Collection Reason')}:
                   </Typography>
                   <span style={{ color: "lightgrey" }}>
                     {(policy?.reason_choice
                       ? policy?.reason_choice?.includes("FULL")
-                        ? "Full"
-                        : "Must Collected"
+                        ? translate("Full")
+                        : translate("Must Collected")
                       : "") ?? ""}
                   </span>
                 </li>
@@ -112,7 +112,7 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                   policy?.reason_choice?.includes("FULL") ? (
                     <>
                       <Typography color="grey.dark" fontSize={"15px"}>
-                        Full container:
+                       {translate('Full container')}:
                       </Typography>
                       <span style={{ color: "lightgrey" }}>
                         {policy?.full_range}%

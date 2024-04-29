@@ -36,6 +36,7 @@ import listIcon from "@/assets/images/listIcon.svg";
 import { translate } from "@/helpers/common";
 import {
   ArrowBackIosNew,
+  ArrowForwardIos,
   Close,
   KeyboardArrowRight,
   Search,
@@ -577,7 +578,7 @@ const saveWorkplanAndExecute=()=>{
             open={openWarning}
             onConfirm={handleClosePreview}
             title={
-              "Are you sure you want to go back? Any changes made will be discarded."
+              translate("Are you sure you want to go back? Any changes made will be discarded.")
             }
           />
           <Box
@@ -618,7 +619,7 @@ const saveWorkplanAndExecute=()=>{
                     {/* <IconButton onClick={handleClickOpen}>
                 <Typography
                   color="primary"
-                  sx={{ fontSize: "15px", textAlign: "left" }}
+                  sx={{ fontSize: "15px", textAlign: localStorage.getItem('language') === 'he'?"right" : "left" }}
                 >
                   {workplanName ?? translate("Workplan Name")}
                   <img
@@ -713,15 +714,7 @@ const saveWorkplanAndExecute=()=>{
                   </Typography>
                 </AccordionSummary>
                 <AccordionDetails>
-                  <Grid
-                    container
-                    sx={{
-                      textAlign:
-                        localStorage.getItem("language") === "he"
-                          ? "right"
-                          : "left",
-                    }}
-                  >
+                  <Grid container sx={{ textAlign: localStorage.getItem('language') === 'he'?"right" : "left" }}>
                     <Grid
                       item
                       sx={{
@@ -737,7 +730,7 @@ const saveWorkplanAndExecute=()=>{
                           <Typography
                             sx={{ fontSize: "15px", marginBottom: "7px" }}
                           >
-                            {translate("Select Waste Category")}{" "}
+                            {translate("Select Waste Origin")}{" "}
                           </Typography>
                         </Box>
                         <Box display={"flex"} gap={"8px"}>
@@ -798,7 +791,7 @@ const saveWorkplanAndExecute=()=>{
                       </Typography>
                     </Grid>
                   </Grid>
-                  <Grid container sx={{ textAlign: "left" }}>
+                  <Grid container sx={{ textAlign: localStorage.getItem('language') === 'he' ? "right" : "left" }}>
                     <Grid
                       item
                       sx={{
@@ -1028,15 +1021,7 @@ const saveWorkplanAndExecute=()=>{
                   <Typography>{translate("Scheduler")}</Typography>
                 </AccordionSummary>
                 <AccordionDetails>
-                  <Grid
-                    container
-                    sx={{
-                      textAlign:
-                        localStorage.getItem("language") === "he"
-                          ? "right"
-                          : "left",
-                    }}
-                  >
+                  <Grid container sx={{ textAlign: localStorage.getItem('language') === 'he'?"right" : "left" }}>
                     <Grid
                       item
                       sx={{
@@ -1203,7 +1188,7 @@ const saveWorkplanAndExecute=()=>{
                 >
                   {true && (
                     <IconButton disableRipple>
-                      <ArrowBackIosNewIcon style={{ width: "12px" }} />
+                      {localStorage.getItem("language") === "he" ?<ArrowForwardIos style={{ width: "12px" }} /> :<ArrowBackIosNewIcon style={{ width: "12px" }} />}
                     </IconButton>
                   )}
                   {!editWorkplanPressed

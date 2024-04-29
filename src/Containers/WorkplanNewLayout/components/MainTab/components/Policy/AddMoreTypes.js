@@ -207,6 +207,8 @@ export const AddMoreTypes = memo(
               marginTop: "6px",
               padding: "24px 19px 2px 19px",
               width: "259px",
+            direction:localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+
             },
           }}
         >
