@@ -271,7 +271,6 @@ function Vehicles () {
       dispatch(getAllRegionWithLimitedData())
       dispatch(getAllSitesWithLimitedData())
       dispatch(getAllVehicleTypes())
-      dispatch(getZoneGroupList())
       setInitial(false)
     }
   }, [allVehicle])

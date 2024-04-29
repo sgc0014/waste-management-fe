@@ -277,7 +277,7 @@ export const RoutePopper = ({
             display: "flex",
           }}
         >
-          {start ? "" : "|"} {start ? "start" : "end"}:{" "}
+          {start ? "" : "|"} {start ? "start" : "end"}: {" "}
           <Tooltip title={route ? route?.name : ""}>
             <Typography
               component={"span"}
@@ -288,7 +288,7 @@ export const RoutePopper = ({
                 : start
                 ? `Address 1`
                 : `Address 2`}
-            </Typography>
+            </Typography>{" "}
           </Tooltip>
         </Typography>
       </Button>
