@@ -97,18 +97,23 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
           onClose={handleCloseExecuteModal}
           open={openExecute}
           onConfirm={handleConfirmExecute}
-          title={translate("Are you sure you want to execute the workplan?")} />
+          title={"Are you sure you want to execute the workplan?"} />
         <CustomDialog
           onClose={handleCloseDeactivateModal}
           open={openDeactivate}
           onConfirm={handleConfirmDeactivate}
-          title={workplan?.status === 'DEACTIVATED' ? translate("Are you sure you want to activate the workplan?") : translate("Are you sure you want to deactivate the workplan?")} />
+          title={workplan?.status === 'DEACTIVATED' ? "Are you sure you want to activate the workplan?" : "Are you sure you want to deactivate the workplan?"} />
         {console.log("openDelete", openDelete)}
         <CustomDialog
           onClose={handleCloseDeleteModal}
           open={openDelete}
           onConfirm={handleConfirmDelete}
-          title={translate("Are you sure you want to delete the workplan?")} />
+          title={"Are you sure you want to delete the workplan?"} />
+      <Box display={"inline-flex"} gap="5px" onClick={(event) => {
+        event.stopPropagation()
+
+      }}>
+       
         <Box
           p={"10px"}
           borderRadius={"20px"}
@@ -132,6 +137,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
         }}>
           <MoreVert size="small" />
         </IconButton>
+      </Box>
 
       <Popover
         open={pieOpen}
@@ -180,7 +186,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 src={view}
                 alt="view" />
               <Typography style={{ color: "#707070" }} fontSize="12px">
-                {translate('View')}
+                View
               </Typography>
             </Box>}
             {CheckIsItAccessible("edit", "workplan") && <Box
@@ -201,9 +207,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 src={view}
                 alt="view" />
               <Typography style={{ color: "#707070" }} fontSize="12px">
-                
-                {translate('Edit')}
-
+                Edit
               </Typography>
             </Box>}
 
@@ -224,9 +228,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 src={exec}
                 alt="view" />
               <Typography style={{ color: "#707070" }} fontSize="12px">
-                
-                {translate('Execute')}
-
+                Execute
               </Typography>
             </Box>}
             {!AuthData?.userDetails?.role.includes('Support') && <Box
@@ -246,7 +248,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 src={exec}
                 alt="view" />
               <Typography style={{ color: "#707070" }} fontSize="12px">
-                {workplan?.status === 'DEACTIVATED' ? translate('Activate') : translate('Deactivate')}
+                {workplan?.status === 'DEACTIVATED' ? 'Activate' : 'Deactivate'}
               </Typography>
             </Box>}
             {CheckIsItAccessible("delete", "workplan") &&
@@ -269,9 +271,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                   src={del}
                   alt="view" />
                 <Typography style={{ color: "#707070" }} fontSize="12px">
-                  
-                {translate('Delete')}
-
+                  Delete
                 </Typography>
               </Box>
             }
