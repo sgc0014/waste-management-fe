@@ -278,18 +278,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       //   sortKey: 'CONTAINER_TYPE'
 
       // },
-      {
-        id: "SITE_ID",
-        numeric: false,
-        disablePadding: false,
-        sortable: true,
-       
-        label: translate("SITE_ID"),
-        visible: containerReport_detailed_hideHeaders?.includes("SITE_ID")
-          ? false
-          : true,
-        sortKey: "SITE_ID",
-      },
+     
 
       {
         id: "FIRST_TRANSMISSION_CREATED_AT",
@@ -493,9 +482,12 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
           </TableBody>
         </Table>
       </TableContainer>
+      
       <TablePagination
         rowsPerPageOptions={[10, 25, 50]}
         component="div"
+        sx={{direction:'ltr'}}
+
         count={reportsData.count}
         rowsPerPage={rowsPerPage}
         page={page - 1}

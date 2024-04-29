@@ -72,7 +72,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     setHeadCells([
       {
         id: "EVENT_ID",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("EVENT_ID"),
@@ -329,6 +329,8 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       <TablePagination
         rowsPerPageOptions={[10, 25, 50]}
         component="div"
+        sx={{direction:'ltr'}}
+
         count={reportsData.count}
         rowsPerPage={rowsPerPage}
         page={page - 1}
