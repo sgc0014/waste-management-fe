@@ -1068,25 +1068,25 @@ containerDate
                               .filter((el) => el?.visible)
                               .map((el) =>
                                 el?.id === "city" ? (
-                                  <td style={getLanguageBasedAlignmentTable()}>
+                                  <td style={{...getLanguageBasedAlignmentTable(),minWidth:'60px'}}>
                                     {item?.link_city
                                       ? item?.link_city?.name
                                       : "-"}
                                   </td>
                                 ) : el?.id === "zone" ? (
-                                  <td style={getLanguageBasedAlignmentTable()}>
+                                  <td style={{...getLanguageBasedAlignmentTable(),minWidth:'60px'}}>
                                     {item?.link_zone
                                       ? item?.link_zone?.name
                                       : "-"}
                                   </td>
                                 ) : el?.id === "region" ? (
-                                  <td style={getLanguageBasedAlignmentTable()}>
+                                  <td style={{...getLanguageBasedAlignmentTable(),minWidth:'60px'}}>
                                     {item?.link_region
                                       ? item?.link_region?.name
                                       : "-"}
                                   </td>
                                 ) : el?.id === "site" ? (
-                                  <td style={getLanguageBasedAlignmentTable()}>
+                                  <td style={{...getLanguageBasedAlignmentTable(),minWidth:'60px'}}>
                                     {item?.link_site
                                       ? item?.link_site?.name
                                       : "-"}

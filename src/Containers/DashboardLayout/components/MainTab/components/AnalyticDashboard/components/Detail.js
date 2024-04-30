@@ -162,7 +162,7 @@ function Destinations({
       >
         {options.map((d) => (
           <StyledChip
-            label={d?.name}
+            label={translate(d?.name)}
             active={active === d?.name}
             onClick={() => {
               setActive(d?.name);
@@ -312,7 +312,7 @@ function Destinations({
           {stateDashboardType === 'container'
             ? measureOptions1.map((option) => (
                 <StyledChip
-                  label={option.label}
+                  label={translate(option.label)}
                   active={option.value}
                   onClick={() => {
                     dispatch(
@@ -325,7 +325,7 @@ function Destinations({
               ))
             : measureOptions.map((option) => (
                 <StyledChip
-                  label={option.label}
+                  label={translate(option.label)}
                   active={option.value}
                   onClick={() => {
                     dispatch(

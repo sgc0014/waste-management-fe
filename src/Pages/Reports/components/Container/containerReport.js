@@ -884,7 +884,7 @@ export function EnhancedTableToolbar(props) {
        
          <Button
          variant="outlined"
-         endIcon={<img src={downloadReport} alt={'icon'} />}
+         endIcon={<img style={{margin:'0 5px'}} src={downloadReport} alt={'icon'} />}
          sx={{ ml: 2, textDecoration: "none",whiteSpace:'nowrap' }}
          onClick={() => generateDoc()}
          disabled={loading || pendingTask || containerPendingProcess}

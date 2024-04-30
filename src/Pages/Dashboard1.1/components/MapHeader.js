@@ -568,8 +568,8 @@ export const MultiTabPopover = ({
       >
         <Box
           style={{
-            direction:
-              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+            // direction:
+            //   localStorage.getItem("language") === "he" ? "rtl" : "ltr",
             textAlign:
               localStorage.getItem("language") === "he" ? "right" : "unset",
           }}
