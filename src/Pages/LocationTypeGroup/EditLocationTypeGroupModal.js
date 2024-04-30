@@ -126,7 +126,7 @@ function EditLocationTypeGroupModal(props) {
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   value={locationTypeGroupName}
                   onChange={(e) => setLocationTypeGroupName(e.target.value)}
                 />

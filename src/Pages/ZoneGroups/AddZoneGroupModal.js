@@ -38,7 +38,7 @@ export const AddZoneGroupModal = ({
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   value={zoneGroupName}
                   onChange={(e) => setZoneGroupName(e.target.value)}
                 />

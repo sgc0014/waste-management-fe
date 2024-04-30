@@ -42,7 +42,7 @@ import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { GET_SUCCESS_ADDED_CUSTOMER } from "../../Redux/Action/types.js";
-import { getLanguageBasedAlignmentTable } from "@/helpers/common.js";
+import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
 
 let PageSize = 10;
 function Customertypes() {
@@ -702,7 +702,7 @@ function Customertypes() {
                   </Form.Label>
                   <Form.Control
                     type="name"
-                    placeholder="Name_Here"
+                    placeholder={translate("Name_Here")}
                     onChange={(e) => setCustName(e.target.value)}
                     value={CustName}
                     readOnly={ActionType === "view"}
