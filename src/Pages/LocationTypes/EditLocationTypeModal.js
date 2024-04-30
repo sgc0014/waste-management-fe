@@ -140,7 +140,7 @@ function EditLocationTypeModal(props) {
                 <Form.Control
                   type="text"
                   name="nameLocationType"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   value={locationTypeName}
                   onChange={(e) => setLocationTypeName(e.target.value)}
                 />

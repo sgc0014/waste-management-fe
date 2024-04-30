@@ -1086,7 +1086,7 @@ function Contracts() {
                                             <Form.Control
                                               readOnly={ContractReadOnly}
                                               type="name"
-                                              placeholder="Name_Here"
+                                              placeholder={translate("Name_Here")}
                                               value={ContractName}
                                               onChange={(e) =>
                                                 setContractName(e.target.value)

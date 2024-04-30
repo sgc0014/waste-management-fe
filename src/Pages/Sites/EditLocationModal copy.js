@@ -140,7 +140,7 @@ function EditLocationModel(props) {
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   defaultValue={locationName}
                   value={locationName}
                   onChange={(e) => setLocationName(e.target.value)}

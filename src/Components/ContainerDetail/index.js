@@ -106,8 +106,8 @@ function SimpleDialog(props) {
 
   return (
     <Dialog components={"card"} onClose={handleClose} open={open}>
-      <Card>
-        <Box style={{direction:localStorage.getItem('language') === 'he' ? 'rtl':'lrt'}} p={"20px 30px"} display={"flex"} gap={"10px"} alignItems={"start"}>
+      <Card style={{direction:localStorage.getItem('language') === 'he'?'rtl':'ltr'}}>
+        <Box p={"20px 30px"} display={"flex"} gap={"10px"} alignItems={"start"}>
           <Box width={"300px"}>
             <Box pb={"30px"}>
               <StyledTypo1>{translate('Container details')}</StyledTypo1>
@@ -360,7 +360,7 @@ function SimpleDialog(props) {
                         gap="10px"
                       >
                         <Box width={"33%"}>
-                          <StyledTypo2>{row.LABEL ?translate(row.LABEL) : '-'}</StyledTypo2>
+                          <StyledTypo2>{row?.LABEL ?translate(row?.LABEL) : row?.LABEL}</StyledTypo2>
                         </Box>
                         <Box width={"33%"}>
                           <StyledTypo2>{row?.ACTUAL_VOLUME}</StyledTypo2>
