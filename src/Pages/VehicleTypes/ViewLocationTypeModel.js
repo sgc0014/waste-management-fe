@@ -74,7 +74,7 @@ function ViewLocationTypeModel(props) {
                 <Form.Control
                   type="text"
                   name="nameLocationType"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   value={vehicleTypeName}
                   readOnly
                 />
@@ -105,7 +105,7 @@ function ViewLocationTypeModel(props) {
                 <Form.Control
                   type="number"
                   name="nameLocationType"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   value={truckMinWeight}
                   readOnly
                 />
@@ -120,7 +120,7 @@ function ViewLocationTypeModel(props) {
                 <Form.Control
                   type="text"
                   name="nameLocationType"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   value={truckMaxWeight}
                   readOnly
                 />

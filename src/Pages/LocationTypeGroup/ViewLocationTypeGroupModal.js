@@ -77,7 +77,7 @@ function ViewLocationTypeGroupModal(props) {
                   </Form.Label>
                   <Form.Control
                     type="name"
-                    placeholder={"Name_Here"}
+                    placeholder={translate("Name_Here")}
                     value={locationTypeGroupName}
                     disabled
                   />

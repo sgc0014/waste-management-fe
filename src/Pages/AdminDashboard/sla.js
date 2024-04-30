@@ -19,6 +19,7 @@ import { BiSearch } from "react-icons/bi";
 import { ToastContainer } from "react-toastify";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { HiFilter } from "react-icons/hi";
+import { translate } from "@/helpers/common";
 
 const SLA = () => {
   const [showEditModal, setshowEditModal] = useState(false);
@@ -229,7 +230,7 @@ const SLA = () => {
                         {" "}
                         Creation Date <span className="require-star">*</span>
                       </Form.Label>
-                      <Form.Control type="name" placeholder="Name_Here" />
+                      <Form.Control type="name" placeholder={translate("Name_Here")} />
                     </Form.Group>
                   </Col>
                   <Col lg={12}>
@@ -850,7 +851,7 @@ const SLA = () => {
                         {" "}
                         Creation Date <span className="require-star">*</span>
                       </Form.Label>
-                      <Form.Control type="name" placeholder="Name_Here" />
+                      <Form.Control type="name" placeholder={translate("Name_Here")} />
                     </Form.Group>
                   </Col>
                   <Col lg={12}>
