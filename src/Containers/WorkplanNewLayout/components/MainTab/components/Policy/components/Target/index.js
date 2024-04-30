@@ -79,20 +79,20 @@ function Target({
     //   customMinValue: 0,
     //   customMaxValue: 100,
     // },
-    {
-      name: translate("Collected Weight(Tn)"),
-      range: collectedWeight,
-      id: "collection_container_weight",
-      customMinValue: 0,
-      customMaxValue: 30,
-    },
-    {
-      name: translate("Working Hours (Hr)"),
-      range: workingHours,
-      id: "workingHours",
-      customMinValue: 0,
-      customMaxValue: 18,
-    },
+    // {
+    //   name: translate("Collected Weight(Tn)"),
+    //   range: collectedWeight,
+    //   id: "collection_container_weight",
+    //   customMinValue: 0,
+    //   customMaxValue: 30,
+    // },
+    // {
+    //   name: translate("Working Hours (Hr)"),
+    //   range: workingHours,
+    //   id: "workingHours",
+    //   customMinValue: 0,
+    //   customMaxValue: 18,
+    // },
   ];
 
  

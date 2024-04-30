@@ -243,21 +243,7 @@ export const AddMoreTypes = memo(
                                 String(head?.last_name)
                               : head?.vehicle_name}
                           </CheckboxLabel>
-                          <Close
-                            fontSize="small"
-                            sx={{
-                              fill: (theme) => theme.palette.grey.dark,
-                              cursor: "pointer",
-                            }}
-                            onClick={() => {
-                              let newOption = selected.filter(
-                                (d) => String(d?.id) !== String(head?.id)
-                              );
-                              handleClickOption(newOption);
-
-                              setSelectedOptions(newOption);
-                            }}
-                          />
+                        
                         </Box>
                       </>
                     );

@@ -41,6 +41,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import CustomSlider from "./CustomSlider";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
+import moment from "moment";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
@@ -112,23 +113,16 @@ const ThresholdAdd = ({}) => {
 
   const {
     threshold,
-    newRule,
-    ruleLoading,
-    thresholdLoading,
     ruleList,
     selectedRuleList,
-    thresholdList,
-    target,
-    is_overwrite_container_full_alarm
+    is_overwrite_container_full_alarm,
+    editWorkplanPolicy
   } = useSelector((state) => state.workplanReducer);
   const {
-    name,
     threshold_type,
     threshold_value,
     since_last_pickup_repeat_type,
     since_last_pickup_repeat,
-    rules,
-    customFullness,
   } = threshold;
 
   const [active, setActive] = useState("Full");
@@ -156,8 +150,6 @@ const ThresholdAdd = ({}) => {
 
   const [thresholdName, setThresholdName] = useState(null);
 
-
-
   const handleNameChange = (value) => {
     setThresholdName(value);
   };
@@ -179,7 +171,6 @@ const ThresholdAdd = ({}) => {
     );
   };
 
-
   const [open, setOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -197,7 +188,6 @@ const ThresholdAdd = ({}) => {
       setOpen(true);
     }
   }, []);
-
 
   const [search, setSearch] = useState("");
   const [filtered, setfiltered] = useState([]);
@@ -239,11 +229,10 @@ const ThresholdAdd = ({}) => {
         alignItems={"center"}
         justifyContent={"space-between"}
       >
-       
         <Box pr={"15px"}>
-          <Typography fontSize={"12px"}>
-            {translate("Last Updated")} : Monday 24 May 2023, 22:00
-          </Typography>
+        {editWorkplanPolicy &&  <Typography fontSize={"12px"}>
+            {translate("Last Updated")} : {moment(editWorkplanPolicy?.updated_at).format('LLLL')} 
+          </Typography>}
         </Box>
       </Box>
 
@@ -314,29 +303,31 @@ const ThresholdAdd = ({}) => {
           </Box>
 
           <Box>
-            <FormControlLabel
-              sx={{}}
-              control={
-                <input
-                  aria-label="option 1"
-                  checked={is_overwrite_container_full_alarm}
-                  type="checkbox"
-                  className="form-check-input"
-                  onChange={(e) => {
-                    handleOverrite(!is_overwrite_container_full_alarm)
-                  }}
-                  style={{
-                    margin: "-8px 9px 9px 9px",
-                    padding: 0,
-                  }}
-                />
-              }
-              label={
-                <Typography sx={{maxWidth:'162px'}}>
-                  {translate('Overwrite Container Setting Full Alarm')}
-                </Typography>
-              }
-            />
+            {!threshold_type.includes("MUST") && (
+              <FormControlLabel
+                sx={{}}
+                control={
+                  <input
+                    aria-label="option 1"
+                    checked={is_overwrite_container_full_alarm}
+                    type="checkbox"
+                    className="form-check-input"
+                    onChange={(e) => {
+                      handleOverrite(!is_overwrite_container_full_alarm);
+                    }}
+                    style={{
+                      margin: "-8px 9px 9px 9px",
+                      padding: 0,
+                    }}
+                  />
+                }
+                label={
+                  <Typography sx={{ maxWidth: "162px" }}>
+                    {translate("Overwrite Container Setting Full Alarm")}
+                  </Typography>
+                }
+              />
+            )}
             <Box>
               <Collapse in={enableOrride}>
                 <Box
@@ -362,7 +353,7 @@ const ThresholdAdd = ({}) => {
                       flexDirection={"column"}
                     >
                       <Typography fontSize={"10px"} sx={{ color: "#222222" }}>
-                        {translate('Min')}
+                        {translate("Min")}
                       </Typography>
                       <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
                         {finaltMax}
@@ -384,7 +375,7 @@ const ThresholdAdd = ({}) => {
                       flexDirection={"column"}
                     >
                       <Typography fontSize={"10px"} sx={{ color: "#222222" }}>
-                        {translate('Max')}
+                        {translate("Max")}
                       </Typography>
                       <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
                         {finaltMax}
@@ -397,7 +388,7 @@ const ThresholdAdd = ({}) => {
           </Box>
         </Box>
       </Box>
-      <Box p={"20px 0 20px 15px"} sx={{ height: "252px" }}>
+      <Box p={"20px 0 20px 15px"} >
         {threshold_type.includes("PICKUP") ? (
           <>
             <Box mt={"14px"}>
@@ -498,7 +489,9 @@ const ThresholdAdd = ({}) => {
           <>
             <Box mt={"14px"}>
               <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-                {translate(`Set a rule with container that is ${threshold_type}`)}
+                {translate(
+                  `Set a rule with container that is ${threshold_type}`
+                )}
               </Typography>
             </Box>
             <Box mt={"21px"}>
@@ -518,9 +511,17 @@ const ThresholdAdd = ({}) => {
                   alignItems={"center"}
                 >
                   <IconButton
-                    disabled={customFullness}
+                    disabled={!is_overwrite_container_full_alarm}
                     onClick={() => {
-                      handleThresholdChange(true, "customFullness");
+                      handleThresholdChange(
+                        [
+                          0,
+                          threshold_value[1] < 100
+                            ? threshold_value[1] + 10
+                            : 100,
+                        ],
+                        "threshold_value"
+                      );
                     }}
                     sx={{
                       border: "1px solid #5E5E5E",
@@ -531,16 +532,16 @@ const ThresholdAdd = ({}) => {
                     <Add />
                   </IconButton>
                   <IconButton
-                    disabled={!customFullness}
+                    disabled={!is_overwrite_container_full_alarm}
                     onClick={() => {
-                      dispatch(
-                        setWorkplanAllFilter({
-                          threshold: {
-                            ...threshold,
-                            customFullness: false,
-                            threshold_value: [0, 0],
-                          },
-                        })
+                      handleThresholdChange(
+                        [
+                          0,
+                          threshold_value[1] > 0
+                            ? threshold_value[1] - 10
+                            : 0,
+                        ],
+                        "threshold_value"
                       );
                     }}
                     sx={{
@@ -562,7 +563,7 @@ const ThresholdAdd = ({}) => {
                   }
                   customMinValue={50}
                   customMaxValue={100}
-                  active={customFullness}
+                  active={is_overwrite_container_full_alarm}
                 />
               </Box>
             </Box>
@@ -572,8 +573,6 @@ const ThresholdAdd = ({}) => {
           <Divider />
         </Box>
       </Box>
-
-   
     </Box>
   );
 };
