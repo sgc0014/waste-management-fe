@@ -16,7 +16,8 @@ import {
   REMOVE_ALL_DRIVER,
   UPDATE_ALL_DRIVER,
   RESET_CURRUNT_ACTION_DRIVER,
-  INVITE_DRIVER
+  INVITE_DRIVER,
+  GET_LINKED_DRIVER
 } from "../Action/types.js";
 
 const initialState = {
@@ -30,10 +31,16 @@ const initialState = {
   getDriversListRequestFail: false,
   currentAction: "",
   InviteDriver: {},
+  linkedDriver:[]
 };
 
 const driverReducer = (state = initialState, action) => {
   switch (action.type) {
+    case GET_LINKED_DRIVER:
+      return {
+        ...state,
+       linkedDriver: action.payload,
+      };
     case ADD_DRIVER_REQUEST:
       return {
         ...state,

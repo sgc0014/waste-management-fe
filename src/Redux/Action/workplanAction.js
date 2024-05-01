@@ -31,6 +31,9 @@ import {
   FETCH_MAP_MARKER_FAIL,
   FETCH_MAP_MARKER_START,
   FETCH_MAP_ZONE_POLYGON,
+  FETCH_SELECTED_POLICY_FAIL,
+  FETCH_SELECTED_POLICY_START,
+  FETCH_SELECTED_POLICY_SUCCESS,
   FETCH_VSS_DATA_START,
   FETCH_VSS_DATA_SUCCESS,
   FETCH_WORKPLAN_ACTUAL_ROUTE_FAIL,
@@ -727,7 +730,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         ? workplanState?.selectedPolicy.map((d) => d?.id)
         : [],
         total_planned:workplanState?.selectedPolicy
-        ? workplanState?.selectedPolicy.map((d) => d?.collection_container_number ?? 0).reduce((a,b)=>a+b,0)
+        ? workplanState?.selectedPolicy.map((d) => d?.target ?? 0).reduce((a,b)=>a+b,0)
         : 0,
     };
     if (workplanState?.editWorkplan) {
@@ -964,6 +967,39 @@ export const deleteWorkplanRoutesFail = (value) => {
     payload: value,
   };
 };
+
+export const fetchSelectedPolicy =
+  (policy, cb) => async (dispatch, getState) => {
+    try {
+      dispatch(fetchSelectedPolicyStart(policy))
+      const { data } = await axios3.get(
+        `/workplan/policy/${policy?.id ?? policy?.id}`  );
+        dispatch(fetchSelectedPolicySuccess(data))
+    }
+    catch(e){
+      dispatch(fetchSelectedPolicyFail(policy))
+
+    }
+    }
+
+export const fetchSelectedPolicyStart = (value) => {
+  return {
+    type: FETCH_SELECTED_POLICY_START,
+  };
+};
+
+export const fetchSelectedPolicySuccess = (value) => {
+  return {
+    type: FETCH_SELECTED_POLICY_SUCCESS,
+    payload: { ...value },
+  };
+};
+export const fetchSelectedPolicyFail = (value) => {
+  return {
+    type: FETCH_SELECTED_POLICY_FAIL,
+    payload: value,
+  };
+};
 export const saveWorkplanPolicySave =
   (quickEditPolicy, cb) => async (dispatch, getState) => {
     try {
@@ -1006,6 +1042,12 @@ export const saveWorkplanPolicySave =
             fastest_route: workplanState?.bestRoute, //false
 
             collection_container_number:
+              workplanState?.target?.stateActiveTasks?.includes(
+                "collectedContainerNumber"
+              )
+                ? workplanState?.target?.collectedContainerNumber[1]
+                : null,
+            target:
               workplanState?.target?.stateActiveTasks?.includes(
                 "collectedContainerNumber"
               )
