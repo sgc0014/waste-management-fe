@@ -39,6 +39,7 @@ import styles from "../../../../layout.module.css";
 import SourceOrigin from "../Source";
 import Wrapper from "../Wrapper";
 import Destination from "./components/Destination";
+import { getLinkedDriver } from "@/Redux/Action/driverAction";
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -89,6 +90,7 @@ function TrashOrigin({
   const { Region } = useSelector((state) => state.regionReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const getText = () => {
     const arr = [
@@ -163,6 +165,7 @@ function TrashOrigin({
         customerIds: [],
       })
     );
+   
     dispatch(
       getCityLinked({
         cityIds: [],

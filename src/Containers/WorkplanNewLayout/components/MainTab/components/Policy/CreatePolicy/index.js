@@ -179,6 +179,14 @@ function CreatePolicy({
       containerGroup.length ||
       containers.lengh
     ) {
+      console.log("params==>", {
+        containers,
+        containerGroup,
+        containerRegion,
+        containerSite,
+        containerZones,
+        containerCities,
+      });
       getAllContainersCount({
         city: containerCities
           ? containerCities.map((el) => el?.id).join(",")
@@ -197,28 +205,20 @@ function CreatePolicy({
         customerId: AuthData?.userDetails?.customer_id ?? null,
       })
         .then((res) => {
-          dispatch(
-            setWorkplanAllFilter({
-              containersCount: res?.data?.max_container_count,
-              containersCountLoading: false,
-            })
-          );
+         
+          setContainers((prev) => [...prev, ...res?.data?.containers]);
 
           dispatch(
             setWorkplanAllFilter({
               target: {
                 ...target,
-                collectedContainerNumber: editWorkplanPolicy
-                  ? editWorkplanPolicy?.collection_container_number >
-                    res?.data?.max_container_count
-                    ? [0, res?.data?.max_container_count]
-                    : [0, editWorkplanPolicy?.collection_container_number]
-                  : [
-                      res?.data?.collected_containers,
-                      res?.data?.max_container_count,
-                    ],
+                collectedContainerNumber:
+                  target?.collectedContainerNumber[1] >= res?.data?.containers 
+                    ? [0, res?.data?.containers.length]
+                    : [0, target?.collectedContainerNumber[1]],
               },
               containersCountLoading: false,
+              containersCount: res?.data?.containers.length,
             })
           );
         })
@@ -244,7 +244,6 @@ function CreatePolicy({
     containerZones,
     containerRegion,
     containerSite,
-    containers,
   ]);
 
   return (
@@ -292,6 +291,7 @@ function CreatePolicy({
                     <Typography>Assign Vehicle</Typography>
 
                     <AddMoreTypes
+                      vehicle={vehicle}
                       selectedCity={selectedCity}
                       stateSelectedRegion={selectedRegion}
                       stateSelectedSite={selectedSite}
@@ -319,6 +319,7 @@ function CreatePolicy({
                     <Typography>Assign Driver</Typography>
 
                     <AddMoreTypes
+                      vehicle={vehicle}
                       selectedCity={selectedCity}
                       stateSelectedRegion={selectedRegion}
                       stateSelectedSite={selectedSite}
@@ -504,6 +505,7 @@ function CreatePolicy({
                 <Stack pt={"5px"} width={"100%"}>
                   <Stack width={"100%"}>
                     <AddMoreTypes
+                      vehicle={vehicle}
                       selectedCity={selectedCity}
                       stateSelectedRegion={selectedRegion}
                       stateSelectedSite={selectedSite}
@@ -519,7 +521,9 @@ function CreatePolicy({
                       }
                       altDesign={true}
                       title={"Add Vehicle Id"}
-                      selectHeader={`${translate('Assigned Vehicles')} (${vehicle.length})`}
+                      selectHeader={`${translate("Assigned Vehicles")} (${
+                        vehicle.length
+                      })`}
                       header={""}
                       selected={vehicle}
                       handleClickOption={(data) => {
@@ -530,13 +534,16 @@ function CreatePolicy({
                   </Stack>
                   <Stack width={"100%"}>
                     <AddMoreTypes
+                      vehicle={vehicle}
                       selectedCity={selectedCity}
                       stateSelectedRegion={selectedRegion}
                       stateSelectedSite={selectedSite}
                       selectedZone={selectedZone}
                       viewMode={true}
                       title={"Add Driver"}
-                      selectHeader={`${translate('Assigned Drivers')} (${driver.length})`}
+                      selectHeader={`${translate("Assigned Drivers")} (${
+                        driver.length
+                      })`}
                       header={""}
                       selected={driver}
                       options={
@@ -551,7 +558,6 @@ function CreatePolicy({
                       }
                       handleClickOption={(data) => {
                         setDriver(data);
-
                       }}
                       driver={true}
                       altDesign={true}
@@ -709,7 +715,10 @@ function CreatePolicy({
                   justifySelf: "flex-end",
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: localStorage.getItem("language") === "he" ? "left" : "right",
+                  justifyContent:
+                    localStorage.getItem("language") === "he"
+                      ? "left"
+                      : "right",
                   gap: "10px",
                   padding: "11px 0 0 0",
                   background: "#fff",
@@ -717,7 +726,7 @@ function CreatePolicy({
                 position={"absolute"}
                 bottom={"0px"}
                 width={"96%"}
-                left={ 0}
+                left={0}
                 right={"7px"}
               >
                 {

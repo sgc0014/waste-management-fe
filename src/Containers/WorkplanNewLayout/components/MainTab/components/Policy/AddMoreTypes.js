@@ -8,13 +8,14 @@ import {
   styled,
 } from "@mui/material";
 import { Box } from "@mui/system";
-import React, { memo, useMemo } from "react";
+import React, { memo, useEffect, useMemo } from "react";
 import { Close, Search } from "@mui/icons-material";
 import { isArray } from "lodash";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { translate } from "@/helpers/common";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import useVehiclePlaces from "@/hooks/useVehiclePlaces";
+import { getLinkedDriver } from "@/Redux/Action/driverAction";
 
 const StyledButton = styled((props) => {
   const { ...other } = props;
@@ -55,16 +56,22 @@ export const AddMoreTypes = memo(
     stateSelectedRegion = [],
     stateSelectedSite = [],
     selectedZone = [],
+    vehicle = [],
+
   }) => {
-    const { Sites } = useSelector((state) => state.siteReducer);
-    const { Region } = useSelector((state) => state.regionReducer);
-    const { Cities } = useSelector((state) => state.cityReducer);
-    const { Zones } = useSelector((state) => state.zoneReducer);
+    const dispatch = useDispatch()
+    console.log('vehicle==>',vehicle)
     const { linkedVehicle } = useSelector((state) => state.fleetReducer);
+    const { linkedDriver } = useSelector((state) => state.driverReducer);
+
+    
 
     const [anchorEl, setAnchorEl] = React.useState(null);
 
     const open = Boolean(anchorEl);
+
+
+   
 
     const handleClick = (event) => {
       setAnchorEl(event.currentTarget);
@@ -111,12 +118,18 @@ export const AddMoreTypes = memo(
 
     const [search, setSearch] = React.useState("");
 
-
-
-
-      const finalOptions = useMemo(() => {
-        return  driver
-        ? options
+    const finalOptions = useMemo(() => {
+      return driver
+        ? 
+          vehicle.length !== 0
+          ? linkedDriver
+            ? linkedDriver.map((d) => ({
+                ...d,
+                name: String(d?.first_name) + String(d?.last_name),
+                id: d?.id,
+              }))
+            : []
+          : options
         : selectedCity.length !== 0 ||
           stateSelectedSite.length !== 0 ||
           stateSelectedRegion.length !== 0 ||
@@ -129,7 +142,17 @@ export const AddMoreTypes = memo(
             }))
           : []
         : options;
-      }, [driver, options,selectedCity,stateSelectedSite,stateSelectedRegion,selectedZone,linkedVehicle]);
+    }, [
+      driver,
+      options,
+      selectedCity,
+      stateSelectedSite,
+      stateSelectedRegion,
+      selectedZone,
+      linkedDriver,
+      linkedVehicle,
+      vehicle
+    ]);
 
     return (
       <>
@@ -159,7 +182,10 @@ export const AddMoreTypes = memo(
                       : "rgba(50, 146, 235, 1)",
                 }}
               >
-                {(header) ?? (driver ? translate("Assign Driver") : translate("Assign Vehicle ID"))}
+                {header ??
+                  (driver
+                    ? translate("Assign Driver")
+                    : translate("Assign Vehicle ID"))}
               </Typography>
 
               <StyledButton viewMode={viewMode} onClick={handleClick}>
@@ -173,7 +199,7 @@ export const AddMoreTypes = memo(
                         : "rgba(50, 146, 235, 1)",
                   }}
                 >
-                  {(selectHeader) ?? translate("Select")}
+                  {selectHeader ?? translate("Select")}
                 </Typography>
               </StyledButton>
             </Box>
@@ -186,7 +212,9 @@ export const AddMoreTypes = memo(
                   color: "rgba(50, 146, 235, 1)",
                 }}
               >
-                {driver ? translate("Driver") + " +" :translate("Vehicle ID") + " +"}
+                {driver
+                  ? translate("Driver") + " +"
+                  : translate("Vehicle ID") + " +"}
               </Typography>
             </StyledButton>
           )}
@@ -251,10 +279,17 @@ export const AddMoreTypes = memo(
               </Box>
             </Box>
           ) : (
-            <Box  sx={{direction:localStorage.getItem('language') === 'he' ? 'rtl': "ltr"}}>
+            <Box
+              sx={{
+                direction:
+                  localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+              }}
+            >
               <Box display={"flex"} flexDirection={"column"}>
                 <Box padding={"5px 0 10px 0"}>
-                  <Typography fontSize={"12px"}>{translate(title) ?? ""}</Typography>
+                  <Typography fontSize={"12px"}>
+                    {translate(title) ?? ""}
+                  </Typography>
                 </Box>
 
                 <Box padding={"5px 0 10px 0"}>
@@ -329,6 +364,16 @@ export const AddMoreTypes = memo(
                   onClick={() => {
                     handleClose();
                     handleClickOption(selectedOptions);
+                    if(!driver){
+                      dispatch(
+                        getLinkedDriver({
+                          
+                          vehicleIds:selectedOptions?.map(
+                            (el) => el?.id
+                          ),
+                          })
+                      );
+                    }
                   }}
                 >
                   {translate("Apply")}

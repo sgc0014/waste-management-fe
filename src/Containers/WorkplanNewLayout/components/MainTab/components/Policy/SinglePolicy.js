@@ -3,6 +3,7 @@ import { Box } from "@mui/system";
 import React, { useEffect, useState } from "react";
 import {
   deleteWorkplanPolicySave,
+  fetchSelectedPolicy,
   saveWorkplanPolicySave,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
@@ -46,7 +47,6 @@ export const SinglePolicy = ({
   const [containerSite, setContainerSite] = useState([]);
   const [containers, setContainers] = useState([]);
 
-
   useEffect(() => {
     if (policy) {
       setVehicle(policy?.assigned_vehicles);
@@ -76,7 +76,7 @@ export const SinglePolicy = ({
           onClose={handleCloseDeleteModal}
           open={openDelete}
           onConfirm={handleConfirmDelete}
-          title={translate("Are you sure you want to delete the policy")+'?'}
+          title={translate("Are you sure you want to delete the policy") + "?"}
         />
         <Box
           onClick={() => {}}
@@ -118,69 +118,11 @@ export const SinglePolicy = ({
                 <Edit
                   fontSize="small"
                   onClick={() => {
-                    dispatch(
-                      setWorkplanAllFilter({
-                        editWorkplanPolicy: policy,
-                        selectedManagedRoute: [],
-                      })
-                    );
                     setCreate(true);
                     setNameMode("saved");
                     setName(policy?.name);
                     setPolicyMode("view");
-                    let newStateActiveTasks = [];
-                    let newCollectedContainerNumber = [0, 100];
-                    let newCollectedWeight = [0, 100];
-                    let newWorkingHr = [0, 24];
-                    if (policy?.collection_container_number !== null) {
-                      newStateActiveTasks.push("collectedContainerNumber");
-                      newCollectedContainerNumber[1] =
-                        policy?.collection_container_number;
-                    }
-                    if (policy?.collection_container_weight !== null) {
-                      newStateActiveTasks.push("collection_container_weight");
-                      newCollectedWeight[1] =
-                        policy?.collection_container_weight;
-                    }
-                    if (policy?.working_hour !== null) {
-                      newStateActiveTasks.push("workingHours");
-                      newWorkingHr[1] = policy?.working_hour;
-                    }
-                    dispatch(
-                      setWorkplanAllFilter({
-                        policyName: policy?.name,
-                        is_overwrite_container_full_alarm:
-                          policy?.is_overwrite_container_full_alarm,
-                        selectedDriver: policy?.assigned_drivers ?? [],
-                        selectedVechile: policy?.assigned_vehicles ?? [],
-                        threshold:
-                          policy?.reason_choice &&
-                          policy?.reason_choice?.includes("MUST")
-                            ? {
-                                threshold_value: [0, 100],
-                                threshold_type: "MUST_COLLECTED",
-                              }
-                            : {
-                                threshold_value: [
-                                  0,
-                                  policy?.full_range ? policy?.full_range : 100,
-                                ],
-                                threshold_type: "FULL",
-                              },
-                        bestRoute: policy?.collection_container_number,
-                        target: {
-                          stateActiveTasks: newStateActiveTasks,
-                          collectedContainerNumber: newCollectedContainerNumber,
-                          collectedContainerPercentage: [0, 100],
-                          collectedWeight: newCollectedWeight,
-                          workingHours: newWorkingHr,
-                          total_planned: policy?.total_planned ?? 100,
-                        },
-                        containers: policy?.containers,
-                        container_groups: policy?.container_groups,
-                        selectedManagedRoute: policy?.managed_routes ?? [],
-                      })
-                    );
+                    dispatch(fetchSelectedPolicy(policy));
                   }}
                   style={{ cursor: "pointer" }}
                 />
@@ -198,7 +140,8 @@ export const SinglePolicy = ({
               </>
             </Box>
             <Typography style={{ fontSize: "12px" }} color={"grey"}>
-              {translate('Created')} {moment(policy?.created_at).format("DD/MM/YYYY")}
+              {translate("Created")}{" "}
+              {moment(policy?.created_at).format("DD/MM/YYYY")}
             </Typography>
           </Box>
           <Button
@@ -229,11 +172,12 @@ export const SinglePolicy = ({
       </Stack>
       <Stack mt={"10px"} flexDirection={"row"} gap={"5px"}>
         <AddMoreTypes
-            selectedCity={selectedCity}
-            stateSelectedRegion={stateSelectedRegion}
-            stateSelectedSite={stateSelectedSite}
-            selectedZone={selectedZone}
-            container_groups_selected={containerGroup}
+          vehicle={vehicle}
+          selectedCity={selectedCity}
+          stateSelectedRegion={stateSelectedRegion}
+          stateSelectedSite={stateSelectedSite}
+          selectedZone={selectedZone}
+          container_groups_selected={containerGroup}
           title={"Add Vehicle Id"}
           selected={vehicle}
           options={
@@ -256,6 +200,7 @@ export const SinglePolicy = ({
           }}
         />
         <AddMoreTypes
+          vehicle={vehicle}
           selectedCity={selectedCity}
           stateSelectedRegion={stateSelectedRegion}
           stateSelectedSite={stateSelectedSite}
@@ -295,7 +240,6 @@ export const SinglePolicy = ({
           sites_selected={containerSite}
           containers_selected={containers}
           handleApply={(data) => {
-            
             data["container_groups"] &&
               setContainerGroup(data["container_groups"]);
             data["cities"] && setContainerCities(data["cities"]);
