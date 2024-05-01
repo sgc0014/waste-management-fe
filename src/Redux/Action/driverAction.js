@@ -18,10 +18,33 @@ import {
   REMOVE_ALL_DRIVER,
   ADD_ALL_DRIVER,
   RESET_CURRUNT_ACTION_DRIVER,
-  INVITE_DRIVER
+  INVITE_DRIVER,
+  GET_LINKED_DRIVER
 } from "../Action/types";
 import {  toast } from "react-toastify";
 
+
+export const getLinkedDriver = ({ customerIds,vehicleIds}) => (dispatch,getState) =>{
+  const {AuthData} = getState().authReducer
+
+  axios
+  .get(`/fleet/allDriverByVehicle/`,{
+    params: {
+      vehicle_id: vehicleIds ? vehicleIds.join(","):null,
+      customer_id: customerIds && !!customerIds.length ? customerIds.join(",") :
+       AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id: undefined,
+
+    },
+  })
+  .then((response) =>
+    dispatch(getLinkedDriverSuccess(response?.data?.results))
+  );
+}
+ 
+
+    export const getLinkedDriverSuccess = (vehicleSchedule) => {
+      return { type: GET_LINKED_DRIVER, payload: vehicleSchedule };
+    };
 
 export const handleDownloadCsv = async (setExporting) => {
   try {

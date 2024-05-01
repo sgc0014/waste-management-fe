@@ -41,6 +41,9 @@ import {
   FETCH_DRIVER_LIST_START,
   FETCH_DRIVER_LIST_SUCCESS,
   FETCH_FAVORITE_DASHBOARD_START,
+  FETCH_SELECTED_POLICY_FAIL,
+  FETCH_SELECTED_POLICY_START,
+  FETCH_SELECTED_POLICY_SUCCESS,
   FETCH_WORKPLAN_ACTUAL_ROUTE_FAIL,
   FETCH_WORKPLAN_ACTUAL_ROUTE_START,
   FETCH_WORKPLAN_ACTUAL_ROUTE_SUCCESS,
@@ -424,11 +427,65 @@ const initialState = {
   assigned_containers: [],
   assigned_vehicle: [],
   assigned_driver: [],
-  containersCountLoading:false,
+  containersCountLoading: false,
 };
 
 const workplanReducer = (state = initialState, action) => {
   switch (action.type) {
+    case FETCH_SELECTED_POLICY_START:
+      return {
+        ...state,
+      };
+    case FETCH_SELECTED_POLICY_SUCCESS:
+      let newStateActiveTasks = [];
+      let newCollectedContainerNumber = [0, 100];
+      let newCollectedWeight = [0, 100];
+      let newWorkingHr = [0, 24];
+      if (action.payload?.target !== null) {
+        newStateActiveTasks.push("collectedContainerNumber");
+        newCollectedContainerNumber[1] = action.payload?.target;
+      }
+     
+
+      return {
+        ...state,
+        policyName: action.payload?.name,
+        is_overwrite_container_full_alarm:
+          action.payload?.is_overwrite_container_full_alarm,
+        selectedDriver: action.payload?.assigned_drivers ?? [],
+        selectedVechile: action.payload?.assigned_vehicles ?? [],
+        threshold:
+          action.payload?.reason_choice &&
+          action.payload?.reason_choice?.includes("MUST")
+            ? {
+                threshold_value: [0, 100],
+                threshold_type: "MUST_COLLECTED",
+              }
+            : {
+                threshold_value: [
+                  0,
+                  action.payload?.full_range ? action.payload?.full_range : 100,
+                ],
+                threshold_type: "FULL",
+              },
+        bestRoute: action.payload?.collection_container_number,
+        target: {
+          stateActiveTasks: newStateActiveTasks,
+          collectedContainerNumber: newCollectedContainerNumber,
+          collectedContainerPercentage: [0, 100],
+          collectedWeight: newCollectedWeight,
+          workingHours: newWorkingHr,
+          total_planned: action.payload?.total_planned ?? 100,
+        },
+        containers: action.payload?.containers,
+        container_groups: action.payload?.container_groups,
+        selectedManagedRoute: action.payload?.managed_routes ?? [],
+        editWorkplanPolicy: action.payload,
+      };
+    case FETCH_SELECTED_POLICY_FAIL:
+      return {
+        ...state,
+      };
     case SET_WORKPLAN_FILTER:
       return {
         ...state,
@@ -1038,9 +1095,12 @@ const workplanReducer = (state = initialState, action) => {
           policyIndex !== -1
             ? [...oldPolicy]
             : [action.payload, ...state.workplanPolicy],
-        selectedPolicy:   policyIndex !== -1 ?  state.selectedPolicy.map((d) =>
-          d?.id === action.payload?.id ? action.payload : d
-        ):state.selectedPolicy,
+        selectedPolicy:
+          policyIndex !== -1
+            ? state.selectedPolicy.map((d) =>
+                d?.id === action.payload?.id ? action.payload : d
+              )
+            : state.selectedPolicy,
         editWorkplanPolicy: null,
         selectedManagedRoute: [],
         policyName: initialState?.name,
