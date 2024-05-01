@@ -67,7 +67,7 @@ export const SingleRoute = ({ route, setRouteList }) => {
   const { selectedManagedRoute, managedRouteLoading } = useSelector(
     (state) => state.workplanReducer
   );
-
+console.log('route1==>',route)
   const dispatch = useDispatch();
   const [editMode, setEditMode] = React.useState(false);
   const [routeName, setRouteName] = React.useState("Managed Route");
@@ -133,6 +133,7 @@ export const SingleRoute = ({ route, setRouteList }) => {
         p={"16px 0 "}
       >
         <Divider />
+        
         <Box
           display={"flex"}
           alignItems={"center"}
@@ -150,6 +151,7 @@ export const SingleRoute = ({ route, setRouteList }) => {
                 sx={{
                   "& fieldset": { border: "none" },
                 }}
+                style={{width:'115px'}}
                 disableUnderline={false}
               />
             ) : (
@@ -241,9 +243,12 @@ export const RoutePopper = ({
   const [route, setRoute] = React.useState(null);
 
   
-
+console.log('route==>',route)
   useEffect(() => {
-    setRoute(address);
+    if(address){
+
+      setRoute(address);
+    }
   }, [address]);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [search, setSearch] = React.useState("");
@@ -278,7 +283,8 @@ export const RoutePopper = ({
           }}
         >
           {start ? "" : "|"} {start ? "start" : "end"}: {" "}
-          <Tooltip title={route ? route?.name : ""}>
+          <Tooltip title={route && route?.name ? route?.name : ""}>
+           <div>
             <Typography
               component={"span"}
               sx={{ color: "black", display: "flex" }}
@@ -287,8 +293,9 @@ export const RoutePopper = ({
                 ? route?.name.slice(0, 8)
                 : start
                 ? `Address 1`
-                : `Address 2`}
-            </Typography>{" "}
+                : `Address 2`}{" "}
+            </Typography>
+            </div>
           </Tooltip>
         </Typography>
       </Button>
