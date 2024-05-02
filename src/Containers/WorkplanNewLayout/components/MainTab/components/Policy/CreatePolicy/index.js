@@ -205,20 +205,17 @@ function CreatePolicy({
         customerId: AuthData?.userDetails?.customer_id ?? null,
       })
         .then((res) => {
-         
-          setContainers((prev) => [...prev, ...res?.data?.containers]);
-
           dispatch(
             setWorkplanAllFilter({
               target: {
                 ...target,
                 collectedContainerNumber:
-                  target?.collectedContainerNumber[1] >= res?.data?.containers 
-                    ? [0, res?.data?.containers.length]
-                    : [0, target?.collectedContainerNumber[1]],
+                target?.collectedContainerNumber[1] >= res?.data?.max_container_count 
+                ? [0, res?.data?.max_container_count]
+                : [0, target?.collectedContainerNumber[1]],
               },
               containersCountLoading: false,
-              containersCount: res?.data?.containers.length,
+              containersCount: res?.data?.max_container_count,
             })
           );
         })

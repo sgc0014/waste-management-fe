@@ -729,8 +729,11 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       policies: workplanState?.selectedPolicy
         ? workplanState?.selectedPolicy.map((d) => d?.id)
         : [],
-        total_planned:workplanState?.selectedPolicy
+        target:workplanState?.selectedPolicy
         ? workplanState?.selectedPolicy.map((d) => d?.target ?? 0).reduce((a,b)=>a+b,0)
+        : 0,
+        total_planned:workplanState?.selectedPolicy
+        ? workplanState?.selectedPolicy.map((d) => d?.collection_container_number ?? 0).reduce((a,b)=>a+b,0)
         : 0,
     };
     if (workplanState?.editWorkplan) {
@@ -1045,7 +1048,7 @@ export const saveWorkplanPolicySave =
               workplanState?.target?.stateActiveTasks?.includes(
                 "collectedContainerNumber"
               )
-                ? workplanState?.target?.collectedContainerNumber[1]
+                ? workplanState?.containersCount
                 : null,
             target:
               workplanState?.target?.stateActiveTasks?.includes(
