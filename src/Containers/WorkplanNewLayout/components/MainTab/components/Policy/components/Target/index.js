@@ -61,7 +61,7 @@ function Target({
   } = target;
   const { AuthData } = useSelector((state) => state.authReducer);
 
-  const { allContainersLimited: allContainers, allContainersGroupLimited } =
+  const { allContainersLimited: allContainers } =
     useSelector((state) => state.containerReducer);
 
   const taskList = [
