@@ -42,22 +42,13 @@ function ReportFilter() {
     selectedDriverClass,
     destinations,
     zones,
-    binPositionOptions,
-    binColorOptions,
-    binSizeOptions,
-    liftStatusOptions,
-    liftTypeOptions,
-    capacityOptions,
-    serialsList,
-    selectedContainerFullnessOptions,
-    containerTypeOptions,
-    containerFullnessOptions,
     vehicleTypeOptions,
     vehicleTypeWeightOptions,
     selectedVehicleType: storeSelectedVehicleType,
     selectedVehicleWeight: storeSelectedVehicleWeight,
     selectedEntrancePoint: storeSelectedEntrancePoint,
     selectedExitPoint: storeSelectedExitPoint
+    
   } = useSelector((state) => state.filterReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
@@ -341,7 +332,7 @@ function ReportFilter() {
                   />
                 )}
                 getOptionLabel={(option) => option}
-                options={vechiles}
+                options={inputVechiles}
                 renderValue={(selected) => {
                   if (selected.length === 0) {
                     return <em>{translate('Placeholder')}</em>;

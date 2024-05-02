@@ -494,6 +494,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     let vehicleResponse = null;
     let siteResponse = null;
     let input4VehicleResponse = null;
+    let input2VehicleResponse = null;
 
     const userDetails = authState?.AuthData?.userDetails;
 
@@ -519,6 +520,22 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           created_by_id: userDetails?.created_by_id
             ? userDetails?.created_by_id
             : undefined,
+        },
+      });
+    } catch (error) {
+      console.log("error", error);
+    }
+    try {
+      input2VehicleResponse = await axios.get(`api/vehicle_list`, {
+        params: {
+          customer_id: userDetails?.customer_id
+            ? userDetails?.customer_id
+            : undefined,
+          created_by_id: userDetails?.created_by_id
+            ? userDetails?.created_by_id
+            : undefined,
+            occurence_from: selectedDate?.dateFrom ?? undefined,
+            occurence_to: selectedDate?.dateTo ?? undefined,
         },
       });
     } catch (error) {
@@ -576,8 +593,18 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       containerGroupOptions = [],
       vehicleGroupOptions = [],
       input4Vechiles = [],
+      input2Vechiles = [],
       containerSiteOptions = [];
 
+    if (
+      input2VehicleResponse &&
+      input2VehicleResponse?.data &&
+      input2VehicleResponse?.data.length
+    ) {
+      input2Vechiles = input2VehicleResponse?.data.map(
+        (elem) => elem?.PLATE_ID
+      );
+    }
     if (
       input4VehicleResponse &&
       input4VehicleResponse?.data &&
@@ -660,6 +687,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         serialsList: tempSerials,
         inputVechiles: inputVechiles,
         input4Vechiles: input4Vechiles,
+        input2Vechiles: input2Vechiles,
         driverOptions:
           driverData &&
           driverData.map((el) => ({
