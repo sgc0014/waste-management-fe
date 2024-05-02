@@ -482,7 +482,6 @@ const Test = () => {
                           </th>
                           <th style={getLanguageBasedAlignmentTable()}>{translate("Container Group Name")}</th>
                           <th style={getLanguageBasedAlignmentTable()}>{translate("Description")}</th>
-                          <th style={getLanguageBasedAlignmentTable()}>{translate("GROUPED CONTAINERS")}</th>
                           {/* <th className="w-2">{translate("Workplan")}</th> */}
                           <th style={getLanguageBasedAlignmentTable()}>{translate("Created_by")}</th>
 
@@ -513,27 +512,7 @@ const Test = () => {
                               </td>
 
                               <td style={getLanguageBasedAlignmentTable()}>{item?.description}</td>
-                              <td style={getLanguageBasedAlignmentTable()}>
-                                {item?.containers?.length > 0 && (
-                                  <div
-                                    className="customer-box"
-                                    onClick={() =>
-                                      setViewUpdateModal(!viewUpdateModal)
-                                    }
-                                  >
-                                    {item?.containers?.map((inner_item) => {
-                                      return (
-                                        <span
-                                          className="customer-list mb-1"
-                                          key={inner_item?.id}
-                                        >
-                                          {inner_item?.name}
-                                        </span>
-                                      );
-                                    })}
-                                  </div>
-                                )}
-                              </td>
+                             
                               {/* <td style={getLanguageBasedAlignmentTable()}>{item?.work_plan?.title}</td> */}
                               <td style={getLanguageBasedAlignmentTable()}>{item?.created_by?.username}</td>
 

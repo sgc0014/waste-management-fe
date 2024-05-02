@@ -301,12 +301,7 @@ const LayoutContainer = ({ children }) => {
     if(activeTab === 'what'){
 
     if (_.isEmpty(allContainersLimited)) {
-      getAllContainersLimited(1, 99999999999).then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
-          payload: response?.data?.results,
-        });
-      });
+    
     }
     if (_.isEmpty(containerGroupOptions)) {
       getAllContainerGroupLimited(1, 99999999999).then((response) => {
