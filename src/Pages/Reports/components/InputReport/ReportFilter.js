@@ -51,7 +51,8 @@ function ReportFilter() {
     selectBinColorOptions,
     selectLiftStatusOptions,
     selectLiftTypeOptions,
-    selectSerial
+    selectSerial,
+    input4Vechiles
   } = useSelector((state) => state.filterReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
@@ -305,7 +306,7 @@ function ReportFilter() {
                   />
                 )}
                 getOptionLabel={(option) => option}
-                options={vechiles}
+                options={input4Vechiles}
                 renderValue={(selected) => {
                   if (selected.length === 0) {
                     return <em>{translate('Placeholder')}</em>;
