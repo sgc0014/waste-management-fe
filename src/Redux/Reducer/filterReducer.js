@@ -682,7 +682,8 @@ const initialState = {
   truckWeightExitMarker: [],
   selectedVechileType:[],
   activeDataView:'Geographic Analysis',
-  openFavModal:false
+  openFavModal:false,
+  input2Vechiles:[]
 };
 
 const filterReducer = (state = initialState, action) => {
