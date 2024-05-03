@@ -160,6 +160,15 @@ const initialState = {
       sortKey: "ADDRESS",
     },
     {
+      id: "CODE_ID",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("CODE_ID"),
+      visible: true,
+      sortKey: "CODE_ID",
+    },
+    {
       id: "SENSOR_ID",
       numeric: false,
       disablePadding: true,

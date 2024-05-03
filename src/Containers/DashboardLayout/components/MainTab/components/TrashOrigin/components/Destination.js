@@ -81,25 +81,25 @@ function Destinations({
   useEffect(() => {
     setOptions([
       {
-        name: translate('City'),
+        name: 'City',
         options: Cities,
         selected: selectedCity,
         setSelected: setSelectedCity
       },
       {
-        name: translate('Zone'),
+        name: 'Zone',
         options: Zones,
         selected: selectedZone,
         setSelected: setSelectedZone
       },
       {
-        name: translate('Region'),
+        name: 'Region',
         options: Region,
         selected: stateSelectedRegion,
         setSelected: setSelectedRegion
       },
       {
-        name: translate('Site'),
+        name: 'Site',
         options: Sites,
         selected: stateSelectedSite,
         setSelected: setSelectedSite
@@ -157,7 +157,7 @@ function Destinations({
         >
           {options.map((d) => (
             <StyledChip
-              label={d?.name}
+              label={translate(d?.name)}
               active={active === d?.name}
               onClick={() => {
                 setActive(d?.name);

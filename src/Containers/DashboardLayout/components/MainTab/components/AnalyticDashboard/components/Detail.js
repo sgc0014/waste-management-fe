@@ -81,18 +81,18 @@ function Destinations({
     let allOptions =
       stateDashboardType === 'truck' || stateDashboardType === 'input3'
         ? [
-            { name:translate('Geographic Analysis'), value: 'geographic' },
-            { name: translate('Vehicle/Truck Analysis'), value: 'vehicle' },
-            { name: translate('Vehicle/Licence Plate'), value: 'vehicle_list' }
+            { name:'Geographic Analysis', value: 'geographic' },
+            { name: 'Vehicle/Truck Analysis', value: 'vehicle' },
+            { name: 'Vehicle/Licence Plate', value: 'vehicle_list' }
           ]
         : stateDashboardType === 'weightDisposal'
-        ? [{ name:translate('Geographic Analysis'), value: 'geographic' }]
+        ? [{ name:'Geographic Analysis', value: 'geographic' }]
         : [
-            { name:translate('Geographic Analysis'), value: 'geographic' },
-            { name: translate('Vehicle/Truck Analysis'), value: 'vehicle' },
-            { name: translate('Vehicle/Licence Plate'), value: 'vehicle_list' },
-            { name: translate('Driver Analysis'), value: 'driver' },
-            { name: translate('Driver'), value: 'driver_list' }
+            { name:'Geographic Analysis', value: 'geographic' },
+            { name: 'Vehicle/Truck Analysis', value: 'vehicle' },
+            { name: 'Vehicle/Licence Plate', value: 'vehicle_list' },
+            { name: 'Driver Analysis', value: 'driver' },
+            { name: 'Driver', value: 'driver_list' }
           ];
     setOptions(allOptions);
   }, [stateDashboardType]);

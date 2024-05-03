@@ -122,25 +122,25 @@ function FilterDestinations({ setZoom }) {
       {
         id: "City",
 
-        name: translate("City"),
+        name: ("City"),
         options: Cities,
       },
       {
         id: "Zone",
 
-        name: translate("Zone"),
+        name: ("Zone"),
         options: Zones,
       },
       {
         id: "Region",
 
-        name: translate("Region"),
+        name: ("Region"),
         options: Region,
       },
       {
         id: "Site",
 
-        name: translate("Site"),
+        name: ("Site"),
         options: Sites,
       },
     ]);
@@ -197,7 +197,7 @@ function FilterDestinations({ setZoom }) {
             >
               {options.map((d) => (
                 <StyledChip
-                  label={d?.name}
+                  label={translate(d?.name)}
                   style={{ fontSize: "14px" }}
                   active={active.toLowerCase() === d?.id?.toLowerCase()}
                   onClick={() => {
