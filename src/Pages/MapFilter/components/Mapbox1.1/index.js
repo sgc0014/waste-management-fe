@@ -934,7 +934,7 @@ export default function Index() {
 
   const [radiusCircle, setRadiusCircle] = React.useState(1000);
 
-  const [zoom, setZoom] = React.useState(6);
+  const [zoom, setZoom] = React.useState(7);
   const [center, setCenter] = React.useState({
     lat: 32.0879994,
     lng: 34.7622266,
