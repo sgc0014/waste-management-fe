@@ -238,6 +238,7 @@ function FilterDestinations({ setZoom }) {
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
+                
                 <Search />
               </InputAdornment>
             ),
