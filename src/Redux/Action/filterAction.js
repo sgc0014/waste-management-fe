@@ -647,6 +647,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       );
       containerTypeData = containerTypeResponse?.data;
     }
+    
     // if (groupResponse?.data) {
     //   containerGroupOptions = groupResponse?.data?.container_groups.map(
     //     (elem) => ({ name: elem?.name, value: elem?.name })
