@@ -210,7 +210,7 @@ function CreatePolicy({
               target: {
                 ...target,
                 collectedContainerNumber:
-                target?.collectedContainerNumber[1] >= res?.data?.max_container_count 
+               ( target?.collectedContainerNumber[1] === 0 || target?.collectedContainerNumber[1] >= res?.data?.max_container_count )
                 ? [0, res?.data?.max_container_count]
                 : [0, target?.collectedContainerNumber[1]],
               },

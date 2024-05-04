@@ -1653,7 +1653,7 @@ const SideBar = () => {
                                   }}
                                 >
                                   {" "}
-                                  {translate("Objects & Fields Properties")}
+                                  {translate("Setting & Configuration")}
                                 </p>
                               ) : (
                                 ""

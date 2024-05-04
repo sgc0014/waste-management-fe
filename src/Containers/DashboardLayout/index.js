@@ -13,7 +13,6 @@ import React, { useEffect, useState } from "react";
 import { SideBar } from "../../Components";
 import MainTab from "./components/MainTab";
 
-import { FavoriteBorder, FavoriteOutlined } from "@mui/icons-material";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer } from "react-toastify";
 import Loader from "../LayoutContainer/loader";
