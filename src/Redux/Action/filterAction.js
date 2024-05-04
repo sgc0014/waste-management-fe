@@ -498,11 +498,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
     const userDetails = authState?.AuthData?.userDetails;
 
-    const [ containerTypeResponse, groupResponse] =
+    const [ containerTypeResponse, ] =
       await Promise.all([
         // axios3.get(`user/user_live_data/`),
         axios3.get(`container/allContainerTypeLimitedDashboard/`),
-        axios3.get(`user/getContainerAndVehicleGroups/`),
       ]);
     try {
       siteResponse = await axios3.get(
@@ -580,7 +579,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     } catch (error) {
       console.log("error", error);
     }
-    console.log("groupResponse", groupResponse);
     let city_list = [],
       zone_list = [],
       vechiles = [],
@@ -649,15 +647,16 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       );
       containerTypeData = containerTypeResponse?.data;
     }
-    if (groupResponse?.data) {
-      containerGroupOptions = groupResponse?.data?.container_groups.map(
-        (elem) => ({ name: elem?.name, value: elem?.name })
-      );
-      vehicleGroupOptions = groupResponse?.data?.vehicle_groups.map((elem) => ({
-        name: elem?.vehicle_group_name,
-        value: elem?.vehicle_group_name,
-      }));
-    }
+    
+    // if (groupResponse?.data) {
+    //   containerGroupOptions = groupResponse?.data?.container_groups.map(
+    //     (elem) => ({ name: elem?.name, value: elem?.name })
+    //   );
+    //   vehicleGroupOptions = groupResponse?.data?.vehicle_groups.map((elem) => ({
+    //     name: elem?.vehicle_group_name,
+    //     value: elem?.vehicle_group_name,
+    //   }));
+    // }
 
   
     const cityPolygon = !!city_list.length
@@ -682,8 +681,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         containerGroupOptions,
         vehicleGroupOptions,
         containerSiteOptions,
-        containergroupResponse: groupResponse?.data?.container_groups,
-        vehiclegroupResponse: groupResponse?.data?.vehicle_groups,
+        containergroupResponse: [],
+        vehiclegroupResponse: [],
         serialsList: tempSerials,
         inputVechiles: inputVechiles,
         input4Vechiles: input4Vechiles,

@@ -66,7 +66,7 @@ function Target({
 
   const taskList = [
     {
-      name: translate("Collected Containers (num)"),
+      name: translate("Collected Containers") + (`(${collectedContainerNumber[1] === 0 ? 'num' :collectedContainerNumber[1]})`),
       range: collectedContainerNumber,
       id: "collectedContainerNumber",
       customMinValue: 0,
