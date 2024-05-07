@@ -503,9 +503,19 @@ export const VehicleCollapse = ({
                       sortDirection={orderBy === head.id ? order : false}
                     >
                       <Box display={"flex"} alignItems={"center"} gap={"2px"}>
-                        <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                          {head?.label}
-                        </Typography>
+                      <TableSortLabel
+                          active={orderBy === head.id}
+                          direction={orderBy === head.id ? order : "asc"}
+                          onClick={() => createSortHandler(head.id)}
+                        >
+                          <Typography
+                            fontSize={"12px"}
+                            sx={{ color: "#707070" }}
+                          >
+                            {head?.label}
+                          </Typography>
+                        </TableSortLabel>
+                        
                         <Box>
                           <Box
                             width={"100%"}
