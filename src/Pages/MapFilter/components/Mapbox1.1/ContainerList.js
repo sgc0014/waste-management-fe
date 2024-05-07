@@ -27,6 +27,7 @@ import {
   styled,
   List,
   ListItemButton,
+  TableSortLabel,
 } from "@mui/material";
 import Typography from "@mui/material/Typography";
 import moment from "moment";
@@ -47,15 +48,17 @@ import { IOSSwitch } from "@/Components/StyledSwitch";
 import FilterDestinations from "./FilterDestination";
 import Expand from "./components/Expand";
 
-export default function VehicleList({ setZoom, containerSelectedFill,
-  setContainerSelectedFill }) {
+export default function VehicleList({
+  setZoom,
+  containerSelectedFill,
+  setContainerSelectedFill,
+}) {
   const {
     container: { total, containerlist: containersList },
     searchContainer: search,
     searchType,
     containerPageData,
     containerHeadCells: headCells,
-   
   } = useSelector((state) => state.mapReducer);
   console.log("search", search);
   const dispatch = useDispatch();
@@ -108,40 +111,33 @@ export default function VehicleList({ setZoom, containerSelectedFill,
     <div>
       <FilterDestinations setZoom={setZoom} handleFilter={handleFilter} />
       <Expand
-          defaultValue={true}
-
+        defaultValue={true}
         ExpandView={
           <Box
-        p={"18px 0"}
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"space-around"}
-      >
-        <FilterCalendar setZoom={setZoom} />
-        <Box
-          display={"flex"}
-          alignItems={"center"}
-          justifyContent={"center"}
-          width={"100%"}
-          gap={"26px"}
-        >
-         
-        </Box>
-      </Box>
+            p={"18px 0"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-around"}
+          >
+            <FilterCalendar setZoom={setZoom} />
+            <Box
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"center"}
+              width={"100%"}
+              gap={"26px"}
+            ></Box>
+          </Box>
         }
         CollapseView={
           <Box display={"flex"} alignItems={"center"} gap={"4px"}>
             <DateRange />
             <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
-        
-              {translate('Select Date')}
-
+              {translate("Select Date")}
             </Typography>
           </Box>
         }
       />
-
-     
 
       <VehicleCollapse
         pageData={containerPageData}
@@ -194,8 +190,7 @@ export const VehicleCollapse = ({
   headCells,
   setHeadCells,
   setContainerSelectedFill,
-  containerSelectedFill
- 
+  containerSelectedFill,
 }) => {
   const dispatch = useDispatch();
   const [openDialog, setOpenDialog] = React.useState(false);
@@ -262,14 +257,16 @@ export const VehicleCollapse = ({
   const handleClose = () => {
     setAnchorEl(null);
   };
-const options = [
-  {name:"Greater Than",value:">"},
-  {name:"Less Than",value:"<"},
- {name: "Is Equal To",value:"="},
-  {name:"In Between",value:"><"},
-]
-  const [containerValue, setContainerValue] = React.useState([null,null]);
+  const options = [
+    { name: "Greater Than", value: ">" },
+    { name: "Less Than", value: "<" },
+    { name: "Is Equal To", value: "=" },
+    { name: "In Between", value: "><" },
+  ];
+  const [containerValue, setContainerValue] = React.useState([null, null]);
   const [rangeValue, setRangeValue] = React.useState("");
+  const [order, setOrder] = React.useState("asc");
+  const [orderBy, setOrderBy] = React.useState("UPDATED_AT");
 
   const [anchorEl1, setAnchorEl2] = React.useState(null);
 
@@ -283,7 +280,15 @@ const options = [
   const open = Boolean(anchorEl);
   const open1 = Boolean(anchorEl1);
 
- 
+  const createSortHandler = (property) => {
+    const isAsc = orderBy === property && order === "asc";
+    setOrder(isAsc ? "desc" : "asc");
+    setOrderBy(property);
+    dispatch(
+      onFetchContainerStart(city, page, 10, type, search, orderBy, order)
+    );
+  };
+
   return (
     <Box>
       <Detail
@@ -306,7 +311,7 @@ const options = [
             startIcon={<FilterAlt />}
           >
             <Typography fontSize={"14px"} textTransform={"none"}>
-              {translate('Filter')}
+              {translate("Filter")}
             </Typography>
           </Button>
         </div>
@@ -441,13 +446,16 @@ const options = [
             boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
             borderRadius: "6px",
             marginTop: "6px",
-            padding:localStorage.getItem('language') === 'he' ?"24px 24px 2px 2px" : "24px 2px 2px 19px",
+            padding:
+              localStorage.getItem("language") === "he"
+                ? "24px 24px 2px 2px"
+                : "24px 2px 2px 19px",
             width: "209px",
-            direction:localStorage.getItem('language') === 'he' ?'rtl':'ltr'
-            
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
           },
         }}
-        sx={{zIndex:99999}}
+        sx={{ zIndex: 99999 }}
       >
         <Box display={"flex"} flexDirection={"column"}>
           <Box
@@ -491,171 +499,200 @@ const options = [
                 ?.filter((el) => el?.visible)
                 .map((head) =>
                   head?.id === "ACTUAL_VOLUME" ? (
-                    <TableCell sortDirection={"asc"}>
-                      <Box display={'flex'} alignItems={'center'} gap={'2px'}>
-
-                      <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                        {head?.label}
-                      </Typography>
-                      <Box>
-                        <Box
-                          width={"100%"}
-                          justifyContent={"end"}
-                          flex={1}
-                          display={"flex"}
-                          alignItems={"center"}
-                          gap={"0"}
-                          sx={{ padding: "3px 10px" }}
-                        >
-                          <IconButton
-                            disableRipple={true}
-                            onClick={handleClick1}
-                            style={{ flex: 1 }}
+                    <TableCell
+                      sortDirection={orderBy === head.id ? order : false}
+                    >
+                      <Box display={"flex"} alignItems={"center"} gap={"2px"}>
+                        <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
+                          {head?.label}
+                        </Typography>
+                        <Box>
+                          <Box
+                            width={"100%"}
+                            justifyContent={"end"}
+                            flex={1}
+                            display={"flex"}
+                            alignItems={"center"}
+                            gap={"0"}
+                            sx={{ padding: "3px 10px" }}
                           >
-                            <svg
-                              width="12"
-                              height="8"
-                              viewBox="0 0 12 8"
-                              fill="none"
-                              xmlns="http://www.w3.org/2000/svg"
+                            <IconButton
+                              disableRipple={true}
+                              onClick={handleClick1}
+                              style={{ flex: 1 }}
                             >
-                              <path
-                                d="M0 4.66667H8V3.33333H0M0 0V1.33333H12V0M0 8H4V6.66667H0V8Z"
-                                fill="black"
-                              />
-                            </svg>
-                          </IconButton>
-                        </Box>
-                        <Popover
-                          open={open1}
-                          anchorEl={anchorEl1}
-                          onClose={handleClose1}
-                          anchorOrigin={{
-                            vertical: "bottom",
-                            horizontal: "left",
-                          }}
-                          disableScrollLock={true}
-                          PaperProps={{
-                            sx: {
-                              boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
-                              borderRadius: "6px",
-                              marginTop: "6px",
-                              padding: "8px 4px 5px 4px",
-                              width: "170px",
-                              position: "relative",
-                              zIndex:99999,
-                              direction:localStorage.getItem('language') === 'he' ?'rtl':'ltr'
-                            },
-                          }}
-                          sx={{
-                            zIndex:99999
-                          }}
-                        >
-                          <AnchorPopOver
-                            title={"Add"}
-                            name={"Empty"}
-                            selected={selectedFill}
-                            options={["Empty", "Partial", "Full"]}
-                            handleClickRemove={() => {
-                              setSelectedFill("");
-
-                            }}
-                            handleClickOption={(data) => {
-                              setSelectedFill(data);
-
-                            }}
-                         
-                           
-                          />
-                          <Box p={"5px 0"}>
-                            <Divider />
-                          </Box>
-                          <AnchorPopOver
-                            title={"Add "}
-                            name={"Greater than"}
-                            selected={rangeValue?.name}
-                            options={options}
-                            nestedOptions={true}
-                            handleClickRemove={(head) => {
-                              setRangeValue("");
-                            }}
-                            handleClickOption={(data) => {
-                              setRangeValue(data);
-                            }}
-                          />
-                          <Box padding={"3px 10px"}>
-                            <TextField
-                              value={containerValue[0]}
-                              onChange={(e) => setContainerValue(prev => [e.target.value,prev[1]])}
-                              InputProps={{
-                                style: {
-                                  borderRadius: "7px",
-                                },
-                              }}
-                              size="small"
-                              placeholder={translate("60")}
-                            />
-                            {rangeValue?.name === "In Between" && (
-                              <>
-                                <Typography fontSize={"12px"}>{translate('and')}</Typography>
-                                <TextField
-                                  value={containerValue[1]}
-                              onChange={(e) => setContainerValue(prev => [prev[0],e.target.value])}
-
-                                  InputProps={{
-                                    style: {
-                                      borderRadius: "7px",
-                                      border: "1px solid #E9E9ED",
-                                    },
-                                  }}
-                                  size="small"
-                                  placeholder={translate("60")}
-                                />
-                              </>
-                            )}
-                            <Box
-                              display={"flex"}
-                              gap={"10px"}
-                              alignItems={"center"}
-                              p={"10px 0 0 0"}
-                            >
-                              <Button
-                                fullWidth
-                                variant={"outlined"}
-                                color="primary"
-                                onClick={() => {
-                                  handleClose1();
-                                  setContainerSelectedFill(selectedFill)
-                                  dispatch(
-                                    setAllFilter({
-                                      containerRangeSymbol: rangeValue ?rangeValue?.value : null,
-                                      containerRangeValue:containerValue
-                                    })
-                                  );
-    dispatch(onFetchContainerStart());
-
-                                }}
-                                style={{padding:'8px 0',marginTop:'5px'}}
+                              <svg
+                                width="12"
+                                height="8"
+                                viewBox="0 0 12 8"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
                               >
-                                <Typography
-                                  fontSize={"14px"}
-                                  textTransform={"none"}
-                                >
-                                  {translate('Apply')}
-                                </Typography>
-                              </Button>
-                            </Box>
+                                <path
+                                  d="M0 4.66667H8V3.33333H0M0 0V1.33333H12V0M0 8H4V6.66667H0V8Z"
+                                  fill="black"
+                                />
+                              </svg>
+                            </IconButton>
                           </Box>
-                        </Popover>
+                          <Popover
+                            open={open1}
+                            anchorEl={anchorEl1}
+                            onClose={handleClose1}
+                            anchorOrigin={{
+                              vertical: "bottom",
+                              horizontal: "left",
+                            }}
+                            disableScrollLock={true}
+                            PaperProps={{
+                              sx: {
+                                boxShadow:
+                                  "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                                borderRadius: "6px",
+                                marginTop: "6px",
+                                padding: "8px 4px 5px 4px",
+                                width: "170px",
+                                position: "relative",
+                                zIndex: 99999,
+                                direction:
+                                  localStorage.getItem("language") === "he"
+                                    ? "rtl"
+                                    : "ltr",
+                              },
+                            }}
+                            sx={{
+                              zIndex: 99999,
+                            }}
+                          >
+                            <AnchorPopOver
+                              title={"Add"}
+                              name={"Empty"}
+                              selected={selectedFill}
+                              options={["Empty", "Partial", "Full"]}
+                              handleClickRemove={() => {
+                                setSelectedFill("");
+                              }}
+                              handleClickOption={(data) => {
+                                setSelectedFill(data);
+                              }}
+                            />
+                            <Box p={"5px 0"}>
+                              <Divider />
+                            </Box>
+                            <AnchorPopOver
+                              title={"Add "}
+                              name={"Greater than"}
+                              selected={rangeValue?.name}
+                              options={options}
+                              nestedOptions={true}
+                              handleClickRemove={(head) => {
+                                setRangeValue("");
+                              }}
+                              handleClickOption={(data) => {
+                                setRangeValue(data);
+                              }}
+                            />
+                            <Box padding={"3px 10px"}>
+                              <TextField
+                                value={containerValue[0]}
+                                onChange={(e) =>
+                                  setContainerValue((prev) => [
+                                    e.target.value,
+                                    prev[1],
+                                  ])
+                                }
+                                InputProps={{
+                                  style: {
+                                    borderRadius: "7px",
+                                  },
+                                }}
+                                size="small"
+                                placeholder={translate("60")}
+                              />
+                              {rangeValue?.name === "In Between" && (
+                                <>
+                                  <Typography fontSize={"12px"}>
+                                    {translate("and")}
+                                  </Typography>
+                                  <TextField
+                                    value={containerValue[1]}
+                                    onChange={(e) =>
+                                      setContainerValue((prev) => [
+                                        prev[0],
+                                        e.target.value,
+                                      ])
+                                    }
+                                    InputProps={{
+                                      style: {
+                                        borderRadius: "7px",
+                                        border: "1px solid #E9E9ED",
+                                      },
+                                    }}
+                                    size="small"
+                                    placeholder={translate("60")}
+                                  />
+                                </>
+                              )}
+                              <Box
+                                display={"flex"}
+                                gap={"10px"}
+                                alignItems={"center"}
+                                p={"10px 0 0 0"}
+                              >
+                                <Button
+                                  fullWidth
+                                  variant={"outlined"}
+                                  color="primary"
+                                  onClick={() => {
+                                    handleClose1();
+                                    setContainerSelectedFill(selectedFill);
+                                    dispatch(
+                                      setAllFilter({
+                                        containerRangeSymbol: rangeValue
+                                          ? rangeValue?.value
+                                          : null,
+                                        containerRangeValue: containerValue,
+                                      })
+                                    );
+                                    dispatch(onFetchContainerStart());
+                                  }}
+                                  style={{ padding: "8px 0", marginTop: "5px" }}
+                                >
+                                  <Typography
+                                    fontSize={"14px"}
+                                    textTransform={"none"}
+                                  >
+                                    {translate("Apply")}
+                                  </Typography>
+                                </Button>
+                              </Box>
+                            </Box>
+                          </Popover>
+                        </Box>
                       </Box>
-                      </Box>
-
                     </TableCell>
                   ) : (
-                    <TableCell sortDirection={"asc"}>
-                      <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                        {head?.label}
-                      </Typography>
+                    <TableCell
+                      sortDirection={orderBy === head.id ? order : false}
+                    >
+                      {head?.sortable ? (
+                        <TableSortLabel
+                          active={orderBy === head.id}
+                          direction={orderBy === head.id ? order : "asc"}
+                          onClick={() => createSortHandler(head.id)}
+                        >
+                          <Typography
+                            fontSize={"12px"}
+                            sx={{ color: "#707070" }}
+                          >
+                            {head?.label}
+                          </Typography>
+                        </TableSortLabel>
+                      ) : (
+                        <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
+                          {head?.label}
+                        </Typography>
+                      )}
                     </TableCell>
                   )
                 )}
@@ -778,7 +815,6 @@ const AnchorPopOver = ({
     }
   }, [selected]);
 
-
   const [search, setSearch] = React.useState("");
 
   return (
@@ -834,21 +870,21 @@ const AnchorPopOver = ({
           },
         }}
         sx={{
-          zIndex:99999
-
+          zIndex: 99999,
         }}
       >
         <List>
           {options.map((data) => (
             <ListItemButton
               onClick={() => {
-                if (nestedOptions ?  selected === data?.name : selected === data) {
+                if (
+                  nestedOptions ? selected === data?.name : selected === data
+                ) {
                   handleClickRemove(data);
                 } else {
                   handleClickOption(data);
                 }
-                handleClose()
-
+                handleClose();
               }}
               style={{ paddingLeft: "5px", paddingRight: "5px" }}
             >
@@ -856,7 +892,7 @@ const AnchorPopOver = ({
                 fontSize={"12px"}
                 sx={{ color: (theme) => theme.palette.grey4.main }}
               >
-                {nestedOptions ? translate(data?.name): translate(data)}
+                {nestedOptions ? translate(data?.name) : translate(data)}
               </Typography>
             </ListItemButton>
           ))}
