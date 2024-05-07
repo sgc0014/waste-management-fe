@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { filterReport } from "../../../../Redux/Action/filterAction";
 import { translate } from "../../../../helpers/common";
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from ".";
+import { conditionForVisibility } from "@/Helper";
 
 function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -21,7 +22,10 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
 
   const {
     reportsData: { detailed: reportsData },
-    dashboardType,
+    selectedCity,
+    selectedZone,
+    selectedRegion,
+    selectedSite
   } = useSelector((state) => state.filterReducer);
 
   const rows = reportsData?.data ?? [];
@@ -53,30 +57,112 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "SERIAL",
       },
       {
-        id: "CITY",
+        id: 'CITY',
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("CITY"),
+        label: translate('CITY'),
         visible:
-          (rows && !!rows.length
+        (rows && !!rows.length
+          ? conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
             ? Object.keys(rows[0]).includes("CITY")
-            : false) ?? false,
-
-        sortKey: "CITY",
+            : false
+          : conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+        
+        sortKey: 'CITY'
       },
       {
-        id: "ZONE",
+        id: 'ZONE',
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("ZONE"),
+        label: translate('ZONE'),
         visible:
-          (rows && !!rows.length
+        (rows && !!rows.length
+          ? conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
             ? Object.keys(rows[0]).includes("ZONE")
-            : false) ?? false,
+            : false
+          : conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+          
+        sortKey: 'ZONE'
+      },
+      {
+        id: "REGION",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        
+        label: translate("REGION"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "region",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? Object.keys(rows[0]).includes("REGION")
+            : false
+          : conditionForVisibility(
+              "region",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
 
-        sortKey: "ZONE",
+        sortKey: "REGION",
+      },
+      {
+        id: "SITE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        
+        label: translate("SITE"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "site",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? Object.keys(rows[0]).includes("SITE")
+            : false
+          : conditionForVisibility(
+              "site",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
+        sortKey: "SITE",
       },
       {
         id: "LICENSE_PLATE_ID",
