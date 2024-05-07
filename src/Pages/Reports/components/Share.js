@@ -14,12 +14,15 @@ import Dialog from "@mui/material/Dialog";
 import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
 import * as React from "react";
+import link from "../../../assets/images/link.svg";
+import avatar from "../../../assets/images/avatar.svg";
 import axios1 from "../../../axiosConfig1";
 import { ToastContainer, toast } from "react-toastify";
 import { useSelector } from "react-redux";
 import { translate } from "./../../../helpers/common";
 import moment from "moment";
 import { uniq } from "lodash";
+import { ArrowRight, KeyboardArrowRight } from "@mui/icons-material";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -55,17 +58,16 @@ function SimpleDialog(props) {
   return (
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box
-      
-      sx={{ minWidth: "600px",
-      direction:
-      localStorage.getItem("language") === "he" ? "rtl" : "ltr"
-
-      }}>
+        sx={{
+          minWidth: "600px",
+          direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        }}
+      >
         <Box
           flexDirection={
             localStorage.getItem("language") === "he" ? "row-reverse" : "row"
           }
-          p={"34px 29px"}
+          p={"20px 29px"}
           display={"flex"}
           justifyContent={"space-between"}
         >
@@ -82,7 +84,7 @@ function SimpleDialog(props) {
             <Close />
           </IconButton>
         </Box>
-        <Divider sx={{ background: "#EFF2F5" }} />
+        <Divider sx={{ background: "#EFF2F5",marginBottom:'13px' }} />
         <Box
           p={"0 34px 29px"}
           display={"flex"}
@@ -98,7 +100,7 @@ function SimpleDialog(props) {
           </Typography>
           <Box display={"flex"} gap={"10px"}>
             <StyledTextField
-              placeholder={translate('Email')}
+              placeholder={translate("Email")}
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
@@ -123,21 +125,43 @@ function SimpleDialog(props) {
                 minWidth: "115px",
               }}
               variant={"contained"}
-              onClick={sendData}
+              onClick={()=> sendData()}
             >
               {translate("Share")}
             </Button>
           </Box>
-          <Typography
+          <Box mb={'10px'}>
+            <Divider />
+          </Box>
+          <Box 
+          sx={{cursor:'pointer'}}
+              onClick={()=> sendData(true)}
+              display={'flex'} width={'100%'} padding={'10px 0px'}>
+
+          <Box display={'flex'} width={'100%'}>
+            <img src={avatar} alt={"avatar"} />
+            <Box width={'16px'} height={'16px'} sx={{background:theme => theme.palette.primary.main,transform:'translate(-10px, 7px)'}} display={'inline-flex'} padding={'4px'} borderRadius={'50%'}>
+
+            <img src={link} alt={"link"} />
+            </Box>
+            <Typography
             textAlign={
               localStorage.getItem("language") === "he" ? "right" : "left"
             }
             fontSize={"small"}
             color="black"
+            fontWeight={'500'}
           >
-            {translate("Add the email you want to share with")} <br />{" "}
-            {translate("comma between each mail")}
+            {translate("Share with you")} <br />{" "}
           </Typography>
+          </Box>
+          <Box>
+            <KeyboardArrowRight />
+
+          </Box>
+          </Box>
+
+      
         </Box>
       </Box>
     </Dialog>
@@ -170,6 +194,7 @@ export default function Share({
 
   const { dashboardType } = useSelector((state) => state.filterReducer);
   const { group_by } = useSelector((state) => state.filterReducer);
+  const { AuthData } = useSelector((state) => state.authReducer);
 
   const [open, setOpen] = React.useState(false);
   const [email, setEmail] = React.useState("");
@@ -184,7 +209,7 @@ export default function Share({
     setEmail("");
     setOpen(false);
   };
-  const sendData = async () => {
+  const sendData = async (user=false) => {
     const filterQueryParams = filterParamsData();
     const rowsId =
       !selected.length &&
@@ -281,7 +306,7 @@ export default function Share({
         : rows.length,
       type: "email",
       file_format: type,
-      email,
+      email:user ? AuthData?.email : email,
       page:
         dashboardType === "container"
           ? page
@@ -523,6 +548,7 @@ export default function Share({
         email={email}
         setEmail={setEmail}
         selected={selected}
+        handleClickOpen={handleClickOpen}
       />
     </div>
   );

@@ -80,6 +80,7 @@ import SelectedRoutePoint from "./components/SelectedRoutePoint";
 import { isEmpty } from "lodash";
 import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
 import { NotificationCard } from "@/Pages/Notifications/components/NotificationCard";
+import axios1 from "@/axiosConfig";
 
 
 function useOutsideAlerter(ref, setState) {
@@ -1030,12 +1031,16 @@ const SideBar = () => {
                                       <ul style={{ listStyle: "none" }}>
                                         <li style={{ cursor: "pointer" }}>
                                           <div
-                                            onClick={() => {
+                                            onClick={async() => {
                                               localStorage.setItem(
                                                 "language",
                                                 "he"
                                               );
-                                              window.location.reload();
+                                            await  axios1.put(`/user/set_default_language/`,{
+                                                "user_id": AuthData?.userDetails?.user_id,
+                                                "default_language": "Hebrew"
+                                              })
+                                              // window.location.reload();
                                             }}
                                           >
                                             {translate("Hebrew")}
@@ -1043,12 +1048,16 @@ const SideBar = () => {
                                         </li>
                                         <li style={{ cursor: "pointer" }}>
                                           <div
-                                            onClick={() => {
+                                            onClick={async() => {
                                               localStorage.setItem(
                                                 "language",
                                                 "en"
                                               );
-                                              window.location.reload();
+                                              await  axios1.put(`/user/set_default_language/`,{
+                                                "user_id": AuthData?.userDetails?.user_id,
+                                                "default_language": "English"
+                                              })
+                                              // window.location.reload();
                                             }}
                                           >
                                             English

@@ -381,7 +381,10 @@ export function EnhancedTableHead(props) {
               sortDirection={orderBy === headCell.id ? order : false}
               sx={{
                 borderLeft:
-                "1px solid rgba(224, 224, 224, 1)",
+                "1px solid #000",
+                borderBottom: "1px solid #000",
+                borderTop: "1px solid #000",
+
               }}
             >
               {headCell.sortable ? (
@@ -1093,6 +1096,7 @@ export function EnhancedTableToolbar(props) {
               theme.palette.action.activatedOpacity
             ),
         }),
+        mb:'25px'
       }}
     >
       <Button
