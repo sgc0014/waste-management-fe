@@ -95,7 +95,9 @@ export const onClickChart =
             dispatch(setFilter({ name: name, value: [] }));
             if (
               name.includes("selectedCity") ||
-              name.includes("selectedZone")
+              name.includes("selectedZone") ||
+              name.includes("selectedSite") ||
+              name.includes("selectedRegion")
             ) {
               dispatch(
                 setAllFilter({
@@ -131,7 +133,9 @@ export const onClickChart =
 
               if (
                 name.includes("selectedCity") ||
-                name.includes("selectedZone")
+                name.includes("selectedZone") ||
+                name.includes("selectedSite") ||
+                name.includes("selectedRegion")
               ) {
                 dispatch(
                   setAllFilter({
@@ -146,49 +150,69 @@ export const onClickChart =
       }
     } else {
       dispatch(setFilter({ name: name, value: [label] }));
-      if (name.includes("selectedCity") || name.includes("selectedZone")) {
-      console.log("ontriggerChart", Cities, label,name);
-
-        const selectedZoneId =
-          !!label.length && !!Zones.length
-            ? !!Zones.filter((d) => label?.includes(d?.name)).length
-            ?
-              Zones.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
-              :[]
-            : [];
+      if (name.includes("selectedCity")){
         const selectedCityId =
-          !!label.length && !!Cities.length
-            ? !!Cities.filter((d) => label?.includes(d?.name)).length
-            ?
-              Cities.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
-              :[]
-            : [];
+        !!label.length && !!Cities.length
+          ? !!Cities.filter((d) => label === d?.name).length
+          ?
+            Cities.filter((d) => label === d?.name).map((el) => el?.id)
+            :[]
+          : [];
+          dispatch(
+            setAllFilter({
+              selectedCityId,
+            })
+          );
 
-        const selectedSiteId =
-          !!label.length && !!Sites.length
-            ? !!Sites.filter((d) => label?.includes(d?.name)).length
-            ?
-              Sites.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
-              :[]
-            : [];
+      }
+      if (name.includes("selectedZone")){
+        const selectedZoneId =
+        !!label.length && !!Zones.length
+          ? !!Zones.filter((d) => label === d?.name).length
+          ?
+            Zones.filter((d) => label === d?.name).map((el) => el?.id)
+            :[]
+          : [];
+          dispatch(
+            setAllFilter({
+              selectedZoneId,
+            })
+          );
 
+      }
+      if (name.includes("selectedRegion")){
         const selectedRegionId =
           !!label.length && !!Region.length
-            ? !!Region.filter((d) => label?.includes(d?.name)).length
+            ? !!Region.filter((d) => label === d?.name).length
             ?
-              Region.filter((d) => label?.includes(d?.name)).map((el) => el?.id)
+              Region.filter((d) => label === d?.name).map((el) => el?.id)
               :[]
             : [];
-        dispatch(
-          setAllFilter({
-            selectedZoneId,
-            selectedCityId,
-            selectedSiteId,
-            selectedRegionId,
-          })
-        );
+          dispatch(
+            setAllFilter({
+              selectedRegionId,
+            })
+          );
+
       }
+      if (name.includes("selectedSite")){
+        const selectedSiteId =
+          !!label.length && !!Sites.length
+            ? !!Sites.filter((d) => label === d?.name).length
+            ?
+              Sites.filter((d) => label === d?.name).map((el) => el?.id)
+              :[]
+            : [];
+          dispatch(
+            setAllFilter({
+              selectedSiteId,
+            })
+          );
+
+      }
+      
     }
+    console.log('dontAllowDeselection',dontAllowDeselection,'allowFilter',allowFilter)
     if (!dontAllowDeselection && allowFilter) {
       dispatch(filterStart());
     }
@@ -863,6 +887,7 @@ export const filterQueryParams = (
     : undefined;
 
   console.log("selectedZone==>", selectedZone);
+
 
   const finalZoneId =
     !!selectedZone.length && !!selectedZoneId.length
