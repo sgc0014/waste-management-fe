@@ -820,7 +820,7 @@ function WorkplanDetails() {
             <StyledBox1>
               <StyledTypo1>{translate("Target")}</StyledTypo1>{" "}
               <StyledTypo2>
-                {selectedWorkplan?.collection_container_number ?? "-"}
+                {selectedWorkplan?.target ?? "-"}
               </StyledTypo2>
             </StyledBox1>
             <Divider />

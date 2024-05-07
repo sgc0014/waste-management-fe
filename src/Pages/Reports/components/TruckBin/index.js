@@ -51,7 +51,13 @@ import LayoutContainer from "@/Containers/DashboardLayout";
 import axios1, { API } from "@/axiosConfig1";
 import CustomSwitch from "../CustomSwitch";
 import Share from "../Share";
-import { CheckBox, ContentCopy, Favorite, FavoriteBorder, FilterAlt } from "@mui/icons-material";
+import {
+  CheckBox,
+  ContentCopy,
+  Favorite,
+  FavoriteBorder,
+  FilterAlt,
+} from "@mui/icons-material";
 import { ToastContainer, toast } from "react-toastify";
 
 import { CopyToClipboard } from "react-copy-to-clipboard";
@@ -151,9 +157,10 @@ export default function TruckReport() {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
-      const finalZoneId =
+    const finalZoneId =
       !!selectedZone.length && !!Zones.length
-        ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length && Zones.filter((d) => selectedZone?.includes(d?.name))
+        ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length &&
+          Zones.filter((d) => selectedZone?.includes(d?.name))
             .map((el) => el?.id)
             .reduce((f, s) => `${f}','${s}`)
         : undefined;
@@ -360,7 +367,7 @@ export function EnhancedTableHead(props) {
   };
 
   return (
-    <TableHead >
+    <TableHead>
       <TableRow>
         {!noCheckbox && (
           <TableCell padding="checkbox">
@@ -395,8 +402,9 @@ export function EnhancedTableHead(props) {
                   : 1
               }
               sx={{
-                borderLeft:
-                "1px solid rgba(224, 224, 224, 1)",
+                borderLeft: "1px solid #000",
+                borderBottom: "1px solid #000",
+                borderTop: "1px solid #000",
               }}
             >
               {headCell.sortable ? (
@@ -428,7 +436,7 @@ export function EnhancedTableHead(props) {
       </TableRow>
 
       {nestedFlow && (
-        <TableRow sx={{position:'sticky',top:'87px'}}>
+        <TableRow sx={{ position: "sticky", top: "81px" }}>
           {!noCheckbox && <TableCell padding="checkbox"></TableCell>}
           {headCells
             .filter((elem) => elem?.visible)
@@ -443,10 +451,9 @@ export function EnhancedTableHead(props) {
                       padding={headCell.disablePadding ? "none" : "normal"}
                       sortDirection={orderBy === headCell.id ? order : false}
                       sx={{
-                        borderLeft:
-                          i === 0 ? "1px solid rgba(224, 224, 224, 1)" : "none",
-                        borderRight:
-                          i === 0 ? "1px solid rgba(224, 224, 224, 1)" : "none",
+                        borderLeft: i === 0 ? "1px solid #000" : "none",
+                        borderRight: i === 0 ? "1px solid #000" : "none",
+                        borderBottom: "1px solid #000",
                       }}
                     >
                       {data.sortable ? (
@@ -470,10 +477,13 @@ export function EnhancedTableHead(props) {
                     </TableCell>
                   ))
               ) : (
-                <TableCell   sx={{
-                  borderLeft:
-                  "1px solid rgba(224, 224, 224, 1)",
-                }} ></TableCell>
+                <TableCell
+                  sx={{
+                    borderLeft: "1px solid #000",
+                    borderBottom: "1px solid #000",
+                 
+                  }}
+                ></TableCell>
               )
             )}
         </TableRow>
@@ -773,6 +783,8 @@ export function EnhancedTableToolbar(props) {
               theme.palette.action.activatedOpacity
             ),
         }),
+        mb:'25px'
+
       }}
     >
       <Button
@@ -983,8 +995,8 @@ export function EnhancedTableToolbar(props) {
       {tabValue === 0 && (
         <Button
           variant="outlined"
-          endIcon={<img  src={downloadReport} alt={'icon'} />}
-          sx={{ ml: 2, textDecoration: "none",whiteSpace:'nowrap' }}
+          endIcon={<img src={downloadReport} alt={"icon"} />}
+          sx={{ ml: 2, textDecoration: "none", whiteSpace: "nowrap" }}
           onClick={() => generateDoc()}
           disabled={pendingTask || loading || checkPendingProcess()}
         >
@@ -993,7 +1005,6 @@ export function EnhancedTableToolbar(props) {
             : translate("Download")}
         </Button>
       )}
-      
     </Toolbar>
   );
 }
@@ -1159,11 +1170,15 @@ export function TreeTable(props) {
                   </TableCell>
                 ))
             ) : head?.id === "EVENT_ID" ? (
-              <TableCell sx={{
-                borderLeft:
-                  "1px solid rgba(224, 224, 224, 1)" ,
-               
-              }}  component="th" id={labelId} scope="row" padding="none">
+              <TableCell
+                sx={{
+                  borderLeft: "1px solid rgba(224, 224, 224, 1)",
+                }}
+                component="th"
+                id={labelId}
+                scope="row"
+                padding="none"
+              >
                 {
                   <>
                     <ExpandMore
@@ -1184,11 +1199,14 @@ export function TreeTable(props) {
                 </IconButton>
               </TableCell>
             ) : head?.id === "TOTAL_BINS" ? (
-              <TableCell  sx={{
-                borderLeft:
-                  "1px solid rgba(224, 224, 224, 1)" ,
-              
-              }} align="right">{row["TOTAL_BINS"] ?? "-"}</TableCell>
+              <TableCell
+                sx={{
+                  borderLeft: "1px solid rgba(224, 224, 224, 1)",
+                }}
+                align="right"
+              >
+                {row["TOTAL_BINS"] ?? "-"}
+              </TableCell>
             ) : head?.id === "actions" ? (
               <TableCell align="right">
                 <Button
@@ -1235,19 +1253,23 @@ export function TreeTable(props) {
               head?.id.includes("END_TIME") ||
               head?.id.includes("EVENT_START") ||
               head?.id.includes("EVENT_END") ? (
-              <TableCell sx={{
-                borderLeft:
-                  "1px solid rgba(224, 224, 224, 1)" ,
-               
-              }}  align="right">
+              <TableCell
+                sx={{
+                  borderLeft: "1px solid rgba(224, 224, 224, 1)",
+                }}
+                align="right"
+              >
                 {moment(row[head?.id]).format("YYYY-MM-DD, HH:mm:ss")}
               </TableCell>
             ) : (
-              <TableCell sx={{
-                borderLeft:
-                  "1px solid rgba(224, 224, 224, 1)" ,
-              
-              }}  align="right">{row[head?.id]}</TableCell>
+              <TableCell
+                sx={{
+                  borderLeft: "1px solid rgba(224, 224, 224, 1)",
+                }}
+                align="right"
+              >
+                {row[head?.id]}
+              </TableCell>
             )
           )}
       </TableRow>
@@ -1257,17 +1279,27 @@ export function TreeTable(props) {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell align="right">{translate("Lift Status")}</TableCell>
+                  <TableCell align="right">
+                    {translate("Lift Status")}
+                  </TableCell>
                   <TableCell align="right">{translate("Position")}</TableCell>
                   <TableCell align="right">{translate("Capacity")}</TableCell>
                   <TableCell align="right">{translate("Color")}</TableCell>
                   <TableCell align="right">{translate("Size")}</TableCell>
-                  <TableCell align="right">{translate("Category Picture Url")}</TableCell>
-                  <TableCell align="right">{translate("Category Video Url")}</TableCell>
+                  <TableCell align="right">
+                    {translate("Category Picture Url")}
+                  </TableCell>
+                  <TableCell align="right">
+                    {translate("Category Video Url")}
+                  </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
-                {console.log('reportsData',reportsData,reportsData[row["EVENT_ID"]])}
+                {console.log(
+                  "reportsData",
+                  reportsData,
+                  reportsData[row["EVENT_ID"]]
+                )}
                 {reportsData[row["EVENT_ID"]] &&
                   reportsData[row["EVENT_ID"]]
                     .sort((a, b) => {
@@ -1278,11 +1310,21 @@ export function TreeTable(props) {
                     })
                     .map((event) => (
                       <TableRow>
-                        <TableCell align="right">{event["LIFT_STATUS"] ?? "-"}</TableCell>
-                        <TableCell align="right">{event["BIN_POSITION"] ?? "-"}</TableCell>
-                        <TableCell align="right">{event["BIN_CAPACITY"] ?? "-"}</TableCell>
-                        <TableCell align="right">{event["BIN_COLOR"] ?? "-"}</TableCell>
-                        <TableCell align="right">{event["BIN_SIZE"] ?? "-"}</TableCell>
+                        <TableCell align="right">
+                          {event["LIFT_STATUS"] ?? "-"}
+                        </TableCell>
+                        <TableCell align="right">
+                          {event["BIN_POSITION"] ?? "-"}
+                        </TableCell>
+                        <TableCell align="right">
+                          {event["BIN_CAPACITY"] ?? "-"}
+                        </TableCell>
+                        <TableCell align="right">
+                          {event["BIN_COLOR"] ?? "-"}
+                        </TableCell>
+                        <TableCell align="right">
+                          {event["BIN_SIZE"] ?? "-"}
+                        </TableCell>
                         <TableCell align="right">
                           {(event["BIN_COLOR_URL"] ||
                             event["BIN_POSITION_URL"] ||

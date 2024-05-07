@@ -2190,6 +2190,9 @@ function Vehicles () {
                           {translate('Name')}
                         </th>
                         <th style={getLanguageBasedAlignmentTable()}>
+                          {translate('Licence plate')}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
                           {translate('Type')}
                         </th>
                         {/* <th style={getLanguageBasedAlignmentTable()}>{translate("Customer")}</th> */}
@@ -2233,6 +2236,11 @@ function Vehicles () {
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   <p className='name-key'>
                                     {data.vehicle_name}
+                                  </p>
+                                </td>
+                                <td style={getLanguageBasedAlignmentTable()}>
+                                  <p className='name-key'>
+                                    {data.licence_plate}
                                   </p>
                                 </td>
                                 <td style={getLanguageBasedAlignmentTable()}>
