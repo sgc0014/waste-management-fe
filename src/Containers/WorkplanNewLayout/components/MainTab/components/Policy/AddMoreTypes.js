@@ -8,7 +8,7 @@ import {
   styled,
 } from "@mui/material";
 import { Box } from "@mui/system";
-import React, { memo, useEffect, useMemo } from "react";
+import React, { memo,  useMemo } from "react";
 import { Close, Search } from "@mui/icons-material";
 import { isArray } from "lodash";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
