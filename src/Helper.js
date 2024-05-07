@@ -215,7 +215,7 @@ export const conditionForVisibility = (type,selectedCity,selectedZone,selectedRe
   if (selectedSite.length !== 0 && type === "site") {
     return true;
   }
-  return null;
+  return false;
 };
 
 

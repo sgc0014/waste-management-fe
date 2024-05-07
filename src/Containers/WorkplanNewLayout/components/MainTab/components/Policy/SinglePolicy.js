@@ -49,14 +49,14 @@ export const SinglePolicy = ({
 
   useEffect(() => {
     if (policy) {
-      setVehicle(policy?.assigned_vehicles);
-      setDriver(policy?.assigned_drivers);
-      setContainerCities(policy?.cities);
-      setContainerZones(policy?.zones);
-      setContainerGroup(policy?.container_groups);
-      setContainerRegion(policy?.regions);
-      setContainerSite(policy?.sites);
-      setContainers(policy?.containers);
+      policy?.assigned_vehicles && !!policy?.assigned_vehicles.length && setVehicle(policy?.assigned_vehicles);
+      policy?.assigned_drivers && !!policy?.assigned_drivers.length && setDriver(policy?.assigned_drivers);
+      policy?.cities && !!policy?.cities.length && setContainerCities(policy?.cities);
+      policy?.zones && !!policy?.zones.length && setContainerZones(policy?.zones);
+      policy?.container_groups && !!policy?.container_groups.length && setContainerGroup(policy?.container_groups);
+      policy?.regions && !!policy?.regions.length && setContainerRegion(policy?.regions);
+      policy?.sites && !!policy?.sites.length && setContainerSite(policy?.sites);
+      policy?.containers && !!policy?.containers.length && setContainers(policy?.containers);
     }
   }, [policy]);
 

@@ -1,15 +1,9 @@
-import { Popover, Typography, styled, Button } from "@mui/material";
+import { translate } from "@/helpers/common";
+import { Button, Popover, Typography, styled } from "@mui/material";
 import { Box } from "@mui/system";
 import React, { memo, useEffect, useMemo, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { AnchorPopOver } from "./AnchorPopOver";
-import { saveWorkplanPolicySave } from "@/Redux/Action/workplanAction";
-import useCityList from "@/hooks/useCityPlaces";
-import useZonePlaces from "@/hooks/useZonePlaces";
-import useRegionPlaces from "@/hooks/useRegionPlaces";
-import useSitePlaces from "@/hooks/useSitePlaces";
-import useLocationPlaces from "@/hooks/useLocationPlaces";
-import { translate } from "@/helpers/common";
 
 const StyledButton = styled((props) => {
   const { ...other } = props;
