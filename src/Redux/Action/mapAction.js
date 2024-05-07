@@ -796,7 +796,7 @@ export const fetchVehicleFail = (value) => {
   };
 };
 export const onFetchContainerStart =
-  (city = undefined, page = 1, page_size = 10, type = "All", search = "") =>
+  (city = undefined, page = 1, page_size = 10, type = "All", search = "",orderBy,order) =>
   async (dispatch, getState) => {
     try {
       const {
@@ -923,6 +923,8 @@ export const onFetchContainerStart =
                   containerRangeSymbol:containerRangeSymbol ? containerRangeSymbol : null,
                   containerRangeStartValue:containerRangeValue[0] ? containerRangeValue[0] : null,
                   containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
+                  sort:orderBy,
+                  order
               }
             );
             containerMarker = data
@@ -986,7 +988,8 @@ export const onFetchContainerStart =
                 containerRangeSymbol:containerRangeSymbol ? containerRangeSymbol : null,
                 containerRangeStartValue:containerRangeValue[0] ? containerRangeValue[0] : null,
                 containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
-
+                sort:orderBy,
+                order
               }
             );
             dispatch(setAllFilter({
@@ -1095,6 +1098,8 @@ export const onFetchContainerStart =
               containerRangeSymbol:containerRangeSymbol ? containerRangeSymbol : null,
               containerRangeStartValue:containerRangeValue[0] ? containerRangeValue[0] : null,
               containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
+              sort:orderBy,
+              order
           }
         );
 

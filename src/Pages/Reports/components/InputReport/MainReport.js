@@ -191,7 +191,64 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
 
         sortKey: "ZONE",
       },
+      {
+        id: "REGION",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        
+        label: translate("REGION"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "region",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? inputReportsData_summary_hideHeaders.includes("REGION")
+              ? false
+              : Object.keys(rows[0]).includes("REGION")
+            : false
+          : conditionForVisibility(
+              "region",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
 
+        sortKey: "REGION",
+      },
+      {
+        id: "SITE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        
+        label: translate("SITE"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "site",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? inputReportsData_summary_hideHeaders.includes("SITE")
+              ? false
+              : Object.keys(rows[0]).includes("SITE")
+            : false
+          : conditionForVisibility(
+              "site",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
+        sortKey: "SITE",
+      },
       {
         id: dashboardType === "input3" ? "TOTAL_BINS" : "TOTAL_BINS",
         numeric: true,

@@ -99,7 +99,7 @@ function Vehicles({
                 ? input2Vechiles.length
                 : stateDashboardType === "input4"
                 ? input4Vechiles.length
-                : stateDashboardType === "weightDisposal"
+                : stateDashboardType === "input3"
                 ? inputVechiles.length
                 : 0
               : selectedVechile.length
@@ -110,7 +110,7 @@ function Vehicles({
             ? input2Vechiles
             : stateDashboardType === "input4"
             ? input4Vechiles
-            : stateDashboardType === "weightDisposal"
+            : stateDashboardType === "input3"
             ? inputVechiles
             : [],
         selected: selectedVechile,

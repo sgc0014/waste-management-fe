@@ -11,6 +11,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { filterReport } from '../../../../Redux/Action/filterAction';
 import { translate } from '../../../../helpers/common';
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '.';
+import { conditionForVisibility } from '@/Helper';
 
 function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState('desc');
@@ -21,22 +22,14 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
   const {
-    zones,
-    destinations,
-    vechiles,
-    selectedDate,
+   
     selectedCity,
     selectedZone,
-    selectedVechile,
-    selectBinPosition,
-    selectBinColorOptions,
-    selectBinSizeOptions,
-    selectedCapacityOptions,
+   
     reportsData: { summary: reportsData },
-    selectedMeasures,
-    selectBinPositionOptions,
-    group_by,
-    dashboardType
+    
+    selectedRegion,
+    selectedSite
   } = useSelector((state) => state.filterReducer);
   const rows = reportsData?.data ?? [];
 
@@ -64,9 +57,24 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
         label: translate('CITY'),
         visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('CITY')
-            : true) ?? false,
+        (rows && !!rows.length
+          ? conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? Object.keys(rows[0]).includes("CITY")
+            : false
+          : conditionForVisibility(
+              "city",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+        
         sortKey: 'CITY'
       },
       {
@@ -76,10 +84,79 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
         label: translate('ZONE'),
         visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes('ZONE')
-            : true) ?? false,
+        (rows && !!rows.length
+          ? conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? Object.keys(rows[0]).includes("ZONE")
+            : false
+          : conditionForVisibility(
+              "zone",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+          
         sortKey: 'ZONE'
+      },
+      {
+        id: "REGION",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        
+        label: translate("REGION"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "region",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? Object.keys(rows[0]).includes("REGION")
+            : false
+          : conditionForVisibility(
+              "region",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
+        sortKey: "REGION",
+      },
+      {
+        id: "SITE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        
+        label: translate("SITE"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "site",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ? Object.keys(rows[0]).includes("SITE")
+            : false
+          : conditionForVisibility(
+              "site",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
+        sortKey: "SITE",
       },
       {
         id: 'EVENT_START',
