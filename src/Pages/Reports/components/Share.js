@@ -46,6 +46,7 @@ function SimpleDialog(props) {
   const handleClose = () => {
     onClose();
   };
+  const { AuthData } = useSelector((state) => state.authReducer);
 
   const handleListItemClick = (value) => {
     onClose(value);
@@ -135,7 +136,14 @@ function SimpleDialog(props) {
           </Box>
           <Box 
           sx={{cursor:'pointer'}}
-              onClick={()=> sendData(true)}
+              onClick={()=> {
+                const lastEmail = localStorage.getItem('lastEmailSent')
+                if(lastEmail){
+                  setEmail(lastEmail)
+                }else{
+setEmail(AuthData?.email)
+                }
+              }}
               display={'flex'} width={'100%'} padding={'10px 0px'}>
 
           <Box display={'flex'} width={'100%'}>
@@ -194,7 +202,6 @@ export default function Share({
 
   const { dashboardType } = useSelector((state) => state.filterReducer);
   const { group_by } = useSelector((state) => state.filterReducer);
-  const { AuthData } = useSelector((state) => state.authReducer);
 
   const [open, setOpen] = React.useState(false);
   const [email, setEmail] = React.useState("");
@@ -209,7 +216,8 @@ export default function Share({
     setEmail("");
     setOpen(false);
   };
-  const sendData = async (user=false) => {
+  const sendData = async () => {
+    localStorage.setItem('lastEmailSent',email)
     const filterQueryParams = filterParamsData();
     const rowsId =
       !selected.length &&
@@ -306,7 +314,7 @@ export default function Share({
         : rows.length,
       type: "email",
       file_format: type,
-      email:user ? AuthData?.email : email,
+      email: email,
       page:
         dashboardType === "container"
           ? page
