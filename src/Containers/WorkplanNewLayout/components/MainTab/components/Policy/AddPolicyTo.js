@@ -42,12 +42,12 @@ export const AddPolicyTo = memo(
     const [containers, setContainers] = useState([]);
 
     useEffect(() => {
-      setContainerGroup(container_groups_selected ?? []);
-      setContainerCities(cities_selected ?? []);
-      setContainerZones(zones_selected ?? []);
-      setContainerRegion(regions_selected ?? []);
-      setContainerSite(sites_selected ?? []);
-      setContainers(containers_selected ?? []);
+      container_groups_selected && setContainerGroup(container_groups_selected ?? []);
+      cities_selected && setContainerCities(cities_selected ?? []);
+      zones_selected && setContainerZones(zones_selected ?? []);
+      regions_selected && setContainerRegion(regions_selected ?? []);
+      sites_selected && setContainerSite(sites_selected ?? []);
+      containers_selected && setContainers(containers_selected ?? []);
     }, [
       container_groups_selected,
       cities_selected,
@@ -87,6 +87,7 @@ export const AddPolicyTo = memo(
           viewBox="0 0 15 16"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
+          style={{margin:'0 5px'}}
         >
           <path
             d="M3.55263 7.2H1.97368V12.8H3.55263V7.2ZM8.28947 7.2H6.71053V12.8H8.28947V7.2ZM15 14.4H0V16H15V14.4ZM13.0263 7.2H11.4474V12.8H13.0263V7.2ZM7.5 1.808L11.6132 4H3.38684L7.5 1.808ZM7.5 0L0 4V5.6H15V4L7.5 0Z"
@@ -287,6 +288,7 @@ console.log('menuItems',memoizedMenuItems)
                   fontSize: "13px",
                   textTransform: "none",
                   color: "rgba(113, 113, 113, 1)",
+                  margin:'0px 13px 0px 0px'
                 }}
               >
                 {(selectHeader) ?? translate( "Apply Policy to") + ".."}

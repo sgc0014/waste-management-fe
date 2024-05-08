@@ -355,7 +355,7 @@ export const AddMoreTypes = memo(
                 display={"flex"}
                 gap={"10px"}
                 alignItems={"center"}
-                p={"5px 19px 10px 0"}
+                p={"5px 0 10px 0"}
               >
                 <Button
                   fullWidth

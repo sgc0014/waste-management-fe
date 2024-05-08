@@ -30,14 +30,14 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
 
   useEffect(() => {
     if (policy) {
-      setVehicle(policy?.assigned_vehicles);
-      setDriver(policy?.assigned_drivers);
-      setContainerCities(policy?.cities);
-      setContainerZones(policy?.zones);
-      setContainerGroup(policy?.container_groups);
-      setContainerRegion(policy?.regions);
-      setContainerSite(policy?.sites);
-      setContainers(policy?.containers);
+      policy?.assigned_vehicles && setVehicle(policy?.assigned_vehicles);
+      policy?.assigned_drivers && setDriver(policy?.assigned_drivers);
+      policy?.cities && setContainerCities(policy?.cities);
+      policy?.zones && setContainerZones(policy?.zones);
+      policy?.container_groups && setContainerGroup(policy?.container_groups);
+      policy?.regions && setContainerRegion(policy?.regions);
+      policy?.sites && setContainerSite(policy?.sites);
+      policy?.containers && setContainers(policy?.containers);
     }
   }, [policy]);
 
@@ -235,10 +235,10 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                     }}
                   >
                     <Typography color="grey.dark" fontSize={"15px"}>
-                      Fastest Route:
+                      {translate('Fastest Route')}:
                     </Typography>
                     <span style={{ color: "lightgrey" }}>
-                      {policy?.fastest_route ? "Enable" : "Disable"}
+                      {policy?.fastest_route ? translate("Enable") : translate("Disable")}
                     </span>
                   </li>
                   <li
@@ -251,7 +251,7 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                     }}
                   >
                     <Typography color="grey.dark" fontSize={"15px"}>
-                      Managed Route:
+                      {translate('Managed Route')}:
                     </Typography>
                     {policy?.managed_routes &&
                       policy?.managed_routes.map((route) => (

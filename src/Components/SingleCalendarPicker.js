@@ -319,6 +319,11 @@ function SingleCalendarPicker({
                       flexWrap={'wrap'}
                       maxWidth={'376px'}
                       mt={'-27px'}
+                      sx={{
+                        direction:  localStorage.getItem("language") === "he"
+                        ? "rtl"
+                        : "ltr",
+                      }}
                     >
                       {calendarChip.map((calendarData) => (
                         <Chip

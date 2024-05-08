@@ -296,10 +296,11 @@ function Destinations({
                         sx={{
                           fontSize: '12px',
                           maxWidth: '97px',
-                          margin: '0 auto'
+                          margin: '0 auto',
+                          minHeight:'36px'
                         }}
                       >
-                        {translate(item?.name)?.slice(0, 12)}{' '}
+                        {translate(item?.name)?.slice(0, 15)}{' '}
                         {item?.name.length >= 12 ? '...' : ''}
                       </Typography>
                     </Tooltip>

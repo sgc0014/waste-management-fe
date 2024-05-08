@@ -9,6 +9,7 @@ import {
 import React, { useState } from "react";
 import CustomSlider from "../Threshold/CustomSlider";
 import { useSelector } from "react-redux";
+import { translate } from "@/helpers/common";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -52,8 +53,8 @@ function SliderItem({
               
             </Typography3>
             <Box display={'flex'} marginLeft={'17px'} alignItems={'center'} gap={'7px'}>  
-              <MuiTypography onClick={()=>setActiveText('num')} style={{cursor:'pointer', opacity: activeText === 'num' ? '1' : '0.5'}} fontSize={'11px'}>Numbers</MuiTypography>
-              <MuiTypography onClick={()=>setActiveText('perc')} style={{cursor:'pointer', opacity: activeText === 'perc' ? '1' : '0.5'}}  fontSize={'11px'}>Percentage(%)</MuiTypography>
+              <MuiTypography onClick={()=>setActiveText('num')} style={{cursor:'pointer', opacity: activeText === 'num' ? '1' : '0.5'}} fontSize={'11px'}>{translate('Numbers')}</MuiTypography>
+              <MuiTypography onClick={()=>setActiveText('perc')} style={{cursor:'pointer', opacity: activeText === 'perc' ? '1' : '0.5'}}  fontSize={'11px'}>{translate('Percentage')}(%)</MuiTypography>
             </Box>
             </Box>
 
