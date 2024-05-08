@@ -8,6 +8,7 @@ import { Typography, styled } from "@mui/material";
 import Box from "@mui/material/Box";
 import Slider from "@mui/material/Slider";
 import * as React from "react";
+import { translate } from "@/helpers/common";
 
 function valuetext(value) {
   return `${value}°C`;
@@ -179,7 +180,7 @@ export default function CustomSlider({
         >
           <Box display={"flex"} flexDirection={"column"}>
             <Typography fontSize={"10px"} sx={{ color: "#222222" }}>
-              Max
+              {translate('Max')}
             </Typography>
             <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
               {finaltMax}

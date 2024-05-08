@@ -79,7 +79,7 @@ const CollapseList = ({
               <Typography3
                 sx={{ fontWeight: 400, textTransform: "capitalize" }}
               >
-                {activeTab === "priority" ? "Collection Reason" : "Back"}
+                {activeTab === "priority" ? translate("Collection Reason") : translate("Back")}
               </Typography3>
             </Button>
             {activeTab === "Managed Route" ? (
@@ -98,7 +98,7 @@ const CollapseList = ({
                 }}
               >
                 
-                <MuiTypography>{translate("+ Set New Managed Route")}</MuiTypography>
+                <MuiTypography>{'+ '} {translate("Set New Managed Route")}</MuiTypography>
               </Box>
             ) : (
               ""
