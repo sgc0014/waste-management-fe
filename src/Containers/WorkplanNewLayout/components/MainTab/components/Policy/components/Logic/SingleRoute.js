@@ -194,7 +194,7 @@ console.log('route1==>',route)
                 bgColor={"#7C7C7E"}
                 disabled={managedRouteLoading}
               >
-                {managedRouteLoading ? "Saving" : "Save"}
+                {managedRouteLoading ? translate("Saving") : translate("Save")}
               </ContainedButton>
             </Box>
           ) : (
@@ -273,7 +273,7 @@ console.log('route==>',route)
     <>
       <Button
         onClick={handleClick}
-        endIcon={<Edit fontSize="small" sx={{ fill: "black" }} />}
+        endIcon={<Edit fontSize="small" sx={{ fill: "black" ,margin:'0 5px'}} />}
       >
         <Typography
           sx={{
@@ -282,7 +282,7 @@ console.log('route==>',route)
             display: "flex",
           }}
         >
-          {start ? "" : "|"} {start ? "start" : "end"}: {" "}
+          {start ? "" : "|"} {start ? `${translate("start")}` : `${translate("end")}`} {" : "}
           <Tooltip title={route && route?.name ? route?.name : ""}>
            <div>
             <Typography
@@ -290,7 +290,7 @@ console.log('route==>',route)
               sx={{ color: "black", display: "flex" }}
             >
               {route
-                ? route?.name.slice(0, 8)
+                ? `${route?.name.slice(0, 5)}`
                 : start
                 ? `Address 1`
                 : `Address 2`}{" "}

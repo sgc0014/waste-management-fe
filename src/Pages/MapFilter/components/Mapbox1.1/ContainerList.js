@@ -877,6 +877,9 @@ const AnchorPopOver = ({
             padding: "13px 10px 8px 10px",
 
             width: "110px",
+            direction:  localStorage.getItem("language") === "he"
+            ? "rtl"
+            : "ltr",
           },
         }}
         sx={{
