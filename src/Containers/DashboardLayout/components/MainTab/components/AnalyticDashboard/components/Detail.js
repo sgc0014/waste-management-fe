@@ -58,7 +58,7 @@ function Destinations({
       vechilePerformance,
       driverPerformance
     },
-    inputVechiles
+    inputVechiles, input4Vechiles,input2Vechiles
   } = useSelector((state) => state.filterReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
@@ -194,7 +194,13 @@ function Destinations({
       <Box>
         {active === 'Vehicle/Licence Plate' ? (
           <VehiclesComp
-            options={stateDashboardType === 'truck' ? Vehicles : inputVechiles}
+            options={ stateDashboardType === "truck"
+            ? input2Vechiles
+            : stateDashboardType === "input4"
+            ? input4Vechiles
+            : stateDashboardType === "input3"
+            ? inputVechiles
+            : []}
             selectedVechile={selectedVechile}
             setSelectedVechile={setSelectedVechile}
             search={search}
