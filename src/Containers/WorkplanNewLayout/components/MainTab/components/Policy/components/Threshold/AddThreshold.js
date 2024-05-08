@@ -501,7 +501,7 @@ const ThresholdAdd = ({}) => {
                   fontWeight={500}
                   sx={{ color: "#181C32" }}
                 >
-                  {translate("Set")} {threshold_type} {translate("Range")} (
+                  {translate(`Set ${threshold_type} Range`)} (
                   {` ${threshold_value[1]} `}%)
                 </Typography>
                 <Box

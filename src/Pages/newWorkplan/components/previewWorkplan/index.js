@@ -750,8 +750,8 @@ const saveWorkplanAndExecute=()=>{
                             }}
                           >
                             {
-                              wasteOrigin.find((d) => d?.type === dashboardType)
-                                ?.title
+                            wasteOrigin.find((d) => d?.type === dashboardType) ? translate(wasteOrigin.find((d) => d?.type === dashboardType)
+                                ?.title) : ''
                             }
                           </Typography>
                         </Box>
