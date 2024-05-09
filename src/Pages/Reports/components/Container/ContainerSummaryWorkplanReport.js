@@ -292,7 +292,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
 
       {
         id: "COLLECTED",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("COLLECTED"),
@@ -305,7 +305,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "NOT_COLLECTED",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("NOT_COLLECTED"),
@@ -319,7 +319,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
 
       {
         id: "BEFORE_COLLECTED_CAPACITY",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("CAPACITY_BEFORE_COLLECT"),
@@ -342,7 +342,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       // },
       {
         id: "AFTER_COLLECTED_CAPACITY",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("CAPACITY_AFTER_COLLECT"),
@@ -369,7 +369,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "MAX_WASTE_HEIGHT",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("Max Height (M)"),
@@ -382,7 +382,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "MAX_WASTE_WEIGHT",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("Max Weight(KG)"),
@@ -395,7 +395,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       },
       // {
       //   id: 'FULL_ALARM',
-      //   numeric: false,
+      //   numeric: true,
       //   disablePadding: false,
       //   sortable: false,
       //   label: translate('FULL_ALARM'),
@@ -405,7 +405,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       // },
       {
         id: "COLLECTION_REASON",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: false,
         label: translate("COLLECTION_REASON"),
@@ -418,7 +418,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "WORK_PLAN_NAME",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: false,
         label: translate("WORKPLAN_NAME"),
@@ -431,7 +431,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "DRIVER_NAME",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: false,
         label: translate("DRIVER_NAME"),
@@ -444,7 +444,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "LICENSE_PLATE",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: false,
         label: translate("VEHICLE"),

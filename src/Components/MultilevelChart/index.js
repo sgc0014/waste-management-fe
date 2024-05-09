@@ -314,7 +314,9 @@ export default function MultilevelPieChart ({
             <Select
               multiple
               displayEmpty
+              
               value={personName}
+            
               onChange={handleChange}
               input={<OutlinedInput />}
               renderValue={selected => {
@@ -322,7 +324,7 @@ export default function MultilevelPieChart ({
                   return <em>{translate('Placeholder')}</em>
                 }
 
-                return selected.join('| ')
+                return selected.map(d => translate(d)).join('| ')
               }}
               MenuProps={MenuProps}
               inputProps={{ 'aria-label': 'Without label' }}

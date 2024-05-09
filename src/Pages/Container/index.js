@@ -1231,7 +1231,9 @@ containerDate
                                   {" "}
                                   {translate("Action")}{" "}
                                 </Dropdown.Toggle>
-                                <Dropdown.Menu>
+                                <Dropdown.Menu 
+                                      style={{textAlign:localStorage.getItem('language') === 'he' ?  'right' : 'left'}}
+                                      >
                                   {CheckIsItAccessible("view", "container") ? (
                                     <Dropdown.Item
                                       href="#"

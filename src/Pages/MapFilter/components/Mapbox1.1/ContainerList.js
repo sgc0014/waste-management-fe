@@ -107,6 +107,11 @@ export default function VehicleList({
 
     dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType));
   };
+
+  const {
+    selectedDate: { dateFrom, dateTo }
+  } = useSelector((state) => state.mapReducer);
+
   return (
     <div>
       <FilterDestinations setZoom={setZoom} handleFilter={handleFilter} />
@@ -133,7 +138,7 @@ export default function VehicleList({
           <Box display={"flex"} alignItems={"center"} gap={"4px"}>
             <DateRange />
             <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
-              {translate("Select Date")}
+              {dateTo ? dateTo :translate("Select Date")}
             </Typography>
           </Box>
         }
@@ -423,14 +428,8 @@ export const VehicleCollapse = ({
           </FormGroup>
         </Box>
       </Box>
-      <Box
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"space-between"}
-        pt={"10px"}
-      >
-        <div />
-      </Box>
+      <Box padding={'15px 0'} width={'100%'}><Divider /></Box>
+     
 
       <Popover
         open={open}
@@ -491,92 +490,15 @@ export const VehicleCollapse = ({
           ))}
         </Box>
       </Popover>
-      <Box maxHeight={"calc(100vh - 520px)"} sx={{ overflowX: "auto" }}>
-        <Table stickyHeader>
-          <TableHead>
-            <TableRow>
-              {headCells
-                ?.filter((el) => el?.visible)
-                .map((head) =>
-                  head?.id === "ACTUAL_VOLUME" ? (
-                    <TableCell
-                      sortDirection={orderBy === head.id ? order : false}
-                    >
-                      <Box display={"flex"} alignItems={"center"} gap={"2px"}>
-                      <TableSortLabel
-                          active={orderBy === head.id}
-                          direction={orderBy === head.id ? order : "asc"}
-                          onClick={() => createSortHandler(head.id)}
-                        >
-                          <Typography
-                            fontSize={"12px"}
-                            sx={{ color: "#707070" }}
-                          >
-                            {head?.label}
-                          </Typography>
-                        </TableSortLabel>
-                        
-                        <Box>
-                          <Box
-                            width={"100%"}
-                            justifyContent={"end"}
-                            flex={1}
-                            display={"flex"}
-                            alignItems={"center"}
-                            gap={"0"}
-                            sx={{ padding: "3px 10px" }}
-                          >
-                            <IconButton
-                              disableRipple={true}
-                              onClick={handleClick1}
-                              style={{ flex: 1 }}
-                            >
-                              <svg
-                                width="12"
-                                height="8"
-                                viewBox="0 0 12 8"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  d="M0 4.66667H8V3.33333H0M0 0V1.33333H12V0M0 8H4V6.66667H0V8Z"
-                                  fill="black"
-                                />
-                              </svg>
-                            </IconButton>
-                          </Box>
-                          <Popover
-                            open={open1}
-                            anchorEl={anchorEl1}
-                            onClose={handleClose1}
-                            anchorOrigin={{
-                              vertical: "bottom",
-                              horizontal: "left",
-                            }}
-                            disableScrollLock={true}
-                            PaperProps={{
-                              sx: {
-                                boxShadow:
-                                  "0px 0px 50px rgba(82, 63, 105, 0.15)",
-                                borderRadius: "6px",
-                                marginTop: "6px",
-                                padding: "8px 4px 5px 4px",
-                                width: "170px",
-                                position: "relative",
-                                zIndex: 99999,
-                                direction:
+      <Box display="flex" alignItems={'center'} sx={{ direction:
                                   localStorage.getItem("language") === "he"
                                     ? "rtl"
-                                    : "ltr",
-                              },
-                            }}
-                            sx={{
-                              zIndex: 99999,
-                            }}
-                          >
+                                    : "ltr"}}>
+
                             <AnchorPopOver
                               title={"Add"}
                               name={"Empty"}
+                              placeholder={'Measure'}
                               selected={selectedFill}
                               options={["Empty", "Partial", "Full"]}
                               handleClickRemove={() => {
@@ -602,7 +524,6 @@ export const VehicleCollapse = ({
                                 setRangeValue(data);
                               }}
                             />
-                            <Box padding={"3px 10px"}>
                               <TextField
                                 value={containerValue[0]}
                                 onChange={(e) =>
@@ -614,6 +535,7 @@ export const VehicleCollapse = ({
                                 InputProps={{
                                   style: {
                                     borderRadius: "7px",
+                                    maxWidth:"98px",
                                   },
                                 }}
                                 size="small"
@@ -635,6 +557,7 @@ export const VehicleCollapse = ({
                                     InputProps={{
                                       style: {
                                         borderRadius: "7px",
+                                        maxWidth:"98px",
                                         border: "1px solid #E9E9ED",
                                       },
                                     }}
@@ -647,12 +570,13 @@ export const VehicleCollapse = ({
                                 display={"flex"}
                                 gap={"10px"}
                                 alignItems={"center"}
-                                p={"10px 0 0 0"}
+                                padding={'0 10px'}
                               >
                                 <Button
                                   fullWidth
                                   variant={"outlined"}
                                   color="primary"
+                                  sx={{padding:'8px 2px'}}
                                   onClick={() => {
                                     handleClose1();
                                     setContainerSelectedFill(selectedFill);
@@ -666,7 +590,6 @@ export const VehicleCollapse = ({
                                     );
                                     dispatch(onFetchContainerStart());
                                   }}
-                                  style={{ padding: "8px 0", marginTop: "5px" }}
                                 >
                                   <Typography
                                     fontSize={"14px"}
@@ -677,8 +600,32 @@ export const VehicleCollapse = ({
                                 </Button>
                               </Box>
                             </Box>
-                          </Popover>
-                        </Box>
+      <Box maxHeight={"calc(100vh - 475px)"} sx={{ overflowX: "auto" }}>
+        <Table stickyHeader>
+          <TableHead>
+            <TableRow>
+              {headCells
+                ?.filter((el) => el?.visible)
+                .map((head) =>
+                  head?.id === "ACTUAL_VOLUME" ? (
+                    <TableCell
+                      sortDirection={orderBy === head.id ? order : false}
+                    >
+                      <Box display={"flex"} alignItems={"center"} gap={"2px"}>
+                      <TableSortLabel
+                          active={orderBy === head.id}
+                          direction={orderBy === head.id ? order : "asc"}
+                          onClick={() => createSortHandler(head.id)}
+                        >
+                          <Typography
+                            fontSize={"12px"}
+                            sx={{ color: "#707070" }}
+                          >
+                            {head?.label}
+                          </Typography>
+                        </TableSortLabel>
+                        
+                      
                       </Box>
                     </TableCell>
                   ) : (
@@ -810,6 +757,7 @@ const AnchorPopOver = ({
   previewMode = false,
   handleClickRemove,
   handleClickOption,
+  placeholder
 }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   console.log("previewMode", previewMode);
@@ -835,7 +783,7 @@ const AnchorPopOver = ({
 
   return (
     <>
-      <Box width={"100%"} sx={{ padding: "3px 10px" }}>
+      <Box width={"38%"} sx={{ padding: "3px 10px" }}>
         <Box
           bgcolor={"grey2.main"}
           padding={"10px 3px"}
@@ -855,7 +803,7 @@ const AnchorPopOver = ({
                     : theme.palette.grey4.main,
               }}
             >
-              {selected ? translate(selected) : translate("Select Measure")}
+              {selected ? translate(selected) : translate("Measure")}
             </Typography>
             {selected ? <Done fontSize="small" color="success" /> : <></>}
           </Box>

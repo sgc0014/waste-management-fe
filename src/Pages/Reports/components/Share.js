@@ -65,9 +65,7 @@ function SimpleDialog(props) {
         }}
       >
         <Box
-          flexDirection={
-            localStorage.getItem("language") === "he" ? "row-reverse" : "row"
-          }
+         
           p={"20px 29px"}
           display={"flex"}
           justifyContent={"space-between"}

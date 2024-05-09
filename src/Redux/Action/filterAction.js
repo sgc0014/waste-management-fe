@@ -519,6 +519,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     let siteResponse = null;
     let input4VehicleResponse = null;
     let input2VehicleResponse = null;
+    let truckWeightVehicleResponse = null;
 
     const userDetails = authState?.AuthData?.userDetails;
 
@@ -548,6 +549,23 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     } catch (error) {
       console.log("error", error);
     }
+    try {
+      truckWeightVehicleResponse = await axios.get(`api/truck_weight/vehicle_list`, {
+        params: {
+          customer_id: userDetails?.customer_id
+            ? userDetails?.customer_id
+            : undefined,
+          created_by_id: userDetails?.created_by_id
+            ? userDetails?.created_by_id
+            : undefined,
+            occurence_from: selectedDate?.dateFrom ?? undefined,
+            occurence_to: selectedDate?.dateTo ?? undefined,
+        },
+      });
+    } catch (error) {
+      console.log("error", error);
+    }
+    
     try {
       input2VehicleResponse = await axios.get(`api/vehicle_list`, {
         params: {
@@ -616,8 +634,18 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       vehicleGroupOptions = [],
       input4Vechiles = [],
       input2Vechiles = [],
+      truckWeightVechiles = [],
       containerSiteOptions = [];
 
+    if (
+      truckWeightVehicleResponse &&
+      truckWeightVehicleResponse?.data &&
+      truckWeightVehicleResponse?.data.length
+    ) {
+      truckWeightVechiles = truckWeightVehicleResponse?.data.map(
+        (elem) => elem?.PLATE_ID
+      );
+    }
     if (
       input2VehicleResponse &&
       input2VehicleResponse?.data &&
@@ -719,6 +747,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
             value: el?.first_name + " " + el?.last_name,
           })),
         vehicleOptions: vechiles.map((el) => ({ ...el, name: el, value: el })),
+        truckWeightVechiles:truckWeightVechiles,
       })
     );
   } catch (error) {
@@ -3027,7 +3056,7 @@ export const filterReport =
         };
         if (type === "All" || type === "detailed") {
           try {
-            detailedResponse = await axios.post(`api/input4/details_report`, {
+            detailedResponse = await axios.post(`api/input3/details_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
               offset: offset ?? reportsData.limit,
@@ -3071,7 +3100,7 @@ export const filterReport =
 
         if (type === "All" || type === "summary") {
           try {
-            summaryResponse = await axios.post(`api/input4/summary_report`, {
+            summaryResponse = await axios.post(`api/input3/summary_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
               offset: offset ?? reportsData.limit,
@@ -3100,17 +3129,7 @@ export const filterReport =
         }
         if (type === "All" || type === "main") {
           try {
-            let columns_headers =  [
-              "LIFT_ID",
-              "PLATE_ID",
-              "EVENT_START",
-              "SERIAL",
-              "EVENT_END",
-              "CITY",
-              "ZONE",
-              "TOTAL_BINS",
-            ]
-            mainResponse = await axios.post(`api/input4/main_report`, {
+            mainResponse = await axios.post(`api/input3/main_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
               offset: offset ?? reportsData.limit,
