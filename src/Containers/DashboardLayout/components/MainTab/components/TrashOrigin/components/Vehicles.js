@@ -76,7 +76,7 @@ function Vehicles({
 }) {
   const sliderRef = useRef();
 
-  const { inputVechiles, input4Vechiles,input2Vechiles } = useSelector(
+  const { inputVechiles, input4Vechiles,input2Vechiles ,truckWeightVechiles} = useSelector(
     (state) => state.filterReducer
   );
   const { allVehicleType } = useSelector((state) => state.fleetTypeReducer);
@@ -101,7 +101,7 @@ function Vehicles({
                 ? input4Vechiles.length
                 : stateDashboardType === "input3"
                 ? inputVechiles.length
-                : 0
+                : truckWeightVechiles.length
               : selectedVechile.length
           })`,
         value: "plate",
@@ -112,7 +112,7 @@ function Vehicles({
             ? input4Vechiles
             : stateDashboardType === "input3"
             ? inputVechiles
-            : [],
+            : truckWeightVechiles,
         selected: selectedVechile,
         setSelected: setSelectedVechile,
       },
