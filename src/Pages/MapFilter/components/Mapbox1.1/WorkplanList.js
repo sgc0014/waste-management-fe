@@ -58,6 +58,10 @@ function WorkplanList({ setZoom }) {
   const [page, setPage] = React.useState(1);
   const [search, setSearch] = React.useState("");
 
+  const {
+    selectedDate: { dateFrom, dateTo }
+  } = useSelector((state) => state.mapReducer);
+
   return (
     <div>
       <FilterDestinations setZoom={setZoom} />
@@ -78,7 +82,8 @@ function WorkplanList({ setZoom }) {
           <Box display={"flex"} alignItems={"center"} gap={"4px"}>
             <DateRange />
             <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
-              {translate('Select Date')}
+            {dateTo ? dateTo :translate("Select Date")}
+
             </Typography>
           </Box>
         }

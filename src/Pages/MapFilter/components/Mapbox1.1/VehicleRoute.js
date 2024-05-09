@@ -41,6 +41,10 @@ function VehicleRoute({
       : true
   );
 
+  const {
+    selectedDate: { dateFrom, dateTo }
+  } = useSelector((state) => state.mapReducer);
+
   return (
     <Box>
       <Box display={"flex"} alignItems={"center"}></Box>
@@ -127,7 +131,8 @@ function VehicleRoute({
           <Box display={"flex"} alignItems={"center"} gap={"4px"}>
             <DateRange />
             <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
-            {translate('Select Date')}
+            {dateTo ? dateTo :translate("Select Date")}
+
  
             </Typography>
           </Box>

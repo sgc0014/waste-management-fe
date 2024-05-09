@@ -238,7 +238,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
 
       {
         id: "TOTAL_CONTAINERS",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_CONTAINERS"),
@@ -251,7 +251,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "TOTAL_PLANNED_COLLECTED",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_PLANNED_COLLECTED"),
@@ -265,7 +265,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
 
       {
         id: "TOTAL_OVERALL_COLLECTED",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_OVERALL_COLLECTED"),
@@ -279,7 +279,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
 
       {
         id: "TOTAL_NOT_COLLECTED",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("NOT_COLLECTED"),
@@ -292,7 +292,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
       },
       // {
       //   id: 'FULL_ALARM',
-      //   numeric: false,
+      //   numeric: true,
       //   disablePadding: false,
       //   sortable: false,
       //   label: translate('FULL_ALARM'),
@@ -302,7 +302,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
       // },
       // {
       //   id: 'EMPTY_ALARM',
-      //   numeric: false,
+      //   numeric: true,
       //   disablePadding: false,
       //   sortable: false,
       //   label: translate('EMPTY_ALARM'),
@@ -312,7 +312,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
       // },
       // {
       //   id: 'MUST_COLLECT',
-      //   numeric: false,
+      //   numeric: true,
       //   disablePadding: false,
       //   sortable: false,
       //   label: translate('MUST_COLLECT'),
@@ -322,7 +322,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
       // },
       // {
       //   id: 'OFFLINE',
-      //   numeric: false,
+      //   numeric: true,
       //   disablePadding: false,
       //   sortable: false,
       //   label: translate('OFFLINE'),
@@ -332,7 +332,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
       // },
       // {
       //   id: 'SINCE_LAST_PICKUP',
-      //   numeric: false,
+      //   numeric: true,
       //   disablePadding: false,
       //   sortable: false,
       //   label: translate('SINCE_LAST_PICKUP'),
@@ -342,7 +342,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
       // },
       {
         id: "TOTAL_UNPLANNED_COLLECTED",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("UNPLANNED_COLLECTED"),
@@ -355,7 +355,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
       },
       // {
       //   id: 'AVERAGE_CAPACITY_DURING_COLLECTION',
-      //   numeric: false,
+      //   numeric: true,
       //   disablePadding: false,
       //   sortable: true,
       //   label: translate('AVERAGE_CAPACITY_DURING_COLLECTION'),

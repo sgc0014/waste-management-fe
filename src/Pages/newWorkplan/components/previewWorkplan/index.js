@@ -551,7 +551,7 @@ const saveWorkplanAndExecute=()=>{
             onClose={handleCloseExecuteModal}
             open={openExecute}
             onConfirm={handleConfirmExecute}
-            title={"Are you sure you want to execute the workplan?"}
+            title={translate("Are you sure you want to execute the workplan?")}
           />
           <CustomDialog
             onClose={handleCloseWarningModal}

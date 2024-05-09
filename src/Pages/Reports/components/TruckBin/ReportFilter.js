@@ -55,7 +55,8 @@ function ReportFilter() {
     selectedCapacityOptions,
     dashboardType,
     input2Vechiles,
-    input4Vechiles
+    input4Vechiles,
+    truckWeightVechiles
   } = useSelector((state) => state.filterReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
