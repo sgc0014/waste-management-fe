@@ -374,8 +374,7 @@ function VehicleList({
           type={expanded}
           handleChange={() => handleChange("panel1")}
           count={newVechiles.length}
-          firstTitle={"Waste"}
-          secondTitle={"Truck"}
+          firstTitle={"Waste Truck"}
           active={"panel1"}
           img={wasteTruck}
         />
@@ -383,8 +382,7 @@ function VehicleList({
           type={expanded}
           handleChange={() => handleChange("panel2")}
           count={vechilesList.length}
-          firstTitle={"Waste"}
-          secondTitle={"Collection"}
+          firstTitle={"Waste Collection"}
           active={"panel2"}
           img={wasteCollect}
         />
@@ -392,8 +390,7 @@ function VehicleList({
           type={expanded}
           handleChange={() => handleChange("panel3")}
           count={containersLiftsList.length}
-          firstTitle={"Collected"}
-          secondTitle={"Containers"}
+          firstTitle={"Collected Containers" }
           active={"panel3"}
           img={containerSvg}
         />
@@ -719,7 +716,7 @@ function ParentSwitch({
                 </Typography>
               </Box>
               <Typography sx={{ opacity: "0.4", fontSize: "12px" }}>
-                {translate(firstTitle)} <br /> {translate(secondTitle)}
+                {translate(firstTitle)}
               </Typography>
             </Box>
           }

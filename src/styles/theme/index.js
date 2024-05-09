@@ -5,7 +5,7 @@ import typography from "./typography";
 export const appTheme = createTheme({
   palette: palette,
   typography: typography,
-  // direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+  direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
   components: {
     MuiButton: {
       styleOverrides: {

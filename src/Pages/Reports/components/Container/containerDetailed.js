@@ -296,7 +296,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
 
       {
         id: "FIRST_TRANSMISSION_ACTUAL_VOLUME",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("ACTUAL_VOLUME (%)"),
@@ -310,7 +310,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
 
       {
         id: "FIRST_TRANSMISSION_ACTUAL_WEIGHT",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("ACTUAL_WEIGHT (KG)"),
@@ -324,7 +324,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
 
       {
         id: "FIRST_TRANSMISSION_ACTUAL_HEIGHT",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("Actual Height"),
@@ -338,7 +338,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
 
       {
         id: "TEMPERATURE",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("TEMPERATURE"),

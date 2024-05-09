@@ -789,7 +789,7 @@ function WorkplanDetails() {
                     }}
                     width={"87px"}
                   >
-                    {selectedWorkplan?.status ?? "INACTIVE"}
+                    {translate(selectedWorkplan?.status) ?? "INACTIVE"}
                   </Box>
                 )}
                 <DownloadReport />
