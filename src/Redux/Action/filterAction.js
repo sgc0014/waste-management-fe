@@ -3056,7 +3056,7 @@ export const filterReport =
         };
         if (type === "All" || type === "detailed") {
           try {
-            detailedResponse = await axios.post(`api/input4/details_report`, {
+            detailedResponse = await axios.post(`api/input3/details_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
               offset: offset ?? reportsData.limit,
@@ -3100,7 +3100,7 @@ export const filterReport =
 
         if (type === "All" || type === "summary") {
           try {
-            summaryResponse = await axios.post(`api/input4/summary_report`, {
+            summaryResponse = await axios.post(`api/input3/summary_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
               offset: offset ?? reportsData.limit,
@@ -3129,17 +3129,7 @@ export const filterReport =
         }
         if (type === "All" || type === "main") {
           try {
-            let columns_headers =  [
-              "LIFT_ID",
-              "PLATE_ID",
-              "EVENT_START",
-              "SERIAL",
-              "EVENT_END",
-              "CITY",
-              "ZONE",
-              "TOTAL_BINS",
-            ]
-            mainResponse = await axios.post(`api/input4/main_report`, {
+            mainResponse = await axios.post(`api/input3/main_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
               offset: offset ?? reportsData.limit,
