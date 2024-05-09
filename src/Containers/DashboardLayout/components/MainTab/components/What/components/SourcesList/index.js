@@ -39,7 +39,8 @@ function Rule({ handleReset,
     containerGroupOptions,
     containerOptions,
     inputVechiles,
-    input4Vechiles
+    input4Vechiles,
+    truckWeightVechiles
   } = useSelector((state) => state.filterReducer);
 
   const { allContainersLimited } = useSelector((state) => state.containerReducer);
@@ -480,7 +481,7 @@ function Rule({ handleReset,
             handleReset={handleReset}
             title={"Vehicle List"}
             handleSetTab={handleSetTab}
-            data={vechiles}
+            data={truckWeightVechiles}
             handleAddParentData={() => {
               handleSetTab("weight",);
             }}

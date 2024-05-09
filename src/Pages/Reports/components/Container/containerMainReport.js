@@ -225,7 +225,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
 
       {
         id: "TOTAL_CONTAINERS",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_CONTAINERS"),
@@ -236,7 +236,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "TOTAL_STATUS_EMPTY",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_STATUS_EMPTY"),
@@ -249,7 +249,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "TOTAL_STATUS_FULL",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_STATUS_FULL"),
@@ -260,7 +260,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       },
       {
         id: "TOTAL_STATUS_PARTIAL",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_STATUS_PARTIAL"),

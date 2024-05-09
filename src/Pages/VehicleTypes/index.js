@@ -398,7 +398,7 @@ function LocationTypes() {
                           />
                         </th>
                         <th style={getLanguageBasedAlignmentTable()}>
-                          {translate("Vehicle_Type_Name")}
+                          {translate("Vehicle Type Name")}
                         </th>
                         <th style={getLanguageBasedAlignmentTable()}>
                           {translate("Disposal Type")}
