@@ -269,6 +269,10 @@ function VehicleList({
 
   console.log("filteredVehicles", filteredVehicles, newVechiles, vechilesList);
 
+  const {
+    selectedDate: { dateFrom, dateTo }
+  } = useSelector((state) => state.mapReducer);
+
   return (
     <div>
       <FilterDestinations setZoom={setZoom} />
@@ -356,8 +360,8 @@ function VehicleList({
           <Box display={"flex"} alignItems={"center"} gap={"4px"}>
             <DateRange />
             <Typography sx={{ color: (theme) => theme.palette.grey1.main }}>
+            {dateTo ? dateTo :translate("Select Date")}
            
-              {translate('Select Date')}
 
             </Typography>
           </Box>
