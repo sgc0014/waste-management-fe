@@ -104,7 +104,7 @@ function When({
           setActiveTab((prev) => (prev === 'when' ? null : 'when'));
           setTimeout(() => {
             toggleExpand(activeTab ? false : true);
-          }, 600);
+          }, 400);
         }}
         position={'relative'}
         className={clsx(styles.normalBox, {
