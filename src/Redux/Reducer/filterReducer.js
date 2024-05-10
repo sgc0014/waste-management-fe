@@ -685,6 +685,7 @@ const initialState = {
   openFavModal:false,
   input2Vechiles:[],
   truckWeightVechiles:[],
+  selectedVehicleId:[],
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -778,7 +779,7 @@ const filterReducer = (state = initialState, action) => {
         selectedCityId:[],
         selectedSiteId:[],
         selectedRegionId:[],
-
+        selectedVehicleId:[],
         selectedRange: {
           name: "Last 7 Days",
         },
