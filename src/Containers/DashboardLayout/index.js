@@ -165,13 +165,14 @@ const LayoutContainer = ({ children }) => {
     setOpen(true);
   };
   const toggleExpand = (value) => {
+    setExpand(value);
   };
 
   const handleClickAway = (event) => {
     if (event && event?.target?.localName === "body") {
       return;
     }
-
+setExpand(false)
     setActiveTab(null);
    
   };
