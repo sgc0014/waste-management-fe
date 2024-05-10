@@ -27,6 +27,7 @@ import {
   resetFilterAndFilter,
   setAllFilter,
   setFilter,
+  setFilterControl,
 } from "@/Redux/Action/filterAction";
 import {
   Check,
@@ -100,7 +101,10 @@ export default function MapHeader() {
     activeDataView,
     selectedCity,
     selectedRegion,
-    selectedSite
+    selectedSite,
+    input2Vechiles,
+    input4Vechiles,
+    truckWeightVechiles
 
   } = useSelector((state) => state.filterReducer);
   const filterState = useSelector((state) => state.filterReducer);
@@ -168,7 +172,7 @@ export default function MapHeader() {
         },
       ];
     }
-    if (dashboardType === "input3" || dashboardType === "input4") {
+    if (dashboardType === "input3") {
       return [
         {
           title: translate("Color"),
@@ -197,7 +201,7 @@ export default function MapHeader() {
         },
       ];
     }
-    if (dashboardType === "weightDisposal") {
+    if (dashboardType === "input4") {
       return [
         {
           title: translate("Vehicle Type"),
@@ -230,18 +234,60 @@ export default function MapHeader() {
     if (
       dashboardType === "truck" ||
       dashboardType === "input3" ||
-      dashboardType === "weightDisposal" ||
       dashboardType === "input4"
     ) {
-      filterArr(average, "Average", arr);
-      filterArr(totalVechile, "Total", arr);
-      filterArr(vechilePerformance, "Vehicle Performance", arr);
+      arr = [
+        {name:translate('Average'),value:average,fieldName:'average'},
+        {name:translate('Total'),value:totalVechile,fieldName:'totalVechile'},
+        {name:translate('Vehicle Performance'),value:vechilePerformance,fieldName:'vechilePerformance'}
+      ]
+
       return arr;
     }
     if (dashboardType === "container") {
-      filterArr(average, "Average", arr);
-      filterArr(driverPerformance, "Driver Performance", arr);
-      filterArr(vechilePerformance, "Vehicle Performance", arr);
+      arr = [
+        {name:translate('Average'),value:average,fieldName:"average"},
+        {name:translate('Driver Performance'),value:driverPerformance,fieldName:'driverPerformance'},
+        {name:translate('Vehicle Performance'),value:vechilePerformance,fieldName:'vechilePerformance'}
+      ]
+    
+      return arr;
+    }
+    return arr;
+  };
+
+  const getPerformanceSelected = () => {
+    let arr = [];
+    if (
+      dashboardType === "truck" ||
+      dashboardType === "input3" ||
+      dashboardType === "input4"
+    ) {
+      if(average){
+        arr = [...arr,'Average']
+      }
+      if(totalVechile){
+        arr = [...arr,'Total']
+      }
+      if(vechilePerformance){
+        arr = [...arr,'Vehicle Performance']
+      }
+     
+
+      return arr;
+    }
+    if (dashboardType === "container") {
+      if(average){
+        arr = [...arr,'Average']
+      }
+      if(driverPerformance){
+        arr = [...arr,'Driver Performance']
+      }
+      if(vechilePerformance){
+        arr = [...arr,'Vehicle Performance']
+      }
+      
+    
       return arr;
     }
     return arr;
@@ -251,14 +297,7 @@ export default function MapHeader() {
     dispatch(resetFilterAndFilter());
   };
 
-  const filterByList =
-    dashboardType === "truck"
-      ? filterBy
-      : dashboardType === "input3" || dashboardType === "input4"
-      ? input3FilterBy
-      : dashboardType === "weightDisposal"
-      ? truckWeightFilterBy
-      : containerFilterBy;
+
   return (
     <Box
       p={"12px"}
@@ -281,11 +320,21 @@ export default function MapHeader() {
         subtitle={
           !!selectedVechile.length
             ? selectedVechile.length
-            : (dashboardType === "input3" || dashboardType === "input4")
+            : dashboardType === "truck"
+            ? input2Vechiles.length
+            : dashboardType === "input4"
+            ? input4Vechiles.length
+            : dashboardType === "input3"
             ? inputVechiles.length
-            : vechiles.length
+            : truckWeightVechiles.length
         }
-        value={dashboardType === "input3" || dashboardType === "input4"? inputVechiles : vechiles}
+        value={dashboardType === "truck"
+        ? input2Vechiles
+        : dashboardType === "input4"
+        ? input4Vechiles
+        : dashboardType === "input3"
+        ? inputVechiles
+        : truckWeightVechiles}
         onClick={(v) => {
           if (selectedVechile.includes(v)) {
             dispatch(
@@ -314,57 +363,29 @@ export default function MapHeader() {
             ? translate("Residential Containers")
             : dashboardType === "container"
             ? translate("Smart Dumpsters")
-            :( dashboardType === "input3" || dashboardType === "input4")
+            :( dashboardType === "input3")
             ? translate("Commercial Dumpster")
-            : dashboardType === "weightDisposal"
+            : dashboardType === "input4"
             ? translate("Weight-Monitor Trucks")
             : ""
         }
-        noSearch={dashboardType === "truck" ? true : false}
+        noSearch={false}
         showSubtitle
         value={
-          dashboardType === "container"
-            ? containers
-            : (dashboardType === "input3" || dashboardType === "input4")
-            ? inputVechiles
-            : vechiles
+        [
+          {name:translate("Residential Containers"),value:'truck'},
+          {name:translate("Smart Dumpsters"),value:'container'},
+          {name:translate("Commercial Dumpster"),value:'input3'},
+          {name:translate("Weight-Monitor Trucks"),value:'input4'},
+      ]
         }
         onClick={(v) => {
-          if (dashboardType === "container") {
-            if (selectedContainers.includes(v)) {
-              dispatch(
-                setAllFilter({
-                  selectedContainers: selectedContainers.filter((a) => a !== v),
-                })
-              );
-              dispatch(filterStart());
-
-              return;
-            }
-            dispatch(
-              setAllFilter({
-                selectedContainers: [...selectedContainers, v],
-              })
-            );
-            dispatch(filterStart());
-          } else {
-            if (selectedVechile.includes(v)) {
-              dispatch(
-                setAllFilter({
-                  selectedVechile: selectedVechile.filter((a) => a !== v),
-                })
-              );
-              dispatch(filterStart());
-
-              return;
-            }
-            dispatch(
-              setAllFilter({
-                selectedVechile: [...selectedVechile, v],
-              })
-            );
-            dispatch(filterStart());
-          }
+          dispatch(
+            setAllFilter({
+              dashboardType: v?.value
+            })
+          );
+          dispatch(filterStart());
         }}
         selected={
           dashboardType === "container" ? selectedContainers : selectedVechile
@@ -377,9 +398,9 @@ export default function MapHeader() {
             ? translate("Residential Containers")
             : dashboardType === "container"
             ? translate("Smart Dumpsters")
-            : (dashboardType === "input3" || dashboardType === "input4")
+            : (dashboardType === "input3" )
             ? translate("Commercial Dumpster")
-            : dashboardType === "weightDisposal"
+            : dashboardType === "input4"
             ? translate("Weight-Monitor Trucks")
             : ""
         }
@@ -449,17 +470,30 @@ export default function MapHeader() {
         }}
       />
 
-      <WhatPopover
+      
+         <PopoverSearch
         title={translate("Statistics Trend")}
-        subtitle={getPerformance()
-          .map((el) => translate(el?.title))
-          .join(" | ")}
-        value={selectedVechile}
-        multiple
+        subtitle={
+          getPerformance().filter(d => d?.value)
+          .map((el) => (el?.name))
+          .join(" | ")
+        }
+        noSearch={false}
         showSubtitle
-        multipleArr={getPerformance()}
+        value={
+          getPerformance()
+        }
+        onClick={(v) => {
+          dispatch(
+            setFilterControl({
+              [v.fieldName]: !v.value
+            })
+          );
+        }}
+        selected={
+          getPerformanceSelected()
+        }
       />
-
       <Box
         display={"inline-flex"}
         gap={"3px"}
