@@ -1645,11 +1645,13 @@ console.log('searchWorkplanList==>',searchWorkplanList)
               plannedContainerCount: data?.data?.containers?.length ?? 0,
               selectWorkplanLoading: false,
               searchWorkplanList: searchWorkplanList && !!searchWorkplanList.length
-                ? searchWorkplanList.map((el) =>
+                ? searchWorkplanList.find(d => d?.id ===latestWorkplanDetail?.id)? searchWorkplanList.map((el) =>
                     el?.id === latestWorkplanDetail?.id
                       ? latestWorkplanDetail
                       : el
                   )
+                  :
+                  [...searchWorkplanList,latestWorkplanDetail]
                 : [],
             })
           );

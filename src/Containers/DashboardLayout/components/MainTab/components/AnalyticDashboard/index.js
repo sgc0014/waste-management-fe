@@ -109,7 +109,7 @@ function AnalyticDashboard({
           setActiveTab((prev) => (prev === 'analytic' ? null : 'analytic'));
           setTimeout(() => {
             toggleExpand(activeTab ? false : true);
-          }, 600);
+          }, 400);
         }}
         position={'relative'}
         className={clsx(styles.whatBox, {
