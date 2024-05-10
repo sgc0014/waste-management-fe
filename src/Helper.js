@@ -147,10 +147,17 @@ export function convertFileToBase64(file, callback) {
 
 export const filterHeaderByGroupBy=(arr,group_by)=>{
   if(group_by?.value === 'zone'){
-   return arr.filter(d => d !== 'CITY')
+   return arr.filter(d => d !== 'CITY' && d !== 'REGION' && d !== 'SITE')
   }
   if(group_by?.value === 'city'){
-    return arr.filter(d => d !== 'ZONE')
+    return arr.filter(d => d !== 'ZONE' && d !== 'REGION' && d !== 'SITE')
+   }
+  if(group_by?.value === 'region'){
+    console.log('arr',arr.filter(d => d !== 'ZONE' && d !== 'CITY' && d !== 'SITE'),group_by)
+    return arr.filter(d => d !== 'ZONE' && d !== 'CITY' && d !== 'SITE')
+   }
+   if(group_by?.value === 'site'){
+    return arr.filter(d => d !== 'ZONE' && d !== 'CITY' && d !== 'REGION')
    }
 
    return arr

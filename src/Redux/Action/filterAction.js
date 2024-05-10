@@ -2962,6 +2962,8 @@ export const filterReport =
               "LIFT_ID",
               "CITY",
               "ZONE",
+              "REGION",
+              "SITE",
               "PLATE_ID",
               "EVENT_START",
               "EVENT_END",
@@ -2972,6 +2974,8 @@ export const filterReport =
               "MIDDLE_URL",
               "END_URL",
             ]
+    console.log('arr===>',filterHeaderByGroupBy(columns_headers,filterState.group_by))
+
             detailedResponse = await axios.post(`api/details_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
@@ -3067,6 +3071,8 @@ export const filterReport =
                 "LIFT_ID",
                 "CITY",
                 "ZONE",
+                "REGION",
+                "SITE",
                 "PLATE_ID",
                 "EVENT_START",
                 "EVENT_END",
@@ -3144,6 +3150,8 @@ export const filterReport =
                 "EVENT_END",
                 "CITY",
                 "ZONE",
+                "REGION",
+                "SITE",
                 "TOTAL_BINS",
               ],
             });
@@ -3193,7 +3201,8 @@ export const filterReport =
           let columns_headers = [
             "LIFT_ID",
             "CITY",
-            "ZONE",
+            "ZONE", "REGION",
+            "SITE",
             "LICENSE_PLATE_ID",
             "EVENT_START",
             "EVENT_END",
@@ -3275,6 +3284,8 @@ export const filterReport =
               "EVENT_END",
               "CITY",
               "ZONE",
+              "REGION",
+              "SITE",
               "TOTAL_BINS",
             ]
             mainResponse = await axios.post(`api/input4/main_report`, {
@@ -3335,6 +3346,8 @@ export const filterReport =
               "LIFT_ID",
               "CITY",
               "ZONE",
+              "REGION",
+              "SITE",
               "PLATE_ID",
               "EVENT_START",
               "EVENT_END",
@@ -3415,6 +3428,8 @@ export const filterReport =
               "EVENT_END",
               "CITY",
               "ZONE",
+              "REGION",
+              "SITE",
               "TOTAL_BINS",
             ]
             mainResponse = await axios.post(`api/input3/main_report`, {
