@@ -137,7 +137,8 @@ export default function Input4Report() {
     inputVechiles,
     dashboardType,
     selectedSite,
-    selectedRegion,
+    selectedRegion,selectedZoneId,selectedCityId,selectedSiteId,selectedRegionId,selectedVehicleId
+
   } = useSelector((state) => state.filterReducer);
 
   const { Cities } = useSelector((state) => state.cityReducer);
@@ -152,6 +153,26 @@ export default function Input4Report() {
   const dispatch = useDispatch();
 
   const filterParamsData = () => {
+    const finalZoneId =
+    !!selectedZone.length && !!selectedZoneId.length
+      ? selectedZoneId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalCityId =
+    !!selectedCity.length && !!selectedCityId.length
+      ? selectedCityId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalSiteId =
+    !!selectedSite.length && !!selectedSiteId.length
+      ? selectedSiteId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalRegionId =
+    !!selectedRegion.length && !!selectedRegionId.length
+      ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+      const finalVehicleId =
+      !!selectedVechile.length && !!selectedVehicleId.length
+        ? selectedVehicleId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
     const finalSerial = !!selectSerial.length
       ? selectSerial.reduce((f, s) => `${f}','${s}`)
       : !!serialsList.length
@@ -160,57 +181,23 @@ export default function Input4Report() {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalZoneId =
-      !!selectedZone.length && !!Zones.length
-        ? !!Zones.filter((d) => selectedZone?.includes(d?.name)).length &&
-          Zones.filter((d) => selectedZone?.includes(d?.name))
-            .map((el) => el?.id)
-            .reduce((f, s) => `${f}','${s}`)
-        : undefined;
-    const finalCity = !!selectedCity.length
+       const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalCityId =
-      !!selectedCity.length && !!Cities.length
-        ? !!Cities.filter((d) => selectedCity?.includes(d?.name)).length &&
-          Cities.filter((d) => selectedCity?.includes(d?.name))
-            .map((el) => el?.id)
-            .reduce((f, s) => `${f}','${s}`)
-        : undefined;
+    
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalVehicleId =
-      !!selectedVechile.length && !!Vehicles.length
-        ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
-            .length &&
-          Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
-            .map((el) => el?.id)
-            .reduce((f, s) => `${f}','${s}`)
-        : undefined;
+   
     const finalRegion = !!selectedRegion.length
       ? selectedRegion.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    const finalRegionId =
-      !!selectedRegion.length && !!Region.length
-        ? !!Region.filter((d) => selectedRegion?.includes(d?.name)).length &&
-          Region.filter((d) => selectedRegion?.includes(d?.name))
-            .map((el) => el?.id)
-            .reduce((f, s) => `${f}','${s}`)
-        : undefined;
-
+   
     const finalSite = !!selectedSite.length
       ? selectedSite.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
-    const finalSiteId =
-      !!selectedSite.length && !!Sites.length
-        ? !!Sites.filter((d) => selectedSite?.includes(d?.name)).length &&
-          Sites.filter((d) => selectedSite?.includes(d?.name))
-            .map((el) => el?.id)
-            .reduce((f, s) => `${f}','${s}`)
-        : undefined;
-
+   
     const finalMeasure = !!selectedMeasures.length
       ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
       : undefined;

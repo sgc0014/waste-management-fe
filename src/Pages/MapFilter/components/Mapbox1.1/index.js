@@ -1183,9 +1183,10 @@ export default function Index() {
       !!lastJsonMessage?.result.length &&
       !isEmpty(lastJsonMessage?.result[0]?.telemetry)
     ) {
+      console.log('lastJsonMessage?.result[0]?.telemetry',lastJsonMessage?.result[0]?.telemetry)
       setCurrentLatLng(
         lastJsonMessage?.result.map((el) => (
-          el?.telemetry["position.latitude"] ?
+          el?.telemetry?.position.latitude && el?.telemetry["position.latitude"] ?
           {
           id: el?.id,
           latitude: el?.telemetry["position.latitude"]?.value,
