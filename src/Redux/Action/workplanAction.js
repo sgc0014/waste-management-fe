@@ -1642,12 +1642,14 @@ export const onSelectCurrentWorkplan =
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
               selectWorkplanLoading: false,
-              searchWorkplanList: searchWorkplanList
-                ? searchWorkplanList.map((el) =>
+              searchWorkplanList: searchWorkplanList && !!searchWorkplanList.length
+                ? searchWorkplanList.find(d => d?.id ===latestWorkplanDetail?.id)? searchWorkplanList.map((el) =>
                     el?.id === latestWorkplanDetail?.id
                       ? latestWorkplanDetail
                       : el
                   )
+                  :
+                  [...searchWorkplanList,latestWorkplanDetail]
                 : [],
             })
           );
