@@ -811,13 +811,11 @@ export const filterQueryParams = (
     selectedSiteId,
     selectedRegionId,
     selectedZoneId,
+    selectedVehicleId
   } = filterState;
   const userCountry = authState?.AuthData?.country;
 
-  const { Cities } = getState().cityReducer;
-  const { Sites } = getState().siteReducer;
-  const { Region } = getState().regionReducer;
-  const { Zones } = getState().zoneReducer;
+
   const { Vehicles } = getState().fleetReducer;
 
   let queryParams = {
@@ -833,6 +831,9 @@ export const filterQueryParams = (
       : undefined,
     selectedZoneId: !!selectedZoneId.length
       ? selectedZoneId.join(":")
+      : undefined,
+    selectedVehicleId: !!selectedVehicleId.length
+      ? selectedVehicleId.join(":")
       : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
     selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
@@ -934,6 +935,10 @@ export const filterQueryParams = (
     !!selectedRegion.length && !!selectedRegionId.length
       ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
       : undefined;
+  const finalVehicleId =
+    !!selectedVechile.length && !!selectedVehicleId.length
+      ? selectedVehicleId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
@@ -945,16 +950,6 @@ export const filterQueryParams = (
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : undefined;
-  const finalVehicleId =
-    !!selectedVechile.length && !!Vehicles.length
-      ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
-          .length &&
-        Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
-          (el) => el?.id
-        )
-        .reduce((f, s) => `${f}','${s}`)
-
-      : undefined;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -1114,6 +1109,7 @@ export const filterWeightQueryParams = (
     selectedSiteId,
     selectedRegionId,
     selectedZoneId,
+    selectedVehicleId
   } = filterState;
   const userCountry = authState?.AuthData?.country;
 
@@ -1136,6 +1132,9 @@ export const filterWeightQueryParams = (
       : undefined,
     selectedZoneId: !!selectedZoneId.length
       ? selectedZoneId.join(":")
+      : undefined,
+      selectedVehicleId: !!selectedVehicleId.length
+      ? selectedVehicleId.join(":")
       : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
     selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
@@ -1230,7 +1229,10 @@ export const filterWeightQueryParams = (
     !!selectedRegion.length && !!selectedRegionId.length
       ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
       : undefined;
-
+      const finalVehicleId =
+      !!selectedVechile.length && !!selectedVehicleId.length
+        ? selectedVehicleId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -1241,14 +1243,7 @@ export const filterWeightQueryParams = (
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : undefined;
-  const finalVehicleId =
-    !!selectedVechile.length && !!Vehicles.length
-      ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
-          .length &&
-        Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
-          .map((el) => el?.id)
-          .reduce((f, s) => `${f}','${s}`)
-      : undefined;
+ 
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;

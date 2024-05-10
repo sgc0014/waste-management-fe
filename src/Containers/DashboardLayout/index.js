@@ -216,7 +216,15 @@ const LayoutContainer = ({ children }) => {
            
         : [];
         
-
+        const finalVehicleId =
+        !!stateSelectedVechile.length && !!Vehicles.length
+          ? !!Vehicles.filter((d) => stateSelectedVechile?.includes(d?.vehicle_name))
+              .length &&
+            Vehicles.filter((d) => stateSelectedVechile?.includes(d?.vehicle_name)).map(
+              (el) => el?.id
+            )
+    
+          : undefined;
     dispatch(
       setAllFilter({
         selectedVechileType:selectedVechileType,
@@ -242,6 +250,7 @@ const LayoutContainer = ({ children }) => {
         selectedCityId,
         selectedSiteId,
         selectedRegionId,
+        selectedVehicleId:finalVehicleId
       })
     );
 

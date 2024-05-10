@@ -58,6 +58,7 @@ getDataFromQuery("dateTo", false))
         selectedSite: getDataFromQuery("selectedSite") ? !getDataFromQuery("selectedSite")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedSite") : null : null,
         selectedRegion: getDataFromQuery("selectedRegion") ? !getDataFromQuery("selectedRegion")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedRegion") : null : null,
         selectedVechile: getDataFromQuery("selectedVechile") ? !getDataFromQuery("selectedVechile")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedVechile") : null : null,
+        selectedVehicleId: getDataFromQuery("selectedVehicleId") ? !getDataFromQuery("selectedVehicleId")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedVehicleId") : null : null,
 
         selectedMeasures: getDataFromQuery("selectedMeasures"),
         selectBinPositionOptions: getDataFromQuery("selectBinPositionOptions"),
