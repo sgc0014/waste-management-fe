@@ -224,7 +224,7 @@ const LayoutContainer = ({ children }) => {
               (el) => el?.id
             )
     
-          : undefined;
+          : [];
     dispatch(
       setAllFilter({
         selectedVechileType:selectedVechileType,
