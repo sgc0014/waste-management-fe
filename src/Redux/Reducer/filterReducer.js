@@ -686,6 +686,7 @@ const initialState = {
   input2Vechiles:[],
   truckWeightVechiles:[],
   selectedVehicleId:[],
+  input4Vechiles:[]
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -780,6 +781,7 @@ const filterReducer = (state = initialState, action) => {
         selectedSiteId:[],
         selectedRegionId:[],
         selectedVehicleId:[],
+  input4Vechiles:[],
         selectedRange: {
           name: "Last 7 Days",
         },

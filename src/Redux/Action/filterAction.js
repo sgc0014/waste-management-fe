@@ -2923,13 +2923,11 @@ export const filterReport =
               order,
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
-              position: selectBinPositionOptions.map((el) => el?.toUpperCase()),
-              color: selectBinColorOptions.map((el) => el?.toUpperCase()),
-              size: selectBinSizeOptions.map((el) => el?.toUpperCase()),
-              capacity: selectedCapacityOptions.map((el) => el?.toUpperCase()),
+              position: selectBinPositionOptions && !!selectBinPositionOptions.length ?selectBinPositionOptions.map((el) => el?.toUpperCase()):undefined,
+              color: selectBinColorOptions && !!selectBinColorOptions.length ?selectBinColorOptions.map((el) => el?.toUpperCase()):undefined,
+              size: selectBinSizeOptions && !!selectBinSizeOptions.length ?selectBinSizeOptions.map((el) => el?.toUpperCase()):undefined,
+              capacity: selectedCapacityOptions && !!selectedCapacityOptions.length ?selectedCapacityOptions.map((el) => el?.toUpperCase()):undefined,
               zones: queryParams?.zone_list,
-              regions: queryParams?.region,
-              sites: queryParams?.site,
               plate_ids: queryParams?.plate_id_list,
             });
             summary = {
