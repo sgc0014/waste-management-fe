@@ -18,7 +18,7 @@ import {
   filterReport,
   setAllFilter,
 } from "../../../../Redux/Action/filterAction";
-import { conditionForVisibility } from "@/Helper";
+import { conditionForVisibility, updateQueryParam } from "@/Helper";
 
 function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -66,18 +66,14 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
       );
 
       if (!!filteredCells.length) {
-        const queryString = Object.keys(queryParams)
-          .filter((key) => queryParams[key] !== undefined)
-          .map((key) => key + "=" + queryParams[key].join(":"))
-          .join("&");
         let currentURL =
-          window &&
-          window.location.protocol +
-            "//" +
-            window.location.host +
-            window.location.pathname +
-            `${window.location.search + "&" + queryString}`;
-        window.history.pushState({ path: currentURL }, "", currentURL);
+        window &&
+        window.location.protocol +
+          "//" +
+          window.location.host +
+          window.location.pathname +
+          `${window.location.search + "&" + updateQueryParam(queryParams,window.location.search.substring(1),)}`;
+      window.history.pushState({ path: currentURL }, "", currentURL);
       }
     }
   }, [headCells, reportsData?.data]);
@@ -89,11 +85,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("DATE"),
-        visible: containerReport_summaryCity_hideHeaders?.includes(
-          "CREATED_AT_DATE"
-        )
-          ? false
-          : true,
+        visible:  true,
         sortKey: "CREATED_AT_DATE",
       },
       {
@@ -111,9 +103,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_summaryCity_hideHeaders.includes("CITY")
-              ? false
-              : Object.keys(rows[0]).includes("CITY")
+            ? Object.keys(rows[0]).includes("CITY")
             : false
           : conditionForVisibility(
               "city",
@@ -140,9 +130,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_summaryCity_hideHeaders.includes("ZONE")
-              ? false
-              : Object.keys(rows[0]).includes("ZONE")
+            ?  Object.keys(rows[0]).includes("ZONE")
             : false
           : conditionForVisibility(
               "zone",
@@ -169,9 +157,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_summaryCity_hideHeaders.includes("REGION")
-              ? false
-              : Object.keys(rows[0]).includes("REGION")
+            ?  Object.keys(rows[0]).includes("REGION")
             : false
           : conditionForVisibility(
               "region",
@@ -198,9 +184,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_summaryCity_hideHeaders.includes("SITE")
-              ? false
-              : Object.keys(rows[0]).includes("SITE")
+            ?  Object.keys(rows[0]).includes("SITE")
             : false
           : conditionForVisibility(
               "site",
@@ -228,11 +212,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("VEHICLE"),
-        visible: containerReport_summaryCity_hideHeaders?.includes(
-          "SENSOR_OR_WORK_PLAN_LICENCE_PLATE"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "SENSOR_OR_WORK_PLAN_LICENCE_PLATE",
       },
 
@@ -242,11 +222,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_CONTAINERS"),
-        visible: containerReport_summaryCity_hideHeaders?.includes(
-          "TOTAL_CONTAINERS"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "TOTAL_CONTAINERS",
       },
       {
@@ -255,11 +231,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_PLANNED_COLLECTED"),
-        visible: containerReport_summaryCity_hideHeaders?.includes(
-          "TOTAL_PLANNED_COLLECTED"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "TOTAL_PLANNED_COLLECTED",
       },
 
@@ -269,11 +241,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_OVERALL_COLLECTED"),
-        visible: containerReport_summaryCity_hideHeaders?.includes(
-          "TOTAL_OVERALL_COLLECTED"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "TOTAL_OVERALL_COLLECTED",
       },
 
@@ -283,11 +251,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("NOT_COLLECTED"),
-        visible: containerReport_summaryCity_hideHeaders?.includes(
-          "TOTAL_NOT_COLLECTED"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "TOTAL_NOT_COLLECTED",
       },
       // {
@@ -346,11 +310,7 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("UNPLANNED_COLLECTED"),
-        visible: containerReport_summaryCity_hideHeaders?.includes(
-          "TOTAL_UNPLANNED_COLLECTED"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "TOTAL_UNPLANNED_COLLECTED",
       },
       // {

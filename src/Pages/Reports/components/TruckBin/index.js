@@ -68,7 +68,7 @@ import MainReport from "./MainReport";
 import { setAllFilter } from "@/Redux/Action/filterAction";
 import { translate } from "@/helpers/common";
 import JsFileDownloader from "js-file-downloader";
-import { MenuProps } from "@/Helper";
+import { filterHeaderByGroupBy, MenuProps } from "@/Helper";
 import ReportFilter from "./ReportFilter";
 
 const StyledCheckbox = styled((props) => {
@@ -567,7 +567,7 @@ export function EnhancedTableToolbar(props) {
           all_event: allEvents ? true : false,
           order: order,
           sort: orderBy,
-          columns_headers: uniq(finalHeaders),
+          columns_headers: uniq(filterHeaderByGroupBy(finalHeaders,group_by)),
           isHebrew: localStorage.getItem("language")
             ? localStorage.getItem("language") === "he"
               ? true

@@ -10,7 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from "./index";
 import { translate } from "@/helpers/common";
 import { filterReport, setAllFilter } from "@/Redux/Action/filterAction";
-import { conditionForVisibility } from "@/Helper";
+import { conditionForVisibility, updateQueryParam } from "@/Helper";
 
 function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const {
@@ -52,17 +52,14 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       );
 
       if (!!filteredCells.length) {
-        const queryString = Object.keys(queryParams)
-          .filter((key) => queryParams[key] !== undefined)
-          .map((key) => key + "=" + queryParams[key].join(":"))
-          .join("&");
-        let currentURL =
+       
+          let currentURL =
           window &&
           window.location.protocol +
             "//" +
             window.location.host +
             window.location.pathname +
-            `${window.location.search + "&" + queryString}`;
+            `${window.location.search + "&" + updateQueryParam(queryParams,window.location.search.substring(1),)}`;
         window.history.pushState({ path: currentURL }, "", currentURL);
       }
     }
@@ -76,9 +73,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("EVENT_ID"),
-        visible: reportsData_main_hideHeaders.includes("EVENT_ID")
-          ? false
-          : true,
+        visible:true,
         sortKey: "LIFT_ID",
       },
       {
@@ -88,9 +83,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
 
         label: translate("LICENSE_PLATE_ID"),
-        visible: reportsData_main_hideHeaders.includes("PLATE_ID")
-          ? false
-          : true,
+        visible:true,
         sortKey: "PLATE_ID",
       },
 
@@ -100,9 +93,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("EVENT_START"),
-        visible: reportsData_main_hideHeaders.includes("START_TIME")
-          ? false
-          : true,
+        visible:true,
         sortKey: "EVENT_START",
       },
       {
@@ -111,9 +102,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("EVENT_END"),
-        visible: reportsData_main_hideHeaders.includes("END_TIME")
-          ? false
-          : true,
+        visible:true,
         sortKey: "EVENT_END",
       },
       {
@@ -133,9 +122,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
                 selectedRegion,
                 selectedSite
               )
-              ? reportsData_main_hideHeaders.includes("CITY")
-                ? false
-                : Object.keys(rows[0]).includes("CITY")
+              ?  Object.keys(rows[0]).includes("CITY")
               : false
             : conditionForVisibility(
                 "city",
@@ -162,9 +149,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
                 selectedRegion,
                 selectedSite
               )
-              ? reportsData_main_hideHeaders.includes("ZONE")
-                ? false
-                : Object.keys(rows[0]).includes("ZONE")
+              ?  Object.keys(rows[0]).includes("ZONE")
               : false
             : conditionForVisibility(
                 "zone",
@@ -190,9 +175,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? reportsData_main_hideHeaders.includes("REGION")
-              ? false
-              : Object.keys(rows[0]).includes("REGION")
+            ?  Object.keys(rows[0]).includes("REGION")
             : false
           : conditionForVisibility(
               "region",
@@ -219,9 +202,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? reportsData_main_hideHeaders.includes("SITE")
-              ? false
-              : Object.keys(rows[0]).includes("SITE")
+            ?  Object.keys(rows[0]).includes("SITE")
             : false
           : conditionForVisibility(
               "site",
@@ -240,9 +221,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_BINS"),
-        visible: reportsData_main_hideHeaders.includes("TOTAL_BINS")
-          ? false
-          : true,
+        visible:  true,
         sortKey: "TOTAL_BINS",
       },
     ]);

@@ -18,7 +18,7 @@ import {
   filterReport,
   setAllFilter,
 } from "../../../../Redux/Action/filterAction";
-import { conditionForVisibility } from "@/Helper";
+import { conditionForVisibility, updateQueryParam } from "@/Helper";
 
 function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -67,18 +67,14 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       );
 
       if (!!filteredCells.length) {
-        const queryString = Object.keys(queryParams)
-          .filter((key) => queryParams[key] !== undefined)
-          .map((key) => key + "=" + queryParams[key].join(":"))
-          .join("&");
         let currentURL =
-          window &&
-          window.location.protocol +
-            "//" +
-            window.location.host +
-            window.location.pathname +
-            `${window.location.search + "&" + queryString}`;
-        window.history.pushState({ path: currentURL }, "", currentURL);
+        window &&
+        window.location.protocol +
+          "//" +
+          window.location.host +
+          window.location.pathname +
+          `${window.location.search + "&" + updateQueryParam(queryParams,window.location.search.substring(1),)}`;
+      window.history.pushState({ path: currentURL }, "", currentURL);
       }
     }
   }, [headCells, reportsData?.data]);
@@ -91,9 +87,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("DATE"),
-        visible: containerReport_main_hideHeaders?.includes("CREATED_AT_DATE")
-          ? false
-          : true,
+        visible: true,
         sortKey: "CREATED_AT_DATE",
       },
       {
@@ -111,9 +105,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_main_hideHeaders.includes("CITY")
-              ? false
-              : Object.keys(rows[0]).includes("CITY")
+            ?  Object.keys(rows[0]).includes("CITY")
             : false
           : conditionForVisibility(
               "city",
@@ -140,9 +132,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_main_hideHeaders.includes("ZONE")
-              ? false
-              : Object.keys(rows[0]).includes("ZONE")
+            ?Object.keys(rows[0]).includes("ZONE")
             : false
           : conditionForVisibility(
               "zone",
@@ -169,9 +159,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_main_hideHeaders.includes("REGION")
-              ? false
-              : Object.keys(rows[0]).includes("REGION")
+            ?  Object.keys(rows[0]).includes("REGION")
             : false
           : conditionForVisibility(
               "region",
@@ -198,9 +186,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_main_hideHeaders.includes("SITE")
-              ? false
-              : Object.keys(rows[0]).includes("SITE")
+            ?Object.keys(rows[0]).includes("SITE")
             : false
           : conditionForVisibility(
               "site",
@@ -229,9 +215,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_CONTAINERS"),
-        visible: containerReport_main_hideHeaders?.includes("TOTAL_CONTAINERS")
-          ? false
-          : true,
+        visible:  true,
         sortKey: "TOTAL_CONTAINERS",
       },
       {
@@ -240,11 +224,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_STATUS_EMPTY"),
-        visible: containerReport_main_hideHeaders?.includes(
-          "TOTAL_STATUS_EMPTY"
-        )
-          ? false
-          : true,
+        visible:true,
         sortKey: "TOTAL_STATUS_EMPTY",
       },
       {
@@ -253,9 +233,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_STATUS_FULL"),
-        visible: containerReport_main_hideHeaders?.includes("TOTAL_STATUS_FULL")
-          ? false
-          : true,
+        visible: true,
         sortKey: "TOTAL_STATUS_FULL",
       },
       {
@@ -264,11 +242,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_STATUS_PARTIAL"),
-        visible: containerReport_main_hideHeaders?.includes(
-          "TOTAL_STATUS_PARTIAL"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "TOTAL_STATUS_PARTIAL",
       },
     ]);
