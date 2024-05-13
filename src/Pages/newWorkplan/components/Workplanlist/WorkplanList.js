@@ -43,6 +43,8 @@ import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { Status } from "./Status";
 import { useNavigate } from "react-router-dom";
 import _ from "lodash";
+import { getLinkedVehicle } from "@/Redux/Action/fleetAction";
+import { getLinkedDriver } from "@/Redux/Action/driverAction";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -208,6 +210,7 @@ function WorkplanList({ handleChange }) {
     if (edit) {
       dispatch(setWorkplanAllFilter({ FromInteractivePage: false }));
       navigate(`/previewWorkplan/${workplan?.id}`);
+     
     } else {
       //select deselect workplan on click
       if (workplan?.id === selectedWorkplan?.id) {

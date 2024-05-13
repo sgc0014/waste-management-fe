@@ -11,6 +11,8 @@ import {
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import { useDispatch, useSelector } from "react-redux";
+import { getLinkedVehicle } from "@/Redux/Action/fleetAction";
+import { getLinkedDriver } from "@/Redux/Action/driverAction";
 
 function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
   const { selectedZone, selectedCity, selectedRegion, selectedSite } =
@@ -40,6 +42,29 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
       policy?.containers && setContainers(policy?.containers);
     }
   }, [policy]);
+
+  useEffect(() => {
+
+
+  dispatch(
+    getLinkedVehicle({
+      cityIds: [],
+      zoneIds: [],
+      siteIds: [],
+      regionIds: [],
+      customerIds: [],
+    })
+  );
+  dispatch(
+    getLinkedDriver({
+      
+      vehicleIds:policy?.assigned_vehicles?.map(
+        (el) => el?.id
+      ),
+      })
+  );
+}, [policy]);
+
 
   return (
     <div>
