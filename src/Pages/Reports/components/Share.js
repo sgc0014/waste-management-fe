@@ -23,6 +23,7 @@ import { translate } from "./../../../helpers/common";
 import moment from "moment";
 import { uniq } from "lodash";
 import { ArrowRight, KeyboardArrowRight } from "@mui/icons-material";
+import { filterHeaderByGroupBy } from "@/Helper";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -323,7 +324,7 @@ export default function Share({
           : 1,
       order: dashboardType === "container" ? order.toUpperCase() : order,
       sort,
-      columns_headers: uniq(finalHeaders),
+      columns_headers: uniq(filterHeaderByGroupBy(finalHeaders,group_by)),
       all_event: allEvents ? true : false,
       isHebrew: localStorage.getItem("language")
         ? localStorage.getItem("language") === "he"
