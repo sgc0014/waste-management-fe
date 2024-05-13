@@ -130,12 +130,12 @@ function CreatePolicy({
     if (editWorkplanPolicy) {
       setVehicle(editWorkplanPolicy?.assigned_vehicles ?? []);
       setDriver(editWorkplanPolicy?.assigned_drivers ?? []);
-      setContainerCities(editWorkplanPolicy?.cities);
-      setContainerZones(editWorkplanPolicy?.zones);
-      setContainerGroup(editWorkplanPolicy?.container_groups);
-      setContainerRegion(editWorkplanPolicy?.regions);
-      setContainerSite(editWorkplanPolicy?.sites);
-      setContainers(editWorkplanPolicy?.containers);
+      setContainerCities(editWorkplanPolicy?.cities ?? []);
+      setContainerZones(editWorkplanPolicy?.zones ?? []);
+      setContainerGroup(editWorkplanPolicy?.container_groups ?? []);
+      setContainerRegion(editWorkplanPolicy?.regions ?? []);
+      setContainerSite(editWorkplanPolicy?.sites ?? []);
+      setContainers(editWorkplanPolicy?.containers ?? []);
       setPolicyMode("view");
       setDisableField(false);
     }

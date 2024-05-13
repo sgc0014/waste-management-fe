@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { AddMoreTypes } from "@/Containers/WorkplanNewLayout/components/MainTab/components/Policy/AddMoreTypes";
 import { AddPolicyTo } from "@/Containers/WorkplanNewLayout/components/MainTab/components/Policy/AddPolicyTo";
 import {
+  fetchSelectedPolicy,
   saveWorkplanPolicySave,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
@@ -100,6 +101,8 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                       thresholdTab: 0,
                     })
                   );
+                  dispatch(fetchSelectedPolicy(policy));
+
                 }}
               >
                 {translate("Edit")}
@@ -181,6 +184,8 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                         thresholdTab: 1,
                       })
                     );
+                  dispatch(fetchSelectedPolicy(policy));
+
                   }}
                 >
                   {translate("Edit")}
@@ -243,6 +248,8 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                         thresholdTab: 2,
                       })
                     );
+                  dispatch(fetchSelectedPolicy(policy));
+
                   }}
                 >
                   {translate("Edit")}
