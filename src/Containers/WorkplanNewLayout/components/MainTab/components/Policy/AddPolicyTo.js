@@ -343,7 +343,7 @@ console.log('menuItems',memoizedMenuItems)
                     setContainerSite(data);
                     finlalPolicy["sites"] = data;
                   } else {
-                    finlalPolicy["container"] = data;
+                    finlalPolicy["containers"] = data;
                   }
                   handleApply(finlalPolicy);
                   // dispatch(saveWorkplanPolicySave(finlalPolicy, () => {}));
