@@ -7,10 +7,13 @@ import { useEffect, useState } from "react";
 import { AddMoreTypes } from "@/Containers/WorkplanNewLayout/components/MainTab/components/Policy/AddMoreTypes";
 import { AddPolicyTo } from "@/Containers/WorkplanNewLayout/components/MainTab/components/Policy/AddPolicyTo";
 import {
+  fetchSelectedPolicy,
   saveWorkplanPolicySave,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import { useDispatch, useSelector } from "react-redux";
+import { getLinkedVehicle } from "@/Redux/Action/fleetAction";
+import { getLinkedDriver } from "@/Redux/Action/driverAction";
 
 function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
   const { selectedZone, selectedCity, selectedRegion, selectedSite } =
@@ -40,6 +43,29 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
       policy?.containers && setContainers(policy?.containers);
     }
   }, [policy]);
+
+  useEffect(() => {
+
+
+  dispatch(
+    getLinkedVehicle({
+      cityIds: [],
+      zoneIds: [],
+      siteIds: [],
+      regionIds: [],
+      customerIds: [],
+    })
+  );
+  dispatch(
+    getLinkedDriver({
+      
+      vehicleIds:policy?.assigned_vehicles?.map(
+        (el) => el?.id
+      ),
+      })
+  );
+}, [policy]);
+
 
   return (
     <div>
@@ -75,6 +101,8 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                       thresholdTab: 0,
                     })
                   );
+                  dispatch(fetchSelectedPolicy(policy));
+
                 }}
               >
                 {translate("Edit")}
@@ -156,6 +184,8 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                         thresholdTab: 1,
                       })
                     );
+                  dispatch(fetchSelectedPolicy(policy));
+
                   }}
                 >
                   {translate("Edit")}
@@ -218,6 +248,8 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                         thresholdTab: 2,
                       })
                     );
+                  dispatch(fetchSelectedPolicy(policy));
+
                   }}
                 >
                   {translate("Edit")}
