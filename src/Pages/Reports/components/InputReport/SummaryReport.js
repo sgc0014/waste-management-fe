@@ -14,7 +14,7 @@ import {
 } from "../../../../Redux/Action/filterAction";
 import { translate } from "../../../../helpers/common";
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from ".";
-import { conditionForVisibility } from "@/Helper";
+import { conditionForVisibility, updateQueryParam } from "@/Helper";
 
 function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -62,21 +62,17 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       );
 
       if (!!filteredCells.length) {
-        const queryString = Object.keys(queryParams)
-          .filter((key) => queryParams[key] !== undefined)
-          .map((key) => key + "=" + queryParams[key].join(":"))
-          .join("&");
         let currentURL =
-          window &&
-            window.location.pathname +
-            `${window.location.search + "&" + queryString}`;
-          console.log('queryString',queryString,window.location.search,currentURL)
-
-        window.history.pushState({ path: currentURL }, "", currentURL);
+        window &&
+        window.location.protocol +
+          "//" +
+          window.location.host +
+          window.location.pathname +
+          `${window.location.search + "&" + updateQueryParam(queryParams,window.location.search.substring(1),)}`;
+      window.history.pushState({ path: currentURL }, "", currentURL);
       }
     }
   }, [headCells, ]);
-  console.log(" queryString inputReportsData_summary_hideHeaders",inputReportsData_summary_hideHeaders)
 
   useEffect(() => {
     setHeadCells([
@@ -86,9 +82,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("PLATE_ID"),
-        visible: inputReportsData_summary_hideHeaders.includes("PLATE_ID")
-          ? false
-          : (rows && !!rows.length
+        visible:(rows && !!rows.length
               ? Object.keys(rows[0]).includes("PLATE_ID")
               : true) ?? true,
         sortKey: "PLATE_ID",
@@ -108,9 +102,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? inputReportsData_summary_hideHeaders.includes("CITY")
-              ? false
-              : Object.keys(rows[0]).includes("CITY")
+            ?  Object.keys(rows[0]).includes("CITY")
             : false
           : conditionForVisibility(
               "city",
@@ -137,9 +129,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? inputReportsData_summary_hideHeaders.includes("ZONE")
-              ? false
-              : Object.keys(rows[0]).includes("ZONE")
+            ? Object.keys(rows[0]).includes("ZONE")
             : false
           : conditionForVisibility(
               "zone",
@@ -166,9 +156,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? inputReportsData_summary_hideHeaders.includes("REGION")
-              ? false
-              : Object.keys(rows[0]).includes("REGION")
+            ? Object.keys(rows[0]).includes("REGION")
             : false
           : conditionForVisibility(
               "region",
@@ -195,9 +183,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? inputReportsData_summary_hideHeaders.includes("SITE")
-              ? false
-              : Object.keys(rows[0]).includes("SITE")
+            ? Object.keys(rows[0]).includes("SITE")
             : false
           : conditionForVisibility(
               "site",
@@ -215,9 +201,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("EVENT_START"),
-        visible: inputReportsData_summary_hideHeaders.includes("EVENT_START")
-          ? false
-          : (rows && !!rows.length
+        visible: (rows && !!rows.length
               ? Object.keys(rows[0]).includes("EVENT_START")
               : true) ?? true,
         sortKey: "EVENT_START",
@@ -228,9 +212,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_LIFTS"),
-        visible: inputReportsData_summary_hideHeaders.includes("TOTAL_LIFTS")
-          ? false
-          : (rows && !!rows.length
+        visible: (rows && !!rows.length
               ? Object.keys(rows[0]).includes("TOTAL_LIFTS")
               : true) ?? true,
         sortKey: "TOTAL_LIFTS",
@@ -241,9 +223,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: `${translate("Containers")}`,
-        visible: inputReportsData_summary_hideHeaders.includes("TOTAL_BINS")
-          ? false
-          : (rows && !!rows.length
+        visible: (rows && !!rows.length
               ? Object.keys(rows[0]).includes("TOTAL_BINS")
               : true) ?? true,
         sortKey: "TOTAL_BINS",
@@ -254,9 +234,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("Container Serial"),
-        visible: inputReportsData_summary_hideHeaders.includes("SERIAL")
-          ? false
-          : rows && !!rows.length
+        visible: rows && !!rows.length
           ? Object.keys(rows[0]).includes("SERIAL")
           : true,
         sortKey: "SERIAL",

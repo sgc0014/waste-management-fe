@@ -13,7 +13,7 @@ import {
 } from "../../../../Redux/Action/filterAction";
 import { translate } from "../../../../helpers/common";
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from ".";
-import { conditionForVisibility } from "@/Helper";
+import { conditionForVisibility, updateQueryParam } from "@/Helper";
 
 function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const {
@@ -56,18 +56,14 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       );
 
       if (!!filteredCells.length) {
-        const queryString = Object.keys(queryParams)
-          .filter((key) => queryParams[key] !== undefined)
-          .map((key) => key + "=" + queryParams[key].join(":"))
-          .join("&");
         let currentURL =
-          window &&
-          window.location.protocol +
-            "//" +
-            window.location.host +
-            window.location.pathname +
-            `${window.location.search + "&" + queryString}`;
-        window.history.pushState({ path: currentURL }, "", currentURL);
+        window &&
+        window.location.protocol +
+          "//" +
+          window.location.host +
+          window.location.pathname +
+          `${window.location.search + "&" + updateQueryParam(queryParams,window.location.search.substring(1),)}`;
+      window.history.pushState({ path: currentURL }, "", currentURL);
       }
     }
   }, [headCells, reportsData?.data]);
@@ -79,9 +75,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: false,
         disablePadding: false,
         sortable: false,
-        label: inputReportsData_main_hideHeaders.includes("LIFT_ID")
-          ? false
-          : dashboardType === "input3"
+        label:  dashboardType === "input3"
           ? translate("LIFT_ID")
           : translate("EVENT_ID"),
         visible: true,
@@ -93,9 +87,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("LICENSE_PLATE_ID"),
-        visible: inputReportsData_main_hideHeaders.includes("PLATE_ID")
-          ? false
-          : true,
+        visible:true,
         sortKey: "PLATE_ID",
       },
       {
@@ -104,9 +96,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("CONTAINER_SERIAL"),
-        visible: inputReportsData_main_hideHeaders.includes("SERIAL")
-          ? false
-          : dashboardType === "input3"
+        visible: dashboardType === "input3"
           ? true
           : false,
         sortKey: "SERIAL",
@@ -117,9 +107,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("EVENT_START"),
-        visible: inputReportsData_main_hideHeaders.includes("EVENT_START")
-          ? false
-          : true,
+        visible:true,
         sortKey: "EVENT_START",
       },
       {
@@ -128,9 +116,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("EVENT_END"),
-        visible: inputReportsData_main_hideHeaders.includes("EVENT_END")
-          ? false
-          : true,
+        visible:true,
         sortKey: "EVENT_END",
       },
       {
@@ -148,9 +134,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? inputReportsData_main_hideHeaders.includes("CITY")
-              ? false
-              : Object.keys(rows[0]).includes("CITY")
+            ? Object.keys(rows[0]).includes("CITY")
             : false
           : conditionForVisibility(
               "city",
@@ -177,9 +161,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? inputReportsData_main_hideHeaders.includes("ZONE")
-              ? false
-              : Object.keys(rows[0]).includes("ZONE")
+            ?Object.keys(rows[0]).includes("ZONE")
             : false
           : conditionForVisibility(
               "zone",
@@ -206,9 +188,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? inputReportsData_summary_hideHeaders.includes("REGION")
-              ? false
-              : Object.keys(rows[0]).includes("REGION")
+            ?Object.keys(rows[0]).includes("REGION")
             : false
           : conditionForVisibility(
               "region",
@@ -235,9 +215,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? inputReportsData_summary_hideHeaders.includes("SITE")
-              ? false
-              : Object.keys(rows[0]).includes("SITE")
+            ?Object.keys(rows[0]).includes("SITE")
             : false
           : conditionForVisibility(
               "site",
@@ -258,9 +236,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
           dashboardType === "input3"
             ? translate("Containers")
             : translate("TOTAL_BINS"),
-        visible: inputReportsData_main_hideHeaders.includes("ble")
-          ? false
-          : true,
+        visible: true,
         sortKey: "TOTAL_BINS",
       },
       // {

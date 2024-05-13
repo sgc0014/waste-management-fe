@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '.';
 import { translate } from '../../../../helpers/common';
 import { filterReport, setAllFilter } from '../../../../Redux/Action/filterAction';
+import { updateQueryParam } from '@/Helper';
 
 function Detail({
   tabValue,
@@ -58,18 +59,14 @@ function Detail({
       );
 
       if (!!filteredCells.length) {
-        const queryString = Object.keys(queryParams)
-          .filter((key) => queryParams[key] !== undefined)
-          .map((key) => key + "=" + queryParams[key].join(":"))
-          .join("&");
         let currentURL =
-          window &&
-          window.location.protocol +
-            "//" +
-            window.location.host +
-            window.location.pathname +
-            `${window.location.search + "&" + queryString}`;
-        window.history.pushState({ path: currentURL }, "", currentURL);
+        window &&
+        window.location.protocol +
+          "//" +
+          window.location.host +
+          window.location.pathname +
+          `${window.location.search + "&" + updateQueryParam(queryParams,window.location.search.substring(1),)}`;
+      window.history.pushState({ path: currentURL }, "", currentURL);
       }
     }
   }, [headCells, reportsData?.data]);
@@ -82,7 +79,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate(group_by?.value.toUpperCase()),
-        visible: weightReport_detailed_hideHeaders?.includes(group_by?.value.toUpperCase())?false:true,
+        visible: true,
         sortKey: group_by?.value.toUpperCase()
 
 
@@ -93,7 +90,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate('SITE_ENTRANCE'),
-        visible: weightReport_detailed_hideHeaders?.includes("SITE_ENTRANCE")?false:true,
+        visible: true,
         sortKey: 'SITE_ENTRANCE'
 
       },
@@ -103,7 +100,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate('SITE_EXIT'),
-        visible: weightReport_detailed_hideHeaders?.includes("SITE_EXIT")?false:true,
+        visible: true,
         sortKey: 'SITE_EXIT'
       },
       {
@@ -112,7 +109,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate('ENTER_GPS'),
-        visible: weightReport_detailed_hideHeaders?.includes("ENTER_GPS")?false:true,
+        visible: true,
         sortKey: 'ENTER_GPS'
 
 
@@ -123,7 +120,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate('EXIT_GPS'),
-        visible: weightReport_detailed_hideHeaders?.includes("EXIT_GPS")?false:true,
+        visible: true,
         sortKey: 'EXIT_GPS'
 
 
@@ -135,7 +132,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate('ENTER_TIMESTAMP'),
-        visible: weightReport_detailed_hideHeaders?.includes("ENTER_TIMESTAMP")?false:true,
+        visible: true,
         sortKey: 'ENTER_TIMESTAMP'
       },
 
@@ -145,7 +142,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate('EXIT_TIMESTAMP'),
-        visible: weightReport_detailed_hideHeaders?.includes("EXIT_TIMESTAMP")?false:true,
+        visible: true,
         sortKey: 'EXIT_TIMESTAMP'
 
 
@@ -156,7 +153,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate('ENTRANCE_NET_WEIGHT'),
-        visible: weightReport_detailed_hideHeaders?.includes("ENTRANCE_NET_WEIGHT")?false:true,
+        visible: true,
         sortKey: 'ENTRANCE_NET_WEIGHT'
 
 
@@ -168,7 +165,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate('EXIT_NET_WEIGHT'),
-        visible: weightReport_detailed_hideHeaders?.includes("EXIT_NET_WEIGHT")?false:true,
+        visible: true,
         sortKey: 'EXIT_NET_WEIGHT'
 
 
@@ -180,7 +177,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate('ENTRANCE_GROSS_WEIGHT'),
-        visible: weightReport_detailed_hideHeaders?.includes("ENTRANCE_GROSS_WEIGHT")?false:true,
+        visible: true,
         sortKey: 'ENTRANCE_GROSS_WEIGHT'
 
 
@@ -192,7 +189,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate('EXIT_GROSS_WEIGHT'),
-        visible: weightReport_detailed_hideHeaders?.includes("EXIT_GROSS_WEIGHT")?false:true,
+        visible: true,
         sortKey: 'EXIT_GROSS_WEIGHT'
 
 
@@ -203,7 +200,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate('ACTUAL_WEIGHT'),
-        visible: weightReport_detailed_hideHeaders?.includes("ACTUAL_WEIGHT")?false:true,
+        visible: true,
         sortKey: 'ACTUAL_WEIGHT'
 
 
@@ -214,7 +211,7 @@ function Detail({
         disablePadding: false,
         sortable: true,
         label: translate('AVERAGE_SITE_DISTANCE_VALUE'),
-        visible: weightReport_detailed_hideHeaders?.includes("AVERAGE_SITE_DISTANCE_VALUE")?false:true,
+        visible: true,
         sortKey: 'AVERAGE_SITE_DISTANCE_VALUE'
 
 

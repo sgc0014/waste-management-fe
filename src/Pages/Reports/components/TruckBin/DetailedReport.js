@@ -10,7 +10,7 @@ import { uniq } from "lodash";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from "./index";
-import { conditionForVisibility } from "@/Helper";
+import { conditionForVisibility, updateQueryParam } from "@/Helper";
 
 function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -53,19 +53,15 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
 
       }))
       if (!!filteredCells.length) {
-        const queryString = Object.keys(queryParams)
-          .filter((key) => queryParams[key] !== undefined)
-          .map((key) => key + "=" + queryParams[key].join(":"))
-          .join("&");
+      
         let currentURL =
-          window &&
-          window.location.protocol +
-            "//" +
-            window.location.host +
-            window.location.pathname +
-            `${window.location.search + "&" + queryString}`;
-            console.log('currentURL',currentURL,queryParams)
-        window.history.pushState({ path: currentURL }, "", currentURL);
+        window &&
+        window.location.protocol +
+          "//" +
+          window.location.host +
+          window.location.pathname +
+          `${window.location.search + "&" + updateQueryParam(queryParams,window.location.search.substring(1),)}`;
+      window.history.pushState({ path: currentURL }, "", currentURL);
       }
     }
   }, [headCells, reportsData?.data]);
@@ -79,9 +75,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
         
         label: translate("LIFT_ID"),
-        visible: reportsData_detailed_hideHeaders.includes("LIFT_ID")
-          ? false
-          : (rows && !!rows.length
+        visible:  (rows && !!rows.length
               ? Object.keys(rows[0]).includes("LIFT_ID")
               : true) ?? true,
 
@@ -103,9 +97,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? reportsData_main_hideHeaders.includes("CITY")
-              ? false
-              : Object.keys(rows[0]).includes("CITY")
+            ? Object.keys(rows[0]).includes("CITY")
             : false
           : conditionForVisibility(
               "city",
@@ -132,9 +124,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? reportsData_main_hideHeaders.includes("ZONE")
-              ? false
-              : Object.keys(rows[0]).includes("ZONE")
+            ? Object.keys(rows[0]).includes("ZONE")
             : false
           : conditionForVisibility(
               "zone",
@@ -161,9 +151,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? reportsData_main_hideHeaders.includes("REGION")
-              ? false
-              : Object.keys(rows[0]).includes("REGION")
+            ?  Object.keys(rows[0]).includes("REGION")
             : false
           : conditionForVisibility(
               "region",
@@ -190,9 +178,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? reportsData_main_hideHeaders.includes("SITE")
-              ? false
-              : Object.keys(rows[0]).includes("SITE")
+            ? Object.keys(rows[0]).includes("SITE")
             : false
           : conditionForVisibility(
               "site",
@@ -211,9 +197,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
         
         label: translate("LICENSE_PLATE_ID"),
-        visible: reportsData_detailed_hideHeaders.includes("PLATE_ID")
-          ? false
-          : (rows && !!rows.length
+        visible: (rows && !!rows.length
               ? Object.keys(rows[0]).includes("PLATE_ID")
               : true) ?? true,
 
@@ -225,9 +209,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("EVENT_START"),
-        visible: reportsData_detailed_hideHeaders.includes("EVENT_START")
-          ? false
-          : (rows && !!rows.length
+        visible:  (rows && !!rows.length
               ? Object.keys(rows[0]).includes("EVENT_START")
               : true) ?? true,
 
@@ -239,9 +221,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("EVENT_END"),
-        visible: reportsData_detailed_hideHeaders.includes("EVENT_END")
-          ? false
-          : (rows && !!rows.length
+        visible: (rows && !!rows.length
               ? Object.keys(rows[0]).includes("EVENT_END")
               : true) ?? true,
 
@@ -255,9 +235,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
         
         label: translate("ADDRESS"),
-        visible: reportsData_detailed_hideHeaders.includes("ADDRESS")
-          ? false
-          : (rows && !!rows.length
+        visible:  (rows && !!rows.length
               ? Object.keys(rows[0]).includes("ADDRESS")
               : true) ?? true,
 
@@ -270,9 +248,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
         
         label: translate("GPS_LOCATION"),
-        visible: reportsData_detailed_hideHeaders.includes("GPS_LOCATION")
-          ? false
-          : (rows && !!rows.length
+        visible: (rows && !!rows.length
               ? Object.keys(rows[0]).includes("GPS_LOCATION")
               : true) ?? true,
 
@@ -285,9 +261,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TOTAL_BINS"),
-        visible: reportsData_detailed_hideHeaders.includes("TOTAL_BINS")
-          ? false
-          : (rows && !!rows.length
+        visible: (rows && !!rows.length
               ? Object.keys(rows[0]).includes("TOTAL_BINS")
               : true) ?? true,
 
@@ -301,9 +275,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
         
         label: translate("BEGIN_URL"),
-        visible: reportsData_detailed_hideHeaders.includes("BEGIN_URL")
-          ? false
-          : (rows && !!rows.length
+        visible: (rows && !!rows.length
               ? Object.keys(rows[0]).includes("BEGIN_URL")
               : true) ?? true,
         sortKey: "BEGIN_URL",
@@ -315,9 +287,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
         
         label: translate("MIDDLE_URL"),
-        visible: reportsData_detailed_hideHeaders.includes("MIDDLE_URL")
-          ? false
-          : (rows && !!rows.length
+        visible: (rows && !!rows.length
               ? Object.keys(rows[0]).includes("MIDDLE_URL")
               : true) ?? true,
 
@@ -330,9 +300,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
         
         label: translate("END_URL"),
-        visible: reportsData_detailed_hideHeaders.includes("END_URL")
-          ? false
-          : (rows && !!rows.length
+        visible:  (rows && !!rows.length
               ? Object.keys(rows[0]).includes("END_URL")
               : true) ?? true,
 
@@ -344,9 +312,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("BIN_POSITION_0"),
-        visible: reportsData_detailed_hideHeaders.includes("BIN_POSITION_0")
-          ? false
-          : true,
+        visible: true,
 
         sortKey: "BIN_POSITION_0",
       },
@@ -356,9 +322,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("BIN_POSITION_1"),
-        visible: reportsData_detailed_hideHeaders.includes("BIN_POSITION_1")
-          ? false
-          : true,
+        visible:true,
 
         sortKey: "BIN_POSITION_1",
       },
@@ -368,9 +332,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("BIN_POSITION_2"),
-        visible: reportsData_detailed_hideHeaders.includes("BIN_POSITION_2")
-          ? false
-          : true,
+        visible:  true,
 
         sortKey: "BIN_POSITION_2",
       },
@@ -380,9 +342,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("BIN_COLOR_0"),
-        visible: reportsData_detailed_hideHeaders.includes("BIN_COLOR_0")
-          ? false
-          : true,
+        visible: true,
 
         sortKey: "BIN_COLOR_0",
       },
@@ -392,9 +352,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("BIN_COLOR_1"),
-        visible: reportsData_detailed_hideHeaders.includes("BIN_COLOR_1")
-          ? false
-          : true,
+        visible: true,
 
         sortKey: "BIN_COLOR_1",
       },
@@ -404,9 +362,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("BIN_COLOR_2"),
-        visible: reportsData_detailed_hideHeaders.includes("BIN_COLOR_2")
-          ? false
-          : true,
+        visible: true,
 
         sortKey: "BIN_COLOR_2",
       },
@@ -417,9 +373,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("BIN_CAPACITY_0"),
-        visible: reportsData_detailed_hideHeaders.includes("BIN_CAPACITY_0")
-          ? false
-          : true,
+        visible: true,
 
         sortKey: "BIN_CAPACITY_0",
       },
@@ -429,9 +383,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("BIN_CAPACITY_1"),
-        visible: reportsData_detailed_hideHeaders.includes("BIN_CAPACITY_1")
-          ? false
-          : true,
+        visible: true,
 
         sortKey: "BIN_CAPACITY_1",
       },
@@ -441,9 +393,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("BIN_CAPACITY_2"),
-        visible: reportsData_detailed_hideHeaders.includes("BIN_CAPACITY_2")
-          ? false
-          : true,
+        visible: true,
 
         sortKey: "BIN_CAPACITY_2",
       },
@@ -454,9 +404,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("BIN_SIZE_0"),
-        visible: reportsData_detailed_hideHeaders.includes("BIN_SIZE_0")
-          ? false
-          : true,
+        visible: true,
 
         sortKey: "BIN_SIZE_0",
       },
@@ -466,9 +414,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("BIN_SIZE_1"),
-        visible: reportsData_detailed_hideHeaders.includes("BIN_SIZE_1")
-          ? false
-          : true,
+        visible: true,
 
         sortKey: "BIN_SIZE_1",
       },
@@ -478,9 +424,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("BIN_SIZE_2"),
-        visible: reportsData_detailed_hideHeaders.includes("BIN_SIZE_2")
-          ? false
-          : true,
+        visible: true,
 
         sortKey: "BIN_SIZE_2",
       },

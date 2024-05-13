@@ -56,6 +56,7 @@ import { setAllFilter } from "@/Redux/Action/filterAction";
 import JsFileDownloader from "js-file-downloader";
 import ReportFilter from "./ReportFilter";
 import downloadReport from "@/assets/images/downloadReport.svg";
+import { filterHeaderByGroupBy } from "@/Helper";
 
 
 const StyledCheckbox = styled((props) => {
@@ -507,7 +508,7 @@ export function EnhancedTableToolbar(props) {
   const [pendingTask, setPendingTask] = React.useState(null);
   const dispatch = useDispatch();
 
-  const { containerPendingProcess } = useSelector(
+  const { containerPendingProcess,group_by } = useSelector(
     (state) => state.filterReducer
   );
 
@@ -640,7 +641,7 @@ export function EnhancedTableToolbar(props) {
       page: !allEvents ? page : 1,
       order: order.toUpperCase(),
       sort: orderBy,
-      columns_headers: uniq(finalHeaders),
+      columns_headers: uniq(filterHeaderByGroupBy(finalHeaders,group_by)),
       all_event: allEvents ? true : false,
       isHebrew: localStorage.getItem("language")
         ? localStorage.getItem("language") === "he"

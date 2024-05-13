@@ -19,7 +19,7 @@ import {
   filterReport,
   setAllFilter,
 } from "../../../../Redux/Action/filterAction";
-import { conditionForVisibility } from "@/Helper";
+import { conditionForVisibility, updateQueryParam } from "@/Helper";
 
 function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -67,18 +67,14 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
       );
 
       if (!!filteredCells.length) {
-        const queryString = Object.keys(queryParams)
-          .filter((key) => queryParams[key] !== undefined)
-          .map((key) => key + "=" + queryParams[key].join(":"))
-          .join("&");
         let currentURL =
-          window &&
-          window.location.protocol +
-            "//" +
-            window.location.host +
-            window.location.pathname +
-            `${window.location.search + "&" + queryString}`;
-        window.history.pushState({ path: currentURL }, "", currentURL);
+        window &&
+        window.location.protocol +
+          "//" +
+          window.location.host +
+          window.location.pathname +
+          `${window.location.search + "&" + updateQueryParam(queryParams,window.location.search.substring(1),)}`;
+      window.history.pushState({ path: currentURL }, "", currentURL);
       }
     }
   }, [headCells, reportsData?.data]);
@@ -100,9 +96,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_summaryWorkplan_hideHeaders.includes("CITY")
-              ? false
-              : Object.keys(rows[0]).includes("CITY")
+            ? Object.keys(rows[0]).includes("CITY")
             : false
           : conditionForVisibility(
               "city",
@@ -129,9 +123,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_summaryWorkplan_hideHeaders.includes("ZONE")
-              ? false
-              : Object.keys(rows[0]).includes("ZONE")
+            ?  Object.keys(rows[0]).includes("ZONE")
             : false
           : conditionForVisibility(
               "zone",
@@ -158,9 +150,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_summaryWorkplan_hideHeaders.includes("REGION")
-              ? false
-              : Object.keys(rows[0]).includes("REGION")
+            ?  Object.keys(rows[0]).includes("REGION")
             : false
           : conditionForVisibility(
               "region",
@@ -187,9 +177,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_summaryWorkplan_hideHeaders.includes("SITE")
-              ? false
-              : Object.keys(rows[0]).includes("SITE")
+            ?  Object.keys(rows[0]).includes("SITE")
             : false
           : conditionForVisibility(
               "site",
@@ -209,11 +197,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("DATE"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "CREATED_AT_DATE"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "CREATED_AT_DATE",
       },
       {
@@ -222,9 +206,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("DAY"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes("DAY")
-          ? false
-          : true,
+        visible: true,
         sortKey: "DAY",
       },
 
@@ -244,11 +226,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("CODE_ID"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "CODE_ID"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "CODE_ID",
       },
       {
@@ -257,11 +235,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("CONTAINER_NAME"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "CONTAINER_NAME"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "CONTAINER_NAME",
       },
 
@@ -271,11 +245,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("CONTAINER_ADDRESS"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "CONTAINER_ADDRESS"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "CONTAINER_ADDRESS",
       },
       {
@@ -284,9 +254,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("CONTAINER_ID"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes("IMEI")
-          ? false
-          : true,
+        visible:  true,
         sortKey: "IMEI",
       },
 
@@ -296,11 +264,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("COLLECTED"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "COLLECTED"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "COLLECTED",
       },
       {
@@ -309,11 +273,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("NOT_COLLECTED"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "NOT_COLLECTED"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "NOT_COLLECTED",
       },
 
@@ -323,11 +283,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("CAPACITY_BEFORE_COLLECT"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "BEFORE_COLLECTED_CAPACITY"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "BEFORE_COLLECTED_CAPACITY",
       },
       // {
@@ -346,11 +302,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("CAPACITY_AFTER_COLLECT"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "AFTER_COLLECTED_CAPACITY"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "AFTER_COLLECTED_CAPACITY",
       },
 
@@ -360,11 +312,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("CONTAINER_TYPE"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "CONTAINER_TYPE"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "CONTAINER_TYPE",
       },
       {
@@ -373,11 +321,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("Max Height (M)"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "MAX_WASTE_HEIGHT"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "MAX_WASTE_HEIGHT",
       },
       {
@@ -386,11 +330,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("Max Weight(KG)"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "MAX_WASTE_WEIGHT"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "MAX_WASTE_WEIGHT",
       },
       // {
@@ -409,11 +349,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("COLLECTION_REASON"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "COLLECTION_REASON"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "COLLECTION_REASON",
       },
       {
@@ -422,11 +358,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("WORKPLAN_NAME"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "WORK_PLAN_NAME"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "WORK_PLAN_NAME",
       },
       {
@@ -435,11 +367,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("DRIVER_NAME"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "DRIVER_NAME"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "DRIVER_NAME",
       },
       {
@@ -448,11 +376,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: false,
         label: translate("VEHICLE"),
-        visible: containerReport_summaryWorkplan_hideHeaders?.includes(
-          "LICENSE_PLATE"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "LICENSE_PLATE",
       },
     ]);
