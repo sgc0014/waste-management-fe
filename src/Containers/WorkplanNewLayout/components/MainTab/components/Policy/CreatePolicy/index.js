@@ -171,22 +171,23 @@ function CreatePolicy({
         containersCountLoading: true,
       })
     );
+    console.log("params==>", {
+      containers,
+      containerGroup,
+      containerRegion,
+      containerSite,
+      containerZones,
+      containerCities,
+    });
     if (
       containerCities.length ||
       containerZones.length ||
       containerSite.length ||
       containerRegion.length ||
       containerGroup.length ||
-      containers.lengh
+      containers.length
     ) {
-      console.log("params==>", {
-        containers,
-        containerGroup,
-        containerRegion,
-        containerSite,
-        containerZones,
-        containerCities,
-      });
+     
       getAllContainersCount({
         city: containerCities
           ? containerCities.map((el) => el?.id).join(",")
@@ -241,6 +242,7 @@ function CreatePolicy({
     containerZones,
     containerRegion,
     containerSite,
+    containers
   ]);
 
   return (
@@ -387,7 +389,7 @@ function CreatePolicy({
                         data["zones"] && setContainerZones(data["zones"]);
                         data["regions"] && setContainerRegion(data["regions"]);
                         data["sites"] && setContainerSite(data["sites"]);
-                        data["container"] && setContainers(data["container"]);
+                        data["containers"] && setContainers(data["containers"]);
                       }}
                     />
                   </Stack>

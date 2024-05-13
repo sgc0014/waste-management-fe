@@ -18,7 +18,7 @@ import {
   filterReport,
   setAllFilter,
 } from "../../../../Redux/Action/filterAction";
-import { conditionForVisibility } from "@/Helper";
+import { conditionForVisibility, updateQueryParam } from "@/Helper";
 
 function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -66,18 +66,14 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       );
 
       if (!!filteredCells.length) {
-        const queryString = Object.keys(queryParams)
-          .filter((key) => queryParams[key] !== undefined)
-          .map((key) => key + "=" + queryParams[key].join(":"))
-          .join("&");
         let currentURL =
-          window &&
-          window.location.protocol +
-            "//" +
-            window.location.host +
-            window.location.pathname +
-            `${window.location.search + "&" + queryString}`;
-        window.history.pushState({ path: currentURL }, "", currentURL);
+        window &&
+        window.location.protocol +
+          "//" +
+          window.location.host +
+          window.location.pathname +
+          `${window.location.search + "&" + updateQueryParam(queryParams,window.location.search.substring(1),)}`;
+      window.history.pushState({ path: currentURL }, "", currentURL);
       }
     }
   }, [headCells, reportsData?.data]);
@@ -99,9 +95,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_detailed_hideHeaders.includes("CITY")
-              ? false
-              : Object.keys(rows[0]).includes("CITY")
+            ?  Object.keys(rows[0]).includes("CITY")
             : false
           : conditionForVisibility(
               "city",
@@ -128,9 +122,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_detailed_hideHeaders.includes("ZONE")
-              ? false
-              : Object.keys(rows[0]).includes("ZONE")
+            ?  Object.keys(rows[0]).includes("ZONE")
             : false
           : conditionForVisibility(
               "zone",
@@ -157,9 +149,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_detailed_hideHeaders.includes("REGION")
-              ? false
-              : Object.keys(rows[0]).includes("REGION")
+            ?  Object.keys(rows[0]).includes("REGION")
             : false
           : conditionForVisibility(
               "region",
@@ -186,9 +176,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
               selectedRegion,
               selectedSite
             )
-            ? containerReport_detailed_hideHeaders.includes("SITE")
-              ? false
-              : Object.keys(rows[0]).includes("SITE")
+            ?  Object.keys(rows[0]).includes("SITE")
             : false
           : conditionForVisibility(
               "site",
@@ -207,9 +195,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
        
         label: translate("CODE_ID"),
-        visible: containerReport_detailed_hideHeaders?.includes("CODE_ID")
-          ? false
-          : true,
+        visible:true,
         sortKey: "CODE_ID",
       },
 
@@ -220,11 +206,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
        
         label: translate("CONTAINER_NAME"),
-        visible: containerReport_detailed_hideHeaders?.includes(
-          "CONTAINER_NAME"
-        )
-          ? false
-          : true,
+        visible:true,
         sortKey: "CONTAINER_NAME",
       },
 
@@ -235,9 +217,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
        
         label: translate("CONTAINER_ID"),
-        visible: containerReport_detailed_hideHeaders?.includes("IMEI")
-          ? false
-          : true,
+        visible: true,
         sortKey: "IMEI",
       },
       {
@@ -247,9 +227,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
        
         label: translate("SENSOR_ID"),
-        visible: containerReport_detailed_hideHeaders?.includes("SENSOR_ID")
-          ? false
-          : true,
+        visible: true,
         sortKey: "SENSOR_ID",
       },
 
@@ -260,11 +238,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
        
         label: translate("ADDRESS"),
-        visible: containerReport_detailed_hideHeaders?.includes(
-          "CONTAINER_ADDRESS"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "CONTAINER_ADDRESS",
       },
 
@@ -286,11 +260,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("First daily Update"),
-        visible: containerReport_detailed_hideHeaders?.includes(
-          "FIRST_TRANSMISSION_CREATED_AT"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "FIRST_TRANSMISSION_CREATED_AT",
       },
 
@@ -300,11 +270,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("ACTUAL_VOLUME (%)"),
-        visible: containerReport_detailed_hideHeaders?.includes(
-          "FIRST_TRANSMISSION_ACTUAL_VOLUME"
-        )
-          ? false
-          : true,
+        visible:  true,
         sortKey: "FIRST_TRANSMISSION_ACTUAL_VOLUME",
       },
 
@@ -314,11 +280,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("ACTUAL_WEIGHT (KG)"),
-        visible: containerReport_detailed_hideHeaders?.includes(
-          "FIRST_TRANSMISSION_ACTUAL_WEIGHT"
-        )
-          ? false
-          : true,
+        visible:  true,
         sortKey: "FIRST_TRANSMISSION_ACTUAL_WEIGHT",
       },
 
@@ -328,11 +290,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("Actual Height"),
-        visible: containerReport_detailed_hideHeaders?.includes(
-          "FIRST_TRANSMISSION_ACTUAL_HEIGHT"
-        )
-          ? false
-          : true,
+        visible: true,
         sortKey: "FIRST_TRANSMISSION_ACTUAL_HEIGHT",
       },
 
@@ -342,9 +300,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
         label: translate("TEMPERATURE"),
-        visible: containerReport_detailed_hideHeaders?.includes("TEMPERATURE")
-          ? false
-          : true,
+        visible: true,
         sortKey: "TEMPERATURE",
       },
       {
@@ -354,11 +310,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
        
         label: translate("CONTAINER_TYPE"),
-        visible: containerReport_detailed_hideHeaders?.includes(
-          "CONTAINER_TYPE"
-        )
-          ? false
-          : true,
+        visible:true,
         sortKey: "CONTAINER_TYPE",
       },
 

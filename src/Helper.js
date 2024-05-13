@@ -224,7 +224,25 @@ export const conditionForVisibility = (type,selectedCity,selectedZone,selectedRe
   }
   return false;
 };
+export    const updateQueryParam = (queryParams, currentQueryParamsString) => {
+  const currentQueryParams = new URLSearchParams(currentQueryParamsString);
 
+  // Iterate over the properties of the queryParams object
+  for (const [paramName, paramValue] of Object.entries(queryParams)) {
+    if (paramValue !== undefined) {
+      // Check if the parameter already exists
+      if (currentQueryParams.has(paramName)) {
+        // Replace the value of the parameter
+        currentQueryParams.set(paramName, paramValue.join(':'));
+      } else {
+        // Add the parameter
+        currentQueryParams.append(paramName, paramValue.join(':'));
+      }
+    }
+  }
+
+  return currentQueryParams.toString();
+};
 
 
 
