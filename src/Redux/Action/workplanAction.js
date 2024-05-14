@@ -229,7 +229,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   console.log("defaulttesting");
 
   try {
-   
     let vehicleResponse = null;
     const userDetails = authState?.AuthData?.userDetails;
 
@@ -271,8 +270,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     ) {
       inputVechiles = vehicleResponse?.data.map((elem) => elem?.PLATE_ID);
     }
-
-   
 
     console.log("rrulelist", ruleList);
     // if (vechileList?.data) {
@@ -694,7 +691,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           : null,
 
       //  managed_route:[1],
-    
+
       start_time_type: workplanState?.start_time?.type,
       start_date_gmt: "UTC",
 
@@ -720,7 +717,6 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       period: workplanState?.period,
       fastest_route: workplanState?.bestRoute, //false
 
-     
       working_hour: workplanState?.target?.workingHours[1],
 
       waste_origin: workplanState?.wasteOrigin.find(
@@ -729,11 +725,15 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       policies: workplanState?.selectedPolicy
         ? workplanState?.selectedPolicy.map((d) => d?.id)
         : [],
-        target:workplanState?.selectedPolicy
-        ? workplanState?.selectedPolicy.map((d) => d?.target ?? 0).reduce((a,b)=>a+b,0)
+      target: workplanState?.selectedPolicy
+        ? workplanState?.selectedPolicy
+            .map((d) => d?.target ?? 0)
+            .reduce((a, b) => a + b, 0)
         : 0,
-        total_planned:workplanState?.selectedPolicy
-        ? workplanState?.selectedPolicy.map((d) => d?.collection_container_number ?? 0).reduce((a,b)=>a+b,0)
+      total_planned: workplanState?.selectedPolicy
+        ? workplanState?.selectedPolicy
+            .map((d) => d?.collection_container_number ?? 0)
+            .reduce((a, b) => a + b, 0)
         : 0,
     };
     if (workplanState?.editWorkplan) {
@@ -971,18 +971,27 @@ export const deleteWorkplanRoutesFail = (value) => {
 };
 
 export const fetchSelectedPolicy =
-  (policy, cb) => async (dispatch, getState) => {
+  (policy, setAsSelected, cb) => async (dispatch, getState) => {
     try {
-      dispatch(fetchSelectedPolicyStart(policy))
-      const { data } = await axios3.get(
-        `/workplan/policy/${policy?.id ?? policy?.id}`  );
-        dispatch(fetchSelectedPolicySuccess(data))
-    }
-    catch(e){
-      dispatch(fetchSelectedPolicyFail(policy))
+      const workplanState = getState().workplanReducer;
 
+      dispatch(fetchSelectedPolicyStart(policy));
+      const { data } = await axios3.get(
+        `/workplan/policy/${policy?.id ?? policy?.id}`
+      );
+      if (setAsSelected) {
+        dispatch(
+          setWorkplanAllFilter({
+            selectedPolicy: [...workplanState?.selectedPolicy, data],
+          })
+        );
+        return;
+      }
+      dispatch(fetchSelectedPolicySuccess(data));
+    } catch (e) {
+      dispatch(fetchSelectedPolicyFail(policy));
     }
-    }
+  };
 
 export const fetchSelectedPolicyStart = (value) => {
   return {
@@ -1022,7 +1031,6 @@ export const saveWorkplanPolicySave =
             contract: authState?.AuthData?.userDetails?.contract_id,
             name: workplanState?.policyName,
 
-
             custom_collected_container_number:
               workplanState?.target.stateActiveTasks.includes(
                 "collectedContainerNumber"
@@ -1049,12 +1057,11 @@ export const saveWorkplanPolicySave =
               )
                 ? workplanState?.containersCount
                 : null,
-            target:
-              workplanState?.target?.stateActiveTasks?.includes(
-                "collectedContainerNumber"
-              )
-                ? workplanState?.target?.collectedContainerNumber[1]
-                : null,
+            target: workplanState?.target?.stateActiveTasks?.includes(
+              "collectedContainerNumber"
+            )
+              ? workplanState?.target?.collectedContainerNumber[1]
+              : null,
             collection_container_weight:
               workplanState?.target?.stateActiveTasks?.includes(
                 "collection_container_weight"
@@ -1112,14 +1119,22 @@ export const saveWorkplanPolicySave =
               sites: workplan?.sites ? workplan?.sites.map((d) => d?.id) : [],
             }
           : {
-              assigned_drivers: workplanState?.assigned_driver.map((d) => d?.id) ?? [],
-              assigned_vehicles: workplanState?.assigned_vehicle.map((d) => d?.id) ?? [],
-              containers: workplanState?.assigned_containers.map((d) => d?.id) ?? [],
-              container_groups: workplanState?.assigned_containerGroup.map((d) => d?.id) ?? [],
-              cities: workplanState?.assigned_containerCities.map((d) => d?.id) ?? [],
-              zones: workplanState?.assigned_containerZones.map((d) => d?.id) ?? [],
-              regions: workplanState?.assigned_containerRegion.map((d) => d?.id) ?? [],
-              sites: workplanState?.assigned_containerSite.map((d) => d?.id) ?? [],
+              assigned_drivers:
+                workplanState?.assigned_driver.map((d) => d?.id) ?? [],
+              assigned_vehicles:
+                workplanState?.assigned_vehicle.map((d) => d?.id) ?? [],
+              containers:
+                workplanState?.assigned_containers.map((d) => d?.id) ?? [],
+              container_groups:
+                workplanState?.assigned_containerGroup.map((d) => d?.id) ?? [],
+              cities:
+                workplanState?.assigned_containerCities.map((d) => d?.id) ?? [],
+              zones:
+                workplanState?.assigned_containerZones.map((d) => d?.id) ?? [],
+              regions:
+                workplanState?.assigned_containerRegion.map((d) => d?.id) ?? [],
+              sites:
+                workplanState?.assigned_containerSite.map((d) => d?.id) ?? [],
             };
 
         const { data } = await axios3.patch(
@@ -1148,13 +1163,19 @@ export const saveWorkplanPolicySave =
         const { data } = await axios3.post(`/workplan/policy/`, {
           ...finalBody,
 
-          assigned_drivers: workplanState?.assigned_driver.map((d) => d?.id) ?? [],
-          assigned_vehicles: workplanState?.assigned_vehicle.map((d) => d?.id) ?? [],
-          containers: workplanState?.assigned_containers.map((d) => d?.id) ?? [],
-          container_groups: workplanState?.assigned_containerGroup.map((d) => d?.id) ?? [],
-          cities: workplanState?.assigned_containerCities.map((d) => d?.id) ?? [],
+          assigned_drivers:
+            workplanState?.assigned_driver.map((d) => d?.id) ?? [],
+          assigned_vehicles:
+            workplanState?.assigned_vehicle.map((d) => d?.id) ?? [],
+          containers:
+            workplanState?.assigned_containers.map((d) => d?.id) ?? [],
+          container_groups:
+            workplanState?.assigned_containerGroup.map((d) => d?.id) ?? [],
+          cities:
+            workplanState?.assigned_containerCities.map((d) => d?.id) ?? [],
           zones: workplanState?.assigned_containerZones.map((d) => d?.id) ?? [],
-          regions: workplanState?.assigned_containerRegion.map((d) => d?.id) ?? [],
+          regions:
+            workplanState?.assigned_containerRegion.map((d) => d?.id) ?? [],
           sites: workplanState?.assigned_containerSite.map((d) => d?.id) ?? [],
         });
 
@@ -1169,6 +1190,9 @@ export const saveWorkplanPolicySave =
       console.log("workplan save error", error);
       if (error && error?.response && error?.response?.status === 403) {
         toast.error("You do not have permission to perform this action.");
+      }else{
+        toast.error("Saving policy failed.");
+
       }
       dispatch(saveWorkplanPolicyFail(error));
     }
@@ -1280,8 +1304,7 @@ export const deleteWorkplanPolicyFail = (value) => {
   };
 };
 export const executeWorkplanSave =
-  (workplan, cb) =>
-  async (dispatch, getState) => {
+  (workplan, cb) => async (dispatch, getState) => {
     try {
       dispatch(executeWorkplanStart());
 
@@ -1573,11 +1596,13 @@ export const onSelectCurrentWorkplan =
         //get container list of workplan
 
         let allContainers = [];
-        console.log('workplan',workplan)
+        console.log("workplan", workplan);
         if (!noResult && workplan?.last_executed) {
           try {
             const query = {
-              date: workplan?.last_executed ?moment(workplan?.last_executed).format("YYYY-MM-DD"):null,
+              date: workplan?.last_executed
+                ? moment(workplan?.last_executed).format("YYYY-MM-DD")
+                : null,
               workplan_id: workplan?.id,
               status: "ENDED",
             };
@@ -1641,15 +1666,18 @@ export const onSelectCurrentWorkplan =
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
               selectWorkplanLoading: false,
-              searchWorkplanList: searchWorkplanList && !!searchWorkplanList.length
-                ? searchWorkplanList.find(d => d?.id ===latestWorkplanDetail?.id)? searchWorkplanList.map((el) =>
-                    el?.id === latestWorkplanDetail?.id
-                      ? latestWorkplanDetail
-                      : el
-                  )
-                  :
-                  [...searchWorkplanList,latestWorkplanDetail]
-                : [],
+              searchWorkplanList:
+                searchWorkplanList && !!searchWorkplanList.length
+                  ? searchWorkplanList.find(
+                      (d) => d?.id === latestWorkplanDetail?.id
+                    )
+                    ? searchWorkplanList.map((el) =>
+                        el?.id === latestWorkplanDetail?.id
+                          ? latestWorkplanDetail
+                          : el
+                      )
+                    : [...searchWorkplanList, latestWorkplanDetail]
+                  : [],
             })
           );
         } catch (error) {
@@ -1766,7 +1794,6 @@ export const onSelectCurrentWorkplan =
             type: latestWorkplanDetail.type ?? "container",
 
             activeDriver: latestWorkplanDetail.driver ?? null,
-            selectedPolicy: latestWorkplanDetail?.policies ?? [],
             dashboardType: latestWorkplanDetail?.waste_origin
               ? wasteOrigin.find(
                   (d) => d?.id === latestWorkplanDetail?.waste_origin
@@ -1774,6 +1801,12 @@ export const onSelectCurrentWorkplan =
               : null,
           })
         );
+        //fetch policy detail and set in reducer
+        latestWorkplanDetail?.policies.map((policy) => {
+          dispatch(fetchSelectedPolicy(policy, true));
+          return policy;
+        });
+
         dispatch(
           setWorkplanAllFilter({
             editWorkplan: {
@@ -2049,7 +2082,7 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
       selectedRegions,
       selectedZones,
       searchDateFrom,
-      searchDateTo
+      searchDateTo,
     } = getState().workplanReducer;
     dispatch(fetchWorkplanPerformanceStart());
 
@@ -2262,7 +2295,7 @@ export const fetchWorkplanActualRoute = () => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
     const { selectedWorkplan } = getState().workplanReducer;
-    if (selectedWorkplan && selectedWorkplan?.id !== 'new') {
+    if (selectedWorkplan && selectedWorkplan?.id !== "new") {
       dispatch(fetchWorkplanActualRouteStart());
 
       const { data: containerData } = await axios.get(
