@@ -34,6 +34,7 @@ import {
 import { ToastContainer, toast } from 'react-toastify'
 import CustomPagination from '../../CustomPagination'
 import {
+  getAllCitiesByCustomer,
   getAllCitiesWithLimitedData,
   getCityDetails,
   getCityLinked
@@ -1000,7 +1001,7 @@ function Vehicles () {
   useEffect(() => {
     if (VehicleCustomer && VehicleCustomer.length) {
       const customerIds = VehicleCustomer.map(customer => customer.id)
-      dispatch(allZoneByCustomer(customerIds))
+      dispatch(getAllCitiesByCustomer(customerIds))
       dispatch(allRegionByCustomer(customerIds))
       dispatch(allZoneByCustomer(customerIds))
       dispatch(allSiteByCustomer(customerIds))
