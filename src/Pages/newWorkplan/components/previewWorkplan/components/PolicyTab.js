@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { AddMoreTypes } from "@/Containers/WorkplanNewLayout/components/MainTab/components/Policy/AddMoreTypes";
 import { AddPolicyTo } from "@/Containers/WorkplanNewLayout/components/MainTab/components/Policy/AddPolicyTo";
 import {
+  fetchDefaultSuccess,
   fetchSelectedPolicy,
   saveWorkplanPolicySave,
   setWorkplanAllFilter,
@@ -14,12 +15,24 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { getLinkedVehicle } from "@/Redux/Action/fleetAction";
 import { getLinkedDriver } from "@/Redux/Action/driverAction";
+import { getCityLinked } from "@/Redux/Action/cityAction";
+import { getLinkedZone } from "@/Redux/Action/zoneAction";
+import { getRegionLinked } from "@/Redux/Action/regionAction";
+import { getSiteLinked } from "@/Redux/Action/siteAction";
+import { getLinkedContainersGroups } from "@/API/Container/ContainerGroup";
+import { GET_ALL_CONTAINER_GROUP_LIMITED_SUCCESS, GET_ALL_CONTAINER_LIMITED_SUCCESS } from "@/Redux/Action/types";
+import { getLinkedContainers } from "@/API/Container/Container";
 
 function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
   const { selectedZone, selectedCity, selectedRegion, selectedSite } =
     useSelector((state) => state.workplanReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const { driverList } = useSelector((state) => state.workplanReducer);
+  const { AuthData } = useSelector((state) => state.authReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
   const dispatch = useDispatch();
 
   const [vehicle, setVehicle] = useState([]);
@@ -64,6 +77,121 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
       ),
       })
   );
+
+  dispatch(
+    getCityLinked({
+      cityIds: [],
+      zoneIds: Zones?.filter((el) => selectedZone?.includes(el?.name))?.map(
+        (el) => el?.id
+      ),
+      siteIds: Sites?.filter((el) =>
+        selectedSite?.includes(el?.name)
+      )?.map((el) => el?.id),
+      regionIds: Region?.filter((el) =>
+        selectedRegion?.includes(el?.name)
+      )?.map((el) => el?.id),
+      customerIds: [],
+    })
+  );
+  dispatch(
+    getLinkedZone({
+      cityIds: Cities?.filter((el) => selectedCity?.includes(el?.name))?.map(
+        (el) => el?.id
+      ),
+      zoneIds:[],
+      siteIds: Sites?.filter((el) =>
+        selectedSite?.includes(el?.name)
+      )?.map((el) => el?.id),
+      regionIds: Region?.filter((el) =>
+        selectedRegion?.includes(el?.name)
+      )?.map((el) => el?.id),
+      customerIds: [],
+    })
+  );
+  dispatch(
+    getRegionLinked({
+      cityIds: Cities?.filter((el) => selectedCity?.includes(el?.name))?.map(
+        (el) => el?.id
+      ),
+      zoneId: Zones?.filter((el) => selectedZone?.includes(el?.name))?.map(
+        (el) => el?.id
+      ),
+      siteIds: Sites?.filter((el) =>
+        selectedSite?.includes(el?.name)
+      )?.map((el) => el?.id),
+      regionIds: [],
+      customerIds: [],
+    })
+  );
+  dispatch(
+    getSiteLinked({
+      cityIds: Cities?.filter((el) => selectedCity?.includes(el?.name))?.map(
+        (el) => el?.id
+      ),
+      zoneIds: Zones?.filter((el) => selectedZone?.includes(el?.name))?.map(
+        (el) => el?.id
+      ),
+      siteIds: [],
+      regionIds: Region?.filter((el) =>
+        selectedRegion?.includes(el?.name)
+      )?.map((el) => el?.id),
+      customerIds: [],
+    })
+  );
+  getLinkedContainersGroups(
+    [],
+    Cities?.filter((el) => selectedCity?.includes(el?.name))?.map(
+      (el) => el?.id
+    ),
+    Zones?.filter((el) => selectedZone?.includes(el?.name))?.map(
+      (el) => el?.id
+    ),
+    Region?.filter((el) => selectedRegion?.includes(el?.name))?.map(
+      (el) => el?.id
+    ),
+    Sites?.filter((el) => selectedSite?.includes(el?.name))?.map(
+      (el) => el?.id
+    ),
+    AuthData
+  ).then((response) => {
+    dispatch(
+      fetchDefaultSuccess({
+        containerGroupOptions: response?.data?.results.map(
+          (elem) => ({ name: elem?.name, value: elem?.id })
+        ) ?? [],
+        containergroupResponse: response?.data?.results ?? []
+      })
+    );
+    dispatch({
+      type: GET_ALL_CONTAINER_GROUP_LIMITED_SUCCESS,
+      payload: response?.data?.results,
+    });
+  });
+  getLinkedContainers(
+    [],
+    Sites?.filter((el) => selectedSite?.includes(el?.name))?.map(
+      (el) => el?.id
+    ),
+    Region?.filter((el) => selectedRegion?.includes(el?.name))?.map(
+      (el) => el?.id
+    ),
+   
+    Cities?.filter((el) => selectedCity?.includes(el?.name))?.map(
+      (el) => el?.id
+    ),
+    Zones?.filter((el) => selectedZone?.includes(el?.name))?.map(
+      (el) => el?.id
+    ),
+    AuthData
+  )
+    .then((response) => {
+      dispatch({
+        type: GET_ALL_CONTAINER_LIMITED_SUCCESS,
+        payload: response?.data?.results,
+      });
+    })
+    .catch((error) => {});
+
 }, [policy]);
 
 
