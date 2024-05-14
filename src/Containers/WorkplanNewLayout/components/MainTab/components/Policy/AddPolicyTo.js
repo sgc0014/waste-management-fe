@@ -101,20 +101,20 @@ export const AddPolicyTo = memo(
   const memoizedMenuItems = useMemo(() => {
     const menuItems = [
       {
-        name: "Container",
+        name: `Container (${containers.length})`,
         options:
           allContainers ?
           allContainers?.map((d) => ({ ...d, name: d?.container_name ?? d?.name })): [],
         selected: containers ?? [],
       },
       {
-        name: "Container Group",
+        name: `Container Group (${containerGroup.length})`,
         options: allContainersGroupLimited,
         selected: containerGroup ?? [],
       },
      
       {
-        name: "Container City",
+        name: `Container City (${containerCities.length})`,
         options: 
         stateSelectedSite.length !== 0 ||
         stateSelectedRegion.length !== 0 ||
@@ -129,7 +129,7 @@ export const AddPolicyTo = memo(
         selected: containerCities ?? [],
       },
       {
-        name: "Container Zone",
+        name: `Container Zone (${containerZones.length})`,
         options: 
         stateSelectedSite.length !== 0 ||
         selectedCity.length !== 0 ||
@@ -144,7 +144,7 @@ export const AddPolicyTo = memo(
         selected: containerZones ?? [],
       },
       {
-        name: "Container Region",
+        name: `Container Region (${containerRegion.length})`,
         options: 
         stateSelectedSite.length !== 0 ||
         selectedCity.length !== 0 ||
@@ -161,7 +161,7 @@ export const AddPolicyTo = memo(
         selected: containerRegion ?? [],
       },
       {
-        name: "Container Site",
+        name: `Container Site (${containerSite.length})`,
         options:
         selectedCity.length !== 0 ||
         stateSelectedRegion.length !== 0 ||

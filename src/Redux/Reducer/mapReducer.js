@@ -330,7 +330,7 @@ const initialState = {
   zonePolygons: null,
   selectedTruckWeight: null,
   selectedTruckWeightDetail: null,
-  activeMapTab: 'container',
+  activeMapTab: 'mapFilter',
   lastOpenActiveMapTab: "mapFilter",
   containerRangeSymbol:"",
   containerRangeValue:0

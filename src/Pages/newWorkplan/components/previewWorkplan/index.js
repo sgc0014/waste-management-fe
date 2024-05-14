@@ -255,7 +255,7 @@ function PreviewWorkplan() {
 
   const { expandStatus } = useSelector((state) => state.newWorkplanReducer);
   console.log("editWorkplan", editWorkplan);
-  const [expanded, setExpanded] = React.useState(["panel1", "panel2"]);
+  const [expanded, setExpanded] = React.useState(["panel1", "panel2","panel3"]);
   const [wpName, setWPName] = useState(workplanName);
 
   useEffect(() => {
@@ -330,7 +330,7 @@ function PreviewWorkplan() {
                 ],
                 threshold_type: "FULL",
               },
-        bestRoute: policy?.collection_container_number,
+        bestRoute: policy?.fastest_route,
         target: {
           stateActiveTasks: newStateActiveTasks,
           collectedContainerNumber: newCollectedContainerNumber,
