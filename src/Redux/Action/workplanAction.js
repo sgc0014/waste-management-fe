@@ -737,7 +737,6 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         : 0,
     };
     if (workplanState?.editWorkplan) {
-      console.log("workState", workplanState?.day_week_month);
       const { data } = await axios3.patch(
         `/workplan/work_plan_update/${workplanState?.editWorkplan?.id}/`,
         finalBody
