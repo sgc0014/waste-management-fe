@@ -153,15 +153,22 @@ export const SinglePolicy = ({
                 : "primary"
             }
             onClick={() => {
+              if(selectedPolicy?.find(
+                (d) => d?.id === policy?.id
+              )){
+                dispatch(
+                  setWorkplanAllFilter({
+                    selectedPolicy: selectedPolicy.filter((d) => d?.id !== policy?.id)
+                  })
+                );
+                return
+              }
+
               dispatch(
-                setWorkplanAllFilter({
-                  selectedPolicy: selectedPolicy?.find(
-                    (d) => d?.id === policy?.id
-                  )
-                    ? selectedPolicy.filter((d) => d?.id !== policy?.id)
-                    : [...selectedPolicy, policy],
-                })
+                fetchSelectedPolicy(policy,true)
+               
               );
+            
             }}
           >
             {selectedPolicy?.find((d) => d?.id === policy?.id)
