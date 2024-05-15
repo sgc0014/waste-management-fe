@@ -2,8 +2,10 @@ import { translate } from "@/helpers/common";
 import { Button, Popover, Typography, styled } from "@mui/material";
 import { Box } from "@mui/system";
 import React, { memo, useEffect, useMemo, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { AnchorPopOver } from "./AnchorPopOver";
+import { getLinkedContainersCount } from "@/API/Container/Container";
+import { GET_LINKED_CONTAINER } from "@/Redux/Action/types";
 
 const StyledButton = styled((props) => {
   const { ...other } = props;
@@ -17,6 +19,8 @@ const StyledButton = styled((props) => {
 }));
 export const AddPolicyTo = memo(
   ({
+    setOpenPopup,
+    quickEditPolicy,
     previewMode = false,
     altDesign = false,
     selectedCity = [],
@@ -34,12 +38,38 @@ export const AddPolicyTo = memo(
     selectHeader,
     viewMode = false,
   }) => {
+    const dispatch = useDispatch()
     const [containerCities, setContainerCities] = useState([]);
     const [containerZones, setContainerZones] = useState([]);
     const [containerGroup, setContainerGroup] = useState([]);
     const [containerRegion, setContainerRegion] = useState([]);
     const [containerSite, setContainerSite] = useState([]);
     const [containers, setContainers] = useState([]);
+
+    useEffect(()=>{
+      if(containers_selected && !!containers_selected.length){
+
+        let containerId = containers_selected.map(d => d?.id)
+
+        getLinkedContainersCount(
+          {
+            containerId
+          }
+        )
+          .then((response) => {
+            dispatch({
+              type: GET_LINKED_CONTAINER,
+              payload: response?.data,
+            });
+    
+          })
+          .catch((error) => {
+           
+          });
+      
+      }
+
+    },[containers_selected])
 
     useEffect(() => {
       container_groups_selected && setContainerGroup(container_groups_selected ?? []);
@@ -57,7 +87,7 @@ export const AddPolicyTo = memo(
       regions_selected,
     ]);
 
-    const { allContainersLimited: allContainers, allContainersGroupLimited } =
+    const { allContainersLimited: allContainers, allContainersGroupLimited,linkedContainer } =
       useSelector((state) => state.containerReducer);
     const { Sites ,linkedSite} = useSelector((state) => state.siteReducer);
     const { Region,linkedRegion } = useSelector((state) => state.regionReducer);
@@ -67,14 +97,18 @@ export const AddPolicyTo = memo(
     const [anchorEl, setAnchorEl] = React.useState(null);
     console.log("previewMode", previewMode);
 
-    const open = Boolean(anchorEl);
+    const open =setOpenPopup ? quickEditPolicy && Boolean(anchorEl): Boolean(anchorEl);
+
 
     const handleClick = (event) => {
       setAnchorEl(event.currentTarget);
+      setOpenPopup && setOpenPopup(true)
     };
 
     const handleClose = () => {
       setAnchorEl(null);
+      setOpenPopup && setOpenPopup(false)
+
     };
 
     const [search, setSearch] = React.useState("");
@@ -121,6 +155,8 @@ export const AddPolicyTo = memo(
         selectedZone.length !== 0
         ?
         linkedCity?.results:
+        linkedContainer?.results && linkedContainer?.results?.link_city ?
+        linkedContainer?.results?.link_city:
         Cities
           ? Cities.filter((d) =>
               !!selectedCity.length ? selectedCity.includes(d?.name) : true
@@ -136,6 +172,8 @@ export const AddPolicyTo = memo(
         stateSelectedRegion.length !== 0 
         ?
         linkedZone?.results:
+        linkedContainer?.results && linkedContainer?.results?.link_zone ?
+        linkedContainer?.results?.link_zone:
         Zones
           ? Zones.filter((d) =>
               !!selectedZone.length ? selectedZone.includes(d?.name) : true
@@ -151,6 +189,8 @@ export const AddPolicyTo = memo(
         selectedZone.length !== 0
         ?
         linkedRegion?.results:
+        linkedContainer?.results && linkedContainer?.results?.link_region ?
+        linkedContainer?.results?.link_region:
         Region
           ? Region.filter((d) =>
               !!stateSelectedRegion.length
@@ -168,6 +208,8 @@ export const AddPolicyTo = memo(
         selectedZone.length !== 0
         ?
         linkedSite?.results:
+        linkedContainer?.results && linkedContainer?.results?.link_site ?
+        linkedContainer?.results?.link_site:
         Sites
           ? Sites.filter((d) =>
               !!stateSelectedSite.length

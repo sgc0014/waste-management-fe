@@ -27,7 +27,8 @@ import {
   ALL_CONTAINER_LOCATION,
   GET_ALL_CONTAINER_COUNT_SUCCESS,
   GET_ALL_CONTAINER_LIMITED_SUCCESS,
-  GET_ALL_CONTAINER_GROUP_LIMITED_SUCCESS
+  GET_ALL_CONTAINER_GROUP_LIMITED_SUCCESS,
+  GET_LINKED_CONTAINER
 } from '../Action/types';
 
 const initialState = {
@@ -52,11 +53,17 @@ const initialState = {
   allContainerLocations: [],
   allContainerSiteIds: [],
   totalCount: 0,
-  allContainersGroupLimited:[]
+  allContainersGroupLimited:[],
+  linkedContainer:null
 };
 
 const containerReducer = (state = initialState, action) => {
   switch (action.type) {
+    case GET_LINKED_CONTAINER:
+    return{
+      ...state,
+      linkedContainer:action.payload
+    }
     case GET_ALL_CONTAINER_TYPE_SUCCESS:
       return {
         ...state,

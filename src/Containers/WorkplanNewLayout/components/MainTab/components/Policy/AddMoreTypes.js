@@ -8,7 +8,7 @@ import {
   styled,
 } from "@mui/material";
 import { Box } from "@mui/system";
-import React, { memo,  useMemo } from "react";
+import React, { memo,  useEffect,  useMemo } from "react";
 import { Close, Search } from "@mui/icons-material";
 import { isArray } from "lodash";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
@@ -38,10 +38,13 @@ const CheckboxLabel = styled((props) => {
   textTransform: "uppercase",
 }));
 
-export const AddMoreTypes = memo(
+export const AddMoreTypes = 
   ({
+    quickEditPolicy
+,
     options,
     selected,
+    setOpenPopup,
     handleClickOption,
     nestedOptions = true,
     singleSelect = false,
@@ -60,7 +63,7 @@ export const AddMoreTypes = memo(
 
   }) => {
     const dispatch = useDispatch()
-    console.log('vehicle==>',vehicle)
+    console.log('vehicle==>',vehicle,selected)
     const { linkedVehicle } = useSelector((state) => state.fleetReducer);
     const { linkedDriver } = useSelector((state) => state.driverReducer);
 
@@ -68,17 +71,21 @@ export const AddMoreTypes = memo(
 
     const [anchorEl, setAnchorEl] = React.useState(null);
 
-    const open = Boolean(anchorEl);
+    const open =setOpenPopup ? quickEditPolicy && Boolean(anchorEl): Boolean(anchorEl);
 
 
    
 
     const handleClick = (event) => {
       setAnchorEl(event.currentTarget);
+      setOpenPopup && setOpenPopup(true)
+
     };
 
     const handleClose = () => {
       setAnchorEl(null);
+      setOpenPopup && setOpenPopup(false)
+
     };
 
     const [selectedOptions, setSelectedOptions] = React.useState([]);
@@ -86,9 +93,9 @@ export const AddMoreTypes = memo(
       if (selected) {
         setSelectedOptions(selected);
       }
-    }, [selected]);
+    }, [selected,quickEditPolicy]);
 
-    console.log("vehicle selectedOptions", selectedOptions, options);
+    console.log("vehicle selectedOptions",driver, selectedOptions, options);
 
     const handleSelect = (data) => {
       if (!singleSelect) {
@@ -117,6 +124,20 @@ export const AddMoreTypes = memo(
     };
 
     const [search, setSearch] = React.useState("");
+  
+    useEffect(() => {
+      if(selectedOptions.length && !driver){
+        dispatch(
+          getLinkedDriver({
+            
+            vehicleIds:selectedOptions?.map(
+              (el) => el?.id
+            ),
+            })
+        );
+      }
+      
+    }, [selectedOptions])    
 
     const finalOptions = useMemo(() => {
       return driver
@@ -334,10 +355,10 @@ export const AddMoreTypes = memo(
                               color="primary"
                               isActive={selectedOptions.find(
                                 (d) => String(d?.id) === String(head?.id)
-                              )}
+                              ) ? true : false} 
                               checked={selectedOptions.find(
                                 (d) => String(d?.id) === String(head?.id)
-                              )}
+                              ) ? true : false} 
                               onClick={() => handleSelect(head)}
                             />
                           }
@@ -364,16 +385,7 @@ export const AddMoreTypes = memo(
                   onClick={() => {
                     handleClose();
                     handleClickOption(selectedOptions);
-                    if(!driver){
-                      dispatch(
-                        getLinkedDriver({
-                          
-                          vehicleIds:selectedOptions?.map(
-                            (el) => el?.id
-                          ),
-                          })
-                      );
-                    }
+                   
                   }}
                 >
                   {translate("Apply")}
@@ -385,4 +397,4 @@ export const AddMoreTypes = memo(
       </>
     );
   }
-);
+
