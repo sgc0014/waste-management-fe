@@ -8,7 +8,7 @@ import {
   styled,
 } from "@mui/material";
 import { Box } from "@mui/system";
-import React, { memo,  useMemo } from "react";
+import React, { memo,  useEffect,  useMemo } from "react";
 import { Close, Search } from "@mui/icons-material";
 import { isArray } from "lodash";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
@@ -42,6 +42,7 @@ export const AddMoreTypes = memo(
   ({
     options,
     selected,
+    setOpenPopup,
     handleClickOption,
     nestedOptions = true,
     singleSelect = false,
@@ -75,10 +76,14 @@ export const AddMoreTypes = memo(
 
     const handleClick = (event) => {
       setAnchorEl(event.currentTarget);
+      setOpenPopup && setOpenPopup(true)
+
     };
 
     const handleClose = () => {
       setAnchorEl(null);
+      setOpenPopup && setOpenPopup(false)
+
     };
 
     const [selectedOptions, setSelectedOptions] = React.useState([]);
@@ -117,6 +122,20 @@ export const AddMoreTypes = memo(
     };
 
     const [search, setSearch] = React.useState("");
+    useEffect(() => {
+      if(selectedOptions.length && !driver){
+        dispatch(
+          getLinkedDriver({
+            
+            vehicleIds:selectedOptions?.map(
+              (el) => el?.id
+            ),
+            })
+        );
+      }
+      
+    }, [selectedOptions])
+    
 
     const finalOptions = useMemo(() => {
       return driver
@@ -364,16 +383,7 @@ export const AddMoreTypes = memo(
                   onClick={() => {
                     handleClose();
                     handleClickOption(selectedOptions);
-                    if(!driver){
-                      dispatch(
-                        getLinkedDriver({
-                          
-                          vehicleIds:selectedOptions?.map(
-                            (el) => el?.id
-                          ),
-                          })
-                      );
-                    }
+                    
                   }}
                 >
                   {translate("Apply")}

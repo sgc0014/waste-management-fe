@@ -987,6 +987,10 @@ export const fetchSelectedPolicy =
         );
         return;
       }
+      if(cb){
+
+        cb(data)
+      }
       dispatch(fetchSelectedPolicySuccess(data));
     } catch (e) {
       dispatch(fetchSelectedPolicyFail(policy));
