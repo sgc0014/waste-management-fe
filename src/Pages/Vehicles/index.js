@@ -105,13 +105,13 @@ function Vehicles () {
   const { Locations, allLocationType, allLocationByCustomer } = useSelector(
     state => state.locationReducer
   )
-  const { Zones,allZone } = useSelector(state => state.zoneReducer)
   const { allCustomer, allCustomerNamesList } = useSelector(
     state => state.userReducer
   )
   const { Cities,allCity } = useSelector(
     state => state.cityReducer
   )
+  const { Zones ,allZone} = useSelector((state) => state.zoneReducer);
   const { Drivers } = useSelector(state => state.driverReducer)
   const {
     allVehicle,
@@ -176,6 +176,12 @@ function Vehicles () {
   const debouncedSearch = useDebounce(searchString, 600)
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false) 
    const [exporting, setExporting] = useState(false);
+   const [selectedSiteId, setSelectedSiteId] = useState([]);
+   const [selectedRegion, setSelectedRegion] = useState([]);
+   const [selectedZone, setSelectedZone] = useState([]);
+  const [FilterVehicleType, setFilterVehicleType] = useState('')
+
+ 
 
   const [singleVehicle, setSingleVehicle] = useState({})
   const [initial, setInitial] = useState(true)
@@ -941,12 +947,27 @@ function Vehicles () {
     let tempCities = []
     FilterVehicleCity &&
       FilterVehicleCity?.map(data => tempCities.push(data.id))
+      const siteIds = selectedSiteId.map((item) => item?.id);
+      const regionIds = selectedRegion.map((item) => item?.id);
+      const zoneIds = selectedZone.map((item) => item?.id);
     let queryString = ''
     if (FilterVehicleStatus !== '') {
       queryString += '&status=' + FilterVehicleStatus
     }
     if (tempCities.length > 0) {
       queryString += '&link_city=' + tempCities.join(',')
+    }
+    if (zoneIds.length > 0) {
+      queryString += '&link_zone=' + zoneIds.join(',')
+    }
+    if (regionIds.length > 0) {
+      queryString += '&link_region=' + regionIds.join(',')
+    }
+    if (siteIds.length > 0) {
+      queryString += '&link_site=' + siteIds.join(',')
+    }
+    if (FilterVehicleType) {
+      queryString += '&vehicle_type=' + FilterVehicleType
     }
     if (CreatedByFilter !== '') {
       queryString += '&created_by=' + CreatedByFilter
@@ -2007,6 +2028,7 @@ function Vehicles () {
                                 style={getLanguageBasedAlignmentTable()}
                               >
                                 <Form.Label>{translate('Cities')}</Form.Label>
+
                                 <CustomMultiSelect
                                   options={Cities}
                                   displayValue='name'
@@ -2016,6 +2038,70 @@ function Vehicles () {
                                   onIt={true}
                                 />
                               </Col>
+                              {
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
+              <Form.Label>{translate("Zone")}</Form.Label>
+              <CustomMultiSelect
+                options={Zones}
+                displayValue="name"
+                selectedValues={selectedZone}
+                onSelect={(data) => setSelectedZone(data)}
+                onRemove={(data) => setSelectedZone(data)}
+                onIt={true}
+              />
+            </Col>
+          }
+          {
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
+              <Form.Label>{translate("Region")}</Form.Label>
+              <CustomMultiSelect
+                options={Region}
+                displayValue="name"
+                selectedValues={selectedRegion}
+                onSelect={(data) => setSelectedRegion(data)}
+                onRemove={(data) => setSelectedRegion(data)}
+                onIt={true}
+              />
+            </Col>
+          }
+          {
+            <Col lg={12} style={getLanguageBasedAlignmentTable()}>
+              <Form.Label>{translate("Site")}</Form.Label>
+              <CustomMultiSelect
+                options={Sites}
+                displayValue="name"
+                selectedValues={selectedSiteId}
+                onSelect={(data) => setSelectedSiteId(data)}
+                onRemove={(data) => setSelectedSiteId(data)}
+              />
+            </Col>
+          }
+            <Col lg={12}>
+                        <Form.Group className='mb-3' controlId=''>
+                          <Form.Label>
+                            {translate('Type')}{' '}
+                            <span className='require-star'>*</span>{' '}
+                          </Form.Label>
+                          <Form.Select
+                            value={FilterVehicleType}
+                            onChange={e => setFilterVehicleType(e.target.value === 'default' ? null : e.target.value)}
+                            disabled={ActionType === 'view'}
+                          >
+                            <option value="default">{translate('Select_Type')}</option>
+                            {allVehicleType?.results &&
+                              allVehicleType?.results.length > 0 &&
+                              allVehicleType?.results?.map(cityData => {
+                                return (
+                                  <>
+                                    <option value={cityData.id}>
+                                      {cityData.name}
+                                    </option>
+                                  </>
+                                )
+                              })}
+                          </Form.Select>
+                        </Form.Group>
+                      </Col>
                               <Col
                                 lg={12}
                                 style={getLanguageBasedAlignmentTable()}
@@ -2042,6 +2128,7 @@ function Vehicles () {
                                   </option>
                                 </Form.Select>
                               </Col>
+                              
                               <Col
                                 lg={12}
                                 style={getLanguageBasedAlignmentTable()}
