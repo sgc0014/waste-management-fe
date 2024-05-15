@@ -55,30 +55,7 @@ export const SinglePolicy = ({
     if (openPopup) {
       dispatch(
         fetchSelectedPolicy(policy, false, (res) => {
-          res?.assigned_vehicles &&
-          !!res?.assigned_vehicles.length &&
-          setVehicle(res?.assigned_vehicles);
-        res?.assigned_drivers &&
-          !!res?.assigned_drivers.length &&
-          setDriver(res?.assigned_drivers);
-        res?.cities &&
-          !!res?.cities.length &&
-          setContainerCities(res?.cities);
-        res?.zones &&
-          !!res?.zones.length &&
-          setContainerZones(res?.zones);
-        res?.container_groups &&
-          !!res?.container_groups.length &&
-          setContainerGroup(res?.container_groups);
-        res?.regions &&
-          !!res?.regions.length &&
-          setContainerRegion(res?.regions);
-        res?.sites &&
-          !!res?.sites.length &&
-          setContainerSite(res?.sites);
-        res?.containers &&
-          !!res?.containers.length &&
-          setContainers(res?.containers);
+          setQuickEditPolicy(res)
          dispatch(setWorkplanAllFilter({
           workplanPolicy:workplanPolicy.map(d => d?.id === res?.id ? res : d)
 

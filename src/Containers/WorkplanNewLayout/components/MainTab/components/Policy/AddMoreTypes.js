@@ -71,7 +71,7 @@ export const AddMoreTypes =
 
     const [anchorEl, setAnchorEl] = React.useState(null);
 
-    const open = Boolean(anchorEl);
+    const open =setOpenPopup ? quickEditPolicy && Boolean(anchorEl): Boolean(anchorEl);
 
 
    
