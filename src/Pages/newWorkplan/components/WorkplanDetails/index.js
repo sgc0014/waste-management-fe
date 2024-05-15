@@ -393,7 +393,6 @@ function WorkplanDetails() {
           </StyledBox1>
         )}
 
-        <PastCalendar />
 
         {/* <Box sx={{ paddingRight: "2rem" }}>
             <Typography
@@ -739,6 +738,8 @@ function WorkplanDetails() {
 
                 <Box></Box>
                 <DateComponent />
+        <PastCalendar />
+
               </Box>
             </Box>
           </Box>
@@ -824,6 +825,8 @@ function WorkplanDetails() {
             </StyledBox1>
             <Divider />
             <DateComponent />
+        <PastCalendar />
+
           </Box>
         )}
       </Box>
