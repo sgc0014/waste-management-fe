@@ -109,6 +109,18 @@ export const getAllContainersCount = async (
   );
   return response;
 };
+export const getLinkedContainersCount = async (
+  { containerId }
+) => {
+  let url = `/container/allPlacesByContainers/?`;
+
+  if (containerId) url += `&container_id=${containerId}`;
+
+  const response = await axios.get(
+    url
+  );
+  return response;
+};
 export const getContainerDetails = async (containerList) => {
   const finalContainer =
     containerList.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
