@@ -987,6 +987,10 @@ export const fetchSelectedPolicy =
         );
         return;
       }
+      if(cb){
+
+        cb(data)
+      }
       dispatch(fetchSelectedPolicySuccess(data));
     } catch (e) {
       dispatch(fetchSelectedPolicyFail(policy));
@@ -1095,28 +1099,28 @@ export const saveWorkplanPolicySave =
         let placesBody = quickEditPolicy
           ? {
               assigned_drivers:
-                (workplan?.assigned_drivers
-                  ? workplan?.assigned_drivers.map((d) => d?.id)
+                (quickEditPolicy?.assigned_drivers
+                  ? quickEditPolicy?.assigned_drivers.map((d) => d?.id)
                   : []) ?? [],
               assigned_vehicles:
-                (workplan?.assigned_vehicles
-                  ? workplan?.assigned_vehicles.map((d) => d?.id)
+                (quickEditPolicy?.assigned_vehicles
+                  ? quickEditPolicy?.assigned_vehicles.map((d) => d?.id)
                   : []) ?? [],
 
-              containers: workplan?.containers
-                ? workplan?.containers.map((d) => d?.id)
+              containers: quickEditPolicy?.containers
+                ? quickEditPolicy?.containers.map((d) => d?.id)
                 : [],
-              container_groups: workplan?.container_groups
-                ? workplan?.container_groups.map((d) => d?.id)
+              container_groups: quickEditPolicy?.container_groups
+                ? quickEditPolicy?.container_groups.map((d) => d?.id)
                 : [],
-              cities: workplan?.cities
-                ? workplan?.cities.map((d) => d?.id)
+              cities: quickEditPolicy?.cities
+                ? quickEditPolicy?.cities.map((d) => d?.id)
                 : [],
-              zones: workplan?.zones ? workplan?.zones.map((d) => d?.id) : [],
-              regions: workplan?.regions
-                ? workplan?.regions.map((d) => d?.id)
+              zones: quickEditPolicy?.zones ? quickEditPolicy?.zones.map((d) => d?.id) : [],
+              regions: quickEditPolicy?.regions
+                ? quickEditPolicy?.regions.map((d) => d?.id)
                 : [],
-              sites: workplan?.sites ? workplan?.sites.map((d) => d?.id) : [],
+              sites: quickEditPolicy?.sites ? quickEditPolicy?.sites.map((d) => d?.id) : [],
             }
           : {
               assigned_drivers:

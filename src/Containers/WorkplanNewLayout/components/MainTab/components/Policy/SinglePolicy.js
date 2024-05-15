@@ -18,6 +18,7 @@ import CustomDialog from "@/Components/CustomDialog";
 import { AddMoreTypes } from "./AddMoreTypes";
 import { AddPolicyTo } from "./AddPolicyTo";
 import { translate } from "@/helpers/common";
+import { getLinkedDriver } from "@/Redux/Action/driverAction";
 
 export const SinglePolicy = ({
   Vehicles,
@@ -34,6 +35,7 @@ export const SinglePolicy = ({
   stateSelectedRegion,
   stateSelectedSite,
   selectedZone,
+  workplanPolicy
 }) => {
   const dispatch = useDispatch();
   const [openDelete, setOpenDelete] = useState(false);
@@ -46,19 +48,53 @@ export const SinglePolicy = ({
   const [containerRegion, setContainerRegion] = useState([]);
   const [containerSite, setContainerSite] = useState([]);
   const [containers, setContainers] = useState([]);
+  const [quickEditPolicy, setQuickEditPolicy] = useState();
+  const [openPopup, setOpenPopup] = useState(false);
+
+  useEffect(() => {
+    if (openPopup) {
+      dispatch(
+        fetchSelectedPolicy(policy, false, (res) => {
+          setQuickEditPolicy(res)
+         dispatch(setWorkplanAllFilter({
+          workplanPolicy:workplanPolicy.map(d => d?.id === res?.id ? res : d)
+
+         }))
+        })
+      );
+    }
+  }, [openPopup]);
 
   useEffect(() => {
     if (policy) {
-      policy?.assigned_vehicles && !!policy?.assigned_vehicles.length && setVehicle(policy?.assigned_vehicles);
-      policy?.assigned_drivers && !!policy?.assigned_drivers.length && setDriver(policy?.assigned_drivers);
-      policy?.cities && !!policy?.cities.length && setContainerCities(policy?.cities);
-      policy?.zones && !!policy?.zones.length && setContainerZones(policy?.zones);
-      policy?.container_groups && !!policy?.container_groups.length && setContainerGroup(policy?.container_groups);
-      policy?.regions && !!policy?.regions.length && setContainerRegion(policy?.regions);
-      policy?.sites && !!policy?.sites.length && setContainerSite(policy?.sites);
-      policy?.containers && !!policy?.containers.length && setContainers(policy?.containers);
+      policy?.assigned_vehicles &&
+        !!policy?.assigned_vehicles.length &&
+        setVehicle(policy?.assigned_vehicles);
+      policy?.assigned_drivers &&
+        !!policy?.assigned_drivers.length &&
+        setDriver(policy?.assigned_drivers);
+      policy?.cities &&
+        !!policy?.cities.length &&
+        setContainerCities(policy?.cities);
+      policy?.zones &&
+        !!policy?.zones.length &&
+        setContainerZones(policy?.zones);
+      policy?.container_groups &&
+        !!policy?.container_groups.length &&
+        setContainerGroup(policy?.container_groups);
+      policy?.regions &&
+        !!policy?.regions.length &&
+        setContainerRegion(policy?.regions);
+      policy?.sites &&
+        !!policy?.sites.length &&
+        setContainerSite(policy?.sites);
+      policy?.containers &&
+        !!policy?.containers.length &&
+        setContainers(policy?.containers);
     }
-  }, [policy]);
+  }, [policy, openPopup]);
+
+ 
 
   const handleCloseDeleteModal = (value) => {
     setOpenDelete(false);
@@ -153,22 +189,18 @@ export const SinglePolicy = ({
                 : "primary"
             }
             onClick={() => {
-              if(selectedPolicy?.find(
-                (d) => d?.id === policy?.id
-              )){
+              if (selectedPolicy?.find((d) => d?.id === policy?.id)) {
                 dispatch(
                   setWorkplanAllFilter({
-                    selectedPolicy: selectedPolicy.filter((d) => d?.id !== policy?.id)
+                    selectedPolicy: selectedPolicy.filter(
+                      (d) => d?.id !== policy?.id
+                    ),
                   })
                 );
-                return
+                return;
               }
 
-              dispatch(
-                fetchSelectedPolicy(policy,true)
-               
-              );
-            
+              dispatch(fetchSelectedPolicy(policy, true));
             }}
           >
             {selectedPolicy?.find((d) => d?.id === policy?.id)
@@ -179,7 +211,9 @@ export const SinglePolicy = ({
       </Stack>
       <Stack mt={"10px"} flexDirection={"row"} gap={"5px"}>
         <AddMoreTypes
-          vehicle={vehicle}
+        containers={containers}
+        quickEditPolicy={quickEditPolicy}
+          setOpenPopup={setOpenPopup}
           selectedCity={selectedCity}
           stateSelectedRegion={stateSelectedRegion}
           stateSelectedSite={stateSelectedSite}
@@ -198,7 +232,7 @@ export const SinglePolicy = ({
           }
           handleClickOption={(data) => {
             let finlalPolicy = {
-              ...policy,
+              ...quickEditPolicy,
               assigned_vehicles: data,
             };
             console.log("vehicle 1", data, finlalPolicy);
@@ -208,6 +242,10 @@ export const SinglePolicy = ({
         />
         <AddMoreTypes
           vehicle={vehicle}
+        quickEditPolicy={quickEditPolicy}
+        containers={containers}
+
+          setOpenPopup={setOpenPopup}
           selectedCity={selectedCity}
           stateSelectedRegion={stateSelectedRegion}
           stateSelectedSite={stateSelectedSite}
@@ -226,7 +264,7 @@ export const SinglePolicy = ({
           }
           handleClickOption={(data) => {
             let finlalPolicy = {
-              ...policy,
+              ...quickEditPolicy,
               assigned_drivers: data,
             };
             console.log("vehicle driver 1", data);
@@ -236,6 +274,8 @@ export const SinglePolicy = ({
           driver={true}
         />
         <AddPolicyTo
+          setOpenPopup={setOpenPopup}
+          quickEditPolicy={quickEditPolicy}
           selectedCity={selectedCity}
           stateSelectedRegion={stateSelectedRegion}
           stateSelectedSite={stateSelectedSite}
@@ -255,7 +295,7 @@ export const SinglePolicy = ({
             data["sites"] && setContainerSite(data["sites"]);
             data["container"] && setContainers(data["container"]);
             let finlalPolicy = {
-              ...policy,
+              ...quickEditPolicy,
               [Object.keys(data)[0]]: data[Object.keys(data)[0]],
             };
             dispatch(saveWorkplanPolicySave(finlalPolicy));
