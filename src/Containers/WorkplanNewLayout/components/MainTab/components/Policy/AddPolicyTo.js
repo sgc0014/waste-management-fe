@@ -97,7 +97,8 @@ export const AddPolicyTo = memo(
     const [anchorEl, setAnchorEl] = React.useState(null);
     console.log("previewMode", previewMode);
 
-    const open = Boolean(anchorEl);
+    const open =setOpenPopup ? quickEditPolicy && Boolean(anchorEl): Boolean(anchorEl);
+
 
     const handleClick = (event) => {
       setAnchorEl(event.currentTarget);
