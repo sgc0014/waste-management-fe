@@ -279,6 +279,7 @@ function Policy({
                       {workplanPolicy &&
                         workplanPolicy.map((policy) => (
                           <SinglePolicy
+                          workplanPolicy={workplanPolicy}
                             policy={policy}
                             Vehicles={Vehicles}
                             driverList={driverList}

@@ -35,6 +35,7 @@ export const SinglePolicy = ({
   stateSelectedRegion,
   stateSelectedSite,
   selectedZone,
+  workplanPolicy
 }) => {
   const dispatch = useDispatch();
   const [openDelete, setOpenDelete] = useState(false);
@@ -54,14 +55,41 @@ export const SinglePolicy = ({
     if (openPopup) {
       dispatch(
         fetchSelectedPolicy(policy, false, (res) => {
-          setQuickEditPolicy(res);
+          res?.assigned_vehicles &&
+          !!res?.assigned_vehicles.length &&
+          setVehicle(res?.assigned_vehicles);
+        res?.assigned_drivers &&
+          !!res?.assigned_drivers.length &&
+          setDriver(res?.assigned_drivers);
+        res?.cities &&
+          !!res?.cities.length &&
+          setContainerCities(res?.cities);
+        res?.zones &&
+          !!res?.zones.length &&
+          setContainerZones(res?.zones);
+        res?.container_groups &&
+          !!res?.container_groups.length &&
+          setContainerGroup(res?.container_groups);
+        res?.regions &&
+          !!res?.regions.length &&
+          setContainerRegion(res?.regions);
+        res?.sites &&
+          !!res?.sites.length &&
+          setContainerSite(res?.sites);
+        res?.containers &&
+          !!res?.containers.length &&
+          setContainers(res?.containers);
+         dispatch(setWorkplanAllFilter({
+          workplanPolicy:workplanPolicy.map(d => d?.id === res?.id ? res : d)
+
+         }))
         })
       );
     }
   }, [openPopup]);
 
   useEffect(() => {
-    if (policy && !openPopup && !quickEditPolicy) {
+    if (policy) {
       policy?.assigned_vehicles &&
         !!policy?.assigned_vehicles.length &&
         setVehicle(policy?.assigned_vehicles);
@@ -89,36 +117,7 @@ export const SinglePolicy = ({
     }
   }, [policy, openPopup]);
 
-  useEffect(() => {
-    if (quickEditPolicy) {
-     
-     
-      quickEditPolicy?.assigned_vehicles &&
-        !!quickEditPolicy?.assigned_vehicles.length &&
-        setVehicle(quickEditPolicy?.assigned_vehicles);
-      quickEditPolicy?.assigned_drivers &&
-        !!quickEditPolicy?.assigned_drivers.length &&
-        setDriver(quickEditPolicy?.assigned_drivers);
-      quickEditPolicy?.cities &&
-        !!quickEditPolicy?.cities.length &&
-        setContainerCities(quickEditPolicy?.cities);
-      quickEditPolicy?.zones &&
-        !!quickEditPolicy?.zones.length &&
-        setContainerZones(quickEditPolicy?.zones);
-      quickEditPolicy?.container_groups &&
-        !!quickEditPolicy?.container_groups.length &&
-        setContainerGroup(quickEditPolicy?.container_groups);
-      quickEditPolicy?.regions &&
-        !!quickEditPolicy?.regions.length &&
-        setContainerRegion(quickEditPolicy?.regions);
-      quickEditPolicy?.sites &&
-        !!quickEditPolicy?.sites.length &&
-        setContainerSite(quickEditPolicy?.sites);
-      quickEditPolicy?.containers &&
-        !!quickEditPolicy?.containers.length &&
-        setContainers(quickEditPolicy?.containers);
-    }
-  }, [quickEditPolicy]);
+ 
 
   const handleCloseDeleteModal = (value) => {
     setOpenDelete(false);
@@ -235,6 +234,7 @@ export const SinglePolicy = ({
       </Stack>
       <Stack mt={"10px"} flexDirection={"row"} gap={"5px"}>
         <AddMoreTypes
+        containers={containers}
         quickEditPolicy={quickEditPolicy}
           setOpenPopup={setOpenPopup}
           selectedCity={selectedCity}
@@ -266,6 +266,7 @@ export const SinglePolicy = ({
         <AddMoreTypes
           vehicle={vehicle}
         quickEditPolicy={quickEditPolicy}
+        containers={containers}
 
           setOpenPopup={setOpenPopup}
           selectedCity={selectedCity}

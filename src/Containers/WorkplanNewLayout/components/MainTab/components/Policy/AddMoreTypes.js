@@ -71,7 +71,7 @@ export const AddMoreTypes =
 
     const [anchorEl, setAnchorEl] = React.useState(null);
 
-    const open = setOpenPopup ? quickEditPolicy && Boolean(anchorEl): Boolean(anchorEl);
+    const open = Boolean(anchorEl);
 
 
    
@@ -355,10 +355,10 @@ export const AddMoreTypes =
                               color="primary"
                               isActive={selectedOptions.find(
                                 (d) => String(d?.id) === String(head?.id)
-                              )}
+                              ) ? true : false} 
                               checked={selectedOptions.find(
                                 (d) => String(d?.id) === String(head?.id)
-                              )}
+                              ) ? true : false} 
                               onClick={() => handleSelect(head)}
                             />
                           }
