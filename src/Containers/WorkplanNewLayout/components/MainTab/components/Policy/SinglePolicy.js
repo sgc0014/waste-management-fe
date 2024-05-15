@@ -275,6 +275,7 @@ export const SinglePolicy = ({
         />
         <AddPolicyTo
           setOpenPopup={setOpenPopup}
+          quickEditPolicy={quickEditPolicy}
           selectedCity={selectedCity}
           stateSelectedRegion={stateSelectedRegion}
           stateSelectedSite={stateSelectedSite}
