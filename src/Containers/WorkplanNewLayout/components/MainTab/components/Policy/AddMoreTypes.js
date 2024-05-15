@@ -38,8 +38,10 @@ const CheckboxLabel = styled((props) => {
   textTransform: "uppercase",
 }));
 
-export const AddMoreTypes = memo(
+export const AddMoreTypes = 
   ({
+    quickEditPolicy
+,
     options,
     selected,
     setOpenPopup,
@@ -61,7 +63,7 @@ export const AddMoreTypes = memo(
 
   }) => {
     const dispatch = useDispatch()
-    console.log('vehicle==>',vehicle)
+    console.log('vehicle==>',vehicle,selected)
     const { linkedVehicle } = useSelector((state) => state.fleetReducer);
     const { linkedDriver } = useSelector((state) => state.driverReducer);
 
@@ -69,7 +71,7 @@ export const AddMoreTypes = memo(
 
     const [anchorEl, setAnchorEl] = React.useState(null);
 
-    const open = Boolean(anchorEl);
+    const open = setOpenPopup ? quickEditPolicy && Boolean(anchorEl): Boolean(anchorEl);
 
 
    
@@ -91,9 +93,9 @@ export const AddMoreTypes = memo(
       if (selected) {
         setSelectedOptions(selected);
       }
-    }, [selected]);
+    }, [selected,quickEditPolicy]);
 
-    console.log("vehicle selectedOptions", selectedOptions, options);
+    console.log("vehicle selectedOptions",driver, selectedOptions, options);
 
     const handleSelect = (data) => {
       if (!singleSelect) {
@@ -122,6 +124,7 @@ export const AddMoreTypes = memo(
     };
 
     const [search, setSearch] = React.useState("");
+  
     useEffect(() => {
       if(selectedOptions.length && !driver){
         dispatch(
@@ -134,8 +137,7 @@ export const AddMoreTypes = memo(
         );
       }
       
-    }, [selectedOptions])
-    
+    }, [selectedOptions])    
 
     const finalOptions = useMemo(() => {
       return driver
@@ -383,7 +385,7 @@ export const AddMoreTypes = memo(
                   onClick={() => {
                     handleClose();
                     handleClickOption(selectedOptions);
-                    
+                   
                   }}
                 >
                   {translate("Apply")}
@@ -395,4 +397,4 @@ export const AddMoreTypes = memo(
       </>
     );
   }
-);
+
