@@ -114,6 +114,7 @@ function WorkplanList({ handleChange }) {
     totalPage,
     page,
     selectedWorkplan,
+    selectedWorkplanId,
     ruleList,
   } = useSelector((state) => state.workplanReducer);
   console.log("searchWorkplanList", workplanList);
@@ -209,6 +210,7 @@ function WorkplanList({ handleChange }) {
 
     if (edit) {
       dispatch(setWorkplanAllFilter({ FromInteractivePage: false }));
+    
       navigate(`/previewWorkplan/${workplan?.id}`);
      
     } else {
@@ -216,6 +218,7 @@ function WorkplanList({ handleChange }) {
       if (workplan?.id === selectedWorkplan?.id) {
         dispatch(
           setWorkplanAllFilter({
+            selectedWorkplanId: null,
             selectedWorkplan: null,
             activeWorkplanResult: null,
             currentWpReportDate: null,
@@ -228,8 +231,11 @@ function WorkplanList({ handleChange }) {
         dispatch(
           setWorkplanAllFilter({
             selectWorkplanLoading: true,
+            selectedWorkplanId: workplan?.id,
+
           })
         );
+      
         dispatch(onSelectCurrentWorkplan(workplan, edit));
       }
     }
@@ -361,6 +367,7 @@ function WorkplanList({ handleChange }) {
               sortedWorkplan.map((workplan, i) => (
                 <TableRow
                   hover
+                  selected={selectedWorkplanId === workplan?.id}
                   name={"tableRow"}
                   role="checkbox"
                   tabIndex={-1}

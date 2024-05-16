@@ -57,7 +57,9 @@ function SelectInput({
   const id = open ? "simple-popover" : undefined;
   return (
     <div>
-      <div className="input-container">
+      <div className="input-container"
+          onClick={handleClick}
+          >
         <input
           placeholder={
             ` ${placeholder} ${
@@ -69,7 +71,6 @@ function SelectInput({
           max="100"
           className="form-control"
           value={""}
-          onClick={handleClick}
           onChange={(e) => {}}
         />
         <DisplaySelectedValue
@@ -77,6 +78,7 @@ function SelectInput({
           setSelectedOptions={setSelectedOptions}
           displayValue={displayValue}
           onApply={onApply}
+          handleClick={handleClick}
         />
       </div>
 
@@ -276,93 +278,16 @@ function SelectInput({
   );
 }
 
-function DisplaySelectedValue({ selected, displayValue, setSelectedOptions ,onApply}) {
+function DisplaySelectedValue({ handleClick}) {
   const [anchorEl, setAnchorEl] = React.useState(null);
-
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
 
   const open = Boolean(anchorEl);
   const id = open ? "simple-popover" : undefined;
 
   return (
     <div>
-      <Button aria-describedby={id} variant="text" onClick={handleClick}>
-        <span className="">...</span>
-      </Button>
-      <Popover
-        id={id}
-        open={open}
-        anchorEl={anchorEl}
-        onClose={handleClose}
-        anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "left",
-        }}
-        PaperProps={{
-          sx: {
-            boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
-            borderRadius: "6px",
-            marginTop: "6px",
-            padding: "10px 7px",
-            width: "200px",
-          },
-        }}
-        style={{ zIndex: 99999 }}
-      >
-        <Box>
-          <Box
-            overflow={"scroll"}
-            maxHeight={"157px"}
-            display={"flex"}
-            flexDirection={"column"}
-          >
-            {selected &&
-              selected.map((head) => {
-                return (
-                  <>
-                    <Box
-                      display={"flex"}
-                      width={"100%"}
-                      alignItems={"center"}
-                      justifyContent={"space-between"}
-                      padding={"10px 12px 10px 0"}
-                      key={head?.id}
-                    >
-                      <CheckboxLabel
-                        sx={{
-                          color: (theme) => theme.palette.grey.dark,
-                        }}
-                      >
-                        {head[displayValue]}
-                      </CheckboxLabel>
-                      <Close
-                        fontSize="small"
-                        sx={{
-                          fill: (theme) => theme.palette.grey.dark,
-                          cursor: "pointer",
-                        }}
-                        onClick={() => {
-                          let newOption = selected.filter(
-                            (d) => String(d?.id) !== String(head?.id)
-                          );
-                          setSelectedOptions(newOption);
-
-                          onApply(newOption);
-                        }}
-                      />
-                    </Box>
-                  </>
-                );
-              })}
-          </Box>
-        </Box>
-      </Popover>
+        <span style={{padding:'17px',cursor:'pointer'}} onClick={handleClick}>...</span>
+    
     </div>
   );
 }
