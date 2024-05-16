@@ -8,7 +8,7 @@ import {
 } from "@mui/material";
 import { Box } from "@mui/system";
 import React from "react";
-import { KeyboardArrowRight, Search } from "@mui/icons-material";
+import { KeyboardArrowLeft, KeyboardArrowRight, Search } from "@mui/icons-material";
 import { isArray } from "lodash";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { translate } from "@/helpers/common";
@@ -91,8 +91,8 @@ export const AnchorPopOver = ({
           justifyContent={"space-between"}
           onClick={handleClick}
         >
-          <Typography>{translate(name)}</Typography>
-          <KeyboardArrowRight />
+          <Typography>{translate(name)} {`(${selected.length})`}</Typography>
+       {localStorage.getItem("language") === "he" ? <KeyboardArrowLeft /> :   <KeyboardArrowRight />}
         </Box>
       </Box>
       <Popover
@@ -115,11 +115,13 @@ export const AnchorPopOver = ({
             marginTop: "6px",
             padding: "24px 19px 2px 19px",
             width: "259px",
-            direction:localStorage.getItem("language") === "he" ? "rtl" : "ltr",
           },
         }}
       >
-        <Box>
+        <Box sx={{
+            direction:localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+
+        }}>
           <Box
             overflow={"scroll"}
             maxHeight={"157px"}
@@ -191,7 +193,7 @@ export const AnchorPopOver = ({
             display={"flex"}
             gap={"10px"}
             alignItems={"center"}
-            p={"5px 19px 10px 0"}
+            p={"5px 0 10px 0"}
           >
             <Button
               fullWidth
