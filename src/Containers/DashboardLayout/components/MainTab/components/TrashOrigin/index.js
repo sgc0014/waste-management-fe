@@ -155,6 +155,9 @@ function TrashOrigin({
                 handleFilter={handleFilter}
               />
               <Destination
+              stateGroupBy={stateGroupBy}
+              setStateGroupBy={setStateGroupBy}
+
                 selectedCity={selectedCity}
                 selectedZone={selectedZone}
                 selectedVechile={selectedVechile}
