@@ -64,10 +64,13 @@ function Destinations({
   stateSelectedRegion,
   setSelectedRegion,
   stateDashboardType,
-  handleFilter
+  handleFilter,
+  stateGroupBy,
+  setStateGroupBy
 }) {
   const sliderRef = useRef();
 
+  const { filterBy } = useSelector((state) => state.filterReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
@@ -106,6 +109,11 @@ function Destinations({
       }
     ]);
   }, [selectedCity, selectedZone, stateSelectedSite, stateSelectedRegion]);
+
+  useEffect(() => {
+   setActive(stateGroupBy?.name)
+  }, [stateGroupBy])
+  
 
   useEffect(() => {
     setActiveData(options.find((el) => el?.name === active));
@@ -161,6 +169,7 @@ function Destinations({
               active={active === d?.name}
               onClick={() => {
                 setActive(d?.name);
+                
               }}
             />
           ))}
@@ -245,6 +254,7 @@ function Destinations({
                             selected.filter((name) => name !== item?.name)
                           );
                         } else {
+                          setStateGroupBy(filterBy.find(data => data?.name === active) ?? filterBy[0]?.name)
                           setSelected([...selected, item?.name]);
                         }
                         // handleFilter(false)
