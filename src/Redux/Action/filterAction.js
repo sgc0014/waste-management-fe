@@ -991,18 +991,18 @@ export const filterQueryParams = (
   const params = {
     bin_type: !noQuery ? "Waste_Bin_Lift" : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-    zone_id_list: finalZoneId ? "'" + finalZoneId + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    zone_id_list: finalZoneId ? "'" + finalZoneId + "'" : undefined,
     city_id_list: finalCityId ? "'" + finalCityId + "'" : undefined,
-    site: finalSite ? "'" + finalSite + "'" : undefined,
     site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
-    region: finalRegion ? "'" + finalRegion + "'" : undefined,
+    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
+    site: finalSite ? "'" + finalSite + "'" : undefined,
+    region: finalRegion ? "'" + finalRegion + "'" : undefined,
     serial:
       finalSerial && (dashboardType === "input3" || dashboardType === "input4")
         ? "'" + finalSerial + "'"
         : undefined,
-    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     vehicle_ids: finalVehicleId ?"'" +  finalVehicleId  + "'": undefined,
     occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
     occurence_to: selectedDate?.dateTo ?? "2022-01-01",
