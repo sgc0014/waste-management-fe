@@ -1447,6 +1447,7 @@ export default function Index() {
   const filterState = useSelector((state) => state.mapReducer);
 
   console.log("mapSelectedCity", mapSelectedCity, polygons);
+  const { Cities } =  useSelector((state) => state.cityReducer);
 
   const handleVehicleClick = async (vehicle) => {
     setMapLoading(true);
@@ -1456,11 +1457,19 @@ export default function Index() {
       const finalCity = !!filterState?.destinations.length
         ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
         : undefined;
+      const finalCityId = !!Cities.length
+        ? Cities.map(d => d?.id).reduce((f, s) => `${f}','${s}`)
+        : undefined;
       const cityQuery = mapSelectedCity
         ? mapSelectedCity?.name
           ? "'" + mapSelectedCity?.name + "'"
           : undefined
         : "'" + finalCity + "'";
+      const cityQueryId = mapSelectedCity
+        ? mapSelectedCity?.id
+          ? "'" + mapSelectedCity?.id + "'"
+          : undefined
+        : "'" + finalCityId + "'";
 
       const { data: mapRoute } = await axios1.get(`/api/event_route`, {
         params: {
@@ -1469,6 +1478,8 @@ export default function Index() {
           occurence_to: dateFrom,
           plate_id_list: `'${vehicle}'`,
           city: cityQuery,
+          city_id_list: cityQueryId  ,
+
           lat: !cityQuery ? mapSelectedCity?.lat : undefined,
           lng: !cityQuery ? mapSelectedCity?.lng : undefined,
           distance: !cityQuery ? radiusCircle : undefined,
