@@ -287,15 +287,7 @@ const locationReducer = (state = initialState, action) => {
     case ADD_ALL_LOCATIONS:
       return {
         ...state,
-        Locations: [
-          ...state.Locations,
-          ...[
-            {
-              id: action?.payload?.data?.id,
-              name: action?.payload?.data?.name,
-            },
-          ],
-        ],
+       
       };
 
     case REMOVE_ALL_LOCATIONS:
