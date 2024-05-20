@@ -32,7 +32,6 @@ import showingIcon from "@/assets/images/showing.svg";
 import downloadReport from "@/assets/images/downloadReport.svg";
 
 import {
-  FormControl,
   FormControlLabel,
   FormGroup,
   FormLabel,
