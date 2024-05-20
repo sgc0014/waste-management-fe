@@ -356,6 +356,7 @@ export const filterQueryParams = (
 
 export const filterStart = (address, name) => async (dispatch, getState) => {
   const filterState = getState().mapReducer;
+  const { Cities } = getState().cityReducer;
 
   const authState = getState().authReducer;
 
@@ -393,6 +394,12 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
           site: filterState?.searchMode === 'site' ? "'" + filterState.searchValue + "'" : undefined,
           zone: filterState?.searchMode === 'zone' ? "'" + filterState.searchValue + "'" : undefined,
           region: filterState?.searchMode === 'region' ? "'" + filterState.searchValue + "'" : undefined,
+          zone_id_list: filterState?.searchMode === "zone" ? filterState?.searchId ?  "'" + filterState?.searchId + "'"  : undefined  : undefined ,
+          city_id_list:  filterState?.searchMode === "city" ? filterState?.searchId ?  "'" + filterState?.searchId + "'"  : undefined  : undefined ,
+          site_id:  filterState?.searchMode === "site" ? filterState?.searchId ?  "'" + filterState?.searchId + "'"  : undefined  : undefined ,
+          // plate_id_list:  filterState?.searchMode === "city" ? filterState?.searchId ?  "'" + filterState?.searchId + "'"  : undefined  : undefined ,
+          region_id:  filterState?.searchMode === "region" ? filterState?.searchId ?  "'" + filterState?.searchId + "'"  : undefined  : undefined ,
+
           lat: !cityQuery ? address?.lat : undefined,
           lng: !cityQuery ? address?.lng : undefined,
           distance: !cityQuery ? 1000 : undefined,
@@ -447,15 +454,16 @@ export const filterDestinationStart =
     const filterState = getState().mapReducer;
 
     const authState = getState().authReducer;
-    const { allSite } = getState().siteReducer;
-    const { allRegion } = getState().regionReducer;
-    const { Zones } = getState().zoneReducer;
+    const { Cities } = getState().cityReducer;
+  const { Sites } = getState().siteReducer;
+  const { Region } = getState().regionReducer;
+  const { Zones } = getState().zoneReducer;
 
     const id =
       filterState.searchMode === "country"
         ? undefined
         : filterState.searchMode === "city"
-        ? filterState?.cityData.find(
+        ? Cities.find(
             (el) => el?.name === filterState?.searchValue
           )?.id
           : filterState.searchMode === "zone"
@@ -463,11 +471,11 @@ export const filterDestinationStart =
               (el) => el?.name === filterState?.searchValue
             )?.id
             : filterState.searchMode === "site"
-              ? allSite?.results && allSite?.results.find(
+              ? Sites && Sites.find(
                 (el) => el?.name === filterState?.searchValue
               )?.id
               : filterState.searchMode === "region"
-                ? allRegion?.results && allRegion?.results.find(
+                ? Region && Region.find(
                   (el) => el?.name === filterState?.searchValue
                 )?.id
                 : filterState.searchMode === "location"
@@ -607,9 +615,11 @@ export const onFetchWorkplanStart =
           cityData,
           zonesData
         } = getState().mapReducer;
-        const { allSite } = getState().siteReducer;
-        const { allRegion } = getState().regionReducer;
-        const { Zones } = getState().zoneReducer;
+       
+        const { Cities } = getState().cityReducer;
+        const { Sites } = getState().siteReducer;
+        const { Region } = getState().regionReducer;
+        const { Zones } = getState().zoneReducer
 
       const authState = getState().authReducer;
       dispatch(fetchWorkplanListStart());
@@ -630,11 +640,11 @@ export const onFetchWorkplanStart =
       // );
 
       const finalCity =
-        cityData && cityData.length && city
-          ? cityData
+      Cities && Cities.length && city
+          ? Cities
               ?.filter((elem) => elem?.name === city)
               .map((el) => el?.id)
-              .join(",")
+              
             : undefined;
        
         const finalZone =
@@ -642,31 +652,38 @@ export const onFetchWorkplanStart =
             ? Zones
               ?.filter((elem) => elem?.name === city)
               .map((el) => el?.id)
-              .join(",")
             : undefined;
         const finalSite =
-          allSite?.results && allSite?.results.length
-            ? allSite.results
+          Sites && Sites.length
+            ? Sites
               ?.filter((elem) => elem?.name === city)
               .map((el) => el?.id)
-              .join(",")
           : undefined;
       const finalRegion =
-        allRegion?.results && allRegion?.results.length
-          ? allRegion.results
+        Region && Region.length
+          ? Region
               ?.filter((elem) => elem?.name === city)
               .map((el) => el?.id)
-              .join(",")
             : undefined;
+      
+
+ 
         console.log('city', city, 'zonesData', zonesData, 'finalZone', finalZone)
 
         const { data } = await axios3.get(`/workplan/interactive_map`, {
           params: {
             page_size: 10 ?? 0,
-            cities: finalCity && !!finalCity.length ? finalCity : undefined,
-            sites: finalSite && !!finalSite.length ? finalSite : undefined,
-            regions: finalRegion && !!finalRegion.length ? finalRegion : undefined,
-            zones: finalZone && !!finalZone.length ? finalZone : undefined,
+            cities: finalCity && !!finalCity.length ? finalCity.join(",") : undefined,
+            sites: finalSite && !!finalSite.length ? finalSite.join(",") : undefined,
+            regions: finalRegion && !!finalRegion.length ? finalRegion.join(",") : undefined,
+            zones: finalZone && !!finalZone.length ? finalZone.join(",") : undefined,
+            zone_id_list: finalZone && !!finalZone.length ? "'" + finalZone.reduce((f, s) => `${f}','${s}`) + "'" : undefined,
+            
+            city_id_list:  finalCity && !!finalCity.length ? "'" + finalCity.reduce((f, s) => `${f}','${s}`) + "'" : undefined,
+            site_id: finalSite && !!finalSite.length ? "'" + finalSite.reduce((f, s) => `${f}','${s}`) + "'" : undefined,
+            // plate_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+            region_id:  finalRegion && !!finalRegion.length ? "'" + finalSite.reduce((f, s) => `${f}','${s}`) + "'" : undefined,
+ 
             page: page - 1 ?? 0,
             occurence_from: dateFrom,
             occurence_to: dateTo,
@@ -712,18 +729,32 @@ const filterQueryForDjango = (getState, page, page_size, type, search) => {
     searchId,
     selectedDate: { dateFrom, dateTo },
   } = getState().mapReducer;
-  let link_city, link_zone, link_location, link_site, link_region;
+  let link_city, link_zone, link_location, link_site, link_region,zone_id_list,
+  city_id_list,
+  site_id,
+  region_id,
+  location_id;
 
+  
   if (searchMode === "city") {
     link_city = searchId;
+    city_id_list =  "'" + searchId + "'" ;
   } else if (searchMode === "zone") {
     link_zone = searchId;
+    zone_id_list =  "'" + searchId + "'" ;
+
   } else if (searchMode === "location") {
     link_location = searchId;
+    location_id=  "'" + searchId + "'" ;
+
   } else if (searchMode === "site") {
     link_site = searchId;
+    site_id =  "'" + searchId + "'" ;
+
   } else if (searchMode === "region") {
     link_region = searchId;
+    region_id =  "'" + searchId + "'" ;
+
   } else {
     link_city = undefined;
     link_zone = undefined;
@@ -741,6 +772,11 @@ const filterQueryForDjango = (getState, page, page_size, type, search) => {
     search,
     occurence_from: dateFrom,
     occurence_to: dateTo,
+    city_id_list,
+    zone_id_list,
+    site_id,
+    location_id,
+    region_id
   };
 };
 export const onFetchVehicleStart =
@@ -804,6 +840,7 @@ export const onFetchContainerStart =
         containerPageData: pageData,
         searchMode,
         searchValue,
+        searchId,
         searchType,
         containers,
         selectedDate: { dateFrom, dateTo },
@@ -873,6 +910,11 @@ export const onFetchContainerStart =
                       ? "all"
                       : "'" + searchValue + "'"
                     : undefined ?? undefined,
+                    zone_id_list: searchMode === "zone" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                    city_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                    site_id:  searchMode === "site" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                    // plate_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                    region_id:  searchMode === "region" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
                 site:
                   searchMode === "site"
                     ? searchValue === null
@@ -961,6 +1003,11 @@ export const onFetchContainerStart =
                         ? undefined
                         : "'" + searchValue + "'"
                       : undefined ?? undefined,
+                      zone_id_list: searchMode === "zone" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                      city_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                      site_id:  searchMode === "site" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                      // plate_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                      region_id:  searchMode === "region" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
                 container_offline:
                   searchType && searchType.toLowerCase() === "offline"
                     ? "1"
@@ -1065,6 +1112,11 @@ export const onFetchContainerStart =
                     ? undefined
                     : "'" + searchValue + "'"
                   : undefined ?? undefined,
+                  zone_id_list: searchMode === "zone" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                  city_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                  site_id:  searchMode === "site" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                  // plate_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                  region_id:  searchMode === "region" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
             container_offline:
               searchType && searchType.toLowerCase() === "offline"
                 ? "1"
