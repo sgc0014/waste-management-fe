@@ -515,6 +515,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     //   `user/user_live_data/`
     // );
     let serialResponse = null;
+    let input4SerialResponse = null;
     let vehicleResponse = null;
     let siteResponse = null;
     let input4VehicleResponse = null;
@@ -537,6 +538,20 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     }
     try {
       serialResponse = await axios.get(`api/input3/serial_list`, {
+        params: {
+          customer_id: userDetails?.customer_id
+            ? userDetails?.customer_id
+            : undefined,
+          created_by_id: userDetails?.created_by_id
+            ? userDetails?.created_by_id
+            : undefined,
+        },
+      });
+    } catch (error) {
+      console.log("error", error);
+    }
+    try {
+      input4SerialResponse = await axios.get(`api/input4/serial_list`, {
         params: {
           customer_id: userDetails?.customer_id
             ? userDetails?.customer_id
@@ -680,7 +695,17 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       serialResponse?.data?.length
     ) {
       tempSerials = serialResponse?.data.map((el) => {
-        return el.SERIAL;
+        return ({name:el.SERIAL,value:el.SERIAL});
+      });
+    }
+    let input4Serials = [];
+    if (
+      input4SerialResponse &&
+      input4SerialResponse?.data &&
+      input4SerialResponse?.data?.length
+    ) {
+      input4Serials = input4SerialResponse?.data.map((el) => {
+        return ({name:el.SERIAL,value:el.SERIAL});
       });
     }
 
@@ -748,6 +773,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           })),
         vehicleOptions: vechiles.map((el) => ({ ...el, name: el, value: el })),
         truckWeightVechiles:truckWeightVechiles,
+        input4Serials
       })
     );
   } catch (error) {
@@ -3755,8 +3781,9 @@ export const filterReport =
                 ...containerQuery,
                 page: page ?? reportsData.page,
                 offset: offset ?? reportsData.limit,
-                order: order.toUpperCase(),
-                sort: "CREATED_AT_DATE",
+                order: order.toUpperCase(),  sort:
+                (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
+                "CREATED_AT_DATE",
                 occurence_from: queryParams?.occurence_from ?? "2022-01-01",
                 occurence_to: queryParams?.occurence_to ?? "2022-01-01",
                 bin_type: undefined,
