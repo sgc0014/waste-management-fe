@@ -686,7 +686,8 @@ const initialState = {
   input2Vechiles:[],
   truckWeightVechiles:[],
   selectedVehicleId:[],
-  input4Vechiles:[]
+  input4Vechiles:[],
+  input4Serials:[]
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -814,6 +815,7 @@ const filterReducer = (state = initialState, action) => {
         selectedContainerFullnessOptions:
           initialState.selectedContainerFullnessOptions,
         selectPickup: initialState.selectPickup,
+        
       };
     case REMOVE_FILTER_DATA:
       return {

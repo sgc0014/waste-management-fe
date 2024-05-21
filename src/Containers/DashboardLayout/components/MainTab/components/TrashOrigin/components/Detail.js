@@ -248,7 +248,7 @@ function Detail({
           singleSelect: true,
         };
       }
-      if (el?.name?.toLowerCase().includes("Dumpster")) {
+      if (el?.name?.toLowerCase().includes("dumpster")) {
         return {
           ...el,
           options: serialsList,
@@ -259,6 +259,13 @@ function Detail({
       return el;
     });
   const newOptions4 = !craneMeasure ? [] :craneMeasure.map((el) => {
+    if (el?.name?.toLowerCase().includes("dumpster")) {
+      return {
+        ...el,
+        options: serialsList,
+        showOnlyName: "selectSerial",
+      };
+    }
     if (el?.name?.toLowerCase().includes("color")) {
       return {
         ...el,
@@ -283,18 +290,11 @@ function Detail({
         singleSelect: true,
       };
     }
-    if (el?.name?.toLowerCase().includes("Dumpster")) {
-      return {
-        ...el,
-        options: serialsList,
-
-        showOnlyName: "selectSerial",
-      };
-    }
+   
    
     return el;
   });
-  console.log('newOptions4',newOptions4)
+  console.log('newOptions2',newOptions2,active,activeData,stateDashboardType)
   const newOptions3 = truckWeightMeasureOptions?.map((el) => {
     if (el?.value === "vehicleType") {
       return {
