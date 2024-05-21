@@ -1031,14 +1031,7 @@ function Vehicles () {
 
 
 
-  useEffect(() => {
-    if (region && region.length) {
-      const regionIds = region.map(v => v.id)
-      const customerIds = VehicleCustomer.map(customer => customer.id)
 
-      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds))
-    }
-  }, [region])
 
   const checkCustomerLinkedDisableField = () => {
     if (ActionType === 'view') {
