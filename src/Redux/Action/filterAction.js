@@ -3755,8 +3755,9 @@ export const filterReport =
                 ...containerQuery,
                 page: page ?? reportsData.page,
                 offset: offset ?? reportsData.limit,
-                order: order.toUpperCase(),
-                sort: "CREATED_AT_DATE",
+                order: order.toUpperCase(),  sort:
+                (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
+                "CREATED_AT_DATE",
                 occurence_from: queryParams?.occurence_from ?? "2022-01-01",
                 occurence_to: queryParams?.occurence_to ?? "2022-01-01",
                 bin_type: undefined,
