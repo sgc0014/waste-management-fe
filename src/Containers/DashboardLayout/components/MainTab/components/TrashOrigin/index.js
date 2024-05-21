@@ -100,12 +100,12 @@ function TrashOrigin({
     <div ref={anchorRef}>
       <Box>
         <Box
-          onClick={() => {
-            setActiveTab((prev) => (prev === 'where' ? null : 'where'));
-            setTimeout(() => {
-              toggleExpand(activeTab ? false : true);
-            }, 400);
-          }}
+         onClick={() => {
+          setActiveTab((prev) => (prev === 'where' ? null : 'where'));
+          setTimeout(() => {
+            toggleExpand(activeTab ? false : true);
+          }, 400);
+        }}
           position={'relative'}
           className={clsx(styles.normalBox, {
             [styles.active]: activeTab === 'where'
@@ -126,7 +126,7 @@ function TrashOrigin({
         <Wrapper
           placement="bottom-end"
           transformOrigin="left bottom"
-          expand={expand}
+          expand={activeTab}
           activeTab={activeTab}
           anchorRef={anchorRef}
           activeValue={'where'}
