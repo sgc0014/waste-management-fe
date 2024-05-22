@@ -68,6 +68,7 @@ function Detail({
     input3MeasureOptions,
     containerCollectedOptions,
     craneMeasure,
+    input4Serials
   } = filterState;
 
   const { Locations } = useSelector((state) => state.locationReducer);
@@ -262,7 +263,7 @@ function Detail({
     if (el?.name?.toLowerCase().includes("dumpster")) {
       return {
         ...el,
-        options: serialsList,
+        options: input4Serials,
         showOnlyName: "selectSerial",
       };
     }
