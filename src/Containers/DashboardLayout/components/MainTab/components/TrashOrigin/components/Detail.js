@@ -58,16 +58,14 @@ function Detail({
     liftTypeOptions,
     containerTypeOptions,
     serialsList,
-    containerFullness,
     containerFullnessOptions,
-    selectedVehicleType,
     truckWeightMeasureOptions,
     vehicleTypeOptions,
     vehicleTypeWeightOptions,
-    selectedVehicleWeight,
     input3MeasureOptions,
     containerCollectedOptions,
     craneMeasure,
+    input4Serials,
   } = filterState;
 
   const { Locations } = useSelector((state) => state.locationReducer);
@@ -258,43 +256,50 @@ function Detail({
       }
       return el;
     });
-  const newOptions4 = !craneMeasure ? [] :craneMeasure.map((el) => {
-    if (el?.name?.toLowerCase().includes("dumpster")) {
-      return {
-        ...el,
-        options: serialsList,
-        showOnlyName: "selectSerial",
-      };
-    }
-    if (el?.name?.toLowerCase().includes("color")) {
-      return {
-        ...el,
-        options: binColorOptions,
+  const newOptions4 = !craneMeasure
+    ? []
+    : craneMeasure.map((el) => {
+        if (el?.name?.toLowerCase().includes("dumpster")) {
+          return {
+            ...el,
+            options: input4Serials,
+            showOnlyName: "selectSerial",
+          };
+        }
+        if (el?.name?.toLowerCase().includes("color")) {
+          return {
+            ...el,
+            options: binColorOptions,
 
-        showOnlyName: "selectBinColorOptions",
-      };
-    }
-    if (el?.name?.toLowerCase().includes("status")) {
-      return {
-        ...el,
-        options: containerCollectedOptions,
+            showOnlyName: "selectBinColorOptions",
+          };
+        }
+        if (el?.name?.toLowerCase().includes("status")) {
+          return {
+            ...el,
+            options: containerCollectedOptions,
 
-        showOnlyName: "selectLiftStatusOptions",
-      };
-    }
-    if (el?.name?.toLowerCase().includes("type")) {
-      return {
-        ...el,
-        options: liftTypeOptions,
-        showOnlyName: "selectLiftTypeOptions",
-        singleSelect: true,
-      };
-    }
-   
-   
-    return el;
-  });
-  console.log('newOptions2',newOptions2,active,activeData,stateDashboardType)
+            showOnlyName: "selectLiftStatusOptions",
+          };
+        }
+        if (el?.name?.toLowerCase().includes("type")) {
+          return {
+            ...el,
+            options: liftTypeOptions,
+            showOnlyName: "selectLiftTypeOptions",
+            singleSelect: true,
+          };
+        }
+
+        return el;
+      });
+  console.log(
+    "newOptions2",
+    newOptions2,
+    active,
+    activeData,
+    stateDashboardType
+  );
   const newOptions3 = truckWeightMeasureOptions?.map((el) => {
     if (el?.value === "vehicleType") {
       return {
@@ -353,7 +358,7 @@ function Detail({
         ? newOptions4
         : newOptions1;
     const defaultValue =
-      stateDashboardType === "input3" 
+      stateDashboardType === "input3"
         ? newOptions2[0]
         : stateDashboardType === "weightDisposal"
         ? newOptions3[0]
@@ -362,9 +367,11 @@ function Detail({
         : stateDashboardType === "input4"
         ? newOptions4[0]
         : newOptions1[0];
-    setActiveData(opt.find((el) => el?.name.toLowerCase() === active.toLowerCase()) ?? defaultValue);
+    setActiveData(
+      opt.find((el) => el?.name.toLowerCase() === active.toLowerCase()) ??
+        defaultValue
+    );
   }, [stateDashboardType, active]);
-
 
   return (
     <Box>
@@ -396,7 +403,7 @@ function Detail({
                 }}
               />
             ))
-          : stateDashboardType === "input3" 
+          : stateDashboardType === "input3"
           ? newOptions2.map((d) => (
               <StyledChip
                 label={translate(d?.name)}
@@ -418,14 +425,14 @@ function Detail({
             ))
           : stateDashboardType === "input4"
           ? newOptions4.map((d) => (
-            <>
-              <StyledChip
-                label={translate(d?.name)}
-                active={active === d?.name}
-                onClick={() => {
-                  setActive(d?.name);
-                }}
-              />
+              <>
+                <StyledChip
+                  label={translate(d?.name)}
+                  active={active === d?.name}
+                  onClick={() => {
+                    setActive(d?.name);
+                  }}
+                />
               </>
             ))
           : newOptions1.map((d) => (
