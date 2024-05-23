@@ -16,7 +16,7 @@ import {
   GET_ALL_CONTAINER_SUCCESS,
 } from "../../Redux/Action/types";
 import { validateContainerGroupDetails } from "../../helpers/Validation";
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import { translate } from "../../helpers/common";
 import { CurrencyInput } from "../../Components/Currency";
 import { Form } from "react-bootstrap";
@@ -155,6 +155,14 @@ export const AddContainerGroupDialog = (props) => {
   };
 
   const onHandleSubmit = async (type) => {
+    if (containsForbiddenSymbols(form?.name)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const validationStatus = await validateContainerGroupDetails(form);
     if (validationStatus) {
       setDisableSave(true);
@@ -415,7 +423,15 @@ export const AddContainerGroupDialog = (props) => {
                       id=""
                       className="form-control"
                       onChange={(e) =>
-                        onHandleChange(e.target.name, e.target.value)
+                       {
+                        if (containsForbiddenSymbols(e.target.value)) {
+                          toast.error(
+                            translate(
+                              "Forbidden symbol detected in name. Please remove it"
+                            )
+                          );
+                        }
+                        onHandleChange(e.target.name, e.target.value)}
                       }
                       value={form?.name}
                     />

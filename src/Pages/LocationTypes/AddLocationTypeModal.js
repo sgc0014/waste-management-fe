@@ -6,7 +6,7 @@ import FloatingLabel from "react-bootstrap/FloatingLabel";
 
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 
 import { saveLocationType } from "../../Redux/Action/locationAction";
 import { getAllCustomers } from "../../Redux/Action/userAction";
@@ -53,6 +53,14 @@ function AddLocationTypeModal(props) {
   }
 
   function createLocationTypes() {
+    if (containsForbiddenSymbols(locationTypeName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const isValidLocationTypeDetails = validateLocationTypeDetails({
       locationTypeName,
       locationTypeAttribute,
@@ -113,7 +121,16 @@ function AddLocationTypeModal(props) {
                   name="nameLocationType"
                   placeholder={translate("Name_Here")}
                   value={locationTypeName}
-                  onChange={(e) => setLocationTypeName(e.target.value)}
+                  onChange={(e) => {
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                      
+                    }
+                    setLocationTypeName(e.target.value)}}
                 />
               </Form.Group>
             </Col>

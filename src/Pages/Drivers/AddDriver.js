@@ -1,5 +1,5 @@
 import { toast } from "react-toastify";
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import { translate } from "../../helpers/common";
 import { Button, Col, Form, Modal, Row } from "react-bootstrap";
 import { useState } from "react";
@@ -128,6 +128,22 @@ export const AddDriver = ({ setShowPopup }) => {
   };
 
   const createDriver = (type) => {
+    if (containsForbiddenSymbols(DriverData?.first_name)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
+    if (containsForbiddenSymbols(DriverData?.last_name)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     setType(type);
     if (showError(type)) {
       return;
@@ -207,10 +223,18 @@ export const AddDriver = ({ setShowPopup }) => {
                   placeholder={translate("First_Name_Here")}
                   value={DriverData.first_name || ""}
                   onChange={(e) =>
+                  {
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                    }
                     setDriverData({
                       ...DriverData,
                       first_name: e.target.value,
-                    })
+                    })}
                   }
                 />
               </Form.Group>
@@ -223,10 +247,19 @@ export const AddDriver = ({ setShowPopup }) => {
                   placeholder={translate("Last_Name_Here")}
                   value={DriverData.last_name || ""}
                   onChange={(e) =>
+                   {
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                      return;
+                    }
                     setDriverData({
                       ...DriverData,
                       last_name: e.target.value,
-                    })
+                    })}
                   }
                 />
               </Form.Group>

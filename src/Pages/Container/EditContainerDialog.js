@@ -22,7 +22,7 @@ import {
   UPDATE_CONATINER,
 } from "../../Redux/Action/types";
 import { validateContainerDetails } from "../../helpers/Validation";
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import DeleteAllContainerModal from "./DeleteAllContainerModal";
 import { CurrencyInput } from "../../Components/Currency";
 import {
@@ -361,6 +361,14 @@ export const EditContainerDialog = (props) => {
     props.setContainerOnAction();
   };
   const onHandleSubmit = (e) => {
+    if (containsForbiddenSymbols(form?.container_name)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     form.geofence_radius = geofenceRadius;
     const DeepCopy = JSON.parse(JSON.stringify(form));
     const validationStatus = validateContainerDetails({
@@ -558,7 +566,15 @@ export const EditContainerDialog = (props) => {
                         className="form-control"
                         value={form?.container_name}
                         onChange={(e) =>
-                          onHandleChange(e.target.name, e.target.value)
+                        {
+                          if (containsForbiddenSymbols(e.target.value)) {
+                            toast.error(
+                              translate(
+                                "Forbidden symbol detected in name. Please remove it"
+                              )
+                            );
+                          }
+                          onHandleChange(e.target.name, e.target.value)}
                         }
                       />
                     </div>

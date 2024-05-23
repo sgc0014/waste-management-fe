@@ -1,7 +1,7 @@
 import { Button, Col, Form, Modal, Row } from 'react-bootstrap';
 import GoogleSearchBox from '../../Components/Map/GoogleSearchBox';
 import MapboxPolygon from '../../Components/Map/MapboxPolygon';
-import { CheckIsItAccessible } from '../../Helper';
+import { CheckIsItAccessible, containsForbiddenSymbols,  } from '../../Helper';
 import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
 import activityZone from '../../assets/images/zone-polygon.svg';
 import activityZoneDelete from '../../assets/images/zone-delete-polygon.svg';
@@ -160,6 +160,10 @@ export const AddZoneModal = (props) => {
       polygonFeature,
       selectedCustomer,
     });
+    if (containsForbiddenSymbols(zoneName)) {
+      toast.error(translate("Forbidden symbol detected. Please remove it"));
+      return
+    }
 
     let cordinates_data = {
       polygon_latlng: polygonFeature,
@@ -222,7 +226,11 @@ export const AddZoneModal = (props) => {
                 <Form.Control
                   type="name"
                   placeholder={translate('Name_Here')}
-                  onChange={(e) => setZoneName(e.target.value)}
+                  onChange={(e) => {
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(translate("Forbidden symbol detected. Please remove it"));
+                    }
+                    setZoneName(e.target.value)}}
                 />
               </Form.Group>
             </Col>
