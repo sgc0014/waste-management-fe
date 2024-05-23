@@ -1,5 +1,5 @@
 import { Button, Col, Form, Modal, Row } from "react-bootstrap";
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { useEffect, useState } from "react";
 import {
@@ -171,6 +171,22 @@ export const AddAndEditUserModal = ({
     return regex.test(inputValue);
   }
   const handleCreateUser = () => {
+    if (containsForbiddenSymbols(FirstName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
+    if (containsForbiddenSymbols(LastName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     let requiredCheck = false;
     if (!FirstName) {
       toast.error("Please Enter First Name");
@@ -333,6 +349,22 @@ export const AddAndEditUserModal = ({
   };
 
   const handleUpdateUser = () => {
+    if (containsForbiddenSymbols(FirstName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return
+    }
+    if (containsForbiddenSymbols(LastName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return
+    }
     let requiredCheck = false;
     if (!FirstName) {
       toast.error("Please Enter First Name");
@@ -558,7 +590,15 @@ export const AddAndEditUserModal = ({
                   name="nameLocationType"
                   placeholder={translate("First Name")}
                   value={FirstName}
-                  onChange={(e) => setFirstName(e.target.value)}
+                  onChange={(e) => {
+                      if (containsForbiddenSymbols(e.target.value)) {
+                        toast.error(
+                          translate(
+                            "Forbidden symbol detected in name. Please remove it"
+                          )
+                        );
+                      }
+                    setFirstName(e.target.value)}}
                 />
               </Form.Group>
             </Col>
@@ -573,7 +613,15 @@ export const AddAndEditUserModal = ({
                   name="nameLocationType"
                   placeholder={translate("Last Name")}
                   value={LastName}
-                  onChange={(e) => setLastName(e.target.value)}
+                  onChange={(e) => {
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                    }
+                    setLastName(e.target.value)}}
                 />
               </Form.Group>
             </Col>

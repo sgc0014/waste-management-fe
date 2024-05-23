@@ -1,8 +1,9 @@
 import { Modal, Form, Row, Col, Button } from 'react-bootstrap';
 import FloatingLabel from 'react-bootstrap/FloatingLabel';
-import { CheckIsItAccessible } from '../../Helper';
+import { CheckIsItAccessible, containsForbiddenSymbols } from '../../Helper';
 import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
 import { translate } from '../../helpers/common';
+import { toast } from 'react-toastify';
 
 function AddSiteTypeModal(props) {
   return (
@@ -30,7 +31,15 @@ function AddSiteTypeModal(props) {
                   type="name"
                   placeholder={translate('Name_Here')}
                   value={props.siteTypesName}
-                  onChange={(e) => props.setSiteTypesName(e.target.value)}
+                  onChange={(e) =>{
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                    }
+                    props.setSiteTypesName(e.target.value)}}
                 />
               </Form.Group>
             </Col>
@@ -88,7 +97,16 @@ function AddSiteTypeModal(props) {
           <Button
             className="btn-fill"
             variant=""
-            onClick={() => props.createSiteTypes('save')}
+            onClick={() =>{
+              if (containsForbiddenSymbols(props.siteTypesName)) {
+                toast.error(
+                  translate(
+                    "Forbidden symbol detected in name. Please remove it"
+                  )
+                );
+                return;
+              }
+              props.createSiteTypes('save')}}
           >
             {translate('Save')}
           </Button>

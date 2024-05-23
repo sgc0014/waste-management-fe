@@ -16,7 +16,7 @@ import { MdOutlineAdd } from 'react-icons/md'
 import Header from '../../Components/Header'
 import addLocation from '../../assets/images/add_location.svg'
 import CustomPagination from '../../CustomPagination'
-import { CheckIsItAccessible } from '../../Helper.js'
+import { CheckIsItAccessible, containsForbiddenSymbols } from '../../Helper.js'
 import moment from 'moment'
 import {
   deleteSelectedUsers,
@@ -1502,6 +1502,14 @@ function Drivers (props) {
                       readOnly={viewAction}
                       defaultValue={DriverData?.first_name}
                       onChange={e => {
+                        if (containsForbiddenSymbols(e.target.value)) {
+                          toast.error(
+                            translate(
+                              "Forbidden symbol detected in name. Please remove it"
+                            )
+                          );
+                         
+                        }
                         DriverData.first_name = e.target.value
                         setDriverData({ ...DriverData })
                       }}
@@ -1518,6 +1526,13 @@ function Drivers (props) {
                       readOnly={viewAction}
                       defaultValue={DriverData?.last_name}
                       onChange={e => {
+                        if (containsForbiddenSymbols(e.target.value)) {
+                          toast.error(
+                            translate(
+                              "Forbidden symbol detected in name. Please remove it"
+                            )
+                          );
+                        }
                         DriverData.last_name = e.target.value
                         setDriverData({ ...DriverData })
                       }}
@@ -1780,6 +1795,22 @@ function Drivers (props) {
                     className='btn-fill'
                     variant=''
                     onClick={() => {
+                      if (containsForbiddenSymbols(DriverData?.first_name)) {
+                        toast.error(
+                          translate(
+                            "Forbidden symbol detected in name. Please remove it"
+                          )
+                        );
+                        return;
+                      }
+                      if (containsForbiddenSymbols(DriverData?.last_name)) {
+                        toast.error(
+                          translate(
+                            "Forbidden symbol detected in name. Please remove it"
+                          )
+                        );
+                        return;
+                      }
                       editDriver(DriverID, DriverData)
                     }}
                   >

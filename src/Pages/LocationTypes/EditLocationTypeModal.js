@@ -9,7 +9,7 @@ import { toast } from 'react-toastify';
 
 import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
 
-import { CheckIsItAccessible } from '../../Helper';
+import { CheckIsItAccessible, containsForbiddenSymbols } from '../../Helper';
 import { validateLocationTypeDetails } from '../../helpers/Validation';
 
 import { updateSingleLocationTypeDetails } from './../../Redux/Action/locationAction';
@@ -142,7 +142,15 @@ function EditLocationTypeModal(props) {
                   name="nameLocationType"
                   placeholder={translate("Name_Here")}
                   value={locationTypeName}
-                  onChange={(e) => setLocationTypeName(e.target.value)}
+                  onChange={(e) => {
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                    }
+                    setLocationTypeName(e.target.value)}}
                 />
               </Form.Group>
             </Col>
@@ -208,7 +216,16 @@ function EditLocationTypeModal(props) {
           <Button
             className="btn-fill"
             variant=""
-            onClick={handleSaveLocationTypeDetails}
+            onClick={()=>{ 
+              if (containsForbiddenSymbols(locationTypeName)) {
+                toast.error(
+                  translate(
+                    "Forbidden symbol detected in name. Please remove it"
+                  )
+                );
+                return;
+              }
+              handleSaveLocationTypeDetails()}}
           >
             {translate('Save')}
           </Button>

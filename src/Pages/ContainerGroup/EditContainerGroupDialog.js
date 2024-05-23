@@ -15,7 +15,7 @@ import {
   updateSingleContainerGroup,
 } from "../../API/Container/ContainerGroup";
 import { toast } from "react-toastify";
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import { translate } from "../../helpers/common";
 import { CurrencyInput } from "../../Components/Currency";
 import { Form } from "react-bootstrap";
@@ -126,7 +126,16 @@ export const EditContainerGroupDialog = (props) => {
 
 
   const onHandleSubmit = (e) => {
+    
     e.preventDefault();
+    if (containsForbiddenSymbols(form?.name)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const validationStatus = validateContainerGroupDetails(form);
     if (validationStatus) {
       let customer = [];
@@ -396,7 +405,16 @@ export const EditContainerGroupDialog = (props) => {
                       id=""
                       className="form-control"
                       onChange={(e) =>
-                        onHandleChange(e.target.name, e.target.value)
+                        {
+                          if (containsForbiddenSymbols(e.target.value)) {
+                            toast.error(
+                              translate(
+                                "Forbidden symbol detected in name. Please remove it"
+                              )
+                            );
+                            return;
+                          }
+                          onHandleChange(e.target.name, e.target.value)}
                       }
                       value={form?.name}
                     />
