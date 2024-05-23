@@ -5,7 +5,7 @@ import {
   getLocationTypesListByCustomer,
   saveLocation,
 } from "../../Redux/Action/locationAction.js";
-import { CheckIsItAccessible } from "../../Helper.js";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
@@ -303,6 +303,14 @@ function AddLocation(props) {
     return true;
   };
   function createLocation() {
+    if (containsForbiddenSymbols(locationName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const isValidLocationDetails = validateLocationDetails({
       locationName,
       address,
@@ -359,7 +367,16 @@ function AddLocation(props) {
                   placeholder={translate("Name_Here")}
                   // placeholder="Name_Here"
                   value={locationName}
-                  onChange={(e) => setLocationName(e.target.value)}
+                  onChange={(e) =>{
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                    
+                    }
+                    setLocationName(e.target.value)}}
                 />
               </Form.Group>
             </Col>

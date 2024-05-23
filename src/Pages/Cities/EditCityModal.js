@@ -1,6 +1,6 @@
 import { Button, Col, Form, Modal, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
 import { useEffect, useState } from "react";
 import mapicon from "../../assets/images/activity_zone.png";
@@ -9,6 +9,7 @@ import { validateCityDetails } from "../../helpers/Validation";
 import { useDispatch, useSelector } from "react-redux";
 import { updateCityDetails } from "../../Redux/Action/cityAction";
 import { translate } from "../../helpers/common";
+import { toast } from "react-toastify";
 
 export const EditCityModal = ({
   visibility,
@@ -52,6 +53,7 @@ export const EditCityModal = ({
       PolygonCoordinates,
       tempCustomers,
     });
+     
     const cityData = {
       name: CityName,
       city_coordinates: selectedOption,
@@ -60,11 +62,15 @@ export const EditCityModal = ({
     if (tempCustomers.length > 0) {
       cityData["customer"] = tempCustomers;
     }
-
+    if (containsForbiddenSymbols(CityName)) {
+      toast.error(translate("Forbidden symbol detected in name. Please remove it"));
+      return
+    }
     validateStatus && dispatch(updateCityDetails(ActionId, cityData));
   };
   const handleCityName = (event) => {
     const cityVal = event.target.value;
+    
     setCityLocation(cityVal);
     if (cityVal !== "") {
       fetch(
@@ -111,7 +117,11 @@ export const EditCityModal = ({
                 <Form.Control
                   type="name"
                   placeholder="Search City"
-                  onChange={(e) => setCityName(e.target.value)}
+                onChange={(e) => {
+                if (containsForbiddenSymbols(e.target.value)) {
+                  toast.error(translate("Forbidden symbol detected. Please remove it"));
+                }
+                setCityName(e.target.value)}}
                   value={CityName}
                 />
               </Form.Group>

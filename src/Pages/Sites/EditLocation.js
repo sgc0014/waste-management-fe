@@ -1,6 +1,6 @@
 import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect.js";
 import "@/Css/LocationTable.css";
-import { CheckIsItAccessible } from "@/Helper.js";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "@/Helper.js";
 import { getAllCitiesByCustomer, getCityLinked } from "@/Redux/Action/cityAction.js";
 import { getLocationByCustomer } from "@/Redux/Action/locationAction";
 import {
@@ -27,6 +27,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button, Col, Form, Modal, Row } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 function AddLocation(props) {
@@ -291,7 +292,16 @@ function AddLocation(props) {
                   placeholder={translate("Name_Here")}
                   // placeholder="Name_Here"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                     
+                    }
+                    setName(e.target.value)}}
                 />
               </Form.Group>
             </Col>
@@ -473,6 +483,14 @@ function AddLocation(props) {
             className="btn-fill"
             variant=""
             onClick={() => {
+              if (containsForbiddenSymbols(name)) {
+                toast.error(
+                  translate(
+                    "Forbidden symbol detected in name. Please remove it"
+                  )
+                );
+                return;
+              }
               createLocation();
             }}
           >

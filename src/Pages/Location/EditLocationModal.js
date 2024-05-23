@@ -15,7 +15,7 @@ import { useEffect } from "react";
 import GoogleCustomMap from "./../../Components/Map/GoogleCustomMap";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import { getLocationTypesListByCustomer, getSingleLocation } from "../../Redux/Action/locationAction";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 import {
@@ -163,8 +163,14 @@ useEffect(() => {
       lat: singlelocationDetail?.latitude,
       lng: singlelocationDetail?.longitude,
     });
-    setLatitude((singlelocationDetail?.latitude.toFixed(6)));
-    setLongitude((singlelocationDetail?.longitude.toFixed(6)));
+    if (singlelocationDetail?.latitude != null) {
+      const fixedLatitude = parseFloat(Number(singlelocationDetail.latitude).toFixed(6));
+      setLatitude(fixedLatitude);
+    }
+    if (singlelocationDetail?.latitude != null) {
+      const fixedLongitude = parseFloat(Number(singlelocationDetail.longitude).toFixed(6));
+      setLongitude(fixedLongitude);
+    }
     setCustomerGroups(
       singlelocationDetail?.customer ? singlelocationDetail?.customer : []
     );
@@ -304,6 +310,14 @@ useEffect(() => {
   };
 
   const saveLocation = () => {
+    if (containsForbiddenSymbols(locationName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const locationId = locationType?.id || locationType;
 
     const isValidLocationDetails = validateLocationDetails({
@@ -364,7 +378,15 @@ useEffect(() => {
                   placeholder={translate("Name_Here")}
                   defaultValue={locationName}
                   value={locationName}
-                  onChange={(e) => setLocationName(e.target.value)}
+                  onChange={(e) => {
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                    }
+                    setLocationName(e.target.value)}}
                 />
               </Form.Group>
             </Col>

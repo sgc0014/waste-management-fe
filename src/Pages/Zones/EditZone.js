@@ -1,13 +1,14 @@
 import { Button, Col, Form, Modal, Row } from 'react-bootstrap';
 import MapboxPolygon from '../../Components/Map/MapboxPolygon';
 import { Wrapper } from '@googlemaps/react-wrapper';
-import { CheckIsItAccessible } from '../../Helper';
+import { CheckIsItAccessible, containsForbiddenSymbols,  } from '../../Helper';
 import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
 import zoneIcon from '../../assets/images/activity_zone.svg';
 import deleteIcon from '../../assets/images/delete.svg';
 import { translate } from '../../helpers/common';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllCitiesByCustomer } from '@/Redux/Action/cityAction';
+import { toast } from 'react-toastify';
 
 export const EditZone = ({
   EditZoneName,
@@ -76,7 +77,11 @@ export const EditZone = ({
               type="text"
               placeholder="Zone A"
               value={EditZoneName}
-              onChange={(e) => setEditZoneName(e.target.value)}
+              onChange={(e) => {
+                if (containsForbiddenSymbols(e.target.value)) {
+                  toast.error(translate("Forbidden symbol detected. Please remove it"));
+                }
+                setEditZoneName(e.target.value)}}
               readOnly={!MapEditMode}
             />
           </Form.Group>
@@ -129,7 +134,12 @@ export const EditZone = ({
                   <Button
                     variant=""
                     className="zone-btn-save"
-                    onClick={saveModelHandleShow}
+                    onClick={()=> {
+                        if (containsForbiddenSymbols(EditZoneName)) {
+                          toast.error(translate("Forbidden symbol detected. Please remove it"));
+                          return
+                        }
+                      saveModelHandleShow()}}
                     disabled={!MapEditMode}
                   >
                     {translate('Save')}

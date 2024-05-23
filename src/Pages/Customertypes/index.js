@@ -35,7 +35,7 @@ import {
   getZoneGroupList,
   getAllZonesWithLimitedData,
 } from "../../Redux/Action/zoneAction.js";
-import { CheckIsItAccessible } from "../../Helper.js";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper.js";
 import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
@@ -245,6 +245,14 @@ function Customertypes() {
   }, [successUpdatedCustomerType]);
 
   const handleSaveCustomer = (buttonType) => {
+    if (containsForbiddenSymbols(CustName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     setButtonType(buttonType);
     let requiredCheck = false;
     if (CustName === "") {
@@ -703,7 +711,15 @@ function Customertypes() {
                   <Form.Control
                     type="name"
                     placeholder={translate("Name_Here")}
-                    onChange={(e) => setCustName(e.target.value)}
+                    onChange={(e) => {
+                      if (containsForbiddenSymbols(e.target.value)) {
+                        toast.error(
+                          translate(
+                            "Forbidden symbol detected in name. Please remove it"
+                          )
+                        );
+                      }
+                      setCustName(e.target.value)}}
                     value={CustName}
                     readOnly={ActionType === "view"}
                   />

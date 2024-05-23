@@ -6,7 +6,7 @@ import FloatingLabel from "react-bootstrap/FloatingLabel";
 
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 
 import {
   AddVehicleType,
@@ -89,6 +89,14 @@ function AddLocationTypeModal(props) {
     return true;
   };
   function createLocationTypes() {
+    if (containsForbiddenSymbols(vehicleTypeName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const isValidLocationTypeDetails = validateLocationTypeDetails({
       vehicleTypeName,
       disposalType,
@@ -161,7 +169,15 @@ function AddLocationTypeModal(props) {
                   name="nameLocationType"
                   placeholder={translate("Name_Here")}
                   value={vehicleTypeName}
-                  onChange={(e) => setVehicleTypeName(e.target.value)}
+                  onChange={(e) => {
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                    }
+                    setVehicleTypeName(e.target.value)}}
                 />
               </Form.Group>
             </Col>

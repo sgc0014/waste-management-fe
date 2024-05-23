@@ -13,7 +13,7 @@ import {
 } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import Header from '../../Components/Header'
-import { CheckIsItAccessible } from '../../Helper.js'
+import { CheckIsItAccessible, containsForbiddenSymbols } from '../../Helper.js'
 import { MdOutlineAdd } from 'react-icons/md'
 import { BiSearch } from 'react-icons/bi'
 import { HiFilter } from 'react-icons/hi'
@@ -387,6 +387,15 @@ function Vehicles () {
 
   const handleSaveVehicle = buttonType => {
     setButtonType(buttonType)
+
+    if (containsForbiddenSymbols(VehicleName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const validateStatus = validateVehicleDetails({
       VehicleName,
       VehicleType,
@@ -763,6 +772,14 @@ function Vehicles () {
   //END DELETE SELECTED  VEHICLE
   /* update vehicle */
   const handleUpdateVehicle = () => {
+    if (containsForbiddenSymbols(VehicleName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const validateStatus = validateVehicleDetails({
       VehicleName,
       VehicleType,
@@ -1092,7 +1109,15 @@ function Vehicles () {
                             type='name'
                             placeholder=''
                             value={VehicleName}
-                            onChange={e => setVehicleName(e.target.value)}
+                            onChange={e =>{
+                              if (containsForbiddenSymbols(e.target.value)) {
+                                toast.error(
+                                  translate(
+                                    "Forbidden symbol detected in name. Please remove it"
+                                  )
+                                );
+                              }
+                              setVehicleName(e.target.value)}}
                             readOnly={ActionType === 'view'}
                           />
                         </Form.Group>

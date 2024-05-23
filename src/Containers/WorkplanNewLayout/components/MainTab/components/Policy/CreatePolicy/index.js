@@ -32,6 +32,7 @@ import ThresholdAdd from "../components/Threshold/AddThreshold";
 import { AddMoreTypes } from "../AddMoreTypes";
 import { AddPolicyTo } from "../AddPolicyTo";
 import { getAllContainersCount } from "@/API/Container/Container";
+import { containsForbiddenSymbols } from "@/Helper";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -283,7 +284,15 @@ function CreatePolicy({
                       placeholder="Policy 01"
                       fullWidth
                       value={enteredName}
-                      onChange={(e) => setEnteredName(e.target.value)}
+                      onChange={(e) =>{
+                        if (containsForbiddenSymbols(e.target.value)) {
+                          toast.error(
+                            translate(
+                              "Forbidden symbol detected in name. Please remove it"
+                            )
+                          );
+                        }
+                         setEnteredName(e.target.value)}}
                     />
                   </Stack>
                   <Stack gap={"4px"} width={"100%"}>
@@ -396,6 +405,14 @@ function CreatePolicy({
                 </Stack>
                 <Button
                   onClick={() => {
+                    if (containsForbiddenSymbols(enteredName)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                      return
+                    }
                     if (!checkIfInValidPolicy) {
                       setPolicyMode("view");
                       setDisableField(false);
