@@ -748,6 +748,7 @@ function VehicleGroups() {
               tempzone.push({ id: data.id, name: data.name })
           );
         });
+     
 
       singleVehicleGroup?.link_object &&
         singleVehicleGroup?.link_object.forEach((objectdata) => {
@@ -789,8 +790,8 @@ function VehicleGroups() {
               tempcustomer.push({ id: data.id, name: data.customer_name })
           );
         });
-      setRegion([]);
-      setSite([]);
+      setRegion(tempVehicleRegion);
+      setSite(tempVehicleSite);
       setVehicleZone([...tempzone]);
       setVehicleCity([...tempCity]);
       setSelectedVehicle([...tempVehicles]);

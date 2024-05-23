@@ -16,11 +16,13 @@ import { CheckIsItAccessible } from "../../Helper";
 import ViewGroupModal from "./ViewGroupModal";
 import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
 import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect";
+import { getSingleLocation } from "@/Redux/Action/locationAction";
 
 function ViewLocationModel(props) {
   const { locationDetails } = props;
   const dispatch = useDispatch();
 
+  const { singlelocationDetail } = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
@@ -65,6 +67,11 @@ function ViewLocationModel(props) {
     });
   };
   useEffect(() => {
+    if(locationDetails){
+     dispatch(getSingleLocation(locationDetails?.id))
+    }
+   }, [locationDetails])
+  useEffect(() => {
     if (latitude && longitude) {
       getAddressFromLatLng(latitude, longitude);
       setCoords({
@@ -74,42 +81,45 @@ function ViewLocationModel(props) {
     }
   }, [latitude, longitude]);
 
+
   useEffect(() => {
-    const customer_ids = locationDetails?.customer?.map((data) => data.id);
+    if(singlelocationDetail){
+
+    const customer_ids = singlelocationDetail?.customer?.map((data) => data.id);
     setCustomerIds(customer_ids);
-    setLocationName(locationDetails?.name);
-    setLocationType(locationDetails?.type?.name || "");
-    setDescription(locationDetails?.description);
-    setAddress(locationDetails?.address);
-    setRegion(locationDetails?.link_region ? [locationDetails?.link_region] : []);
-    setCities(locationDetails?.link_city ? [locationDetails?.link_city] : []);
-    setZones(locationDetails?.link_zone ? [locationDetails?.link_zone] : []);
-    setSite(locationDetails?.link_site ? [locationDetails?.link_site] : []);
-    setLatitude(locationDetails?.latitude);
-    setLongitude(locationDetails?.longitude);
-   
+    setLocationName(singlelocationDetail?.name);
+    setLocationType(singlelocationDetail?.type || "");
+    setDescription(singlelocationDetail?.description);
+    setAddress(singlelocationDetail?.address);
+    setRegion(
+      singlelocationDetail?.link_region ? [singlelocationDetail?.link_region] : []
+    );
+    setCities(singlelocationDetail?.link_city ? [singlelocationDetail?.link_city] : []);
+    setZones(singlelocationDetail?.link_zone ? [singlelocationDetail?.link_zone] : []);
+    setSite(singlelocationDetail?.link_site ? [singlelocationDetail?.link_site] : []);
     setCreatedBy(
-      locationDetails?.created_by?.username +
-      " " +
-      moment(locationDetails?.createdAt).format("DD-MM-YYYY")
+      singlelocationDetail?.created_by?.username +
+        " " +
+        moment(singlelocationDetail?.createdAt).format("DD-MM-YYYY")
     );
-    setGeofenceRadius(500);
+    setGeofenceRadius(singlelocationDetail?.geofence_radius ?? 500);
     setCoords({
-      lat: locationDetails?.latitude,
-      lng: locationDetails?.longitude,
+      lat: singlelocationDetail?.latitude,
+      lng: singlelocationDetail?.longitude,
     });
+    if (singlelocationDetail?.latitude != null) {
+      const fixedLatitude = parseFloat(Number(singlelocationDetail.latitude).toFixed(6));
+      setLatitude(fixedLatitude);
+    }
+    if (singlelocationDetail?.latitude != null) {
+      const fixedLongitude = parseFloat(Number(singlelocationDetail.longitude).toFixed(6));
+      setLongitude(fixedLongitude);
+    }
     setCustomerGroups(
-      customer_ids?.map((customerId) => {
-        let result = allCustomerNamesList?.find(
-          (data) => data.id === customerId
-        );
-        return {
-          id: result?.id,
-          name: result?.customer_name,
-        };
-      })
+      singlelocationDetail?.customer ? singlelocationDetail?.customer : []
     );
-  }, [locationDetails]);
+  }
+  }, [singlelocationDetail]);
 
 
   const handleAssignCities = (selectedTypeList = []) => {

@@ -163,7 +163,6 @@ function AddLocation(props) {
 
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
-    setZones([]);
 
     const cityIds = selectedTypeList.map(
       (selectedCityDetails) => selectedCityDetails.id
@@ -357,7 +356,7 @@ function AddLocation(props) {
                 selectedValues={entrance_point}
                 onSelect={(data) => handleAssignEntrancePoint(data)}
                 onRemove={(data) => handleAssignEntrancePoint(data)}
-              />
+              />x
             </Col>
             <Col lg={12} className="my-3">
               <Form.Label>{translate("Exit Point")}</Form.Label>

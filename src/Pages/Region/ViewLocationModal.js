@@ -17,14 +17,15 @@ import {
 } from "@/Redux/Action/locationAction.js";
 import { validateLocationDetails } from "@/helpers/Validation.js";
 import { translate } from "@/helpers/common.js";
-import { getRegionTypesList, saveRegion, updateSingleRegion } from "@/Redux/Action/regionAction";
+import { getRegionTypesList, getSingleRegion, saveRegion, updateSingleRegion } from "@/Redux/Action/regionAction";
+import { isEmpty } from "lodash";
 
 function AddLocation(props) {
   const dispatch = useDispatch();
   const { regionDetails } = props;
 
 
-  const { allRegionType, SuccessAddRegion } = useSelector((state) => state.regionReducer);
+  const { allRegionType, SuccessAddRegion,singleRegion } = useSelector((state) => state.regionReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
@@ -51,18 +52,27 @@ function AddLocation(props) {
     setZones([])
     setCustomerGroups([]);
   };
+
   useEffect(() => {
-    setCustomerGroups(regionDetails?.customer ?? []);
-    setName(regionDetails?.name);
-    setLocationType(regionDetails?.type?.id || "");
-    setDescription(regionDetails?.description);
-    setCities(regionDetails?.city ?? [])
-    setZones(regionDetails?.zone ?? [])
-    setExit_point([regionDetails?.exit_point] ?? []);
-    setEntrance_point([regionDetails?.entrance_point] ?? []);
+    if (regionDetails && !isEmpty(regionDetails)) {
+      dispatch(getSingleRegion(regionDetails?.id));
+    } else {
+      resetForm();
+    }
+    return resetForm();
+  }, [regionDetails]);
+  useEffect(() => {
+    setCustomerGroups(singleRegion?.customer ?? []);
+    setName(singleRegion?.name);
+    setLocationType(singleRegion?.type?.id || "");
+    setDescription(singleRegion?.description);
+    setCities(singleRegion?.link_city ?? [])
+    setZones(singleRegion?.link_zone ?? [])
+    setExit_point([singleRegion?.exit_point] ?? []);
+    setEntrance_point([singleRegion?.entrance_point] ?? []);
    
 
-  }, [regionDetails]);
+  }, [singleRegion]);
 
   useEffect(() => {
     if (SuccessAddRegion.status === 201) {
