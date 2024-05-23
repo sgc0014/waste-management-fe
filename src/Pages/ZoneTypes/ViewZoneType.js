@@ -1,7 +1,8 @@
 import { Modal, Form, Row, Col, FloatingLabel, Button } from 'react-bootstrap';
-import { CheckIsItAccessible } from './../../Helper';
+import { CheckIsItAccessible, containsForbiddenSymbols } from './../../Helper';
 import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiSelect';
 import { translate } from '../../helpers/common';
+import { toast } from 'react-toastify';
 
 function ViewZoneTypeModal(props) {
   return (
@@ -40,7 +41,16 @@ function ViewZoneTypeModal(props) {
                   placeholder={translate("Name_Here")}
                   // defaultValue={nameEdit}
                   value={props.nameEdit}
-                  onChange={(e) => props.setNameEdit(e.target.value)}
+                  onChange={(e) =>{
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                    
+                    }
+                    props.setNameEdit(e.target.value)}}
                   readOnly={props.viewAction}
                 />
               </Form.Group>
@@ -126,7 +136,16 @@ function ViewZoneTypeModal(props) {
             <Button
               className="btn-fill"
               variant=""
-              onClick={props.editZoneType}
+              onClick={()=>{
+                if (containsForbiddenSymbols(props?.nameEdit)) {
+                  toast.error(
+                    translate(
+                      "Forbidden symbol detected in name. Please remove it"
+                    )
+                  );
+                  return;
+                }
+                props.editZoneType()}}
             >
               {translate('Save')}
             </Button>
@@ -136,6 +155,14 @@ function ViewZoneTypeModal(props) {
                 className="btn-fill"
                 variant=""
                 onClick={() => {
+                  if (containsForbiddenSymbols(props?.nameEdit)) {
+                    toast.error(
+                      translate(
+                        "Forbidden symbol detected in name. Please remove it"
+                      )
+                    );
+                    return;
+                  }
                   props.handleLocationEdit(props.editId, 'Edit');
                 }}
               >

@@ -1,8 +1,9 @@
-import { Modal, Form, Row, Col, Button } from 'react-bootstrap';
-import FloatingLabel from 'react-bootstrap/FloatingLabel';
-import { CheckIsItAccessible } from './../../Helper';
-import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiSelect';
-import { translate } from '../../helpers/common';
+import { Modal, Form, Row, Col, Button } from "react-bootstrap";
+import FloatingLabel from "react-bootstrap/FloatingLabel";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "./../../Helper";
+import CustomMultiSelect from "./../../Components/CustomMultiSelect/CustomMultiSelect";
+import { translate } from "../../helpers/common";
+import { toast } from "react-toastify";
 
 function AddZoneTypeModel(props) {
   return (
@@ -10,39 +11,48 @@ function AddZoneTypeModel(props) {
       className="new-wastemgmt-model"
       show={props.show}
       onHide={props.handleClose}
-      dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+      dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate('Add_New_Zone_Type')}</Modal.Title>
+        <Modal.Title>{translate("Add_New_Zone_Type")}</Modal.Title>
       </Modal.Header>
       <Modal.Body
-        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+        dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
       >
         <Form>
           <Row>
             <Col lg={6}>
               <Form.Group className="zone-type-name" controlId="">
                 <Form.Label>
-                  {translate('Zone_Type_Name')}
+                  {translate("Zone_Type_Name")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder={translate('Name_Here')}
+                  placeholder={translate("Name_Here")}
                   value={props.zoneTypesName}
-                  onChange={(e) => props.setZoneTypesName(e.target.value)}
+                  onChange={(e) => {
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                    }
+                    props.setZoneTypesName(e.target.value);
+                  }}
                 />
               </Form.Group>
             </Col>
 
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>{translate('Description')} </Form.Label>
+                <Form.Label>{translate("Description")} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
                     placeholder="Short_Description_Here_(50_words)"
-                    style={{ height: '100px' }}
+                    style={{ height: "100px" }}
                     value={props.zoneTypesDescription}
                     onChange={(e) =>
                       props.setZoneTypesDescription(e.target.value)
@@ -51,10 +61,10 @@ function AddZoneTypeModel(props) {
                 </FloatingLabel>
               </Form.Group>
             </Col>
-            {CheckIsItAccessible('assignCustomer', 'customer') && (
+            {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
                 <Form.Label>
-                  {translate('Assign_Customer(s)_to_Zone(s)')}
+                  {translate("Assign_Customer(s)_to_Zone(s)")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <CustomMultiSelect
@@ -70,27 +80,37 @@ function AddZoneTypeModel(props) {
         </Form>
       </Modal.Body>
       <Modal.Footer
-        dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
+        dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
       >
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={props.handleClose}>
-            {translate('Cancel')}
+            {translate("Cancel")}
           </Button>
         </div>
         <div className="model-footer-right">
           <Button
             className="btn-outline"
             variant=""
-            onClick={() => props.createZoneTypes('save&add')}
+            onClick={() => props.createZoneTypes("save&add")}
           >
-            {translate('Save_&_Add_Another')}
+            {translate("Save_&_Add_Another")}
           </Button>
           <Button
             className="btn-fill"
             variant=""
-            onClick={() => props.createZoneTypes('save')}
+            onClick={() => {
+              if (containsForbiddenSymbols(props?.zoneTypesName)) {
+                toast.error(
+                  translate(
+                    "Forbidden symbol detected in name. Please remove it"
+                  )
+                );
+                return;
+              }
+              props.createZoneTypes("save");
+            }}
           >
-            {translate('Save')}
+            {translate("Save")}
           </Button>
         </div>
       </Modal.Footer>

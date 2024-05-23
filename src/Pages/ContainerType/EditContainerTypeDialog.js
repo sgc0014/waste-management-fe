@@ -13,7 +13,7 @@ import {
 } from "../../Redux/Action/types";
 import { toast } from "react-toastify";
 import { validateContainerTypeDetails } from "../../helpers/Validation";
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import { Col, Form } from "react-bootstrap";
 import { translate } from "../../helpers/common";
 import { CurrencyInput } from "../../Components/Currency";
@@ -42,6 +42,14 @@ export const EditContainerTypeDialog = (props) => {
 
   const onHandleSubmit = (e) => {
     e.preventDefault();
+    if (containsForbiddenSymbols(form?.name)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const validationStatus = validateContainerTypeDetails(form);
     if (validationStatus) {
       const customer = [];
@@ -171,8 +179,15 @@ export const EditContainerTypeDialog = (props) => {
                         id=""
                         className="form-control"
                         value={form?.name}
-                        onChange={(e) =>
-                          onHandleChange(e?.target?.name, e?.target?.value)
+                        onChange={(e) =>{
+                          if (containsForbiddenSymbols(e.target.value)) {
+                            toast.error(
+                              translate(
+                                "Forbidden symbol detected in name. Please remove it"
+                              )
+                            );
+                          }
+                          onHandleChange(e?.target?.name, e?.target?.value)}
                         }
                       />
                     </div>

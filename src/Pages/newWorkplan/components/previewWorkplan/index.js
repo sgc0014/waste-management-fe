@@ -55,6 +55,7 @@ import moment from "moment";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import PolicyTab from "./components/PolicyTab";
+import { containsForbiddenSymbols } from "@/Helper";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -409,6 +410,13 @@ function PreviewWorkplan() {
     selectedPolicy,
   } = useSelector((state) => state.workplanReducer);
 const saveWorkplanAndExecute=()=>{
+  if (containsForbiddenSymbols(wpName)) {
+    toast.error(
+      translate(
+        "Forbidden symbol detected in name. Please remove it"
+      )
+    );
+  }
   dispatch(
     setWorkplanAllFilter({
       workplanName: wpName,
@@ -437,6 +445,14 @@ const saveWorkplanAndExecute=()=>{
 
 }
   const saveWorkplanStart = () => {
+    if (containsForbiddenSymbols(wpName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return
+    }
     dispatch(
       setWorkplanAllFilter({
         workplanName: wpName,
@@ -1320,7 +1336,15 @@ const saveWorkplanAndExecute=()=>{
                     <StyledTextField
                       placeholder={translate("Workplan")}
                       value={wpName}
-                      onChange={(e) => setWPName(e.target.value)}
+                      onChange={(e) => {
+                        if (containsForbiddenSymbols(e.target.value)) {
+                          toast.error(
+                            translate(
+                              "Forbidden symbol detected in name. Please remove it"
+                            )
+                          );
+                        }
+                        setWPName(e.target.value)}}
                       sx={{ flex: "1" }}
                     ></StyledTextField>
                     <button
@@ -1379,7 +1403,15 @@ const saveWorkplanAndExecute=()=>{
                     <StyledTextField
                       placeholder={translate("Workplan")}
                       value={wpName}
-                      onChange={(e) => setWPName(e.target.value)}
+                      onChange={(e) =>{
+                        if (containsForbiddenSymbols(e.target.value)) {
+                          toast.error(
+                            translate(
+                              "Forbidden symbol detected in name. Please remove it"
+                            )
+                          );
+                        }
+                        setWPName(e.target.value)}}
                       sx={{ flex: "1" }}
                     ></StyledTextField>
                     <button

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Col, Form } from "react-bootstrap";
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { translate } from "../../helpers/common";
 import { useDispatch, useSelector } from "react-redux";
@@ -100,6 +100,14 @@ export const AddContainerTypeDialog = (props) => {
   };
 
   const onHandleSubmit = async (type) => {
+    if (containsForbiddenSymbols(form?.name)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const validationStatus = await validateContainerTypeDetails(form);
     if (validationStatus) {
       setDisableSave(true);
@@ -197,9 +205,18 @@ export const AddContainerTypeDialog = (props) => {
                         type="text"
                         id=""
                         className="form-control"
-                        value={form?.name}
-                        onChange={(e) =>
-                          onHandleChange(e?.target?.name, e?.target?.value)
+                        value={form?.name
+                        }
+                        onChange={(e) =>{
+                          if (containsForbiddenSymbols(e.target.value)) {
+                            toast.error(
+                              translate(
+                                "Forbidden symbol detected in name. Please remove it"
+                              )
+                            );
+                           
+                          }
+                          onHandleChange(e?.target?.name, e?.target?.value)}
                         }
                       />
                     </div>

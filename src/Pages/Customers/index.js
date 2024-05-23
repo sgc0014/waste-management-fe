@@ -10,7 +10,7 @@ import {
   Table,
   Dropdown,
 } from "react-bootstrap";
-import { CheckIsItAccessible } from "../../Helper.js";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper.js";
 import { BiSearch } from "react-icons/bi";
 import moment from "moment";
 import { HiFilter } from "react-icons/hi";
@@ -328,6 +328,14 @@ function Customers() {
     return true;
   };
   const handleSaveCustomer = (buttonType) => {
+    if (containsForbiddenSymbols(CustName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     setButtonType(buttonType);
     const validateStatus = validateCustomerDetails({
       CustName,
@@ -390,6 +398,14 @@ function Customers() {
   }, [successAddCustomer]);
 
   const handleUpdateCustomer = () => {
+    if (containsForbiddenSymbols(CustName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const validateStatus = validateCustomerDetails({
       CustName,
       CustType,
@@ -535,7 +551,15 @@ function Customers() {
                           <Form.Control
                             type="name"
                             placeholder={translate("Name_Here")}
-                            onChange={(e) => setCustName(e.target.value)}
+                            onChange={(e) => {
+                              if (containsForbiddenSymbols(e.target.value)) {
+                                toast.error(
+                                  translate(
+                                    "Forbidden symbol detected in name. Please remove it"
+                                  )
+                                );
+                              }
+                              setCustName(e.target.value)}}
                             value={CustName}
                             readOnly={ActionType === "view"}
                           />

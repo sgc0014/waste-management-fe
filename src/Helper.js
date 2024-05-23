@@ -673,3 +673,14 @@ export const countries = [
   { code: 'ZM', label: 'Zambia', phone: '260' },
   { code: 'ZW', label: 'Zimbabwe', phone: '263' }
 ];
+
+ const forbiddenSymbols = `“';[]{}\\/?,<>+-+=*%#@~^\`&`;
+
+ export const containsForbiddenSymbols = (input) => {
+  for (let char of input) {
+    if (forbiddenSymbols.includes(char)) {
+      return true;
+    }
+  }
+  return false;
+};

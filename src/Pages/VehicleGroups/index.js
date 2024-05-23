@@ -13,7 +13,7 @@ import {
 } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import Header from "../../Components/Header";
-import { CheckIsItAccessible } from "../../Helper.js";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper.js";
 import { MdOutlineAdd } from "react-icons/md";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
@@ -426,6 +426,14 @@ function VehicleGroups() {
   };
   const handleSaveVehicleGroup = (buttonType) => {
     setButtonType(buttonType);
+    if (containsForbiddenSymbols(VehicleGroupName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const validateStatus = validateVehicleGroupDetails({
       VehicleGroupName,
       SelectedVehicle,
@@ -529,6 +537,14 @@ function VehicleGroups() {
   }, [successAddedVehicleGroup]);
 
   const handleUpdateVehicleGroup = () => {
+    if (containsForbiddenSymbols(VehicleGroupName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const validateStatus = validateVehicleGroupDetails({
    
       VehicleGroupName,
@@ -1050,8 +1066,15 @@ function VehicleGroups() {
                             placeholder={translate("Name_Here")}
                             readOnly={ActionType === "view"}
                             value={VehicleGroupName}
-                            onChange={(e) =>
-                              setVehicleGroupName(e.target.value)
+                            onChange={(e) =>{
+                              if (containsForbiddenSymbols(e.target.value)) {
+                                toast.error(
+                                  translate(
+                                    "Forbidden symbol detected in name. Please remove it"
+                                  )
+                                );
+                              }
+                              setVehicleGroupName(e.target.value)}
                             }
                           />
                         </Form.Group>
