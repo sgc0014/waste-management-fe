@@ -134,10 +134,9 @@ function AddLocation(props) {
       setEntrance_point([singleSite?.entrance_point] ?? []);
       const customerIds =
         singleSite?.customer && singleSite?.customer.map((el) => el?.id);
-
+console.log('customerIds',customerIds)
       if (
-        customerIds.length > 0 &&
-        CheckIsItAccessible("assignCustomer", "customer")
+        customerIds.length > 0
       ) {
         dispatch(getSiteTypesListByCustomer(customerIds));
         dispatch(allZoneByCustomer(customerIds));
@@ -184,9 +183,7 @@ function AddLocation(props) {
 
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
-    setZones([])
-    setRegion([])
-
+   
 
     const cityIds = selectedTypeList.map(
       (selectedCityDetails) => selectedCityDetails.id
@@ -194,7 +191,6 @@ function AddLocation(props) {
   };
   const handleAssignZones = (selectedZoneList = []) => {
     setZones(selectedZoneList);
-    setRegion([])
 
 
     const ZoneIds = selectedZoneList.map(
