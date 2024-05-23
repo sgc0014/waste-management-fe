@@ -127,7 +127,6 @@ function AddLocation(props) {
 
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
-    setZones([]);
 
     const cityIds = selectedTypeList.map(
       (selectedCityDetails) => selectedCityDetails.id

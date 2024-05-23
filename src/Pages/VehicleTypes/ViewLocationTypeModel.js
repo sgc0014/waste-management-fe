@@ -1,15 +1,18 @@
 import moment from 'moment';
 import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Col, Form, Modal, Row, Button } from 'react-bootstrap';
 import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
 import FloatingLabel from 'react-bootstrap/FloatingLabel';
 import { CheckIsItAccessible } from '../../Helper';
 import { translate } from '../../helpers/common';
+import { getSingleVehicleType } from '@/Redux/Action/fleetTypeAction';
+import { isEmpty } from 'lodash';
 
 function ViewLocationTypeModel(props) {
+  const dispatch = useDispatch()
   const { locationTypeDetails } = props;
-  const { addNewVehicleTypeSucess, allVehicleManufacturer } = useSelector((state) => state.fleetTypeReducer);
+  const { singleVehicleType, allVehicleManufacturer } = useSelector((state) => state.fleetTypeReducer);
 
 
   const [locationDescription, setLocationDescription] = useState("");
@@ -26,25 +29,38 @@ function ViewLocationTypeModel(props) {
 
 
 
+  useEffect(() => {
+   
+    if(locationTypeDetails){
+      dispatch(getSingleVehicleType(locationTypeDetails?.id))
+    }
 
+  }, [locationTypeDetails]);
 
   useEffect(() => {
-    setVehicleTypeName(locationTypeDetails?.name);
-    setDisposalType(locationTypeDetails?.disposal_type || []);
+    if(singleVehicleType && !isEmpty(singleVehicleType)){
 
+    
+    setVehicleTypeName(singleVehicleType?.name);
+    setDisposalType(singleVehicleType?.disposal_type || []);
     setCustomerGroups(
-      locationTypeDetails?.customer?.map((data) => ({
+      singleVehicleType?.customer?.map((data) => ({
         id: data.id,
         name: data.customer_name,
       })));
-    setTruckMinWeight(locationTypeDetails?.truck_min_weight)
-    setTruckMaxWeight(locationTypeDetails?.truck_max_weight)
-    if (locationTypeDetails?.vehicle_manufacturer) {
-      setManufacturer([locationTypeDetails?.vehicle_manufacturer])
+    setTruckMinWeight(singleVehicleType?.truck_min_weight)
+    setTruckMaxWeight(singleVehicleType?.truck_max_weight)
+    setDescription(singleVehicleType?.description)
+    if (singleVehicleType?.vehicle_manufacturer) {
+      setManufacturer([singleVehicleType?.vehicle_manufacturer])
     }
 
+   
+  }
 
-  }, [locationTypeDetails]);
+  
+
+  }, [singleVehicleType]);
 
   function handleHideViewLocationDetailsModel() { props.onHide() }
   function handleCancelLocationTypeDetailsView() { props.onCancel() }
