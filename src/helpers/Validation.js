@@ -440,7 +440,8 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
     currency,
     full_alarm,
     empty_alarm,
-    customer
+    customer,
+    containers
   } = containerGroupProps;
 
   if (name === '') {
@@ -469,6 +470,10 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
 
   if (parseInt(full_alarm) < 0 || parseInt(full_alarm) > 100) {
     toast.error('Please enter valid value from (0-100)');
+    return false;
+  }
+  if (containers.length === 0) {
+    toast.error('Please select atleast one containers.');
     return false;
   }
 
