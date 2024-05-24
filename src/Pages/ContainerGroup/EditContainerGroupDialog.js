@@ -136,7 +136,9 @@ export const EditContainerGroupDialog = (props) => {
       );
       return;
     }
-    const validationStatus = validateContainerGroupDetails(form);
+    const validationStatus = validateContainerGroupDetails({...form,
+      containers: selectedContainer.map((el) => el?.id)
+    });
     if (validationStatus) {
       let customer = [];
       if (form?.customer.length > 0) {
