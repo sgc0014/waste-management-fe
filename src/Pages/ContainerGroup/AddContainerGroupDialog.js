@@ -163,7 +163,9 @@ export const AddContainerGroupDialog = (props) => {
       );
       return;
     }
-    const validationStatus = await validateContainerGroupDetails(form);
+    const validationStatus = await validateContainerGroupDetails({...form,
+    
+      containers: selectedContainer.map((el) => el?.id),});
     if (validationStatus) {
       setDisableSave(true);
       let customer = [];
@@ -177,8 +179,8 @@ export const AddContainerGroupDialog = (props) => {
 
       addContainerGroup({
         ...form,
-        customer,
-        containers: selectedContainer.map((el) => el?.id),
+
+      containers: selectedContainer.map((el) => el?.id),
       })
         .then(async (response) => {
           await getAllContainerGroupList();
