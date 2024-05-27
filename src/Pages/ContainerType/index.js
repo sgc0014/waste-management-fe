@@ -543,8 +543,12 @@ const Test = () => {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
-                                        setViewContainerTypeDialogShow(true);
-                                        setSingleContainerType(item);
+                                        
+                                        getSingleContainerTypeDetail(item?.id).then(res=>{
+                                          setSingleContainerType(res?.data);
+                                          setViewContainerTypeDialogShow(true);
+
+                                        })
                                       }}
                                     >
                                       {translate("View")}
