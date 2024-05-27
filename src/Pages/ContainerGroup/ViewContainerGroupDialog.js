@@ -15,7 +15,7 @@ import {
   updateSingleContainerGroup,
 } from "../../API/Container/ContainerGroup";
 import { toast } from "react-toastify";
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import { translate } from "../../helpers/common";
 import { CurrencyInput } from "../../Components/Currency";
 import { Form } from "react-bootstrap";
@@ -30,14 +30,17 @@ import {
   getAllSitesWithLimitedData,
   getSiteLinked,
 } from "@/Redux/Action/siteAction";
-import { getAllContainers } from "@/API/Container/Container";
-import { allZoneByCustomer, getLinkedZone } from "@/Redux/Action/zoneAction";
+import { getAllContainersLimited } from "@/API/Container/Container";
+import { allZoneByCustomer, getAllZonesWithLimitedData, getLinkedZone } from "@/Redux/Action/zoneAction";
 import {
   getAllCitiesByCustomer,
+  getAllCitiesWithLimitedData,
   getCityLinked,
 } from "@/Redux/Action/cityAction";
 import { getLocationByCustomer } from "@/Redux/Action/locationAction";
 import SelectInput from "@/Components/SelectInput";
+import _ from "lodash";
+
 
 export const ViewContainerGroupDialog = (props) => {
   const dispatch = useDispatch();
@@ -121,25 +124,21 @@ export const ViewContainerGroupDialog = (props) => {
       });
   };
 
-  useEffect(() => {
-    if (customerGroups && customerGroups.length) {
-      const customerIds = customerGroups.map((customer) => customer.id);
-      allContainersByCustomer(customerIds)
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
-            payload: response?.data?.results,
-          });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
-    }
-  }, [customerGroups]);
 
   const onHandleSubmit = (e) => {
+    
     e.preventDefault();
-    const validationStatus = validateContainerGroupDetails(form);
+    if (containsForbiddenSymbols(form?.name)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
+    const validationStatus = validateContainerGroupDetails({...form,
+      containers: selectedContainer.map((el) => el?.id)
+    });
     if (validationStatus) {
       let customer = [];
       if (form?.customer.length > 0) {
@@ -171,7 +170,7 @@ export const ViewContainerGroupDialog = (props) => {
           await getAllContainerGroupList();
 
           props?.setSingleContainerGroup({});
-          toast.success("Container Type Updated Successfully!");
+          toast.success("Container Group Updated Successfully!");
         })
         .catch((err) => {
           toast.error(
@@ -190,86 +189,89 @@ export const ViewContainerGroupDialog = (props) => {
       props?.onHide();
     }
   };
-
   useEffect(() => {
-    getContainerTypeLimited()
-      .then((response) => {
-        dispatch({
-          type: ALL_CONTAINER_TYPE,
-          payload: response?.data,
+    if (_.isEmpty(allContainerType)) {
+      getContainerTypeLimited()
+        .then((response) => {
+          dispatch({
+            type: ALL_CONTAINER_TYPE,
+            payload: response?.data,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong please try again");
         });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong please try again");
-      });
-    dispatch(getAllRegionWithLimitedData());
-    dispatch(getAllSitesWithLimitedData());
-
-    getAllContainers(1, 100)
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
+    }
+    if (Region && _.isEmpty(Region) && customerGroups.length === 0) {
+      dispatch(getAllRegionWithLimitedData());
+    }
+    if (Sites && _.isEmpty(Sites) && customerGroups.length === 0) {
+      dispatch(getAllSitesWithLimitedData());
+    }
+    if (Cities && _.isEmpty(Cities) && customerGroups.length === 0) {
+      dispatch(getAllCitiesWithLimitedData());
+    }
+    if (Zones && _.isEmpty(Zones) && customerGroups.length === 0) {
+      dispatch(getAllZonesWithLimitedData());
+    }
+    if (_.isEmpty(allContainers) && customerGroups.length === 0) {
+      getAllContainersLimited(1, 99999999)
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong, please try again");
         });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong, please try again");
-      });
+    }
   }, []);
+
+  
   useEffect(() => {
-    if (VehicleCustomer && VehicleCustomer.length) {
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
+    if (customerGroups && customerGroups.length) {
+      const customerIds = customerGroups.map((customer) => customer.id);
       dispatch(allZoneByCustomer(customerIds));
       dispatch(getLocationByCustomer(customerIds.join(",")));
       dispatch(getAllCitiesByCustomer(customerIds));
       dispatch(allRegionByCustomer(customerIds));
       dispatch(allSiteByCustomer(customerIds));
+      getAllContainersLimited(
+        1,
+        99999999,
+        customerGroups ? customerGroups?.map((el) => el?.id)?.join(",") : null,
+        selectedContainerType
+          ? selectedContainerType?.map((el) => el?.id)?.join(",")
+          : null,
+        null,
+  
+        containerName,
+        null,
+  
+        selectedSiteId ? selectedSiteId?.map((el) => el?.id)?.join(",") : null,
+        selectedRegion ? selectedRegion?.map((el) => el?.id).join(",") : null,
+        selectedCity ? selectedCity?.map((el) => el?.id).join(",") : null,
+        selectedZone ? selectedZone?.map((el) => el?.id).join(",") : null
+      )
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
+          setLoading(false);
+        })
+        .catch((error) => {
+          toast.error("Something went wrong, please try again");
+          setLoading(false);
+        });
     }
-  }, [VehicleCustomer]);
+  }, [customerGroups]);
 
-  useEffect(() => {
-    if (selectedCity && selectedCity.length) {
-      const cityIds = selectedCity.map((v) => v.id);
-      const zoneIds = selectedZone.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      dispatch(getCityLinked(cityIds, customerIds));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [selectedCity]);
-
-  useEffect(() => {
-    if (selectedZone && selectedZone.length) {
-      const cityIds = selectedCity.map((v) => v.id);
-      const zoneIds = selectedZone.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!cityIds.length && dispatch(getCityLinked(cityIds, customerIds));
-      dispatch(getLinkedZone(zoneIds, customerIds));
-    }
-  }, [selectedZone]);
-
-  useEffect(() => {
-    if (selectedSiteId && selectedSiteId.length) {
-      const siteIds = selectedSiteId.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!siteIds.length && dispatch(getSiteLinked(siteIds, customerIds));
-    }
-  }, [selectedSiteId]);
-
-  useEffect(() => {
-    if (selectedRegion && selectedRegion.length) {
-      const regionIds = selectedRegion.map((v) => v.id);
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-
-      !!regionIds.length && dispatch(getRegionLinked(regionIds, customerIds));
-    }
-  }, [selectedRegion]);
+  
 
   const handleAddOption = (data, type) => {
     if (type === "container_type") {
-      console.log("addremove", data);
       setSelectedContainerType(data);
     }
     if (type === "city") {
@@ -314,10 +316,11 @@ export const ViewContainerGroupDialog = (props) => {
   const handleSetFilter = (e) => {
     e.preventDefault();
     setLoading(true);
-    getAllContainers(
+    getAllContainersLimited(
       1,
-      100,
-      null,
+      9999999,
+      customerGroups ? customerGroups?.map((el) => el?.id)?.join(",") : null,
+
       selectedContainerType
         ? selectedContainerType?.map((el) => el?.id)?.join(",")
         : null,
@@ -349,7 +352,11 @@ export const ViewContainerGroupDialog = (props) => {
     setSelectedRegion([]);
     setSelectedSiteId([]);
     setContainerName("");
-    getAllContainers(1, 100)
+    getAllContainersLimited(
+      1,
+      9999999,
+      customerGroups ? customerGroups?.map((el) => el?.id)?.join(",") : null
+    )
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_SUCCESS,
@@ -372,7 +379,7 @@ export const ViewContainerGroupDialog = (props) => {
         <div className="modal-content">
           <div className="modal-header">
             <div className="modal-title h4">
-              {translate("Edit Container Group")}
+              {translate("View Container Group")}
             </div>
             <button
               type="button"
@@ -400,7 +407,8 @@ export const ViewContainerGroupDialog = (props) => {
                       id=""
                       className="form-control"
                       onChange={(e) =>
-                        onHandleChange(e.target.name, e.target.value)
+                        {
+                        }
                       }
                       value={form?.name}
                     />
@@ -422,11 +430,8 @@ export const ViewContainerGroupDialog = (props) => {
                           id=""
                           className="form-control"
                           value={form?.collection_cost}
-                          onChange={(e) =>
-                            onHandleChange(
-                              e.target.name,
-                              Number.parseFloat(e.target.value)
-                            )
+                          onChange={(e) =>{}
+                          
                           }
                         />
                       </div>
@@ -434,8 +439,7 @@ export const ViewContainerGroupDialog = (props) => {
                       <div className="col-lg-5">
                         <CurrencyInput
                           currency={form?.currency}
-                          setCurrency={(key, value) =>
-                            onHandleChange(key, value)
+                          setCurrency={(key, value) =>{}
                           }
                         />
                       </div>
@@ -457,8 +461,7 @@ export const ViewContainerGroupDialog = (props) => {
                         max="100"
                         className="form-control"
                         value={form?.full_alarm}
-                        onChange={(e) =>
-                          onHandleChange(e.target.name, e.target.value)
+                        onChange={(e) =>{}
                         }
                       />
                       <span className="">%</span>
@@ -480,8 +483,7 @@ export const ViewContainerGroupDialog = (props) => {
                         max="100"
                         className="form-control"
                         value={form?.empty_alarm}
-                        onChange={(e) =>
-                          onHandleChange(e.target.name, e.target.value)
+                        onChange={(e) =>{}
                         }
                       />
                       <span className="">%</span>
@@ -500,8 +502,6 @@ export const ViewContainerGroupDialog = (props) => {
                       displayValue={"customer_name"}
                       selectedValues={customerGroups}
                       onApply={(data) => {
-                        handleAssignCustomer(data);
-                        setVehicleCustomer(data);
                       }}
                     />
                   </div>
@@ -531,7 +531,7 @@ export const ViewContainerGroupDialog = (props) => {
                           displayValue={"name"}
                           selectedValues={selectedContainer}
                           onApply={(data) => {
-                            handleAddOption(data, "container");
+                         
                           }}
                         />
                       </div>
@@ -550,18 +550,11 @@ export const ViewContainerGroupDialog = (props) => {
                         title={"City"}
                         selectedValues={selectedCity}
                         onSelect={(data) => {
-                          if (
-                            CheckIsItAccessible("assignCustomer", "customer") &&
-                            customerGroups.length === 0
-                          ) {
-                            toast.error("Please select a customer.");
-                            return;
-                          }
+                         
 
-                          handleAddOption(data, "city");
+                        
                         }}
                         onRemove={(data) => {
-                          handleRemoveOption(data, "city");
                         }}
                         onIt={true}
                       />
@@ -571,28 +564,19 @@ export const ViewContainerGroupDialog = (props) => {
                     <div>
                       <CustomMultiSelect
                         options={
-                          selectedCity.length !== 0
-                            ? selectedCityDetails?.results?.linked_zones
-                            : customerGroups.length === 0
+                          customerGroups.length === 0
                             ? Zones
-                            : allZone
+                            : allZone?.results
+                            
                         }
                         displayValue="name"
                         placeholder={"Zone"}
                         title={"Zone"}
                         selectedValues={selectedZone}
                         onSelect={(data) => {
-                          if (
-                            CheckIsItAccessible("assignCustomer", "customer") &&
-                            customerGroups.length === 0
-                          ) {
-                            toast.error("Please select a customer.");
-                            return;
-                          }
-                          handleAddOption(data, "zone");
+                         
                         }}
                         onRemove={(data) => {
-                          handleRemoveOption(data, "zone");
                         }}
                         onIt={true}
                       />
@@ -601,20 +585,19 @@ export const ViewContainerGroupDialog = (props) => {
 
                   <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div>
+                      {console.log('selectedRegion',selectedRegion)}
                       <CustomMultiSelect
-                        options={Region?.map((el) => ({
-                          id: el?.id,
-                          name: el?.name,
-                        }))}
+                        options={customerGroups.length === 0
+                          ? Region
+                          : allRegion?.results}
                         displayValue="name"
                         placeholder={"Region"}
                         title={"Reason"}
                         selectedValues={selectedRegion}
                         onSelect={(data) => {
-                          handleAddOption(data, "region");
+                        
                         }}
                         onRemove={(data) => {
-                          handleRemoveOption(data, "region");
                         }}
                         onIt={true}
                       />
@@ -623,26 +606,19 @@ export const ViewContainerGroupDialog = (props) => {
                   <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div style={{ marginBottom: "10px" }}>
                       <CustomMultiSelect
-                        options={Sites?.map((el) => ({
-                          id: el?.id,
-                          name: el?.name,
-                        }))}
+                        options={
+                          customerGroups.length === 0
+                          ? Sites
+                          : allSite?.results
+                      }
                         displayValue="name"
                         placeholder={"SiteID"}
                         title={"Site ID"}
                         selectedValues={selectedSiteId}
                         onSelect={(data) => {
-                          if (
-                            CheckIsItAccessible("assignCustomer", "customer") &&
-                            customerGroups.length === 0
-                          ) {
-                            toast.error("Please select a customer.");
-                            return;
-                          }
-                          handleAddOption(data, "site_id");
+                        
                         }}
                         onRemove={(data) => {
-                          handleRemoveOption(data, "site_id");
                         }}
                         onIt={true}
                       />
@@ -658,10 +634,8 @@ export const ViewContainerGroupDialog = (props) => {
                         placeholder={"Type"}
                         selectedValues={selectedContainerType}
                         onSelect={(data) => {
-                          handleAddOption(data, "container_type");
                         }}
                         onRemove={(data) => {
-                          handleRemoveOption(data, "container_type");
                         }}
                         onIt={true}
                       />
