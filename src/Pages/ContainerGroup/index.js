@@ -533,8 +533,13 @@ const Test = () => {
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
-                                          setSingleContainerGroup(item);
-                                          setViewContainerGroupDialogShow(true);
+                                          getSingleContainerGroupDetail(item?.id).then(res=>{
+
+                                            setSingleContainerGroup(res?.data);
+                                            setViewContainerGroupDialogShow(true);
+                                         
+                                          })
+                                         
                                         }}
                                       >
                                         {translate("View")}

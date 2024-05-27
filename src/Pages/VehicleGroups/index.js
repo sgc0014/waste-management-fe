@@ -246,7 +246,6 @@ function VehicleGroups() {
 
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList);
-    setSite([]);
     const ZoneIds = selectedZoneList.map(
       (selectedZoneDetails) => selectedZoneDetails.id
     );
@@ -1191,7 +1190,6 @@ function VehicleGroups() {
                                 return;
                               }
                               setVehicleCity(data);
-                              setVehicleZone([]);
 
                             }}
                             onRemove={(data) => {
@@ -1200,7 +1198,6 @@ function VehicleGroups() {
                                 return;
                               }
                               setVehicleCity(data);
-                              setVehicleZone([]);
 
                             }}
                             // disablePreSelectedValues={ActionType === "view"}
@@ -1231,8 +1228,6 @@ function VehicleGroups() {
                                 return;
                               }
                               setVehicleZone(data);
-                              setRegion([])
-                              setSite([])
                             }}
                             onRemove={(data) => {
                               if (CheckIsItAccessible("assignCustomer", "customer") && VehicleCustomer.length === 0) {
@@ -1240,8 +1235,6 @@ function VehicleGroups() {
                                 return;
                               }
                               setVehicleZone(data);
-                              setRegion([])
-                              setSite([])
                             }}
                             // disablePreSelectedValues={ActionType === "view"}
                             disable={ActionType === "view"}
