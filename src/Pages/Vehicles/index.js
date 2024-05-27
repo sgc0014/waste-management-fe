@@ -1023,7 +1023,6 @@ function Vehicles () {
 
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList)
-    setSite([])
     const ZoneIds = selectedZoneList.map(
       selectedZoneDetails => selectedZoneDetails.id
     )
@@ -1338,15 +1337,9 @@ function Vehicles () {
                                 toast.error('Please select a customer.')
                                 return
                               }
-                              setVehicleZone([])
-                              setRegion([])
-                              setSite([])
                               setVehicleCity(data)
                             }}
                             onRemove={data => {
-                              setVehicleZone([])
-                              setRegion([])
-                              setSite([])
                               setVehicleCity(data)
                             }}
                             onIt={true}
@@ -1384,13 +1377,9 @@ function Vehicles () {
                                 return
                               }
                               setVehicleZone(data)
-                              setRegion([])
-                              setSite([])
                             }}
                             onRemove={data => {
                               setVehicleZone(data)
-                              setRegion([])
-                              setSite([])
                             }}
                             onIt={true}
 
