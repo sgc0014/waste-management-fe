@@ -145,7 +145,7 @@ function LocationTypes() {
   }, [selectedLocationTypeCount]);
 
   useEffect(() => {
-    dispatch(getLocationTypesList(1, PageSize, queryString, debouncedSearch));
+    dispatch(getLocationTypesList(currentPage, PageSize, queryString, debouncedSearch));
     setSelectedLocationTypeList({});
   }, [debouncedSearch]);
 
@@ -170,7 +170,7 @@ function LocationTypes() {
     }
 
     setQueryString(queryString);
-    dispatch(getLocationTypesList(1, PageSize, queryString, searchString));
+    dispatch(getLocationTypesList(currentPage, PageSize, queryString, searchString));
     setVisibilityFilterModel(false);
     setSelectedLocationTypeList({});
   };
@@ -226,7 +226,7 @@ function LocationTypes() {
                     setVisibilityAddLocationTypeModal(false);
                     setAddLocationTypeModelBase('');
                     setCurrentPage(1);
-                    dispatch(getLocationTypesList(1, PageSize));
+                    dispatch(getLocationTypesList(currentPage, PageSize));
                     setSelectedLocationTypeList({});
                   }}
                 />
@@ -253,7 +253,7 @@ function LocationTypes() {
                     setEditLocationTypeModelBase('');
                   }}
                   onSave={() => {
-                    dispatch(getLocationTypesList(1, PageSize));
+                    dispatch(getLocationTypesList(currentPage, PageSize));
                     setVisibilityEditLocationTypeModal(false);
                     setSelectedLocationTypeList({});
                     // dispatch(setInitialVal());
@@ -670,7 +670,7 @@ function LocationTypes() {
             }}
             onDelete={() => {
               setVisibilityDeleteLocationTypeModal(false);
-              dispatch(getLocationTypesList(1, PageSize));
+              dispatch(getLocationTypesList(currentPage, PageSize));
               setSelectedLocationTypeList({});
               dispatch(setInitialVal());
               setSelectAllLocationType(false);
@@ -686,7 +686,7 @@ function LocationTypes() {
             onCancel={() => setVisibilityDeleteAllLocationTypeModal(false)}
             onDelete={() => {
               setVisibilityDeleteAllLocationTypeModal(false);
-              dispatch(getLocationTypesList(1, PageSize));
+              dispatch(getLocationTypesList(currentPage, PageSize));
               setSelectedLocationTypeList({});
               setSelectAllLocationType(false);
               setVisibilityDeleteButton(false);

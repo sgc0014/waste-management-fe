@@ -498,7 +498,7 @@ const ContainerList = () => {
     const zoneIds = selectedZone.map((item) => item?.id);
 
     getAllContainers(
-      1,
+      currentPage,
       10,
       customerIds.join(","),
       selectedContainerType,

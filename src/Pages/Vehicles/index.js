@@ -259,7 +259,7 @@ function Vehicles () {
   }
 
   useEffect(() => {
-    dispatch(getAllVehicles(1, PageSize, queryString, debouncedSearch))
+    dispatch(getAllVehicles(CurrentPageVehicles, PageSize, queryString, debouncedSearch))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation, debouncedSearch])
 
@@ -507,7 +507,7 @@ function Vehicles () {
       }
       resetForm()
       dispatch(setInitialVal())
-      dispatch(getAllVehicles(1, PageSize))
+      dispatch(getAllVehicles(CurrentPageVehicles, PageSize))
       clearAllCheckbox()
     }
     if (currentAction === 'ADD_NEW_VEHICLE_ERROR') {
@@ -739,7 +739,7 @@ function Vehicles () {
   useEffect(() => {
     if (deletedSingleVehicle?.status === 204) {
       toast.success('Vehicle Deleted successfully!')
-      dispatch(getAllVehicles(1, PageSize))
+      dispatch(getAllVehicles(CurrentPageVehicles, PageSize))
       dispatch(setInitialVal())
       clearAllCheckbox()
       deleteModalHandleClose()
@@ -759,7 +759,7 @@ function Vehicles () {
   useEffect(() => {
     if (deletedSelectedVehicles?.status === 204) {
       toast.success('Selected Vehicles Deleted Successfully!')
-      dispatch(getAllVehicles(1, PageSize))
+      dispatch(getAllVehicles(CurrentPageVehicles, PageSize))
       dispatch(setInitialVal())
       clearAllCheckbox()
       handleMultipleDeleteModalClose()
@@ -858,7 +858,7 @@ function Vehicles () {
   useEffect(() => {
     if (currentAction === 'GET_SUCCESS_SINGLE_VEHICLE_UPDATE') {
       toast.success('Vehicle updated successfully')
-      dispatch(getAllVehicles(1, PageSize))
+      dispatch(getAllVehicles(CurrentPageVehicles, PageSize))
       dispatch(setInitialVal())
       clearAllCheckbox()
       handleClose()
@@ -993,7 +993,7 @@ function Vehicles () {
       queryString += '&customer=' + tempCustomers.join(',')
     }
     setQueryString(queryString)
-    dispatch(getAllVehicles(1, PageSize, queryString, searchString))
+    dispatch(getAllVehicles(CurrentPageVehicles, PageSize, queryString, searchString))
     setShowFilterModal1(false)
   }
 
@@ -2511,7 +2511,7 @@ function Vehicles () {
           <CSVModule
             visibility={uploadCsvVisible}
             setVisibility={setUploadCsvVisible}
-            onSuccess={() => dispatch(getAllVehicles(1, PageSize))}
+            onSuccess={() => dispatch(getAllVehicles(CurrentPageVehicles, PageSize))}
             uploadURL={'/fleet/uploadVehicleCSV/'}
             downloadURL={'fleet/download_file/vehicle_template.csv'}
           />

@@ -214,7 +214,7 @@ function Location() {
     let queryString = generateQueryString(queryObject);
 
     setQueryString(queryString);
-    dispatch(getLocationDetail(1, PageSize, queryString, debouncedSearch));
+    dispatch(getLocationDetail(currentPage, PageSize, queryString, debouncedSearch));
     setFilterModal(false);
   };
 
@@ -224,7 +224,7 @@ function Location() {
   };
 
   useEffect(() => {
-    dispatch(getLocationDetail(1, PageSize, queryString, debouncedSearch));
+    dispatch(getLocationDetail(currentPage, PageSize, queryString, debouncedSearch));
     setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
@@ -262,13 +262,13 @@ function Location() {
     setCreatedByFilter("");
     setLocationTypeFilter("");
     setFilterModal(false);
-    dispatch(getLocationDetail(1, PageSize, "", ""));
+    dispatch(getLocationDetail(currentPage, PageSize, "", ""));
   };
 
   useEffect(() => {
     if (successUpdateLocation) {
       toast.success(translate("Location_Updated_Sucessfully."));
-      dispatch(getLocationDetail(1, PageSize, "", ""));
+      dispatch(getLocationDetail(currentPage, PageSize, "", ""));
       setVisibilityEditLocationModel(false);
       // it's for reseting object.
       dispatch({ type: EDIT_LOCATION_FAILED, payload: {} });
@@ -364,7 +364,7 @@ function Location() {
       }
       CheckIsItAccessible("assignCustomer", "customer") &&
         dispatch(getAllCustomerNamesList());
-      dispatch(getLocationDetail(1, PageSize, "", ""));
+      dispatch(getLocationDetail(currentPage, PageSize, "", ""));
     } else if (
       successAddLocation.status === 409 ||
       successAddLocation.status === 404 ||
@@ -398,7 +398,7 @@ function Location() {
     // if (successUpdateLocation) {
     //   toast.success("Location_Updated_Sucessfully.");
     //   setVisibilityEditLocationModel(false);
-    //   dispatch(getLocationDetail(1, PageSize, "", ""));
+    //   dispatch(getLocationDetail(currentPage, PageSize, "", ""));
 
     // }
   }
@@ -432,7 +432,7 @@ function Location() {
 
   useEffect(() => {
     if (deleteLocationById === 204) {
-      dispatch(getLocationDetail(1, PageSize, "", ""));
+      dispatch(getLocationDetail(currentPage, PageSize, "", ""));
       // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success(translate("Location Successfully Deleted"));
@@ -501,7 +501,7 @@ function Location() {
   useEffect(() => {
     if (successSelectedDeleteLocation === 204) {
       toast.success(translate("Location_deleted_successfully"));
-      dispatch(getLocationDetail(1, PageSize, "", "", orderByAsc));
+      dispatch(getLocationDetail(currentPage, PageSize, "", "", orderByAsc));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
       dispatch(setInitialVal());
@@ -528,7 +528,7 @@ function Location() {
   const onSortByClick = () => {
     setOrderByAsc(!orderByAsc);
     dispatch(
-      getLocationDetail(1, PageSize, queryString, debouncedSearch, !orderByAsc)
+      getLocationDetail(currentPage, PageSize, queryString, debouncedSearch, !orderByAsc)
     );
   };
 
@@ -601,7 +601,7 @@ function Location() {
           <CSVModule
             visibility={uploadCsvVisible}
             setVisibility={setUploadCsvVisible}
-            onSuccess={() => dispatch(getLocationDetail(1, PageSize))}
+            onSuccess={() => dispatch(getLocationDetail(currentPage, PageSize))}
             uploadURL={"/location/uploadLocationCSV/"}
             downloadURL={"location/download_file/location_template.csv"}
           />
