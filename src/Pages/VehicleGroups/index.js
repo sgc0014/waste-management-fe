@@ -1116,6 +1116,7 @@ function VehicleGroups() {
                               width: "96%",
                             }}
                           >
+                            
                             <Col lg={6}>
                               <Form.Group
                                 className="mb-3 zone-type-created add-location-field"
