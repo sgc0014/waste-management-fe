@@ -163,7 +163,7 @@ const Zones = () => {
   useEffect(() => {
     if (SuccessDeleteZone === 204) {
       toast.success("Zone Deleted Successfully.");
-      dispatch(getZoneList(1, PageSize, "", ""));
+      dispatch(getZoneList(CurrentPageZone, PageSize, "", ""));
       dispatch(setInitialVal());
       setshowDeleteModal(false);
     }
@@ -314,7 +314,7 @@ const Zones = () => {
     if (currentAction === "UPDATE_SINGLE_ZONE_DETAIL") {
       setUpdatedZone(true);
       saveModelHandleClose();
-      dispatch(getZoneList(1, PageSize, "", ""));
+      dispatch(getZoneList(CurrentPageZone, PageSize, "", ""));
       // dispatch(setInitialVal());
       setMapEditMode(false);
       toast.success("Zone updated successfully.");
@@ -378,7 +378,7 @@ const Zones = () => {
 
   useEffect(() => {
     // dispatch(setInitialVal());
-    dispatch(getZoneList(1, PageSize, queryString, debouncedSearch));
+    dispatch(getZoneList(CurrentPageZone, PageSize, queryString, debouncedSearch));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [browserLocation, debouncedSearch]);
 
@@ -409,7 +409,7 @@ const Zones = () => {
       queryString += "&customer=" + tempCustomers.join(",");
     }
     setQueryString(queryString);
-    dispatch(getZoneList(1, PageSize, queryString, searchString));
+    dispatch(getZoneList(CurrentPageZone, PageSize, queryString, searchString));
     setZoneFilterModal(false);
   };
 
@@ -467,7 +467,7 @@ const Zones = () => {
   };
 
   const saveZoneDetails = () => {
-    dispatch(getZoneList(1, PageSize));
+    dispatch(getZoneList(CurrentPageZone, PageSize));
     hideZoneModel();
   };
 
@@ -557,7 +557,7 @@ const Zones = () => {
                       visibility={uploadCsvVisible}
                       setVisibility={setUploadCsvVisible}
                       onSuccess={() =>
-                        dispatch(getZoneList(1, PageSize, "", ""))
+                        dispatch(getZoneList(CurrentPageZone, PageSize, "", ""))
                       }
                       uploadURL={"/zone/uploadZoneCSV/"}
                       downloadURL={"/zone/getSampleCSVFileForZone/"}

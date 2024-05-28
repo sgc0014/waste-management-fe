@@ -169,7 +169,7 @@ function Zones() {
         }
         setSiteTypes([response.data]);
         // setallRegionTypes(response);
-        dispatch(getRegionTypesList(1, PageSize));
+        dispatch(getRegionTypesList(currentPage, PageSize));
       })
       .catch((error) => {
         toast.error(error?.response?.data?.detail);
@@ -209,7 +209,7 @@ function Zones() {
         toast.success('Region Type Deleted Successfully.');
         handleDeleteModalClose();
         handleEditClose();
-        dispatch(getRegionTypesList(1, PageSize));
+        dispatch(getRegionTypesList(currentPage, PageSize));
         clearAllCheckbox();
       });
   }
@@ -278,7 +278,7 @@ function Zones() {
       )
       .then((response) => {
         setSiteTypes([response.data]);
-        dispatch(getRegionTypesList(1, PageSize));
+        dispatch(getRegionTypesList(currentPage, PageSize));
         toast.success('Region Type Updated Successfully.');
         handleEditClose();
       });
@@ -339,7 +339,7 @@ function Zones() {
   };
 
   useEffect(() => {
-    dispatch(getRegionTypesList(1, PageSize, queryString, debouncedSearch));
+    dispatch(getRegionTypesList(currentPage, PageSize, queryString, debouncedSearch));
     setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
@@ -369,13 +369,13 @@ function Zones() {
       queryString += '&customer=' + tempCustomers.join(',');
     }
     setQueryString(queryString);
-    dispatch(getRegionTypesList(1, PageSize, queryString, searchString));
+    dispatch(getRegionTypesList(currentPage, PageSize, queryString, searchString));
     setFilterModal(false);
   };
 
   useEffect(() => {
     if (SuccessDeleteSelectedRegionType === 204) {
-      dispatch(getRegionTypesList(1, PageSize));
+      dispatch(getRegionTypesList(currentPage, PageSize));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
