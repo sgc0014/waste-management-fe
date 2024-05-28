@@ -191,7 +191,7 @@ function Location() {
       deleteSingleSite(locationDetailsForDelete?.id, () => {
         toast.success(translate("Site_deleted_successfully"));
         dispatch(
-          getSiteList(1, PageSize, "", "", {
+          getSiteList(currentPage, PageSize, "", "", {
             city: selectedFilterCity.map((el) => el?.id),
             location: selectedFilterLocation.map((el) => el?.id),
             customer_id: CustomersFilter.map((data) => data?.id),
@@ -228,7 +228,7 @@ function Location() {
 
     setQueryString(queryString);
     dispatch(
-      getSiteList(1, PageSize, queryString, debouncedSearch, {
+      getSiteList(currentPage, PageSize, queryString, debouncedSearch, {
         city: selectedFilterCity.map((el) => el?.id),
         location: selectedFilterLocation.map((el) => el?.id),
         site_type: LocationTypeFilter,
@@ -245,7 +245,7 @@ function Location() {
 
   useEffect(() => {
     dispatch(
-      getSiteList(1, PageSize, queryString, debouncedSearch, {
+      getSiteList(currentPage, PageSize, queryString, debouncedSearch, {
         city: selectedFilterCity.map((el) => el?.id),
         location: selectedFilterLocation.map((el) => el?.id),
         customer_id: CustomersFilter.map((data) => data?.id),
@@ -260,7 +260,7 @@ function Location() {
     setLocationTypeFilter("");
     setFilterModal(false);
     dispatch(
-      getSiteList(1, PageSize, "", "", {
+      getSiteList(currentPage, PageSize, "", "", {
         city: selectedFilterCity.map((el) => el?.id),
         location: selectedFilterLocation.map((el) => el?.id),
         customer_id: CustomersFilter.map((data) => data?.id),
@@ -272,7 +272,7 @@ function Location() {
     if (successUpdateLocation) {
       toast.success(translate("Location_Updated_Sucessfully."));
       dispatch(
-        getSiteList(1, PageSize, "", "", {
+        getSiteList(currentPage, PageSize, "", "", {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: CustomersFilter.map((data) => data?.id),
@@ -339,7 +339,7 @@ function Location() {
       CheckIsItAccessible("assignCustomer", "customer") &&
         dispatch(getAllCustomerNamesList());
       dispatch(
-        getSiteList(1, PageSize, "", "", {
+        getSiteList(currentPage, PageSize, "", "", {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: CustomersFilter.map((data) => data?.id),
@@ -369,7 +369,7 @@ function Location() {
       CheckIsItAccessible("assignCustomer", "customer") &&
         dispatch(getAllCustomerNamesList());
       dispatch(
-        getSiteList(1, PageSize, "", "", {
+        getSiteList(currentPage, PageSize, "", "", {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: CustomersFilter.map((data) => data?.id),
@@ -410,7 +410,7 @@ function Location() {
       // if (successUpdateLocation) {
       //   toast.success("Location_Updated_Sucessfully.");
       //   setVisibilityEditLocationModel(false);
-      //   dispatch(getSiteList(1, PageSize, "", ""));
+      //   dispatch(getSiteList(currentPage, PageSize, "", ""));
 
       // }
     }
@@ -446,7 +446,7 @@ function Location() {
   useEffect(() => {
     if (deleteLocationById === 204) {
       dispatch(
-        getSiteList(1, PageSize, "", "", {
+        getSiteList(currentPage, PageSize, "", "", {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: CustomersFilter.map((data) => data?.id),
@@ -517,7 +517,7 @@ function Location() {
       deleteSelectedSite(Ids, () => {
         toast.success(translate("Site_deleted_successfully"));
         dispatch(
-          getSiteList(1, PageSize, "", "", {
+          getSiteList(currentPage, PageSize, "", "", {
             city: selectedFilterCity.map((el) => el?.id),
             location: selectedFilterLocation.map((el) => el?.id),
             customer_id: CustomersFilter.map((data) => data?.id),
@@ -534,7 +534,7 @@ function Location() {
   // useEffect(() => {
   //   if (SuccessDeleteSite === 204) {
   //     toast.success(translate('Site_deleted_successfully'));
-  //     dispatch(getSiteList(1, PageSize, '', '', {
+  //     dispatch(getSiteList(currentPage, PageSize, '', '', {
   //       city: selectedFilterCity.map(el => el?.id),
   //       location: selectedFilterLocation.map(el => el?.id),
   //       customer_id: CustomersFilter.map((data) => data?.id)
@@ -570,7 +570,7 @@ function Location() {
   const onSortByClick = () => {
     setOrderByAsc(!orderByAsc);
     dispatch(
-      getSiteList(1, PageSize, queryString, debouncedSearch, {
+      getSiteList(currentPage, PageSize, queryString, debouncedSearch, {
         city: selectedFilterCity.map((el) => el?.id),
         location: selectedFilterLocation.map((el) => el?.id),
         customer_id: CustomersFilter.map((data) => data?.id),
@@ -685,7 +685,7 @@ function Location() {
           <CSVModule
             visibility={uploadCsvVisible}
             setVisibility={setUploadCsvVisible}
-            onSuccess={() => dispatch(getSiteList(1, PageSize))}
+            onSuccess={() => dispatch(getSiteList(currentPage, PageSize))}
             uploadURL={"/site_area/uploadSiteCSV/"}
             downloadURL={"site_area/download_file/site_template.csv"}
           />

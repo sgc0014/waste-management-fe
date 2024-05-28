@@ -184,7 +184,7 @@ function Location() {
       deleteSingleRegion(locationDetailsForDelete?.id, () => {
         const customerIds = CustomersFilter.map((data) => data.id);
         dispatch(
-          getRegionList(1, PageSize, "", "", {
+          getRegionList(currentPage, PageSize, "", "", {
             siteIds: selectedFilterSites.map((el) => el?.id),
             city: selectedFilterCity.map((el) => el?.id),
             location: selectedFilterLocation.map((el) => el?.id),
@@ -224,7 +224,7 @@ function Location() {
 
     setQueryString(queryString);
     dispatch(
-      getRegionList(1, PageSize, queryString, debouncedSearch, {
+      getRegionList(currentPage, PageSize, queryString, debouncedSearch, {
         siteIds: selectedFilterSites.map((el) => el?.id),
         city: selectedFilterCity.map((el) => el?.id),
         location: selectedFilterLocation.map((el) => el?.id),
@@ -244,7 +244,7 @@ function Location() {
     const customerIds = CustomersFilter.map((data) => data.id);
 
     dispatch(
-      getRegionList(1, PageSize, queryString, debouncedSearch, {
+      getRegionList(currentPage, PageSize, queryString, debouncedSearch, {
         siteIds: selectedFilterSites.map((el) => el?.id),
         city: selectedFilterCity.map((el) => el?.id),
         location: selectedFilterLocation.map((el) => el?.id),
@@ -259,7 +259,7 @@ function Location() {
     setCreatedByFilter("");
     setLocationTypeFilter("");
     setFilterModal(false);
-    dispatch(getRegionList(1, PageSize, "", ""));
+    dispatch(getRegionList(currentPage, PageSize, "", ""));
   };
 
   useEffect(() => {
@@ -268,7 +268,7 @@ function Location() {
 
       toast.success(translate("Region_Updated_Sucessfully."));
       dispatch(
-        getRegionList(1, PageSize, "", "", {
+        getRegionList(currentPage, PageSize, "", "", {
           siteIds: selectedFilterSites.map((el) => el?.id),
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
@@ -344,7 +344,7 @@ function Location() {
       CheckIsItAccessible("assignCustomer", "customer") &&
         dispatch(getAllCustomerNamesList());
       dispatch(
-        getRegionList(1, PageSize, "", "", {
+        getRegionList(currentPage, PageSize, "", "", {
           siteIds: selectedFilterSites.map((el) => el?.id),
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
@@ -376,7 +376,7 @@ function Location() {
       CheckIsItAccessible("assignCustomer", "customer") &&
         dispatch(getAllCustomerNamesList());
       dispatch(
-        getRegionList(1, PageSize, "", "", {
+        getRegionList(currentPage, PageSize, "", "", {
           siteIds: selectedFilterSites.map((el) => el?.id),
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
@@ -418,7 +418,7 @@ function Location() {
       // if (successUpdateLocation) {
       //   toast.success("Location_Updated_Sucessfully.");
       //   setVisibilityEditLocationModel(false);
-      //   dispatch(getRegionList(1, PageSize, "", ""));
+      //   dispatch(getRegionList(currentPage, PageSize, "", ""));
 
       // }
     }
@@ -511,7 +511,7 @@ function Location() {
         const customerIds = CustomersFilter.map((data) => data.id);
 
         dispatch(
-          getRegionList(1, PageSize, "", "", {
+          getRegionList(currentPage, PageSize, "", "", {
             siteIds: selectedFilterSites.map((el) => el?.id),
             city: selectedFilterCity.map((el) => el?.id),
             location: selectedFilterLocation.map((el) => el?.id),
@@ -532,7 +532,7 @@ function Location() {
   //     const customerIds = CustomersFilter.map((data) => data.id);
 
   //     toast.success(translate('Region_deleted_successfully'));
-  //     dispatch(getRegionList(1, PageSize, '', '', {
+  //     dispatch(getRegionList(currentPage, PageSize, '', '', {
   //       siteIds: selectedFilterSites.map(el => el?.id),
   //       city: selectedFilterCity.map(el => el?.id),
   //       location: selectedFilterLocation.map(el => el?.id),
@@ -574,7 +574,7 @@ function Location() {
     const customerIds = CustomersFilter.map((data) => data.id);
 
     dispatch(
-      getRegionList(1, PageSize, queryString, debouncedSearch, {
+      getRegionList(currentPage, PageSize, queryString, debouncedSearch, {
         siteIds: selectedFilterSites.map((el) => el?.id),
         city: selectedFilterCity.map((el) => el?.id),
         location: selectedFilterLocation.map((el) => el?.id),
@@ -690,7 +690,7 @@ function Location() {
           <CSVModule
             visibility={uploadCsvVisible}
             setVisibility={setUploadCsvVisible}
-            onSuccess={() => dispatch(getRegionList(1, PageSize))}
+            onSuccess={() => dispatch(getRegionList(currentPage, PageSize))}
             uploadURL={"/region/uploadRegionCSV/"}
             downloadURL={"region/download_file/region_template.csv"}
           />

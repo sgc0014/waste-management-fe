@@ -290,7 +290,7 @@ function VehicleGroups() {
     setCustomersOptions(temp);
   }, [allCustomer]);
 
-  const hanldePageChange = (page) => {
+  const                                                                                                                                                                          hanldePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
       if (paginationMode === "search") {
@@ -505,7 +505,7 @@ function VehicleGroups() {
     if (successAddedVehicleGroup?.status === 201) {
       toast.success("Vehicle group created successfully");
       setCurrentPage(1);
-      dispatch(getAllVehicleGroups());
+      dispatch(getAllVehicleGroups(currentPage,10));
       clearAllCheckbox();
       if (ButtonType === "save") {
         handleClose();
@@ -619,7 +619,7 @@ function VehicleGroups() {
       toast.success("Vehicle group updated successfully");
       handleClose();
       dispatch({ type: GET_SUCCESS_SINGLE_VEHICLE_GROUP, payload: {} });
-      dispatch(getAllVehicleGroups());
+      dispatch(getAllVehicleGroups(currentPage,10));
       clearAllCheckbox();
       // dispatch(setInitialVal());
     }
@@ -847,7 +847,7 @@ function VehicleGroups() {
   useEffect(() => {
     if (deletedSingleVehicleGroup?.status === 204) {
       toast.success("Vehicle group Deleted successfully!");
-      dispatch(getAllVehicleGroups());
+      dispatch(getAllVehicleGroups(currentPage,10));
       // dispatch(setInitialVal());
       clearAllCheckbox();
       deleteModalHandleClose();
@@ -915,7 +915,7 @@ function VehicleGroups() {
   useEffect(() => {
     if (deletedSelectedVehicleGroup === 204) {
       toast.success("Selected Vehicle groups Deleted Successfully!");
-      dispatch(getAllVehicleGroups());
+      dispatch(getAllVehicleGroups(currentPage,10));
       // dispatch(setInitialVal());
       clearAllCheckbox();
       handleMultipleDeleteModalClose();
