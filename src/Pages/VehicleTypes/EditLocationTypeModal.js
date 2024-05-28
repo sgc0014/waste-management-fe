@@ -97,6 +97,8 @@ function EditLocationTypeModal(props) {
       dispatch({ type: GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE, payload: {} });
 
       props.onSave()
+
+      
     }
   }, [successUpdatedVehicleType]);
 
