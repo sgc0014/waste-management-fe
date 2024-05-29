@@ -819,11 +819,7 @@ function Cities() {
         handleMultipleLocationDelete={handleMultipleLocationDelete}
       />
       <div className="dashboard-view">
-        {singleCityLoading || isLoading ? (
-          <div className="loader-box">
-            <div className="loader"></div>
-          </div>
-        ) : null}
+        
         <Container fluid>
           <Row>
             <Col lg={12}>
