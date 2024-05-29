@@ -123,7 +123,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
         ...queryParams,
         page: 1,
         offset: 9999999,
-        cid: authState?.AuthData?.user_id ?? undefined,
+        cid: authState?.AuthData?.customer_id ?? undefined,
         city_list: "'" + cityData?.CITY + "'",
       },
     });
@@ -191,7 +191,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       ]);
     try {
       allSiteIdResponse = await axios3.get(
-        `site_area/allSitesByUser/${authState?.AuthData?.user_id}/`
+        `site_area/allSitesByUser/${authState?.AuthData?.customer_id}/`
       );
     } catch (error) {
       console.log("error", error);
@@ -389,7 +389,7 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
         params: {
           occurence_from: queryParams?.occurence_from,
           occurence_to: queryParams?.occurence_to,
-          cid: authState?.AuthData?.user_id ?? undefined,
+          cid: authState?.AuthData?.customer_id ?? undefined,
           city: filterState?.searchMode === 'city' || filterState?.searchMode === 'country' ? cityQuery : undefined,
           site: filterState?.searchMode === 'site' ? "'" + filterState.searchValue + "'" : undefined,
           zone: filterState?.searchMode === 'zone' ? "'" + filterState.searchValue + "'" : undefined,
@@ -631,7 +631,7 @@ export const onFetchWorkplanStart =
       //       city_list: city,
       //       page: page ?? 1,
       //       max: 10 ?? 0,
-      //       cid: authState?.AuthData?.user_id,
+      //       cid: authState?.AuthData?.customer_id,
       //       name: !!search.length ? search : undefined,
       //       occurence_from: dateFrom,
       //       occurence_to: dateTo,

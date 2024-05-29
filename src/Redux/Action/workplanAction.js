@@ -173,7 +173,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
         ...queryParams,
         page: 1,
         offset: 9999999,
-        cid: authState?.AuthData?.user_id ?? undefined,
+        cid: authState?.AuthData?.customer_id ?? undefined,
         city_list: "'" + cityData?.CITY + "'",
       },
     });
@@ -414,7 +414,7 @@ export const filterStart = (address) => async (dispatch, getState) => {
         params: {
           occurence_from: queryParams?.occurence_from,
           occurence_to: queryParams?.occurence_to,
-          cid: authState?.AuthData?.user_id ?? undefined,
+          cid: authState?.AuthData?.customer_id ?? undefined,
           city: cityQuery,
           lat: !cityQuery ? address?.lat : undefined,
           lng: !cityQuery ? address?.lng : undefined,
