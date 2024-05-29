@@ -1474,7 +1474,7 @@ export default function Index() {
 
       const { data: mapRoute } = await axios1.get(`/api/event_route`, {
         params: {
-          cid: authState?.AuthData?.customer_id ?? undefined,
+          cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
           occurence_from: dateFrom,
           occurence_to: dateFrom,
           plate_id_list: `'${vehicle}'`,
@@ -1645,7 +1645,7 @@ export default function Index() {
             params: {
               page: 1,
               offset: 9999999,
-              cid: authState?.AuthData?.customer_id ?? undefined,
+              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
               city_list: res[0]?.city_name,
               occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
               occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
@@ -1768,7 +1768,7 @@ export default function Index() {
           `/api/radius_event_data_by_lat_lng`,
           {
             params: {
-              cid: authState?.AuthData?.customer_id ?? undefined,
+              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
               occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
               occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
               lat: formattedCity?.geometry?.location?.lat() ?? "",
@@ -1897,7 +1897,7 @@ export default function Index() {
           params: {
             page: 1,
             offset: 9999999,
-            cid: authState?.AuthData?.customer_id ?? undefined,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
             city_list: selectedData?.name,
             occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
             occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
