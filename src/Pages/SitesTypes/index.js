@@ -170,7 +170,7 @@ function Zones() {
         }
         setSiteTypes([response.data]);
         // setallSiteTypes(response);
-        dispatch(getSiteTypesList(1, PageSize));
+        dispatch(getSiteTypesList(currentPage, PageSize));
       })
       .catch((error) => {
         toast.error(error?.response?.data?.detail);
@@ -210,7 +210,7 @@ function Zones() {
         toast.success('Site Type Deleted Successfully.');
         handleDeleteModalClose();
         handleEditClose();
-        dispatch(getSiteTypesList(1, PageSize));
+        dispatch(getSiteTypesList(currentPage, PageSize));
         clearAllCheckbox();
       });
   }
@@ -279,7 +279,7 @@ function Zones() {
       )
       .then((response) => {
         setSiteTypes([response.data]);
-        dispatch(getSiteTypesList(1, PageSize));
+        dispatch(getSiteTypesList(currentPage, PageSize));
         toast.success('Site Type Updated Successfully.');
         handleEditClose();
       });
@@ -340,7 +340,7 @@ function Zones() {
   };
 
   useEffect(() => {
-    dispatch(getSiteTypesList(1, PageSize, queryString, debouncedSearch));
+    dispatch(getSiteTypesList(currentPage, PageSize, queryString, debouncedSearch));
     setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
@@ -370,13 +370,13 @@ function Zones() {
       queryString += '&customer=' + tempCustomers.join(',');
     }
     setQueryString(queryString);
-    dispatch(getSiteTypesList(1, PageSize, queryString, searchString));
+    dispatch(getSiteTypesList(currentPage, PageSize, queryString, searchString));
     setFilterModal(false);
   };
 
   useEffect(() => {
     if (SuccessDeleteSelectedSiteType === 204) {
-      dispatch(getSiteTypesList(1, PageSize));
+      dispatch(getSiteTypesList(currentPage, PageSize));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();

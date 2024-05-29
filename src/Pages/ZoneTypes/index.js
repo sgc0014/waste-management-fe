@@ -179,7 +179,7 @@ function Zones() {
         }
         setZoneTypes([response.data]);
         // setallZoneTypes(response);
-        dispatch(getZoneTypesList(1, PageSize));
+        dispatch(getZoneTypesList(currentPage, PageSize));
       })
       .catch((error) => {
         toast.error(error?.response?.data?.detail);
@@ -219,7 +219,7 @@ function Zones() {
         toast.success('Zone Type Deleted Successfully.');
         handleDeleteModalClose();
         handleEditClose();
-        dispatch(getZoneTypesList(1, PageSize));
+        dispatch(getZoneTypesList(currentPage, PageSize));
         clearAllCheckbox();
       });
   }
@@ -287,7 +287,7 @@ function Zones() {
       )
       .then((response) => {
         setZoneTypes([response.data]);
-        dispatch(getZoneTypesList(1, PageSize));
+        dispatch(getZoneTypesList(currentPage, PageSize));
         toast.success('Zone Type Updated Successfully.');
         handleEditClose();
       });
@@ -348,7 +348,7 @@ function Zones() {
   };
 
   useEffect(() => {
-    dispatch(getZoneTypesList(1, PageSize, queryString, debouncedSearch));
+    dispatch(getZoneTypesList(currentPage, PageSize, queryString, debouncedSearch));
     setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
@@ -378,13 +378,13 @@ function Zones() {
       queryString += '&customer=' + tempCustomers.join(',');
     }
     setQueryString(queryString);
-    dispatch(getZoneTypesList(1, PageSize, queryString, searchString));
+    dispatch(getZoneTypesList(currentPage, PageSize, queryString, searchString));
     setFilterModal(false);
   };
 
   useEffect(() => {
     if (SuccessDeleteSelectedZoneType === 204) {
-      dispatch(getZoneTypesList(1, PageSize));
+      dispatch(getZoneTypesList(currentPage, PageSize));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();

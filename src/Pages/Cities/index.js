@@ -198,7 +198,7 @@ function Cities() {
 
   useEffect(() => {
     // dispatch(setInitialVal());
-    dispatch(getAllCities(1, PageSize, "", debouncedSearch));
+    dispatch(getAllCities(currentPage, PageSize, "", debouncedSearch));
   }, [browserLocation, debouncedSearch]);
 
   useEffect(() => {
@@ -292,7 +292,7 @@ function Cities() {
     if (successAddedCities.status === 201) {
       toast.success("City created successfully");
       setCurrentPage(1);
-      dispatch(getAllCities(1, PageSize, "", ""));
+      dispatch(getAllCities(currentPage, PageSize, "", ""));
       dispatch(setInitialVal());
       setaddCityshow(false);
     } else if (successAddedCities?.data?.detail) {
@@ -303,7 +303,7 @@ function Cities() {
   useEffect(() => {
     if (currentAction === "GET_UPDATED_CITY_DETAILS") {
       toast.success("City updated successfully");
-      dispatch(getAllCities(1, PageSize, "", ""));
+      dispatch(getAllCities(currentPage, PageSize, "", ""));
       dispatch(getCityDetails(ActionId));
       dispatch(setInitialVal());
       editCityHandleClose();
@@ -390,7 +390,7 @@ function Cities() {
   useEffect(() => {
     if (successDeletedCity === 204) {
       toast.success("City deleted successfully");
-      dispatch(getAllCities(1, PageSize, "", ""));
+      dispatch(getAllCities(currentPage, PageSize, "", ""));
       setshowDeleteModal(false);
       dispatch(setInitialVal());
       // clearAllCheckbox();
@@ -819,11 +819,7 @@ function Cities() {
         handleMultipleLocationDelete={handleMultipleLocationDelete}
       />
       <div className="dashboard-view">
-        {singleCityLoading || isLoading ? (
-          <div className="loader-box">
-            <div className="loader"></div>
-          </div>
-        ) : null}
+        
         <Container fluid>
           <Row>
             <Col lg={12}>
