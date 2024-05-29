@@ -584,7 +584,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     try {
       truckWeightVehicleResponse = await axios.get(`api/truck_weight/vehicle_list`, {
         params: {
-          customer_id: userDetails?.customer_id
+          cid: userDetails?.customer_id
             ? userDetails?.customer_id
             : undefined,
           created_by_id: userDetails?.created_by_id
@@ -601,7 +601,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     try {
       input2VehicleResponse = await axios.get(`api/vehicle_list`, {
         params: {
-          customer_id: userDetails?.customer_id
+          cid: userDetails?.customer_id
             ? userDetails?.customer_id
             : undefined,
           created_by_id: userDetails?.created_by_id
@@ -617,7 +617,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     try {
       vehicleResponse = await axios.get(`api/input3/vehicle_list`, {
         params: {
-          customer_id: userDetails?.customer_id
+          cid: userDetails?.customer_id
             ? userDetails?.customer_id
             : undefined,
           created_by_id: userDetails?.created_by_id
@@ -633,7 +633,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     try {
       input4VehicleResponse = await axios.get(`api/input4/vehicle_list`, {
         params: {
-          customer_id: userDetails?.customer_id
+          cid: userDetails?.customer_id
             ? userDetails?.customer_id
             : undefined,
           created_by_id: userDetails?.created_by_id
