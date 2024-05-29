@@ -83,6 +83,8 @@ export const onClickChart =
     const { Sites } = getState().siteReducer;
     const { Region } = getState().regionReducer;
     const { Zones } = getState().zoneReducer;
+  const { Vehicles } = getState().fleetReducer;
+
     if (filterState[name].includes(label)) {
       //if filterState[name] === 1 it means solo vechile is selected so reset it
       if (filterState[name].length > 1  ) {
@@ -210,6 +212,23 @@ export const onClickChart =
           );
 
       }
+      if (name.includes("selectedVechile")){
+        const finalVehicleId =
+        !!label.length && !!Vehicles.length
+          ? !!Vehicles.filter((d) => label === d?.vehicle_name).length
+          ?
+            Vehicles.filter((d) => label === d?.vehicle_name).map((el) => el?.id)
+            :[]
+          : [];
+      
+          dispatch(
+            setAllFilter({
+              selectedVehicleId:finalVehicleId
+
+            })
+          );
+
+      }
       
     }
     console.log('dontAllowDeselection',dontAllowDeselection,'allowFilter',allowFilter)
@@ -289,7 +308,6 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
         params: {
           ...queryParams,
           page: 1,
-          offset: 9999999,
           cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
           city_id_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.CITY_ID + "'"
@@ -377,7 +395,6 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
         params: {
           ...queryParams,
           page: 1,
-          offset: 9999999,
           cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
           city_id_list: queryParams?.group_by?.includes("city")
             ? "'" + cityData?.CITY_ID + "'"
@@ -4356,7 +4373,6 @@ export const fetchWasteBinMore = () => async (dispatch, getState) => {
       params: {
         ...queryParams,
         page: 1,
-        offset: 100,
         cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
       },
     });
