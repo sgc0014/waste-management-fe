@@ -556,7 +556,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     try {
       serialResponse = await axios.get(`api/input3/serial_list`, {
         params: {
-          customer_id: userDetails?.customer_id
+          cid: userDetails?.customer_id
             ? userDetails?.customer_id
             : undefined,
           created_by_id: userDetails?.created_by_id
@@ -570,7 +570,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     try {
       input4SerialResponse = await axios.get(`api/input4/serial_list`, {
         params: {
-          customer_id: userDetails?.customer_id
+          cid: userDetails?.customer_id
             ? userDetails?.customer_id
             : undefined,
           created_by_id: userDetails?.created_by_id
