@@ -351,6 +351,8 @@ export default function ContainerReport() {
         ? "'" + finalShowStatus + "'"
         : undefined,
       country: userCountry ?? "Israel",
+      cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
     };
 
     return params;
