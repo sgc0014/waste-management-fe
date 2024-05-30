@@ -124,8 +124,12 @@ export const getLinkedContainersCount = async (
 export const getContainerDetails = async (containerList) => {
   const finalContainer =
     containerList.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+  const finalContainerIds =
+    containerList.map(elem => elem?.id).reduce((f, s) => `${f}','${s}`)
   return dashboardAxios.post(`/api/container/latest_container_details`, {
-    imei: finalContainer ? "'" + finalContainer + "'" : undefined
+    imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+    container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+
   })
 
 }
