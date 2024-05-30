@@ -225,7 +225,9 @@ export default function ContainerReport() {
 
       defaultDateTo,
       defaultDateFrom,
-      dashboardType: dashboardType ? dashboardType : 'truck'
+      dashboardType: dashboardType ? dashboardType : 'truck',
+      cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
     };
     const queryString = Object.keys(queryParams)
       .filter((key) => queryParams[key] !== undefined)

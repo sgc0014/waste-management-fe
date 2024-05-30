@@ -138,7 +138,12 @@ export default function TruckReport() {
     selectLiftTypeOptions,
     selectLiftStatusOptions,
     selectedSite,
-    selectedRegion,selectedZoneId,selectedCityId,selectedSiteId,selectedRegionId,selectedVehicleId
+    selectedRegion,
+    selectedZoneId,
+    selectedCityId,
+    selectedSiteId,
+    selectedRegionId,
+    selectedVehicleId,
   } = useSelector((state) => state.filterReducer);
 
   const authState = useSelector((state) => state.authReducer);
@@ -153,40 +158,38 @@ export default function TruckReport() {
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const filterParamsData = () => {
-   
-  const finalZoneId =
-    !!selectedZone.length && !!selectedZoneId.length
-      ? selectedZoneId.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-  const finalCityId =
-    !!selectedCity.length && !!selectedCityId.length
-      ? selectedCityId.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-  const finalSiteId =
-    !!selectedSite.length && !!selectedSiteId.length
-      ? selectedSiteId.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-  const finalRegionId =
-    !!selectedRegion.length && !!selectedRegionId.length
-      ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-      const finalVehicleId =
+    const finalZoneId =
+      !!selectedZone.length && !!selectedZoneId.length
+        ? selectedZoneId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+    const finalCityId =
+      !!selectedCity.length && !!selectedCityId.length
+        ? selectedCityId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+    const finalSiteId =
+      !!selectedSite.length && !!selectedSiteId.length
+        ? selectedSiteId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+    const finalRegionId =
+      !!selectedRegion.length && !!selectedRegionId.length
+        ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+    const finalVehicleId =
       !!selectedVechile.length && !!selectedVehicleId.length
         ? selectedVehicleId.reduce((f, s) => `${f}','${s}`)
         : undefined;
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
-  
+
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
       : undefined;
-  
+
     const finalSite = !!selectedSite.length
       ? selectedSite.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
-  
     const finalRegion = !!selectedRegion.length
       ? selectedRegion.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -194,7 +197,7 @@ export default function TruckReport() {
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
-   
+
     const finalMeasure = !!selectedMeasures.length
       ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -293,6 +296,7 @@ export default function TruckReport() {
       size: selectBinSizeOptions.map((el) => el?.toUpperCase()),
       capacity: selectedCapacityOptions.map((el) => el?.toUpperCase()),
       country: userCountry ?? "Israel",
+      cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
     };
 
     return params;
@@ -467,7 +471,6 @@ export function EnhancedTableHead(props) {
                   sx={{
                     borderLeft: "1px solid #000",
                     borderBottom: "1px solid #000",
-                 
                   }}
                 ></TableCell>
               )
@@ -566,7 +569,7 @@ export function EnhancedTableToolbar(props) {
           all_event: allEvents ? true : false,
           order: order,
           sort: orderBy,
-          columns_headers: uniq(filterHeaderByGroupBy(finalHeaders,group_by)),
+          columns_headers: uniq(filterHeaderByGroupBy(finalHeaders, group_by)),
           isHebrew: localStorage.getItem("language")
             ? localStorage.getItem("language") === "he"
               ? true
@@ -769,8 +772,7 @@ export function EnhancedTableToolbar(props) {
               theme.palette.action.activatedOpacity
             ),
         }),
-        mb:'25px'
-
+        mb: "25px",
       }}
     >
       <Button
@@ -1182,7 +1184,16 @@ export function TreeTable(props) {
                 }}
                 align="right"
               >
-                {row["TOTAL_BINS"] ?? "-"}
+                {reportsData[row["EVENT_ID"]]
+                  ? Math.ceil(
+                      reportsData[row["EVENT_ID"]].sort((a, b) => {
+                        return liftScores[a["LIFT_STATUS"]] >
+                          liftScores[b["LIFT_STATUS"]]
+                          ? 1
+                          : -1;
+                      }).length / 3
+                    ) ?? "-"
+                  : row["TOTAL_BINS"] ?? "-"}
               </TableCell>
             ) : head?.id === "actions" ? (
               <TableCell align="right">
