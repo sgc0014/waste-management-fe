@@ -298,6 +298,8 @@ export default function Input4Report() {
       lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
       lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
       country: userCountry ?? "Israel",
+      cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
     };
 
     return params;

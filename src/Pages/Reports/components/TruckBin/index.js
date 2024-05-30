@@ -293,6 +293,8 @@ export default function TruckReport() {
       size: selectBinSizeOptions.map((el) => el?.toUpperCase()),
       capacity: selectedCapacityOptions.map((el) => el?.toUpperCase()),
       country: userCountry ?? "Israel",
+      cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
     };
 
     return params;
