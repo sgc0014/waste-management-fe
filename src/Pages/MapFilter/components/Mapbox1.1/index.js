@@ -1669,10 +1669,15 @@ export default function Index() {
               const finalContainer = data?.results
                 ?.map((elem) => elem?.container_id)
                 .reduce((f, s) => `${f}','${s}`);
+              const finalContainerIds = data?.results
+                ?.map((elem) => elem?.id)
+                .reduce((f, s) => `${f}','${s}`);
 
               const [containerSensorResponse] = await Promise.all([
                 axios1.post(`/api/container/latest_container_details`, {
                   imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+    container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+
                 }),
               ]);
               let containerSensorData = containerSensorResponse?.data ?? [];
@@ -1796,6 +1801,7 @@ export default function Index() {
             const [containerSensorResponse] = await Promise.all([
               axios1.post(`/api/container/latest_container_details`, {
                 imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+                
               }),
             ]);
             let containerSensorData = containerSensorResponse?.data ?? [];
@@ -1965,10 +1971,15 @@ export default function Index() {
         const finalContainer = data?.results
           ?.map((elem) => elem?.container_id)
           .reduce((f, s) => `${f}','${s}`);
-
+        
+        const finalContainerIds = data?.results
+          ?.map((elem) => elem?.id)
+          .reduce((f, s) => `${f}','${s}`);
         const [containerSensorResponse] = await Promise.all([
           axios1.post(`/api/container/latest_container_details`, {
             imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+    container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+
           }),
         ]);
         let containerSensorData = containerSensorResponse?.data ?? [];
@@ -2059,6 +2070,8 @@ export default function Index() {
       `/api/container/latest_container_details`,
       {
         imei: "'" + (cont?.container_id ?? cont?.CONTAINER_ID) + "'",
+    container_ids:cont?.id ? "'" + (cont?.id ) + "'" : undefined,
+
       }
     );
     if (data && !!data.length) {
