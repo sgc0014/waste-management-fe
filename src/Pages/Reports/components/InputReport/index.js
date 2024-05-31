@@ -172,9 +172,9 @@ export default function Input3Report() {
         ? selectedVehicleId.reduce((f, s) => `${f}','${s}`)
         : undefined;
     const finalSerial = !!selectSerial.length
-      ? selectSerial.reduce((f, s) => `${f}','${s}`)
+      ? selectSerial.map(d=>d?.value).reduce((f, s) => `${f}','${s}`)
       : !!serialsList.length
-      ? serialsList.reduce((f, s) => `${f}','${s}`)
+      ? serialsList.map(d=>d?.value).reduce((f, s) => `${f}','${s}`)
       : undefined;
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
