@@ -80,6 +80,9 @@ function SimpleDialog(props) {
   const getContainerDetails = async (cont) => {
     const { data } = await axios.post(`/api/container/latest_container_details`, {
       imei: "'" + (cont?.container_id ?? cont?.CONTAINER_ID ?? cont?.IMEI ) + "'",
+    container_ids:cont?.id ? "'" + (cont?.id ) + "'" : undefined,
+     
+
     })
     if (data && !!data.length) {
       setContainerAllDetails(data[0])

@@ -1675,6 +1675,7 @@ export const containerFilterQueryParams = (
       ? selectedContainers.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
+
   const finalVolume = !!selectContainerWeightOptions.length
     ? selectContainerWeightOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -1732,6 +1733,7 @@ export const containerFilterQueryParams = (
     region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
     // city_list: finalType ? "'" + finalType + "'" : "all",
     imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
+    container_ids: finalContainer ? "'" + finalContainer + "'" : `'all'`,
 
     sensor_or_work_plan_driver_id: finalDriverClass
       ? "'" + finalDriverClass + "'"

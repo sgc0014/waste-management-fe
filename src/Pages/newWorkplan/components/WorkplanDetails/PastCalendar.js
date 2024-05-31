@@ -217,9 +217,15 @@ export default function App() {
                 .map((el) => el?.imei)
                 .reduce((f, s) => `${f}','${s}`)
             : [];
+          const finalContainerIds = !!data?.data?.containers.length
+            ? WpStatus.data?.containers
+                .map((el) => el?.id)
+                .reduce((f, s) => `${f}','${s}`)
+            : [];
           const [containerSensorResponse] = await Promise.all([
             axios.post(`/api/container/latest_container_details`, {
               imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+              container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
             }),
           ]);
           allContainers = containerSensorResponse?.data
