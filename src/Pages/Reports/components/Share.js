@@ -22,7 +22,7 @@ import { useSelector } from "react-redux";
 import { translate } from "./../../../helpers/common";
 import moment from "moment";
 import { uniq } from "lodash";
-import { ArrowRight, KeyboardArrowRight } from "@mui/icons-material";
+import { ArrowRight, KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material";
 import { filterHeaderByGroupBy } from "@/Helper";
 
 const StyledTextField = styled((props) => {
@@ -147,7 +147,7 @@ setEmail(AuthData?.email)
 
           <Box display={'flex'} width={'100%'}>
             <img src={avatar} alt={"avatar"} />
-            <Box width={'16px'} height={'16px'} sx={{background:theme => theme.palette.primary.main,transform:'translate(-10px, 7px)'}} display={'inline-flex'} padding={'4px'} borderRadius={'50%'}>
+            <Box width={'16px'} height={'16px'} sx={{background:theme => theme.palette.primary.main,transform: localStorage.getItem("language") === "he" ?'translate(10px, 12px)': 'translate(-10px, 7px)'}} display={'inline-flex'} padding={'4px'} borderRadius={'50%'}>
 
             <img src={link} alt={"link"} />
             </Box>
@@ -163,7 +163,12 @@ setEmail(AuthData?.email)
           </Typography>
           </Box>
           <Box>
-            <KeyboardArrowRight />
+            {
+              localStorage.getItem("language") === "he" ?
+              <KeyboardArrowLeft />
+              :
+              
+              <KeyboardArrowRight />}
 
           </Box>
           </Box>

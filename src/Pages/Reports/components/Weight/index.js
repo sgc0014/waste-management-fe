@@ -329,7 +329,8 @@ export default function ContainerReport() {
       site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
       region: finalRegion ? "'" + finalRegion + "'" : undefined,
       region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
-      vehicle_ids: finalVehicleId ? finalVehicleId : undefined,
+      vehicle_ids: finalVehicleId ?"'" +  finalVehicleId  + "'": undefined,
+
      entrance_locations: finalEntrance ? "'" + finalEntrance + "'" : undefined,
       exit_locations: finalExit ? "'" + finalExit + "'" : undefined,
       serial:
