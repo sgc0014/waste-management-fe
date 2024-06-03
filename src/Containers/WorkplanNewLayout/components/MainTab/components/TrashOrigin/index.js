@@ -1,34 +1,20 @@
-import {
-  getLinkedContainers
-} from "@/API/Container/Container";
-import {
-  getLinkedContainersGroups
-} from "@/API/Container/ContainerGroup";
+import { getLinkedContainers } from "@/API/Container/Container";
+import { getLinkedContainersGroups } from "@/API/Container/ContainerGroup";
 import { ContainedButton } from "@/Components/Buttons";
-import {
-  getCityLinked
-} from "@/Redux/Action/cityAction";
+import { getCityLinked } from "@/Redux/Action/cityAction";
 import {
   getAllVehicleLimited,
-  getLinkedVehicle
+  getLinkedVehicle,
 } from "@/Redux/Action/fleetAction";
-import {
-  getRegionLinked
-} from "@/Redux/Action/regionAction";
-import {
-  getSiteLinked
-} from "@/Redux/Action/siteAction";
+import { getRegionLinked } from "@/Redux/Action/regionAction";
+import { getSiteLinked } from "@/Redux/Action/siteAction";
 import {
   ALL_CONTAINER_GROUP,
   GET_ALL_CONTAINER_GROUP_LIMITED_SUCCESS,
-  GET_ALL_CONTAINER_LIMITED_SUCCESS
+  GET_ALL_CONTAINER_LIMITED_SUCCESS,
 } from "@/Redux/Action/types";
-import {
-  fetchDefaultSuccess
-} from "@/Redux/Action/workplanAction";
-import {
-  getLinkedZone
-} from "@/Redux/Action/zoneAction";
+import { fetchDefaultSuccess } from "@/Redux/Action/workplanAction";
+import { getLinkedZone } from "@/Redux/Action/zoneAction";
 import { Typography as MuiTypography, Paper, styled } from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
@@ -165,7 +151,7 @@ function TrashOrigin({
         customerIds: [],
       })
     );
-   
+
     dispatch(
       getCityLinked({
         cityIds: [],
@@ -186,7 +172,7 @@ function TrashOrigin({
         cityIds: Cities?.filter((el) => selectedCity?.includes(el?.name))?.map(
           (el) => el?.id
         ),
-        zoneIds:[],
+        zoneIds: [],
         siteIds: Sites?.filter((el) =>
           stateSelectedSite?.includes(el?.name)
         )?.map((el) => el?.id),
@@ -244,10 +230,12 @@ function TrashOrigin({
     ).then((response) => {
       dispatch(
         fetchDefaultSuccess({
-          containerGroupOptions: response?.data?.results.map(
-            (elem) => ({ name: elem?.name, value: elem?.id })
-          ) ?? [],
-          containergroupResponse: response?.data?.results ?? []
+          containerGroupOptions:
+            response?.data?.results.map((elem) => ({
+              name: elem?.name,
+              value: elem?.id,
+            })) ?? [],
+          containergroupResponse: response?.data?.results ?? [],
         })
       );
       dispatch({
@@ -263,7 +251,7 @@ function TrashOrigin({
       Region?.filter((el) => stateSelectedRegion?.includes(el?.name))?.map(
         (el) => el?.id
       ),
-     
+
       Cities?.filter((el) => selectedCity?.includes(el?.name))?.map(
         (el) => el?.id
       ),
