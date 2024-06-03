@@ -566,6 +566,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       });
     } catch (error) {
       console.log("error", error);
+      
     }
     try {
       input4SerialResponse = await axios.get(`api/input4/serial_list`, {
