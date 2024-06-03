@@ -358,7 +358,8 @@ function WorkpanListHeader({
                 sx={{
                   display: "flex",
                   alignItems: "flex-start",
-                  marginRight: "1rem",
+                  marginRight: isRtl ?0 :"1rem",
+                  marginLeft: isRtl ?"1rem":0,
                   flexDirection: "column",
                   gap: "1rem",
                 }}
