@@ -235,7 +235,8 @@ export default function TruckReport() {
       region: finalRegion ? "'" + finalRegion + "'" : undefined,
       region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-      vehicle_ids: finalVehicleId ? finalVehicleId : undefined,
+      vehicle_ids: finalVehicleId ?"'" +  finalVehicleId  + "'": undefined,
+
 
       occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
       occurence_to: selectedDate?.dateTo ?? "2022-01-01",
