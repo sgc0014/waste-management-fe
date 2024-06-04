@@ -1818,6 +1818,11 @@ console.log('searchWorkplanList==>',searchWorkplanList,getState())
               : null,
           })
         );
+        dispatch(
+          setWorkplanAllFilter({
+            selectedPolicy: [],
+          })
+        );
         //fetch policy detail and set in reducer
         latestWorkplanDetail?.policies.map((policy) => {
           dispatch(fetchSelectedPolicy(policy, true));
