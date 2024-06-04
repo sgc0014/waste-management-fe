@@ -144,6 +144,10 @@ function TrashOrigin({
               setStateDashboardType={setStateDashboardType}
               search={search}
               setSearch={setSearch}
+              selectedVechile={selectedVechile}
+              setSelectedVechile={setSelectedVechile}
+
+
             />
             <Box height={'calc(44vh - 113px)'} overflow={'auto'}>
               <Detail
