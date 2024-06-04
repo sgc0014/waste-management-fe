@@ -23,7 +23,9 @@ const SourceOrigin = ({
   stateDashboardType,
   setStateDashboardType,
   search,
-  setSearch
+  setSearch,
+  selectedVechile,
+  setSelectedVechile,
 }) => {
   const origin = [
     {
@@ -63,6 +65,7 @@ const SourceOrigin = ({
 
   const onSetDashboard = (data) => {
     setStateDashboardType(data);
+    setSelectedVechile([])
   };
   return (
     <Box minWidth={'775px'}>
