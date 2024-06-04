@@ -1769,6 +1769,7 @@ export const containerFilterQueryParams = (
       : undefined,
     show_only_status: finalShowStatus ? "'" + finalShowStatus + "'" : undefined,
     country: userCountry ?? "Israel",
+    
   };
 
   return params;
@@ -3670,6 +3671,8 @@ export const filterReport =
                 occurence_from: queryParams?.occurence_from ?? "2022-01-01",
                 occurence_to: queryParams?.occurence_to ?? "2022-01-01",
                 bin_type: undefined,
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
               }
             );
             detailed = {
@@ -3682,7 +3685,6 @@ export const filterReport =
                 (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
                 "CREATED_AT_DATE",
 
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterContainerReportSuccess({
@@ -3717,7 +3719,10 @@ export const filterReport =
                 occurence_from: queryParams?.occurence_from ?? "2022-01-01",
                 occurence_to: queryParams?.occurence_to ?? "2022-01-01",
                 bin_type: undefined,
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
               }
+              
             );
             main = {
               count: mainResponse.data.total_count,
@@ -3729,7 +3734,6 @@ export const filterReport =
                 (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
                 "CREATED_AT_DATE",
 
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterContainerReportSuccess({
@@ -3763,6 +3767,8 @@ export const filterReport =
                 occurence_from: queryParams?.occurence_from ?? "2022-01-01",
                 occurence_to: queryParams?.occurence_to ?? "2022-01-01",
                 bin_type: undefined,
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
               }
             );
             summaryCity = {
@@ -3775,7 +3781,6 @@ export const filterReport =
                 (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
                 "CREATED_AT_DATE",
 
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterContainerReportSuccess({
@@ -3808,6 +3813,8 @@ export const filterReport =
                 occurence_from: queryParams?.occurence_from ?? "2022-01-01",
                 occurence_to: queryParams?.occurence_to ?? "2022-01-01",
                 bin_type: undefined,
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
               }
             );
             summaryWorkplan = {
@@ -3817,7 +3824,6 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterContainerReportSuccess({
