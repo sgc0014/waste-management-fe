@@ -97,6 +97,7 @@ function DownloadReport () {
     completedDetails,
     currentWpReportDate
   } = useSelector(state => state.workplanReducer)
+ const authState = useSelector(state => state.authReducer)
   const [email, setEmail] = useState(null)
   const [exportType, setExportType] = useState('email')
   const [pendingTask, setPendingTask] = useState(null)
@@ -149,7 +150,9 @@ function DownloadReport () {
             file_format: 'xls',
             date: !dateRange ? currentWpReportDate : undefined,
             from_date: dateRange?.from_date ?? undefined,
-            to_date: dateRange?.to_date ?? undefined
+            to_date: dateRange?.to_date ?? undefined,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
           },
           { responseType: 'json' }
         )
@@ -175,8 +178,10 @@ function DownloadReport () {
             isHebrew: localStorage.getItem('language') === 'he' ? true : false,
             email: email,
             file_format: 'xls',
-            total_containers: plannedContainerCount.length,
-            date: currentWpReportDate
+total_containers: plannedContainerCount.length,
+date: currentWpReportDate,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
           },
           { responseType: 'json' }
         )
