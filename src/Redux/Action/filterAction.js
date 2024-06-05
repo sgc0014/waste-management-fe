@@ -4006,6 +4006,8 @@ export const favoriteDashboard =
                 : filterState?.dashboardType === "input3"
                 ? "input4"
                 : "input3",
+              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
           }
         );
 
@@ -4029,6 +4031,8 @@ export const favoriteDashboard =
             ...queryParams,
             favorite_type:
               filterState?.dashboardType === "truck" ? "container" : "input3",
+              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
           }
         );
 
