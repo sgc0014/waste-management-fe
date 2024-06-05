@@ -60,6 +60,8 @@ function ReportFilter() {
   } = useSelector((state) => state.filterReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
+
 
   const dispatch = useDispatch();
 
@@ -211,6 +213,15 @@ function ReportFilter() {
 
   const handleSave = () => {
     handleCloseFilter();
+    const finalVehicleId =
+    !!selectedVechile.length && !!Vehicles.length
+      ? !!Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name))
+          .length &&
+        Vehicles.filter((d) => selectedVechile?.includes(d?.vehicle_name)).map(
+          (el) => el?.id
+        )
+
+      : [];
     dispatch(
       setAllFilter({
         selectedCity,
@@ -241,7 +252,9 @@ function ReportFilter() {
         selectLiftTypeOptions:
           selectedLiftType && !!selectedLiftType.length
             ? selectedLiftType.map((e) => e?.value)
-            : selectedLiftType
+            : selectedLiftType,
+        selectedVehicleId:finalVehicleId
+
       })
     );
 
