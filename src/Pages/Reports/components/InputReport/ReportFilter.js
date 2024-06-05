@@ -421,8 +421,9 @@ function ReportFilter() {
                 multiple
                 displayEmpty
                 name="selectLiftType"
-                value={selectedLiftType}
-                onChange={(e, value) => handleChange(value, 'selectLiftType')}
+                value={selectedLiftType[0]}
+
+                onChange={(e, value) => handleChange([value], 'selectLiftType')}
                 renderInput={(params) => (
                   <TextField
                     {...params}

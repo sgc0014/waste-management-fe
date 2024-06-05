@@ -200,6 +200,8 @@ function AnalyticDashboard({
             }
             search={search}
             setSearch={setSearch}
+            selectedVechile={selectedVechile}
+            setSelectedVechile={setSelectedVechile}
           />
           <Detail
             stateDashboardType={stateDashboardType}
