@@ -1332,12 +1332,16 @@ export const exportWorkplanSummary =
   (email, cb) => async (dispatch, getState) => {
     try {
       const workplanState = getState().workplanReducer;
+    const authState = getState().authReducer;
+
       const { data } = await axios.post(
         `/api/work_plan/export_work_plan_summary/${workplanState?.selectedWorkplan?.id}`,
         {
           isHebrew: localStorage.getItem("language") === "he" ? true : false,
           email: email,
           file_format: "xls",
+          cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
         }
       );
       toast.success("Workplan export successfully!");
