@@ -51,7 +51,7 @@ export const handleDownloadCsv = async (setExporting) => {
     if(setExporting){
       setExporting(true)
     }
-    const {data} = await axios.get(`/api/fleet/exportAllDriversCsv/`);
+    const {data} = await axios.post(`/api/fleet/exportAllDriversCsv/`);
     const response = await axios.get(`fleet/download_file/${data?.file_name}`);
  
    

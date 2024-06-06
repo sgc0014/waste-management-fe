@@ -201,7 +201,7 @@ export const handleDownloadContainerCsv = async (setExporting) => {
     if(setExporting){
       setExporting(true)
     }
-    const {data} = await axios.get(`container/exportAllContainersCsv/`);
+    const {data} = await axios.post(`container/exportAllContainersCsv/`);
 
     const response = await axios.get(`container/download_file/${data?.file_name}`);
     
