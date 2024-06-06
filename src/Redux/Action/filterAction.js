@@ -4131,14 +4131,15 @@ export const favoriteDashboardDeleteFail = () => {
     payload: {},
   };
 };
-export const selectFavoriteStart = () => {
+export const selectFavoriteStart = (id) => {
   return {
     type: SELECT_FAVORITE_START,
+    payload:id
   };
 };
 export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   const { favoriteList } = getState().filterReducer;
-  dispatch(selectFavoriteStart());
+  dispatch(selectFavoriteStart(id));
   const favorite = favoriteList.find((el) => el?.id === id);
   const favoriteIndexToSetOnDahboardTab = favoriteList.findIndex(
     (elem) => elem?.id === favorite?.id
@@ -4151,7 +4152,6 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   const getDataFromQuery = (name, multiple = true, boolean = false) => {
     const getValueFromQueryString = (value) => {
       const urlParams = new URLSearchParams(favorite?.value);
-      console.log("urlParams", urlParams);
       const myParam = urlParams.get(value);
 
       return myParam ?? "";
@@ -4325,7 +4325,12 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     } else if (queryParams?.selectedDate?.name?.includes("30")) {
       date0 = moment().subtract(30, "days").format("YYYY-MM-DD");
       date1 = moment().format("YYYY-MM-DD");
-    } else {
+    }else if (queryParams?.selectedDate?.name?.includes("Month")) {
+      date0 = moment().subtract(1, "months").startOf("month").format("YYYY-MM-DD")
+      date1 = moment().subtract(1, "months").endOf("month").format("YYYY-MM-DD")
+     
+    } 
+    else {
       date0 = moment().subtract(1, "days").format("YYYY-MM-DD");
       date1 = moment().format("YYYY-MM-DD");
     }
