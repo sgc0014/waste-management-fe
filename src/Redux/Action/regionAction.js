@@ -29,7 +29,7 @@ export const handleDownloadCsv = async (setExporting) => {
     if (setExporting) {
       setExporting(true);
     }
-    const {data} = await axios.get(`region/exportAllRegionsCsv/
+    const {data} = await axios.post(`region/exportAllRegionsCsv/
     `);
     const response = await axios.get(`/region/download_file/${data?.file_name}
     `);
