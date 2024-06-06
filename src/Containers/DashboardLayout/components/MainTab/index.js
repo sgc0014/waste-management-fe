@@ -396,7 +396,6 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
                         onClick={(e) => {
                           e.stopPropagation();
                           e.preventDefault();
-                          setFav(list, true);
 
                           handleFavorite();
                         }}
