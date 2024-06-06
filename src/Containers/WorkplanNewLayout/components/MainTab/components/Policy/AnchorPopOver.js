@@ -129,11 +129,6 @@ export const AnchorPopOver = ({
             flexDirection={"column"}
           >
             <Box padding={"5px 0 10px 0"}>
-              {/* {!hideSelectAll && <Button onClick={handleSelectDeselect}>
-            {selectedOptions.length === options.length
-              ? translate("DESELECT ALL")
-              : translate("SELECT ALL")}
-          </Button>} */}
               <Typography fontSize={"12px"}>{translate(title) ?? ""}</Typography>
             </Box>
 

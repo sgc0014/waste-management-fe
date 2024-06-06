@@ -1700,6 +1700,7 @@ function Dashboard() {
                 padding: '2rem 0'
               }}
             >
+              {console.log('averageBin',averageBin,'averageLift',averageLift)}
               {/* Average */}
               {average && (
                 <Grid item xs={6} md={4}>
