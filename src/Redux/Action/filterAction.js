@@ -1937,11 +1937,11 @@ export const filterStart =
           averageResponse?.data?.forEach((data) => {
             averageBin.push({
               label: data?.LABEL,
-              value: data?.AVERAGE_BINS,
+              value: data?.VALUE,
             });
             averageLift.push({
               label: data?.LABEL,
-              value: data?.AVERAGE_LIFTS,
+              value: data?.VALUE,
             });
           });
         }
