@@ -41,9 +41,9 @@ export default function useSetFilterFromQuery() {
         }
         return null;
       };
-console.log('tttt', getDataFromQuery("selectedDateName", false) &&
-getDataFromQuery("dateFrom", false) &&
-getDataFromQuery("dateTo", false))
+console.log('tttt', 'selectedDateName',getDataFromQuery("selectedDateName", false),
+'datefrom',getDataFromQuery("dateFrom", false) ,
+'dateto',getDataFromQuery("dateTo", false))
       const queryParams = {
         isDynamicDate: getDataFromQuery("isDynamicDate", false, true),
         isFlexible: searchParams.get("isFlexible") === "true" ? true : false,
@@ -152,7 +152,13 @@ getDataFromQuery("dateTo", false))
         } else if (queryParams?.selectedDate?.name?.includes("30")) {
           date0 = moment().subtract(30, "days").format("YYYY-MM-DD");
           date1 = moment().format("YYYY-MM-DD");
-        } else {
+        } else if (queryParams?.selectedDate?.name?.includes("Month")) {
+          date0 = moment().subtract(1, "months").startOf("month").format("YYYY-MM-DD")
+          date1 = moment().subtract(1, "months").endOf("month").format("YYYY-MM-DD")
+         
+        }
+        
+        else {
           date0 = moment().subtract(1, "days").format("YYYY-MM-DD");
           date1 = moment().format("YYYY-MM-DD");
         }
@@ -162,10 +168,11 @@ getDataFromQuery("dateTo", false))
       let filteredNullValues = Object.fromEntries(
         Object.entries(queryParams).filter(([_, v]) => v != null)
       );
-      dispatch(setAllFilter(filteredNullValues));
       if (getDataFromQuery("id", false)) {
-        dispatch(onSelectFavorite(getDataFromQuery("id", false)));
+        dispatch(onSelectFavorite(Number(getDataFromQuery("id", false))));
       }
+      dispatch(setAllFilter(filteredNullValues));
+     
 
       if (router.pathname.includes("dashboard")  ) {
         dispatch(filterStart());
