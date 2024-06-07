@@ -264,14 +264,14 @@ function CreatePolicy({
               <Stack m={"0"} justifyContent={"center"}>
                 <Box display={"flex"} flexDirection={"column"} mb={"8px"}>
                   <Typography style={{ fontWeight: 600 }}>
-                    Start creating a New Policy
+                    {translate('Start creating a New Policy')}
                   </Typography>
                 </Box>
 
                 <Stack gap={"14px"} width={"100%"}>
                   <Stack gap={"4px"} width={"100%"}>
                     <Box display={"flex"} alignItems={"center"} gap={"4px"}>
-                      <Typography>Policy Name</Typography>
+                      <Typography>{translate('Policy Name')}</Typography>
                     </Box>
 
                     <TextField
@@ -296,7 +296,7 @@ function CreatePolicy({
                     />
                   </Stack>
                   <Stack gap={"4px"} width={"100%"}>
-                    <Typography>Assign Vehicle</Typography>
+                    <Typography>{translate('Assign Vehicle')}</Typography>
 
                     <AddMoreTypes
                       vehicle={vehicle}
@@ -315,7 +315,7 @@ function CreatePolicy({
                       }
                       altDesign={true}
                       title={"Add Vehicle Id"}
-                      selectHeader={"Vehicle Id"}
+                      selectHeader={translate("Vehicle Id")}
                       header={""}
                       selected={vehicle}
                       handleClickOption={(data) => {
@@ -324,7 +324,7 @@ function CreatePolicy({
                     />
                   </Stack>
                   <Stack gap={"4px"} width={"100%"}>
-                    <Typography>Assign Driver</Typography>
+                    <Typography>{translate('Assign Driver')}</Typography>
 
                     <AddMoreTypes
                       vehicle={vehicle}
@@ -333,7 +333,7 @@ function CreatePolicy({
                       stateSelectedSite={selectedSite}
                       selectedZone={selectedZone}
                       title={"Add Driver"}
-                      selectHeader={"Driver"}
+                      selectHeader={translate("Driver")}
                       header={""}
                       selected={driver}
                       options={
@@ -368,7 +368,7 @@ function CreatePolicy({
                     )}
                     <AddPolicyTo
                       altDesign={true}
-                      selectHeader={"Select... "}
+                      selectHeader={translate("Select")+ "... "}
                       header={""}
                       selected={[]}
                       options={
