@@ -985,6 +985,8 @@ containerDate
                         onClick={() => {
                           if (!exporting) {
                             handleDownloadContainerCsv(setExporting);
+                          }else{
+                            toast.error('Please wait, the report is being generated.');
                           }
                         }}
                         style={{justifyContent:'center'}}
