@@ -352,15 +352,15 @@ export default function Share({
         .post(
           reportType === "detailed"
             ? allEvents && allowAll && type === "csv"
-              ? "/api/input3/main_report/mass"
-              : "/api/input3/main_report/download"
+              ? "/api/input3/details_report/mass"
+              : "/api/input3/details_report/download"
             : reportType === "summary"
             ? allEvents && allowAll && type === "csv"
               ? "/api/input3/summary_report/mass"
               : "/api/input3/summary_report/download"
             : allEvents && allowAll && type === "csv"
-            ? "/api/input3/details_report/mass"
-            : "/api/input3/details_report/download",
+            ? "/api/input3/main_report/mass"
+            : "/api/input3/main_report/download",
           {
             ...finalQuery,
           }
