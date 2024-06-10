@@ -130,8 +130,15 @@ const LayoutContainer = ({ children }) => {
     activeTab,
     expand,
     searchWorkplanList,
-    
+
     driverList,
+    selectedSite,
+    selectedCity,
+    selectedZone,
+    selectedVechile,
+    selectedLocation,
+    selectedContainer,
+    selectedRegion
   } = useSelector((state) => state.workplanReducer);
 
   const [open, setOpen] = React.useState(false);
@@ -246,10 +253,41 @@ const LayoutContainer = ({ children }) => {
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
-  const { allContainersLimited,allContainersGroupLimited } = useSelector(
+  const { allContainersLimited, allContainersGroupLimited } = useSelector(
     (state) => state.containerReducer
   );
   const { allCustomer } = useSelector((state) => state.userReducer);
+
+  useEffect(() => {
+    setSelectedCity(selectedCity);
+  }, [selectedCity]);
+
+  useEffect(() => {
+    setSelectedZone(selectedZone);
+  }, [selectedZone]);
+
+  useEffect(() => {
+    setSelectedVechile(selectedVechile);
+  }, [selectedVechile]);
+
+  useEffect(() => {
+    setSelectedContainer(selectedContainer);
+  }, [selectedContainer]);
+
+  useEffect(() => {
+    setSelectedLocation(selectedLocation);
+  }, [selectedLocation]);
+
+  useEffect(() => {
+    setSelectedSite(selectedSite);
+  }, [selectedSite]);
+
+  useEffect(() => {
+    setSelectedRegion(selectedRegion);
+  }, [selectedRegion]);
+
+
+
 
   useEffect(() => {
     if (_.isEmpty(Vehicles)) {
@@ -284,7 +322,7 @@ const LayoutContainer = ({ children }) => {
     if (_.isEmpty(driverList)) {
       dispatch(fetchDriverList());
     }
-   
+
     if (_.isEmpty(allContainersGroupLimited)) {
       getAllContainerGroupLimited(1, 99999999999).then((response) => {
         dispatch(
@@ -304,7 +342,6 @@ const LayoutContainer = ({ children }) => {
       });
     }
   }, []);
-
 
   return (
     <Box>
