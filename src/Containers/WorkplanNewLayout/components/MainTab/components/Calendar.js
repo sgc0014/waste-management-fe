@@ -391,6 +391,7 @@ function Calendar({
                       );
                       setIsOpen(false);
                     }}
+                    showChip={false}
                   />
                 </ClickAwayListener>
               </LocalizationProvider>
@@ -475,6 +476,8 @@ function Calendar({
                       );
                       setIsOpen(false);
                     }}
+                    showChip={false}
+
                   />
                 </ClickAwayListener>
               </LocalizationProvider>
