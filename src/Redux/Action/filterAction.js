@@ -3142,6 +3142,20 @@ export const filterReport =
             );
           } catch (error) {
             console.log("error==>", error);
+            detailed = {
+              count: 0,
+              data: [],
+              page: 1 ?? reportsData.page,
+              limit: 10 ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            };
+            dispatch(
+              filterInputReportSuccess({
+                detailed,
+              })
+            );
           }
         }
 
@@ -3283,6 +3297,20 @@ export const filterReport =
             );
           } catch (error) {
             console.log("error==>", error);
+            main = {
+              count:0,
+              data: [],
+              page: 1,
+              limit: 10,
+              order,
+              sort,
+              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            };
+            dispatch(
+              filterInputReportSuccess({
+                main,
+              })
+            );
           }
         }
 
@@ -3339,149 +3367,6 @@ export const filterReport =
               columns_headers:filterHeaderByGroupBy(columns_headers,filterState.group_by)
 
             
-            });
-          } catch (error) {
-            console.log("error==>", error);
-          }
-
-          main = {
-            count: mainResponse?.data?.count,
-            data: mainResponse?.data?.data,
-            page: page ?? reportsData.page,
-            limit: offset ?? reportsData.limit,
-            order,
-            sort,
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-          };
-          dispatch(
-            filterReportSuccess({
-              main,
-            })
-          );
-        }
-      } else if (dashboardType === "input3") {
-        let detailedResponse = {},
-          summaryResponse = {},
-          mainResponse = {};
-        let detailed = {
-          count: 0,
-          data: [],
-          page: 1,
-          limit: 10,
-        };
-        let summary = {
-          count: 0,
-          data: [],
-          page: 1,
-          limit: 10,
-        };
-        let main = {
-          count: 0,
-          data: [],
-          page: 1,
-          limit: 10,
-        };
-        if (type === "All" || type === "detailed") {
-          try {
-            let columns_headers = [
-              "LIFT_ID",
-              "CITY",
-              "ZONE",
-              "REGION",
-              "SITE",
-              "PLATE_ID",
-              "EVENT_START",
-              "EVENT_END",
-              "ADDRESS",
-              "GPS_LOCATION",
-              "TOTAL_BINS",
-              "SERIAL_URL",
-              "SERIAL",
-            ]
-            detailedResponse = await axios.post(`api/input3/details_report`, {
-              ...queryParams,
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-         
-              columns_headers:filterHeaderByGroupBy(columns_headers,filterState.group_by)
-
-            });
-
-            detailed = {
-              count: detailedResponse.data.count,
-              data: detailedResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-            };
-
-            dispatch(
-              filterReportSuccess({
-                detailed,
-              })
-            );
-          } catch (error) {
-            console.log("error==>", error);
-          }
-        }
-
-        if (type === "All" || type === "summary") {
-          try {
-            summaryResponse = await axios.post(`api/input3/summary_report`, {
-              ...queryParams,
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-              
-            });
-            summary = {
-              count: summaryResponse.data.count,
-              data: summaryResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-            };
-            dispatch(
-              filterReportSuccess({
-                summary,
-              })
-            );
-          } catch (error) {
-            console.log("error==>", error);
-          }
-        }
-        if (type === "All" || type === "main") {
-          try {
-            let columns_headers = [
-              "LIFT_ID",
-              "PLATE_ID",
-              "EVENT_START",
-              "SERIAL",
-              "EVENT_END",
-              "CITY",
-              "ZONE",
-              "REGION",
-              "SITE",
-              "TOTAL_BINS",
-            ]
-            mainResponse = await axios.post(`api/input3/main_report`, {
-              ...queryParams,
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-              columns_headers:filterHeaderByGroupBy(columns_headers,filterState.group_by)
-
             });
           } catch (error) {
             console.log("error==>", error);
