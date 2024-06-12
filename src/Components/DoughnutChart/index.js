@@ -111,6 +111,8 @@ export default function CardOverview({
   const [selectedSite, setSelectedSite] = React.useState([]);
   const [selectedRegion, setSelectedRegion] = React.useState([]);
   const [selectedType, setSelectedType] = React.useState([]);
+  const [stateConnectivity, setStateConnectivity] = React.useState([]);
+
 
   useEffect(() => {
     setSelectedCity(storeSelectedCity ?? []);
@@ -140,8 +142,12 @@ export default function CardOverview({
     setSelectedDriver(selectedDriverClass);
   }, [selectedDriverClass]);
 
+  useEffect(() => {
+    setStateConnectivity(selectedContainerConnectivity);
+  }, [selectedContainerConnectivity]);
+
   const handleChange = (event) => {
-    console.log("cardEvent", event);
+    console.log("cardEvent", event.target.name,event);
     const {
       target: { value },
     } = event;
@@ -167,6 +173,9 @@ export default function CardOverview({
 
     if (event.target.name === "selectDriver") {
       setSelectedDriver(typeof value === "string" ? value.split(",") : value);
+    }
+    if (event.target.name === "connectivity") {
+      setStateConnectivity(typeof value === "string" ? value.split(",") : value);
     }
 
     if (filterType === null) {
@@ -220,7 +229,13 @@ export default function CardOverview({
       handleClose();
 
       dispatch(resetFilterAndFilter());
-    } else {
+    }else if (filterType === "totalContainer") {
+      setStateConnectivity([])
+      handleClose();
+
+      dispatch(resetFilterAndFilter());
+    } 
+    else {
       setPersonName([]);
       handleFilter([], name);
       dispatch(filterStart());
@@ -242,6 +257,7 @@ export default function CardOverview({
         selectedVechile,
         selectedRegion,
         selectedDriverClass: selectedDriver,
+        selectedContainerConnectivity: stateConnectivity
       })
     );
 
@@ -297,6 +313,8 @@ export default function CardOverview({
     containerTypeOptions,
     vechiles,
     driverOptions,
+    containerConnectivity,
+    selectedContainerConnectivity
   } = useSelector((state) => state.filterReducer);
 
   const { Sites } = useSelector((state) => state.siteReducer);
@@ -352,7 +370,6 @@ export default function CardOverview({
             right: "5px",
             visibility:
               filterType === "planned" ||
-              filterType === "totalContainer" ||
               filterType === "notCollected"
                 ? "hidden"
                 : "visible",
@@ -1019,46 +1036,100 @@ export default function CardOverview({
                 </Select>
               </FormControl>
             </Box>
-          ) : (
-            <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-              <FormLabel>
-                {translate(filterTitle) ?? translate("Select Graph")}
-              </FormLabel>
-              <Select
-                multiple
-                displayEmpty
-                value={personName}
-                onChange={handleChange}
-                input={<OutlinedInput />}
-                renderValue={(selected) => {
-                  if (selected.length === 0) {
-                    return <em>{translate("Placeholder")}</em>;
-                  }
+          ) : filterType === "totalContainer" ?  (
+            <Box
+              display="flex"
+              sx={{ p: 1, maxHeight: "340px", overflow: "auto" }}
+              flexDirection={"column"}
+            >
+               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                <FormLabel>{translate("Connectivity")}</FormLabel>
+                <Select
+                 name="connectivity"
+                  multiple
+                  displayEmpty
+                  value={stateConnectivity}
+                  onChange={handleChange}
+                  input={<OutlinedInput />}
+                  renderValue={(selected) => {
+                    if (selected.length === 0) {
+                      return <em>{translate("Placeholder")}</em>;
+                    }
 
-                  return selected.join(", ");
-                }}
-                MenuProps={MenuProps}
-                inputProps={{ "aria-label": "Without label" }}
-              >
-                <MenuItem
-                  disabled
-                  style={getStyles(null, personName, theme)}
-                  value=""
+                    return selected.join(", ");
+                  }}
+                  MenuProps={MenuProps}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <em>{translate("Placeholder")}</em>
-                </MenuItem>
-                {options &&
-                  options.map((item) => (
-                    <MenuItem
-                      key={item?.name}
-                      value={item?.name}
-                      style={getStyles(item?.name, personName, theme)}
-                    >
-                      {translate(item?.name)}
-                    </MenuItem>
-                  ))}
-              </Select>
-            </FormControl>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
+                  </MenuItem>
+                  {containerConnectivity &&
+                    containerConnectivity.map((item) => (
+                      <MenuItem
+                        key={item?.name}
+                        value={item?.value}
+                        style={getStyles(item?.name, personName, theme)}
+                      >
+                        {translate(item?.name)}
+                      </MenuItem>
+                    ))}
+                </Select>
+              </FormControl>
+            
+            </Box>
+          
+          ) : (
+            <Box
+              display="flex"
+              sx={{ p: 1, maxHeight: "340px", overflow: "auto" }}
+              flexDirection={"column"}
+            >
+              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                <FormLabel>
+                  {translate(filterTitle) ?? translate("Select Graph")}
+                </FormLabel>
+                <Select
+                  multiple
+                  displayEmpty
+                  value={personName}
+                  onChange={handleChange}
+                  input={<OutlinedInput />}
+                  renderValue={(selected) => {
+                    if (selected.length === 0) {
+                      return <em>{translate("Placeholder")}</em>;
+                    }
+
+                    return selected.join(", ");
+                  }}
+                  MenuProps={MenuProps}
+                  inputProps={{ "aria-label": "Without label" }}
+                >
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
+                  </MenuItem>
+                  {options &&
+                    options.map((item) => (
+                      <MenuItem
+                        key={item?.name}
+                        value={item?.name}
+                        style={getStyles(item?.name, personName, theme)}
+                      >
+                        {translate(item?.name)}
+                      </MenuItem>
+                    ))}
+                </Select>
+              </FormControl>
+            
+            </Box>
           )}
 
           <Box sx={{ display: "flex", alignItems: "flex-end" }}>

@@ -1468,6 +1468,7 @@ export const containerFilterQueryParams = (
     selectedCityId,
     selectedSiteId,
     selectedRegionId,
+    selectedContainerConnectivity
   } = filterState;
 
   const { Cities } = getState().cityReducer;
@@ -1502,6 +1503,9 @@ export const containerFilterQueryParams = (
       : undefined,
     selectedContainers: !!selectedContainers.length
       ? selectedContainers.join(":")
+      : undefined,
+    selectedContainerConnectivity: !!selectedContainerConnectivity.length
+      ? selectedContainerConnectivity.join(":")
       : undefined,
     selectedVechile: !!selectedVechile.length
       ? selectedVechile.join(":")
@@ -1692,6 +1696,9 @@ export const containerFilterQueryParams = (
   const finalContainerType = !!selectContainerTypeOptions.length
     ? selectContainerTypeOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
+  const finalContainerConnectivity = !!selectedContainerConnectivity.length
+    ? selectedContainerConnectivity.reduce((f, s) => `${f}','${s}`)
+    : undefined;
 
   const finalPickup = !!selectPickup.length
     ? selectPickup.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
@@ -1768,6 +1775,7 @@ export const containerFilterQueryParams = (
       ? "'" + finalShowcapacity + "'"
       : undefined,
     show_only_status: finalShowStatus ? "'" + finalShowStatus + "'" : undefined,
+    containerConnectivity: finalContainerConnectivity ? "'" + finalContainerConnectivity + "'" : undefined,
     country: userCountry ?? "Israel",
     
   };

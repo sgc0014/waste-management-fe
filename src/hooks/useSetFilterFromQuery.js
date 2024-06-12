@@ -51,6 +51,7 @@ console.log('tttt', 'selectedDateName',getDataFromQuery("selectedDateName", fals
         selectedSiteId:  getDataFromQuery("selectedSiteId"),
         selectedRegionId:  getDataFromQuery("selectedRegionId"),
         selectedZoneId:  getDataFromQuery("selectedZoneId"),
+        selectedContainerConnectivity:  getDataFromQuery("selectedContainerConnectivity"),
         selectedZone:
           getDataFromQuery("selectedZone") ? !getDataFromQuery("selectedZone")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedZone") : null : null,
         selectedCity: getDataFromQuery("selectedCity") ? !getDataFromQuery("selectedCity")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedCity") : null : null,
