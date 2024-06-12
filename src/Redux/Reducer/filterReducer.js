@@ -156,6 +156,10 @@ const initialState = {
       name: "Type",
       value: "containerType",
     },
+    {
+      name: "Connectivity",
+      value: "containerType",
+    },
   ],
   truckWeightMeasureOptions: [
     {
@@ -687,7 +691,12 @@ const initialState = {
   truckWeightVechiles:[],
   selectedVehicleId:[],
   input4Vechiles:[],
-  input4Serials:[]
+  input4Serials:[],
+  containerConnectivity:[
+    {name:'Online',value:'Online'},
+    {name:'Offline',value:'Offline'},
+  ],
+  selectedContainerConnectivity:[]
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -815,6 +824,8 @@ const filterReducer = (state = initialState, action) => {
         selectedContainerFullnessOptions:
           initialState.selectedContainerFullnessOptions,
         selectPickup: initialState.selectPickup,
+        selectedContainerConnectivity: initialState.selectedContainerConnectivity,
+        containerConnectivity: initialState.containerConnectivity,
         
       };
     case REMOVE_FILTER_DATA:
