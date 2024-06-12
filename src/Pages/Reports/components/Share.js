@@ -387,14 +387,14 @@ export default function Share({
           reportType === "detailed"
             ? allEvents && allowAll && type === "csv"
               ? "/api/input4/details_report/mass"
-              : "/api/input4/details_report/download"
+              : "/api/input4/details_report/mass"
             : reportType === "summary"
             ? allEvents && allowAll && type === "csv"
               ? "/api/input4/summary_report/mass"
-              : "/api/input4/summary_report/download"
+              : "/api/input4/summary_report/mass"
             : allEvents && allowAll && type === "csv"
             ? "/api/input4/main_report/mass"
-            : "/api/input4/main_report/download",
+            : "/api/input4/main_report/mass",
           {
             ...finalQuery,
           }
