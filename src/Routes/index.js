@@ -3,7 +3,6 @@ import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import {
-  fetchDefaultData,
   fetchFavoriteDashboard
 } from '../Redux/Action/filterAction'
 import { fetchDefaultData as fetchMapDefaultData } from '../Redux/Action/mapAction'
@@ -159,7 +158,6 @@ export default function RoutesWrapper () {
         isLoggedIn
       ) {
         console.log('router.pathname1', router.pathname.includes('/workplan'))
-        dispatch(fetchDefaultData())
         dispatch(fetchFavoriteDashboard())
       }
     }
