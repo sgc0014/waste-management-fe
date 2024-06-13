@@ -66,6 +66,7 @@ function Detail({
     containerCollectedOptions,
     craneMeasure,
     input4Serials,
+    containerConnectivity
   } = filterState;
 
   const { Locations } = useSelector((state) => state.locationReducer);
@@ -219,6 +220,13 @@ function Detail({
         options: liftTypeOptions,
         showOnlyName: "selectLiftTypeOptions",
         singleSelect: true,
+      };
+    }
+    if (el?.name?.toLowerCase().includes("connectivity")) {
+      return {
+        ...el,
+        options: containerConnectivity,
+        showOnlyName: "selectedContainerConnectivity",
       };
     }
     return el;
