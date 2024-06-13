@@ -1825,6 +1825,7 @@ export const filterStart =
     if (loading) {
       dispatch(filterBegin());
     }
+    dispatch(fetchDefaultData())
 
     try {
       const queryParams = filterQueryParams(
@@ -2929,6 +2930,8 @@ export const filterReport =
     const authState = getState().authReducer;
     const filterState = getState().filterReducer;
     dispatch(filterReportStart());
+    dispatch(fetchDefaultData())
+
 
     const {
       reportsData,
