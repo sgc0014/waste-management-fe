@@ -1440,5 +1440,6 @@
   "Are_you_sure_you_want_to_delete_all_selected_Region?":"Are you sure you want to delete all selected Region?",
   "Delete_Site":"Delete Site",
   "notCollected":"Not Collected",
-  "IN_PROGRESS":"IN PROGRESS"
+  "IN_PROGRESS":"IN PROGRESS",
+  "TOTAL_PLANNED_CONTAINERS":"TOTAL PLANNED CONTAINERS"
 }
