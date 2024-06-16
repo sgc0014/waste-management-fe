@@ -225,6 +225,16 @@ function SummaryCityReport({ tabValue, setTabValue, filterParamsData }) {
         visible: true,
         sortKey: "TOTAL_CONTAINERS",
       },
+
+      {
+        id: "TOTAL_PLANNED_CONTAINERS",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("TOTAL_PLANNED_CONTAINERS"),
+        visible: true,
+        sortKey: "TOTAL_PLANNED_CONTAINERS",
+      },
       {
         id: "TOTAL_PLANNED_COLLECTED",
         numeric: true,
