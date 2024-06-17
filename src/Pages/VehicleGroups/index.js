@@ -2042,6 +2042,7 @@ function VehicleGroups() {
                           />
                         </th>
                         <th>{translate("Group_Name")}</th>
+                        <th>{translate("Vehicles")}</th>
                         {CheckIsItAccessible("assignCustomer", "customer") && (
                           <th>{translate("Customer")}</th>
                         )}
@@ -2073,7 +2074,22 @@ function VehicleGroups() {
                                   {data.vehicle_group_name}
                                 </p>
                               </td>
-                             
+                              <td>
+                                {data?.vehicles?.length > 0 && (
+                                  <div className="customer-box">
+                                    {data?.vehicles?.map((inner_item) => {
+                                      return (
+                                        <span
+                                          className="customer-list mb-1"
+                                          key={inner_item?.id}
+                                        >
+                                          {inner_item?.vehicle_name}
+                                        </span>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+                              </td>
                               {CheckIsItAccessible(
                                 "assignCustomer",
                                 "customer"
