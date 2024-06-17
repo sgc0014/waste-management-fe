@@ -1730,7 +1730,10 @@
   "Share with you":"לשיתוף לאימייל שלך",
   "Assign Vehicle": "הקצאת רכבים",
   "Select":"בחר",
-  "TOTAL_PLANNED_CONTAINERS":"TOTAL PLANNED CONTAINERS"
+  "TOTAL_PLANNED_CONTAINERS":"TOTAL PLANNED CONTAINERS",
+  "Assigned Vehicles":"רכבים משוייכים",
+  "Assigned Drivers":"נהגים משוייכים",
+  "Policy Applied to":"חוקיות חלה על"
 
 
 
