@@ -1424,84 +1424,18 @@ function Cities() {
                                 <Tab.Pane eventKey="overview" id="overview">
                                   <Row className="overview-row">
                                     <Col sm={6}>
-                                      <h3 className="tab-title">
-                                        {translate("Show_on_Map")}
-                                      </h3>
+                                    
                                     </Col>
                                     <Col
                                       sm={6}
                                       className="justify-content-end d-flex"
                                     >
-                                      <Button
-                                        variant="light"
-                                        className="city-location-btn-Show btn"
-                                        disabled={ActionType === "view"}
-                                      >
-                                        {translate("Show")}
-                                      </Button>
-                                      <Button
-                                        variant="light"
-                                        className="city-location-btn-clear btn"
-                                        disabled={ActionType === "view"}
-                                      >
-                                        {translate("Clear_Map")}
-                                      </Button>
+                                      
                                     </Col>
                                   </Row>
                                   <Row>
-                                    <Col lg={4} md={4}>
-                                      <ul className="show-location-list">
-                                        <li>
-                                          <span className="blue"></span>{" "}
-                                          <h5>{translate("Locations_(5)")}</h5>
-                                          <Form.Check
-                                            type="switch"
-                                            className=""
-                                            id="custom-switch"
-                                            disabled={ActionType === "view"}
-                                            checked
-                                          />
-                                        </li>
-                                        <li>
-                                          <span className="purple"></span>{" "}
-                                          <h5>
-                                            {translate("Location")} <br></br>
-                                            {translate("Groups_(5)")}
-                                          </h5>
-                                          <Form.Check
-                                            type="switch"
-                                            className=""
-                                            id="custom-switch"
-                                            disabled={ActionType === "view"}
-                                            checked
-                                          />
-                                        </li>
-                                        <li>
-                                          <span className="grey"></span>{" "}
-                                          <h5>{translate("Zone_(5)")}</h5>
-                                          <Form.Check
-                                            type="switch"
-                                            className=""
-                                            id="custom-switch"
-                                            disabled={ActionType === "view"}
-                                          />
-                                        </li>
-                                        <li>
-                                          <span className="light-orange"></span>{" "}
-                                          <h5>
-                                            {translate("Zone")} <br></br>
-                                            {translate("Groups_(5)")}
-                                          </h5>
-                                          <Form.Check
-                                            type="switch"
-                                            className=""
-                                            id="custom-switch"
-                                            disabled={ActionType === "view"}
-                                          />
-                                        </li>
-                                      </ul>
-                                    </Col>
-                                    <Col lg={8} md={8}>
+                                   
+                                    <Col lg={11} md={11}>
                                       <div
                                         className="city-map-box"
                                         style={{ height: "440px" }}
