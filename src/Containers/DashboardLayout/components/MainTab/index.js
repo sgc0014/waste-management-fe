@@ -339,7 +339,12 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
         }}
         disableScrollLock={true}
       >
-        <Box p={"10px"}>
+        <Box
+        sx={{
+          direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+
+        }}
+        p={"10px"}>
           <TextField
             value={searchValue}
             autoComplete="off"
@@ -370,7 +375,9 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
         </Box>
         <Box>
           <MuiList
-            style={{ minWidth: "280px", height: "170px", overflow: "auto" }}
+            style={{ minWidth: "280px", height: "170px", overflow: "auto", 
+          direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          }}
           >
             {favoriteList
               .filter((el) =>
@@ -384,6 +391,10 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
                     }}
                   >
                     <ListItemText
+                    sx={{
+          textAlign: localStorage.getItem("language") === "he" ? "right" : "left",
+
+                    }}
                       primary={
                         <Typography fontSize={"14px"}>{list?.name}</Typography>
                       }
@@ -419,7 +430,12 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
               ))}
           </MuiList>
         </Box>
-        <Box p={"10px"}>
+        <Box 
+        sx={{
+          direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+
+        }}
+        p={"10px"}>
           <Button
             onClick={handleFavorite}
             fullWidth
