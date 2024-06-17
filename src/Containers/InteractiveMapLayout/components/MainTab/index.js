@@ -135,8 +135,8 @@ function MainTab({
   );
 }
 
-export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
-  const { favorite, favoriteList, filterTabValue, vechiles } = useSelector(
+export const FavoriteSection = ({ router, dispatch, setOpenFavModal,favoriteList=[] }) => {
+  const { favorite,  filterTabValue, vechiles } = useSelector(
     (state) => state.filterReducer
   );
 
@@ -175,65 +175,30 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
       {router.pathname.includes("alerts") ||
       router.pathname.includes("notifications") ? (
         ""
-      ) : !!favoriteList.length ? (
+      ) :(
         <FavoriteButton
-          sx={{}}
-          favoriteSelected={favoriteSelected}
-          onClick={handleClick}
-          variant={"outlined"}
-          color={"inherit"}
-          startIcon={
-            <List
-              color="black"
-              style={{
-                fill: "#000",
-                marginLeft:
-                  localStorage.getItem("language") === "he" ? "5px" : 0,
-              }}
-            />
-          }
-        >
-          <Typography1 isFavorite={favoriteSelected}>
-            {!!favoriteList.length
-              ? translate("My Favorites List")
-              : translate("Add to Favorites")}
-          </Typography1>
-        </FavoriteButton>
-      ) : (
-        <FavoriteButton
-          sx={{}}
-          favoriteSelected={favoriteSelected}
-          onClick={handleFavorite}
-          variant={"outlined"}
-          color={"inherit"}
-          style={{}}
-          startIcon={
-            favoriteSelected ? (
-              <FavoriteOutlined
-                fontSize="small"
-                sx={{
-                  marginLeft:
-                    localStorage.getItem("language") === "he" ? "5px" : 0,
-                }}
-              />
-            ) : (
-              <FavoriteBorder
-                fontSize="small"
-                sx={{
-                  fill: "#000",
-                  marginLeft:
-                    localStorage.getItem("language") === "he" ? "5px" : 0,
-                }}
-              />
-            )
-          }
-        >
-          <Typography1 isFavorite={favoriteSelected}>
-            {favoriteSelected
-              ? translate("Edit Favorite")
-              : translate("Add to Favorites")}
-          </Typography1>
-        </FavoriteButton>
+        sx={{}}
+        favoriteSelected={favoriteSelected}
+        onClick={handleClick}
+        variant={"outlined"}
+        color={"inherit"}
+        startIcon={
+          <List
+            color="black"
+            style={{
+              fill: "#000",
+              marginLeft:
+                localStorage.getItem("language") === "he" ? "5px" : 0,
+            }}
+          />
+        }
+      >
+        <Typography1 isFavorite={favoriteSelected}>
+          {!!favoriteList.length
+            ? translate("My Favorites List")
+            : translate("Add to Favorites")}
+        </Typography1>
+      </FavoriteButton>
       )}
       <Popover
         id={id}
