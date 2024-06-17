@@ -582,7 +582,7 @@ function CreatePolicy({
                   <Stack width={"100%"}>
                     <AddPolicyTo
                       altDesign={true}
-                      selectHeader={`Policy Applied to (${
+                      selectHeader={`${translate('Policy Applied to')} (${
                         containerGroup.length +
                         containerCities.length +
                         containerZones.length +
@@ -728,7 +728,7 @@ function CreatePolicy({
               </Box>
               <Box
                 sx={{
-                  justifySelf: "flex-end",
+                  justifySelf:localStorage.getItem("language") === "he" ? "left" : "flex-end",
                   display: "flex",
                   alignItems: "center",
                   justifyContent:

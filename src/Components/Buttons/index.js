@@ -61,10 +61,10 @@ export const BackButton = ({ onClick }) => {
     <Box
       sx={{
         display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "flex-start",
-        flexDirection:
-          localStorage.getItem("language") === "he" ? "row-reverse" : "row",
+        alignItems:localStorage.getItem('language') === 'he' ? 'flex-end' : "flex-start",
+        justifyContent:localStorage.getItem('language') === 'he' ? 'flex-end' : "flex-start",
+        flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+
       }}
       onClick={onClick}
     >
