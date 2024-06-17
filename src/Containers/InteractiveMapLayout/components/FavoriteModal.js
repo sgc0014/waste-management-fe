@@ -126,12 +126,7 @@ export default function FavoriteModal({ type = "filter", open, setOpen, handleFi
     setOpen(false);
   };
   const handleFavorite = () => {
-    handleFilter()
-
-    dispatch(favoriteDashboard({
-      name: favoriteName,
-      type: type
-    }, successMessage))
+   
   }
   const successMessage = () => {
     toast.success(translate('Filter added to favorite list.'));
