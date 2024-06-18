@@ -31,6 +31,8 @@ import useCityList from "@/hooks/useCityPlaces";
 import useZonePlaces from "@/hooks/useZonePlaces";
 import useRegionPlaces from "@/hooks/useRegionPlaces";
 import useSitePlaces from "@/hooks/useSitePlaces";
+import { getAllVehicleByCustomer } from "@/Redux/Action/fleetAction";
+import useVehiclePlaces from "@/hooks/useVehiclePlaces";
 
 function EditLocationModel(props) {
   const { locationDetails } = props;
@@ -39,6 +41,9 @@ function EditLocationModel(props) {
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone ,} = useSelector((state) => state.zoneReducer);
   const { Cities, allCity, } = useSelector((state) => state.cityReducer);
+  const { Vehicles, allVehicle } = useSelector(
+    (state) => state.fleetReducer
+  );
 
   const { allRegion, Region, } = useSelector((state) => state.regionReducer);
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
@@ -59,6 +64,10 @@ function EditLocationModel(props) {
 
   const [latitude, setLatitude] = useState("");
   const [longitude, setLongitude] = useState("");
+
+
+  const [vehicleOptions, setVehicleOptions] = useState([]);
+  const [selectedVehicles, setSelectedVehicle] = useState([]);
 
   const memoizedZone = useMemo(() => zones || [], [zones]);
   const memoizedSite = useMemo(() => site || [], [site]);
@@ -92,6 +101,13 @@ function EditLocationModel(props) {
     memoizedZone,
     memoizedCustomer
   );
+  const { linkedVehicle } = useVehiclePlaces(
+    cities,
+    memoizedZone,
+    memoizedSite,
+    memoizedRegion,
+    memoizedCustomer
+  );
 
 
 
@@ -111,6 +127,19 @@ function EditLocationModel(props) {
       }
     });
   };
+
+  useEffect(() => {
+    setVehicleOptions(
+      cities.length !== 0 ||
+      region.length !== 0 ||
+      site.length !== 0 ||
+      zones.length !== 0 
+        ? linkedVehicle:
+      !!customerGroups.length ? allVehicle?.results ?? [] : Vehicles
+    );
+  }, [Vehicles, customerGroups, allVehicle,cities,region,site,zones,linkedVehicle]);
+              {console.log('vehicleOptions',vehicleOptions)}
+
   useEffect(() => {
     if (latitude && longitude) {
       getAddressFromLatLng(latitude, longitude);
@@ -174,6 +203,9 @@ useEffect(() => {
     setCustomerGroups(
       singlelocationDetail?.customer ? singlelocationDetail?.customer : []
     );
+    setSelectedVehicle(
+      singlelocationDetail?.vehicles ? singlelocationDetail?.vehicles : []
+    );
   }
   }, [singlelocationDetail]);
 
@@ -185,6 +217,8 @@ useEffect(() => {
       dispatch(getAllCitiesByCustomer(customerIds));
       dispatch(allRegionByCustomer(customerIds));
       dispatch(allSiteByCustomer(customerIds));
+      dispatch(getAllVehicleByCustomer(customerIds));
+
     
     }
   }, [customerGroups]);
@@ -346,6 +380,8 @@ useEffect(() => {
         zone: zones ? zones[0]?.id : null,
         region: region ? region[0]?.id : null,
         site: site ? site[0]?.id : null,
+        vehicles: !!selectedVehicles.length ? selectedVehicles.map(el => el?.id) : [],
+
       });
     }
   };
@@ -486,6 +522,21 @@ useEffect(() => {
                 onRemove={(data) => handleAssignSite(data)}
               />
             </Col>
+            <Col lg={12} className="my-3">
+            <Form.Group
+                >
+                  <Form.Label>{translate('Add Vehicles')}</Form.Label>
+                  <CustomMultiSelect
+                    options={vehicleOptions}
+                    displayValue="vehicle_name"
+                    selectedValues={selectedVehicles}
+                    onSelect={setSelectedVehicle}
+                    onRemove={setSelectedVehicle}
+                    placeholder={translate('Select')}
+                  />
+                </Form.Group>
+
+              </Col>
 
             <Col lg={12}>
               <Form.Group className=" ">
