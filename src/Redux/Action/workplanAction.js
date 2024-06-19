@@ -986,12 +986,14 @@ export const fetchSelectedPolicy =
           })
         );
         return;
-      }
-      if(cb){
+      }else{
+        if(cb){
 
-        cb(data)
+          cb(data)
+        }
+        dispatch(fetchSelectedPolicySuccess(data));
       }
-      dispatch(fetchSelectedPolicySuccess(data));
+    
     } catch (e) {
       dispatch(fetchSelectedPolicyFail(policy));
     }
@@ -1821,11 +1823,25 @@ export const onSelectCurrentWorkplan =
             selectedPolicy: [],
           })
         );
-        //fetch policy detail and set in reducer
-        latestWorkplanDetail?.policies.map((policy) => {
-          dispatch(fetchSelectedPolicy(policy, true));
-          return policy;
-        });
+        let policyDetailList=[]
+         //fetch policy detail and set in reducer
+       
+        for (let index = 0; index < latestWorkplanDetail?.policies.length; index++) {
+          const policy = latestWorkplanDetail?.policies[index];
+          dispatch(fetchSelectedPolicyStart(policy));
+          const { data } = await axios3.get(
+            `/workplan/policy/${policy?.id ?? policy?.id}`
+          );
+          policyDetailList = [...policyDetailList,data]
+           
+        }
+       
+        dispatch(
+          setWorkplanAllFilter({
+            selectedPolicy:policyDetailList
+          })
+        );
+       
 
         dispatch(
           setWorkplanAllFilter({
