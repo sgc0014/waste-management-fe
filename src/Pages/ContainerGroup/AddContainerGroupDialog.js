@@ -82,6 +82,9 @@ export const AddContainerGroupDialog = (props) => {
   const [selectedContainer, setSelectedContainer] = useState([]);
   const [containerName, setContainerName] = useState();
   const [loading, setLoading] = useState(false);
+  const [containerType, setContainerType] = useState([]);
+
+
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
@@ -181,6 +184,8 @@ export const AddContainerGroupDialog = (props) => {
         ...form,
 
       containers: selectedContainer.map((el) => el?.id),
+      container_types : containerType.map((el) => el?.id)
+
       })
         .then(async (response) => {
           await getAllContainerGroupList();
@@ -439,7 +444,31 @@ export const AddContainerGroupDialog = (props) => {
                     />
                   </div>
                 </div>
-                <div className="col-lg-6 mb-3"></div>
+                <div className="col-lg-6 mb-3">
+                  <div>
+                    <label className="form-label">
+                      {translate("Container Type")}{" "}
+                      <span className="require-star">*</span>{" "}
+                    </label>
+                    <CustomMultiSelect
+                        options={allContainerType?.results}
+                        displayValue="name"
+                        title={"Container type"}
+                        placeholder={"Type"}
+                        selectedValues={containerType}
+                        onSelect={(data) => {
+                         setContainerType(data)
+                         setForm({ ...form, ["container_types"]: data })
+                        }}
+                        onRemove={(data) => {
+                          setContainerType(data)
+                         setForm({ ...form, ["container_types"]: data })
+
+
+                        }}
+                      />
+                  </div>
+                </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">

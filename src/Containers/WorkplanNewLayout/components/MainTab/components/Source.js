@@ -85,11 +85,11 @@ const ParentCard = ({
       height={'147px'}
       bgcolor={'#EEEEEE'}
       onClick={() => {
-        if(data?.id === 'SMART_DUMPSTERS'){
+        if(data?.id === 'SMART_DUMPSTERS' || data?.id === 'COMMERCIAL_DUMPSTER'){
 
           onSetDashboard(data?.type);
         }else{
-          toast.info('Currently we only support smart dumpsters.')
+          toast.info('Currently we only support smart dumpsters and commercial dumpster.')
         }
       }}
       position={'relative'}
