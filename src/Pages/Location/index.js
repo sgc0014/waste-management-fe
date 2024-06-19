@@ -77,6 +77,7 @@ import {
   getAllSites,
   getAllSitesWithLimitedData,
 } from "@/Redux/Action/siteAction.js";
+import { getAllVehicleLimited } from "@/Redux/Action/fleetAction.js";
 let PageSize = 10;
 
 function Location() {
@@ -294,6 +295,7 @@ function Location() {
     dispatch(getAllZonesWithLimitedData());
     dispatch(getAllRegionWithLimitedData());
     dispatch(getAllSitesWithLimitedData());
+    dispatch(getAllVehicleLimited());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -332,6 +334,7 @@ function Location() {
       region,
       zone,
       city,
+      vehicles
     } = locationDetailsProps;
     const { lat, lng } = coords;
 
@@ -348,6 +351,7 @@ function Location() {
       region,
       zone,
       city,
+      vehicles
     };
   };
 
