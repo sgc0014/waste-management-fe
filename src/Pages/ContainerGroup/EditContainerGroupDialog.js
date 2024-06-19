@@ -85,6 +85,8 @@ export const EditContainerGroupDialog = (props) => {
   );
   const [containerName, setContainerName] = useState();
   const [loading, setLoading] = useState(false);
+  const [containerType, setContainerType] = useState( props?.singleContainerGroup?.container_types);
+
 
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
@@ -137,7 +139,8 @@ export const EditContainerGroupDialog = (props) => {
       return;
     }
     const validationStatus = validateContainerGroupDetails({...form,
-      containers: selectedContainer.map((el) => el?.id)
+      containers: selectedContainer.map((el) => el?.id),
+      containers: selectedContainer.map((el) => el?.id),
     });
     if (validationStatus) {
       let customer = [];
@@ -150,6 +153,7 @@ export const EditContainerGroupDialog = (props) => {
       }
 
       form.containers = selectedContainer.map((el) => el?.id);
+      form.container_types = containerType.map((el) => el?.id)
 
       const data = {
         ...form,
@@ -422,7 +426,31 @@ export const EditContainerGroupDialog = (props) => {
                     />
                   </div>
                 </div>
-                <div className="col-lg-6"></div>
+                <div className="col-lg-6 mb-3">
+                  <div>
+                    <label className="form-label">
+                      {translate("Container Type")}{" "}
+                      <span className="require-star">*</span>{" "}
+                    </label>
+                    <CustomMultiSelect
+                        options={allContainerType?.results}
+                        displayValue="name"
+                        title={"Container type"}
+                        placeholder={"Type"}
+                        selectedValues={containerType}
+                        onSelect={(data) => {
+                         setContainerType(data)
+                         setForm({ ...form, ["container_types"]: data })
+                        }}
+                        onRemove={(data) => {
+                          setContainerType(data)
+                         setForm({ ...form, ["container_types"]: data })
+
+
+                        }}
+                      />
+                  </div>
+                </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">

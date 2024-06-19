@@ -193,7 +193,8 @@ const CustomMarker = (props) => {
         ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
         : "BEGIN";
       const { data } = await axios1.get(`/api/preview_bin/${id}`, {
-        params: { preview_bin_lift_status: liftStatus },
+        params: { preview_bin_lift_status: liftStatus,
+         },
       });
       setLoading(false);
       if (!isEmpty(data)) {
@@ -1633,6 +1634,8 @@ export default function Index() {
             params: {
               latitude: formattedCity?.geometry?.location?.lat() ?? "",
               longitude: formattedCity?.geometry?.location?.lng() ?? "",
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
             },
           }
         );
@@ -1662,6 +1665,8 @@ export default function Index() {
                 link_city: cityId?.id,
                 page: 0,
                 page_size: 9999999 ?? 0,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
               },
             });
             if (data?.results && data?.results.length) {
@@ -1790,6 +1795,8 @@ export default function Index() {
                 latitude: formattedCity?.geometry?.location?.lat() ?? "",
                 longitude: formattedCity?.geometry?.location?.lng() ?? "",
                 distance: radiusCircle,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
               },
             }
           );
@@ -1965,6 +1972,8 @@ export default function Index() {
               0,
               99999
             ),
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
           },
         });
         const finalContainer = data?.results
@@ -2007,6 +2016,8 @@ export default function Index() {
               0,
               99999
             ),
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
           },
         });
 
