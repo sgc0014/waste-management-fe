@@ -349,6 +349,8 @@ export const filterQueryParams = (
     occurence_to: selectedDate?.dateTo ?? "2022-01-01",
     group_by: group_by ? group_by?.value : undefined,
     measures: `'Home_Waste_Bin_Position', 'Home_Waste_Bin_Capacity', 'Home_Waste_Bin_Color', 'Home_Waste_Bin_Size'`,
+    cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
   };
 
   return params;
@@ -689,6 +691,8 @@ export const onFetchWorkplanStart =
             occurence_to: dateTo,
             workplan_name: !!search.length ? search : undefined,
             status: type && !!type.length && type !== "All" ? type : undefined,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
           },
         });
         dispatch(fetchWorkplanListSuccess(data));
@@ -967,7 +971,9 @@ export const onFetchContainerStart =
                   containerRangeStartValue:containerRangeValue[0] ? containerRangeValue[0] : null,
                   containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
                   sort:orderBy,
-                  order
+                  order,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
               }
             );
             containerMarker = data
@@ -1037,7 +1043,9 @@ export const onFetchContainerStart =
                 containerRangeStartValue:containerRangeValue[0] ? containerRangeValue[0] : null,
                 containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
                 sort:orderBy,
-                order
+                order,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
               }
             );
             dispatch(setAllFilter({
@@ -1152,7 +1160,9 @@ export const onFetchContainerStart =
               containerRangeStartValue:containerRangeValue[0] ? containerRangeValue[0] : null,
               containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
               sort:orderBy,
-              order
+              order,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
           }
         );
 
@@ -1187,8 +1197,16 @@ export const fetchContainerFail = (value) => {
 export const getGraphDetails =
   (containerId, period) => async (dispatch, getState) => {
     try {
+      const authState = getState().authReducer;
+
       const { data } = await axios.get(
-        `/api/container/get_graph_details_v2?container_id=${containerId}&group_by=${period}`
+        `/api/container/get_graph_details_v2`,{
+          params:{
+            container_id:containerId,group_by:period,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
+          }
+        }
       );
       dispatch(getGraphDetailsSuccess(data));
     } catch (error) {
@@ -1222,6 +1240,7 @@ export const onFetchTruckWeight =
   async (dispatch, getState) => {
     try {
       const workplanState = getState().workplanReducer;
+      const authState = getState().authReducer;
       const { truckWeightPageData: pageData, vechiles } = getState().mapReducer;
 
       const finalVehicle = !!vechiles.length
@@ -1244,6 +1263,8 @@ export const onFetchTruckWeight =
               (search = "")
             ),
             plate_id: finalVehicle ? "'" + finalVehicle + "'" : undefined,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            
           },
         }),
       ]);
@@ -1279,6 +1300,8 @@ export const onFetchTruckWeighDetailtList =
         selectedTruckWeight,
         vechiles,
       } = getState().mapReducer;
+      const authState = getState().authReducer;
+
 
       dispatch(fetchTruckWeighDetailListtStart());
 
@@ -1289,6 +1312,8 @@ export const onFetchTruckWeighDetailtList =
           ),
           vehicle_device_id:
             selectedTruckWeight?.SENSOR_WEIGHT_ID ?? "350317178670695",
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
         },
       });
 
