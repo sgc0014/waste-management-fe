@@ -10,6 +10,7 @@ import {
   DeleteSelectedContainerType,
   DeleteSingleContainerType,
   getAllContainer,
+  getContainerCategory,
   getContainerTypeLimited,
   getSingleContainerTypeDetail,
 } from "../../API/Container/ContainerType.js";
@@ -25,6 +26,7 @@ import {
   ALL_CONTAINER_USER,
   GET_ALL_OPERATIONAL_STATUS_SUCCESS,
   GET_ALL_WASTE_FRACTIONS_SUCCESS,
+  GET_ALL_CONTAINER_CATEGORY_SUCCESS,
 } from "../../Redux/Action/types.js";
 import { ToastContainer, toast } from "react-toastify";
 import {
@@ -76,6 +78,7 @@ const Test = () => {
     allWasteFractions,
     allContainersLimited,
     getAllContainerType,
+    allContainerCategory
   } = useSelector((state) => state.containerReducer);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
@@ -165,7 +168,19 @@ const Test = () => {
   }, [debouncedSearch]);
 
   useEffect(() => {
-    // getAllContainerTypeList();
+    if(allContainerCategory.length === 0){
+
+    getContainerCategory().then((response) => {
+      dispatch({
+        type: GET_ALL_CONTAINER_CATEGORY_SUCCESS,
+        payload: response?.data?.results,
+      });
+    })
+    .catch((error) => {
+      toast.error("Something went wrong. Please try again!!");
+    });;
+  }
+
     !Object.keys(AllCustomer)?.includes("results") &&
       dispatch(allCustomersList());
   }, []);

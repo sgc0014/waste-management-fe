@@ -28,7 +28,8 @@ import {
   GET_ALL_CONTAINER_COUNT_SUCCESS,
   GET_ALL_CONTAINER_LIMITED_SUCCESS,
   GET_ALL_CONTAINER_GROUP_LIMITED_SUCCESS,
-  GET_LINKED_CONTAINER
+  GET_LINKED_CONTAINER,
+  GET_ALL_CONTAINER_CATEGORY_SUCCESS
 } from '../Action/types';
 
 const initialState = {
@@ -54,7 +55,8 @@ const initialState = {
   allContainerSiteIds: [],
   totalCount: 0,
   allContainersGroupLimited:[],
-  linkedContainer:null
+  linkedContainer:null,
+  allContainerCategory:[]
 };
 
 const containerReducer = (state = initialState, action) => {
@@ -303,6 +305,11 @@ const containerReducer = (state = initialState, action) => {
       return {
         ...state,
         allContainersLimited: action.payload
+      };
+    case GET_ALL_CONTAINER_CATEGORY_SUCCESS:
+      return {
+        ...state,
+        allContainerCategory: action.payload
       };
 
     default:
