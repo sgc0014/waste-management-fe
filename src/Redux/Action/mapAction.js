@@ -786,6 +786,8 @@ export const onFetchVehicleStart =
   (id = undefined, page = 0, page_size = 999999, type, search = "") =>
   async (dispatch, getState) => {
     try {
+      const authState = getState().authReducer;
+
       dispatch(
         fetchVehicleStart(
           (id = undefined),
@@ -806,6 +808,8 @@ export const onFetchVehicleStart =
             (search = "")
           ),
           status: !type || type === "All" ? undefined : type.toLowerCase(),
+          cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
         },
       });
 
