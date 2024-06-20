@@ -33,6 +33,10 @@ console.log('url',url)
 
   return await axios.get(url);
 }
+export const getContainerCategory = async () => {
+  let url = `container/allContainerCategory/`;
+  return await axios.get(url);
+}
 
 export const DeleteSingleContainerType = async (id) => {
   const response = axios.delete(`container/deleteSingleContainerType/${id}/`);
