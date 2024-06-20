@@ -3898,10 +3898,14 @@ export const favoriteDashboard =
             ...queryParams,
             favorite_type:
               filterState?.dashboardType === "truck"
+                ? "truck"
+                : filterState?.dashboardType === "container"
                 ? "container"
                 : filterState?.dashboardType === "input3"
+                ? "input3"
+                : filterState?.dashboardType === "input4"
                 ? "input4"
-                : "input3",
+                : "weightDisposal",
               cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
           }
