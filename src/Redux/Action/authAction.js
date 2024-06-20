@@ -88,7 +88,7 @@ const getLoginResponse = (res, userDetails) => {
     localStorage.setItem("showCustomer", res.data.is_city_customer);
     localStorage.setItem("role", role);
     localStorage.setItem("userrole", res.data.role);
-    localStorage.setItem("permissions", JSON.stringify(res.data.permissions));
+    localStorage.setItem('permissions', JSON.stringify(res.data.permissions));
     localStorage.setItem(
       "language",
       (userDetails?.default_language
