@@ -1539,6 +1539,7 @@ export const onSelectWorkplan =
   (id, type, workplan) => async (dispatch, getState) => {
     const { workplanList } = getState().workplanReducer;
     try {
+
       if (id) {
         const favorite = workplanList.find((el) => el?.id === id);
         if (favorite) {
@@ -1592,9 +1593,17 @@ export const onSelectCurrentWorkplan =
   async (dispatch, getState) => {
     const { searchWorkplanList, selectedWorkplan, wasteOrigin } =
       getState().workplanReducer;
+    const authState = getState().authReducer;
+
     try {
       const { data: latestWorkplanDetail } = await axios3.get(
-        `/workplan/work_plan/${workplan?.id}`
+        `/workplan/work_plan/${workplan?.id}`,
+        {
+          params:{
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+  
+              }
+        }
       );
 
       if (!edit) {
