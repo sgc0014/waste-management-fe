@@ -151,6 +151,8 @@ function DownloadReport () {
             from_date: dateRange?.from_date ?? undefined,
             to_date: dateRange?.to_date ?? undefined,
             cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            country: authState?.userProfile?.country ?? undefined
+
 
           },
           { responseType: 'json' }
@@ -180,6 +182,7 @@ function DownloadReport () {
             total_containers: selectedWorkplanCountainers.length,
             date: currentWpReportDate,
             cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            country: authState?.userProfile?.country ?? undefined
 
           },
           { responseType: 'json' }
