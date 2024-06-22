@@ -163,6 +163,11 @@ export default function RoutesWrapper () {
     }
   }, [router.pathname])
 
+  useEffect(() => {
+    dispatch(getProfileDetails(user_id));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const language = localStorage.getItem('language') ?? 'en'
 
   return (
