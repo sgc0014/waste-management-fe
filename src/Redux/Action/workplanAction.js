@@ -1343,6 +1343,8 @@ export const exportWorkplanSummary =
           email: email,
           file_format: "xls",
           cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+          country: authState?.userProfile?.country ?? undefined
+
 
         }
       );
