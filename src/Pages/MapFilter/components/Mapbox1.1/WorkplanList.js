@@ -19,6 +19,7 @@ import {
   TableRow,
   TextField,
   Divider,
+  styled,
 } from "@mui/material";
 import Pagination from "@mui/material/Pagination";
 import Typography from "@mui/material/Typography";
@@ -36,6 +37,21 @@ import FilterCalendar from "./FilterCalendar";
 import FilterHeader from "./FilterHeader";
 import FilterDestinations from "./FilterDestination";
 import Expand from "./components/Expand";
+
+const CustomBox = styled((props) => {
+  const { ...other } = props;
+  return <Box {...other} />;
+})(({ active }) => ({
+  background: active ? "#fff" : "none",
+  display: "inline-flex",
+  alignItems: "center",
+  borderRadius: active ? "8px" : "0",
+  padding: "4px 12px 4px 12px",
+  boxShadow: active ? "0px 2px 8px 0px #00000014" : 'none',
+  borderRight: "1px solid #DEDEDE",
+  cursor: "pointer",
+  transition:'all .2s'
+}));
 
 function WorkplanList({ setZoom }) {
   const {
@@ -121,6 +137,8 @@ const WorkplanListTable = ({
   const { selectedWorkplan, ruleList } = useSelector(
     (state) => state.workplanReducer
   );
+  const [active, setActive] = React.useState("all");
+
 
   const isOnline = (data) => !!data?.latitude;
 
@@ -191,6 +209,23 @@ const WorkplanListTable = ({
           {translate("Workplan List")}
         </Typography>
       
+      </Box>
+      <Box display={'flex'} m={"10px 0"}>
+      <CustomBox onClick={()=>setActive('all')} active={active === 'all'}>
+        <Typography fontSize={"14px"} fontWeight={"500"}>
+          All Workplan (9)
+        </Typography>
+      </CustomBox>
+      <CustomBox onClick={()=>setActive('my')} active={active === 'my'}>
+        <Typography fontSize={"14px"} fontWeight={"500"}>
+          My Workplan (9)
+        </Typography>
+      </CustomBox>
+      <CustomBox onClick={()=>setActive('shared')} active={active === 'shared'}>
+        <Typography fontSize={"14px"} fontWeight={"500"}>
+          Shared Workplan (9)
+        </Typography>
+      </CustomBox>
       </Box>
       <Box
         display={"flex"}
