@@ -64,6 +64,7 @@ const CheckboxLabel = styled((props) => {
 }));
 export default function App() {
   const dispatch = useDispatch();
+  const  authState= useSelector((state) => state.authReducer); 
   const [dateAnchorEl, setStartDateEl] = React.useState(null);
   const openDate = Boolean(dateAnchorEl);
 
@@ -226,6 +227,8 @@ export default function App() {
             axios.post(`/api/container/latest_container_details`, {
               imei: finalContainer ? "'" + finalContainer + "'" : undefined,
               container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
             }),
           ]);
           allContainers = containerSensorResponse?.data

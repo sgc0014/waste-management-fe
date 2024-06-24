@@ -59,6 +59,7 @@ const StyledTypo4 = styled((props) => {
 }));
 function SimpleDialog(props) {
   const dispatch = useDispatch();
+  const  authState= useSelector((state) => state.authReducer); 
   const { graphData } = useSelector((state) => state.mapReducer);
   const { onClose, open, openDialog: containerData } = props;
   const [period, setPeriod] = useState("week");
@@ -73,14 +74,16 @@ function SimpleDialog(props) {
   }, [containerData, period]);
 
   useEffect(() => {
-    getContainerDetails(containerData)
+    getContainerDetails(containerData,authState?.AuthData?.userDetails?.customer_id ?? undefined)
     setPeriod("week")
   }, [containerData])
 
-  const getContainerDetails = async (cont) => {
+  const getContainerDetails = async (cont,cid) => {
     const { data } = await axios.post(`/api/container/latest_container_details`, {
       imei: "'" + (cont?.container_id ?? cont?.CONTAINER_ID ?? cont?.IMEI ) + "'",
     container_ids:cont?.id ? "'" + (cont?.id ) + "'" : undefined,
+    cid:cid
+    
      
 
     })
