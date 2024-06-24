@@ -1681,6 +1681,8 @@ export const onSelectCurrentWorkplan =
               axios.post(`/api/container/latest_container_details`, {
                 imei: finalContainer ? "'" + finalContainer + "'" : undefined,
     container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+    cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
 
               }),
             ]);
