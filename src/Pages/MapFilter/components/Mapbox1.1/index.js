@@ -1681,6 +1681,8 @@ export default function Index() {
                 axios1.post(`/api/container/latest_container_details`, {
                   imei: finalContainer ? "'" + finalContainer + "'" : undefined,
     container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+    cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
 
                 }),
               ]);
@@ -1807,6 +1809,9 @@ export default function Index() {
             const [containerSensorResponse] = await Promise.all([
               axios1.post(`/api/container/latest_container_details`, {
                 imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+
+              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
                 
               }),
             ]);
@@ -1987,6 +1992,8 @@ export default function Index() {
           axios1.post(`/api/container/latest_container_details`, {
             imei: finalContainer ? "'" + finalContainer + "'" : undefined,
     container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+    cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
 
           }),
         ]);
@@ -2081,6 +2088,8 @@ export default function Index() {
       {
         imei: "'" + (cont?.container_id ?? cont?.CONTAINER_ID) + "'",
     container_ids:cont?.id ? "'" + (cont?.id ) + "'" : undefined,
+    cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
 
       }
     );
