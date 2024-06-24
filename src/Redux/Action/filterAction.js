@@ -3930,7 +3930,15 @@ export const favoriteDashboard =
             schedule_type: body?.schedule_type,
             ...queryParams,
             favorite_type:
-              filterState?.dashboardType === "truck" ? "container" : "input3",
+            filterState?.dashboardType === "truck"
+              ? "truck"
+              : filterState?.dashboardType === "container"
+              ? "container"
+              : filterState?.dashboardType === "input3"
+              ? "input3"
+              : filterState?.dashboardType === "input4"
+              ? "input4"
+              : "weightDisposal",
               cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
           }
