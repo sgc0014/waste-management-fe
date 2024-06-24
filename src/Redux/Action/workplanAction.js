@@ -1674,7 +1674,7 @@ export const onSelectCurrentWorkplan =
               : [];
               const finalContainerIds = !!data?.data?.containers.length
               ? data?.data?.containers
-                  .map((el) => el?.id)
+                  .map((el) => el?.container_id)
                   .reduce((f, s) => `${f}','${s}`)
               : [];
             const [containerSensorResponse] = await Promise.all([
