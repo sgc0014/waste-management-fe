@@ -142,6 +142,7 @@ const ContainerList = () => {
   const [searchString, setSearchString] = useState("");
   const [deleteSelectedId, setDeleteSelectedId] = useState(null);
   const [ScheduleDataId, setScheduleDataId] = useState("");
+  const authState  = useSelector((state) => state.authReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
@@ -197,7 +198,7 @@ const ContainerList = () => {
       .then((response) => {
         console.log("testContainer", response);
         setInitial(true);
-        getContainerDetails(response?.data?.results)
+        getContainerDetails(response?.data?.results, authState?.AuthData?.userDetails?.customer_id ?? undefined,)
           .then((containerDetails) => {
             console.log("all container --> ", containerDetails);
             console.log("totalPage", response?.data);
@@ -514,7 +515,7 @@ containerDate
       .then((response) => {
         console.log("all containers====>", response?.data?.results);
         setTotalLengthContainer(response?.data?.total);
-        getContainerDetails(response?.data?.results)
+        getContainerDetails(response?.data?.results, authState?.AuthData?.userDetails?.customer_id ?? undefined)
           .then((containerDetails) => {
             console.log("all container --> ", containerDetails);
             const newContainerData = response?.data?.results.map((el) => {
