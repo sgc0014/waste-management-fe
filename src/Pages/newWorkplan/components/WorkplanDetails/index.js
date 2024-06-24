@@ -813,8 +813,7 @@ function WorkplanDetails() {
                 {translate("Total number of Planned Container")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-                {(selectedWorkplanCountainers &&
-                  selectedWorkplanCountainers?.length) ??
+                {plannedContainerCount  ??
                   "-"}
               </StyledTypo2>
             </StyledBox1>
