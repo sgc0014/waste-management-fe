@@ -622,7 +622,7 @@ const SideBar = () => {
                               style={{
                                 marginTop: "auto",
                                 position: "relative",
-                                mb: "36px",
+                                marginBottom: "36px",
                               }}
                               aria-describedby={id}
                             >
