@@ -168,7 +168,14 @@ function Header({
   };
   const containerLiftHideAll = () => {
     setContainersLiftsList(
-      containersLiftsList.map((el) => ({ ...el, show: false }))
+      containersLiftsList.map((el) => ({ ...el, show: false })))
+
+    dispatch(
+      setWorkplanAllFilter({
+        selectedWorkplan: null,
+        selectedWorkplanCountainers: [],
+        plannedContainerCount:0
+      })
     );
   };
   return (
@@ -631,6 +638,7 @@ function Header({
                         setWorkplanAllFilter({
                           selectedWorkplan: null,
                           selectedWorkplanCountainers: [],
+                          plannedContainerCount:0
                         })
                       );
                     } else {
