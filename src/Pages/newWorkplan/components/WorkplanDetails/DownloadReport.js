@@ -144,6 +144,7 @@ function DownloadReport() {
       to_date: dateRange?.to_date ?? undefined,
       cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
       country: authState?.userProfile?.country ?? undefined,
+      total_containers: plannedContainerCount,
     };
   };
   const generateDoc = async (workplan, dateRange) => {
