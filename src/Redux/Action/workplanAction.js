@@ -1695,6 +1695,7 @@ export const onSelectCurrentWorkplan =
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
+              plannedContainerCount: data?.data?.containers?.length ?? 0,
               selectWorkplanLoading: false,
               searchWorkplanList:
                 searchWorkplanList && !!searchWorkplanList.length
@@ -1715,6 +1716,8 @@ export const onSelectCurrentWorkplan =
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
+              plannedContainerCount:0,
+
               selectWorkplanLoading: false,
               searchWorkplanList: searchWorkplanList
                 ? searchWorkplanList.map((el) =>
@@ -1885,7 +1888,8 @@ export const onSelectCurrentWorkplan =
               )
             : [],
           selectedWorkplanCountainers: [],
-          selectWorkplanLoading: false,
+          plannedContainerCount:0,
+          selectWorkplanLoading: false
         })
       );
       dispatch(fetchWorkplanActualRoute());

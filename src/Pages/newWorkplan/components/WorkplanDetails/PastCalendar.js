@@ -202,6 +202,7 @@ export default function App() {
       });
 
       let allContainers = [];
+      let count = 0;
 
       //get total container count
       try {
@@ -213,6 +214,7 @@ export default function App() {
           WpStatus.data?.containers &&
           !!WpStatus.data?.containers.length
         ) {
+          count = WpStatus.data?.containers.length;
           const finalContainer = !!data?.data?.containers.length
             ? WpStatus.data?.containers
                 .map((el) => el?.imei)
@@ -254,6 +256,7 @@ export default function App() {
             ...data?.result,
           },
           selectedWorkplanCountainers: allContainers,
+          plannedContainerCount: count ?? 0,
         })
       );
     } catch (error) {
