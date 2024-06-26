@@ -1012,14 +1012,14 @@ export const filterQueryParams = (
     : undefined;
   const finalLiftStatus = !!selectLiftStatusOptions.length
     ? selectLiftStatusOptions.reduce(
-      (acc, curr) => `${acc}${acc ? ",'" : ""}${curr.toUpperCase()}`, // Add separator only if there's a prior value
+      (acc, curr) => `${acc}${acc ? "','" : ""}${curr.toUpperCase()}`, // Add separator only if there's a prior value
       ""
     )
     : undefined;
     
   const finalLiftType = !!selectLiftTypeOptions.length
     ? selectLiftTypeOptions.reduce(
-        (acc, curr) => `${acc}${acc ? ",'" : ""}${curr}`, // Add separator only if there's a prior value
+        (acc, curr) => `${acc}${acc ? "','" : ""}${curr}`, // Add separator only if there's a prior value
         ""
       )
     : undefined;
