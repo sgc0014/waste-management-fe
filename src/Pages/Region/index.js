@@ -764,6 +764,8 @@ function Location() {
                           onClick={() => {
                             if (!exporting) {
                               handleDownloadCsv(setExporting);
+                            }else{
+                              toast.error('Please wait for the export to complete');
                             }
                           }}
                           style={{ justifyContent: "center" }}
