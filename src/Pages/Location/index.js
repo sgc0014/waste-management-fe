@@ -673,6 +673,8 @@ function Location() {
                           onClick={() => {
                             if (!exporting) {
                               handleDownloadCsv(setExporting);
+                            }else{
+                              toast.error('Please wait, the report is being generated.');
                             }
                           }}
                           style={{ justifyContent: "center" }}
