@@ -2245,6 +2245,8 @@ function Vehicles () {
                                     onClick={() => {
                                       if (!exporting) {
                                         handleDownloadCsv(setExporting);
+                                      }else{
+                                        toast.error('Please wait, the report is being generated.');
                                       }
                                     }}
                                   >
