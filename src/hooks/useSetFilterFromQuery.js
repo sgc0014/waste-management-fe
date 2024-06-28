@@ -65,6 +65,7 @@ console.log('tttt', 'selectedDateName',getDataFromQuery("selectedDateName", fals
         selectBinPositionOptions: getDataFromQuery("selectBinPositionOptions"),
         selectBinColorOptions: getDataFromQuery("selectBinColorOptions"),
         selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),
+        selectedContainerClass: getDataFromQuery("selectedContainerClass"),
         group_by:
           getDataFromQuery("groupByName", false) &&
             getDataFromQuery("groupByValue", false)

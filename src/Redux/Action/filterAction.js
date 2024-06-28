@@ -855,7 +855,8 @@ export const filterQueryParams = (
     selectedSiteId,
     selectedRegionId,
     selectedZoneId,
-    selectedVehicleId
+    selectedVehicleId,
+    selectedContainerClass
   } = filterState;
   const userCountry = authState?.AuthData?.country;
 
@@ -939,6 +940,7 @@ export const filterQueryParams = (
     reportsData_summary_hideHeaders: reportsData_summary_hideHeaders
       ? reportsData_summary_hideHeaders.join(":")
       : null,
+      selectedContainerClass: selectedContainerClass ? selectedContainerClass.join(':') : undefined
   };
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -1092,6 +1094,7 @@ export const filterQueryParams = (
     group_by: group_by ? group_by?.value : undefined,
     lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
     lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
+    container_class: selectedContainerClass ? "'" + selectedContainerClass + "'" : undefined,
     country: userCountry ?? "Israel",
   };
 
