@@ -8,6 +8,7 @@ import exec from "@/assets/images/exec.svg";
 import view from "@/assets/images/view.svg";
 import {
   deactivateWorkplanSave,
+  dynamicUpdateWorkplanSave,
   executeWorkplanSave,
   setWorkplanAllFilter,
   workplanDashboardDelete
@@ -33,10 +34,16 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
 
   const [openExecute, setOpenExecute] = useState(false);
   const [openDeactivate, setOpenDeactivate] = useState(false);
+  const [openDynamic, setOpenDynamic] = useState(false);
 
   const handleClickOpenExecute = (workplan) => {
     setOpenExecute(workplan);
     setAnchorpieGrEl(null);
+
+  };
+
+  const handleClickOpenDynamic = (workplan) => {
+    setOpenDynamic(workplan);
 
   };
 
@@ -57,6 +64,12 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
     setOpenDeactivate(false);
 
   };
+  const handleCloseDyanmicModal = (e) => {
+    e?.stopPropagation()
+
+    setOpenDynamic(false);
+
+  };
 
   const handleConfirmExecute = () => {
     dispatch(executeWorkplanSave(workplan));
@@ -66,6 +79,11 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
   const handleConfirmDeactivate = () => {
     dispatch(deactivateWorkplanSave(workplan));
     setOpenDeactivate(false);
+
+  };
+  const handleConfirmDynamic = () => {
+    dispatch(dynamicUpdateWorkplanSave(workplan,!workplan?.dynamic_update));
+    setOpenDynamic(false);
 
   };
 
@@ -110,6 +128,11 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
           open={openDelete}
           onConfirm={handleConfirmDelete}
           title={"Are you sure you want to delete the workplan?"} />
+        <CustomDialog
+          onClose={handleCloseDyanmicModal}
+          open={openDynamic}
+          onConfirm={handleConfirmDynamic}
+          title={workplan?.dynamic_update ? "Are you sure you want to make this workplan static?" :"Are you sure you want to make this workplan dynamic?"} />
       <Box display={"inline-flex"} gap="5px" onClick={(event) => {
         event.stopPropagation()
 
@@ -250,6 +273,26 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 alt="view" />
               <Typography style={{ color: "#707070" }} fontSize="12px">
                 {workplan?.status === 'DEACTIVATED' ? 'Activate' : 'Deactivate'}
+              </Typography>
+            </Box>}
+            {!AuthData?.userDetails?.role.includes('Support') && <Box
+              sx={{ cursor: "pointer" }}
+              onClick={(e) => {
+                e.stopPropagation()
+                handleClickOpenDynamic(workplan);
+              }}
+              display="flex"
+              width={"100%"}
+              gap={"5px"}
+              cursor="pointer"
+              alignItems={"center"}
+            >
+              <img
+                style={{ width: "18px", height: "12px" }}
+                src={exec}
+                alt="view" />
+              <Typography style={{ color: "#707070" }} fontSize="12px">
+                {workplan?.dynamic_update ? 'Static' : 'Dynamic'}
               </Typography>
             </Box>}
             {CheckIsItAccessible("delete", "workplan") &&
