@@ -47,6 +47,8 @@ import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { IOSSwitch } from "@/Components/StyledSwitch";
 import FilterDestinations from "./FilterDestination";
 import Expand from "./components/Expand";
+import momentTz from "moment-timezone";
+
 
 export default function VehicleList({
   setZoom,
@@ -664,7 +666,10 @@ export const VehicleCollapse = ({
                     .map((head) =>
                       head?.id === "UPDATED_AT" ? (
                         <TableCell>
-                          {moment(data?.UPDATED_AT).format("LT ddd, MMM DD") ??
+                          
+                          {momentTz.utc(data?.UPDATED_AT)
+                          .tz("Israel")
+                          .format("LT ddd, MMM DD") ??
                             "-"}
                         </TableCell>
                       ) : head?.id === "LAST_PICKUP_DATE" ? (
