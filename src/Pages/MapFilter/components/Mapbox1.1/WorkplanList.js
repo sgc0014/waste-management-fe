@@ -36,6 +36,7 @@ import FilterCalendar from "./FilterCalendar";
 import FilterHeader from "./FilterHeader";
 import FilterDestinations from "./FilterDestination";
 import Expand from "./components/Expand";
+import WorkplanTab from "@/Pages/newWorkplan/components/Workplanlist/WorkplanTab";
 
 function WorkplanList({ setZoom }) {
   const {
@@ -118,6 +119,7 @@ const WorkplanListTable = ({
   const dispatch = useDispatch();
   console.log("data", data);
   const [openDialog, setOpenDialog] = React.useState(false);
+  const [active, setActive] = React.useState('');
   const { selectedWorkplan, ruleList } = useSelector(
     (state) => state.workplanReducer
   );
@@ -192,6 +194,7 @@ const WorkplanListTable = ({
         </Typography>
       
       </Box>
+     <WorkplanTab active={active} setActive={setActive} map={true} />
       <Box
         display={"flex"}
         alignItems={"center"}
