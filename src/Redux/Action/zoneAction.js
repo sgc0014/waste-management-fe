@@ -52,7 +52,7 @@ export const getZoneTypesListByCustomer =
 
 // Get zone types
 export const getZoneTypesList =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "",listType='all') =>
   (dispatch) => {
     const pageNo = (page - 1) * page_size;
     axios
@@ -60,6 +60,7 @@ export const getZoneTypesList =
         "/zone/allZoneTypes/?" +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
+          (listType ? `&listType=${listType}` : ``) +
           (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
       )
       .then((response) => dispatch(getAllZoneTypes(response.data)));
@@ -71,13 +72,14 @@ export const getAllZoneTypes = (allZoneTypes) => {
 
 // Get zones
 export const getZoneList =
-  (page, page_size, queryString = "", searchString = "",filterData) =>
+  (page, page_size, queryString = "", searchString = "",filterData,listType='all') =>
   (dispatch) => {
     const pageNo = (page - 1) * page_size;
     let baseurl =
       `/zone/allZones/?` +
       queryString +
       (searchString ? `&q=${searchString}` : ``) +
+      (listType ? `&listType=${listType}` : ``) +
       (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `site_id=${filterData?.siteIds}&` : ``) +
       (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
       (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +

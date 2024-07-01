@@ -139,7 +139,7 @@ export const inviteDriver = (id) => (dispatch)=>{
 
 //GET ALL DRIVERS
 export const getDrivers =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "",listType="all") =>
   (dispatch) => {
     const pageNo = (page - 1) * page_size;
     axios
@@ -147,6 +147,7 @@ export const getDrivers =
         `/fleet/allDriver/?` +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
+          (listType ? `&listType=${listType}` : ``) +
           (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
       )
       .then((response) => dispatch(getAllDrivers(response.data)));

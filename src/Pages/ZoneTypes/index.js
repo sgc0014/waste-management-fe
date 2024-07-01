@@ -47,6 +47,7 @@ import {
   getLanguageBasedAlignmentTable,
   translate
 } from './../../helpers/common';
+import ListTab from '@/Components/ListTab';
 
 let PageSize = 10;
 
@@ -107,6 +108,7 @@ function Zones() {
   const [searchString, setSearchString] = useState('');
   const [paginationMode, setPaginationMode] = useState('');
   const debouncedSearch = useDebounce(searchString, 600);
+  const [active, setActive] = useState('all');
 
   //Start  Display Data
   useEffect(() => {
@@ -179,7 +181,7 @@ function Zones() {
         }
         setZoneTypes([response.data]);
         // setallZoneTypes(response);
-        dispatch(getZoneTypesList(currentPage, PageSize));
+        dispatch(getZoneTypesList(currentPage, PageSize,'','',active));
       })
       .catch((error) => {
         toast.error(error?.response?.data?.detail);
@@ -219,7 +221,7 @@ function Zones() {
         toast.success('Zone Type Deleted Successfully.');
         handleDeleteModalClose();
         handleEditClose();
-        dispatch(getZoneTypesList(currentPage, PageSize));
+        dispatch(getZoneTypesList(currentPage, PageSize,'','',active));
         clearAllCheckbox();
       });
   }
@@ -287,7 +289,7 @@ function Zones() {
       )
       .then((response) => {
         setZoneTypes([response.data]);
-        dispatch(getZoneTypesList(currentPage, PageSize));
+        dispatch(getZoneTypesList(currentPage, PageSize,'','',active));
         toast.success('Zone Type Updated Successfully.');
         handleEditClose();
       });
@@ -348,15 +350,15 @@ function Zones() {
   };
 
   useEffect(() => {
-    dispatch(getZoneTypesList(currentPage, PageSize, queryString, debouncedSearch));
+    dispatch(getZoneTypesList(currentPage, PageSize, queryString, debouncedSearch,active));
     setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch, browserLocation]);
+  }, [debouncedSearch, browserLocation,active]);
 
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      dispatch(getZoneTypesList(page, PageSize, queryString, searchString));
+      dispatch(getZoneTypesList(page, PageSize, queryString, searchString,active));
     }
   };
 
@@ -384,7 +386,7 @@ function Zones() {
 
   useEffect(() => {
     if (SuccessDeleteSelectedZoneType === 204) {
-      dispatch(getZoneTypesList(currentPage, PageSize));
+      dispatch(getZoneTypesList(currentPage, PageSize, '', '',active));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -424,6 +426,15 @@ function Zones() {
               <Header />
             </Col>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Zone Types", value: "all" },
+                  { title: "My Zone Types", value: "user" },
+                  { title: "Shared Zone Types", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">

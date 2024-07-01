@@ -31,7 +31,8 @@ export const getAllContainerGroup = async (
   customer,
   createdBy,
   container,
-  search
+  search,
+  listType='all'
 ) => {
   const pageNo = (page - 1) * pageSize;
   let url = `container/allContainersGroup/?page=${pageNo}&page_size=${pageSize}`;
@@ -39,6 +40,7 @@ export const getAllContainerGroup = async (
   if (createdBy) url += `&created_by=${createdBy}`;
   if (container) url += `&container_id=${container}`;
   if (search) url += `&search=${search}`;
+  if (listType) url += `&listType=${listType}`;
   const response = await axios.get(
     page && pageSize ? url : `container/allContainersGroup/`
   );

@@ -65,6 +65,7 @@ import {
   handleDownloadCsv,
 } from "@/Redux/Action/siteAction.js";
 import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction.js";
+import ListTab from "@/Components/ListTab.js";
 let PageSize = 10;
 
 function Location() {
@@ -151,6 +152,7 @@ function Location() {
   const debouncedSearch = useDebounce(searchString, 600);
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const [initial, setInitial] = useState(false);
+  const [active, setActive] = useState('all');
 
   useEffect(() => {
     if(!visibilityEditLocationModel){
@@ -195,7 +197,7 @@ function Location() {
             city: selectedFilterCity.map((el) => el?.id),
             location: selectedFilterLocation.map((el) => el?.id),
             customer_id: CustomersFilter.map((data) => data?.id),
-          })
+          },active)
         );
         handleMultipleDeleteModalClose();
         clearAllCheckbox();
@@ -233,7 +235,7 @@ function Location() {
         location: selectedFilterLocation.map((el) => el?.id),
         site_type: LocationTypeFilter,
         customer_id: CustomersFilter.map((data) => data?.id),
-      })
+      },active)
     );
     setFilterModal(false);
   };
@@ -249,11 +251,11 @@ function Location() {
         city: selectedFilterCity.map((el) => el?.id),
         location: selectedFilterLocation.map((el) => el?.id),
         customer_id: CustomersFilter.map((data) => data?.id),
-      })
+      },active)
     );
     setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch]);
+  }, [debouncedSearch,active]);
 
   const resetFilter = () => {
     setCreatedByFilter("");
@@ -264,7 +266,7 @@ function Location() {
         city: selectedFilterCity.map((el) => el?.id),
         location: selectedFilterLocation.map((el) => el?.id),
         customer_id: CustomersFilter.map((data) => data?.id),
-      })
+      },active)
     );
   };
 
@@ -276,7 +278,7 @@ function Location() {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: CustomersFilter.map((data) => data?.id),
-        })
+        },active)
       );
       setVisibilityEditLocationModel(false);
       // it's for reseting object.
@@ -297,9 +299,9 @@ function Location() {
     CheckIsItAccessible("assignCustomer", "customer") &&
       dispatch(getAllCustomerNamesList());
     dispatch(getSiteTypesList());
-    dispatch(getSiteList());
+    dispatch(getSiteList(currentPage, PageSize, "", "", {},active));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [active]);
 
   const generateLocationDetailsJson = (locationDetailsProps = {}) => {
     const {
@@ -343,7 +345,7 @@ function Location() {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: CustomersFilter.map((data) => data?.id),
-        })
+        },active)
       );
     } else if (
       SuccessAddSite.status === 409 ||
@@ -373,7 +375,7 @@ function Location() {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: CustomersFilter.map((data) => data?.id),
-        })
+        },active)
       );
     } else if (
       SuccessUpdateSites.status === 409 ||
@@ -450,7 +452,7 @@ function Location() {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: CustomersFilter.map((data) => data?.id),
-        })
+        },active)
       );
       // dispatch(setInitialVal());
       clearAllCheckbox();
@@ -521,7 +523,7 @@ function Location() {
             city: selectedFilterCity.map((el) => el?.id),
             location: selectedFilterLocation.map((el) => el?.id),
             customer_id: CustomersFilter.map((data) => data?.id),
-          })
+          },active)
         );
         handleMultipleDeleteModalClose();
         clearAllCheckbox();
@@ -554,7 +556,7 @@ function Location() {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: CustomersFilter.map((data) => data?.id),
-        })
+        },active)
       );
     }
   };
@@ -574,7 +576,7 @@ function Location() {
         city: selectedFilterCity.map((el) => el?.id),
         location: selectedFilterLocation.map((el) => el?.id),
         customer_id: CustomersFilter.map((data) => data?.id),
-      })
+      },active)
     );
   };
 
@@ -685,12 +687,23 @@ function Location() {
           <CSVModule
             visibility={uploadCsvVisible}
             setVisibility={setUploadCsvVisible}
-            onSuccess={() => dispatch(getSiteList(currentPage, PageSize))}
+            onSuccess={() => dispatch(getSiteList(currentPage, PageSize, "", "", {
+              
+            },active))}
             uploadURL={"/site_area/uploadSiteCSV/"}
             downloadURL={"site_area/download_file/site_template.csv"}
           />
           <Row>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Sites", value: "all" },
+                  { title: "My Sites", value: "user" },
+                  { title: "Shared Sites", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left" id>

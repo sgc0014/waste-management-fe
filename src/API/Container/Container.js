@@ -41,6 +41,7 @@ export const getAllContainers = async (
   city,
   zone,
 date,
+listType='all'
 ) => {
   const pageNo = (page - 1) * pageSize;
   let url = `container/allContainers/?page=${pageNo}&page_size=${pageSize}`;
@@ -56,6 +57,7 @@ date,
   if (createdBy) url += `&created_by=${createdBy}`;
   if (search) url += `&search=${search}`;
   if (date) url += `&date=${date}`;
+  if (listType) url += `&listType=${listType}`;
   const response = await axios.get(
     page && pageSize ? url : `container/allContainers/`
   );

@@ -115,13 +115,14 @@ export const getLocationDetailsResponse = (city) => {
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
 export const getLocationDetail =
-  (page, page_size, queryString = "", searchString = "", orderBy = false) =>
+  (page, page_size, queryString = "", searchString = "", orderBy = false,listType='all') =>
   (dispatch) => {
     const pageNo = (page - 1) * page_size;
     var baseurl =
       `/location/allLocations/?` +
       queryString +
       (searchString ? `&q=${searchString}` : ``) +
+      (listType ? `&listType=${listType}` : ``) +
       (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
       + `&order_by=${orderBy ? 1 : -1}`;
     axios
@@ -168,7 +169,7 @@ export const updateLocationDetail = (id, locationDetailsJson) => (dispatch) => {
 
 // Get location group lists
 export const getLocationGroupsList =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "",listType='all') =>
   (dispatch) => {
     const pageNo = (page - 1) * page_size;
     axios
@@ -176,6 +177,7 @@ export const getLocationGroupsList =
         `/location/allLocationGroups/?` +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
+          (listType ? `&listType=${listType}` : ``) +
           (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
       )
       .then((response) => dispatch(getAllLocationGroups(response.data)));
@@ -187,7 +189,7 @@ export const getAllLocationGroups = (allLocationGroups) => {
 
 // Get location types
 export const getLocationTypesList =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "",listType='all') =>
   (dispatch) => {
     const pageNo = (page - 1) * page_size;
     axios
@@ -196,6 +198,7 @@ export const getLocationTypesList =
           ? "/location/allLocationTypes/?" +
               queryString +
               (searchString ? `&q=${searchString}` : ``) +
+              (listType ? `&listType=${listType}` : ``) +
               (page || page_size
                 ? `&page=${pageNo}&page_size=${page_size}`
                 : ``)

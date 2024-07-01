@@ -229,12 +229,13 @@ export const getSingleVehicletYPEUpdateResponse = (SingleVehicle) => {
 };
 
 // Get all vehicle types
-export const getAllVehicleTypes = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
+export const getAllVehicleTypes = (page, page_size, queryString = "", searchString = "",listType) => (dispatch) => {
   const pageNo = (page - 1) * page_size;
   let baseurl =
     `/fleet/allVehicleTypes/?` +
     queryString +
     (searchString ? `&q=${searchString}` : ``) +
+    (listType ? `&listType=${listType}` : ``) +
     (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
   axios
     .get(baseurl)

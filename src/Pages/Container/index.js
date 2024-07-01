@@ -41,6 +41,7 @@ import {
   GET_ALL_WASTE_FRACTIONS_SUCCESS,
   GET_ALL_WORK_PLAN_SUCCESS,
   REMOVE_CONTAINER,
+  SET_CONTAINER_LIST_TYPE,
 } from "../../Redux/Action/types.js";
 import { ToastContainer, toast } from "react-toastify";
 import {
@@ -81,6 +82,7 @@ import { FilterAlt } from "@mui/icons-material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox.js";
 import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction.js";
 import { getAllSitesWithLimitedData } from "@/Redux/Action/siteAction.js";
+import ListTab from "@/Components/ListTab.js";
 
 const Typography5 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -126,10 +128,11 @@ const ContainerList = () => {
     allWasteFractions,
     allContainerLocations,
     allContainerSiteIds,
+    listType
   } = useSelector((state) => state.containerReducer);
   const [exporting, setExporting] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
-  const [containerDate, setContainerDate] = useState(null)
+  const [containerDate, setContainerDate] = useState(null);
   const [selectedCustomer, setSelectedCustomer] = useState([]);
   const [selectedSiteId, setSelectedSiteId] = useState([]);
   const [selectedRegion, setSelectedRegion] = useState([]);
@@ -142,7 +145,7 @@ const ContainerList = () => {
   const [searchString, setSearchString] = useState("");
   const [deleteSelectedId, setDeleteSelectedId] = useState(null);
   const [ScheduleDataId, setScheduleDataId] = useState("");
-  const authState  = useSelector((state) => state.authReducer);
+  const authState = useSelector((state) => state.authReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
@@ -153,14 +156,16 @@ const ContainerList = () => {
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const [singleContainer, setSingleContainer] = useState({});
+  const [active, setActive] = useState('all');
+
 
   const [initial, setInitial] = useState(false);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
 
-    const applyUpdateContainerLatLng = ()=>{
-      updateContainerLatLng(selectedContainer)
-      .then(res => {
+  const applyUpdateContainerLatLng = () => {
+    updateContainerLatLng(selectedContainer)
+      .then((res) => {
         toast.success("All container lat and lng updated!!");
       })
       .catch((error) => {
@@ -174,7 +179,8 @@ const ContainerList = () => {
     createdBy,
     debouncedSearch,
     locationId,
-    siteId
+    siteId,
+   
   ) => {
     const customerIds = selectedCustomer.map((item) => item.id);
     const locationIds = selectedLocation.map((item) => item?.id);
@@ -193,12 +199,17 @@ const ContainerList = () => {
       siteIds.join(","),
       regionIds.join(","),
       cityIds.join(","),
-      zoneIds.join(",")
+      zoneIds.join(","),
+      null,
+      active
     )
       .then((response) => {
         console.log("testContainer", response);
         setInitial(true);
-        getContainerDetails(response?.data?.results, authState?.AuthData?.userDetails?.customer_id ?? undefined,)
+        getContainerDetails(
+          response?.data?.results,
+          authState?.AuthData?.userDetails?.customer_id ?? undefined
+        )
           .then((containerDetails) => {
             console.log("all container --> ", containerDetails);
             console.log("totalPage", response?.data);
@@ -324,7 +335,7 @@ const ContainerList = () => {
           .catch((error) => {
             toast.error("Something went wrong. Please try again!!");
           });
-     
+
       Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
     }
   }, [initial]);
@@ -346,7 +357,6 @@ const ContainerList = () => {
       } else {
         setbuttonVisible(false);
         setSelectedContainer([]);
-
       }
     } else {
       setbuttonVisible(false);
@@ -373,7 +383,7 @@ const ContainerList = () => {
       zoneIds.join(",")
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch]);
+  }, [debouncedSearch,active]);
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
@@ -428,7 +438,7 @@ const ContainerList = () => {
     });
     setCheckboxList(newDatas);
   };
-  console.log('CheckboxList',selectedContainer)
+  console.log("CheckboxList", selectedContainer);
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
@@ -466,12 +476,10 @@ const ContainerList = () => {
       });
   };
   const openEditContainerModal = (data) => {
-    getSingleContainerDetail(data?.id).then(response => {
+    getSingleContainerDetail(data?.id).then((response) => {
       setSingleContainer(response?.data);
-    setEditContainerDialogShow(true);
-
-
-    })
+      setEditContainerDialogShow(true);
+    });
   };
 
   const setScheduleData = (id) => {
@@ -488,7 +496,7 @@ const ContainerList = () => {
   };
 
   const handleApply = () => {
-    setFilterContainerDialogShow(false)
+    setFilterContainerDialogShow(false);
     const customerIds = selectedCustomer.map(
       (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
     );
@@ -510,12 +518,16 @@ const ContainerList = () => {
       regionIds.join(","),
       cityIds.join(","),
       zoneIds.join(","),
-containerDate
+      containerDate,
+      active
     )
       .then((response) => {
         console.log("all containers====>", response?.data?.results);
         setTotalLengthContainer(response?.data?.total);
-        getContainerDetails(response?.data?.results, authState?.AuthData?.userDetails?.customer_id ?? undefined)
+        getContainerDetails(
+          response?.data?.results,
+          authState?.AuthData?.userDetails?.customer_id ?? undefined
+        )
           .then((containerDetails) => {
             console.log("all container --> ", containerDetails);
             const newContainerData = response?.data?.results.map((el) => {
@@ -815,6 +827,16 @@ containerDate
                 setOpenDialog={setScheduleDataId}
                 noBtn={true}
               />
+              <ListTab
+                tabs={[
+                  { title: "All Containers", value: "all" },
+                  { title: "My Containers", value: "user" },
+                  { title: "Shared Containers", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              
+              />
 
               <div className="dashboard-table-box">
                 <div className="table-top">
@@ -986,12 +1008,13 @@ containerDate
                         onClick={() => {
                           if (!exporting) {
                             handleDownloadContainerCsv(setExporting);
-                          }else{
-                            toast.error('Please wait, the report is being generated.');
+                          } else {
+                            toast.error(
+                              "Please wait, the report is being generated."
+                            );
                           }
                         }}
-                        style={{justifyContent:'center'}}
-
+                        style={{ justifyContent: "center" }}
                         name={
                           exporting
                             ? translate("Exporting")
@@ -1071,32 +1094,54 @@ containerDate
                               .filter((el) => el?.visible)
                               .map((el) =>
                                 el?.id === "city" ? (
-                                  <td style={{...getLanguageBasedAlignmentTable(),minWidth:'60px'}}>
+                                  <td
+                                    style={{
+                                      ...getLanguageBasedAlignmentTable(),
+                                      minWidth: "60px",
+                                    }}
+                                  >
                                     {item?.link_city
                                       ? item?.link_city?.name
                                       : "-"}
                                   </td>
                                 ) : el?.id === "zone" ? (
-                                  <td style={{...getLanguageBasedAlignmentTable(),minWidth:'60px'}}>
+                                  <td
+                                    style={{
+                                      ...getLanguageBasedAlignmentTable(),
+                                      minWidth: "60px",
+                                    }}
+                                  >
                                     {item?.link_zone
                                       ? item?.link_zone?.name
                                       : "-"}
                                   </td>
                                 ) : el?.id === "region" ? (
-                                  <td style={{...getLanguageBasedAlignmentTable(),minWidth:'60px'}}>
+                                  <td
+                                    style={{
+                                      ...getLanguageBasedAlignmentTable(),
+                                      minWidth: "60px",
+                                    }}
+                                  >
                                     {item?.link_region
                                       ? item?.link_region?.name
                                       : "-"}
                                   </td>
                                 ) : el?.id === "site" ? (
-                                  <td style={{...getLanguageBasedAlignmentTable(),minWidth:'60px'}}>
+                                  <td
+                                    style={{
+                                      ...getLanguageBasedAlignmentTable(),
+                                      minWidth: "60px",
+                                    }}
+                                  >
                                     {item?.link_site
                                       ? item?.link_site?.name
                                       : "-"}
                                   </td>
                                 ) : el?.id === "location" ? (
                                   <td style={getLanguageBasedAlignmentTable()}>
-                                    {item?.link_location ? item?.link_location?.name : '-'}
+                                    {item?.link_location
+                                      ? item?.link_location?.name
+                                      : "-"}
                                   </td>
                                 ) : el?.id === "customer" ? (
                                   <td
@@ -1234,9 +1279,14 @@ containerDate
                                   {" "}
                                   {translate("Action")}{" "}
                                 </Dropdown.Toggle>
-                                <Dropdown.Menu 
-                                      style={{textAlign:localStorage.getItem('language') === 'he' ?  'right' : 'left'}}
-                                      >
+                                <Dropdown.Menu
+                                  style={{
+                                    textAlign:
+                                      localStorage.getItem("language") === "he"
+                                        ? "right"
+                                        : "left",
+                                  }}
+                                >
                                   {CheckIsItAccessible("view", "container") ? (
                                     <Dropdown.Item
                                       href="#"

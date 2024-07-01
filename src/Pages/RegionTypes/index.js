@@ -38,6 +38,7 @@ import DeleteAllSiteTypeModal from './DeleteAllSiteTypeModal';
 import DeleteSiteTypeModal from './DeleteSiteTypeModal';
 import FilterSiteTypeModal from './FilterSiteTypeModal';
 import ViewSiteTypeModal from './ViewSiteTypeModal';
+import ListTab from '@/Components/ListTab';
 
 let PageSize = 10;
 
@@ -98,6 +99,7 @@ function Zones() {
   const [searchString, setSearchString] = useState('');
   const [paginationMode, setPaginationMode] = useState('');
   const debouncedSearch = useDebounce(searchString, 600);
+  const [active, setActive] = useState('all');
 
   //Start  Display Data
   useEffect(() => {
@@ -169,7 +171,7 @@ function Zones() {
         }
         setSiteTypes([response.data]);
         // setallRegionTypes(response);
-        dispatch(getRegionTypesList(currentPage, PageSize));
+        dispatch(getRegionTypesList(currentPage, PageSize, queryString, '',active));
       })
       .catch((error) => {
         toast.error(error?.response?.data?.detail);
@@ -209,7 +211,7 @@ function Zones() {
         toast.success('Region Type Deleted Successfully.');
         handleDeleteModalClose();
         handleEditClose();
-        dispatch(getRegionTypesList(currentPage, PageSize));
+        dispatch(getRegionTypesList(currentPage, PageSize, queryString, '',active));
         clearAllCheckbox();
       });
   }
@@ -278,7 +280,7 @@ function Zones() {
       )
       .then((response) => {
         setSiteTypes([response.data]);
-        dispatch(getRegionTypesList(currentPage, PageSize));
+        dispatch(getRegionTypesList(currentPage, PageSize, queryString, '',active));
         toast.success('Region Type Updated Successfully.');
         handleEditClose();
       });
@@ -339,15 +341,15 @@ function Zones() {
   };
 
   useEffect(() => {
-    dispatch(getRegionTypesList(currentPage, PageSize, queryString, debouncedSearch));
+    dispatch(getRegionTypesList(currentPage, PageSize, queryString, debouncedSearch,active));
     setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch, browserLocation]);
+  }, [debouncedSearch, browserLocation,active]);
 
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      dispatch(getRegionTypesList(page, PageSize, queryString, searchString));
+      dispatch(getRegionTypesList(page, PageSize, queryString, searchString,active));
     }
   };
 
@@ -375,7 +377,7 @@ function Zones() {
 
   useEffect(() => {
     if (SuccessDeleteSelectedRegionType === 204) {
-      dispatch(getRegionTypesList(currentPage, PageSize));
+      dispatch(getRegionTypesList(currentPage, PageSize, queryString, searchString,active));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -415,6 +417,15 @@ function Zones() {
               <Header />
             </Col>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Region Types", value: "all" },
+                  { title: "My Region Types", value: "user" },
+                  { title: "Shared Region Types", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
