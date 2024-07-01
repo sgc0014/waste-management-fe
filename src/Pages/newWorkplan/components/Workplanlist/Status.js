@@ -46,7 +46,6 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
 
   const handleClickOpenDynamic = (workplan) => {
     setOpenDynamic(workplan);
-
   };
 
   const handleClickOpenDeactivate = (workplan) => {
@@ -65,10 +64,9 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
     setOpenDeactivate(false);
   };
   const handleCloseDyanmicModal = (e) => {
-    e?.stopPropagation()
+    e?.stopPropagation();
 
     setOpenDynamic(false);
-
   };
 
   const handleConfirmExecute = () => {
@@ -80,15 +78,13 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
     setOpenDeactivate(false);
   };
   const handleConfirmDynamic = () => {
-    dispatch(dynamicUpdateWorkplanSave(workplan,!workplan?.dynamic_update));
+    dispatch(dynamicUpdateWorkplanSave(workplan, !workplan?.dynamic_update));
     setOpenDynamic(false);
-
   };
 
   const [openDelete, setOpenDelete] = useState(false);
   const [open, setOpen] = useState(false);
   const handleClickOpen = (workplan) => {
-
     setOpen(workplan);
   };
 
@@ -141,6 +137,17 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
         handleClickOpen={handleClickOpen}
         handleClose={handleClose}
       />
+      <CustomDialog
+        onClose={handleCloseDyanmicModal}
+        open={openDynamic}
+        onConfirm={handleConfirmDynamic}
+        title={
+          workplan?.dynamic_update
+            ? "Are you sure you want to make this workplan static?"
+            : "Are you sure you want to make this workplan dynamic?"
+        }
+      />
+
       <Box
         display={"inline-flex"}
         gap="5px"
@@ -309,10 +316,11 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
             )}
             <Box
               sx={{ cursor: "pointer" }}
-              onClick={(e)=> {
-    e.stopPropagation();
-                
-                handleClickOpen(workplan)}}
+              onClick={(e) => {
+                e.stopPropagation();
+
+                handleClickOpen(workplan);
+              }}
               display="flex"
               width={"100%"}
               gap={"5px"}
@@ -328,27 +336,31 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 Share
               </Typography>
             </Box>
-          
-            {!AuthData?.userDetails?.role.includes('Support') && <Box
-              sx={{ cursor: "pointer" }}
-              onClick={(e) => {
-                e.stopPropagation()
-                handleClickOpenDynamic(workplan);
-              }}
-              display="flex"
-              width={"100%"}
-              gap={"5px"}
-              cursor="pointer"
-              alignItems={"center"}
-            >
-              <img
-                style={{ width: "18px", height: "12px" }}
-                src={exec}
-                alt="view" />
-              <Typography style={{ color: "#707070" }} fontSize="12px">
-                {workplan?.dynamic_update ? 'Static' : 'Dynamic'}
-              </Typography>
-            </Box>}
+
+            {!AuthData?.userDetails?.role.includes("Support") && (
+              <Box
+                sx={{ cursor: "pointer" }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleClickOpenDynamic(workplan);
+                }}
+                display="flex"
+                width={"100%"}
+                gap={"5px"}
+                cursor="pointer"
+                alignItems={"center"}
+              >
+                <img
+                  style={{ width: "18px", height: "12px" }}
+                  src={exec}
+                  alt="view"
+                />
+                <Typography style={{ color: "#707070" }} fontSize="12px">
+                  {workplan?.dynamic_update ? "Static" : "Dynamic"}
+                </Typography>
+              </Box>
+            )}
+
             {CheckIsItAccessible("delete", "workplan") && (
               <Box
                 sx={{ cursor: "pointer" }}
