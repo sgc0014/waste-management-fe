@@ -47,6 +47,7 @@ import {
   getAllCitiesByCustomer,
   getAllCitiesWithLimitedData,
 } from "@/Redux/Action/cityAction.js";
+import ListTab from "@/Components/ListTab.js";
 
 const Zones = () => {
   const browserLocation = useLocation();
@@ -114,6 +115,7 @@ const Zones = () => {
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [selectedZone, setSelectedZone] = useState([]);
+  const [active, setActive] = useState('all');
 
   const saveModelHandleClose = () => setModalShow(false);
   const saveModelHandleShow = () => setModalShow(true);
@@ -163,11 +165,11 @@ const Zones = () => {
   useEffect(() => {
     if (SuccessDeleteZone === 204) {
       toast.success("Zone Deleted Successfully.");
-      dispatch(getZoneList(CurrentPageZone, PageSize, "", ""));
+      dispatch(getZoneList(CurrentPageZone, PageSize, "", "",null,active));
       dispatch(setInitialVal());
       setshowDeleteModal(false);
     }
-  }, [SuccessDeleteZone]);
+  }, [SuccessDeleteZone,active]);
 
   const handleEditPolygonCoordinates = (val) => {
     setEditPolygonFeature(val);
@@ -314,7 +316,7 @@ const Zones = () => {
     if (currentAction === "UPDATE_SINGLE_ZONE_DETAIL") {
       setUpdatedZone(true);
       saveModelHandleClose();
-      dispatch(getZoneList(CurrentPageZone, PageSize, "", ""));
+      dispatch(getZoneList(CurrentPageZone, PageSize, "", "",null,active));
       // dispatch(setInitialVal());
       setMapEditMode(false);
       toast.success("Zone updated successfully.");
@@ -340,7 +342,7 @@ const Zones = () => {
       } else toast.error("Something went wrong while updating zone details.");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentAction]);
+  }, [currentAction,active]);
 
   useEffect(() => {
     if (Vehicles.length > 0) {
@@ -378,15 +380,15 @@ const Zones = () => {
 
   useEffect(() => {
     // dispatch(setInitialVal());
-    dispatch(getZoneList(CurrentPageZone, PageSize, queryString, debouncedSearch));
+    dispatch(getZoneList(CurrentPageZone, PageSize, queryString, debouncedSearch,null,active));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation, debouncedSearch]);
+  }, [browserLocation, debouncedSearch,active]);
 
   const hanldePageChange = (page) => {
     dispatch(handleShowLoader(true));
     if (page !== CurrentPageZone) {
       setCurrentPageZone(page);
-      dispatch(getZoneList(page, PageSize, queryString, searchString));
+      dispatch(getZoneList(page, PageSize, queryString, searchString,null,active));
     }
   };
 
@@ -409,7 +411,7 @@ const Zones = () => {
       queryString += "&customer=" + tempCustomers.join(",");
     }
     setQueryString(queryString);
-    dispatch(getZoneList(CurrentPageZone, PageSize, queryString, searchString));
+    dispatch(getZoneList(CurrentPageZone, PageSize, queryString, searchString,null,active));
     setZoneFilterModal(false);
   };
 
@@ -467,7 +469,7 @@ const Zones = () => {
   };
 
   const saveZoneDetails = () => {
-    dispatch(getZoneList(CurrentPageZone, PageSize));
+    dispatch(getZoneList(CurrentPageZone, PageSize, '', '',null,active));
     hideZoneModel();
   };
 
@@ -507,6 +509,7 @@ const Zones = () => {
         handleMultipleDeleteModalClose={handleMultipleDeleteModalClose}
         handleMultipleLocationDelete={handleMultipleLocationDelete}
       />
+      
       <div className="dashboard-view">
         {isLoading ? (
           <div className="loader-box">
@@ -520,7 +523,17 @@ const Zones = () => {
             </Col>
           </Row>
           <Row>
+         
             <Col xl={4} lg={12} md={4}>
+            <ListTab
+                tabs={[
+                  { title: "All Zone", value: "all" },
+                  { title: "My Zone", value: "user" },
+                  { title: "Shared Zone", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
                   <div className="d-flex col-12">
@@ -557,7 +570,7 @@ const Zones = () => {
                       visibility={uploadCsvVisible}
                       setVisibility={setUploadCsvVisible}
                       onSuccess={() =>
-                        dispatch(getZoneList(CurrentPageZone, PageSize, "", ""))
+                        dispatch(getZoneList(CurrentPageZone, PageSize, "", "",null,active))
                       }
                       uploadURL={"/zone/uploadZoneCSV/"}
                       downloadURL={"/zone/getSampleCSVFileForZone/"}
