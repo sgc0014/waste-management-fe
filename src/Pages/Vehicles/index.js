@@ -89,6 +89,7 @@ import useCityList from '@/hooks/useCityPlaces'
 import useZonePlaces from '@/hooks/useZonePlaces'
 import useRegionPlaces from '@/hooks/useRegionPlaces'
 import useSitePlaces from '@/hooks/useSitePlaces'
+import ListTab from '@/Components/ListTab'
 
 let PageSize = 10
 
@@ -181,6 +182,7 @@ function Vehicles () {
    const [selectedZone, setSelectedZone] = useState([]);
   const [FilterVehicleType, setFilterVehicleType] = useState('')
 
+  const [active, setActive] = useState('all');
  
 
   const [singleVehicle, setSingleVehicle] = useState({})
@@ -259,9 +261,9 @@ function Vehicles () {
   }
 
   useEffect(() => {
-    dispatch(getAllVehicles(CurrentPageVehicles, PageSize, queryString, debouncedSearch))
+    dispatch(getAllVehicles(CurrentPageVehicles, PageSize, queryString, debouncedSearch,null,active))
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation, debouncedSearch])
+  }, [browserLocation, debouncedSearch,active])
 
   useEffect(() => {
     if (Object.keys(allVehicle).includes('results') && initial) {
@@ -507,7 +509,7 @@ function Vehicles () {
       }
       resetForm()
       dispatch(setInitialVal())
-      dispatch(getAllVehicles(CurrentPageVehicles, PageSize))
+      dispatch(getAllVehicles(CurrentPageVehicles, PageSize,null,null,null,active))
       clearAllCheckbox()
     }
     if (currentAction === 'ADD_NEW_VEHICLE_ERROR') {
@@ -739,7 +741,7 @@ function Vehicles () {
   useEffect(() => {
     if (deletedSingleVehicle?.status === 204) {
       toast.success('Vehicle Deleted successfully!')
-      dispatch(getAllVehicles(CurrentPageVehicles, PageSize))
+      dispatch(getAllVehicles(CurrentPageVehicles, PageSize,null,null,null,active))
       dispatch(setInitialVal())
       clearAllCheckbox()
       deleteModalHandleClose()
@@ -759,7 +761,7 @@ function Vehicles () {
   useEffect(() => {
     if (deletedSelectedVehicles?.status === 204) {
       toast.success('Selected Vehicles Deleted Successfully!')
-      dispatch(getAllVehicles(CurrentPageVehicles, PageSize))
+      dispatch(getAllVehicles(CurrentPageVehicles, PageSize,null,null,null,active))
       dispatch(setInitialVal())
       clearAllCheckbox()
       handleMultipleDeleteModalClose()
@@ -858,7 +860,7 @@ function Vehicles () {
   useEffect(() => {
     if (currentAction === 'GET_SUCCESS_SINGLE_VEHICLE_UPDATE') {
       toast.success('Vehicle updated successfully')
-      dispatch(getAllVehicles(CurrentPageVehicles, PageSize))
+      dispatch(getAllVehicles(CurrentPageVehicles, PageSize,null,null,null,active))
       dispatch(setInitialVal())
       clearAllCheckbox()
       handleClose()
@@ -993,7 +995,7 @@ function Vehicles () {
       queryString += '&customer=' + tempCustomers.join(',')
     }
     setQueryString(queryString)
-    dispatch(getAllVehicles(CurrentPageVehicles, PageSize, queryString, searchString))
+    dispatch(getAllVehicles(CurrentPageVehicles, PageSize, queryString, searchString,null,active))
     setShowFilterModal1(false)
   }
 
@@ -1002,14 +1004,14 @@ function Vehicles () {
     if (page !== CurrentPageVehicles) {
       SetCurrentPageVehicles(page)
       if (paginationMode === 'search') {
-        dispatch(getAllVehicles(page, PageSize, queryString, searchString))
+        dispatch(getAllVehicles(page, PageSize, queryString, searchString,null,active))
         return
       }
       if (paginationMode === 'filter') {
-        dispatch(getAllVehicles(page, PageSize, queryString, searchString))
+        dispatch(getAllVehicles(page, PageSize, queryString, searchString,null,active))
         return
       }
-      dispatch(getAllVehicles(page, PageSize))
+      dispatch(getAllVehicles(page, PageSize,null,null,null,active))
     }
   }
 
@@ -1988,6 +1990,16 @@ function Vehicles () {
           </Row>
           <Row>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Vehicles", value: "all" },
+                  { title: "My Vehicles", value: "user" },
+                  { title: "Shared Vehicles", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              
+              />
               <div className='dashboard-table-box'>
                 <div className='table-top'>
                   <div className='table-top-left'>
@@ -2526,7 +2538,7 @@ function Vehicles () {
           <CSVModule
             visibility={uploadCsvVisible}
             setVisibility={setUploadCsvVisible}
-            onSuccess={() => dispatch(getAllVehicles(CurrentPageVehicles, PageSize))}
+            onSuccess={() => dispatch(getAllVehicles(CurrentPageVehicles, PageSize,null,null,null,active))}
             uploadURL={'/fleet/uploadVehicleCSV/'}
             downloadURL={'fleet/download_file/vehicle_template.csv'}
           />
