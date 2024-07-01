@@ -88,6 +88,7 @@ import useSitePlaces from "@/hooks/useSitePlaces";
 import useRegionPlaces from "@/hooks/useRegionPlaces";
 import useZonePlaces from "@/hooks/useZonePlaces";
 import useCityList from "@/hooks/useCityPlaces";
+import ListTab from "@/Components/ListTab";
 
 let PageSize = 10;
 
@@ -177,6 +178,8 @@ function VehicleGroups() {
   const [addDriverShow, setAddDriverShow] = useState(false);
 
   const debouncedSearch = useDebounce(searchString, 600);
+  const [active, setActive] = useState('all');
+
 
   const scheValue = {
     Sunday: { split: false, Checked: false, working_hours: [] },
@@ -259,9 +262,9 @@ function VehicleGroups() {
   };
 
   useEffect(() => {
-    dispatch(getAllVehicleGroups(1, PageSize, queryString, debouncedSearch));
+    dispatch(getAllVehicleGroups(1, PageSize, queryString, debouncedSearch, active));
     setPaginationMode("search");
-  }, [debouncedSearch, browserLocation]);
+  }, [debouncedSearch, browserLocation,active]);
 
   useEffect(() => {
     if (Object.keys(allVehicleGroup).includes("results") && initial) {
@@ -294,14 +297,14 @@ function VehicleGroups() {
     if (page !== currentPage) {
       setCurrentPage(page);
       if (paginationMode === "search") {
-        dispatch(getAllVehicleGroups(page, PageSize, "", searchString));
+        dispatch(getAllVehicleGroups(page, PageSize, "", searchString, active));
         return;
       }
       if (paginationMode === "filter") {
-        dispatch(getAllVehicleGroups(page, PageSize, queryString, ""));
+        dispatch(getAllVehicleGroups(page, PageSize, queryString, "", active));
         return;
       }
-      dispatch(getAllVehicleGroups(page, PageSize));
+      dispatch(getAllVehicleGroups(page, PageSize,null,null, active));
     }
   };
 
@@ -505,7 +508,7 @@ function VehicleGroups() {
     if (successAddedVehicleGroup?.status === 201) {
       toast.success("Vehicle group created successfully");
       setCurrentPage(1);
-      dispatch(getAllVehicleGroups(currentPage,10));
+      dispatch(getAllVehicleGroups(currentPage,10,null,null, active));
       clearAllCheckbox();
       if (ButtonType === "save") {
         handleClose();
@@ -619,7 +622,7 @@ function VehicleGroups() {
       toast.success("Vehicle group updated successfully");
       handleClose();
       dispatch({ type: GET_SUCCESS_SINGLE_VEHICLE_GROUP, payload: {} });
-      dispatch(getAllVehicleGroups(currentPage,10));
+      dispatch(getAllVehicleGroups(currentPage,10,null,null, active));
       clearAllCheckbox();
       // dispatch(setInitialVal());
     }
@@ -847,7 +850,7 @@ function VehicleGroups() {
   useEffect(() => {
     if (deletedSingleVehicleGroup?.status === 204) {
       toast.success("Vehicle group Deleted successfully!");
-      dispatch(getAllVehicleGroups(currentPage,10));
+      dispatch(getAllVehicleGroups(currentPage,10,null,null,active));
       // dispatch(setInitialVal());
       clearAllCheckbox();
       deleteModalHandleClose();
@@ -915,7 +918,7 @@ function VehicleGroups() {
   useEffect(() => {
     if (deletedSelectedVehicleGroup === 204) {
       toast.success("Selected Vehicle groups Deleted Successfully!");
-      dispatch(getAllVehicleGroups(currentPage,10));
+      dispatch(getAllVehicleGroups(currentPage,10,null,null,active));
       // dispatch(setInitialVal());
       clearAllCheckbox();
       handleMultipleDeleteModalClose();
@@ -988,7 +991,7 @@ function VehicleGroups() {
       queryString += "&customer=" + tempCustomers.join(",");
     }
     setQueryString(queryString);
-    dispatch(getAllVehicleGroups(1, PageSize, queryString));
+    dispatch(getAllVehicleGroups(1, PageSize, queryString, "", active));
     setShowFilterModal1(false);
   };
 
@@ -1833,6 +1836,16 @@ function VehicleGroups() {
           {addDriverShow && <AddDriver setShowPopup={setAddDriverShow} />}
           <Row>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Vehicle Groups", value: "all" },
+                  { title: "My Vehicle Groups", value: "user" },
+                  { title: "Shared Vehicle Groups", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+
+                />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">

@@ -38,6 +38,7 @@ import EditLocationTypeModal from "./EditLocationTypeModal";
 import FilterLocationTypeModel from "./FilterLocationTypeModel";
 import ViewLocationTypeModel from "./ViewLocationTypeModel";
 import moment from "moment";
+import ListTab from "@/Components/ListTab";
 
 let PageSize = 10;
 function LocationTypes() {
@@ -108,6 +109,8 @@ function LocationTypes() {
   const [typeModalStatus, setTypeModalStatus] = useState(false);
   const [visibilityDeleteButton, setVisibilityDeleteButton] = useState(false);
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
+  const [active, setActive] = useState('all');
+
 
   useEffect(() => {
     const selectedItem = {};
@@ -151,9 +154,9 @@ function LocationTypes() {
   }, [selectedLocationTypeCount]);
 
   useEffect(() => {
-    dispatch(getAllVehicleTypes(currentPage, PageSize, queryString, debouncedSearch));
+    dispatch(getAllVehicleTypes(currentPage, PageSize, queryString, debouncedSearch, active));
     setSelectedLocationTypeList({});
-  }, [debouncedSearch]);
+  }, [debouncedSearch,active]);
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
@@ -176,7 +179,7 @@ function LocationTypes() {
     }
 
     setQueryString(queryString);
-    dispatch(getAllVehicleTypes(currentPage, PageSize, queryString, searchString));
+    dispatch(getAllVehicleTypes(currentPage, PageSize, queryString, searchString, active));
     setVisibilityFilterModel(false);
     setSelectedLocationTypeList({});
   };
@@ -195,7 +198,7 @@ function LocationTypes() {
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      dispatch(getAllVehicleTypes(page, PageSize, queryString, searchString));
+      dispatch(getAllVehicleTypes(page, PageSize, queryString, searchString, active));
       setSelectedLocationTypeList({});
     }
   };
@@ -232,7 +235,7 @@ function LocationTypes() {
                     setVisibilityAddLocationTypeModal(false);
                     setAddLocationTypeModelBase("");
                     setCurrentPage(1);
-                    dispatch(getAllVehicleTypes(currentPage, PageSize));
+                    dispatch(getAllVehicleTypes(currentPage, PageSize,null,null, active));
                     setSelectedLocationTypeList({});
                   }}
                 />
@@ -259,7 +262,7 @@ function LocationTypes() {
                     setEditLocationTypeModelBase("");
                   }}
                   onSave={() => {
-                    dispatch(getAllVehicleTypes(currentPage, PageSize));
+                    dispatch(getAllVehicleTypes(currentPage, PageSize,null,null, active));
                     setVisibilityEditLocationTypeModal(false);
                     setSelectedLocationTypeList({});
                     // dispatch(setInitialVal());
@@ -309,6 +312,15 @@ function LocationTypes() {
 
           <Row>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Vehicle Types", value: "all" },
+                  { title: "My Vehicle Types", value: "user" },
+                  { title: "Shared Vehicle Types", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
@@ -662,7 +674,7 @@ function LocationTypes() {
             }}
             onDelete={() => {
               setVisibilityDeleteLocationTypeModal(false);
-              dispatch(getAllVehicleTypes(currentPage, PageSize));
+              dispatch(getAllVehicleTypes(currentPage, PageSize,null,null, active));
               setSelectedLocationTypeList({});
               dispatch(setInitialVal());
               setSelectAllLocationType(false);
@@ -678,7 +690,7 @@ function LocationTypes() {
             onCancel={() => setVisibilityDeleteAllLocationTypeModal(false)}
             onDelete={() => {
               setVisibilityDeleteAllLocationTypeModal(false);
-              dispatch(getAllVehicleTypes(currentPage, PageSize));
+              dispatch(getAllVehicleTypes(currentPage, PageSize,null,null, active));
               setSelectedLocationTypeList({});
               setSelectAllLocationType(false);
               setVisibilityDeleteButton(false);
