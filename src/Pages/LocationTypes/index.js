@@ -38,6 +38,7 @@ import FilterLocationTypeModel from './FilterLocationTypeModel';
 import { getAllCustomerNamesList } from '../../Redux/Action/userAction';
 import { isEmpty } from 'lodash';
 import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
+import ListTab from '@/Components/ListTab';
 
 let PageSize = 10;
 function LocationTypes() {
@@ -107,6 +108,8 @@ function LocationTypes() {
   const [typeModalStatus, setTypeModalStatus] = useState(false);
   const [visibilityDeleteButton, setVisibilityDeleteButton] = useState(false);
   const isExpired = !!(localStorage.getItem('is_expired') === 'true');
+  const [active, setActive] = useState('all');
+
 
   useEffect(() => {
     const selectedItem = {};
@@ -145,9 +148,9 @@ function LocationTypes() {
   }, [selectedLocationTypeCount]);
 
   useEffect(() => {
-    dispatch(getLocationTypesList(currentPage, PageSize, queryString, debouncedSearch));
+    dispatch(getLocationTypesList(currentPage, PageSize, queryString, debouncedSearch,active));
     setSelectedLocationTypeList({});
-  }, [debouncedSearch]);
+  }, [debouncedSearch,active]);
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
@@ -170,7 +173,7 @@ function LocationTypes() {
     }
 
     setQueryString(queryString);
-    dispatch(getLocationTypesList(currentPage, PageSize, queryString, searchString));
+    dispatch(getLocationTypesList(currentPage, PageSize, queryString, searchString,active));
     setVisibilityFilterModel(false);
     setSelectedLocationTypeList({});
   };
@@ -189,7 +192,7 @@ function LocationTypes() {
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      dispatch(getLocationTypesList(page, PageSize, queryString, searchString));
+      dispatch(getLocationTypesList(page, PageSize, queryString, searchString,active));
       setSelectedLocationTypeList({});
     }
   };
@@ -226,7 +229,7 @@ function LocationTypes() {
                     setVisibilityAddLocationTypeModal(false);
                     setAddLocationTypeModelBase('');
                     setCurrentPage(1);
-                    dispatch(getLocationTypesList(currentPage, PageSize));
+                    dispatch(getLocationTypesList(currentPage, PageSize,'','',active));
                     setSelectedLocationTypeList({});
                   }}
                 />
@@ -253,7 +256,7 @@ function LocationTypes() {
                     setEditLocationTypeModelBase('');
                   }}
                   onSave={() => {
-                    dispatch(getLocationTypesList(currentPage, PageSize));
+                    dispatch(getLocationTypesList(currentPage, PageSize,'','',active));
                     setVisibilityEditLocationTypeModal(false);
                     setSelectedLocationTypeList({});
                     // dispatch(setInitialVal());
@@ -303,6 +306,15 @@ function LocationTypes() {
 
           <Row>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Location Types", value: "all" },
+                  { title: "My Location Types", value: "user" },
+                  { title: "Shared Location Types", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
@@ -670,7 +682,7 @@ function LocationTypes() {
             }}
             onDelete={() => {
               setVisibilityDeleteLocationTypeModal(false);
-              dispatch(getLocationTypesList(currentPage, PageSize));
+              dispatch(getLocationTypesList(currentPage, PageSize,'','',active));
               setSelectedLocationTypeList({});
               dispatch(setInitialVal());
               setSelectAllLocationType(false);
@@ -686,7 +698,7 @@ function LocationTypes() {
             onCancel={() => setVisibilityDeleteAllLocationTypeModal(false)}
             onDelete={() => {
               setVisibilityDeleteAllLocationTypeModal(false);
-              dispatch(getLocationTypesList(currentPage, PageSize));
+              dispatch(getLocationTypesList(currentPage, PageSize,'','',active));
               setSelectedLocationTypeList({});
               setSelectAllLocationType(false);
               setVisibilityDeleteButton(false);
