@@ -47,6 +47,7 @@ function Detail({
 }) {
   const dispatch = useDispatch();
   const filterState = useSelector((state) => state.filterReducer);
+  const { allContainerType } = useSelector((state) => state.containerReducer);
   const {
     measureOptions,
     containerMeasureOptions,
@@ -66,7 +67,8 @@ function Detail({
     containerCollectedOptions,
     craneMeasure,
     input4Serials,
-    containerConnectivity
+    containerConnectivity,
+    containerClass
   } = filterState;
 
   const { Locations } = useSelector((state) => state.locationReducer);
@@ -200,13 +202,6 @@ function Detail({
       };
     }
 
-    if (el?.name?.toLowerCase().includes("containerType")) {
-      return {
-        ...el,
-        options: containerTypeOptions,
-        showOnlyName: "selectContainerTypeOptions",
-      };
-    }
     if (el?.name?.toLowerCase().includes("status")) {
       return {
         ...el,
@@ -217,9 +212,15 @@ function Detail({
     if (el?.name?.toLowerCase().includes("type")) {
       return {
         ...el,
-        options: liftTypeOptions,
-        showOnlyName: "selectLiftTypeOptions",
-        singleSelect: true,
+        options:
+          (allContainerType?.results &&
+            allContainerType?.results.map((el) => ({
+              name: el?.name,
+              value: el?.name,
+            }))) ??
+          [],
+
+        showOnlyName: "selectContainerTypeOptions",
       };
     }
     if (el?.name?.toLowerCase().includes("connectivity")) {
@@ -296,6 +297,13 @@ function Detail({
             options: liftTypeOptions,
             showOnlyName: "selectLiftTypeOptions",
             singleSelect: true,
+          };
+        }
+        if (el?.name?.toLowerCase().includes("class")) {
+          return {
+            ...el,
+            options: containerClass,
+            showOnlyName: "selectedContainerClass",
           };
         }
 
@@ -463,6 +471,7 @@ function Detail({
           overflow={"auto"}
           maxWidth={"820px"}
         >
+          {console.log("activeData==>", activeData)}
           {activeData &&
             activeData.options &&
             activeData?.options

@@ -26,7 +26,8 @@ function Dashboard() {
   useEffect(() => {
     dispatch(setWorkplanAllFilter({
       selectedWorkplan: null,
-      selectedWorkplanCountainers: []
+      selectedWorkplanCountainers: [],
+      plannedContainerCount:0
     }))
   }, [])
 

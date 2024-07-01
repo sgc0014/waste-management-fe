@@ -14,7 +14,7 @@ import { SideBar } from "../../Components";
 import MainTab from "./components/MainTab";
 
 import { useDispatch, useSelector } from "react-redux";
-import { ToastContainer } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import Loader from "../LayoutContainer/loader";
 import FavoriteModal from "./components/FavoriteModal";
 import styles from "./layout.module.css";
@@ -39,6 +39,7 @@ import {
   getAllVehiclesTypes,
 } from "@/Redux/Action/fleetTypeAction";
 import {
+  ALL_CONTAINER_TYPE,
   GET_ALL_CONTAINER_LIMITED_SUCCESS,
   GET_ALL_CONTAINER_SUCCESS,
 } from "@/Redux/Action/types";
@@ -50,6 +51,7 @@ import { getAllLocationWithLimitedData } from "@/Redux/Action/locationAction";
 import { getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction";
 import { getAllZonesWithLimitedData } from "@/Redux/Action/zoneAction";
 import { getAllVehicleLimited } from "@/Redux/Action/fleetAction";
+import { getContainerTypeLimited } from "@/API/Container/ContainerType";
 
 const drawerWidth = 100;
 
@@ -121,6 +123,10 @@ const LayoutContainer = ({ children }) => {
   const { Region } = useSelector((state) => state.regionReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
+
+  const {
+    allContainerType,
+  } = useSelector((state) => state.containerReducer);
 
   const [open, setOpen] = React.useState(false);
   const [openFavModal, setOpenFavModal] = React.useState(false);
@@ -300,6 +306,17 @@ setExpand(false)
           payload: response?.data?.results,
         });
       });
+      !Object.keys(allContainerType)?.includes("results") &&
+      getContainerTypeLimited()
+        .then((response) => {
+          dispatch({
+            type: ALL_CONTAINER_TYPE,
+            payload: response?.data,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
     }
   }, [expand]);
 

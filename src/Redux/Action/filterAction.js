@@ -855,7 +855,8 @@ export const filterQueryParams = (
     selectedSiteId,
     selectedRegionId,
     selectedZoneId,
-    selectedVehicleId
+    selectedVehicleId,
+    selectedContainerClass
   } = filterState;
   const userCountry = authState?.AuthData?.country;
 
@@ -939,6 +940,7 @@ export const filterQueryParams = (
     reportsData_summary_hideHeaders: reportsData_summary_hideHeaders
       ? reportsData_summary_hideHeaders.join(":")
       : null,
+      selectedContainerClass: selectedContainerClass ? selectedContainerClass.join(':') : undefined
   };
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -1012,14 +1014,14 @@ export const filterQueryParams = (
     : undefined;
   const finalLiftStatus = !!selectLiftStatusOptions.length
     ? selectLiftStatusOptions.reduce(
-      (acc, curr) => `${acc}${acc ? ",'" : ""}${curr.toUpperCase()}`, // Add separator only if there's a prior value
+      (acc, curr) => `${acc}${acc ? "','" : ""}${curr.toUpperCase()}`, // Add separator only if there's a prior value
       ""
     )
     : undefined;
     
   const finalLiftType = !!selectLiftTypeOptions.length
     ? selectLiftTypeOptions.reduce(
-        (acc, curr) => `${acc}${acc ? ",'" : ""}${curr}`, // Add separator only if there's a prior value
+        (acc, curr) => `${acc}${acc ? "','" : ""}${curr}`, // Add separator only if there's a prior value
         ""
       )
     : undefined;
@@ -1092,6 +1094,7 @@ export const filterQueryParams = (
     group_by: group_by ? group_by?.value : undefined,
     lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
     lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
+    container_class: selectedContainerClass ? "'" + selectedContainerClass + "'" : undefined,
     country: userCountry ?? "Israel",
   };
 
@@ -3898,10 +3901,14 @@ export const favoriteDashboard =
             ...queryParams,
             favorite_type:
               filterState?.dashboardType === "truck"
+                ? "truck"
+                : filterState?.dashboardType === "container"
                 ? "container"
                 : filterState?.dashboardType === "input3"
+                ? "input3"
+                : filterState?.dashboardType === "input4"
                 ? "input4"
-                : "input3",
+                : "weightDisposal",
               cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
           }
@@ -3926,7 +3933,15 @@ export const favoriteDashboard =
             schedule_type: body?.schedule_type,
             ...queryParams,
             favorite_type:
-              filterState?.dashboardType === "truck" ? "container" : "input3",
+            filterState?.dashboardType === "truck"
+              ? "truck"
+              : filterState?.dashboardType === "container"
+              ? "container"
+              : filterState?.dashboardType === "input3"
+              ? "input3"
+              : filterState?.dashboardType === "input4"
+              ? "input4"
+              : "weightDisposal",
               cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
           }

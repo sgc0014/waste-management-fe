@@ -44,7 +44,7 @@ import {
   Typography,
 } from "@mui/material";
 import { Stack } from "@mui/system";
-import _, { orderBy, uniq } from "lodash";
+import _, { orderBy, uniq, uniqBy } from "lodash";
 import LayoutContainer from "@/Containers/DashboardLayout";
 
 import axios1, { API } from "@/axiosConfig1";
@@ -1186,14 +1186,8 @@ export function TreeTable(props) {
                 align="right"
               >
                 {reportsData[row["EVENT_ID"]]
-                  ? Math.ceil(
-                      reportsData[row["EVENT_ID"]].sort((a, b) => {
-                        return liftScores[a["LIFT_STATUS"]] >
-                          liftScores[b["LIFT_STATUS"]]
-                          ? 1
-                          : -1;
-                      }).length / 3
-                    ) ?? "-"
+                  ? uniqBy(reportsData[row["EVENT_ID"]],'UNIQUE_BIN').length
+                    ?? "-"
                   : row["TOTAL_BINS"] ?? "-"}
               </TableCell>
             ) : head?.id === "actions" ? (
