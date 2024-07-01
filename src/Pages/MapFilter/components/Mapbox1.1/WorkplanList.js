@@ -37,6 +37,7 @@ import FilterCalendar from "./FilterCalendar";
 import FilterHeader from "./FilterHeader";
 import FilterDestinations from "./FilterDestination";
 import Expand from "./components/Expand";
+import WorkplanTab from "@/Pages/newWorkplan/components/Workplanlist/WorkplanTab";
 
 const CustomBox = styled((props) => {
   const { ...other } = props;
@@ -210,23 +211,7 @@ const WorkplanListTable = ({
         </Typography>
       
       </Box>
-      <Box display={'flex'} m={"10px 0"}>
-      <CustomBox onClick={()=>setActive('all')} active={active === 'all'}>
-        <Typography fontSize={"14px"} fontWeight={"500"}>
-          All Workplan (9)
-        </Typography>
-      </CustomBox>
-      <CustomBox onClick={()=>setActive('my')} active={active === 'my'}>
-        <Typography fontSize={"14px"} fontWeight={"500"}>
-          My Workplan (9)
-        </Typography>
-      </CustomBox>
-      <CustomBox onClick={()=>setActive('shared')} active={active === 'shared'}>
-        <Typography fontSize={"14px"} fontWeight={"500"}>
-          Shared Workplan (9)
-        </Typography>
-      </CustomBox>
-      </Box>
+     <WorkplanTab active={active} setActive={setActive} map={true} />
       <Box
         display={"flex"}
         alignItems={"center"}
