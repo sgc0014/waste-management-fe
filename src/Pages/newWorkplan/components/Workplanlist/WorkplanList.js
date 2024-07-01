@@ -44,7 +44,7 @@ import { Status } from "./Status";
 import { useNavigate } from "react-router-dom";
 import _ from "lodash";
 import { getLinkedVehicle } from "@/Redux/Action/fleetAction";
-import { getLinkedDriver } from "@/Redux/Action/driverAction";
+import fileSvg from "@/assets/images/file.svg";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -210,9 +210,8 @@ function WorkplanList({ handleChange }) {
 
     if (edit) {
       dispatch(setWorkplanAllFilter({ FromInteractivePage: false }));
-    
+
       navigate(`/previewWorkplan/${workplan?.id}`);
-     
     } else {
       //select deselect workplan on click
       if (workplan?.id === selectedWorkplan?.id) {
@@ -232,10 +231,9 @@ function WorkplanList({ handleChange }) {
           setWorkplanAllFilter({
             selectWorkplanLoading: true,
             selectedWorkplanId: workplan?.id,
-
           })
         );
-      
+
         dispatch(onSelectCurrentWorkplan(workplan, edit));
       }
     }
@@ -396,16 +394,41 @@ function WorkplanList({ handleChange }) {
                             alignItems={"center"}
                             gap={"5px"}
                           >
-                            <StyledTypo1
-                              color={
-                                selectedWorkplan?.id === workplan?.id
-                                  ? "success.main"
-                                  : "primary"
-                              }
+                            <Box
+                              display="inline-flex"
+                              flexDirection={"column"}
+                              gap={"1px"}
                             >
-                              {" "}
-                              {workplan?.name}
-                            </StyledTypo1>
+                              <StyledTypo1
+                                color={
+                                  selectedWorkplan?.id === workplan?.id
+                                    ? "success.main"
+                                    : "primary"
+                                }
+                              >
+                                {" "}
+                                {workplan?.name}
+                              </StyledTypo1>
+                              {workplan?.is_shared && (
+                                <Box
+                                  display="inline-flex"
+                                  alignItems={"center"}
+                                  gap={"4px"}
+                                >
+                                  <img
+                                    src={fileSvg}
+                                    alt="shareIcon"
+                                    style={{ maxWidth: "10px" }}
+                                  />
+                                  <Typography
+                                    sx={{ color: "#ED0675", fontSize: "11px" }}
+                                  >
+                                    {" "}
+                                    {"SHARED"}
+                                  </Typography>
+                                </Box>
+                              )}
+                            </Box>
                             {i % 2 === 0 ? (
                               <FavoriteBorder
                                 color={

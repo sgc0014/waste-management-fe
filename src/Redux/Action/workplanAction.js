@@ -1425,7 +1425,7 @@ export const executeWorkplanFail = (value) => {
   };
 };
 
-export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
+export const fetchWorkplan = (noLoading,shared) => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
     const {
@@ -1495,6 +1495,8 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
           : undefined,
         assigned_vehicles: finalVehicle,
         assigned_drivers: finalDriver,
+        view_shared:shared === 'all' || shared !== 'my' ? true :shared === 'shared' ? false:undefined,
+        view_shared_only:shared === 'shared' ? true : undefined,
       },
     });
     console.log("workplanlist", data);
@@ -1507,6 +1509,23 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
     dispatch(fetchWorkplanFail(error));
   }
 };
+export const shareWorkplan = ({email, type,workplanId}) => async (dispatch, getState) => {
+  try {
+    const { data } = await axios3.post(`/workplan/share_to_customers/`, {
+      "work_plan_id": workplanId,
+      "emails": email.split(','),
+      "role": type
+  
+    }
+    )
+    toast.success("Workplan shared successfully`");
+
+  } catch (error) {
+    toast.fail("Something went wrong");
+    
+  }
+  
+}
 
 export const fetchWorkplanStart = (value) => {
   return {
