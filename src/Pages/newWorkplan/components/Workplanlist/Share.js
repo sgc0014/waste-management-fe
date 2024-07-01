@@ -15,11 +15,12 @@ import Dialog from "@mui/material/Dialog";
 import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
 import * as React from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import shareSvg from "../../../../assets/images/share.svg";
 import avatar from "../../../../assets/images/avatar.svg";
 import link from "../../../../assets/images/link.svg";
 import { translate } from ".././../../../helpers/common";
+import { shareWorkplan } from "@/Redux/Action/workplanAction";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -157,12 +158,15 @@ SimpleDialog.propTypes = {
 export default function Share({ open, handleClickOpen, handleClose }) {
   const [email, setEmail] = React.useState("");
   const [type, setType] = React.useState("viewer");
+  const dispatch = useDispatch()
 
   React.useEffect(() => {
     if (!open) setEmail("");
   }, [open]);
 
-  const sendData = async () => {};
+  const sendData = async () => {
+    dispatch(shareWorkplan({ email, type ,workplanId:open?.id}));
+  };
   return (
     <div>
       <SimpleDialog

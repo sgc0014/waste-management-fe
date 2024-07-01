@@ -69,10 +69,9 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
 
   const [openDelete, setOpenDelete] = useState(false);
   const [open, setOpen] = useState(false);
-  const handleClickOpen = (e) => {
-    e.stopPropagation();
+  const handleClickOpen = (workplan) => {
 
-    setOpen(true);
+    setOpen(workplan);
   };
 
   const handleClose = () => {
@@ -292,7 +291,10 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
             )}
             <Box
               sx={{ cursor: "pointer" }}
-              onClick={handleClickOpen}
+              onClick={(e)=> {
+    e.stopPropagation();
+                
+                handleClickOpen(workplan)}}
               display="flex"
               width={"100%"}
               gap={"5px"}
