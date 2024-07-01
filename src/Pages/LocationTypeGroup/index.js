@@ -47,6 +47,7 @@ import AddLocationTypeGroupModal from './AddLocationTypeGroupModal';
 import FilterLocationTypeGroupModel from './FilterLocationTypeGroupModel';
 import AddLocationTypeModal from './../LocationTypes/AddLocationTypeModal';
 import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
+import ListTab from '@/Components/ListTab';
 let PageSize = 10;
 
 function LocationTypeGroup() {
@@ -68,11 +69,11 @@ function LocationTypeGroup() {
 
   //Start Location Type Group
   useEffect(() => {
-    dispatch(getLocationGroupsList(1, PageSize, queryString, debouncedSearch));
+    dispatch(getLocationGroupsList(1, PageSize, queryString, debouncedSearch,active));
     setSelectedLocationTypeGroupList({});
     setSelectedLocationTypeGroupCount(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation, debouncedSearch]);
+  }, [browserLocation, debouncedSearch,active]);
 
   useEffect(() => {
     setCurrentPage(page);
@@ -135,6 +136,7 @@ function LocationTypeGroup() {
   const [addLocationTypeModelBase, setAddLocationTypeModelBase] =
     useState(false);
   const isExpired = !!(localStorage.getItem('is_expired') === 'true');
+  const [active, setActive] = useState('all');
 
   useEffect(() => {
     const selectedLocation = {};
@@ -245,7 +247,7 @@ function LocationTypeGroup() {
   };
 
   const handleDeleteLocationTypeGroup = () => {
-    dispatch(getLocationGroupsList(1, PageSize));
+    dispatch(getLocationGroupsList(1, PageSize,'','',active));
     setSelectAllLocationTypeGroup(false);
     dispatch(setInitialVal());
     setDeleteLocationTypeGroupModelBase('');
@@ -255,7 +257,7 @@ function LocationTypeGroup() {
   };
 
   const handleDeleteAllLocationTypeGroup = () => {
-    dispatch(getLocationGroupsList(1, PageSize));
+    dispatch(getLocationGroupsList(1, PageSize,'','',active));
     setSelectAllLocationTypeGroup(false);
     setSelectedLocationTypeGroupCount(0);
     dispatch(setInitialVal());
@@ -279,7 +281,7 @@ function LocationTypeGroup() {
     }
     setQueryString(queryString);
 
-    dispatch(getLocationGroupsList(1, PageSize, queryString, searchString));
+    dispatch(getLocationGroupsList(1, PageSize, queryString, searchString,active));
     setVisibilityFilterLocationTypeGroup(false);
     setSelectedLocationTypeGroupList({});
   };
@@ -293,7 +295,7 @@ function LocationTypeGroup() {
     if (page !== currentPage) {
       setCurrentPage(page);
       dispatch(
-        getLocationGroupsList(page, PageSize, queryString, searchString)
+        getLocationGroupsList(page, PageSize, queryString, searchString,active)
       );
       setSelectedLocationTypeGroupList({});
     }
@@ -327,7 +329,7 @@ function LocationTypeGroup() {
                     setVisibilityAddLocationTypeGroup(false);
                     // dispatch(setInitialVal());
                     setCurrentPage(1);
-                    dispatch(getLocationGroupsList(1, PageSize));
+                    dispatch(getLocationGroupsList(1, PageSize,'','',active));
                     setSelectedLocationTypeGroupList({});
                   }}
                   onSaveAndAdd={() => {
@@ -342,7 +344,7 @@ function LocationTypeGroup() {
                   onHide={closeEditLocationTypeGroupModal}
                   onCancel={closeEditLocationTypeGroupModal}
                   onSave={() => {
-                    dispatch(getLocationGroupsList(1, PageSize));
+                    dispatch(getLocationGroupsList(1, PageSize,'','',active));
                     // dispatch(setInitialVal());
                     closeEditLocationTypeGroupModal();
                     setSelectedLocationTypeGroupList({});
@@ -400,6 +402,15 @@ function LocationTypeGroup() {
 
           <Row>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Location Groups", value: "all" },
+                  { title: "My Location Groups", value: "user" },
+                  { title: "Shared Location Groups", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="dashboard-table-box">
                 {/* <div className="loader"></div> */}
                 <div className="table-top">
