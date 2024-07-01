@@ -940,7 +940,7 @@ export const filterQueryParams = (
     reportsData_summary_hideHeaders: reportsData_summary_hideHeaders
       ? reportsData_summary_hideHeaders.join(":")
       : null,
-      selectedContainerClass: selectedContainerClass ? selectedContainerClass.join(':') : undefined
+      selectedContainerClass: !!selectedContainerClass.length ? selectedContainerClass.join(':') : undefined
   };
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -1025,6 +1025,12 @@ export const filterQueryParams = (
         ""
       )
     : undefined;
+  const finaContainerClass = !!selectedContainerClass.length
+    ? selectedContainerClass.reduce(
+        (acc, curr) => `${acc}${acc ? "','" : ""}${curr}`, // Add separator only if there's a prior value
+        ""
+      )
+    : undefined;
 
   const finalSite = !!selectedSite.length
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
@@ -1094,7 +1100,7 @@ export const filterQueryParams = (
     group_by: group_by ? group_by?.value : undefined,
     lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
     lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
-    container_class: selectedContainerClass ? "'" + selectedContainerClass + "'" : undefined,
+    container_class: finaContainerClass ? "'" + finaContainerClass + "'" : undefined,
     country: userCountry ?? "Israel",
   };
 
