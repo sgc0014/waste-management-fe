@@ -181,7 +181,7 @@ const getAllCitiesRequest = () => ({
 });
 
 export const getAllCities =
-  (page, page_size, queryString = "", searchString = "",filterData) =>
+  (page, page_size, queryString = "", searchString = "",filterData,listType='all') =>
     (dispatch) => {
       dispatch(getAllCitiesRequest());
       const pageNo = (page - 1) * page_size;
@@ -189,6 +189,7 @@ export const getAllCities =
         `/city/allCities/?` +
         queryString +
         (searchString ? `&q=${searchString}` : ``) +
+        (listType ? `&listType=${listType}` : ``) +
         (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `site_id=${filterData?.siteIds}&` : ``) +
         (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
         (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
