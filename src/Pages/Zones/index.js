@@ -527,9 +527,9 @@ const Zones = () => {
             <Col xl={4} lg={12} md={4}>
             <ListTab
                 tabs={[
-                  { title: "All Zone", value: "all" },
-                  { title: "My Zone", value: "user" },
-                  { title: "Shared Zone", value: "shared" },
+                  { title: "All Zones", value: "all" },
+                  { title: "My Zones", value: "user" },
+                  { title: "Shared Zones", value: "shared" },
                 ]}
                 active={active}
                 setActive={setActive}
