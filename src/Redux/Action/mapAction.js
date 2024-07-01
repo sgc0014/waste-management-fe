@@ -606,7 +606,7 @@ export const fetchVssPlateDataFail = (value) => {
 };
 
 export const onFetchWorkplanStart =
-  (city = undefined, page = 1, limit = 10, type = "All", search = "") =>
+  (city = undefined, page = 1, limit = 10, type = "All", search = "",shared = "all") =>
     async (dispatch, getState) => {
       try {
         const {
@@ -688,9 +688,12 @@ export const onFetchWorkplanStart =
             page: page - 1 ?? 0,
             occurence_from: dateFrom,
             occurence_to: dateTo,
-            workplan_name: !!search.length ? search : undefined,
+            workplan_name: search && !!search.length ? search : undefined,
             status: type && !!type.length && type !== "All" ? type : undefined,
             cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            view_shared:shared === 'all' || shared !== 'user' ? true :shared === 'shared' ? false:undefined,
+            view_shared_only:shared === 'shared' ? true : undefined,
+            listType:shared
 
           },
         });

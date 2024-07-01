@@ -119,6 +119,7 @@ const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   return null;
 };
 
+
 export const setWorkplanFilter = (data) => {
   return (dispatch, getState) => {
     dispatch({
@@ -735,7 +736,6 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             .map((d) => d?.collection_container_number ?? 0)
             .reduce((a, b) => a + b, 0)
         : 0,
-        dynamic_update: workplanState?.dynamicUpdate
     };
     if (workplanState?.editWorkplan) {
       const { data } = await axios3.patch(
@@ -1344,8 +1344,6 @@ export const exportWorkplanSummary =
           email: email,
           file_format: "xls",
           cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-          country: authState?.userProfile?.country ?? undefined
-
 
         }
       );
@@ -1358,9 +1356,9 @@ export const exportWorkplanSummary =
     }
   };
 
-export const dynamicUpdateWorkplanSave =
-  (workplan,dyanmicUpdate, cb) =>
-  async (dispatch, getState) => {
+
+
+  export const dynamicUpdateWorkplanSave =(workplan,dyanmicUpdate, cb) =>async (dispatch, getState) => {
     try {
       const { data } = await axios3.patch(
         `/workplan/work_plan_update/${workplan?.id ?? workplan?.id}/`,
@@ -1382,6 +1380,7 @@ export const dynamicUpdateWorkplanSave =
       dispatch(executeWorkplanFail(error));
     }
   };
+
 export const deactivateWorkplanSave =
   (workplan, autoSelect, preSelectedWorkplan = false, cb) =>
   async (dispatch, getState) => {
@@ -1425,7 +1424,7 @@ export const executeWorkplanFail = (value) => {
   };
 };
 
-export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
+export const fetchWorkplan = (noLoading,shared) => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
     const {
@@ -1495,6 +1494,9 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
           : undefined,
         assigned_vehicles: finalVehicle,
         assigned_drivers: finalDriver,
+        view_shared:shared === 'all' || shared !== 'user' ? true :shared === 'shared' ? false:undefined,
+        view_shared_only:shared === 'shared' ? true : undefined,
+        listType:shared
       },
     });
     console.log("workplanlist", data);
@@ -1507,6 +1509,23 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
     dispatch(fetchWorkplanFail(error));
   }
 };
+export const shareWorkplan = ({email, type,workplanId}) => async (dispatch, getState) => {
+  try {
+    const { data } = await axios3.post(`/workplan/share_to_customers/`, {
+      "work_plan_id": workplanId,
+      "emails": email.split(','),
+      "role": type
+  
+    }
+    )
+    toast.success("Workplan shared successfully`");
+
+  } catch (error) {
+    toast.fail("Something went wrong");
+    
+  }
+  
+}
 
 export const fetchWorkplanStart = (value) => {
   return {
@@ -1566,7 +1585,6 @@ export const onSelectWorkplan =
   (id, type, workplan) => async (dispatch, getState) => {
     const { workplanList } = getState().workplanReducer;
     try {
-
       if (id) {
         const favorite = workplanList.find((el) => el?.id === id);
         if (favorite) {
@@ -1620,17 +1638,9 @@ export const onSelectCurrentWorkplan =
   async (dispatch, getState) => {
     const { searchWorkplanList, selectedWorkplan, wasteOrigin } =
       getState().workplanReducer;
-    const authState = getState().authReducer;
-
     try {
       const { data: latestWorkplanDetail } = await axios3.get(
-        `/workplan/work_plan/${workplan?.id}`,
-        {
-          params:{
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-  
-              }
-        }
+        `/workplan/work_plan/${workplan?.id}`
       );
 
       if (!edit) {
@@ -1699,15 +1709,13 @@ export const onSelectCurrentWorkplan =
               : [];
               const finalContainerIds = !!data?.data?.containers.length
               ? data?.data?.containers
-                  .map((el) => el?.container_id)
+                  .map((el) => el?.id)
                   .reduce((f, s) => `${f}','${s}`)
               : [];
             const [containerSensorResponse] = await Promise.all([
               axios.post(`/api/container/latest_container_details`, {
                 imei: finalContainer ? "'" + finalContainer + "'" : undefined,
     container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
-    cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-
 
               }),
             ]);
@@ -1720,7 +1728,6 @@ export const onSelectCurrentWorkplan =
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
-              plannedContainerCount: data?.data?.containers?.length ?? 0,
               selectWorkplanLoading: false,
               searchWorkplanList:
                 searchWorkplanList && !!searchWorkplanList.length
@@ -1741,8 +1748,6 @@ export const onSelectCurrentWorkplan =
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
-              plannedContainerCount:0,
-
               selectWorkplanLoading: false,
               searchWorkplanList: searchWorkplanList
                 ? searchWorkplanList.map((el) =>
@@ -1857,7 +1862,6 @@ export const onSelectCurrentWorkplan =
                   (d) => d?.id === latestWorkplanDetail?.waste_origin
                 )?.type
               : null,
-              dynamicUpdate:latestWorkplanDetail?.dynamic_update
           })
         );
         dispatch(
@@ -1914,8 +1918,7 @@ export const onSelectCurrentWorkplan =
               )
             : [],
           selectedWorkplanCountainers: [],
-          plannedContainerCount:0,
-          selectWorkplanLoading: false
+          selectWorkplanLoading: false,
         })
       );
       dispatch(fetchWorkplanActualRoute());
