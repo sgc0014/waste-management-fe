@@ -205,6 +205,18 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
             ? Object.keys(rows[0]).includes('SERIAL')
             : true,
         sortKey: 'SERIAL'
+      },
+      {
+        id: 'CONTAINER_TYPE',
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate('Container Type'),
+        visible:
+          rows && !!rows.length
+            ? Object.keys(rows[0]).includes('CONTAINER_TYPE')
+            : true,
+        sortKey: 'CONTAINER_TYPE'
       }
     ]);
   }, [reportsData?.data]);

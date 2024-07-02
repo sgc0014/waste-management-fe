@@ -200,16 +200,16 @@ console.log('tt',rows && !!rows.length &&  Object.keys(rows[0]).includes('ZONE')
           label:'Containers',
           visible: true,
           sortKey: 'TOTAL_BINS'
+        },
+        {
+          id: 'CONTAINER_TYPE',
+          numeric: true,
+          disablePadding: false,
+          sortable: true,
+          label: translate('Container Type'),
+          visible: true,
+          sortKey: 'CONTAINER_TYPE'
         }
-        // {
-        //   id: 'actions',
-        //   numeric: true,
-        //   sortable: false,
-        //   disablePadding: false,
-        //   label: 'Actions',
-        //   visible: true
-    
-        // }
       ]);
   }, [reportsData?.data]);
 
