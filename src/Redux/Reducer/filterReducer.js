@@ -709,7 +709,9 @@ const initialState = {
     {name:'ON_THE_GROUND',value:'ON_THE_GROUND'},
     {name:'UNDER_GROUND',value:'UNDER_GROUND'},
   ],
-  selectedContainerClass:[]
+  selectedContainerClass:[],
+  selectedWorkplan:[],
+  workplanMode:false,
 };
 
 const filterReducer = (state = initialState, action) => {
