@@ -601,7 +601,15 @@ export function TreeTable(props) {
                   <ContentCopy sx={{ width: "14px", height: "14px" }} />
                 </IconButton>
               </TableCell>
-            ) : head?.id === "TOTAL_BINS" ? (
+            ) : head?.id === "CONTAINER_CLASS" ? (
+              <TableCell   sx={{
+                borderLeft:
+                "1px solid rgba(224, 224, 224, 1)",
+              }} style={getLanguageBasedAlignmentTable()}>
+                {translate(row["CONTAINER_CLASS"]) ?? "-"}
+              </TableCell>
+            ) 
+            : head?.id === "TOTAL_BINS" ? (
               <TableCell   sx={{
                 borderLeft:
                 "1px solid rgba(224, 224, 224, 1)",

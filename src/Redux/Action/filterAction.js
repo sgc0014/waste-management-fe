@@ -3286,7 +3286,7 @@ export const filterReport =
             "TOTAL_BINS",
             "SERIAL_URL",
             "SERIAL",
-            
+            "CONTAINER_CLASS"
           ]
           try {
             detailedResponse = await axios.post(`api/input4/details_report`, {
@@ -3376,6 +3376,7 @@ export const filterReport =
               "REGION",
               "SITE",
               "TOTAL_BINS",
+              "CONTAINER_CLASS"
             ]
             mainResponse = await axios.post(`api/input4/main_report`, {
               ...queryParams,
