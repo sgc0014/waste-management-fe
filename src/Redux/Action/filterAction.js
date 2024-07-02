@@ -1955,11 +1955,11 @@ export const filterStart =
           averageResponse?.data?.forEach((data) => {
             averageBin.push({
               label: data?.LABEL,
-              value: data?.VALUE,
+              value: data?.AVERAGE_BINS,
             });
             averageLift.push({
               label: data?.LABEL,
-              value: data?.VALUE,
+              value: data?.AVERAGE_LIFTS,
             });
           });
         }
