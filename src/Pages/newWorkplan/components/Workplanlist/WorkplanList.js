@@ -519,6 +519,7 @@ function WorkplanList({ handleChange }) {
                               ? { textAlign: "right" }
                               : {}
                           }
+                          onClick={(e) => e.stopPropagation()}
                         >
                           <Status
                             workplan={workplan}

@@ -2826,3 +2826,27 @@ export const deleteWorkplanRuleFailure = (value) => {
     payload: value,
   };
 };
+
+
+export const removeSharedCustomer =(workplan,customerId, cb) =>async (dispatch, getState) => {
+  try {
+    const { data } = await axios3.patch(
+      `/workplan/remove_customers_workplan/`,
+
+      {
+        work_plan_id:workplan?.id,
+        customer_ids:[customerId]
+      }
+    );
+  
+
+    if (cb) {
+      cb();
+    }
+  } catch (error) {
+    toast.error("Workplan update failed!");
+
+    console.log("error execute", error);
+    dispatch(executeWorkplanFail(error));
+  }
+};
