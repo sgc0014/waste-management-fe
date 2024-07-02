@@ -1,6 +1,8 @@
-import { KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material";
+import {
+  removeSharedCustomer,
+  shareWorkplan,
+} from "@/Redux/Action/workplanAction";
 import Close from "@mui/icons-material/Close";
-import ShareIcon from "@mui/icons-material/Share";
 import {
   Box,
   Divider,
@@ -16,11 +18,9 @@ import Typography from "@mui/material/Typography";
 import PropTypes from "prop-types";
 import * as React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import shareSvg from "../../../../assets/images/share.svg";
-import avatar from "../../../../assets/images/avatar.svg";
-import link from "../../../../assets/images/link.svg";
+import axios3 from "@/axiosConfig3";
+import account from "@/assets/images/account_circle1.svg";
 import { translate } from ".././../../../helpers/common";
-import { shareWorkplan } from "@/Redux/Action/workplanAction";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -38,7 +38,23 @@ const Typo = styled((props) => {
 }));
 
 function SimpleDialog(props) {
+  const dispatch = useDispatch();
   const { onClose, email, open, setEmail, type, setType, sendData } = props;
+  const [sharedCustomer, setSharedCustomer] = React.useState([]);
+
+  React.useEffect(() => {
+    if (open) {
+      fetchCustomer();
+    }
+  }, [open]);
+  const fetchCustomer = async () => {
+    try {
+      const { data } = await axios3.get(
+        `/workplan/get_shared_customers/${open?.id}`
+      );
+      setSharedCustomer(data?.customer_list);
+    } catch (error) {}
+  };
 
   const handleClose = (e) => {
     e.stopPropagation();
@@ -48,6 +64,7 @@ function SimpleDialog(props) {
   const { AuthData } = useSelector((state) => state.authReducer);
 
   const handleChange = (event) => {
+    event.stopPropagation();
     setType(event.target.value);
   };
 
@@ -64,7 +81,7 @@ function SimpleDialog(props) {
             textAlign={
               localStorage.getItem("language") === "he" ? "right" : "left"
             }
-            fontSize={'1.3rem'}
+            fontSize={"1.3rem"}
           >
             {translate("Share this workplan")}{" "}
           </Typography>
@@ -95,12 +112,16 @@ function SimpleDialog(props) {
               }}
               sx={{ flex: "1" }}
             ></StyledTextField>
-            <Box position={'relative'} display={"flex"} flexDirection={"column"} >
+            <Box
+              position={"relative"}
+              display={"flex"}
+              flexDirection={"column"}
+            >
               <Typography
                 textAlign={
                   localStorage.getItem("language") === "he" ? "right" : "left"
                 }
-                sx={{position:'absolute',top:'-31px'}}
+                sx={{ position: "absolute", top: "-31px" }}
               >
                 {translate("Role")}
               </Typography>
@@ -143,10 +164,94 @@ function SimpleDialog(props) {
             {translate("Add the email you want to share with")} <br />{" "}
             {translate("comma between each mail")}
           </Typography>
+          <Divider sx={{ background: "#EFF2F5", marginBottom: "13px" }} />
+
+          <Typography>Shared with</Typography>
+          <Box
+            sx={{ cursor: "pointer" }}
+            display={"flex"}
+            width={"100%"}
+            padding={"10px 0px"}
+            flexDirection={"column"}
+            maxHeight={"169px"}
+            overflow={"auto"}
+          >
+            {sharedCustomer &&
+              sharedCustomer.map((customer) => (
+                <SharedCustomer
+                  dispatch={dispatch}
+                  customer={customer}
+                  workplan={open}
+                  setSharedCustomer={setSharedCustomer}
+                />
+              ))}
+          </Box>
+          <Divider />
         </Box>
       </Box>
     </Dialog>
   );
+
+  function SharedCustomer({ dispatch, workplan,customer,setSharedCustomer }) {
+  const [type, setType] = React.useState("viewer");
+
+    return (
+      <Box display={"flex"} width={"100%"} alignItems={"center"}>
+        <Box
+          width={"25px"}
+          height={"25px"}
+          borderRadius={"50%"}
+          display={"flex"}
+          alignItems={"center"}
+          justifyContent={"center"}
+          sx={{ background: (theme) => theme.palette.primary.main }}
+          mr={"13px"}
+        >
+          <img src={account} alt="acc" style={{ maxWidth: "17px" }} />
+        </Box>
+        <Typography>{customer?.customer_name ?? ''}</Typography>
+        <Box
+          flex={1}
+          display={"flex"}
+          alignItems={"center"}
+          justifyContent={"end"}
+          gap={"10px"}
+        >
+          <Select
+            labelId="demo-simple-select-label"
+            id="demo-simple-select"
+            value={type}
+            onChange={(e) => { 
+              setType(e.target.value);
+            }}
+            inputProps={{ "aria-label": "Without label" }}
+            displayEmpty
+            sx={{
+              boxShadow: "none",
+              ".MuiOutlinedInput-notchedOutline": { border: 0 },
+            }}
+          >
+            <MenuItem value={"viewer"}>{translate("Share as Viewer")}</MenuItem>
+            <MenuItem value={"editor"}>{translate("Share as Editor")}</MenuItem>
+          </Select>
+          <IconButton
+            sx={{
+              width: "14px",
+              height: "14px",
+              background: "#E6E6E6",
+              transform: "translate(-8px,-5px)",
+            }}
+            onClick={() => {
+              setSharedCustomer(prev=>prev.filter(el=>el?.id !== customer?.id))
+              dispatch(removeSharedCustomer(workplan,customer?.id));
+            }}
+          >
+            <Close sx={{ width: "12px ", height: "12px" }} />
+          </IconButton>
+        </Box>
+      </Box>
+    );
+  }
 }
 
 SimpleDialog.propTypes = {
@@ -158,14 +263,14 @@ SimpleDialog.propTypes = {
 export default function Share({ open, handleClickOpen, handleClose }) {
   const [email, setEmail] = React.useState("");
   const [type, setType] = React.useState("viewer");
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
   React.useEffect(() => {
     if (!open) setEmail("");
   }, [open]);
 
   const sendData = async () => {
-    dispatch(shareWorkplan({ email, type ,workplanId:open?.id}));
+    dispatch(shareWorkplan({ email, type, workplanId: open?.id }));
   };
   return (
     <div>
