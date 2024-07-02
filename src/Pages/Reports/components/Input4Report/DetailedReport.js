@@ -282,16 +282,16 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "MIDDLE_URL",
       },
       {
-        id: 'CONTAINER_TYPE',
+        id: 'CONTAINER_CLASS',
         numeric: true,
         disablePadding: false,
         sortable: true,
         label: translate('Container Type'),
         visible:
           rows && !!rows.length
-            ? Object.keys(rows[0]).includes('CONTAINER_TYPE')
+            ? Object.keys(rows[0]).includes('CONTAINER_CLASS')
             : true,
-        sortKey: 'CONTAINER_TYPE'
+        sortKey: 'CONTAINER_CLASS'
       }
     ]);
   }, [reportsData?.data]);

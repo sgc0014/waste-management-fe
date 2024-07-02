@@ -202,13 +202,13 @@ console.log('tt',rows && !!rows.length &&  Object.keys(rows[0]).includes('ZONE')
           sortKey: 'TOTAL_BINS'
         },
         {
-          id: 'CONTAINER_TYPE',
+          id: 'CONTAINER_CLASS',
           numeric: true,
           disablePadding: false,
           sortable: true,
           label: translate('Container Type'),
           visible: true,
-          sortKey: 'CONTAINER_TYPE'
+          sortKey: 'CONTAINER_CLASS'
         }
       ]);
   }, [reportsData?.data]);
