@@ -1477,7 +1477,9 @@ export const containerFilterQueryParams = (
     selectedCityId,
     selectedSiteId,
     selectedRegionId,
-    selectedContainerConnectivity
+    selectedContainerConnectivity,
+    selectedWorkplan,
+    workplanMode,
   } = filterState;
 
   const { Cities } = getState().cityReducer;
@@ -1500,6 +1502,10 @@ export const containerFilterQueryParams = (
     selectedZoneId: !!selectedZoneId.length
       ? selectedZoneId.join(":")
       : undefined,
+    selectedWorkplan: !!selectedWorkplan.length
+      ? selectedWorkplan.join(":")
+      : undefined,
+      workplanMode,
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : `'all'`,
     selectedCity: !!selectedCity.length ? selectedCity.join(":") : `'all'`,
     selectedType: !!selectedType.length ? selectedType.join(":") : `'all'`,
@@ -1844,7 +1850,7 @@ export const filterStart =
         getState
       );
 
-      const { selectedRange, isFlexible, dashboardType } = filterState;
+      const { selectedRange, isFlexible, dashboardType,workplanMode } = filterState;
       console.log('authState?.AuthData?.userDetails?.customer_id',authState?.AuthData?.userDetails?.customer_id)
       if (dashboardType === "truck") {
         const [
@@ -2458,257 +2464,327 @@ export const filterStart =
           false,
           getState
         );
-        const [
-          totalResponse,
-          collectedResponse,
-          plannedResponse,
-          containerMapResponse,
-          weightResponse,
-          vehiclePerformanceResponse,
-          truckPerformanceResponse,
-          driverPerformanceResponse,
-          totalContainerCountResponse,
-        ] = await Promise.all([
-          axios.get(`api/container/total_containers_count`, {
-            params: {
-              ...containerQuery,
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
+        if(workplanMode){
+          const [
+            totalResponse,
+            collectedResponse,
+            NotcollectedResponse,
+            latResponse,
+            reasonResponse,
+            avgResponse,
+           
+          ] = await Promise.all([
+            axios.get(`api/container/view_by_wp/total_planned`, {
+              params: {
+                ...containerQuery,
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+              },
+            }),
+  
+            axios.get(`/api/container/view_by_wp/total_collected_not_collected`, {
+              params: {
+                ...containerQuery,
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+                collect_not_collect: `collected`,
+              },
+            }),
+  
+            axios.get(`/api/container/view_by_wp/total_collected_not_collected_by_places`, {
+              params: {
+                ...containerQuery,
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+                planned_unplanned: "planned",
+              },
+            }),
+  
+            axios.get(`/api/container/container_lat_lng`, {
+              params: {
+                ...containerQuery,
+  
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+              },
+            }),
+            axios.get(`/api/container/view_by_wp/total_collection_by_reason`, {
+              params: {
+                ...containerQuery,
+  
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+              },
+            }),
+            axios.get(`/api/container/view_by_wp/avg_collection`, {
+              params: {
+                ...containerQuery,
+  
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+                group_by: containerQuery.group_by.toLowerCase(),
+              },
+            }),
+           
+          ]);
+  
+        
 
-          axios.get(`/api/container/collected_not_collected`, {
-            params: {
-              ...containerQuery,
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-              bin_type: undefined,
-              collect_not_collect: `collected`,
-            },
-          }),
-
-          axios.get(`/api/container/planned_unplanned`, {
-            params: {
-              ...containerQuery,
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-              bin_type: undefined,
-              planned_unplanned: "planned",
-            },
-          }),
-
-          axios.get(`/api/container/container_lat_lng`, {
-            params: {
-              ...containerQuery,
-
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`/api/container/total_weight_collected`, {
-            params: {
-              ...containerQuery,
-
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`/api/container/vehicle_performace`, {
-            params: {
-              ...containerQuery,
-
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-              bin_type: undefined,
-              group_by: containerQuery.group_by.toLowerCase(),
-            },
-          }),
-          axios.get(`/api/container/truck_driver_performace_average`, {
-            params: {
-              ...containerQuery,
-              group_by: containerQuery.group_by.toLowerCase(),
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-              bin_type: undefined,
-              performance_type: "sensor_or_work_plan_licence_plate",
-            },
-          }),
-          axios.get(`/api/container/truck_driver_performace_average`, {
-            params: {
-              ...containerQuery,
-
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-              bin_type: undefined,
-              performance_type: "sensor_or_work_plan_driver_name",
-              group_by: containerQuery.group_by.toLowerCase(),
-            },
-          }),
-          axios.get(`/api/container/total_containers`, {
-            params: {
-              ...containerQuery,
-
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-              bin_type: undefined,
-              group_by: containerQuery.group_by.toLowerCase(),
-            },
-          }),
-        ]);
-
-        // filterState?.destinations
-        const filteredCity =
-          !!filterState?.selectedCity.length && filterState?.cityData.length
-            ? _.filter(filterState?.cityData, (el) =>
-                filterState?.selectedCity.includes(el?.name)
-              )
+        }else{
+          const [
+            totalResponse,
+            collectedResponse,
+            plannedResponse,
+            containerMapResponse,
+            weightResponse,
+            vehiclePerformanceResponse,
+            truckPerformanceResponse,
+            driverPerformanceResponse,
+            totalContainerCountResponse,
+          ] = await Promise.all([
+            axios.get(`api/container/total_containers_count`, {
+              params: {
+                ...containerQuery,
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+              },
+            }),
+  
+            axios.get(`/api/container/collected_not_collected`, {
+              params: {
+                ...containerQuery,
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+                collect_not_collect: `collected`,
+              },
+            }),
+  
+            axios.get(`/api/container/planned_unplanned`, {
+              params: {
+                ...containerQuery,
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+                planned_unplanned: "planned",
+              },
+            }),
+  
+            axios.get(`/api/container/container_lat_lng`, {
+              params: {
+                ...containerQuery,
+  
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+              },
+            }),
+            axios.get(`/api/container/total_weight_collected`, {
+              params: {
+                ...containerQuery,
+  
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+              },
+            }),
+            axios.get(`/api/container/vehicle_performace`, {
+              params: {
+                ...containerQuery,
+  
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+                group_by: containerQuery.group_by.toLowerCase(),
+              },
+            }),
+            axios.get(`/api/container/truck_driver_performace_average`, {
+              params: {
+                ...containerQuery,
+                group_by: containerQuery.group_by.toLowerCase(),
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+                performance_type: "sensor_or_work_plan_licence_plate",
+              },
+            }),
+            axios.get(`/api/container/truck_driver_performace_average`, {
+              params: {
+                ...containerQuery,
+  
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+                performance_type: "sensor_or_work_plan_driver_name",
+                group_by: containerQuery.group_by.toLowerCase(),
+              },
+            }),
+            axios.get(`/api/container/total_containers`, {
+              params: {
+                ...containerQuery,
+  
+                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                bin_type: undefined,
+                group_by: containerQuery.group_by.toLowerCase(),
+              },
+            }),
+          ]);
+  
+          // filterState?.destinations
+          const filteredCity =
+            !!filterState?.selectedCity.length && filterState?.cityData.length
+              ? _.filter(filterState?.cityData, (el) =>
+                  filterState?.selectedCity.includes(el?.name)
+                )
+              : [];
+          const cityPolygon = !!filteredCity.length
+            ? filteredCity.map((data) => data?.city_coordinates)
             : [];
-        const cityPolygon = !!filteredCity.length
-          ? filteredCity.map((data) => data?.city_coordinates)
-          : [];
-
-        dispatch(fetchCity(cityPolygon));
-        const finalData = santizeMapData(containerMapResponse?.data);
-
-        dispatch(fetchMapCluster(finalData));
-
-        let vehicleAverageFullness = [];
-        let vehicleAverageAfterCollected = [];
-        let vehicleAverageBeforeCollected = [];
-        if (
-          vehiclePerformanceResponse?.data &&
-          !!vehiclePerformanceResponse?.data?.length
-        ) {
-          vehicleAverageFullness = vehiclePerformanceResponse?.data?.map(
-            (el) => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_FULLNESS_CHANGE })
-          );
-          vehicleAverageAfterCollected = vehiclePerformanceResponse?.data?.map(
-            (el) => ({
-              LABEL: el?.LABEL,
-              VALUE: el?.AVERAGE_AFTER_COLLECTED_CAPACITY,
-            })
-          );
-          vehicleAverageBeforeCollected = vehiclePerformanceResponse?.data?.map(
-            (el) => ({
-              LABEL: el?.LABEL,
-              VALUE: el?.AVERAGE_BEFORE_COLLECTED_CAPACITY,
-            })
-          );
-        }
-
-        let truckAverageContainerCollected = [];
-        let truckAverageFullness = [];
-        let truckAverageBeforeCollected = [];
-        let truckAverageAfterCollected = [];
-        if (
-          truckPerformanceResponse?.data &&
-          !!truckPerformanceResponse?.data?.length
-        ) {
-          truckAverageContainerCollected = truckPerformanceResponse?.data?.map(
-            (el) => ({
-              LABEL: el?.LABEL,
-              VALUE: el?.AVERAGE_CONTAINER_COLLECTED,
-            })
-          );
-          truckAverageFullness = truckPerformanceResponse?.data?.map((el) => ({
-            LABEL: el?.LABEL,
-            VALUE: el?.AVERAGE_FULLNESS_CHANGE,
-          }));
-          truckAverageAfterCollected = truckPerformanceResponse?.data?.map(
-            (el) => ({
-              LABEL: el?.LABEL,
-              VALUE: el?.AVERAGE_AFTER_COLLECTED_CAPACITY,
-            })
-          );
-          truckAverageBeforeCollected = truckPerformanceResponse?.data?.map(
-            (el) => ({
-              LABEL: el?.LABEL,
-              VALUE: el?.AVERAGE_BEFORE_COLLECTED_CAPACITY,
-            })
-          );
-        }
-        let driverAverageContainerCollected = [];
-        let driverAverageFullness = [];
-        let driverAverageBeforeCollected = [];
-        let driverAverageAfterCollected = [];
-        if (
-          driverPerformanceResponse?.data &&
-          !!driverPerformanceResponse?.data?.length
-        ) {
-          driverAverageContainerCollected =
-            driverPerformanceResponse?.data?.map((el) => ({
-              LABEL: el?.LABEL,
-              VALUE: el?.AVERAGE_CONTAINER_COLLECTED,
-            }));
-          driverAverageFullness = driverPerformanceResponse?.data?.map(
-            (el) => ({
+  
+          dispatch(fetchCity(cityPolygon));
+          const finalData = santizeMapData(containerMapResponse?.data);
+  
+          dispatch(fetchMapCluster(finalData));
+  
+          let vehicleAverageFullness = [];
+          let vehicleAverageAfterCollected = [];
+          let vehicleAverageBeforeCollected = [];
+          if (
+            vehiclePerformanceResponse?.data &&
+            !!vehiclePerformanceResponse?.data?.length
+          ) {
+            vehicleAverageFullness = vehiclePerformanceResponse?.data?.map(
+              (el) => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_FULLNESS_CHANGE })
+            );
+            vehicleAverageAfterCollected = vehiclePerformanceResponse?.data?.map(
+              (el) => ({
+                LABEL: el?.LABEL,
+                VALUE: el?.AVERAGE_AFTER_COLLECTED_CAPACITY,
+              })
+            );
+            vehicleAverageBeforeCollected = vehiclePerformanceResponse?.data?.map(
+              (el) => ({
+                LABEL: el?.LABEL,
+                VALUE: el?.AVERAGE_BEFORE_COLLECTED_CAPACITY,
+              })
+            );
+          }
+  
+          let truckAverageContainerCollected = [];
+          let truckAverageFullness = [];
+          let truckAverageBeforeCollected = [];
+          let truckAverageAfterCollected = [];
+          if (
+            truckPerformanceResponse?.data &&
+            !!truckPerformanceResponse?.data?.length
+          ) {
+            truckAverageContainerCollected = truckPerformanceResponse?.data?.map(
+              (el) => ({
+                LABEL: el?.LABEL,
+                VALUE: el?.AVERAGE_CONTAINER_COLLECTED,
+              })
+            );
+            truckAverageFullness = truckPerformanceResponse?.data?.map((el) => ({
               LABEL: el?.LABEL,
               VALUE: el?.AVERAGE_FULLNESS_CHANGE,
+            }));
+            truckAverageAfterCollected = truckPerformanceResponse?.data?.map(
+              (el) => ({
+                LABEL: el?.LABEL,
+                VALUE: el?.AVERAGE_AFTER_COLLECTED_CAPACITY,
+              })
+            );
+            truckAverageBeforeCollected = truckPerformanceResponse?.data?.map(
+              (el) => ({
+                LABEL: el?.LABEL,
+                VALUE: el?.AVERAGE_BEFORE_COLLECTED_CAPACITY,
+              })
+            );
+          }
+          let driverAverageContainerCollected = [];
+          let driverAverageFullness = [];
+          let driverAverageBeforeCollected = [];
+          let driverAverageAfterCollected = [];
+          if (
+            driverPerformanceResponse?.data &&
+            !!driverPerformanceResponse?.data?.length
+          ) {
+            driverAverageContainerCollected =
+              driverPerformanceResponse?.data?.map((el) => ({
+                LABEL: el?.LABEL,
+                VALUE: el?.AVERAGE_CONTAINER_COLLECTED,
+              }));
+            driverAverageFullness = driverPerformanceResponse?.data?.map(
+              (el) => ({
+                LABEL: el?.LABEL,
+                VALUE: el?.AVERAGE_FULLNESS_CHANGE,
+              })
+            );
+            driverAverageAfterCollected = driverPerformanceResponse?.data?.map(
+              (el) => ({
+                LABEL: el?.LABEL,
+                VALUE: el?.AVERAGE_AFTER_COLLECTED_CAPACITY,
+              })
+            );
+            driverAverageBeforeCollected = driverPerformanceResponse?.data?.map(
+              (el) => ({
+                LABEL: el?.LABEL,
+                VALUE: el?.AVERAGE_BEFORE_COLLECTED_CAPACITY,
+              })
+            );
+          }
+          dispatch(
+            fetchBinDataCountSuccess({
+              totalResponse: totalResponse?.data,
+              plannedResponse:
+                plannedResponse?.data &&
+                plannedResponse?.data.map((el) => ({
+                  LABEL: el?.LABEL,
+                  VALUE: el?.PLANNED_COLLECTED,
+                })),
+              unPlannedResponse:
+                plannedResponse?.data &&
+                plannedResponse?.data.map((el) => ({
+                  LABEL: el?.LABEL,
+                  VALUE: el?.UNPLANNED_COLLECTED,
+                })),
+              collectedResponse:
+                collectedResponse?.data &&
+                collectedResponse?.data.map((el) => ({
+                  LABEL: el?.LABEL,
+                  VALUE: el?.COLLECTED,
+                })),
+              notCollectedResponse:
+                collectedResponse?.data &&
+                collectedResponse?.data.map((el) => ({
+                  LABEL: el?.LABEL,
+                  VALUE: el?.NOT_COLLECTED,
+                })),
+  
+              containerMapResponse: containerMapResponse?.data,
+              weightResponse:
+                weightResponse?.data &&
+                weightResponse?.data.map((el) => ({
+                  LABEL: el?.LABEL,
+                  VALUE: el?.TOTAL_WEIGHT_COLLECTED,
+                })),
+              vehiclePerformanceResponse: vehiclePerformanceResponse?.data,
+              truckPerformanceResponse: truckPerformanceResponse?.data,
+              driverPerformanceResponse: driverPerformanceResponse?.data,
+              vehicleAverageFullness,
+              vehicleAverageAfterCollected,
+              vehicleAverageBeforeCollected,
+              truckAverageContainerCollected,
+              truckAverageFullness,
+              truckAverageBeforeCollected,
+              truckAverageAfterCollected,
+              driverAverageContainerCollected,
+              driverAverageFullness,
+              driverAverageBeforeCollected,
+              driverAverageAfterCollected,
+              totalContainersCount:
+                totalContainerCountResponse?.data &&
+                !!totalContainerCountResponse?.data.length
+                  ? totalContainerCountResponse?.data[0]?.COUNT
+                  : 0,
             })
           );
-          driverAverageAfterCollected = driverPerformanceResponse?.data?.map(
-            (el) => ({
-              LABEL: el?.LABEL,
-              VALUE: el?.AVERAGE_AFTER_COLLECTED_CAPACITY,
-            })
-          );
-          driverAverageBeforeCollected = driverPerformanceResponse?.data?.map(
-            (el) => ({
-              LABEL: el?.LABEL,
-              VALUE: el?.AVERAGE_BEFORE_COLLECTED_CAPACITY,
-            })
-          );
+          
         }
-        dispatch(
-          fetchBinDataCountSuccess({
-            totalResponse: totalResponse?.data,
-            plannedResponse:
-              plannedResponse?.data &&
-              plannedResponse?.data.map((el) => ({
-                LABEL: el?.LABEL,
-                VALUE: el?.PLANNED_COLLECTED,
-              })),
-            unPlannedResponse:
-              plannedResponse?.data &&
-              plannedResponse?.data.map((el) => ({
-                LABEL: el?.LABEL,
-                VALUE: el?.UNPLANNED_COLLECTED,
-              })),
-            collectedResponse:
-              collectedResponse?.data &&
-              collectedResponse?.data.map((el) => ({
-                LABEL: el?.LABEL,
-                VALUE: el?.COLLECTED,
-              })),
-            notCollectedResponse:
-              collectedResponse?.data &&
-              collectedResponse?.data.map((el) => ({
-                LABEL: el?.LABEL,
-                VALUE: el?.NOT_COLLECTED,
-              })),
-
-            containerMapResponse: containerMapResponse?.data,
-            weightResponse:
-              weightResponse?.data &&
-              weightResponse?.data.map((el) => ({
-                LABEL: el?.LABEL,
-                VALUE: el?.TOTAL_WEIGHT_COLLECTED,
-              })),
-            vehiclePerformanceResponse: vehiclePerformanceResponse?.data,
-            truckPerformanceResponse: truckPerformanceResponse?.data,
-            driverPerformanceResponse: driverPerformanceResponse?.data,
-            vehicleAverageFullness,
-            vehicleAverageAfterCollected,
-            vehicleAverageBeforeCollected,
-            truckAverageContainerCollected,
-            truckAverageFullness,
-            truckAverageBeforeCollected,
-            truckAverageAfterCollected,
-            driverAverageContainerCollected,
-            driverAverageFullness,
-            driverAverageBeforeCollected,
-            driverAverageAfterCollected,
-            totalContainersCount:
-              totalContainerCountResponse?.data &&
-              !!totalContainerCountResponse?.data.length
-                ? totalContainerCountResponse?.data[0]?.COUNT
-                : 0,
-          })
-        );
+      
       } else {
         const queryParams1 = filterWeightQueryParams(authState, filterState,false,getState);
 
@@ -4118,6 +4194,9 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     selectBinPositionOptions: getDataFromQuery("selectBinPositionOptions"),
     selectBinColorOptions: getDataFromQuery("selectBinColorOptions"),
     selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),
+    selectedWorkplan:  getDataFromQuery("selectedWorkplan"),
+    workplanMode:getDataFromQuery("workplanMode", false, true),
+   
     group_by:
       getDataFromQuery("groupByName", false) &&
       getDataFromQuery("groupByValue", false)

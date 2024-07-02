@@ -441,7 +441,7 @@ function Dashboard() {
     exitNetWeight,
     netWeight,
     placesWeight,
-    selectedVehicleWeight
+    selectedVehicleWeight,
   } = useSelector((state) => state.filterReducer);
   const colors = [
     'rgba(248, 189, 25, 0.6)',
