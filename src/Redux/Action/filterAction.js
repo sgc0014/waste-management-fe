@@ -84,6 +84,7 @@ export const onClickChart =
     const { Region } = getState().regionReducer;
     const { Zones } = getState().zoneReducer;
   const { Vehicles } = getState().fleetReducer;
+  const { allWorkplanList } = getState().workplanReducer;
 
     if (filterState[name].includes(label)) {
       //if filterState[name] === 1 it means solo vechile is selected so reset it
@@ -99,7 +100,8 @@ export const onClickChart =
               name.includes("selectedCity") ||
               name.includes("selectedZone") ||
               name.includes("selectedSite") ||
-              name.includes("selectedRegion")
+              name.includes("selectedRegion")||
+              name.includes("selectedWorkplan")
             ) {
               dispatch(
                 setAllFilter({
@@ -137,7 +139,9 @@ export const onClickChart =
                 name.includes("selectedCity") ||
                 name.includes("selectedZone") ||
                 name.includes("selectedSite") ||
-                name.includes("selectedRegion")
+                name.includes("selectedRegion")||
+              name.includes("selectedWorkplan")
+
               ) {
                 dispatch(
                   setAllFilter({
@@ -224,6 +228,23 @@ export const onClickChart =
           dispatch(
             setAllFilter({
               selectedVehicleId:finalVehicleId
+
+            })
+          );
+
+      }
+      if (name.includes("selectedWorkplan")){
+        const workplanId =
+        !!label.length && !!allWorkplanList.length
+          ? !!allWorkplanList.filter((d) => label === d?.name).length
+          ?
+            allWorkplanList.filter((d) => label === d?.name).map((el) => el?.id)
+            :[]
+          : [];
+      console.log('allWorkplanList',allWorkplanList,workplanId,label)
+          dispatch(
+            setAllFilter({
+              selectedWorkplan:workplanId
 
             })
           );
@@ -442,7 +463,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
       );
 
       const { data } = await axios.get(
-        `api/container/container_over_partition`,
+       `api/container/container_over_partition`,
         {
           params: {
             ...containerQuery,
@@ -1655,6 +1676,9 @@ export const containerFilterQueryParams = (
   const finalDriverClass = !!selectedDriverClass.length
     ? selectedDriverClass.reduce((f, s) => `${f}','${s}`)
     : undefined;
+    const finalWorkplanId = !!selectedWorkplan.length
+    ? selectedWorkplan.reduce((f, s) => `${f}','${s}`)
+    : undefined;
 
   const getSensorId = (array = []) => {
     return containersData
@@ -1754,6 +1778,7 @@ export const containerFilterQueryParams = (
     site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
     region: finalRegion ? "'" + finalRegion + "'" : undefined,
     region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
+    work_plan_ids: finalWorkplanId ? "'" + finalWorkplanId + "'" : undefined,
     // city_list: finalType ? "'" + finalType + "'" : "all",
     imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
     container_ids: finalContainer ? "'" + finalContainer + "'" : `'all'`,
@@ -2500,7 +2525,7 @@ export const filterStart =
               },
             }),
   
-            axios.get(`/api/container/container_lat_lng`, {
+            axios.get(`/api/container/view_by_wp/events`, {
               params: {
                 ...containerQuery,
   
@@ -2537,6 +2562,19 @@ export const filterStart =
           let placeCollected = [];
           let placeNotCollected = [];
           let collectionReason = [];
+          let averagePlannedCollection = [];
+          let averageActualCollection = [];
+          let averageNotCollected = [];
+
+          if(avgResponse?.data){
+            avgResponse?.data?.forEach((data) => { 
+               averagePlannedCollection.push({ LABEL: data?.WORK_PLAN_NAME, VALUE: data?.AVG_PLANNED_COLLECTION,WORKPLANID:data?.WORK_PLAN_ID })
+               averageActualCollection.push({ LABEL: data?.WORK_PLAN_NAME, VALUE: data?.AVG_ACTUAL_COLLECTION,WORKPLANID:data?.WORK_PLAN_ID })
+ averageNotCollected.push({ LABEL: data?.WORK_PLAN_NAME, VALUE: data?.AVG_NOT_COLLECTED,WORKPLANID:data?.WORK_PLAN_ID })
+            })
+           
+          }
+          
 
           if(totalResponse?.data){
             totalPlanned = totalResponse?.data?.map(
@@ -2547,6 +2585,7 @@ export const filterStart =
             collected = collectedResponse?.data?.map(
               (el) => ({ LABEL: el?.WORK_PLAN_NAME, VALUE: el?.TOTAL_COLLECTED,ID:el?.WORK_PLAN_ID })
             )
+          }
           if(collectedResponse?.data){
             notCollected = collectedResponse?.data?.map(
               (el) => ({ LABEL: el?.WORK_PLAN_NAME, VALUE: el?.TOTAL_NOT_COLLECTED,ID:el?.WORK_PLAN_ID })
@@ -2581,9 +2620,12 @@ export const filterStart =
            placeCollected:placeCollected,
            placeNotCollected:placeNotCollected,
            collectionReason:collectionReason,
+            averagePlannedCollection,
+            averageActualCollection,
+            averageNotCollected,
             }))
 
-          }
+          
 
         }else{
           const [
