@@ -2,8 +2,9 @@ import CardOverview from "@/Components/ChartOverview";
 import { translate } from "@/helpers/common";
 import { Grid } from "@mui/material";
 import _ from "lodash";
-import React from "react";
+import React, { useState } from "react";
 import { useSelector } from "react-redux";
+import { BarChart } from "recharts";
 
 function WorkplanChart() {
   const {
@@ -123,6 +124,8 @@ function WorkplanChart() {
     average: null,
     current: null,
   };
+
+ 
   return (
     <>
       {totalPlanned && (
@@ -156,7 +159,7 @@ function WorkplanChart() {
       {collected && (
         <Grid item xs={6} md={2}>
           <CardOverview
-            title={translate("Total Planned")}
+            title={translate("Total Collected")}
             total={
               _.chain(collected)
                 .filter((item) => !_.isNil(item["VALUE"]))
@@ -181,10 +184,10 @@ function WorkplanChart() {
           />
         </Grid>
       )}
-       {notCollected && (
+      {notCollected && (
         <Grid item xs={6} md={2}>
           <CardOverview
-            title={translate("Total Planned")}
+            title={translate("Total Not Collected")}
             total={
               _.chain(notCollected)
                 .filter((item) => !_.isNil(item["VALUE"]))
@@ -209,12 +212,12 @@ function WorkplanChart() {
           />
         </Grid>
       )}
-       {notCollected && (
+      {placeCollected && (
         <Grid item xs={6} md={2}>
           <CardOverview
-            title={translate("Total Planned")}
+            title={translate("Linked Place Collected")}
             total={
-              _.chain(notCollected)
+              _.chain(placeCollected)
                 .filter((item) => !_.isNil(item["VALUE"]))
                 .uniqBy("LABEL")
                 .map((item) => item["VALUE"])
@@ -222,17 +225,74 @@ function WorkplanChart() {
                 .value() ?? 0
             }
             filter={null}
-            chartConfig={notCollectedSource.chart}
-            data={notCollectedSource.data}
-            options={notCollected?.map((el) => ({
+            chartConfig={placeCollectedSource.chart}
+            data={placeCollectedSource.data}
+            options={placeCollected?.map((el) => ({
               name: el["LABEL"],
             }))}
             name={"selectedWorkplan"}
             handleFilter={() => {}}
             filterTitle={translate("Select Vehicle")}
             currentFilterStateData={[]}
-            average={notCollectedSource?.average}
-            current={notCollectedSource?.current}
+            average={placeCollectedSource?.average}
+            current={placeCollectedSource?.current}
+            filterType={"totalContainer"}
+          />
+        </Grid>
+      )}
+      {placeNotCollected && (
+        <Grid item xs={6} md={2}>
+          <CardOverview
+            title={translate("Linked Place Not Collected")}
+            total={
+              _.chain(placeNotCollected)
+                .filter((item) => !_.isNil(item["VALUE"]))
+                .uniqBy("LABEL")
+                .map((item) => item["VALUE"])
+                .sum()
+                .value() ?? 0
+            }
+            filter={null}
+            chartConfig={placeNotCollectedSource.chart}
+            data={placeNotCollectedSource.data}
+            options={placeNotCollected?.map((el) => ({
+              name: el["LABEL"],
+            }))}
+            name={"selectedWorkplan"}
+            handleFilter={() => {}}
+            filterTitle={translate("Select Vehicle")}
+            currentFilterStateData={[]}
+            average={placeNotCollectedSource?.average}
+            current={placeNotCollectedSource?.current}
+            filterType={"totalContainer"}
+          />
+        </Grid>
+      )}
+
+      {collectionReason && (
+        <Grid item xs={6} md={2}>
+          <CardOverview
+            title={translate("Collection Distribution by Reason")}
+            total={
+              _.chain(collectionReason)
+                .filter((item) => !_.isNil(item["VALUE"]))
+                .uniqBy("LABEL")
+                .map((item) => item["VALUE"])
+                .sum()
+                .value() ?? 0
+            }
+            filter={null}
+            chartConfig={collectionReasonSource.chart}
+            data={collectionReasonSource.data}
+            options={collectionReason?.map((el) => ({
+              name: el["LABEL"],
+            }))}
+            name={"selectedWorkplan"}
+            handleFilter={() => {}}
+            filterTitle={translate("Select Vehicle")}
+            currentFilterStateData={[]}
+            average={collectionReasonSource?.average}
+            current={collectionReasonSource?.current}
             filterType={"totalContainer"}
           />
         </Grid>

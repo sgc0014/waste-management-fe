@@ -90,7 +90,7 @@ const StyledChip = styled((props) => {
 }));
 
 const CustomMarker = (props) => {
-  const { selectLiftStatusOptions } = useSelector(
+  const { selectLiftStatusOptions ,workplanMode} = useSelector(
     (state) => state?.filterReducer
   );
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
@@ -142,7 +142,7 @@ const CustomMarker = (props) => {
         ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
         : 'BEGIN';
       const { data } = await axios1.get(
-        `/api/container/container_over_partition/${id}`,
+       workplanMode ? `/api/container/view_by_wp/events/${id}` : `/api/container/container_over_partition/${id}`,
         {
           params: { preview_bin_lift_status: liftStatus }
         }
@@ -1333,32 +1333,7 @@ export default function MapBox() {
       })
     );
   };
-  const handleGetCity = (data) => {
-    if (data) {
-      var geocoder = new window.google.maps.Geocoder();
-      geocoder.geocode(
-        { address: data.description },
-        function (results, status) {
-          if (status == window.google.maps.GeocoderStatus.OK) {
-            setCenter({
-              lat: results[0]?.geometry?.location.lat(),
-              lng: results[0]?.geometry?.location.lng()
-            });
-
-            setZoom(13);
-          } else {
-            alert("Can't find address: " + status);
-          }
-        }
-      );
-    } else {
-      setCenter({
-        lat: 32.0879994,
-        lng: 34.7622266
-      });
-      setZoom(6);
-    }
-  };
+  
 
   return (
     <Card>
