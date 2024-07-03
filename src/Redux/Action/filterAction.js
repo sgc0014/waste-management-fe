@@ -2468,9 +2468,9 @@ export const filterStart =
           const [
             totalResponse,
             collectedResponse,
-            NotcollectedResponse,
-            latResponse,
-            reasonResponse,
+           collectedPlaceResponse,
+           mapResponse,
+            totalCollectionReasonResponse,
             avgResponse,
            
           ] = await Promise.all([
@@ -2528,7 +2528,62 @@ export const filterStart =
            
           ]);
   
-        
+          const finalData = santizeMapData(mapResponse?.data);
+          dispatch(fetchMapCluster(finalData));
+
+          let totalPlanned = [];
+          let collected = [];
+          let notCollected = [];
+          let placeCollected = [];
+          let placeNotCollected = [];
+          let collectionReason = [];
+
+          if(totalResponse?.data){
+            totalPlanned = totalResponse?.data?.map(
+              (el) => ({ LABEL: el?.WORK_PLAN_NAME, VALUE: el?.TOTAL_PLANNED,ID:el?.WORK_PLAN_ID })
+            );
+          }
+          if(collectedResponse?.data){
+            collected = collectedResponse?.data?.map(
+              (el) => ({ LABEL: el?.WORK_PLAN_NAME, VALUE: el?.TOTAL_COLLECTED,ID:el?.WORK_PLAN_ID })
+            )
+          if(collectedResponse?.data){
+            notCollected = collectedResponse?.data?.map(
+              (el) => ({ LABEL: el?.WORK_PLAN_NAME, VALUE: el?.TOTAL_NOT_COLLECTED,ID:el?.WORK_PLAN_ID })
+            );
+          }
+          if(collectedPlaceResponse?.data){
+            placeCollected = collectedPlaceResponse?.data?.map(
+              (el) => ({ LABEL: el?.WORK_PLAN_NAME, VALUE: el?.TOTAL_COLLECTED,ID:el?.WORK_PLAN_ID })
+            );
+          }
+          if(collectedPlaceResponse?.data){
+            placeNotCollected = collectedPlaceResponse?.data?.map(
+              (el) => ({ LABEL: el?.WORK_PLAN_NAME, VALUE: el?.TOTAL_NOT_COLLECTED,ID:el?.WORK_PLAN_ID })
+            );
+          }
+          if(totalCollectionReasonResponse?.data){
+            collectionReason = totalCollectionReasonResponse?.data?.map(
+              (el) => ({ LABEL: el?.COLLECTION_REASON, VALUE: el?.TOTAL_COLLECTED + el?.TOTAL_NOT_COLLECTED })
+            );
+          }
+          
+          dispatch(
+            fetchBinDataCountSuccess({
+              totalWorkplanRespose:totalResponse?.data,
+              collectedRespose:collectedResponse?.data,
+              collectedPlaceResponse:collectedPlaceResponse?.data,
+              totalCollectionReasonResponse:mapResponse?.data,
+            
+                totalPlanned:totalPlanned,
+           collected:collected,
+           notCollected:notCollected,
+           placeCollected:placeCollected,
+           placeNotCollected:placeNotCollected,
+           collectionReason:collectionReason,
+            }))
+
+          }
 
         }else{
           const [

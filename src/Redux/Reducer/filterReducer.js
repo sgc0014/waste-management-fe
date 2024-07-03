@@ -712,6 +712,16 @@ const initialState = {
   selectedContainerClass:[],
   selectedWorkplan:[],
   workplanMode:false,
+  totalWorkplanRespose:[],
+  collectedRespose:[],
+  collectedPlaceResponse:[],
+  totalCollectionReasonResponse:[],
+    totalPlanned:[],
+collected:[],
+notCollected:[],
+placeCollected:[],
+placeNotCollected:[],
+collectionReason:[],
 };
 
 const filterReducer = (state = initialState, action) => {

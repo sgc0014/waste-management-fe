@@ -12,6 +12,7 @@ import { setFilter } from '../../Redux/Action/filterAction';
 import BarChart from './components/BarChart';
 import MapBox from './components/Mapbox';
 import ContainerChart from '@/Components/ContainerChart';
+import WorkplanChart from './components/WorkplanChart';
 
 function AverageChart(props) {
   const { averageBin, averageLift, name } = props;
@@ -442,6 +443,13 @@ function Dashboard() {
     netWeight,
     placesWeight,
     selectedVehicleWeight,
+    totalPlanned,
+    collected,
+    notCollected,
+    placeCollected,
+    placeNotCollected,
+    collectionReason,
+    workplanMode
   } = useSelector((state) => state.filterReducer);
   const colors = [
     'rgba(248, 189, 25, 0.6)',
@@ -955,6 +963,7 @@ function Dashboard() {
     average: null,
     current: null
   };
+  
 
   const handleFilter = (value, name) => {
     dispatch(
@@ -1526,14 +1535,29 @@ function Dashboard() {
                 </Grid>
               )}
             </Grid>
-          ) : (
+          ) :
+          workplanMode ?
+          ( <Grid
+            container
+            spacing={2}
+            sx={{
+              padding: '2rem 0'
+            }}
+            
+          >
+            <WorkplanChart />
+            </Grid>
+
+          )
+:
+          (
             <Grid
               container
               spacing={2}
               sx={{
                 padding: '2rem 0'
               }}
-              s
+              
             >
               {/* Total Lifts */}
               {totalResponse && (
