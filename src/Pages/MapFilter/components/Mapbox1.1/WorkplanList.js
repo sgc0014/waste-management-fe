@@ -354,7 +354,7 @@ const WorkplanListTable = ({
                     {data?.percentage ?? "-"} {" %"}
                   </TableCell>
                  { <TableCell>
-                   {data?.disable_action === false && <Button
+                   {data?.disable_action === false &&data?.is_shared === false && <Button
                       onClick={(e) => {
                         e.stopPropagation();
                         handleEditWorkplan(data);

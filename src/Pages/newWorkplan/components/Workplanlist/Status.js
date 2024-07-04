@@ -233,7 +233,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 </Typography>
               </Box>
             )}
-            {CheckIsItAccessible("edit", "workplan") && !workplan?.disable_action && (
+            {CheckIsItAccessible("edit", "workplan") && !workplan?.disable_action && !workplan?.data?.is_shared && (
               <Box
                 sx={{ cursor: "pointer" }}
                 onClick={(e) => {
@@ -372,7 +372,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 {workplan?.dynamic_update ? 'Static' : 'Dynamic'}
               </Typography>
             </Box>}
-            {CheckIsItAccessible("delete", "workplan") && !workplan?.disable_action &&
+            {CheckIsItAccessible("delete", "workplan") && !workplan?.disable_action && !workplan?.data?.is_shared  &&
               <Box
                 sx={{ cursor: "pointer" }}
                 onClick={(e) => {
