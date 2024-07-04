@@ -591,7 +591,7 @@ function Zones() {
                                           {translate('View')}
                                         </Dropdown.Item>
                                       )}
-                                      {CheckIsItAccessible(
+                                      {data.disable_action === false &&CheckIsItAccessible(
                                         'change',
                                         'zonetype'
                                       ) && (
@@ -604,7 +604,7 @@ function Zones() {
                                           {translate('Edit')}
                                         </Dropdown.Item>
                                       )}
-                                      {(roles.indexOf(AuthData?.role) !== -1 &&
+                                      {data.disable_action === false && ((roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           'delete',
                                           'location'
@@ -615,7 +615,7 @@ function Zones() {
                                         CheckIsItAccessible(
                                           'delete',
                                           'location'
-                                        )) ? (
+                                        ))) ? (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {
