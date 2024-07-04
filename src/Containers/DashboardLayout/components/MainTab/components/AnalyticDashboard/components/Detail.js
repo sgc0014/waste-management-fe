@@ -67,7 +67,7 @@ function Destinations({
   const{allWorkplanList} = useSelector((state) => state.workplanReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
-  const [active, setActive] = useState(workplanMode ? 'Workplan' : 'Geographic Analysis');
+  const [active, setActive] = useState(workplanMode && stateDashboardType === 'container' ? 'Workplan' : 'Geographic Analysis');
   const [search, setSearch] = useState('');
 
   useEffect(() => {
@@ -100,7 +100,16 @@ function Destinations({
           ]
         : stateDashboardType === 'weightDisposal'
         ? [{ name:'Geographic Analysis', value: 'geographic' }]
-        : [
+        : stateDashboardType === 'input4'? 
+        [
+          { name:'Geographic Analysis', value: 'geographic' },
+          { name: 'Vehicle/Truck Analysis', value: 'vehicle' },
+          { name: 'Vehicle/Licence Plate', value: 'vehicle_list' },
+          { name: 'Driver Analysis', value: 'driver' },
+          { name: 'Driver', value: 'driver_list' },
+
+        ]:
+        [
             { name:'Geographic Analysis', value: 'geographic' },
             { name: 'Vehicle/Truck Analysis', value: 'vehicle' },
             { name: 'Vehicle/Licence Plate', value: 'vehicle_list' },
@@ -113,7 +122,7 @@ function Destinations({
   }, [stateDashboardType]);
 
   useEffect(() => {
-    if(workplanMode){
+    if(workplanMode && stateDashboardType === 'container'){
 
       setActive('Workplan')
     }else{
@@ -122,7 +131,6 @@ function Destinations({
     }
   }, [stateDashboardType, options,workplanMode]);
 
-  console.log('activeData', active);
 
   const measureOptions = [
     {
