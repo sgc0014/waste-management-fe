@@ -34,6 +34,8 @@ function WorkplanChart() {
     average: null,
     current: null,
   };
+
+ 
   const collectedSource = {
     chart: {
       showLabels: "0",
@@ -47,7 +49,8 @@ function WorkplanChart() {
     data:
       collected &&
       collected.map((el) => {
-        return { ...el, color: "#49ccff" };
+        return { ...el, color: '#f8bd19',
+        };
       }),
     average: null,
     current: null,
@@ -65,7 +68,7 @@ function WorkplanChart() {
     data:
       notCollected &&
       notCollected.map((el) => {
-        return { ...el, color: "#49ccff" };
+        return { ...el, color: '#49ccff' };
       }),
     average: null,
     current: null,
@@ -83,7 +86,8 @@ function WorkplanChart() {
     data:
       placeCollected &&
       placeCollected.map((el) => {
-        return { ...el, color: "#49ccff" };
+        return { ...el, color: "#f8bd19" ,
+        };
       }),
     average: null,
     current: null,
@@ -119,7 +123,7 @@ function WorkplanChart() {
     data:
       collectionReason &&
       collectionReason.map((el) => {
-        return { ...el, color: "#49ccff" };
+        return { ...el, color: "#f8bd19" };
       }),
     average: null,
     current: null,

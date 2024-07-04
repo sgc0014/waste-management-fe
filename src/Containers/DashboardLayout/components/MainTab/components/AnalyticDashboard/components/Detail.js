@@ -61,6 +61,7 @@ function Destinations({
     },
     inputVechiles, input4Vechiles,input2Vechiles,truckWeightVechiles,
     selectedWorkplan,
+    selectedWorkplanId,
     workplanMode
   } = useSelector((state) => state.filterReducer);
   const{allWorkplanList} = useSelector((state) => state.workplanReducer);
@@ -260,7 +261,7 @@ function Destinations({
                 el?.name?.toLowerCase().includes(search.toLowerCase()) 
             )
             .map((item) => {
-              let selected = selectedWorkplan?.includes(item?.id) ;
+              let selected = selectedWorkplan?.includes(item?.name) ;
               return (
                 <Box key={item?.id} sx={{ cursor: 'pointer' }}>
                   <Box
@@ -280,12 +281,16 @@ function Destinations({
                     onClick={() => {
                       if(selected){
                         dispatch(setAllFilter({
-                          selectedWorkplan:selectedWorkplan.filter(d => d !== item?.id)
+                          selectedWorkplan:selectedWorkplan.filter(d => d !== item?.name),
+                          selectedWorkplanId:selectedWorkplanId.filter(d => d !== item?.id),
                         }))
                         return
                       }
                     dispatch(setAllFilter({
-                      selectedWorkplan:[...selectedWorkplan,item?.id]
+                      selectedWorkplan:[...selectedWorkplan,String(item?.name),
+                      ],
+                      selectedWorkplanId:[...selectedWorkplanId,String(item?.id),
+                      ]
                     }))
                     }}
                   >

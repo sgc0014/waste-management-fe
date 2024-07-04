@@ -76,7 +76,7 @@ const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
 };
 
 export const onClickChart =
-  (label, name, dontAllowDeselection = false, checkForFavorite = false,allowFilter=true) =>
+  (label, name, dontAllowDeselection = false, checkForFavorite = false,allowFilter=true,labelType) =>
   async (dispatch, getState) => {
     const filterState = getState().filterReducer;
     const { Cities } = getState().cityReducer;
@@ -87,12 +87,15 @@ export const onClickChart =
   const { allWorkplanList } = getState().workplanReducer;
 
     if (filterState[name].includes(label)) {
+      console.log('test',filterState[name],label)
       //if filterState[name] === 1 it means solo vechile is selected so reset it
       if (filterState[name].length > 1  ) {
         dispatch(setFilter({ name: name, value: [label] }));
       } else {
         //if true dont allow reseting state. This is used in multilevel chart
         if (!dontAllowDeselection) {
+      console.log('test 1',filterState[name],label)
+
           //if there is favorite reset to favorite state
           if (!checkForFavorite) {
             dispatch(setFilter({ name: name, value: [] }));
@@ -133,6 +136,8 @@ export const onClickChart =
                 })
               );
             } else {
+      console.log('test 2',filterState[name],label)
+
               dispatch(setFilter({ name: name, value: [] }));
 
               if (
@@ -238,13 +243,13 @@ export const onClickChart =
         !!label.length && !!allWorkplanList.length
           ? !!allWorkplanList.filter((d) => label === d?.name).length
           ?
-            allWorkplanList.filter((d) => label === d?.name).map((el) => el?.id)
+            allWorkplanList.filter((d) => label === d?.name).map((el) => String(el?.id))
             :[]
           : [];
       console.log('allWorkplanList',allWorkplanList,workplanId,label)
           dispatch(
             setAllFilter({
-              selectedWorkplan:workplanId
+              selectedWorkplanId:workplanId
 
             })
           );
@@ -1516,6 +1521,7 @@ export const containerFilterQueryParams = (
     selectedContainerConnectivity,
     selectedWorkplan,
     workplanMode,
+    selectedWorkplanId
   } = filterState;
 
   const { Cities } = getState().cityReducer;
@@ -1540,6 +1546,9 @@ export const containerFilterQueryParams = (
       : undefined,
     selectedWorkplan: !!selectedWorkplan.length
       ? selectedWorkplan.join(":")
+      : undefined,
+    selectedWorkplanId: !!selectedWorkplanId.length
+      ? selectedWorkplanId.join(":")
       : undefined,
       workplanMode,
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : `'all'`,
@@ -1691,8 +1700,8 @@ export const containerFilterQueryParams = (
   const finalDriverClass = !!selectedDriverClass.length
     ? selectedDriverClass.reduce((f, s) => `${f}','${s}`)
     : undefined;
-    const finalWorkplanId = !!selectedWorkplan.length
-    ? selectedWorkplan.reduce((f, s) => `${f}','${s}`)
+    const finalWorkplanId = !!selectedWorkplanId.length
+    ? selectedWorkplanId.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
   const getSensorId = (array = []) => {
@@ -2608,12 +2617,12 @@ export const filterStart =
           }
           if(collectedPlaceResponse?.data){
             placeCollected = collectedPlaceResponse?.data?.map(
-              (el) => ({ LABEL: el?.WORK_PLAN_NAME, VALUE: el?.TOTAL_COLLECTED,ID:el?.WORK_PLAN_ID })
+              (el) => ({ LABEL: el?.LABEL, VALUE: el?.TOTAL_COLLECTED,LABEL_TYPE:el?.LABEL_TYPE })
             );
           }
           if(collectedPlaceResponse?.data){
             placeNotCollected = collectedPlaceResponse?.data?.map(
-              (el) => ({ LABEL: el?.WORK_PLAN_NAME, VALUE: el?.TOTAL_NOT_COLLECTED,ID:el?.WORK_PLAN_ID })
+              (el) => ({ LABEL: el?.LABEL, VALUE: el?.TOTAL_NOT_COLLECTED,LABEL_TYPE:el?.LABEL_TYPE })
             );
           }
           if(totalCollectionReasonResponse?.data){
@@ -4309,6 +4318,7 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     selectBinColorOptions: getDataFromQuery("selectBinColorOptions"),
     selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),
     selectedWorkplan:  getDataFromQuery("selectedWorkplan"),
+    selectedWorkplanId:  getDataFromQuery("selectedWorkplanId"),
     workplanMode:getDataFromQuery("workplanMode", false, true),
    
     group_by:
