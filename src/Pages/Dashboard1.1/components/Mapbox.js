@@ -1055,7 +1055,7 @@ const CityMarker = (props) => {
   <path d="M25 1.19922C29.5301 1.19922 34.0601 3.25853 37.3547 6.5531C40.6492 10.2595 42.7083 14.3776 42.7083 19.3195C42.7083 24.2613 40.6492 29.6149 37.3547 32.9095L25 45.6761L12.6454 32.9095C9.3508 29.6149 7.29175 24.6731 7.29175 19.3195C7.29175 14.3776 8.93898 10.2595 12.6454 6.5531C15.9399 3.25853 20.47 1.19922 25 1.19922Z" fill="#EF5411"/>
   <path d="M25 36.4584C33.9169 36.4584 41.1457 29.2297 41.1457 20.3127C41.1457 11.3957 33.9169 4.16699 25 4.16699C16.083 4.16699 8.85425 11.3957 8.85425 20.3127C8.85425 29.2297 16.083 36.4584 25 36.4584Z" fill="white"/>
   <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${
-    data?.TOTAL_LIFTS ?? data?.TOTAL_CONTAINERS
+    data?.TOTAL_LIFTS ?? data?.TOTAL_CONTAINERS ?? data?.VALUE
   }</text>
   </svg>`;
   return (
@@ -1377,7 +1377,7 @@ export default function MapBox() {
             allMarkers?.map((mark) => {
               return (
                 <CityMarker
-                  key={mark['EVENT_ID']}
+                  key={mark['EVENT_ID'] ?? mark['ID'] }
                   lat={mark?.lat}
                   lng={mark?.lng}
                   data={mark}

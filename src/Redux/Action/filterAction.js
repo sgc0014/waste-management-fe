@@ -463,9 +463,24 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
       );
 
       const { data } = await axios.get(
-       `api/container/container_over_partition`,
+        filterState?.workplanMode ? `api/container/view_by_wp/events`: `api/container/container_over_partition`,
         {
-          params: {
+          params:
+          filterState?.workplanMode ?
+          {
+            ...containerQuery,
+            page: 1,
+            offset: 9999999,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            workplan_list: queryParams?.group_by?.includes("city")
+              ? "'" + cityData?.LABEL + "'"
+              : queryParams.city_list,
+            workplan_id_list: queryParams?.group_by?.includes("city")
+              ? "'" + cityData?.ID + "'"
+              : queryParams.work_plan_ids,
+            
+          }:
+          {
             ...containerQuery,
             page: 1,
             offset: 9999999,
@@ -1823,7 +1838,7 @@ export const containerFilterQueryParams = (
   return params;
 };
 
-const santizeMapData = (arrayToSanitize) => {
+const santizeMapData = (arrayToSanitize,workplanMode) => {
   const array = [
     { lat: "31.729939350000002", lng: "35.06660631082383" },
     { lat: "31.8768863", lng: "34.7382974" },
@@ -1836,7 +1851,7 @@ const santizeMapData = (arrayToSanitize) => {
   );
 
   return arrayToSanitize
-    .filter((el) => el?.GPSLAT_POLYGON !== 0 || el?.GPSLAT_POLYGON !== "0.0")
+    .filter((el) =>  workplanMode || el?.GPSLAT_POLYGON !== 0 || el?.GPSLAT_POLYGON !== "0.0")
     .map((el) => {
       if (el?.GPSLAT_POLYGON !== null || el?.GPSLAT_POLYGON !== "0.0") {
         return {
@@ -2553,7 +2568,7 @@ export const filterStart =
            
           ]);
   
-          const finalData = santizeMapData(mapResponse?.data);
+          const finalData = santizeMapData(totalResponse?.data,true).map((data) => ({...data,LABEL:data?.WORK_PLAN_NAME,VALUE:data?.TOTAL_PLANNED,ID:data?.WORK_PLAN_ID}));
           dispatch(fetchMapCluster(finalData));
 
           let totalPlanned = [];
@@ -2606,6 +2621,7 @@ export const filterStart =
               (el) => ({ LABEL: el?.COLLECTION_REASON, VALUE: el?.TOTAL_COLLECTED + el?.TOTAL_NOT_COLLECTED })
             );
           }
+          
           
           dispatch(
             fetchBinDataCountSuccess({
