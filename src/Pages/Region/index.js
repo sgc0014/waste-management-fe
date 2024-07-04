@@ -1011,7 +1011,7 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible("change", "region") ? (
+                                    {data.disable_action === false &&CheckIsItAccessible("change", "region") ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
@@ -1026,7 +1026,7 @@ function Location() {
                                       ""
                                     )}
 
-                                    {CheckIsItAccessible("delete", "region") ? (
+                                    {data.disable_action === false &&CheckIsItAccessible("delete", "region") ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           setLocationDetailsForDelete(data);
