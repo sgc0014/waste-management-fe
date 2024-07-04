@@ -561,7 +561,7 @@ const Test = () => {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible(
+                                    {item?.disable_action === false &&CheckIsItAccessible(
                                       "change",
                                       "containergroup"
                                     ) ? (
@@ -580,7 +580,7 @@ const Test = () => {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible(
+                                    {item?.disable_action === false &&CheckIsItAccessible(
                                       "delete",
                                       "containergroup"
                                     ) ? (
