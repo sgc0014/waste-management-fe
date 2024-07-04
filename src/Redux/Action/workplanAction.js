@@ -2867,3 +2867,26 @@ export const removeSharedCustomer =(workplan,customerId, cb) =>async (dispatch, 
     dispatch(executeWorkplanFail(error));
   }
 };
+
+export const fetchWorkplanLimited = (noLoading) => async (dispatch, getState) => {
+  try {
+    const authState = getState().authReducer;
+  
+    //hide loading overlay for certain scenarios like on type search
+   
+    const { data } = await axios3.get(`/workplan/work_plan/`, {
+      params: {
+        page_size: 999999,
+        page: 0,
+       
+      },
+    });
+    console.log("workplanlist", data);
+   dispatch(setWorkplanAllFilter({
+    allWorkplanList: data?.results
+   }))
+  } catch (error) {
+    console.log("workplan error", error);
+    dispatch(fetchWorkplanFail(error));
+  }
+};

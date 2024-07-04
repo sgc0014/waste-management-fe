@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import DriverName from './DriverName';
 import VehiclesComp from './Vehicles';
 import { translate } from '@/helpers/common';
+import { fetchWorkplanLimited } from '@/Redux/Action/workplanAction';
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -58,12 +59,23 @@ function Destinations({
       vechilePerformance,
       driverPerformance
     },
-    inputVechiles, input4Vechiles,input2Vechiles,truckWeightVechiles
+    inputVechiles, input4Vechiles,input2Vechiles,truckWeightVechiles,
+    selectedWorkplan,
+    workplanMode
   } = useSelector((state) => state.filterReducer);
+  const{allWorkplanList} = useSelector((state) => state.workplanReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
-  const [active, setActive] = useState('Geographic Analysis');
+  const [active, setActive] = useState(workplanMode ? 'Workplan' : 'Geographic Analysis');
   const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    if(active === 'Workplan' && allWorkplanList &&allWorkplanList.length === 0){
+
+      dispatch(fetchWorkplanLimited())
+    }
+  }, [active])
+  
 
 
   const filterByList =
@@ -92,14 +104,22 @@ function Destinations({
             { name: 'Vehicle/Truck Analysis', value: 'vehicle' },
             { name: 'Vehicle/Licence Plate', value: 'vehicle_list' },
             { name: 'Driver Analysis', value: 'driver' },
-            { name: 'Driver', value: 'driver_list' }
+            { name: 'Driver', value: 'driver_list' },
+            { name: 'Workplan', value: 'workplan_list' },
+
           ];
     setOptions(allOptions);
   }, [stateDashboardType]);
 
   useEffect(() => {
-    setActive(options[0]?.name);
-  }, [stateDashboardType, options]);
+    if(workplanMode){
+
+      setActive('Workplan')
+    }else{
+
+      setActive(options[0]?.name);
+    }
+  }, [stateDashboardType, options,workplanMode]);
 
   console.log('activeData', active);
 
@@ -139,6 +159,7 @@ function Destinations({
     }
   ];
 
+
   return (
     <Box>
       <Box margin={'12px 0'}>
@@ -166,9 +187,19 @@ function Destinations({
             active={active === d?.name}
             onClick={() => {
               setActive(d?.name);
+             
               dispatch(setAllFilter({
                 activeDataView:d?.name
               }))
+              if(d?.name === 'Workplan'){
+                dispatch(setAllFilter({
+                  workplanMode:true
+                }))
+              }else{
+                dispatch(setAllFilter({
+                  workplanMode:false
+                }))
+              }
             }}
           />
         ))}
@@ -211,7 +242,107 @@ function Destinations({
           search={search}
           setSearch={setSearch}
           />
-        ) : (
+        ):
+        active === 'Workplan' ? (
+          <Box
+          display={'flex'}
+          flexWrap={'wrap'}
+          alignItems={'center'}
+          gap={'8px'}
+          maxHeight={'120px'}
+          overflow={'auto'}
+          maxWidth={'820px'}
+        >
+        
+          {allWorkplanList
+            .filter(
+              (el) =>
+                el?.name?.toLowerCase().includes(search.toLowerCase()) 
+            )
+            .map((item) => {
+              let selected = selectedWorkplan?.includes(item?.id) ;
+              return (
+                <Box key={item?.id} sx={{ cursor: 'pointer' }}>
+                  <Box
+                    display="flex"
+                    justifyContent={'center'}
+                    alignItems="center"
+                    width="94px"
+                    borderRadius={'12px'}
+                    height="94px"
+                    bgcolor="#F8F8F8"
+                    position="relative"
+                    margin={'0 auto'}
+                    sx={{
+                      border: selected ? '1px solid ' : 'none',
+                      borderColor: selected ? 'success.main' : 'none'
+                    }}
+                    onClick={() => {
+                      if(selected){
+                        dispatch(setAllFilter({
+                          selectedWorkplan:selectedWorkplan.filter(d => d !== item?.id)
+                        }))
+                        return
+                      }
+                    dispatch(setAllFilter({
+                      selectedWorkplan:[...selectedWorkplan,item?.id]
+                    }))
+                    }}
+                  >
+                    <Typography3
+                      color={selected ? 'success.main' : 'black'}
+                      variant="body1"
+                    >
+                      {item?.name.slice(0, 2).toUpperCase()}
+                    </Typography3>
+                    {selected && (
+                      <CheckCircle
+                        sx={{
+                          color: 'success.main',
+                          position: 'absolute',
+                          bottom: '6px',
+                          right: '4px'
+                        }}
+                      />
+                    )}
+                    {selected && (
+                      <IconButton
+                        sx={{
+                          position: 'absolute',
+                          top: '2px',
+                          right: '2px',
+                          bgcolor: '#E6E6E6'
+                        }}
+                      >
+                        <Close
+                          sx={{
+                            color: 'text.primary',
+                            fontSize: '12px'
+                          }}
+                        />
+                      </IconButton>
+                    )}
+                  </Box>
+                  <Tooltip title={item.name}>
+                    <Typography
+                      color={selected ? 'success.main' : 'black'}
+                      sx={{
+                        fontSize: '12px',
+                        maxWidth: '97px',
+                        margin: '0 auto'
+                      }}
+                    >
+                      {item?.name?.slice(0, 12)}{' '}
+                      {item?.name.length >= 12 ? '...' : ''}
+                    </Typography>
+                  </Tooltip>
+                </Box>
+              );
+            })}
+        </Box>
+        )
+        
+        : (
           <Box
             display={'flex'}
             flexWrap={'wrap'}

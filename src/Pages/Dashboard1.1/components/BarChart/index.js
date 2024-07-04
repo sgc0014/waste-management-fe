@@ -136,7 +136,7 @@ export default function CardOverview({
               {title}
             </Typography>
           </div>
-          <FormControl sx={{ ml: 2, width: 145 }}>
+        {!!options.length &&  <FormControl sx={{ ml: 2, width: 145 }}>
             <Select
               size="small"
               displayEmpty
@@ -166,7 +166,7 @@ export default function CardOverview({
                 </MenuItem>
               ))}
             </Select>
-          </FormControl>
+          </FormControl>}
         </Box>
 
         <IconButton

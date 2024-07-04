@@ -51,6 +51,9 @@ console.log('tttt', 'selectedDateName',getDataFromQuery("selectedDateName", fals
         selectedSiteId:  getDataFromQuery("selectedSiteId"),
         selectedRegionId:  getDataFromQuery("selectedRegionId"),
         selectedZoneId:  getDataFromQuery("selectedZoneId"),
+        selectedWorkplan:  getDataFromQuery("selectedWorkplan"),
+        workplanMode:getDataFromQuery("workplanMode", false, true),
+       
         selectedContainerConnectivity:  getDataFromQuery("selectedContainerConnectivity"),
         selectedZone:
           getDataFromQuery("selectedZone") ? !getDataFromQuery("selectedZone")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedZone") : null : null,
@@ -91,6 +94,7 @@ console.log('tttt', 'selectedDateName',getDataFromQuery("selectedDateName", fals
               defaultDateFrom: getDataFromQuery("defaultDateFrom", false),
             }
             : null,
+
         filterControl: {
           binPosition: getDataFromQuery("binPosition", false, true),
           binSize: getDataFromQuery("binSize", false, true),
