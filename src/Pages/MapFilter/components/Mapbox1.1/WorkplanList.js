@@ -353,16 +353,16 @@ const WorkplanListTable = ({
                   <TableCell>
                     {data?.percentage ?? "-"} {" %"}
                   </TableCell>
-                  <TableCell>
-                    <Button
+                 { <TableCell>
+                   {data?.disable_action === false && <Button
                       onClick={(e) => {
                         e.stopPropagation();
                         handleEditWorkplan(data);
                       }}
                     >
                       {translate('Edit')}
-                    </Button>
-                  </TableCell>
+                    </Button>}
+                  </TableCell>}
                 </TableRow>
               ))}
           </TableBody>
