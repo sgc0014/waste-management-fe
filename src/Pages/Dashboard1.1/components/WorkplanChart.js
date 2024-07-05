@@ -287,7 +287,7 @@ function WorkplanChart() {
             options={collectionReason?.map((el) => ({
               name: el["LABEL"],
             }))}
-            name={"selectedWorkplan"}
+            name={"selectedCollectionReason"}
             handleFilter={() => {}}
             filterTitle={translate("Select Vehicle")}
             currentFilterStateData={[]}

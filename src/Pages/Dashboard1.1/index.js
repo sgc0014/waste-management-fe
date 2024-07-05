@@ -402,7 +402,8 @@ function AveragePlannedCollection({ name }) {
       setCurrentValue={setCurrentValue}
       options={[]}
       filterByType={true}
-      name={name}
+      name={'selectedWorkplan'}
+
       filterType={'truckPerformance'}
     />
   );
@@ -438,7 +439,7 @@ function AverageActualCollection({ name }) {
   ];
   return (
     <BarChart
-      title={translate('Average Planned Collection')}
+      title={translate('Average Actual Collection')}
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
@@ -447,7 +448,8 @@ function AverageActualCollection({ name }) {
       setCurrentValue={setCurrentValue}
       options={[]}
       filterByType={true}
-      name={name}
+      name={'selectedWorkplan'}
+     
       filterType={'truckPerformance'}
     />
   );
@@ -483,7 +485,7 @@ function AverageNotCollection({ name }) {
   ];
   return (
     <BarChart
-      title={translate('Average Planned Collection')}
+      title={translate('Average Not Collected')}
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
@@ -492,7 +494,7 @@ function AverageNotCollection({ name }) {
       setCurrentValue={setCurrentValue}
       options={[]}
       filterByType={true}
-      name={name}
+      name={'selectedWorkplan'}
       filterType={'truckPerformance'}
     />
   );
