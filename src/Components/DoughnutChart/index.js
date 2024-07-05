@@ -380,6 +380,7 @@ export default function CardOverview({
         <MuiTypography sx={{ height: "33px" }} variant="h5">
           {!hideTotal ? total : ""}
         </MuiTypography>
+        
         {average !== null && (
           <Typography1 average={average} variant="h5">
             {"("}
