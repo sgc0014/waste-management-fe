@@ -61,12 +61,13 @@ function Destinations({
     },
     inputVechiles, input4Vechiles,input2Vechiles,truckWeightVechiles,
     selectedWorkplan,
+    selectedWorkplanId,
     workplanMode
   } = useSelector((state) => state.filterReducer);
   const{allWorkplanList} = useSelector((state) => state.workplanReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
-  const [active, setActive] = useState(workplanMode ? 'Workplan' : 'Geographic Analysis');
+  const [active, setActive] = useState(workplanMode && stateDashboardType === 'container' ? 'Workplan' : 'Geographic Analysis');
   const [search, setSearch] = useState('');
 
   useEffect(() => {
@@ -99,7 +100,16 @@ function Destinations({
           ]
         : stateDashboardType === 'weightDisposal'
         ? [{ name:'Geographic Analysis', value: 'geographic' }]
-        : [
+        : stateDashboardType === 'input4'? 
+        [
+          { name:'Geographic Analysis', value: 'geographic' },
+          { name: 'Vehicle/Truck Analysis', value: 'vehicle' },
+          { name: 'Vehicle/Licence Plate', value: 'vehicle_list' },
+          { name: 'Driver Analysis', value: 'driver' },
+          { name: 'Driver', value: 'driver_list' },
+
+        ]:
+        [
             { name:'Geographic Analysis', value: 'geographic' },
             { name: 'Vehicle/Truck Analysis', value: 'vehicle' },
             { name: 'Vehicle/Licence Plate', value: 'vehicle_list' },
@@ -112,7 +122,7 @@ function Destinations({
   }, [stateDashboardType]);
 
   useEffect(() => {
-    if(workplanMode){
+    if(workplanMode && stateDashboardType === 'container'){
 
       setActive('Workplan')
     }else{
@@ -121,7 +131,6 @@ function Destinations({
     }
   }, [stateDashboardType, options,workplanMode]);
 
-  console.log('activeData', active);
 
   const measureOptions = [
     {
@@ -260,7 +269,7 @@ function Destinations({
                 el?.name?.toLowerCase().includes(search.toLowerCase()) 
             )
             .map((item) => {
-              let selected = selectedWorkplan?.includes(item?.id) ;
+              let selected = selectedWorkplan?.includes(item?.name) ;
               return (
                 <Box key={item?.id} sx={{ cursor: 'pointer' }}>
                   <Box
@@ -280,12 +289,16 @@ function Destinations({
                     onClick={() => {
                       if(selected){
                         dispatch(setAllFilter({
-                          selectedWorkplan:selectedWorkplan.filter(d => d !== item?.id)
+                          selectedWorkplan:selectedWorkplan.filter(d => d !== item?.name),
+                          selectedWorkplanId:selectedWorkplanId.filter(d => d !== item?.id),
                         }))
                         return
                       }
                     dispatch(setAllFilter({
-                      selectedWorkplan:[...selectedWorkplan,item?.id]
+                      selectedWorkplan:[...selectedWorkplan,String(item?.name),
+                      ],
+                      selectedWorkplanId:[...selectedWorkplanId,String(item?.id),
+                      ]
                     }))
                     }}
                   >

@@ -51,6 +51,7 @@ console.log('tttt', 'selectedDateName',getDataFromQuery("selectedDateName", fals
         selectedSiteId:  getDataFromQuery("selectedSiteId"),
         selectedRegionId:  getDataFromQuery("selectedRegionId"),
         selectedZoneId:  getDataFromQuery("selectedZoneId"),
+        selectedWorkplanId:  getDataFromQuery("selectedWorkplanId"),
         selectedWorkplan:  getDataFromQuery("selectedWorkplan"),
         workplanMode:getDataFromQuery("workplanMode", false, true),
        
