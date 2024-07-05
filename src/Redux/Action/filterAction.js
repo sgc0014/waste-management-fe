@@ -1521,7 +1521,8 @@ export const containerFilterQueryParams = (
     selectedContainerConnectivity,
     selectedWorkplan,
     workplanMode,
-    selectedWorkplanId
+    selectedWorkplanId,
+    selectedCollectionReason
   } = filterState;
 
   const { Cities } = getState().cityReducer;
@@ -1630,6 +1631,10 @@ export const containerFilterQueryParams = (
       containerReport_summaryWorkplan_hideHeaders
         ? containerReport_summaryWorkplan_hideHeaders.join(":")
         : null,
+    selectedCollectionReason:
+      selectedCollectionReason
+        ? selectedCollectionReason.join(":")
+        : null,
   };
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -1681,6 +1686,9 @@ export const containerFilterQueryParams = (
     : undefined;
   const finalSite = !!selectedSite.length
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalSelectedCollectionReason = !!selectedCollectionReason.length
+    ? selectedCollectionReason.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
   const finalVechile =
@@ -1841,6 +1849,7 @@ export const containerFilterQueryParams = (
     show_only_status: finalShowStatus ? "'" + finalShowStatus + "'" : undefined,
     containerConnectivity: finalContainerConnectivity ? "'" + finalContainerConnectivity + "'" : undefined,
     country: userCountry ?? "Israel",
+    collection_reason: finalSelectedCollectionReason ? "'" + finalSelectedCollectionReason + "'" : undefined
     
   };
 
@@ -4309,6 +4318,9 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
       : [],
     selectSerial: getDataFromQuery("selectSerial")
       ? getDataFromQuery("selectSerial")
+      : [],
+    selectedCollectionReason: getDataFromQuery("selectedCollectionReason")
+      ? getDataFromQuery("selectedCollectionReason")
       : [],
       selectedCityId: getDataFromQuery("selectedCityId"),
       selectedSiteId: getDataFromQuery("selectedSiteId"),

@@ -107,9 +107,9 @@ export default function CardOverview({
   const open = Boolean(anchorEl);
   const id = open ? "simple-popover" : undefined;
 
-  const chartClickEvent = (eventObj, dataObj, filterName) => {
+  const chartClickEvent = (eventObj, dataObj) => {
     let label = dataObj?.categoryLabel;
-    dispatch(onClickChart(label, filterName));
+    dispatch(onClickChart(label, name));
   };
   const finalData =
     selectedSort && data.length
@@ -199,7 +199,7 @@ export default function CardOverview({
           chart: chartConfig,
           data: finalData,
         }}
-        fcEvent-dataplotClick={(e, d) => chartClickEvent(e, d, name)}
+        fcEvent-dataplotClick={(e, d) => chartClickEvent(e, d)}
       />
 
       <Popover
