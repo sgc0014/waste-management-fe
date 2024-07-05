@@ -404,7 +404,7 @@ export default function CardOverview({
         <ReactFC
           type="doughnut2d"
           width="100%"
-          height="300"
+          height={title === 'Collection Distribution by Reason' ? "268" : "270"}
           dataFormat="JSON"
           dataSource={{
             chart: {
