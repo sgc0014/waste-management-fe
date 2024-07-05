@@ -187,7 +187,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         rowsPerPage,
         isAsc ? "desc" : "asc",
         property,
-        "summaryWorkplan"
+        "summary"
       )
     );
   };
@@ -226,7 +226,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
     newPage = newPage + 1;
     setPage(newPage);
     dispatch(
-      filterReport(newPage, rowsPerPage, order, orderBy, "summaryWorkplan")
+      filterReport(newPage, rowsPerPage, order, orderBy, "summary")
     );
   };
 
@@ -235,7 +235,7 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
     setRowsPerPage(newRowsPerPage);
     setPage(1);
     dispatch(
-      filterReport(1, newRowsPerPage, order, orderBy, "summaryWorkplan")
+      filterReport(1, newRowsPerPage, order, orderBy, "summary")
     );
   };
 

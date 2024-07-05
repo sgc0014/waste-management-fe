@@ -3799,7 +3799,8 @@ export const filterReport =
                   page: page ?? reportsData.page,
                   offset: offset ?? reportsData.limit,
                   order: order.toUpperCase(),
-                  sort:"DATE",
+                  sort:  (sort === "EVENT_START" ? "DATE" : sort) ??
+                  "DATE",
                   occurence_from: queryParams?.occurence_from ?? "2022-01-01",
                   occurence_to: queryParams?.occurence_to ?? "2022-01-01",
                   bin_type: undefined,
@@ -3853,7 +3854,8 @@ export const filterReport =
                   page: page ?? reportsData.page,
                   offset: offset ?? reportsData.limit,
                   order: order.toUpperCase(),
-                  sort:"DATE",
+                  sort:  (sort === "EVENT_START" ? "DATE" : sort) ??
+                  "DATE",
                   occurence_from: queryParams?.occurence_from ?? "2022-01-01",
                   occurence_to: queryParams?.occurence_to ?? "2022-01-01",
                   bin_type: undefined,
@@ -3869,7 +3871,8 @@ export const filterReport =
                 page: page ?? reportsData.page,
                 limit: offset ?? reportsData.limit,
                 order: order.toUpperCase(),
-                sort:"DATE",
+                sort:  (sort === "EVENT_START" ? "DATE" : sort) ??
+                  "DATE",
   
               };
               dispatch(
