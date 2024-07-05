@@ -852,11 +852,11 @@ export function EnhancedTableToolbar(props) {
         detailedReports={detailedReports}
         type={
           tabValue === 0
-            ? "summaryCity"
+            ? "summary"
             : tabValue === 1
-            ? "summaryWorkplan"
-            : tabValue === 2
             ? "main"
+            : tabValue === 2
+            ? "detailed"
             : "detailed"
         }
         altEvent={altEvent}
