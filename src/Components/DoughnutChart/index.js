@@ -374,7 +374,7 @@ export default function CardOverview({
           direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
         }}
       >
-        <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5,height:'48px' }}>
+        <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5,height:'60px' }}>
           {translate(title)}
         </MuiTypography>
         <MuiTypography sx={{ height: "33px" }} variant="h5">
@@ -422,7 +422,7 @@ export default function CardOverview({
         <ReactFC
           type="doughnut2d"
           width="100%"
-          height="270"
+          height={title === 'Collection Distribution by Reason' ? "260" : "270"}
           dataFormat="JSON"
           dataSource={{
             chart: {
