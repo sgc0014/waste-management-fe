@@ -326,14 +326,13 @@ export default function CardOverview({
             const singlePlace = [...placeCollected, ...placeNotCollected].find(
               (el) => el?.LABEL === label
             );
-            const placeName = singlePlace[0]?.LABEL_TYPE.toLowerCase().includes("region")
+            const placeName = singlePlace?.LABEL_TYPE.includes("REGION")
               ? "selectedRegion"
-              : singlePlace[0]?.LABEL_TYPE.toLowerCase().includes("site")
+              : singlePlace?.LABEL_TYPE.includes("SITE")
               ? "selectedSite"
-              : singlePlace[0]?.LABEL_TYPE.toLowerCase().includes("zone")
+              : singlePlace?.LABEL_TYPE.includes("ZONE")
               ? "selectedZone"
               : "selectedCity";
-            console.log('placeName',placeName)
             dispatch(
               onClickChart(label, placeName, false, true, true)
             );
@@ -375,12 +374,13 @@ export default function CardOverview({
           direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
         }}
       >
-        <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+        <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5,height:'60px' }}>
           {translate(title)}
         </MuiTypography>
         <MuiTypography sx={{ height: "33px" }} variant="h5">
           {!hideTotal ? total : ""}
         </MuiTypography>
+        
         {average !== null && (
           <Typography1 average={average} variant="h5">
             {"("}
@@ -423,7 +423,7 @@ export default function CardOverview({
         <ReactFC
           type="doughnut2d"
           width="100%"
-          height="300"
+          height={title === 'Collection Distribution by Reason' ? "260" : "270"}
           dataFormat="JSON"
           dataSource={{
             chart: {
