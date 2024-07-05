@@ -5,10 +5,11 @@ import TruckReport from "./components/TruckBin";
 import Input3Report from "./components/InputReport/";
 import Weight from "./components/Weight";
 import Input4Report from "./components/Input4Report";
+import ContainerWpReport from "./components/ContainerWp/containerReport";
 
 function Report() {
-  const { dashboardType } = useSelector((state) => state.filterReducer);
-  console.log("dashboardType", dashboardType);
+  const { dashboardType ,workplanMode} = useSelector((state) => state.filterReducer);
+  console.log("dashboardType", dashboardType,workplanMode);
 
   return (
     <div>
@@ -20,7 +21,12 @@ function Report() {
         <Input4Report />
       ) : dashboardType === "input3" ? (
         <Input3Report />
-      ) : (
+      ) : 
+      workplanMode?
+      (
+        <ContainerWpReport />
+      )
+      :(
         <ContainerReport />
       )}
     </div>

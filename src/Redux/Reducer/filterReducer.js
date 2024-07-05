@@ -725,7 +725,8 @@ collectionReason:[],
 averagePlannedCollection:[],
 averageActualCollection:[],
 averageNotCollected:[],
-selectedWorkplanId:[]
+selectedWorkplanId:[],
+selectedCollectionReason:[]
 };
 
 const filterReducer = (state = initialState, action) => {

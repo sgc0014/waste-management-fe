@@ -1521,7 +1521,8 @@ export const containerFilterQueryParams = (
     selectedContainerConnectivity,
     selectedWorkplan,
     workplanMode,
-    selectedWorkplanId
+    selectedWorkplanId,
+    selectedCollectionReason
   } = filterState;
 
   const { Cities } = getState().cityReducer;
@@ -1630,6 +1631,10 @@ export const containerFilterQueryParams = (
       containerReport_summaryWorkplan_hideHeaders
         ? containerReport_summaryWorkplan_hideHeaders.join(":")
         : null,
+    selectedCollectionReason:
+      selectedCollectionReason
+        ? selectedCollectionReason.join(":")
+        : null,
   };
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -1681,6 +1686,9 @@ export const containerFilterQueryParams = (
     : undefined;
   const finalSite = !!selectedSite.length
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalSelectedCollectionReason = !!selectedCollectionReason.length
+    ? selectedCollectionReason.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
   const finalVechile =
@@ -1841,6 +1849,7 @@ export const containerFilterQueryParams = (
     show_only_status: finalShowStatus ? "'" + finalShowStatus + "'" : undefined,
     containerConnectivity: finalContainerConnectivity ? "'" + finalContainerConnectivity + "'" : undefined,
     country: userCountry ?? "Israel",
+    collection_reason: finalSelectedCollectionReason ? "'" + finalSelectedCollectionReason + "'" : undefined
     
   };
 
@@ -3746,199 +3755,390 @@ export const filterReport =
           }
         }
       } else {
-        const containerQuery = containerFilterQueryParams(
-          authState,
-          filterState,
-          false,
-          getState
-        );
+        if(filterState?.workplanMode){
+          const containerQuery = containerFilterQueryParams(
+            authState,
+            filterState,
+            false,
+            getState
+          );
+  
+          if (type === "All" || type === "detailed") { 
+            let columns_headers=[
+              "DATE",
+              "DAY",
+              "WORK_PLAN_NAME",
+              "CODE_ID",
+              "CONTAINER_NAME",
+              "CONTAINER_ADDRESS",
+              "CONTAINER_TYPE",
+              "MAX_WASTE_HEIGHT",
+              "MAX_WASTE_WEIGHT",
+              "IMEI",
+              "COLLECTED",
+              "NOT_COLLECTED",
+              "BEFORE_COLLECTED_CAPACITY",
+              "AFTER_COLLECTED_CAPACITY",
+              "COLLECTION_REASON",
+              "DRIVER_NAME",
+              "LICENSE_PLATE",
+            ]
 
-        if (type === "All" || type === "detailed") {
-          try {
-            let detailed = {
-              count: 0,
-              data: [],
-              page: 1,
-              limit: 10,
-            };
-            let detailedResponse = {};
-            detailedResponse = await axios.post(
-              `/api/container/container_detail_status_report`,
-              {
-                ...containerQuery,
+            try {
+              let detailed = {
+                count: 0,
+                data: [],
+                page: 1,
+                limit: 10,
+              };
+              let detailedResponse = {};
+              detailedResponse = await axios.post(
+                `/api/container/view_by_wp/details_report`,
+                {
+                  ...containerQuery,
+                  page: page ?? reportsData.page,
+                  offset: offset ?? reportsData.limit,
+                  order: order.toUpperCase(),
+                  sort:  (sort === "EVENT_START" ? "DATE" : sort) ??
+                  "DATE",
+                  occurence_from: queryParams?.occurence_from ?? "2022-01-01",
+                  occurence_to: queryParams?.occurence_to ?? "2022-01-01",
+                  bin_type: undefined,
+                  cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+              columns_headers:filterHeaderByGroupBy(columns_headers,filterState.group_by)
+  
+                }
+              );
+              detailed = {
+                count: detailedResponse.data.total_count,
+                data: detailedResponse.data.data,
                 page: page ?? reportsData.page,
-                offset: offset ?? reportsData.limit,
+                limit: offset ?? reportsData.limit,
+                order: order.toUpperCase(),
+                sort:"DATE"
+                ,
+  
+              };
+              dispatch(
+                filterContainerReportSuccess({
+                  detailed,
+                })
+              );
+            } catch (error) {
+              console.log(error);
+              dispatch(filterReportFail());
+            }
+          }
+  
+          if (type === "All" || type === "main") {
+          let  columns_headers = [
+              "DATE",
+              "WORK_PLAN_NAME",
+              "TOTAL_CONTAINERS",
+              "TOTAL_STATUS_FULL",
+              "TOTAL_STATUS_EMPTY",
+              "TOTAL_STATUS_PARTIAL",
+          ]
+            try {
+              let main = {
+                count: 0,
+                data: [],
+                page: 1,
+                limit: 10,
+              };
+              let mainResponse = {};
+              mainResponse = await axios.post(
+                `/api/container/view_by_wp/main_report`,
+                {
+                  ...containerQuery,
+                  page: page ?? reportsData.page,
+                  offset: offset ?? reportsData.limit,
+                  order: order.toUpperCase(),
+                  sort:  (sort === "EVENT_START" ? "DATE" : sort) ??
+                  "DATE",
+                  occurence_from: queryParams?.occurence_from ?? "2022-01-01",
+                  occurence_to: queryParams?.occurence_to ?? "2022-01-01",
+                  bin_type: undefined,
+                  cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                  columns_headers:filterHeaderByGroupBy(columns_headers,filterState.group_by)
+  
+                }
+                
+              );
+              main = {
+                count: mainResponse.data.total_count,
+                data: mainResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order: order.toUpperCase(),
+                sort:  (sort === "EVENT_START" ? "DATE" : sort) ??
+                  "DATE",
+  
+              };
+              dispatch(
+                filterContainerReportSuccess({
+                  main,
+                })
+              );
+            } catch (error) {
+              console.log(error);
+              dispatch(filterReportFail());
+            }
+          }
+          if (type === "All" || type === "summary") {
+            let columns_headers = [
+              "DATE",
+              "WORK_PLAN_NAME",
+              "DRIVER",
+              "LICENSE_PLATE",
+              "TOTAL_CONTAINERS",
+              "TOTAL_PLANNED_CONTAINERS",
+              "TOTAL_OVERALL_COLLECTED",
+              "TOTAL_PLANNED_COLLECTED",
+              "TOTAL_UNPLANNED_COLLECTED",
+              "TOTAL_NOT_COLLECTED",
+                      ]
+            try {
+              let summaryWorkplan = {
+                count: 0,
+                data: [],
+                page: 1,
+                limit: 10,
+              };
+              let summaryCityResponse = {};
+              summaryCityResponse = await axios.post(
+                `/api/container/view_by_wp/summary_report`,
+                {
+                  ...containerQuery,
+                  page: page ?? reportsData.page,
+                  offset: offset ?? reportsData.limit,
+                  order: order.toUpperCase(),
+                  sort:"DATE",
+                  occurence_from: queryParams?.occurence_from ?? "2022-01-01",
+                  occurence_to: queryParams?.occurence_to ?? "2022-01-01",
+                  bin_type: undefined,
+                  cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+                  columns_headers:filterHeaderByGroupBy(columns_headers,filterState.group_by)
+  
+                }
+              );
+              summaryWorkplan = {
+                count: summaryCityResponse.data.total_count,
+                data: summaryCityResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order,
+                sort:"DATE",
+  
+              };
+              dispatch(
+                filterContainerReportSuccess({
+                  summaryWorkplan,
+                })
+              );
+            } catch (error) {
+              console.log(error);
+              dispatch(filterReportFail());
+            }
+          }
+        
+
+        }else{
+          const containerQuery = containerFilterQueryParams(
+            authState,
+            filterState,
+            false,
+            getState
+          );
+  
+          if (type === "All" || type === "detailed") {
+            try {
+              let detailed = {
+                count: 0,
+                data: [],
+                page: 1,
+                limit: 10,
+              };
+              let detailedResponse = {};
+              detailedResponse = await axios.post(
+                `/api/container/container_detail_status_report`,
+                {
+                  ...containerQuery,
+                  page: page ?? reportsData.page,
+                  offset: offset ?? reportsData.limit,
+                  order: order.toUpperCase(),
+                  sort:
+                    (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
+                    "CREATED_AT_DATE",
+                  occurence_from: queryParams?.occurence_from ?? "2022-01-01",
+                  occurence_to: queryParams?.occurence_to ?? "2022-01-01",
+                  bin_type: undefined,
+                  cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+  
+                }
+              );
+              detailed = {
+                count: detailedResponse.data.total_count,
+                data: detailedResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
                 order: order.toUpperCase(),
                 sort:
                   (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
                   "CREATED_AT_DATE",
-                occurence_from: queryParams?.occurence_from ?? "2022-01-01",
-                occurence_to: queryParams?.occurence_to ?? "2022-01-01",
-                bin_type: undefined,
-                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-
-              }
-            );
-            detailed = {
-              count: detailedResponse.data.total_count,
-              data: detailedResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order: order.toUpperCase(),
-              sort:
-                (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
-                "CREATED_AT_DATE",
-
-            };
-            dispatch(
-              filterContainerReportSuccess({
-                detailed,
-              })
-            );
-          } catch (error) {
-            console.log(error);
-            dispatch(filterReportFail());
+  
+              };
+              dispatch(
+                filterContainerReportSuccess({
+                  detailed,
+                })
+              );
+            } catch (error) {
+              console.log(error);
+              dispatch(filterReportFail());
+            }
           }
-        }
-
-        if (type === "All" || type === "main") {
-          try {
-            let main = {
-              count: 0,
-              data: [],
-              page: 1,
-              limit: 10,
-            };
-            let mainResponse = {};
-            mainResponse = await axios.post(
-              `/api/container/container_summary_status_report`,
-              {
-                ...containerQuery,
+  
+          if (type === "All" || type === "main") {
+            try {
+              let main = {
+                count: 0,
+                data: [],
+                page: 1,
+                limit: 10,
+              };
+              let mainResponse = {};
+              mainResponse = await axios.post(
+                `/api/container/container_summary_status_report`,
+                {
+                  ...containerQuery,
+                  page: page ?? reportsData.page,
+                  offset: offset ?? reportsData.limit,
+                  order: order.toUpperCase(),
+                  sort:
+                    (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
+                    "CREATED_AT_DATE",
+                  occurence_from: queryParams?.occurence_from ?? "2022-01-01",
+                  occurence_to: queryParams?.occurence_to ?? "2022-01-01",
+                  bin_type: undefined,
+                  cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+  
+                }
+                
+              );
+              main = {
+                count: mainResponse.data.total_count,
+                data: mainResponse.data.data,
                 page: page ?? reportsData.page,
-                offset: offset ?? reportsData.limit,
+                limit: offset ?? reportsData.limit,
                 order: order.toUpperCase(),
                 sort:
                   (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
                   "CREATED_AT_DATE",
-                occurence_from: queryParams?.occurence_from ?? "2022-01-01",
-                occurence_to: queryParams?.occurence_to ?? "2022-01-01",
-                bin_type: undefined,
-                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-
-              }
-              
-            );
-            main = {
-              count: mainResponse.data.total_count,
-              data: mainResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order: order.toUpperCase(),
-              sort:
-                (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
-                "CREATED_AT_DATE",
-
-            };
-            dispatch(
-              filterContainerReportSuccess({
-                main,
-              })
-            );
-          } catch (error) {
-            console.log(error);
-            dispatch(filterReportFail());
+  
+              };
+              dispatch(
+                filterContainerReportSuccess({
+                  main,
+                })
+              );
+            } catch (error) {
+              console.log(error);
+              dispatch(filterReportFail());
+            }
           }
-        }
-        if (type === "All" || type === "summaryCity") {
-          try {
-            let summaryCity = {
-              count: 0,
-              data: [],
-              page: 1,
-              limit: 10,
-            };
-            let summaryCityResponse = {};
-            summaryCityResponse = await axios.post(
-              `/api/container/summary_collection_report`,
-              {
-                ...containerQuery,
+          if (type === "All" || type === "summaryCity") {
+            try {
+              let summaryCity = {
+                count: 0,
+                data: [],
+                page: 1,
+                limit: 10,
+              };
+              let summaryCityResponse = {};
+              summaryCityResponse = await axios.post(
+                `/api/container/summary_collection_report`,
+                {
+                  ...containerQuery,
+                  page: page ?? reportsData.page,
+                  offset: offset ?? reportsData.limit,
+                  order: order.toUpperCase(),
+                  sort:
+                    (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
+                    "CREATED_AT_DATE",
+                  occurence_from: queryParams?.occurence_from ?? "2022-01-01",
+                  occurence_to: queryParams?.occurence_to ?? "2022-01-01",
+                  bin_type: undefined,
+                  cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+  
+                }
+              );
+              summaryCity = {
+                count: summaryCityResponse.data.total_count,
+                data: summaryCityResponse.data.data,
                 page: page ?? reportsData.page,
-                offset: offset ?? reportsData.limit,
-                order: order.toUpperCase(),
+                limit: offset ?? reportsData.limit,
+                order,
                 sort:
                   (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
                   "CREATED_AT_DATE",
-                occurence_from: queryParams?.occurence_from ?? "2022-01-01",
-                occurence_to: queryParams?.occurence_to ?? "2022-01-01",
-                bin_type: undefined,
-                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-
-              }
-            );
-            summaryCity = {
-              count: summaryCityResponse.data.total_count,
-              data: summaryCityResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort:
-                (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
-                "CREATED_AT_DATE",
-
-            };
-            dispatch(
-              filterContainerReportSuccess({
-                summaryCity,
-              })
-            );
-          } catch (error) {
-            console.log(error);
-            dispatch(filterReportFail());
+  
+              };
+              dispatch(
+                filterContainerReportSuccess({
+                  summaryCity,
+                })
+              );
+            } catch (error) {
+              console.log(error);
+              dispatch(filterReportFail());
+            }
           }
-        }
-        if (type === "All" || type === "summaryWorkplan") {
-          try {
-            let summaryWorkplan = {
-              count: 0,
-              data: [],
-              page: 1,
-              limit: 10,
-            };
-            let summaryWorkplanResponse = {};
-            summaryWorkplanResponse = await axios.post(
-              `/api/container/detail_collection_report`,
-              {
-                ...containerQuery,
+          if (type === "All" || type === "summaryWorkplan") {
+            try {
+              let summaryWorkplan = {
+                count: 0,
+                data: [],
+                page: 1,
+                limit: 10,
+              };
+              let summaryWorkplanResponse = {};
+              summaryWorkplanResponse = await axios.post(
+                `/api/container/detail_collection_report`,
+                {
+                  ...containerQuery,
+                  page: page ?? reportsData.page,
+                  offset: offset ?? reportsData.limit,
+                  order: order.toUpperCase(),  sort:
+                  (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
+                  "CREATED_AT_DATE",
+                  occurence_from: queryParams?.occurence_from ?? "2022-01-01",
+                  occurence_to: queryParams?.occurence_to ?? "2022-01-01",
+                  bin_type: undefined,
+                  cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+  
+                }
+              );
+              summaryWorkplan = {
+                count: summaryWorkplanResponse.data.total_count,
+                data: summaryWorkplanResponse.data.data,
                 page: page ?? reportsData.page,
-                offset: offset ?? reportsData.limit,
-                order: order.toUpperCase(),  sort:
-                (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
-                "CREATED_AT_DATE",
-                occurence_from: queryParams?.occurence_from ?? "2022-01-01",
-                occurence_to: queryParams?.occurence_to ?? "2022-01-01",
-                bin_type: undefined,
-                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-
-              }
-            );
-            summaryWorkplan = {
-              count: summaryWorkplanResponse.data.total_count,
-              data: summaryWorkplanResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-            };
-            dispatch(
-              filterContainerReportSuccess({
-                summaryWorkplan,
-              })
-            );
-          } catch (error) {
-            console.log(error);
-            dispatch(filterReportFail());
+                limit: offset ?? reportsData.limit,
+                order,
+                sort,
+              };
+              dispatch(
+                filterContainerReportSuccess({
+                  summaryWorkplan,
+                })
+              );
+            } catch (error) {
+              console.log(error);
+              dispatch(filterReportFail());
+            }
           }
         }
+       
       }
     } catch (error) {
       console.log("error", error);
@@ -4309,6 +4509,9 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
       : [],
     selectSerial: getDataFromQuery("selectSerial")
       ? getDataFromQuery("selectSerial")
+      : [],
+    selectedCollectionReason: getDataFromQuery("selectedCollectionReason")
+      ? getDataFromQuery("selectedCollectionReason")
       : [],
       selectedCityId: getDataFromQuery("selectedCityId"),
       selectedSiteId: getDataFromQuery("selectedSiteId"),
