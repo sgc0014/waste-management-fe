@@ -438,7 +438,7 @@ function LocationTypes() {
                               <tr key={data.id}>
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   {/* {data.disable_action === false && ( */}
-                                  <Form.Check
+{data?.disable_action === false &&                                  <Form.Check
                                     className="table-check-box"
                                     aria-label="option 1"
                                     onChange={(e) => {
@@ -457,7 +457,7 @@ function LocationTypes() {
                                       });
                                     }}
                                     checked={selectedLocationTypeList[data.id]}
-                                  />
+                                  />}
                                   {/* )} */}
                                 </td>
                                 <td style={getLanguageBasedAlignmentTable()}>

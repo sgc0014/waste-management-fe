@@ -237,7 +237,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 </Typography>
               </Box>
             )}
-            {CheckIsItAccessible("edit", "workplan") && !workplan?.disable_action && !workplan?.data?.is_shared && (
+            {CheckIsItAccessible("edit", "workplan") && workplan?.disable_action === false && !workplan?.data?.is_shared && (
               <Box
                 sx={{ cursor: "pointer" }}
                 onClick={(e) => {
@@ -361,7 +361,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
               </Box>
             )}
 
-            {CheckIsItAccessible("delete", "workplan") && !workplan?.disable_action && !workplan?.data?.is_shared  && (
+            {CheckIsItAccessible("delete", "workplan") && workplan?.disable_action === false && !workplan?.data?.is_shared  && (
               <Box
                 sx={{ cursor: "pointer" }}
                 onClick={(e) => {

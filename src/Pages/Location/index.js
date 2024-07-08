@@ -669,7 +669,7 @@ function Location() {
                           <span>{CheckboxListCount}</span>
                           {translate("Selected")}
                         </div>
-                        {CheckIsItAccessible("delete", "location") && (
+                        {CheckIsItAccessible("delete", "location") &&  (
                           <Button
                             className="btn-delete"
                             variant=""
