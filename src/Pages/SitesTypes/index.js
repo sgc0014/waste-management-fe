@@ -592,7 +592,7 @@ function Zones() {
                                           {translate('View')}
                                         </Dropdown.Item>
                                       )}
-                                      {CheckIsItAccessible(
+                                      {data.disable_action === false &&CheckIsItAccessible(
                                         'change',
                                         'sitetype'
                                       ) && data?.disable_action === false (

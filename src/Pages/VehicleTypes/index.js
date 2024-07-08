@@ -508,7 +508,7 @@ function LocationTypes() {
                                         {translate("View")}
                                       </Dropdown.Item>
 
-                                      <Dropdown.Item
+                                   {data?.disable_action === false &&   <Dropdown.Item
                                         href="#"
                                         onClick={() => {
                                           setLocationTypeDetailsForEdit(data);
@@ -518,8 +518,8 @@ function LocationTypes() {
                                         }}
                                       >
                                         {translate("Edit")}
-                                      </Dropdown.Item>
-                                      {(roles.indexOf(AuthData?.role) !== -1 &&
+                                      </Dropdown.Item>}
+                                      {data?.disable_action === false && (roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           "delete",
                                           "location"

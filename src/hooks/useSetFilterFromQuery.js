@@ -51,6 +51,10 @@ console.log('tttt', 'selectedDateName',getDataFromQuery("selectedDateName", fals
         selectedSiteId:  getDataFromQuery("selectedSiteId"),
         selectedRegionId:  getDataFromQuery("selectedRegionId"),
         selectedZoneId:  getDataFromQuery("selectedZoneId"),
+        selectedWorkplanId:  getDataFromQuery("selectedWorkplanId"),
+        selectedWorkplan:  getDataFromQuery("selectedWorkplan"),
+        workplanMode:getDataFromQuery("workplanMode", false, true),
+       
         selectedContainerConnectivity:  getDataFromQuery("selectedContainerConnectivity"),
         selectedZone:
           getDataFromQuery("selectedZone") ? !getDataFromQuery("selectedZone")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedZone") : null : null,
@@ -60,6 +64,7 @@ console.log('tttt', 'selectedDateName',getDataFromQuery("selectedDateName", fals
         selectedRegion: getDataFromQuery("selectedRegion") ? !getDataFromQuery("selectedRegion")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedRegion") : null : null,
         selectedVechile: getDataFromQuery("selectedVechile") ? !getDataFromQuery("selectedVechile")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedVechile") : null : null,
         selectedVehicleId: getDataFromQuery("selectedVehicleId") ? !getDataFromQuery("selectedVehicleId")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedVehicleId") : null : null,
+        selectedCollectionReason: getDataFromQuery("selectedCollectionReason") ? !getDataFromQuery("selectedCollectionReason")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedCollectionReason") : null : null,
 
         selectedMeasures: getDataFromQuery("selectedMeasures"),
         selectBinPositionOptions: getDataFromQuery("selectBinPositionOptions"),
@@ -91,6 +96,7 @@ console.log('tttt', 'selectedDateName',getDataFromQuery("selectedDateName", fals
               defaultDateFrom: getDataFromQuery("defaultDateFrom", false),
             }
             : null,
+
         filterControl: {
           binPosition: getDataFromQuery("binPosition", false, true),
           binSize: getDataFromQuery("binSize", false, true),

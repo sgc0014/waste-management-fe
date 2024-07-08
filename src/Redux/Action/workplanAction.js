@@ -1584,6 +1584,7 @@ export const workplanDashboardDeleteFail = () => {
 export const onSelectWorkplan =
   (id, type, workplan) => async (dispatch, getState) => {
     const { workplanList } = getState().workplanReducer;
+
     try {
       if (id) {
         const favorite = workplanList.find((el) => el?.id === id);
@@ -1638,9 +1639,16 @@ export const onSelectCurrentWorkplan =
   async (dispatch, getState) => {
     const { searchWorkplanList, selectedWorkplan, wasteOrigin } =
       getState().workplanReducer;
+      const authState = getState().authReducer;
     try {
       const { data: latestWorkplanDetail } = await axios3.get(
-        `/workplan/work_plan/${workplan?.id}`
+        `/workplan/work_plan/${workplan?.id}`,
+        {
+          params:{
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+  
+              }
+        }
       );
 
       if (!edit) {
@@ -1709,13 +1717,14 @@ export const onSelectCurrentWorkplan =
               : [];
               const finalContainerIds = !!data?.data?.containers.length
               ? data?.data?.containers
-                  .map((el) => el?.id)
+                  .map((el) => el?.container_id)
                   .reduce((f, s) => `${f}','${s}`)
               : [];
             const [containerSensorResponse] = await Promise.all([
               axios.post(`/api/container/latest_container_details`, {
                 imei: finalContainer ? "'" + finalContainer + "'" : undefined,
     container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+    cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
               }),
             ]);
@@ -1728,6 +1737,8 @@ export const onSelectCurrentWorkplan =
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
+              plannedContainerCount: data?.data?.containers?.length ?? 0,
+
               selectWorkplanLoading: false,
               searchWorkplanList:
                 searchWorkplanList && !!searchWorkplanList.length
@@ -1748,6 +1759,8 @@ export const onSelectCurrentWorkplan =
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
+              plannedContainerCount:0,
+
               selectWorkplanLoading: false,
               searchWorkplanList: searchWorkplanList
                 ? searchWorkplanList.map((el) =>
@@ -1862,6 +1875,8 @@ export const onSelectCurrentWorkplan =
                   (d) => d?.id === latestWorkplanDetail?.waste_origin
                 )?.type
               : null,
+              dynamicUpdate:latestWorkplanDetail?.dynamic_update
+
           })
         );
         dispatch(
@@ -1919,6 +1934,8 @@ export const onSelectCurrentWorkplan =
             : [],
           selectedWorkplanCountainers: [],
           selectWorkplanLoading: false,
+          plannedContainerCount:0,
+          selectWorkplanLoading: false
         })
       );
       dispatch(fetchWorkplanActualRoute());
@@ -2848,5 +2865,28 @@ export const removeSharedCustomer =(workplan,customerId, cb) =>async (dispatch, 
 
     console.log("error execute", error);
     dispatch(executeWorkplanFail(error));
+  }
+};
+
+export const fetchWorkplanLimited = (noLoading) => async (dispatch, getState) => {
+  try {
+    const authState = getState().authReducer;
+  
+    //hide loading overlay for certain scenarios like on type search
+   
+    const { data } = await axios3.get(`/workplan/work_plan/`, {
+      params: {
+        page_size: 999999,
+        page: 0,
+       
+      },
+    });
+    console.log("workplanlist", data);
+   dispatch(setWorkplanAllFilter({
+    allWorkplanList: data?.results
+   }))
+  } catch (error) {
+    console.log("workplan error", error);
+    dispatch(fetchWorkplanFail(error));
   }
 };

@@ -709,7 +709,24 @@ const initialState = {
     {name:'ON_THE_GROUND',value:'ON_THE_GROUND'},
     {name:'UNDER_GROUND',value:'UNDER_GROUND'},
   ],
-  selectedContainerClass:[]
+  selectedContainerClass:[],
+  selectedWorkplan:[],
+  workplanMode:false,
+  totalWorkplanRespose:[],
+  collectedRespose:[],
+  collectedPlaceResponse:[],
+  totalCollectionReasonResponse:[],
+    totalPlanned:[],
+collected:[],
+notCollected:[],
+placeCollected:[],
+placeNotCollected:[],
+collectionReason:[],
+averagePlannedCollection:[],
+averageActualCollection:[],
+averageNotCollected:[],
+selectedWorkplanId:[],
+selectedCollectionReason:[]
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -840,6 +857,8 @@ const filterReducer = (state = initialState, action) => {
         selectedContainerConnectivity: initialState.selectedContainerConnectivity,
         containerConnectivity: initialState.containerConnectivity,
         selectedContainerClass: initialState.selectedContainerClass,
+        selectedWorkplan:[],
+        selectedWorkplanId:[],
 
         
       };
