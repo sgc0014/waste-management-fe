@@ -282,16 +282,25 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "MIDDLE_URL",
       },
       {
-        id: 'CONTAINER_CLASS',
+        id: 'ON_GROUND_BINS',
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate('Container Type'),
+        label: translate('ON_THE_GROUND_BINS'),
+        visible: true,
+        sortKey: 'ON_GROUND_BINS'
+      },
+      {
+        id: 'UNDER_GROUND_BINS',
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate('UNDER_GROUND_BINS'),
         visible:
           rows && !!rows.length
-            ? Object.keys(rows[0]).includes('CONTAINER_CLASS')
+            ? Object.keys(rows[0]).includes('UNDER_GROUND_BINS')
             : true,
-        sortKey: 'CONTAINER_CLASS'
+        sortKey: 'UNDER_GROUND_BINS'
       }
     ]);
   }, [reportsData?.data]);
