@@ -242,7 +242,7 @@ const Test = () => {
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
-    allContainerGroupUser.length === 0 &&
+  (  !allContainerGroupUser || allContainerGroupUser.length === 0 )&&
       getAllContainerGroupUser()
         .then((response) => {
           dispatch({
