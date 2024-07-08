@@ -1364,7 +1364,8 @@ export const exportWorkplanSummary =
         `/workplan/work_plan_update/${workplan?.id ?? workplan?.id}/`,
 
         {
-          dynamic_update:dyanmicUpdate
+          dynamic_update:dyanmicUpdate,
+          work_plan_id:workplan?.id
         }
       );
     
