@@ -2636,7 +2636,7 @@ export const filterStart =
           }
           if(totalCollectionReasonResponse?.data){
             collectionReason = totalCollectionReasonResponse?.data?.map(
-              (el) => ({ LABEL: el?.COLLECTION_REASON, VALUE: el?.TOTAL_COLLECTED + el?.TOTAL_NOT_COLLECTED })
+              (el) => ({ LABEL: el?.COLLECTION_REASON, VALUE: el?.TOTAL_COLLECTED})
             );
           }
           
