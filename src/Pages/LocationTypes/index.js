@@ -514,7 +514,7 @@ function LocationTypes() {
                                       {CheckIsItAccessible(
                                         'change',
                                         'locationtype'
-                                      ) && (
+                                      ) && data?.disable_action === false && (
                                           <Dropdown.Item
                                             href="#"
                                             onClick={() => {
@@ -527,7 +527,7 @@ function LocationTypes() {
                                             {translate('Edit')}
                                           </Dropdown.Item>
                                         )}
-                                      {(roles.indexOf(AuthData?.role) !== -1 &&
+                                      {((roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           'delete',
                                           'location'
@@ -538,7 +538,7 @@ function LocationTypes() {
                                           CheckIsItAccessible(
                                             'delete',
                                             'location'
-                                          )) ? (
+                                          )) ) && data?.disable_action === false? (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {

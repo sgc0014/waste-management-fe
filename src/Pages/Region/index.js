@@ -892,7 +892,7 @@ function Location() {
                           return (
                             <tr key={index}>
                               <td style={getLanguageBasedAlignmentTable()}>
-                                {
+                                { data?.disable_action === false &&
                                   <Form.Check
                                     className="table-check-box"
                                     aria-label="option 1"
@@ -1011,7 +1011,7 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {data.disable_action === false &&CheckIsItAccessible("change", "region") ? (
+                                    {CheckIsItAccessible("change", "region") && data?.disable_action === false? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
@@ -1026,7 +1026,7 @@ function Location() {
                                       ""
                                     )}
 
-                                    {data.disable_action === false &&CheckIsItAccessible("delete", "region") ? (
+                                    {CheckIsItAccessible("delete", "region") && data?.disable_action === false ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           setLocationDetailsForDelete(data);

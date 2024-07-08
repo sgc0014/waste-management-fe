@@ -1244,7 +1244,7 @@ function PreviewWorkplan() {
                 </Typography>
               </Box>
               <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <Typography
+              { editWorkplan && editWorkplan?.disable_action === false && <Typography
                   sx={{
                     height: "40px",
                     borderRadius: "40px",
@@ -1265,8 +1265,8 @@ function PreviewWorkplan() {
                     />
                   )}
                   {translate("Save and execute")}
-                </Typography>
-                <Typography
+                </Typography>}
+              {editWorkplan && editWorkplan?.disable_action === false &&  <Typography
                   sx={{
                     height: "40px",
                     borderRadius: "40px",
@@ -1287,7 +1287,7 @@ function PreviewWorkplan() {
                     />
                   )}
                   {translate("Save to My List")}
-                </Typography>
+                </Typography>}
                 <Typography
                   sx={{
                     height: "40px",
@@ -1480,7 +1480,7 @@ function PreviewWorkplan() {
                   </Box>
                   <Typography sx={{ fontSize: "14px" }}>Dynamic</Typography>
                 </Box>
-                <button
+              {editWorkplan && editWorkplan?.disable_action === false &&  <button
                       className="btn btn-success"
                       autoFocus
                       disabled={loading}
@@ -1493,7 +1493,7 @@ function PreviewWorkplan() {
                       onClick={() => saveWorkplanAndExecute()}
                     >
                       {translate("Save and execute")}
-                    </button>
+                    </button>}
               </DialogContent>
             </BootstrapDialog>
           </div>
