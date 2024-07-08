@@ -507,7 +507,7 @@ const Test = () => {
                           return (
                             <tr key={item?.id}>
                               <td style={getLanguageBasedAlignmentTable()}>
-                                <div className="table-check-box">
+                              {item?.disable_action === false &&  <div className="table-check-box">
                                   <input
                                     aria-label="option 1"
                                     type="checkbox"
@@ -517,7 +517,7 @@ const Test = () => {
                                     }
                                     checked={CheckboxList[item.id]}
                                   />
-                                </div>
+                                </div>}
                               </td>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 <span className="customer-list mb-1 ">
