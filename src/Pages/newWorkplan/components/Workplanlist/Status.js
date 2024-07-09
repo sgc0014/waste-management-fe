@@ -46,7 +46,6 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
 
   const handleClickOpenDynamic = (workplan) => {
     setOpenDynamic(workplan);
-
   };
 
   const handleClickOpenDeactivate = (workplan) => {
@@ -65,10 +64,9 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
     setOpenDeactivate(false);
   };
   const handleCloseDyanmicModal = (e) => {
-    e?.stopPropagation()
+    e?.stopPropagation();
 
     setOpenDynamic(false);
-
   };
 
   const handleConfirmExecute = () => {
@@ -80,15 +78,13 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
     setOpenDeactivate(false);
   };
   const handleConfirmDynamic = () => {
-    dispatch(dynamicUpdateWorkplanSave(workplan,!workplan?.dynamic_update));
+    dispatch(dynamicUpdateWorkplanSave(workplan, !workplan?.dynamic_update));
     setOpenDynamic(false);
-
   };
 
   const [openDelete, setOpenDelete] = useState(false);
   const [open, setOpen] = useState(false);
   const handleClickOpen = (workplan) => {
-
     setOpen(workplan);
   };
 
@@ -112,39 +108,53 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
 
   return (
     <>
-     
-        <CustomDialog
-          onClose={handleCloseExecuteModal}
-          open={openExecute}
-          onConfirm={handleConfirmExecute}
-          title={"Are you sure you want to execute the workplan?"} />
-        <CustomDialog
-          onClose={handleCloseDeactivateModal}
-          open={openDeactivate}
-          onConfirm={handleConfirmDeactivate}
-          title={workplan?.status === 'DEACTIVATED' ? "Are you sure you want to activate the workplan?" : "Are you sure you want to deactivate the workplan?"} />
-        {console.log("openDelete", openDelete)}
-        <CustomDialog
-          onClose={handleCloseDeleteModal}
-          open={openDelete}
-          onConfirm={handleConfirmDelete}
-          title={"Are you sure you want to delete the workplan?"} />
-        <CustomDialog
-          onClose={handleCloseDyanmicModal}
-          open={openDynamic}
-          onConfirm={handleConfirmDynamic}
-          title={workplan?.dynamic_update ? "Are you sure you want to make this workplan static?" :"Are you sure you want to make this workplan dynamic?"} />
-    <Share
+      <CustomDialog
+        onClose={handleCloseExecuteModal}
+        open={openExecute}
+        onConfirm={handleConfirmExecute}
+        title={"Are you sure you want to execute the workplan?"}
+      />
+      <CustomDialog
+        onClose={handleCloseDeactivateModal}
+        open={openDeactivate}
+        onConfirm={handleConfirmDeactivate}
+        title={
+          workplan?.status === "DEACTIVATED"
+            ? "Are you sure you want to activate the workplan?"
+            : "Are you sure you want to deactivate the workplan?"
+        }
+      />
+      {console.log("openDelete", openDelete)}
+      <CustomDialog
+        onClose={handleCloseDeleteModal}
+        open={openDelete}
+        onConfirm={handleConfirmDelete}
+        title={"Are you sure you want to delete the workplan?"}
+      />
+      <Share
         open={open}
         setOpen={setOpen}
         handleClickOpen={handleClickOpen}
         handleClose={handleClose}
       />
-      <Box display={"inline-flex"} gap="5px" onClick={(event) => {
-        event.stopPropagation()
+      <CustomDialog
+        onClose={handleCloseDyanmicModal}
+        open={openDynamic}
+        onConfirm={handleConfirmDynamic}
+        title={
+          workplan?.dynamic_update
+            ? "Are you sure you want to make this workplan static?"
+            : "Are you sure you want to make this workplan dynamic?"
+        }
+      />
 
-      }}>
-       
+      <Box
+        display={"inline-flex"}
+        gap="5px"
+        onClick={(event) => {
+          event.stopPropagation();
+        }}
+      >
         <Box
           p={"10px"}
           borderRadius={"20px"}
@@ -161,9 +171,6 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                   ?.color ?? theme.palette.success.main
               }`,
             textAlign: "center",
-            direction:  localStorage.getItem('language') === 'he'
-            ? 'rtl'
-            : 'ltr'
           }}
           width={"111px"}
         >
@@ -194,9 +201,6 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
             boxShadow: "0px 3px 6px 0px #00000029",
             borderRadius: "5px",
             width: "130px",
-            direction:  localStorage.getItem('language') === 'he'
-            ? 'rtl'
-            : 'ltr'
           },
         }}
       >
@@ -206,7 +210,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
             flexDirection={"column"}
             gap={"10px"}
             alignItems={"center"}
-            p={"5px 10px"}
+            p={"10px 10px"}
           >
             {CheckIsItAccessible("view", "workplan") && (
               <Box
@@ -258,7 +262,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
               </Box>
             )}
 
-            {!AuthData?.userDetails?.role.includes("Support") &&
+            {!AuthData?.userDetails?.role.includes("Support")  &&  workplan?.disable_action === false && !workplan?.data?.is_shared  &&
               (!workplan?.end_date ||
                 moment(workplan?.end_date).isAfter(
                   moment().format("YYYY-MM-DD")
@@ -285,7 +289,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                   </Typography>
                 </Box>
               )}
-            {!AuthData?.userDetails?.role.includes("Support") && (
+            {!AuthData?.userDetails?.role.includes("Support") &&  workplan?.disable_action === false && !workplan?.data?.is_shared  && (
               <Box
                 sx={{ cursor: "pointer" }}
                 onClick={(e) => {
@@ -310,12 +314,13 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 </Typography>
               </Box>
             )}
-            <Box
+          { workplan?.disable_action === false && !workplan?.data?.is_shared  &&  <Box
               sx={{ cursor: "pointer" }}
-              onClick={(e)=> {
-    e.stopPropagation();
-                
-                handleClickOpen(workplan)}}
+              onClick={(e) => {
+                e.stopPropagation();
+
+                handleClickOpen(workplan);
+              }}
               display="flex"
               width={"100%"}
               gap={"5px"}
@@ -330,49 +335,33 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
               <Typography style={{ color: "#707070" }} fontSize="12px">
                 Share
               </Typography>
+            </Box>}
+
+            {!AuthData?.userDetails?.role.includes("Support") &&  workplan?.disable_action === false && !workplan?.data?.is_shared  && (
+              <Box
+                sx={{ cursor: "pointer" }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleClickOpenDynamic(workplan);
+                }}
+                display="flex"
+                width={"100%"}
+                gap={"5px"}
+                cursor="pointer"
+                alignItems={"center"}
+              >
+                <img
+                  style={{ width: "18px", height: "12px" }}
+                  src={exec}
+                  alt="view"
+                />
+                <Typography style={{ color: "#707070" }} fontSize="12px">
+                  {workplan?.dynamic_update ? "Static" : "Dynamic"}
+                </Typography>
               </Box>
-            {!AuthData?.userDetails?.role.includes('Support') && <Box
-              sx={{ cursor: "pointer" }}
-              onClick={(e) => {
-                e.stopPropagation()
-                handleClickOpenDeactivate(workplan);
-              }}
-              display="flex"
-              width={"100%"}
-              gap={"5px"}
-              cursor="pointer"
-              alignItems={"center"}
-            >
-              <img
-                style={{ width: "18px", height: "12px" }}
-                src={exec}
-                alt="view" />
-              <Typography style={{ color: "#707070" }} fontSize="12px">
-                {workplan?.status === 'DEACTIVATED' ? 'Activate' : 'Deactivate'}
-              </Typography>
-            </Box>}
-            {!AuthData?.userDetails?.role.includes('Support') &&
-             <Box
-              sx={{ cursor: "pointer" }}
-              onClick={(e) => {
-                e.stopPropagation()
-                handleClickOpenDynamic(workplan);
-              }}
-              display="flex"
-              width={"100%"}
-              gap={"5px"}
-              cursor="pointer"
-              alignItems={"center"}
-            >
-              <img
-                style={{ width: "18px", height: "12px" }}
-                src={exec}
-                alt="view" />
-              <Typography style={{ color: "#707070" }} fontSize="12px">
-                {workplan?.dynamic_update ? 'Static' : 'Dynamic'}
-              </Typography>
-            </Box>}
-            {CheckIsItAccessible("delete", "workplan") && workplan?.disable_action === false && !workplan?.data?.is_shared  &&
+            )}
+
+            {CheckIsItAccessible("delete", "workplan") && workplan?.disable_action === false && !workplan?.data?.is_shared  && (
               <Box
                 sx={{ cursor: "pointer" }}
                 onClick={(e) => {
@@ -396,10 +385,9 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                   Delete
                 </Typography>
               </Box>
-            }
+            )}
           </Box>
         </Box>
-
       </Popover>
     </>
   );
