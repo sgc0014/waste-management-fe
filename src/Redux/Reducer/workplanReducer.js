@@ -430,7 +430,8 @@ const initialState = {
   containersCountLoading: false,
   plannedContainerCount:0,
   dynamicUpdate:false,
-  allWorkplanList:[]
+  allWorkplanList:[],
+  activeWpTab:'all'
 };
 
 const workplanReducer = (state = initialState, action) => {

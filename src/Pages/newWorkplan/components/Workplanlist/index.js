@@ -12,17 +12,21 @@ import WorkplanTab from "./WorkplanTab";
 
 
 function WorkpanReportList({ setWorkplanMode }) {
-  const { cityData } = useSelector((state) => state.workplanReducer);
+  const { cityData, activeWpTab } = useSelector((state) => state.workplanReducer);
 
   const [search, setSearch] = useState("");
-  const [active, setActive] = useState("all");
+
 
   const [selectedCity, setSelectedCity] = useState([]);
   const [selectedStatus, setSelectedStatus] = useState([]);
   console.log("location", cityData);
 
   const dispatch = useDispatch();
-
+const setActive = (value)=>{
+  dispatch(setWorkplanAllFilter({
+    activeWpTab:value
+  }))
+}
   const handleChange = (event, value) => {
     dispatch(
       setWorkplanAllFilter({
@@ -35,7 +39,7 @@ function WorkpanReportList({ setWorkplanMode }) {
 
   return (
     <Box mt={"15px"}>
-      <WorkplanTab setActive={setActive} active={active} />
+      <WorkplanTab setActive={setActive} active={activeWpTab} />
       <Card sx={{ height: "100%" }}>
         <WorkpanListHeader
           selectedCity={selectedCity}
