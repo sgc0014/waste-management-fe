@@ -3,7 +3,7 @@ import { styled } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import IconButton from "@mui/material/IconButton";
-import { Typography as MuiTypography } from "@mui/material/";
+import { Typography as MuiTypography, Typography } from "@mui/material/";
 import { red } from "@mui/material/colors";
 import FilterAltIcon from "@mui/icons-material/FilterAlt";
 import Popover from "@mui/material/Popover";
@@ -104,6 +104,7 @@ export default function CardOverview({
     selectedWorkplan,
     placeCollected,
     placeNotCollected,
+    workplanPlanned
   } = useSelector((state) => state.filterReducer);
   const { allWorkplanList } = useSelector((state) => state.workplanReducer);
 
@@ -1082,6 +1083,17 @@ export default function CardOverview({
                 sx={{ p: 1, maxHeight: "340px", overflow: "auto" }}
                 flexDirection={"column"}
               >
+                   <Box color="black" display={'flex'} gap={'7px'} alignItems={'center'}>
+                <Button onClick={()=>{
+                  dispatch(setAllFilter({workplanPlanned:['planned']}))
+                }} color={workplanPlanned.includes("planned") ?'primary':'inherit'} variant="outlined"><Typography textTransform={'capitalize'}> Planned</Typography></Button>
+                <Button onClick={()=>{
+                  dispatch(setAllFilter({workplanPlanned:['unplanned']}))
+                }} color={workplanPlanned.includes("unplanned") ?'primary':'inherit'}  variant="outlined"><Typography textTransform={'capitalize'}> UnPlanned</Typography></Button>
+                <Button onClick={()=>{
+                  dispatch(setAllFilter({workplanPlanned:['all']}))
+                }} color={workplanPlanned.includes("all") ?'primary':'inherit'}  variant="outlined"><Typography textTransform={'capitalize'}> All</Typography></Button>
+                </Box>
                 <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
                   <FormLabel>{translate("Workplan")}</FormLabel>
                   <Select

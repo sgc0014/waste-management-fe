@@ -1522,7 +1522,8 @@ export const containerFilterQueryParams = (
     selectedWorkplan,
     workplanMode,
     selectedWorkplanId,
-    selectedCollectionReason
+    selectedCollectionReason,
+    workplanPlanned
   } = filterState;
 
   const { Cities } = getState().cityReducer;
@@ -1635,6 +1636,10 @@ export const containerFilterQueryParams = (
       selectedCollectionReason
         ? selectedCollectionReason.join(":")
         : null,
+    workplanPlanned:
+      workplanPlanned
+        ? workplanPlanned.join(":")
+        : null,
   };
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -1689,6 +1694,9 @@ export const containerFilterQueryParams = (
     : undefined;
   const finalSelectedCollectionReason = !!selectedCollectionReason.length
     ? selectedCollectionReason.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalWorkplanPlanned = !!workplanPlanned.length
+    ? workplanPlanned.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
   const finalVechile =
@@ -1849,7 +1857,8 @@ export const containerFilterQueryParams = (
     show_only_status: finalShowStatus ? "'" + finalShowStatus + "'" : undefined,
     containerConnectivity: finalContainerConnectivity ? "'" + finalContainerConnectivity + "'" : undefined,
     country: userCountry ?? "Israel",
-    collection_reason: finalSelectedCollectionReason ? "'" + finalSelectedCollectionReason + "'" : undefined
+    collection_reason: finalSelectedCollectionReason ? "'" + finalSelectedCollectionReason + "'" : undefined,
+    planned_unplanned: finalWorkplanPlanned ? "'" + finalWorkplanPlanned + "'" : undefined
     
   };
 
@@ -4523,6 +4532,7 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     selectedWorkplan:  getDataFromQuery("selectedWorkplan"),
     selectedWorkplanId:  getDataFromQuery("selectedWorkplanId"),
     workplanMode:getDataFromQuery("workplanMode", false, true),
+    workplanPlanned: getDataFromQuery("workplanPlanned") ? !getDataFromQuery("workplanPlanned")?.find(el => el?.includes('all')) ? getDataFromQuery("workplanPlanned") : null : null,
    
     group_by:
       getDataFromQuery("groupByName", false) &&
