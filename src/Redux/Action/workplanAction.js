@@ -1425,7 +1425,7 @@ export const executeWorkplanFail = (value) => {
   };
 };
 
-export const fetchWorkplan = (noLoading,shared) => async (dispatch, getState) => {
+export const fetchWorkplan = (noLoading,shared='all') => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
     const {
@@ -1495,9 +1495,7 @@ export const fetchWorkplan = (noLoading,shared) => async (dispatch, getState) =>
           : undefined,
         assigned_vehicles: finalVehicle,
         assigned_drivers: finalDriver,
-        view_shared:shared === 'all' || shared !== 'user' ? true :shared === 'shared' ? false:undefined,
-        view_shared_only:shared === 'shared' ? true : undefined,
-        listType:shared
+        listType:shared ? shared : 'all'
       },
     });
     console.log("workplanlist", data);
