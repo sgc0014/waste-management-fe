@@ -210,7 +210,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
             flexDirection={"column"}
             gap={"10px"}
             alignItems={"center"}
-            p={"5px 10px"}
+            p={"10px 10px"}
           >
             {CheckIsItAccessible("view", "workplan") && (
               <Box
@@ -262,7 +262,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
               </Box>
             )}
 
-            {!AuthData?.userDetails?.role.includes("Support") &&
+            {!AuthData?.userDetails?.role.includes("Support")  &&  workplan?.disable_action === false && !workplan?.data?.is_shared  &&
               (!workplan?.end_date ||
                 moment(workplan?.end_date).isAfter(
                   moment().format("YYYY-MM-DD")
@@ -289,7 +289,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                   </Typography>
                 </Box>
               )}
-            {!AuthData?.userDetails?.role.includes("Support") && (
+            {!AuthData?.userDetails?.role.includes("Support") &&  workplan?.disable_action === false && !workplan?.data?.is_shared  && (
               <Box
                 sx={{ cursor: "pointer" }}
                 onClick={(e) => {
@@ -314,7 +314,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
                 </Typography>
               </Box>
             )}
-            <Box
+          { workplan?.disable_action === false && !workplan?.data?.is_shared  &&  <Box
               sx={{ cursor: "pointer" }}
               onClick={(e) => {
                 e.stopPropagation();
@@ -335,9 +335,9 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
               <Typography style={{ color: "#707070" }} fontSize="12px">
                 Share
               </Typography>
-            </Box>
+            </Box>}
 
-            {!AuthData?.userDetails?.role.includes("Support") && (
+            {!AuthData?.userDetails?.role.includes("Support") &&  workplan?.disable_action === false && !workplan?.data?.is_shared  && (
               <Box
                 sx={{ cursor: "pointer" }}
                 onClick={(e) => {
