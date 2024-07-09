@@ -204,7 +204,7 @@ export default function Share({
 }) {
   console.log("share modal", page);
 
-  const { dashboardType } = useSelector((state) => state.filterReducer);
+  const { dashboardType,workplanMode } = useSelector((state) => state.filterReducer);
   const { group_by } = useSelector((state) => state.filterReducer);
 
   const [open, setOpen] = React.useState(false);
@@ -490,10 +490,50 @@ export default function Share({
           handleClose();
         });
     } else {
+      if(workplanMode){
+        axios1
+        .post(
+          reportType === "detailed" 
+         ? allEvents && allowAll && type === "csv"
+              ? "/api/container/view_by_wp/details_report/download"
+              : "/api/container/view_by_wp/details_report/download"
+            : reportType === "main"
+            ? allEvents && allowAll && type === "csv"
+              ? "/api/container/view_by_wp/main_report/download"
+              : "/api/container/view_by_wp/main_report/download"
+            : reportType === "summary"
+            ? allEvents && allowAll && type === "csv"
+              ? "/api/container/view_by_wp/summary_report/download"
+              : "/api/container/view_by_wp/summary_report/download"
+            : "/api/container/view_by_wp/summary_report/download",
+          {
+            ...finalQuery,
+            all_event: allEvents && allowAll ? true : false,
+          }
+        )
+        .then((res) => {
+          if (
+            (reportType === "detailed" || reportType === "summary") &&
+            allEvents &&
+            allowAll &&
+            type === "csv"
+          ) {
+            toast.success(
+              "File being generated. You will receive an email soon."
+            );
+          } else {
+            toast.success("Email sent successfully");
+          }
+
+          handleClose();
+        });
+        
+        return
+      }
       axios1
         .post(
-          reportType === "detailed"
-            ? allEvents && allowAll && type === "csv"
+          reportType === "detailed" 
+         ? allEvents && allowAll && type === "csv"
               ? "/api/container/container_detail_status_report/download"
               : "/api/container/container_detail_status_report/download"
             : reportType === "summaryCity"

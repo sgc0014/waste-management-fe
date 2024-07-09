@@ -38,6 +38,7 @@ import DeleteAllSiteTypeModal from './DeleteAllSiteTypeModal';
 import DeleteSiteTypeModal from './DeleteSiteTypeModal';
 import FilterSiteTypeModal from './FilterSiteTypeModal';
 import ViewSiteTypeModal from './ViewSiteTypeModal';
+import ListTab from '@/Components/ListTab';
 
 let PageSize = 10;
 
@@ -97,6 +98,7 @@ function Zones() {
   const [queryString, setQueryString] = useState('');
   const [searchString, setSearchString] = useState('');
   const [paginationMode, setPaginationMode] = useState('');
+  const [active, setActive] = useState('all');
   const debouncedSearch = useDebounce(searchString, 600);
 
   //Start  Display Data
@@ -170,7 +172,7 @@ function Zones() {
         }
         setSiteTypes([response.data]);
         // setallSiteTypes(response);
-        dispatch(getSiteTypesList(currentPage, PageSize));
+        dispatch(getSiteTypesList(currentPage, PageSize,'','',active));
       })
       .catch((error) => {
         toast.error(error?.response?.data?.detail);
@@ -210,7 +212,7 @@ function Zones() {
         toast.success('Site Type Deleted Successfully.');
         handleDeleteModalClose();
         handleEditClose();
-        dispatch(getSiteTypesList(currentPage, PageSize));
+        dispatch(getSiteTypesList(currentPage, PageSize,'','',active));
         clearAllCheckbox();
       });
   }
@@ -279,7 +281,7 @@ function Zones() {
       )
       .then((response) => {
         setSiteTypes([response.data]);
-        dispatch(getSiteTypesList(currentPage, PageSize));
+        dispatch(getSiteTypesList(currentPage, PageSize,'','',active));
         toast.success('Site Type Updated Successfully.');
         handleEditClose();
       });
@@ -340,15 +342,15 @@ function Zones() {
   };
 
   useEffect(() => {
-    dispatch(getSiteTypesList(currentPage, PageSize, queryString, debouncedSearch));
+    dispatch(getSiteTypesList(currentPage, PageSize, queryString, debouncedSearch,active));
     setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch, browserLocation]);
+  }, [debouncedSearch, browserLocation,active]);
 
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      dispatch(getSiteTypesList(page, PageSize, queryString, searchString));
+      dispatch(getSiteTypesList(page, PageSize, queryString, searchString,active));
     }
   };
 
@@ -370,13 +372,13 @@ function Zones() {
       queryString += '&customer=' + tempCustomers.join(',');
     }
     setQueryString(queryString);
-    dispatch(getSiteTypesList(currentPage, PageSize, queryString, searchString));
+    dispatch(getSiteTypesList(currentPage, PageSize, queryString, searchString,active));
     setFilterModal(false);
   };
 
   useEffect(() => {
     if (SuccessDeleteSelectedSiteType === 204) {
-      dispatch(getSiteTypesList(currentPage, PageSize));
+      dispatch(getSiteTypesList(currentPage, PageSize,'','',active));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -416,6 +418,15 @@ function Zones() {
               <Header />
             </Col>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Site Types", value: "all" },
+                  { title: "My Site Types", value: "user" },
+                  { title: "Shared Site Types", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
@@ -581,10 +592,10 @@ function Zones() {
                                           {translate('View')}
                                         </Dropdown.Item>
                                       )}
-                                      {CheckIsItAccessible(
+                                      {data.disable_action === false &&CheckIsItAccessible(
                                         'change',
-                                        'zonetype'
-                                      ) && (
+                                        'sitetype'
+                                      ) && data?.disable_action === false (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {
@@ -594,18 +605,18 @@ function Zones() {
                                           {translate('Edit')}
                                         </Dropdown.Item>
                                       )}
-                                      {(roles.indexOf(AuthData?.role) !== -1 &&
+                                      {((roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'location'
+                                          'sitetype'
                                         )) ||
                                       (AuthData?.role === 'customer' &&
                                         AuthData?.user_id ===
                                           data?.created_by?.id &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'location'
-                                        )) ? (
+                                          'sitetype'
+                                        ))) && data?.disable_action === false ? (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {

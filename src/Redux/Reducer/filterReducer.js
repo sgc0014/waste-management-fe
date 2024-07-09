@@ -196,6 +196,10 @@ const initialState = {
       name: "Dumpster ID",
       value: "lift_serial",
     },
+    {
+      name: "Container class",
+      value: "container_class",
+    },
   ],
   vehicleTypeWeightOptions: [
     {
@@ -700,7 +704,29 @@ const initialState = {
     {name:'Online',value:'Online'},
     {name:'Offline',value:'Offline'},
   ],
-  selectedContainerConnectivity:[]
+  selectedContainerConnectivity:[],
+  containerClass:[
+    {name:'ON_THE_GROUND',value:'ON_THE_GROUND'},
+    {name:'UNDER_GROUND',value:'UNDER_GROUND'},
+  ],
+  selectedContainerClass:[],
+  selectedWorkplan:[],
+  workplanMode:false,
+  totalWorkplanRespose:[],
+  collectedRespose:[],
+  collectedPlaceResponse:[],
+  totalCollectionReasonResponse:[],
+    totalPlanned:[],
+collected:[],
+notCollected:[],
+placeCollected:[],
+placeNotCollected:[],
+collectionReason:[],
+averagePlannedCollection:[],
+averageActualCollection:[],
+averageNotCollected:[],
+selectedWorkplanId:[],
+selectedCollectionReason:[]
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -830,6 +856,9 @@ const filterReducer = (state = initialState, action) => {
         selectPickup: initialState.selectPickup,
         selectedContainerConnectivity: initialState.selectedContainerConnectivity,
         containerConnectivity: initialState.containerConnectivity,
+        selectedContainerClass: initialState.selectedContainerClass,
+        selectedWorkplan:[],
+
         
       };
     case REMOVE_FILTER_DATA:

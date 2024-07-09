@@ -86,7 +86,7 @@ export const getRegionTypesListByCustomer =
 
 // Get zone types
 export const getRegionTypesList =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "",listType='all') =>
   (dispatch) => {
     const pageNo = (page - 1) * page_size;
     axios
@@ -94,6 +94,7 @@ export const getRegionTypesList =
         "/region/allRegionTypes/?" +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
+          (listType ? `&listType=${listType}` : ``) +
           (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
       )
       .then((response) => dispatch(getAllRegionTypes(response.data)));
@@ -105,7 +106,7 @@ export const getAllRegionTypes = (allZoneTypes) => {
 
 // Get zones
 export const getRegionList =
-  (page, page_size, queryString = "", searchString = "", filterData) =>
+  (page, page_size, queryString = "", searchString = "", filterData,listType) =>
   (dispatch) => {
     console.log("filterData", filterData);
 
@@ -113,6 +114,7 @@ export const getRegionList =
     let baseurl =
       `/region/allRegions/?` +
       (searchString ? `&q=${searchString}` : ``) +
+      (listType ? `&listType=${listType}` : ``) +
       (filterData?.siteIds && filterData?.siteIds?.length > 0
         ? `&site_id=${filterData?.siteIds}`
         : ``) +

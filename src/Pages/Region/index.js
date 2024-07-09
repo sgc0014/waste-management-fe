@@ -63,6 +63,7 @@ import {
   getRegionTypesList,
   handleDownloadCsv,
 } from "@/Redux/Action/regionAction.js";
+import ListTab from "@/Components/ListTab.js";
 let PageSize = 10;
 
 function Location() {
@@ -151,6 +152,7 @@ function Location() {
   const debouncedSearch = useDebounce(searchString, 600);
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const [initial, setInitial] = useState(false);
+  const [active, setActive] = useState('all');
 
   const handleSaveLocationGroup = () => {
     if (locationGroup !== "") {
@@ -189,7 +191,7 @@ function Location() {
             city: selectedFilterCity.map((el) => el?.id),
             location: selectedFilterLocation.map((el) => el?.id),
             customer_id: customerIds,
-          })
+          },active)
         );
         dispatch(setInitialVal());
         clearAllCheckbox();
@@ -230,7 +232,7 @@ function Location() {
         location: selectedFilterLocation.map((el) => el?.id),
         region_type: LocationTypeFilter,
         customer_id: customerIds,
-      })
+      },active)
     );
     setFilterModal(false);
   };
@@ -249,17 +251,17 @@ function Location() {
         city: selectedFilterCity.map((el) => el?.id),
         location: selectedFilterLocation.map((el) => el?.id),
         customer_id: customerIds,
-      })
+      },active)
     );
     setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch]);
+  }, [debouncedSearch,active]);
 
   const resetFilter = () => {
     setCreatedByFilter("");
     setLocationTypeFilter("");
     setFilterModal(false);
-    dispatch(getRegionList(currentPage, PageSize, "", ""));
+    dispatch(getRegionList(currentPage, PageSize, "", "",null,active));
   };
 
   useEffect(() => {
@@ -273,7 +275,7 @@ function Location() {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: customerIds,
-        })
+        },active)
       );
       setVisibilityEditLocationModel(false);
       // it's for reseting object.
@@ -349,7 +351,7 @@ function Location() {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: customerIds,
-        })
+        },active)
       );
     } else if (
       SuccessAddRegion.status === 409 ||
@@ -381,7 +383,7 @@ function Location() {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: customerIds,
-        })
+        },active)
       );
     } else if (
       SuccessUpdateRegion.status === 409 ||
@@ -516,7 +518,7 @@ function Location() {
             city: selectedFilterCity.map((el) => el?.id),
             location: selectedFilterLocation.map((el) => el?.id),
             customer_id: customerIds,
-          })
+          },active)
         );
         handleMultipleDeleteModalClose();
         dispatch(setInitialVal());
@@ -556,7 +558,7 @@ function Location() {
           city: selectedFilterCity.map((el) => el?.id),
           location: selectedFilterLocation.map((el) => el?.id),
           customer_id: customerIds,
-        })
+        },active)
       );
     }
   };
@@ -579,7 +581,7 @@ function Location() {
         city: selectedFilterCity.map((el) => el?.id),
         location: selectedFilterLocation.map((el) => el?.id),
         customer_id: customerIds,
-      })
+      },active)
     );
   };
 
@@ -690,12 +692,21 @@ function Location() {
           <CSVModule
             visibility={uploadCsvVisible}
             setVisibility={setUploadCsvVisible}
-            onSuccess={() => dispatch(getRegionList(currentPage, PageSize))}
+            onSuccess={() => dispatch(getRegionList(currentPage, PageSize, "", "",null,active))}
             uploadURL={"/region/uploadRegionCSV/"}
             downloadURL={"region/download_file/region_template.csv"}
           />
           <Row>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Regions", value: "all" },
+                  { title: "My Regions", value: "user" },
+                  { title: "Shared Regions", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left" id>
@@ -881,7 +892,7 @@ function Location() {
                           return (
                             <tr key={index}>
                               <td style={getLanguageBasedAlignmentTable()}>
-                                {
+                                { data?.disable_action === false &&
                                   <Form.Check
                                     className="table-check-box"
                                     aria-label="option 1"
@@ -1000,7 +1011,7 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible("change", "region") ? (
+                                    {CheckIsItAccessible("change", "region") && data?.disable_action === false? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
@@ -1015,7 +1026,7 @@ function Location() {
                                       ""
                                     )}
 
-                                    {CheckIsItAccessible("delete", "region") ? (
+                                    {CheckIsItAccessible("delete", "region") && data?.disable_action === false ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           setLocationDetailsForDelete(data);

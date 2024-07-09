@@ -81,13 +81,14 @@ export const handleDownloadCsv = async (setExporting) => {
 
 // Get all vehicles
 export const getAllVehicles =
-  (page, page_size, queryString = "", searchString = "",filterData) =>
+  (page, page_size, queryString = "", searchString = "",filterData,listType) =>
     (dispatch) => {
       const pageNo = (page - 1) * page_size;
       let baseurl =
         `/fleet/allVehicles/?` +
         queryString +
         (searchString ? `&q=${searchString}` : ``) +
+        (listType ? `&listType=${listType}` : ``) +
         (filterData?.siteIds && filterData?.siteIds?.length > 0
           ? `&site_id=${filterData?.siteIds}`
           : ``) +
@@ -190,7 +191,7 @@ export const getAllVehicleGroupByCustomer =
 
 // Get all vehicle groups
 export const getAllVehicleGroups =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "",listType='all') =>
     (dispatch) => {
       const pageNo = (page - 1) * page_size;
       axios
@@ -198,6 +199,7 @@ export const getAllVehicleGroups =
           `/fleet/allVehicleGroup/?` +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
+          (listType ? `&listType=${listType}` : ``) +
           (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
         )
         .then((response) => dispatch(getAllVehicleGroupsResponse(response.data)));

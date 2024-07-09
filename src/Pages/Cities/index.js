@@ -66,6 +66,7 @@ import { postAddOperatorToCity } from "./../../Redux/Action/cityAction";
 import { translate } from "../../helpers/common";
 import DeleteAllCityModal from "./DeleteAllCityModal";
 import { getAllVehicleByCustomer } from "@/Redux/Action/fleetTypeAction";
+import ListTab from "@/Components/ListTab";
 
 let PageSize = 10;
 
@@ -169,6 +170,7 @@ function Cities() {
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [active, setActive] = useState('all');
 
   useEffect(() => {
     if (CheckboxList) {
@@ -198,8 +200,8 @@ function Cities() {
 
   useEffect(() => {
     // dispatch(setInitialVal());
-    dispatch(getAllCities(currentPage, PageSize, "", debouncedSearch));
-  }, [browserLocation, debouncedSearch]);
+    dispatch(getAllCities(currentPage, PageSize, "", debouncedSearch,null,active));
+  }, [browserLocation, debouncedSearch,active]);
 
   useEffect(() => {
     if (Object.keys(allCity).includes("results") && initial) {
@@ -292,7 +294,7 @@ function Cities() {
     if (successAddedCities.status === 201) {
       toast.success("City created successfully");
       setCurrentPage(1);
-      dispatch(getAllCities(currentPage, PageSize, "", ""));
+      dispatch(getAllCities(currentPage, PageSize, "", "",null,active));
       dispatch(setInitialVal());
       setaddCityshow(false);
     } else if (successAddedCities?.data?.detail) {
@@ -303,7 +305,7 @@ function Cities() {
   useEffect(() => {
     if (currentAction === "GET_UPDATED_CITY_DETAILS") {
       toast.success("City updated successfully");
-      dispatch(getAllCities(currentPage, PageSize, "", ""));
+      dispatch(getAllCities(currentPage, PageSize, "", "",null,active));
       dispatch(getCityDetails(ActionId));
       dispatch(setInitialVal());
       editCityHandleClose();
@@ -390,7 +392,7 @@ function Cities() {
   useEffect(() => {
     if (successDeletedCity === 204) {
       toast.success("City deleted successfully");
-      dispatch(getAllCities(currentPage, PageSize, "", ""));
+      dispatch(getAllCities(currentPage, PageSize, "", "",null,active));
       setshowDeleteModal(false);
       dispatch(setInitialVal());
       // clearAllCheckbox();
@@ -744,14 +746,14 @@ function Cities() {
     if (page !== currentPage) {
       setCurrentPage(page);
       if (paginationMode === "search") {
-        dispatch(getAllCities(page, PageSize, "", searchString));
+        dispatch(getAllCities(page, PageSize, "", searchString,null,active));
         return;
       }
       if (paginationMode === "filter") {
-        dispatch(getAllCities(page, PageSize, queryString, ""));
+        dispatch(getAllCities(page, PageSize, queryString, "",null,active));
         return;
       }
-      dispatch(getAllCities(page, PageSize));
+      dispatch(getAllCities(page, PageSize, "", "",null,active));
     }
   };
 
@@ -948,6 +950,7 @@ function Cities() {
                   </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
+               
                   <div className="dashboard-table-box">
                     <div className="dashboard-table customers-list-table">
                       <Table responsive>
@@ -1161,6 +1164,15 @@ function Cities() {
 
           <Row>
             <Col xl={4} lg={12} md={4}>
+            <ListTab
+                tabs={[
+                  { title: "All Cities", value: "all" },
+                  { title: "My Cities", value: "user" },
+                  { title: "Shared Cities", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
                   {CheckIsItAccessible("add", "city") && (
@@ -1209,6 +1221,7 @@ function Cities() {
                     </div>
                   </div>
                 </div>
+                
                 <div className="zone-list">
                   <ul className="zone-list-data">
                     <li style={{ alignItems: "center" }}>

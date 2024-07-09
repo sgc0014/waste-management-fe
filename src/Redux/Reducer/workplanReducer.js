@@ -428,7 +428,10 @@ const initialState = {
   assigned_vehicle: [],
   assigned_driver: [],
   containersCountLoading: false,
-  plannedContainerCount:0
+  plannedContainerCount:0,
+  dynamicUpdate:false,
+  allWorkplanList:[],
+  activeWpTab:'all'
 };
 
 const workplanReducer = (state = initialState, action) => {

@@ -78,6 +78,7 @@ import {
   getAllSitesWithLimitedData,
 } from "@/Redux/Action/siteAction.js";
 import { getAllVehicleLimited } from "@/Redux/Action/fleetAction.js";
+import ListTab from "@/Components/ListTab.js";
 let PageSize = 10;
 
 function Location() {
@@ -150,6 +151,8 @@ function Location() {
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [active, setActive] = useState('all');
+
 
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
     useState([]);
@@ -215,7 +218,7 @@ function Location() {
     let queryString = generateQueryString(queryObject);
 
     setQueryString(queryString);
-    dispatch(getLocationDetail(currentPage, PageSize, queryString, debouncedSearch));
+    dispatch(getLocationDetail(currentPage, PageSize, queryString, debouncedSearch,null,active));
     setFilterModal(false);
   };
 
@@ -225,10 +228,10 @@ function Location() {
   };
 
   useEffect(() => {
-    dispatch(getLocationDetail(currentPage, PageSize, queryString, debouncedSearch));
+    dispatch(getLocationDetail(currentPage, PageSize, queryString, debouncedSearch,null,active));
     setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch]);
+  }, [debouncedSearch,active]);
 
   useEffect(() => {
     // setCurrentPage(page);
@@ -263,13 +266,13 @@ function Location() {
     setCreatedByFilter("");
     setLocationTypeFilter("");
     setFilterModal(false);
-    dispatch(getLocationDetail(currentPage, PageSize, "", ""));
+    dispatch(getLocationDetail(currentPage, PageSize, "", "",active));
   };
 
   useEffect(() => {
     if (successUpdateLocation) {
       toast.success(translate("Location_Updated_Sucessfully."));
-      dispatch(getLocationDetail(currentPage, PageSize, "", ""));
+      dispatch(getLocationDetail(currentPage, PageSize, "", "",active));
       setVisibilityEditLocationModel(false);
       // it's for reseting object.
       dispatch({ type: EDIT_LOCATION_FAILED, payload: {} });
@@ -368,7 +371,7 @@ function Location() {
       }
       CheckIsItAccessible("assignCustomer", "customer") &&
         dispatch(getAllCustomerNamesList());
-      dispatch(getLocationDetail(currentPage, PageSize, "", ""));
+      dispatch(getLocationDetail(currentPage, PageSize, "", "",active));
     } else if (
       successAddLocation.status === 409 ||
       successAddLocation.status === 404 ||
@@ -436,7 +439,7 @@ function Location() {
 
   useEffect(() => {
     if (deleteLocationById === 204) {
-      dispatch(getLocationDetail(currentPage, PageSize, "", ""));
+      dispatch(getLocationDetail(currentPage, PageSize, "", "",active));
       // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success(translate("Location Successfully Deleted"));
@@ -505,7 +508,7 @@ function Location() {
   useEffect(() => {
     if (successSelectedDeleteLocation === 204) {
       toast.success(translate("Location_deleted_successfully"));
-      dispatch(getLocationDetail(currentPage, PageSize, "", "", orderByAsc));
+      dispatch(getLocationDetail(currentPage, PageSize, "", "", orderByAsc,active));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
       dispatch(setInitialVal());
@@ -516,7 +519,7 @@ function Location() {
     if (page !== currentPage) {
       setCurrentPage(page);
       dispatch(
-        getLocationDetail(page, PageSize, queryString, searchString, orderByAsc)
+        getLocationDetail(page, PageSize, queryString, searchString, orderByAsc,active)
       );
     }
   };
@@ -532,7 +535,7 @@ function Location() {
   const onSortByClick = () => {
     setOrderByAsc(!orderByAsc);
     dispatch(
-      getLocationDetail(currentPage, PageSize, queryString, debouncedSearch, !orderByAsc)
+      getLocationDetail(currentPage, PageSize, queryString, debouncedSearch, !orderByAsc,active)
     );
   };
 
@@ -540,6 +543,7 @@ function Location() {
 
   return (
     <LayoutContainer>
+    
       <div className="dashboard-view">
         <Container fluid>
           <Row>
@@ -605,12 +609,22 @@ function Location() {
           <CSVModule
             visibility={uploadCsvVisible}
             setVisibility={setUploadCsvVisible}
-            onSuccess={() => dispatch(getLocationDetail(currentPage, PageSize))}
+            onSuccess={() => dispatch(getLocationDetail(currentPage, PageSize,'','',active))}
             uploadURL={"/location/uploadLocationCSV/"}
             downloadURL={"location/download_file/location_template.csv"}
           />
           <Row>
+
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Locations", value: "all" },
+                  { title: "My Locations", value: "user" },
+                  { title: "Shared Locations", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left" id>
@@ -655,7 +669,7 @@ function Location() {
                           <span>{CheckboxListCount}</span>
                           {translate("Selected")}
                         </div>
-                        {CheckIsItAccessible("delete", "location") && (
+                        {CheckIsItAccessible("delete", "location") &&  (
                           <Button
                             className="btn-delete"
                             variant=""

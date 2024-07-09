@@ -56,6 +56,7 @@ import { AddContainerDialog } from "../Container/AddContainerDialog.js";
 import { FilterContainerTypeDialog } from "./FilterContainerTypeDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
+import ListTab from "@/Components/ListTab.js";
 
 const Test = () => {
   const dispatch = useDispatch();
@@ -99,6 +100,8 @@ const Test = () => {
   const [manufacture, setManufacture] = useState([]);
   const [searchString, setSearchString] = useState("");
   const debouncedSearch = useDebounce(searchString, 600);
+  const [active, setActive] = useState('all');
+
 
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
@@ -165,7 +168,7 @@ const Test = () => {
       debouncedSearch
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch]);
+  }, [debouncedSearch,active]);
 
   useEffect(() => {
     if(allContainerCategory.length === 0){
@@ -202,7 +205,8 @@ const Test = () => {
       shapeId,
       manufactureId,
       createdBy,
-      debouncedSearch
+      debouncedSearch,
+      active
     )
       .then((response) => {
         dispatch({
@@ -312,7 +316,8 @@ const Test = () => {
       shapeId,
       manufactureId,
       createdBy,
-      debouncedSearch
+      debouncedSearch,
+      active
     )
       .then((response) => {
         dispatch({
@@ -387,6 +392,16 @@ const Test = () => {
           </Row>
           <Row>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Container Types", value: "all" },
+                  { title: "My Container Types", value: "user" },
+                  { title: "Shared Container Types", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
@@ -571,7 +586,7 @@ const Test = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible(
+                                  {item?.disable_action === false &&CheckIsItAccessible(
                                     "change",
                                     "containertype"
                                   ) ? (
@@ -586,7 +601,7 @@ const Test = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible(
+                                  {item?.disable_action === false &&CheckIsItAccessible(
                                     "delete",
                                     "containertype"
                                   ) ? (

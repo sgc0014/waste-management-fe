@@ -65,6 +65,7 @@ import { Switch } from '@mui/material'
 import { AddDriver } from './AddDriver'
 import { CurrencyInput } from '../../Components/Currency'
 import { INVITE_DRIVER, SET_DRIVER_PASSWORD } from '../../Redux/Action/types'
+import ListTab from '@/Components/ListTab'
 let PageSize = 10
 
 function Drivers (props) {
@@ -132,6 +133,8 @@ function Drivers (props) {
   const debouncedSearch = useDebounce(searchString, 600)
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false)
   const [exporting, setExporting] = useState(false);
+  const [active, setActive] = useState('all');
+
 
   const { Vehicles } = useSelector(state => state.fleetReducer)
   const {
@@ -161,24 +164,24 @@ function Drivers (props) {
   }, [InviteDriver])
 
   useEffect(() => {
-    dispatch(getDrivers(1, PageSize, '', debouncedSearch))
+    dispatch(getDrivers(1, PageSize, '', debouncedSearch,active))
     setPaginationMode('search')
     // dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch, browserLocation])
+  }, [debouncedSearch, browserLocation,active])
 
   const hanldePageChange = page => {
     if (page !== currentPage) {
       setCurrentPage(page)
       if (paginationMode === 'search') {
-        dispatch(getDrivers(page, PageSize, '', searchString))
+        dispatch(getDrivers(page, PageSize, '', searchString,active))
         return
       }
       if (paginationMode === 'filter') {
-        dispatch(getDrivers(page, PageSize, queryString, ''))
+        dispatch(getDrivers(page, PageSize, queryString, '',active))
         return
       }
-      dispatch(getDrivers(page, PageSize))
+      dispatch(getDrivers(page, PageSize,null,null,active))
     }
   }
 
@@ -295,7 +298,7 @@ function Drivers (props) {
       setViewDriverModalShow(false)
       setDriverID('')
       dispatch(setInitialVal())
-      dispatch(getDrivers(page, PageSize, ''))
+      dispatch(getDrivers(page, PageSize, '',null,active))
       setDriverData({
         email: '',
         first_name: '',
@@ -317,7 +320,7 @@ function Drivers (props) {
   useEffect(() => {
     if (deletedDriver === 204) {
       toast.success('Driver Deleted Successfully')
-      dispatch(getDrivers(page, PageSize, ''))
+      dispatch(getDrivers(page, PageSize, '',null,active))
       setEditDriverModalShow(false)
       setDeleteDriverModalShow(false)
       setViewDriverModalShow(false)
@@ -574,8 +577,9 @@ function Drivers (props) {
   }
 
   const handleSingleChecked = (e, id) => {
-    setCheckboxList({ ...CheckboxList, [id]: e.target.checked })
-  }
+       setCheckboxList({ ...CheckboxList, [id]: e.target.checked })
+
+   }
 
   const clearAllCheckbox = () => {
     setCheckboxList([])
@@ -594,7 +598,7 @@ function Drivers (props) {
 
   useEffect(() => {
     if (SuccessDeleteDriver === 204) {
-      dispatch(getDrivers(page, PageSize, ''))
+      dispatch(getDrivers(page, PageSize, '',null,active))
       setShowMultipleDeleteModal(false)
       // dispatch(setInitialVal());
       clearAllCheckbox()
@@ -634,7 +638,7 @@ function Drivers (props) {
       queryString += '&customer=' + tempCustomers.join(',')
     }
     setQueryString(queryString)
-    dispatch(getDrivers(1, PageSize, queryString))
+    dispatch(getDrivers(1, PageSize, queryString,null,active))
     setShowFilterModal1(false)
   }
 
@@ -687,6 +691,15 @@ function Drivers (props) {
 
           <Row>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Drivers", value: "all" },
+                  { title: "My Drivers", value: "user" },
+                  { title: "Shared Drivers", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className='dashboard-table-box'>
                 <div className='table-top'>
                   <div className='table-top-left'>
@@ -953,7 +966,7 @@ function Drivers (props) {
                           : 'row'
                     }}
                   >
-                    {buttonVisible ? (
+                    {buttonVisible  ? (
                       <div className='delete-items'>
                         <button>
                           <span>{CheckboxListCount}</span>
@@ -1418,7 +1431,7 @@ function Drivers (props) {
                                         {translate('View')}
                                       </Dropdown.Item>
                                     )}
-                                    {CheckIsItAccessible('change', 'driver') ? (
+                                    {CheckIsItAccessible('change', 'driver') && data?.disable_action === false ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           EditViewGroup('edit', data.id)
@@ -1429,7 +1442,7 @@ function Drivers (props) {
                                     ) : (
                                       ''
                                     )}
-                                    {CheckIsItAccessible('delete', 'driver') ? (
+                                    {CheckIsItAccessible('delete', 'driver') && data?.disable_action === false ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           EditViewGroup('delete', data.id)
@@ -1468,7 +1481,7 @@ function Drivers (props) {
         <CSVModule
           visibility={uploadCsvVisible}
           setVisibility={setUploadCsvVisible}
-          onSuccess={() => dispatch(getDrivers(1, PageSize))}
+          onSuccess={() => dispatch(getDrivers(1, PageSize,null,null,active))}
           uploadURL={'/fleet/uploadDrivercsv/'}
           downloadURL={'fleet/download_file/driver_template.csv'}
         />
