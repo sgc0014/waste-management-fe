@@ -1,51 +1,72 @@
-import { setAllFilter, setFilterControl } from '@/Redux/Action/filterAction';
-import { CheckCircle, Close,Search } from '@mui/icons-material';
-import { Box, Chip, IconButton, Tooltip, Typography,InputAdornment,TextField, } from '@mui/material';
-import { styled } from '@mui/system';
-import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import DriverName from './DriverName';
-import VehiclesComp from './Vehicles';
-import { translate } from '@/helpers/common';
-import { fetchWorkplanLimited } from '@/Redux/Action/workplanAction';
+import { setAllFilter, setFilterControl } from "@/Redux/Action/filterAction";
+import { CheckCircle, Close, Search } from "@mui/icons-material";
+import {
+  Box,
+  Chip,
+  IconButton,
+  Tooltip,
+  Typography,
+  InputAdornment,
+  TextField,
+  Collapse,
+} from "@mui/material";
+import { styled } from "@mui/system";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import DriverName from "./DriverName";
+import VehiclesComp from "./Vehicles";
+import { translate } from "@/helpers/common";
+import { fetchWorkplanLimited } from "@/Redux/Action/workplanAction";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
   return <Chip {...other} />;
 })(({ theme, active }) => ({
-  background: active ? theme.palette.primary.main : '#fff',
-  color: active ? '#fff' : '#7E8299',
+  background: active ? theme.palette.primary.main : "#fff",
+  color: active ? "#fff" : "#7E8299",
   border: active
     ? `1px solid ${theme.palette.primary.main}`
     : `1px solid black`,
-  height: '36px',
-  minWidth: '86px',
-  '&&:hover': {
-    background: active ? theme.palette.primary.main : '#fff'
+  height: "36px",
+  minWidth: "86px",
+  "&&:hover": {
+    background: active ? theme.palette.primary.main : "#fff",
   },
-  '&&:focus': {
-    background: active ? theme.palette.primary.main : '#fff'
-  }
+  "&&:focus": {
+    background: active ? theme.palette.primary.main : "#fff",
+  },
+}));
+const StyledChip1 = styled((props) => {
+  const { ...other } = props;
+  return <Chip {...other} />;
+})(({ theme, active }) => ({
+  background: active ? theme.palette.primary.main : "transparent",
+  color: active ? "#fff" : "#7E8299",
+  border: active
+    ? `1px solid ${theme.palette.primary.main}`
+    : `1px solid transparent`,
+  height: "36px",
+  minWidth: "86px",
 }));
 const Typography1 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  fontWeight: 600
+  fontWeight: 600,
 }));
 const Typography3 = styled(Typography, {
-  shouldForwardProp: (prop) => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '14px',
+  fontSize: "14px",
   fontWeight: 600,
-  lineHeight: '36px'
+  lineHeight: "36px",
 }));
 function Destinations({
   stateDashboardType,
   stateGroupBy,
   setStateGroupBy,
   selectedVechile,
-  setSelectedVechile
+  setSelectedVechile,
 }) {
   const dispatch = useDispatch();
   const {
@@ -57,34 +78,39 @@ function Destinations({
       average,
       totalVechile,
       vechilePerformance,
-      driverPerformance
+      driverPerformance,
     },
-    inputVechiles, input4Vechiles,input2Vechiles,truckWeightVechiles,
+    inputVechiles,
+    input4Vechiles,
+    input2Vechiles,
+    truckWeightVechiles,
     selectedWorkplan,
     selectedWorkplanId,
-    workplanMode
+    workplanMode,
+    workplanPlanned,
   } = useSelector((state) => state.filterReducer);
-  const{allWorkplanList} = useSelector((state) => state.workplanReducer);
+  const { allWorkplanList } = useSelector((state) => state.workplanReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const [active, setActive] = useState(workplanMode && stateDashboardType === 'container' ? 'Workplan' : 'Geographic Analysis');
   const [search, setSearch] = useState('');
 
   useEffect(() => {
-    if(active === 'Workplan' && allWorkplanList &&allWorkplanList.length === 0){
-
-      dispatch(fetchWorkplanLimited())
+    if (
+      active === "Workplan" &&
+      allWorkplanList &&
+      allWorkplanList.length === 0
+    ) {
+      dispatch(fetchWorkplanLimited());
     }
-  }, [active])
-  
-
+  }, [active]);
 
   const filterByList =
-    stateDashboardType === 'truck'
+    stateDashboardType === "truck"
       ? filterBy
-      : stateDashboardType === 'input3'
+      : stateDashboardType === "input3"
       ? input3FilterBy
-      : stateDashboardType === 'weightDisposal'
+      : stateDashboardType === "weightDisposal"
       ? truckWeightFilterBy
       : containerFilterBy;
 
@@ -92,11 +118,11 @@ function Destinations({
 
   useEffect(() => {
     let allOptions =
-      stateDashboardType === 'truck' || stateDashboardType === 'input3'
+      stateDashboardType === "truck" || stateDashboardType === "input3"
         ? [
-            { name:'Geographic Analysis', value: 'geographic' },
-            { name: 'Vehicle/Truck Analysis', value: 'vehicle' },
-            { name: 'Vehicle/Licence Plate', value: 'vehicle_list' }
+            { name: "Geographic Analysis", value: "geographic" },
+            { name: "Vehicle/Truck Analysis", value: "vehicle" },
+            { name: "Vehicle/Licence Plate", value: "vehicle_list" },
           ]
         : stateDashboardType === 'weightDisposal'
         ? [{ name:'Geographic Analysis', value: 'geographic' }]
@@ -129,92 +155,173 @@ function Destinations({
 
       setActive(options[0]?.name);
     }
-  }, [stateDashboardType, options,workplanMode]);
+  }, [stateDashboardType, options, workplanMode]);
 
 
   const measureOptions = [
     {
-      name: 'average',
+      name: "average",
       value: average,
-      label: 'Average'
+      label: "Average",
     },
     {
-      name: 'totalVechile',
+      name: "totalVechile",
       value: totalVechile,
-      label: 'Total Vehicle'
+      label: "Total Vehicle",
     },
     {
-      name: 'vechilePerformance',
+      name: "vechilePerformance",
       value: vechilePerformance,
-      label: 'Vehicle Performance'
-    }
+      label: "Vehicle Performance",
+    },
   ];
   const measureOptions1 = [
     {
-      name: 'average',
+      name: "average",
       value: average,
-      label: 'Average'
+      label: "Average",
     },
 
     {
-      name: 'driverPerformance',
+      name: "driverPerformance",
       value: driverPerformance,
-      label: 'Driver Performance'
+      label: "Driver Performance",
     },
     {
-      name: 'vechilePerformance',
+      name: "vechilePerformance",
       value: vechilePerformance,
-      label: 'Vehicle Performance'
-    }
+      label: "Vehicle Performance",
+    },
   ];
-
 
   return (
     <Box>
-      <Box margin={'12px 0'}>
-        <Typography1>{translate('Data View')}</Typography1>
+      <Box margin={"12px 0"}>
+        <Typography1>{translate("Data View")}</Typography1>
       </Box>
       <Box
-       display={'flex'}
-       justifyContent={'space-between'}
-       alignItems={'center'}
-       gap={'10px'}
-       mb={'15px'}
+        display={"flex"}
+        justifyContent={"space-between"}
+        alignItems={"center"}
+        gap={"10px"}
+        mb={"15px"}
       >
-      <Box
-        display="flex"
-        alignItems="center"
-        gap={'5px'}
-        maxWidth={'100%'}
-        overflow="auto"
-        margin={'12px 0'}
-        flexWrap={'wrap'}
-      >
-        {options.map((d) => (
-          <StyledChip
-            label={translate(d?.name)}
-            active={active === d?.name}
-            onClick={() => {
-              setActive(d?.name);
-             
-              dispatch(setAllFilter({
-                activeDataView:d?.name
-              }))
-              if(d?.name === 'Workplan'){
-                dispatch(setAllFilter({
-                  workplanMode:true
-                }))
-              }else{
-                dispatch(setAllFilter({
-                  workplanMode:false
-                }))
-              }
-            }}
-          />
-        ))}
-      </Box>
-      <TextField
-          sx={{ maxWidth: '160px' }}
+        <Box
+          display="flex"
+          alignItems="center"
+          gap={"5px"}
+          maxWidth={"100%"}
+          overflow="auto"
+          margin={"12px 0"}
+          flexWrap={"wrap"}
+        >
+          {options.map((d) =>
+            d?.name === "Workplan" && active === d?.name ? (
+              <Collapse orientation="horizontal" in={true} collapsedSize={100}>
+                <Box sx={{ border: "1px solid black" }} borderRadius={"21px"}>
+                  <StyledChip1
+                    label={translate(d?.name)}
+                    active={
+                      active === d?.name && workplanPlanned.includes("all")
+                    }
+                    onClick={() => {
+                      setActive(d?.name);
+
+                      dispatch(
+                        setAllFilter({
+                          activeDataView: d?.name,
+                        })
+                      );
+                      if (d?.name === "Workplan") {
+                        dispatch(
+                          setAllFilter({
+                            workplanMode: true,
+                          })
+                        );
+                        dispatch(
+                          setAllFilter({
+                            workplanPlanned: ["all"],
+                          })
+                        );
+                      } else {
+                        dispatch(
+                          setAllFilter({
+                            workplanMode: false,
+                          })
+                        );
+                      }
+                    }}
+                  />
+                  <StyledChip1
+                    label={translate("Planned")}
+                    active={workplanPlanned.includes("planned")}
+                    onClick={() => {
+                      setActive(d?.name);
+
+                      dispatch(
+                        setAllFilter({
+                          activeDataView: d?.name,
+                        })
+                      );
+                      dispatch(
+                        setAllFilter({
+                          workplanPlanned: ["planned"],
+                        })
+                      );
+                    }}
+                  />
+                  <StyledChip1
+                    label={translate("Unplanned")}
+                    active={workplanPlanned.includes("unplanned")}
+                    onClick={() => {
+                      setActive(d?.name);
+
+                      dispatch(
+                        setAllFilter({
+                          activeDataView: d?.name,
+                        })
+                      );
+                      dispatch(
+                        setAllFilter({
+                          workplanPlanned: ["unplanned"],
+                        })
+                      );
+                    }}
+                  />
+                </Box>
+              </Collapse>
+            ) : (
+              <StyledChip
+                label={translate(d?.name)}
+                active={active === d?.name}
+                onClick={() => {
+                  setActive(d?.name);
+
+                  dispatch(
+                    setAllFilter({
+                      activeDataView: d?.name,
+                    })
+                  );
+                  if (d?.name === "Workplan") {
+                    dispatch(
+                      setAllFilter({
+                        workplanMode: true,
+                      })
+                    );
+                  } else {
+                    dispatch(
+                      setAllFilter({
+                        workplanMode: false,
+                      })
+                    );
+                  }
+                }}
+              />
+            )
+          )}
+        </Box>
+        <TextField
+          sx={{ maxWidth: "160px" }}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           InputProps={{
@@ -224,185 +331,84 @@ function Destinations({
               </InputAdornment>
             ),
             style: {
-              height: '33px'
-            }
+              height: "33px",
+            },
           }}
-          placeholder={translate('Search')}
+          placeholder={translate("Search")}
         />
-        </Box>
-
+      </Box>
+{console.log('active',active)}
       <Box>
-        {active === 'Vehicle/Licence Plate' ? (
+        {active === "Vehicle/Licence Plate" ? (
           <VehiclesComp
-            options={ stateDashboardType === "truck"
-            ? input2Vechiles
-            : stateDashboardType === "input4"
-            ? input4Vechiles
-            : stateDashboardType === "input3"
-            ? inputVechiles
-            : truckWeightVechiles}
+            options={
+              stateDashboardType === "truck"
+                ? input2Vechiles
+                : stateDashboardType === "input4"
+                ? input4Vechiles
+                : stateDashboardType === "input3"
+                ? inputVechiles
+                : truckWeightVechiles
+            }
             selectedVechile={selectedVechile}
             setSelectedVechile={setSelectedVechile}
             search={search}
             setSearch={setSearch}
           />
-        ) : active === 'Driver/Name' ? (
-          <DriverName
-          search={search}
-          setSearch={setSearch}
-          />
-        ):
-        active === 'Workplan' ? (
+        ) : active === "Driver/Name" ? (
+          <DriverName search={search} setSearch={setSearch} />
+        ) : active === "Workplan" ? (
           <Box
-          display={'flex'}
-          flexWrap={'wrap'}
-          alignItems={'center'}
-          gap={'8px'}
-          maxHeight={'120px'}
-          overflow={'auto'}
-          maxWidth={'820px'}
-        >
-        
-          {allWorkplanList
-            .filter(
-              (el) =>
-                el?.name?.toLowerCase().includes(search.toLowerCase()) 
-            )
-            .map((item) => {
-              let selected = selectedWorkplan?.includes(item?.name) ;
-              return (
-                <Box key={item?.id} sx={{ cursor: 'pointer' }}>
-                  <Box
-                    display="flex"
-                    justifyContent={'center'}
-                    alignItems="center"
-                    width="94px"
-                    borderRadius={'12px'}
-                    height="94px"
-                    bgcolor="#F8F8F8"
-                    position="relative"
-                    margin={'0 auto'}
-                    sx={{
-                      border: selected ? '1px solid ' : 'none',
-                      borderColor: selected ? 'success.main' : 'none'
-                    }}
-                    onClick={() => {
-                      if(selected){
-                        dispatch(setAllFilter({
-                          selectedWorkplan:selectedWorkplan.filter(d => d !== item?.name),
-                          selectedWorkplanId:selectedWorkplanId.filter(d => d !== item?.id),
-                        }))
-                        return
-                      }
-                    dispatch(setAllFilter({
-                      selectedWorkplan:[...selectedWorkplan,String(item?.name),
-                      ],
-                      selectedWorkplanId:[...selectedWorkplanId,String(item?.id),
-                      ]
-                    }))
-                    }}
-                  >
-                    <Typography3
-                      color={selected ? 'success.main' : 'black'}
-                      variant="body1"
-                    >
-                      {item?.name.slice(0, 2).toUpperCase()}
-                    </Typography3>
-                    {selected && (
-                      <CheckCircle
-                        sx={{
-                          color: 'success.main',
-                          position: 'absolute',
-                          bottom: '6px',
-                          right: '4px'
-                        }}
-                      />
-                    )}
-                    {selected && (
-                      <IconButton
-                        sx={{
-                          position: 'absolute',
-                          top: '2px',
-                          right: '2px',
-                          bgcolor: '#E6E6E6'
-                        }}
-                      >
-                        <Close
-                          sx={{
-                            color: 'text.primary',
-                            fontSize: '12px'
-                          }}
-                        />
-                      </IconButton>
-                    )}
-                  </Box>
-                  <Tooltip title={item.name}>
-                    <Typography
-                      color={selected ? 'success.main' : 'black'}
-                      sx={{
-                        fontSize: '12px',
-                        maxWidth: '97px',
-                        margin: '0 auto'
-                      }}
-                    >
-                      {item?.name?.slice(0, 12)}{' '}
-                      {item?.name.length >= 12 ? '...' : ''}
-                    </Typography>
-                  </Tooltip>
-                </Box>
-              );
-            })}
-        </Box>
-        )
-        
-        : (
-          <Box
-            display={'flex'}
-            flexWrap={'wrap'}
-            alignItems={'center'}
-            gap={'8px'}
-            maxHeight={'189px'}
-            overflow={'auto'}
-            maxWidth={'820px'}
+            display={"flex"}
+            flexWrap={"wrap"}
+            alignItems={"center"}
+            gap={"8px"}
+            maxHeight={"120px"}
+            overflow={"auto"}
+            maxWidth={"820px"}
           >
-          
-            {filterByList
-              .filter(
-                (el) =>
-                  el?.name?.toLowerCase().includes(search.toLowerCase()) &&
-                  (active === 'Geographic Analysis'
-                    ? !el?.name.includes('Vehicle') &&
-                      !el?.name.includes('Driver') //remove vehile and driver from list if geographic selected
-                    : active === 'Vehicle/Truck Analysis'
-                    ? el?.name.includes('Vehicle')
-                    : active === 'Driver/Track Analysis'
-                    ? el?.name.includes('Driver')
-                    : false)
+            {allWorkplanList
+              .filter((el) =>
+                el?.name?.toLowerCase().includes(search.toLowerCase())
               )
               .map((item) => {
-                let selected = stateGroupBy?.name === item?.name;
+                let selected = selectedWorkplan?.includes(item?.id);
                 return (
-                  <Box key={item?.id} sx={{ cursor: 'pointer' }}>
+                  <Box key={item?.id} sx={{ cursor: "pointer" }}>
                     <Box
                       display="flex"
-                      justifyContent={'center'}
+                      justifyContent={"center"}
                       alignItems="center"
                       width="94px"
-                      borderRadius={'12px'}
+                      borderRadius={"12px"}
                       height="94px"
                       bgcolor="#F8F8F8"
                       position="relative"
-                      margin={'0 auto'}
+                      margin={"0 auto"}
                       sx={{
-                        border: selected ? '1px solid ' : 'none',
-                        borderColor: selected ? 'success.main' : 'none'
+                        border: selected ? "1px solid " : "none",
+                        borderColor: selected ? "success.main" : "none",
                       }}
                       onClick={() => {
-                        setStateGroupBy(item);
+                        if (selected) {
+                          dispatch(
+                            setAllFilter({
+                              selectedWorkplan: selectedWorkplan.filter(
+                                (d) => d !== item?.id
+                              ),
+                            })
+                          );
+                          return;
+                        }
+                        dispatch(
+                          setAllFilter({
+                            selectedWorkplan: [...selectedWorkplan, item?.id],
+                          })
+                        );
                       }}
                     >
                       <Typography3
-                        color={selected ? 'success.main' : 'black'}
+                        color={selected ? "success.main" : "black"}
                         variant="body1"
                       >
                         {item?.name.slice(0, 2).toUpperCase()}
@@ -410,26 +416,26 @@ function Destinations({
                       {selected && (
                         <CheckCircle
                           sx={{
-                            color: 'success.main',
-                            position: 'absolute',
-                            bottom: '6px',
-                            right: '4px'
+                            color: "success.main",
+                            position: "absolute",
+                            bottom: "6px",
+                            right: "4px",
                           }}
                         />
                       )}
                       {selected && (
                         <IconButton
                           sx={{
-                            position: 'absolute',
-                            top: '2px',
-                            right: '2px',
-                            bgcolor: '#E6E6E6'
+                            position: "absolute",
+                            top: "2px",
+                            right: "2px",
+                            bgcolor: "#E6E6E6",
                           }}
                         >
                           <Close
                             sx={{
-                              color: 'text.primary',
-                              fontSize: '12px'
+                              color: "text.primary",
+                              fontSize: "12px",
                             }}
                           />
                         </IconButton>
@@ -437,15 +443,111 @@ function Destinations({
                     </Box>
                     <Tooltip title={item.name}>
                       <Typography
-                        color={selected ? 'success.main' : 'black'}
+                        color={selected ? "success.main" : "black"}
                         sx={{
-                          fontSize: '12px',
-                          maxWidth: '97px',
-                          margin: '0 auto'
+                          fontSize: "12px",
+                          maxWidth: "97px",
+                          margin: "0 auto",
                         }}
                       >
-                        {item?.name?.slice(0, 12)}{' '}
-                        {item?.name.length >= 12 ? '...' : ''}
+                        {item?.name?.slice(0, 12)}{" "}
+                        {item?.name.length >= 12 ? "..." : ""}
+                      </Typography>
+                    </Tooltip>
+                  </Box>
+                );
+              })}
+          </Box>
+        ) : (
+          <Box
+            display={"flex"}
+            flexWrap={"wrap"}
+            alignItems={"center"}
+            gap={"8px"}
+            maxHeight={"189px"}
+            overflow={"auto"}
+            maxWidth={"820px"}
+          >
+            {filterByList
+              .filter(
+                (el) =>
+                  el?.name?.toLowerCase().includes(search.toLowerCase()) &&
+                  (active === "Geographic Analysis"
+                    ? !el?.name.includes("Vehicle") &&
+                      !el?.name.includes("Driver") //remove vehile and driver from list if geographic selected
+                    : active === "Vehicle/Truck Analysis"
+                    ? el?.name.includes("Vehicle")
+                    : active === "Driver/Track Analysis"
+                    ? el?.name.includes("Driver")
+                    : false)
+              )
+              .map((item) => {
+                let selected = stateGroupBy?.name === item?.name;
+                return (
+                  <Box key={item?.id} sx={{ cursor: "pointer" }}>
+                    <Box
+                      display="flex"
+                      justifyContent={"center"}
+                      alignItems="center"
+                      width="94px"
+                      borderRadius={"12px"}
+                      height="94px"
+                      bgcolor="#F8F8F8"
+                      position="relative"
+                      margin={"0 auto"}
+                      sx={{
+                        border: selected ? "1px solid " : "none",
+                        borderColor: selected ? "success.main" : "none",
+                      }}
+                      onClick={() => {
+                        setStateGroupBy(item);
+                      }}
+                    >
+                      <Typography3
+                        color={selected ? "success.main" : "black"}
+                        variant="body1"
+                      >
+                        {item?.name.slice(0, 2).toUpperCase()}
+                      </Typography3>
+                      {selected && (
+                        <CheckCircle
+                          sx={{
+                            color: "success.main",
+                            position: "absolute",
+                            bottom: "6px",
+                            right: "4px",
+                          }}
+                        />
+                      )}
+                      {selected && (
+                        <IconButton
+                          sx={{
+                            position: "absolute",
+                            top: "2px",
+                            right: "2px",
+                            bgcolor: "#E6E6E6",
+                          }}
+                        >
+                          <Close
+                            sx={{
+                              color: "text.primary",
+                              fontSize: "12px",
+                            }}
+                          />
+                        </IconButton>
+                      )}
+                    </Box>
+                    <Tooltip title={item.name}>
+                      <Typography
+                        color={selected ? "success.main" : "black"}
+                        sx={{
+                          fontSize: "12px",
+                          maxWidth: "97px",
+                          margin: "0 auto",
+                        }}
+                      >
+                        {item?.name?.slice(0, 12)}{" "}
+                        {item?.name.length >= 12 ? "..." : ""}
                       </Typography>
                     </Tooltip>
                   </Box>
@@ -455,11 +557,11 @@ function Destinations({
         )}
       </Box>
       <Box>
-        <Box margin={'12px 0'}>
+        <Box margin={"12px 0"}>
           <Typography1>{translate("Statistics Trend")}</Typography1>
         </Box>
-        <Box display="flex" alignItems="center" gap={'5px'}>
-          {stateDashboardType === 'container'
+        <Box display="flex" alignItems="center" gap={"5px"}>
+          {stateDashboardType === "container"
             ? measureOptions1.map((option) => (
                 <StyledChip
                   label={translate(option.label)}
@@ -467,7 +569,7 @@ function Destinations({
                   onClick={() => {
                     dispatch(
                       setFilterControl({
-                        [option.name]: !option.value
+                        [option.name]: !option.value,
                       })
                     );
                   }}
@@ -480,7 +582,7 @@ function Destinations({
                   onClick={() => {
                     dispatch(
                       setFilterControl({
-                        [option.name]: !option.value
+                        [option.name]: !option.value,
                       })
                     );
                   }}
