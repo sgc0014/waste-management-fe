@@ -148,6 +148,8 @@ export default function ContainerWpReport() {
     selectedContainerFullnessOptions,
     selectedRegion,
     selectedSite,
+    selectedCollectionReason,
+    workplanPlanned
   } = useSelector((state) => state.filterReducer);
   console.log("selectedDate", selectedDate);
 
@@ -298,6 +300,12 @@ export default function ContainerWpReport() {
             (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
           )
         : undefined;
+        const finalSelectedCollectionReason = !!selectedCollectionReason.length
+        ? selectedCollectionReason.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+      const finalWorkplanPlanned = !!workplanPlanned.length
+        ? workplanPlanned.reduce((f, s) => `${f}','${s}`)
+        : undefined;
     const params = {
       bin_type: undefined,
       zone_list: finalZone
@@ -353,7 +361,8 @@ export default function ContainerWpReport() {
         : undefined,
       country: userCountry ?? "Israel",
       cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-
+      collection_reason: finalSelectedCollectionReason ? "'" + finalSelectedCollectionReason + "'" : undefined,
+      planned_unplanned: finalWorkplanPlanned ? "'" + finalWorkplanPlanned + "'" : undefined
     };
 
     return params;
