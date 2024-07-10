@@ -2554,7 +2554,6 @@ export const filterStart =
                 ...containerQuery,
                 cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
                 bin_type: undefined,
-                collect_not_collect: `collected`,
               },
             }),
   
@@ -2563,7 +2562,6 @@ export const filterStart =
                 ...containerQuery,
                 cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
                 bin_type: undefined,
-                planned_unplanned: "planned",
               },
             }),
   

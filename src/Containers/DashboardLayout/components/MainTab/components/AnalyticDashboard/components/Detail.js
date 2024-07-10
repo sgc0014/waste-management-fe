@@ -48,6 +48,23 @@ const StyledChip1 = styled((props) => {
   height: "36px",
   minWidth: "86px",
 }));
+const StyledChip3 = styled((props) => {
+  const { ...other } = props;
+  return <Chip {...other} />;
+})(({ theme, active }) => ({
+  background:"transparent",
+  color:active ? theme.palette.primary.main : '#7E8299',
+  border:  `1px solid transparent`,
+  height: "36px",
+  minWidth: "86px",
+  fontWeight:'500',
+  "&&:hover": {
+    background: 'transparent',
+  },
+  "&&:focus": {
+    background: 'transparent',
+  },
+}));
 const Typography1 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
@@ -222,7 +239,7 @@ function Destinations({
                   <StyledChip1
                     label={translate(d?.name)}
                     active={
-                      active === d?.name && workplanPlanned.includes("all")
+                      active === d?.name 
                     }
                     onClick={() => {
                       setActive(d?.name);
@@ -238,11 +255,7 @@ function Destinations({
                             workplanMode: true,
                           })
                         );
-                        dispatch(
-                          setAllFilter({
-                            workplanPlanned: ["all"],
-                          })
-                        );
+                     
                       } else {
                         dispatch(
                           setAllFilter({
@@ -252,7 +265,7 @@ function Destinations({
                       }
                     }}
                   />
-                  <StyledChip1
+                  <StyledChip3
                     label={translate("Planned")}
                     active={workplanPlanned.includes("planned")}
                     onClick={() => {
@@ -270,7 +283,7 @@ function Destinations({
                       );
                     }}
                   />
-                  <StyledChip1
+                  <StyledChip3
                     label={translate("Unplanned")}
                     active={workplanPlanned.includes("unplanned")}
                     onClick={() => {
@@ -284,6 +297,24 @@ function Destinations({
                       dispatch(
                         setAllFilter({
                           workplanPlanned: ["unplanned"],
+                        })
+                      );
+                    }}
+                  />
+                   <StyledChip3
+                    label={translate("All")}
+                    active={workplanPlanned.includes("all")}
+                    onClick={() => {
+                      setActive(d?.name);
+
+                      dispatch(
+                        setAllFilter({
+                          activeDataView: d?.name,
+                        })
+                      );
+                      dispatch(
+                        setAllFilter({
+                          workplanPlanned: ["all"],
                         })
                       );
                     }}
