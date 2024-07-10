@@ -1583,7 +1583,6 @@ export const workplanDashboardDeleteFail = () => {
 export const onSelectWorkplan =
   (id, type, workplan) => async (dispatch, getState) => {
     const { workplanList } = getState().workplanReducer;
-
     try {
       if (id) {
         const favorite = workplanList.find((el) => el?.id === id);
@@ -1641,13 +1640,7 @@ export const onSelectCurrentWorkplan =
       const authState = getState().authReducer;
     try {
       const { data: latestWorkplanDetail } = await axios3.get(
-        `/workplan/work_plan/${workplan?.id}`,
-        {
-          params:{
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-  
-              }
-        }
+        `/workplan/work_plan/${workplan?.id}`
       );
 
       if (!edit) {
@@ -1731,6 +1724,7 @@ export const onSelectCurrentWorkplan =
               ? uniqBy(containerSensorResponse?.data, "CONTAINER_ID")
               : [];
           }
+console.log('searchWorkplanList==>',searchWorkplanList)
 
           dispatch(
             setWorkplanAllFilter({
@@ -1754,6 +1748,8 @@ export const onSelectCurrentWorkplan =
             })
           );
         } catch (error) {
+console.log('searchWorkplanList==>',searchWorkplanList,getState())
+          
           dispatch(
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
@@ -1761,7 +1757,7 @@ export const onSelectCurrentWorkplan =
               plannedContainerCount:0,
 
               selectWorkplanLoading: false,
-              searchWorkplanList: searchWorkplanList
+              searchWorkplanList: searchWorkplanList && !!searchWorkplanList.length
                 ? searchWorkplanList.map((el) =>
                     el?.id === latestWorkplanDetail?.id
                       ? latestWorkplanDetail
@@ -1926,7 +1922,7 @@ export const onSelectCurrentWorkplan =
       dispatch(
         setWorkplanAllFilter({
           selectedWorkplan: finalWorkplan,
-          searchWorkplanList: searchWorkplanList
+          searchWorkplanList:  searchWorkplanList && !!searchWorkplanList.length
             ? searchWorkplanList.map((el) =>
                 el?.id === finalWorkplan?.id ? finalWorkplan : el
               )

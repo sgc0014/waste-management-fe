@@ -29,7 +29,8 @@ const StyledTextField = styled((props) => {
   const { ...other } = props;
   return <TextField {...other} />;
 })(({ theme }) => ({
-  flex: '1'
+  flex: '1',
+  direction:localStorage.getItem('language') === 'he' ? 'rtl':'ltr'
 }));
 
 function SimpleDialog(props) {
@@ -66,7 +67,7 @@ function SimpleDialog(props) {
           <Typography
             textAlign={localStorage.getItem('language') === 'he' ? 'right' : 'left'}
 
-          >{type === 'filter' ? translate('Filter') : translate('Dashboard')} {translate("Name")}</Typography>
+          >{translate("Filter Name")}</Typography>
           <Box display={'flex'} flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'} gap={'10px'}>
             <StyledTextField
               placeholder={translate("Favorite")}
@@ -74,7 +75,8 @@ function SimpleDialog(props) {
               onChange={(e) => {
                 setFavoriteName(e.target.value)
               }}
-              sx={{ flex: '1' }}
+              sx={{ flex: '1' ,}}
+              
             ></StyledTextField>
 
             <Button
@@ -89,7 +91,10 @@ function SimpleDialog(props) {
               }}
               disabled={loading}
             >
+          <Typography>
+
               {translate("Save")}
+              </Typography>
             </Button>
           </Box>
 

@@ -194,6 +194,7 @@ function Destinations({
     },
   ];
 
+
   return (
     <Box>
       <Box margin={"12px 0"}>

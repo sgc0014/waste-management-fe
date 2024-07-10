@@ -87,6 +87,7 @@ export default function CardOverview({
   selectedCategory,
   selectedGroup,
   filterType = null,
+
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -196,6 +197,9 @@ export default function CardOverview({
     if (event.target.name === "workplan") {
       setStateWorkplan(typeof value === "string" ? value.split(",") : value);
     }
+    if (event.target.name === "workplan") {
+      setStateWorkplan(typeof value === "string" ? value.split(",") : value);
+    }
 
     if (filterType === null) {
       handleFilter(value, name);
@@ -267,7 +271,6 @@ export default function CardOverview({
   };
   const handleSave = () => {
     handleClose();
-
     dispatch(
       setAllFilter({
         selectedCity,
