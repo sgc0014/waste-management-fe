@@ -19,6 +19,7 @@ import {
   TableRow,
   TextField,
   Divider,
+  styled,
 } from "@mui/material";
 import Pagination from "@mui/material/Pagination";
 import Typography from "@mui/material/Typography";
@@ -37,6 +38,21 @@ import FilterHeader from "./FilterHeader";
 import FilterDestinations from "./FilterDestination";
 import Expand from "./components/Expand";
 import WorkplanTab from "@/Pages/newWorkplan/components/Workplanlist/WorkplanTab";
+
+const CustomBox = styled((props) => {
+  const { ...other } = props;
+  return <Box {...other} />;
+})(({ active }) => ({
+  background: active ? "#fff" : "none",
+  display: "inline-flex",
+  alignItems: "center",
+  borderRadius: active ? "8px" : "0",
+  padding: "4px 12px 4px 12px",
+  boxShadow: active ? "0px 2px 8px 0px #00000014" : 'none',
+  borderRight: "1px solid #DEDEDE",
+  cursor: "pointer",
+  transition:'all .2s'
+}));
 
 function WorkplanList({ setZoom }) {
   const {
@@ -119,10 +135,11 @@ const WorkplanListTable = ({
   const dispatch = useDispatch();
   console.log("data", data);
   const [openDialog, setOpenDialog] = React.useState(false);
-  const [active, setActive] = React.useState('');
   const { selectedWorkplan, ruleList } = useSelector(
     (state) => state.workplanReducer
   );
+  const [active, setActive] = React.useState("all");
+
 
   const isOnline = (data) => !!data?.latitude;
 

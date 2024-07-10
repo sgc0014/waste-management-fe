@@ -479,26 +479,6 @@ function PreviewWorkplan() {
       })
     );
   };
-  const saveWorkplanAndExecuteStart = () => {
-    dispatch(
-      setWorkplanAllFilter({
-        workplanName: wpName,
-      })
-    );
-    dispatch(
-      saveWorkplanSave(() => {
-        handleClose();
-        toast.success(
-          editWorkplan
-            ? "Workplan edited successfully"
-            : "Workplan created successfully"
-        );
-        dispatch(executeWorkplanSave(editWorkplan));
-      })
-    );
-  };
-
-  const { stateActiveTasks } = target;
 
   const handleClosePreview = () => {
     if (FromInteractivePage) {
@@ -1320,7 +1300,7 @@ function PreviewWorkplan() {
                       color: "white",
                     }}
                     onClick={() => {
-                      saveWorkplanAndExecuteStart();
+                      saveWorkplanAndExecute();
                     }}
                   >
                     {" "}
@@ -1438,6 +1418,81 @@ function PreviewWorkplan() {
                   {translate("Workplan Name")}
                 </Typography>
 
+                <Box sx={{ display: "flex", gap: "1rem" }}>
+                  <StyledTextField
+                    placeholder={translate("Workplan")}
+                    value={wpName}
+                    onChange={(e) => {
+                      if (containsForbiddenSymbols(e.target.value)) {
+                        toast.error(
+                          translate(
+                            "Forbidden symbol detected in name. Please remove it"
+                          )
+                        );
+                      }
+                      setWPName(e.target.value);
+                    }}
+                    sx={{ flex: "1" }}
+                  ></StyledTextField>
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "3px",
+                  }}
+                >
+                  <Typography sx={{ fontSize: "14px" }}>Static</Typography>
+                  <Box>
+                    <Switch
+                      checked={dynamicUpdate}
+                      onClick={() =>
+                        dispatch(
+                          setWorkplanAllFilter({
+                            dynamicUpdate: !dynamicUpdate,
+                          })
+                        )
+                      }
+                    />
+                  </Box>
+                  <Typography sx={{ fontSize: "14px" }}>Dynamic</Typography>
+                </Box>
+                <button
+                  className="btn btn-success"
+                  autoFocus
+                  disabled={loading}
+                  cursor={loading ? "not-allowed" : "pointer"}
+                  style={{
+                    padding: "0 1.3rem",
+                    backgroundColor: "#41C76D",
+                    color: "white",
+                  }}
+                  onClick={() => saveWorkplanStart()}
+                >
+                  {editWorkplan ? translate("Save") : translate("Add")}
+                </button>
+              </DialogContent>
+            </BootstrapDialog>
+          </div>
+          {/* Modal */}
+          <div>
+            <BootstrapDialog
+              onClose={handleCloseSaveExecuteModal}
+              aria-labelledby="customized-dialog-title"
+              open={open1}
+            >
+              <BootstrapDialogTitle
+                id="customized-dialog-title"
+                onClose={handleCloseSaveExecuteModal}
+              >
+                {translate("Save and execute")}
+              </BootstrapDialogTitle>
+              <DialogContent dividers>
+                <Typography sx={{ fontSize: "14px", margin: "1rem 0" }}>
+                  {" "}
+                  {translate("Workplan Name")}
+                </Typography>
+
                 
                   <Box sx={{ display: "flex", gap: "1rem" }}>
                     <StyledTextField
@@ -1459,8 +1514,6 @@ function PreviewWorkplan() {
                   </Box>
                   <Box
                   sx={{
-                    display: "flex",
-                    alignItems: "center",
                     gap: "3px",
                     margin:'12px 7px'
                   }}

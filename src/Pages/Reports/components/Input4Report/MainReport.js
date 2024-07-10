@@ -200,16 +200,29 @@ console.log('tt',rows && !!rows.length &&  Object.keys(rows[0]).includes('ZONE')
           label:'Containers',
           visible: true,
           sortKey: 'TOTAL_BINS'
+        },
+        {
+          id: 'ON_GROUND_BINS',
+          numeric: true,
+          disablePadding: false,
+          sortable: true,
+          label: translate('ON_THE_GROUND_BINS'),
+          visible: true,
+          sortKey: 'ON_GROUND_BINS'
+        },
+        {
+          id: 'UNDER_GROUND_BINS',
+          numeric: true,
+          disablePadding: false,
+          sortable: true,
+          label: translate('UNDER_GROUND_BINS'),
+          visible:
+            rows && !!rows.length
+              ? Object.keys(rows[0]).includes('UNDER_GROUND_BINS')
+              : true,
+          sortKey: 'UNDER_GROUND_BINS'
         }
-        // {
-        //   id: 'actions',
-        //   numeric: true,
-        //   sortable: false,
-        //   disablePadding: false,
-        //   label: 'Actions',
-        //   visible: true
-    
-        // }
+        
       ]);
   }, [reportsData?.data]);
 

@@ -76,7 +76,7 @@ const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
 };
 
 export const onClickChart =
-  (label, name, dontAllowDeselection = false, checkForFavorite = false,allowFilter=true) =>
+  (label, name, dontAllowDeselection = false, checkForFavorite = false,allowFilter=true,labelType) =>
   async (dispatch, getState) => {
     const filterState = getState().filterReducer;
     const { Cities } = getState().cityReducer;
@@ -87,12 +87,15 @@ export const onClickChart =
   const { allWorkplanList } = getState().workplanReducer;
 
     if (filterState[name].includes(label)) {
+      console.log('test',filterState[name],label)
       //if filterState[name] === 1 it means solo vechile is selected so reset it
       if (filterState[name].length > 1  ) {
         dispatch(setFilter({ name: name, value: [label] }));
       } else {
         //if true dont allow reseting state. This is used in multilevel chart
         if (!dontAllowDeselection) {
+      console.log('test 1',filterState[name],label)
+
           //if there is favorite reset to favorite state
           if (!checkForFavorite) {
             dispatch(setFilter({ name: name, value: [] }));
@@ -133,6 +136,8 @@ export const onClickChart =
                 })
               );
             } else {
+      console.log('test 2',filterState[name],label)
+
               dispatch(setFilter({ name: name, value: [] }));
 
               if (
@@ -238,13 +243,13 @@ export const onClickChart =
         !!label.length && !!allWorkplanList.length
           ? !!allWorkplanList.filter((d) => label === d?.name).length
           ?
-            allWorkplanList.filter((d) => label === d?.name).map((el) => el?.id)
+            allWorkplanList.filter((d) => label === d?.name).map((el) => String(el?.id))
             :[]
           : [];
       console.log('allWorkplanList',allWorkplanList,workplanId,label)
           dispatch(
             setAllFilter({
-              selectedWorkplan:workplanId
+              selectedWorkplanId:workplanId
 
             })
           );
@@ -463,9 +468,24 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
       );
 
       const { data } = await axios.get(
-       `api/container/container_over_partition`,
+        filterState?.workplanMode ? `api/container/view_by_wp/events`: `api/container/container_over_partition`,
         {
-          params: {
+          params:
+          filterState?.workplanMode ?
+          {
+            ...containerQuery,
+            page: 1,
+            offset: 9999999,
+            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            workplan_list: queryParams?.group_by?.includes("city")
+              ? "'" + cityData?.LABEL + "'"
+              : queryParams.city_list,
+            workplan_id_list: queryParams?.group_by?.includes("city")
+              ? "'" + cityData?.ID + "'"
+              : queryParams.work_plan_ids,
+            
+          }:
+          {
             ...containerQuery,
             page: 1,
             offset: 9999999,
@@ -1502,7 +1522,8 @@ export const containerFilterQueryParams = (
     selectedWorkplan,
     workplanMode,
     selectedWorkplanId,
-    selectedCollectionReason
+    selectedCollectionReason,
+    workplanPlanned
   } = filterState;
 
   const { Cities } = getState().cityReducer;
@@ -1527,6 +1548,9 @@ export const containerFilterQueryParams = (
       : undefined,
     selectedWorkplan: !!selectedWorkplan.length
       ? selectedWorkplan.join(":")
+      : undefined,
+    selectedWorkplanId: !!selectedWorkplanId.length
+      ? selectedWorkplanId.join(":")
       : undefined,
       workplanMode,
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : `'all'`,
@@ -1612,6 +1636,10 @@ export const containerFilterQueryParams = (
       selectedCollectionReason
         ? selectedCollectionReason.join(":")
         : null,
+    workplanPlanned:
+      workplanPlanned
+        ? workplanPlanned.join(":")
+        : null,
   };
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -1667,6 +1695,9 @@ export const containerFilterQueryParams = (
   const finalSelectedCollectionReason = !!selectedCollectionReason.length
     ? selectedCollectionReason.reduce((f, s) => `${f}','${s}`)
     : undefined;
+  const finalWorkplanPlanned = !!workplanPlanned.length
+    ? workplanPlanned.reduce((f, s) => `${f}','${s}`)
+    : undefined;
 
   const finalVechile =
     !!selectedVechile.length &&
@@ -1685,8 +1716,8 @@ export const containerFilterQueryParams = (
   const finalDriverClass = !!selectedDriverClass.length
     ? selectedDriverClass.reduce((f, s) => `${f}','${s}`)
     : undefined;
-    const finalWorkplanId = !!selectedWorkplan.length
-    ? selectedWorkplan.reduce((f, s) => `${f}','${s}`)
+    const finalWorkplanId = !!selectedWorkplanId.length
+    ? selectedWorkplanId.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
   const getSensorId = (array = []) => {
@@ -1826,14 +1857,15 @@ export const containerFilterQueryParams = (
     show_only_status: finalShowStatus ? "'" + finalShowStatus + "'" : undefined,
     containerConnectivity: finalContainerConnectivity ? "'" + finalContainerConnectivity + "'" : undefined,
     country: userCountry ?? "Israel",
-    collection_reason: finalSelectedCollectionReason ? "'" + finalSelectedCollectionReason + "'" : undefined
+    collection_reason: finalSelectedCollectionReason ? "'" + finalSelectedCollectionReason + "'" : undefined,
+    planned_unplanned: finalWorkplanPlanned ? "'" + finalWorkplanPlanned + "'" : undefined
     
   };
 
   return params;
 };
 
-const santizeMapData = (arrayToSanitize) => {
+const santizeMapData = (arrayToSanitize,workplanMode) => {
   const array = [
     { lat: "31.729939350000002", lng: "35.06660631082383" },
     { lat: "31.8768863", lng: "34.7382974" },
@@ -1846,7 +1878,7 @@ const santizeMapData = (arrayToSanitize) => {
   );
 
   return arrayToSanitize
-    .filter((el) => el?.GPSLAT_POLYGON !== 0 || el?.GPSLAT_POLYGON !== "0.0")
+    .filter((el) =>  workplanMode || el?.GPSLAT_POLYGON !== 0 || el?.GPSLAT_POLYGON !== "0.0")
     .map((el) => {
       if (el?.GPSLAT_POLYGON !== null || el?.GPSLAT_POLYGON !== "0.0") {
         return {
@@ -2563,7 +2595,7 @@ export const filterStart =
            
           ]);
   
-          const finalData = santizeMapData(mapResponse?.data);
+          const finalData = santizeMapData(totalResponse?.data,true).map((data) => ({...data,LABEL:data?.WORK_PLAN_NAME,VALUE:data?.TOTAL_PLANNED,ID:data?.WORK_PLAN_ID}));
           dispatch(fetchMapCluster(finalData));
 
           let totalPlanned = [];
@@ -2603,19 +2635,20 @@ export const filterStart =
           }
           if(collectedPlaceResponse?.data){
             placeCollected = collectedPlaceResponse?.data?.map(
-              (el) => ({ LABEL: el?.WORK_PLAN_NAME, VALUE: el?.TOTAL_COLLECTED,ID:el?.WORK_PLAN_ID })
+              (el) => ({ LABEL: el?.LABEL, VALUE: el?.TOTAL_COLLECTED,LABEL_TYPE:el?.LABEL_TYPE })
             );
           }
           if(collectedPlaceResponse?.data){
             placeNotCollected = collectedPlaceResponse?.data?.map(
-              (el) => ({ LABEL: el?.WORK_PLAN_NAME, VALUE: el?.TOTAL_NOT_COLLECTED,ID:el?.WORK_PLAN_ID })
+              (el) => ({ LABEL: el?.LABEL, VALUE: el?.TOTAL_NOT_COLLECTED,LABEL_TYPE:el?.LABEL_TYPE })
             );
           }
           if(totalCollectionReasonResponse?.data){
             collectionReason = totalCollectionReasonResponse?.data?.map(
-              (el) => ({ LABEL: el?.COLLECTION_REASON, VALUE: el?.TOTAL_COLLECTED + el?.TOTAL_NOT_COLLECTED })
+              (el) => ({ LABEL: el?.COLLECTION_REASON, VALUE: el?.TOTAL_COLLECTED})
             );
           }
+          
           
           dispatch(
             fetchBinDataCountSuccess({
@@ -3469,7 +3502,7 @@ export const filterReport =
             "TOTAL_BINS",
             "SERIAL_URL",
             "SERIAL",
-            
+            "CONTAINER_CLASS"
           ]
           try {
             detailedResponse = await axios.post(`api/input4/details_report`, {
@@ -3559,6 +3592,7 @@ export const filterReport =
               "REGION",
               "SITE",
               "TOTAL_BINS",
+              "CONTAINER_CLASS"
             ]
             mainResponse = await axios.post(`api/input4/main_report`, {
               ...queryParams,
@@ -4496,7 +4530,9 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     selectBinColorOptions: getDataFromQuery("selectBinColorOptions"),
     selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),
     selectedWorkplan:  getDataFromQuery("selectedWorkplan"),
+    selectedWorkplanId:  getDataFromQuery("selectedWorkplanId"),
     workplanMode:getDataFromQuery("workplanMode", false, true),
+    workplanPlanned: getDataFromQuery("workplanPlanned") ? !getDataFromQuery("workplanPlanned")?.find(el => el?.includes('all')) ? getDataFromQuery("workplanPlanned") : null : null,
    
     group_by:
       getDataFromQuery("groupByName", false) &&

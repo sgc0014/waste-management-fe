@@ -1445,6 +1445,8 @@
   "notCollected":"Not Collected",
   "IN_PROGRESS":"IN PROGRESS",
   "TOTAL_PLANNED_CONTAINERS":"TOTAL PLANNED CONTAINERS",
-  "ON_THE_GROUND":"On The Ground",
-  "UNDER_GROUND":"Under Ground"
+  "ON_THE_GROUND":"On Ground",
+  "UNDER_GROUND":"Under Ground",
+  "ON_THE_GROUND_BINS":"On the Ground",
+  "UNDER_GROUND_BINS":"Under the Ground"
 }

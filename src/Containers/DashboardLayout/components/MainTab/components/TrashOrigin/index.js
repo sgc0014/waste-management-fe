@@ -180,7 +180,7 @@ function TrashOrigin({
                 search={search}
                 handleFilter={handleFilter}
               />
-             {workplanMode ?
+             {workplanMode && stateDashboardType === 'container' ?
              <Workplan />
              :<Vehicles
                 selectedCity={selectedCity}

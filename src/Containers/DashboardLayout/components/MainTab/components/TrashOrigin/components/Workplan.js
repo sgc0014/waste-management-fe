@@ -74,7 +74,7 @@ function Workplan({}) {
   const sliderRef = useRef();
   const [search, setSearch] = useState("");
 
-  const { selectedWorkplan } = useSelector(
+  const { selectedWorkplan ,selectedWorkplanId} = useSelector(
     (state) => state.filterReducer
   );
 
@@ -189,6 +189,9 @@ function Workplan({}) {
                       dispatch(
                         setAllFilter({
                           selectedWorkplan: selectedWorkplan.filter(
+                            (d) =>d !== item?.name
+                          ),
+                          selectedWorkplanId: selectedWorkplanId.filter(
                             (d) =>d !== item?.id
                           ),
                         })
@@ -197,7 +200,8 @@ function Workplan({}) {
                     }
                     dispatch(
                       setAllFilter({
-                        selectedWorkplan: [...selectedWorkplan, item?.id],
+                        selectedWorkplan: [...selectedWorkplan, String(item?.name)],
+                        selectedWorkplanId: [...selectedWorkplanId, String(item?.id)],
                       })
                     );
                   }}

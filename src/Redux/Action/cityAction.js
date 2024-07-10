@@ -179,7 +179,6 @@ export const getCityVehiclesResponse = (Vehicles) => {
 const getAllCitiesRequest = () => ({
   type: GET_ALL_CITIES_REQUEST,
 });
-
 export const getAllCities =
   (page, page_size, queryString = "", searchString = "",filterData,listType='all') =>
     (dispatch) => {
@@ -203,22 +202,15 @@ export const getAllCities =
         .then((response) => dispatch(getAllCitiesResponse(response.data)));
     };
 
-export const getAllCitiesWithLimitedData = (page, page_size, queryString = "", searchString = "",filterData) => (dispatch) => {
-  const pageNo = (page - 1) * page_size;
+export const getAllCitiesWithLimitedData = (listType='all') => (dispatch) => {
   
   let baseurl =
-  `/city/allCitiesLimited/?` +
-  queryString +
-  (searchString ? `&q=${searchString}` : ``) +
-  (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `site_id=${filterData?.siteIds}&` : ``) +
-  (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
-  (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
-  (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
-  (filterData?.site_type && filterData?.site_type?.length > 0 ? `&type=${filterData?.site_type}` : ``) +
-  (filterData?.customer_id && filterData?.customer_id?.length > 0 ? `&customer=${filterData?.customer_id}` : ``) +
- 
-  (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
-  axios.get(baseurl).then((response) => {
+  `/city/allCitiesLimited/?` 
+  axios.get(baseurl,{
+    params:{
+      listType
+    }
+  }).then((response) => {
     return dispatch({ type: ALL_CITIES, payload: response.data });
   });
 };

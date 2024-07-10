@@ -21,6 +21,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Expand from "./components/Expand";
 import Places from "../../../../assets/images/Places.svg";
+import WorkplanTab from "@/Pages/newWorkplan/components/Workplanlist/WorkplanTab";
+import ListTab from "@/Components/ListTab";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -56,7 +58,7 @@ const Typography3 = styled(Typography, {
 function FilterDestinations({ setZoom }) {
   const sliderRef = useRef();
   const dispatch = useDispatch();
-  const { searchMode, cityData, searchValue } = useSelector(
+  const { searchMode, cityData, searchValue,placeActiveTab,  } = useSelector(
     (state) => state.mapReducer
   );
   const [currentSearch, setCurrentSearch] = React.useState(null);
@@ -174,9 +176,25 @@ function FilterDestinations({ setZoom }) {
       });
     }
   };
+  const setActiveTab = (tab)=>{
+    dispatch(setAllFilter({
+      placeActiveTab:tab
+    }))
+  }
 
   return (
-    <Expand
+    <Box >
+     <ListTab
+                tabs={[
+                  { title: "All Places", value: "all" },
+                  { title: "My Places", value: "user" },
+                  { title: "Shared Places", value: "shared" },
+                ]}
+                active={placeActiveTab}
+                setActive={setActiveTab}
+              />
+              <Box pb={'10px'}></Box>
+     <Expand
       defaultValue={true}
       ExpandView={
         <Box ml={"8px"}>
@@ -364,6 +382,8 @@ function FilterDestinations({ setZoom }) {
         </Box>
       }
     />
+    </Box>
+   
   );
 }
 

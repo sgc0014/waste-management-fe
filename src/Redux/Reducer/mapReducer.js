@@ -333,7 +333,8 @@ const initialState = {
   activeMapTab: 'mapFilter',
   lastOpenActiveMapTab: "mapFilter",
   containerRangeSymbol:"",
-  containerRangeValue:0
+  containerRangeValue:0,
+  placeActiveTab:'all'
 };
 
 const mapReducer = (state = initialState, action) => {
