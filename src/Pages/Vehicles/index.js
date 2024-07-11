@@ -2345,7 +2345,8 @@ function Vehicles () {
                             <>
                               <tr>
                                 <td style={getLanguageBasedAlignmentTable()}>
-                                  {data.disable_action === false && (
+                                  {data.disable_action === false &&
+                                  data?.is_shared === false &&     (
                                     <Form.Check
                                       className='table-check-box'
                                       aria-label='option 1'
@@ -2483,7 +2484,8 @@ function Vehicles () {
                                       {CheckIsItAccessible(
                                         'change',
                                         'vehicle'
-                                      ) && (
+                                      )&& data?.disable_action === false &&
+                                      data?.is_shared === false &&     (
                                         <Dropdown.Item
                                           href='#'
                                           onClick={() =>
@@ -2500,7 +2502,8 @@ function Vehicles () {
                                       {CheckIsItAccessible(
                                         'delete',
                                         'vehicle'
-                                      ) && (
+                                      )&& data?.disable_action === false &&
+                                      data?.is_shared === false &&     (
                                         <Dropdown.Item
                                           href='#'
                                           onClick={() =>
