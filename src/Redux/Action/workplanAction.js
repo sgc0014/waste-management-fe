@@ -1364,7 +1364,8 @@ export const exportWorkplanSummary =
         `/workplan/work_plan_update/${workplan?.id ?? workplan?.id}/`,
 
         {
-          dynamic_update:dyanmicUpdate
+          dynamic_update:dyanmicUpdate,
+          work_plan_id:workplan?.id
         }
       );
     
@@ -1424,7 +1425,7 @@ export const executeWorkplanFail = (value) => {
   };
 };
 
-export const fetchWorkplan = (noLoading,shared) => async (dispatch, getState) => {
+export const fetchWorkplan = (noLoading,shared='all') => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
     const {
@@ -1494,9 +1495,7 @@ export const fetchWorkplan = (noLoading,shared) => async (dispatch, getState) =>
           : undefined,
         assigned_vehicles: finalVehicle,
         assigned_drivers: finalDriver,
-        view_shared:shared === 'all' || shared !== 'user' ? true :shared === 'shared' ? false:undefined,
-        view_shared_only:shared === 'shared' ? true : undefined,
-        listType:shared
+        listType:shared ? shared : 'all'
       },
     });
     console.log("workplanlist", data);
@@ -2865,5 +2864,28 @@ export const removeSharedCustomer =(workplan,customerId, cb) =>async (dispatch, 
 
     console.log("error execute", error);
     dispatch(executeWorkplanFail(error));
+  }
+};
+
+export const fetchWorkplanLimited = (noLoading) => async (dispatch, getState) => {
+  try {
+    const authState = getState().authReducer;
+  
+    //hide loading overlay for certain scenarios like on type search
+   
+    const { data } = await axios3.get(`/workplan/work_plan/`, {
+      params: {
+        page_size: 999999,
+        page: 0,
+       
+      },
+    });
+    console.log("workplanlist", data);
+   dispatch(setWorkplanAllFilter({
+    allWorkplanList: data?.results
+   }))
+  } catch (error) {
+    console.log("workplan error", error);
+    dispatch(fetchWorkplanFail(error));
   }
 };

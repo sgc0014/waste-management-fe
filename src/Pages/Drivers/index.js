@@ -577,8 +577,9 @@ function Drivers (props) {
   }
 
   const handleSingleChecked = (e, id) => {
-    setCheckboxList({ ...CheckboxList, [id]: e.target.checked })
-  }
+       setCheckboxList({ ...CheckboxList, [id]: e.target.checked })
+
+   }
 
   const clearAllCheckbox = () => {
     setCheckboxList([])
@@ -965,7 +966,7 @@ function Drivers (props) {
                           : 'row'
                     }}
                   >
-                    {buttonVisible ? (
+                    {buttonVisible  ? (
                       <div className='delete-items'>
                         <button>
                           <span>{CheckboxListCount}</span>
@@ -1430,7 +1431,7 @@ function Drivers (props) {
                                         {translate('View')}
                                       </Dropdown.Item>
                                     )}
-                                    {CheckIsItAccessible('change', 'driver') ? (
+                                    {CheckIsItAccessible('change', 'driver') && data?.disable_action === false ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           EditViewGroup('edit', data.id)
@@ -1441,7 +1442,7 @@ function Drivers (props) {
                                     ) : (
                                       ''
                                     )}
-                                    {CheckIsItAccessible('delete', 'driver') ? (
+                                    {CheckIsItAccessible('delete', 'driver') && data?.disable_action === false ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           EditViewGroup('delete', data.id)

@@ -52,6 +52,7 @@ import { getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction";
 import { getAllZonesWithLimitedData } from "@/Redux/Action/zoneAction";
 import { getAllVehicleLimited } from "@/Redux/Action/fleetAction";
 import { getContainerTypeLimited } from "@/API/Container/ContainerType";
+import { fetchWorkplanLimited } from "@/Redux/Action/workplanAction";
 
 const drawerWidth = 100;
 
@@ -117,7 +118,8 @@ const AppBar = styled(MuiAppBar, {
 const LayoutContainer = ({ children }) => {
   const dispatch = useDispatch();
   const router = useLocation();
-  const { favorite, vechiles } = useSelector((state) => state.filterReducer);
+  const { favorite,  } = useSelector((state) => state.filterReducer);
+  const { allWorkplanList } = useSelector((state) => state.workplanReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
@@ -295,6 +297,10 @@ setExpand(false)
     dispatch(getAllCitiesWithLimitedData());
     dispatch(getAllZonesWithLimitedData());
     dispatch(getAllVehicleLimited());
+    if(allWorkplanList &&allWorkplanList.length === 0){
+
+      dispatch(fetchWorkplanLimited())
+    }
   }, []);
 
   useEffect(() => {

@@ -11,6 +11,7 @@ import Destination from './components/Destination';
 import Detail from './components/Detail';
 import Vehicles from './components/Vehicles';
 import { ContainedButton } from '@/Components/Buttons';
+import Workplan from './components/Workplan';
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'active'
@@ -52,7 +53,8 @@ function TrashOrigin({
     selectedCity: storeSelectedCity,
     selectedSite: storeSelectedSite,
     selectedRegion: storeSelectedRegion,
-    selectedZone: storeSelectedZone
+    selectedZone: storeSelectedZone,
+    workplanMode
   } = useSelector((state) => state.filterReducer);
 
   const getText = () => {
@@ -178,7 +180,9 @@ function TrashOrigin({
                 search={search}
                 handleFilter={handleFilter}
               />
-              <Vehicles
+             {workplanMode && stateDashboardType === 'container' ?
+             <Workplan />
+             :<Vehicles
                 selectedCity={selectedCity}
                 selectedZone={selectedZone}
                 selectedVechile={selectedVechile}
@@ -196,7 +200,7 @@ function TrashOrigin({
                 handleFilter={handleFilter}
                 selectedVechileType={selectedVechileType}
                 setSelectedVechileType={setSelectedVechileType}
-              />
+              />}
             </Box>
             <Box m={'10px 15px 0 0'}>
               <ContainedButton

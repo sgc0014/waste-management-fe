@@ -12,6 +12,7 @@ import { setFilter } from '../../Redux/Action/filterAction';
 import BarChart from './components/BarChart';
 import MapBox from './components/Mapbox';
 import ContainerChart from '@/Components/ContainerChart';
+import WorkplanChart from './components/WorkplanChart';
 
 function AverageChart(props) {
   const { averageBin, averageLift, name } = props;
@@ -360,6 +361,144 @@ function TotalChart(props) {
     />
   );
 }
+function AveragePlannedCollection({ name }) {
+  const chartSource = {
+    chart: {
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion',
+      color: 'red'
+    }
+  };
+  const {
+    averagePlannedCollection,
+   
+  } = useSelector((state) => state.filterReducer);
+
+  const [currentValue, setCurrentValue] = useState('Average Container');
+
+  const final =
+  averagePlannedCollection
+
+  
+  const avgOptions = [
+    {
+      label: translate('Active'),
+      value: 'Active'
+    },
+    {
+      label: translate('InActive'),
+      value: 'InActive'
+    }
+  ];
+  return (
+    <BarChart
+      title={translate('Average Planned Collection')}
+      total="3489"
+      filter="Last Week"
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy('VALUE', 'desc').value()}
+      currentValue={translate(currentValue)}
+      setCurrentValue={setCurrentValue}
+      options={[]}
+      filterByType={true}
+      name={'selectedWorkplan'}
+
+      filterType={'truckPerformance'}
+    />
+  );
+}
+function AverageActualCollection({ name }) {
+  const chartSource = {
+    chart: {
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion',
+      color: 'red'
+    }
+  };
+  const {
+    averageActualCollection
+  } = useSelector((state) => state.filterReducer);
+
+  const [currentValue, setCurrentValue] = useState('Average Container');
+
+  const final =
+  averageActualCollection
+
+  
+  const avgOptions = [
+    {
+      label: translate('Active'),
+      value: 'Active'
+    },
+    {
+      label: translate('InActive'),
+      value: 'InActive'
+    }
+  ];
+  return (
+    <BarChart
+      title={translate('Average Actual Collection')}
+      total="3489"
+      filter="Last Week"
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy('VALUE', 'desc').value()}
+      currentValue={translate(currentValue)}
+      setCurrentValue={setCurrentValue}
+      options={[]}
+      filterByType={true}
+      name={'selectedWorkplan'}
+     
+      filterType={'truckPerformance'}
+    />
+  );
+}
+function AverageNotCollection({ name }) {
+  const chartSource = {
+    chart: {
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion',
+      color: 'red'
+    }
+  };
+  const {
+    averageNotCollected
+  } = useSelector((state) => state.filterReducer);
+
+  const [currentValue, setCurrentValue] = useState('Average Container');
+
+  const final =
+  averageNotCollected
+
+  
+  const avgOptions = [
+    {
+      label: translate('Active'),
+      value: 'Active'
+    },
+    {
+      label: translate('InActive'),
+      value: 'InActive'
+    }
+  ];
+  return (
+    <BarChart
+      title={translate('Average Not Collected')}
+      total="3489"
+      filter="Last Week"
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy('VALUE', 'desc').value()}
+      currentValue={translate(currentValue)}
+      setCurrentValue={setCurrentValue}
+      options={[]}
+      filterByType={true}
+      name={'selectedWorkplan'}
+      filterType={'truckPerformance'}
+    />
+  );
+}
 
 function Dashboard() {
   const dispatch = useDispatch();
@@ -441,7 +580,14 @@ function Dashboard() {
     exitNetWeight,
     netWeight,
     placesWeight,
-    selectedVehicleWeight
+    selectedVehicleWeight,
+    totalPlanned,
+    collected,
+    notCollected,
+    placeCollected,
+    placeNotCollected,
+    collectionReason,
+    workplanMode
   } = useSelector((state) => state.filterReducer);
   const colors = [
     'rgba(248, 189, 25, 0.6)',
@@ -955,6 +1101,7 @@ function Dashboard() {
     average: null,
     current: null
   };
+  
 
   const handleFilter = (value, name) => {
     dispatch(
@@ -981,7 +1128,9 @@ function Dashboard() {
     : group_by?.name.toLowerCase().includes('region')
     ? 'selectedRegion'
     : group_by?.name.toLowerCase().includes('site')
-    ? 'selectedSite'
+    ? 'selectedSite':
+    dashboardType === 'container' && workplanMode?
+    "selectedWorkplan"
     : 'selectedZone';
 
   return (
@@ -1526,14 +1675,29 @@ function Dashboard() {
                 </Grid>
               )}
             </Grid>
-          ) : (
+          ) :
+          workplanMode ?
+          ( <Grid
+            container
+            spacing={2}
+            sx={{
+              padding: '2rem 0'
+            }}
+            
+          >
+            <WorkplanChart />
+            </Grid>
+
+          )
+:
+          (
             <Grid
               container
               spacing={2}
               sx={{
                 padding: '2rem 0'
               }}
-              s
+              
             >
               {/* Total Lifts */}
               {totalResponse && (
@@ -1808,7 +1972,36 @@ function Dashboard() {
             </Grid>
           ) : dashboardType === 'weightDisposal' ? (
             <></>
-          ) : (
+          ) 
+         : dashboardType === 'container' && workplanMode ? (
+          <Grid
+          container
+          spacing={2}
+          sx={{
+            padding: '2rem 0'
+          }}
+        >
+          { (
+            <Grid item xs={6} md={4}>
+              <AveragePlannedCollection name={name} />
+            </Grid>
+          )}
+          {/* Total Vehicle */}
+          { (
+            <Grid item xs={6} md={4}>
+              <AverageActualCollection name={name} />
+            </Grid>
+          )}
+          {/* Vehicle Performance */}
+          { (
+            <Grid item xs={6} md={4}>
+              <AverageNotCollection name={name} />
+            </Grid>
+          )}
+        </Grid>
+          ) 
+          
+          : (
             <Grid
               container
               spacing={2}

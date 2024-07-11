@@ -68,7 +68,8 @@ function Detail({
     craneMeasure,
     input4Serials,
     containerConnectivity,
-    containerClass
+    containerClass,
+    workplanMode
   } = filterState;
 
   const { Locations } = useSelector((state) => state.locationReducer);

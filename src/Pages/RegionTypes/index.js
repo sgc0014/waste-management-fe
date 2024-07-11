@@ -593,8 +593,8 @@ function Zones() {
                                       )}
                                       {data.disable_action === false &&CheckIsItAccessible(
                                         'change',
-                                        'zonetype'
-                                      ) && (
+                                        'regiontype'
+                                      ) &&  data?.disable_action === false && (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {
@@ -604,18 +604,18 @@ function Zones() {
                                           {translate('Edit')}
                                         </Dropdown.Item>
                                       )}
-                                      {data.disable_action === false && ((roles.indexOf(AuthData?.role) !== -1 &&
+                                      {((roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'location'
+                                          'regiontype'
                                         )) ||
                                       (AuthData?.role === 'customer' &&
                                         AuthData?.user_id ===
                                           data?.created_by?.id &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'location'
-                                        ))) ? (
+                                          'regiontype'
+                                        )) ) && data?.disable_action === false?  (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {
