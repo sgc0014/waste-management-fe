@@ -1077,7 +1077,8 @@ const ContainerList = () => {
                           <tr key={index}>
                             <td style={getLanguageBasedAlignmentTable()}>
                               <div className="table-check-box">
-                                {item?.disable_action === false && (
+                                {item?.disable_action === false &&
+                                 item?.is_shared === false && (
                                   <input
                                     aria-label="option 1"
                                     type="checkbox"
@@ -1302,6 +1303,7 @@ const ContainerList = () => {
                                   )}
 
                                   {item?.disable_action === false &&
+                                  item?.is_shared === false &&
                                   CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
                                       href="#"
@@ -1315,6 +1317,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
+                                   item?.is_shared === false &&
                                   CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item
                                       href="#"

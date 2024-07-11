@@ -540,7 +540,8 @@ const Test = () => {
                           <tr key={index}>
                             <td style={getLanguageBasedAlignmentTable()}>
                               <div className="table-check-box">
-                                <input
+{item?.is_shared === false &&    
+item?.disable_action === false &&                            <input
                                   aria-label="option 1"
                                   type="checkbox"
                                   className="form-check-input"
@@ -548,7 +549,7 @@ const Test = () => {
                                     handleSingleChecked(e, item.id)
                                   }
                                   checked={CheckboxList[item.id]}
-                                />
+                                />}
                               </div>
                             </td>
                             <td style={getLanguageBasedAlignmentTable()}>{item?.name}</td>
@@ -586,7 +587,8 @@ const Test = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {item?.disable_action === false &&CheckIsItAccessible(
+                                  {item?.disable_action === false &&
+                                   item?.is_shared === false && CheckIsItAccessible(
                                     "change",
                                     "containertype"
                                   ) ? (
@@ -601,7 +603,9 @@ const Test = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {item?.disable_action === false &&CheckIsItAccessible(
+                                  {item?.disable_action === false &&
+                          item?.is_shared === false &&
+                                  CheckIsItAccessible(
                                     "delete",
                                     "containertype"
                                   ) ? (

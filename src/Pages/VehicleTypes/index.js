@@ -382,7 +382,8 @@ function LocationTypes() {
                     ) : (
                       <>
                         {!isExpired &&
-                          CheckIsItAccessible("add", "locationtype") && (
+                          CheckIsItAccessible("add", "vehicletype") &&
+                           (
                             <CustomizedButton
                               icon={addIconColor}
                               name={translate("Add Vehicle Type")}
@@ -438,7 +439,8 @@ function LocationTypes() {
                               <tr key={data.id}>
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   {/* {data.disable_action === false && ( */}
-                                  <Form.Check
+{data?.disable_action === false &&  
+data?.is_shared === false &&                                    <Form.Check
                                     className="table-check-box"
                                     aria-label="option 1"
                                     onChange={(e) => {
@@ -457,7 +459,7 @@ function LocationTypes() {
                                       });
                                     }}
                                     checked={selectedLocationTypeList[data.id]}
-                                  />
+                                  />}
                                   {/* )} */}
                                 </td>
                                 <td style={getLanguageBasedAlignmentTable()}>
@@ -508,7 +510,11 @@ function LocationTypes() {
                                         {translate("View")}
                                       </Dropdown.Item>
 
-                                   {data?.disable_action === false &&   <Dropdown.Item
+                                   {  CheckIsItAccessible(
+                                          "delete",
+                                          "vehicletype"
+                                        )  && data?.disable_action === false && 
+                                        data?.is_shared === false &&      <Dropdown.Item
                                         href="#"
                                         onClick={() => {
                                           setLocationTypeDetailsForEdit(data);
@@ -519,18 +525,19 @@ function LocationTypes() {
                                       >
                                         {translate("Edit")}
                                       </Dropdown.Item>}
-                                      {data?.disable_action === false && (roles.indexOf(AuthData?.role) !== -1 &&
+                                      {data?.disable_action === false &&
+                                      data?.is_shared === false &&    ( (roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           "delete",
-                                          "location"
+                                          "vehicletype"
                                         )) ||
                                       (AuthData?.role === "customer" &&
                                         AuthData?.user_id ===
                                           data?.created_by?.id &&
                                         CheckIsItAccessible(
                                           "delete",
-                                          "location"
-                                        )) ? (
+                                          "vehicletype"
+                                        ))) ? (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {
