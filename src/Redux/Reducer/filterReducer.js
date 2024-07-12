@@ -30,6 +30,7 @@ import {
   FETCH_ZONE_POLYGON,
   FILTER_CONTAINER_REPORT_SUCCESS,
   FILTER_FAIL,
+  FILTER_INPUT4_REPORT_SUCCESS,
   FILTER_INPUT_REPORT_SUCCESS,
   FILTER_REPORT_FAIL,
   FILTER_REPORT_START,
@@ -576,6 +577,7 @@ const initialState = {
 
     },
   },
+  
   inputReportsData_summary_hideHeaders:[],
   inputReportsData_main_hideHeaders:[],
   inputReportsData_detailed_hideHeaders:[],
@@ -727,7 +729,33 @@ averageActualCollection:[],
 averageNotCollected:[],
 selectedWorkplanId:[],
 selectedCollectionReason:[],
-workplanPlanned:['all']
+workplanPlanned:['all'],
+input4Report: {
+  detailed: {
+    count: 0,
+    data: [],
+    page: 1,
+    limit: 10,
+    
+
+  },
+  summary: {
+    count: 0,
+    data: [],
+    page: 1,
+    limit: 10,
+    
+
+  },
+  main: {
+    count: 0,
+    data: [],
+    page: 1,
+    limit: 10,
+    
+
+  },
+},
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -801,6 +829,15 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         weightReport: {
           ...state.weightReport,
+          ...action.payload,
+        },
+        loading: false,
+      };
+      case FILTER_INPUT4_REPORT_SUCCESS:
+      return {
+        ...state,
+        input4Report: {
+          ...state.input4Report,
           ...action.payload,
         },
         loading: false,
