@@ -21,7 +21,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
   const {
-    reportsData: { detailed: reportsData },
+    input4Report: { detailed: reportsData },
     selectedCity,
     selectedZone,
     selectedRegion,
@@ -282,26 +282,15 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "MIDDLE_URL",
       },
       {
-        id: 'ON_GROUND_BINS',
+        id: 'CONTAINER_CLASS',
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate('ON_THE_GROUND_BINS'),
+        label: translate('Container Class'),
         visible: true,
-        sortKey: 'ON_GROUND_BINS'
+        sortKey: 'CONTAINER_CLASS'
       },
-      {
-        id: 'UNDER_GROUND_BINS',
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate('UNDER_GROUND_BINS'),
-        visible:
-          rows && !!rows.length
-            ? Object.keys(rows[0]).includes('UNDER_GROUND_BINS')
-            : true,
-        sortKey: 'UNDER_GROUND_BINS'
-      }
+      
     ]);
   }, [reportsData?.data]);
 

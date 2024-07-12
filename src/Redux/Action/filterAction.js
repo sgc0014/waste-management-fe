@@ -32,6 +32,7 @@ import {
   FETCH_ZONE_POLYGON,
   FILTER_CONTAINER_REPORT_SUCCESS,
   FILTER_FAIL,
+  FILTER_INPUT4_REPORT_SUCCESS,
   FILTER_INPUT_REPORT_SUCCESS,
   FILTER_REPORT_FAIL,
   FILTER_REPORT_START,
@@ -3525,7 +3526,7 @@ export const filterReport =
             };
 
             dispatch(
-              filterReportSuccess({
+              filterInput4ReportSuccess({
                 detailed,
               })
             );
@@ -3569,7 +3570,7 @@ export const filterReport =
               cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
-              filterReportSuccess({
+              filterInput4ReportSuccess({
                 summary,
               })
             );
@@ -3617,7 +3618,7 @@ export const filterReport =
             cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
           };
           dispatch(
-            filterReportSuccess({
+            filterInput4ReportSuccess({
               main,
             })
           );
@@ -4172,6 +4173,9 @@ export const filterContainerReportSuccess = (updatedDriver) => {
 };
 export const filterWeightReportSuccess = (updatedDriver) => {
   return { type: FILTER_WEIGHT_REPORT_SUCCESS, payload: updatedDriver };
+};
+export const filterInput4ReportSuccess = (updatedDriver) => {
+  return { type: FILTER_INPUT4_REPORT_SUCCESS, payload: updatedDriver };
 };
 
 export const filterReportFail = (updatedDriver) => {

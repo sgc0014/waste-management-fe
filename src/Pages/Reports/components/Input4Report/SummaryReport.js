@@ -26,7 +26,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
     selectedCity,
     selectedZone,
    
-    reportsData: { summary: reportsData },
+    input4Report: { summary: reportsData },
     
     selectedRegion,
     selectedSite
