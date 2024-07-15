@@ -290,7 +290,7 @@ export default function CardOverview({
     dispatch(filterStart());
   };
   const chartClickEvent = (eventObj, dataObj) => {
-    console.log("click detected", eventObj, dataObj);
+    console.log("click detected", eventObj, dataObj,specialDateMode,containerGroupMode,categoryMode,dataMode);
 
     if (dataObj && dataObj?.categoryLabel) {
       let label = dataObj?.categoryLabel;
@@ -324,7 +324,6 @@ export default function CardOverview({
       } else if (dataMode) {
         handleDataModeClick();
       } else {
-        console.log("click detected after", label, name);
         if (workplanMode) {
           if (title.includes("Linked")) {
             const singlePlace = [...placeCollected, ...placeNotCollected].find(
@@ -342,6 +341,7 @@ export default function CardOverview({
             );
           }
         }
+        console.log("click detected after 123", label, name);
 
         dispatch(onClickChart(label, name, false, true));
       }
@@ -1222,7 +1222,7 @@ export default function CardOverview({
                         value={item?.name}
                         style={getStyles(item?.name, personName, theme)}
                       >
-                        {translate(item?.name)}
+                        {translate(item?.name ?? item)}
                       </MenuItem>
                     ))}
                 </Select>

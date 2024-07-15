@@ -756,6 +756,10 @@ input4Report: {
 
   },
 },
+onGround:[],
+underGround:[],
+colorResponse:null,
+containerClassResponse:null
 };
 
 const filterReducer = (state = initialState, action) => {

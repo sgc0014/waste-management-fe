@@ -147,7 +147,8 @@ export default function MultilevelPieChart ({
       'groupBy',
       'eventObj?.sender',
       eventObj?.sender,
-      eventObj?.sender?.args?.dataSource
+      eventObj?.sender?.args?.dataSource,
+      eventObj?.data?.toolText
     );
 
     if (
@@ -158,6 +159,8 @@ export default function MultilevelPieChart ({
     ) {
       const label = eventObj?.data?.toolText?.split(",")[0] ?? "";
       const actualValue = eventObj?.data?.toolText?.split(",")[1] ?? "";
+
+      console.log('label==>',label,'actualValue==>',actualValue)
       //prevent click on chart center from activating action
       if (!eventObj?.data?.toolText.toLowerCase().includes('bin')) {
         //check if category is clicked or outer layer is clicked(vechile,zone,city)

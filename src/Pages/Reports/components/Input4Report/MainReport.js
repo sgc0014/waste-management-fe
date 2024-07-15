@@ -21,9 +21,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     selectedSite
   } = useSelector((state) => state.filterReducer);
 
-  const keyValues = !isEmpty(reportsData?.data)
-  ? Object.keys(reportsData?.data) ?? []
-  : [];
+
 const rows =
 reportsData?.data;
 
