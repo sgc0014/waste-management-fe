@@ -403,7 +403,7 @@ function Destinations({
                 el?.name?.toLowerCase().includes(search.toLowerCase())
               )
               .map((item) => {
-                let selected = selectedWorkplan?.includes(item?.id);
+                let selected = selectedWorkplan?.includes(item?.name);
                 return (
                   <Box key={item?.id} sx={{ cursor: "pointer" }}>
                     <Box
@@ -425,7 +425,10 @@ function Destinations({
                           dispatch(
                             setAllFilter({
                               selectedWorkplan: selectedWorkplan.filter(
-                                (d) => d !== item?.id
+                                (d) =>d !== item?.name
+                              ),
+                              selectedWorkplanId: selectedWorkplanId.filter(
+                                (d) =>d !== String(item?.id)
                               ),
                             })
                           );
@@ -433,7 +436,8 @@ function Destinations({
                         }
                         dispatch(
                           setAllFilter({
-                            selectedWorkplan: [...selectedWorkplan, item?.id],
+                            selectedWorkplan: [...selectedWorkplan, String(item?.name)],
+                            selectedWorkplanId: [...selectedWorkplanId, String(item?.id)],
                           })
                         );
                       }}
