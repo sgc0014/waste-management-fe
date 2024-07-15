@@ -225,9 +225,9 @@ export const onClickChart =
       if (name.includes("selectedVechile")){
         const finalVehicleId =
         !!label.length && !!Vehicles.length
-          ? !!Vehicles.filter((d) => label === d?.vehicle_name).length
+          ? !!Vehicles.filter((d) => label === d?.vehicle_name || label === d?.licence_plate).length
           ?
-            Vehicles.filter((d) => label === d?.vehicle_name).map((el) => el?.id)
+            Vehicles.filter((d) => label === d?.vehicle_name || label === d?.licence_plate).map((el) => el?.id)
             :[]
           : [];
       
@@ -2306,15 +2306,15 @@ export const filterStart =
       } else if (dashboardType === "input4") {
         try {
           const [
-            liftResponse,
+            containerClassResponse,
             binResponse,
             mapResponse,
             filterResponse,
             averageResponse,
             vechilePerformanceResponse,
-            serialResponse,
+          
           ] = await Promise.all([
-            axios.get(`api/input4/lift_count`, {
+            axios.get(`api/input4/container_class_count`, {
               params: {
                 ...queryParams,
                 cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
@@ -2353,12 +2353,7 @@ export const filterStart =
                 cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
               },
             }),
-            axios.get(`api/input4/serial_count`, {
-              params: {
-                ...queryParams,
-                cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
-              },
-            }),
+          
           ]);
           if (isFlexible) {
             dispatch(fetchAverageFilterData());
@@ -2377,7 +2372,7 @@ export const filterStart =
   
           console.log(
             "RESPONSES=========>",
-            liftResponse,
+            containerClassResponse,
             binResponse,
             mapResponse,
             filterResponse,
@@ -2390,6 +2385,21 @@ export const filterStart =
           let vechileLift = [];
           let vechileWorkingDays = [];
           let vechileWorkingHours = [];
+          let underGround = [];
+          let onGround = [];
+
+          if(containerClassResponse?.data){
+            containerClassResponse?.data?.forEach((data) => {
+              underGround.push({
+                LABEL: data?.LABEL,
+                VALUE: data?.UNDERGROUND_COUNT,
+              });
+              onGround.push({
+                LABEL: data?.LABEL,
+                VALUE: data?.ON_GROUND_COUNT,
+              });
+            });
+          }
   
           if (vechilePerformanceResponse?.data) {
             vechilePerformanceResponse?.data?.forEach((data) => {
@@ -2429,11 +2439,9 @@ export const filterStart =
             });
           }
   
-          let positionData = filterResponse?.data?.Position ?? [];
-          let colorData = filterResponse?.data?.Color ?? [];
-          let capacityData = filterResponse?.data?.Capacity ?? [];
-          let sizeData = filterResponse?.data?.Size ?? [];
-  
+        let colorData = filterResponse?.data?.Color ?? [];
+
+         
           const array = [
             { lat: "31.729939350000002", lng: "35.06660631082383" },
             { lat: "31.8768863", lng: "34.7382974" },
@@ -2459,38 +2467,25 @@ export const filterStart =
             : [];
   
           dispatch(fetchCity(cityPolygon));
-          const tempSerials = [];
-          if (serialResponse?.data) {
-            serialResponse.data.forEach((el) => {
-              if (el.LABEL !== null) {
-                tempSerials.push(el.LABEL);
-              }
-            });
-          }
-  
-          console.log("tempSerialss=======>", tempSerials);
-  
+         
+         
           dispatch(
             fetchBinDataCountSuccess({
-              liftData: liftResponse?.data,
+              containerClassResponse: containerClassResponse?.data,
               binData: binResponse?.data,
-              serialData: serialResponse?.data,
-              serials: tempSerials,
-              binFilterData: filterResponse?.data,
               averageData: {
                 averageBin,
                 averageLift,
               },
-              positionData,
               colorData,
-              capacityData,
-              sizeData,
               vechilePerformance: {
                 vechileBin,
                 vechileLift,
                 vechileWorkingDays,
                 vechileWorkingHours,
               },
+              onGround,
+              underGround
             })
           );
         } catch (error) {
