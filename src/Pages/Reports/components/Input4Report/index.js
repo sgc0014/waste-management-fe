@@ -493,6 +493,7 @@ export function TreeTable(props) {
     headCells,
     reportsData,
     noCheckbox,
+    isExpandable
   } = props;
 
   const [expanded, setExpanded] = React.useState(false);
@@ -570,7 +571,7 @@ export function TreeTable(props) {
         {headCells
           ?.filter((el) => el?.visible)
           .map((head) =>
-            head?.id === "EVENT_ID" ? (
+            head?.id === "LIFT_ID"  && isExpandable? (
               <TableCell
                 style={getLanguageBasedAlignmentTable()}
                 component="th"
@@ -778,8 +779,9 @@ export function TreeTable(props) {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {reportsData[row["EVENT_ID"]] &&
-                  reportsData[row["EVENT_ID"]]
+                {console.log('reportsData',reportsData)}
+                {reportsData[row["LIFT_ID"]] &&
+                  reportsData[row["LIFT_ID"]]
                     .sort((a, b) => {
                       return liftScores[a["LIFT_STATUS"]] >
                         liftScores[b["LIFT_STATUS"]]
