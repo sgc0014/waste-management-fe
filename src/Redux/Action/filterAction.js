@@ -225,9 +225,9 @@ export const onClickChart =
       if (name.includes("selectedVechile")){
         const finalVehicleId =
         !!label.length && !!Vehicles.length
-          ? !!Vehicles.filter((d) => label === d?.vehicle_name).length
+          ? !!Vehicles.filter((d) => label === d?.vehicle_name || label === d?.licence_plate).length
           ?
-            Vehicles.filter((d) => label === d?.vehicle_name).map((el) => el?.id)
+            Vehicles.filter((d) => label === d?.vehicle_name || label === d?.licence_plate).map((el) => el?.id)
             :[]
           : [];
       
@@ -2309,7 +2309,7 @@ export const filterStart =
             containerClassResponse,
             binResponse,
             mapResponse,
-            colorResponse,
+            filterResponse,
             averageResponse,
             vechilePerformanceResponse,
           
@@ -2335,7 +2335,7 @@ export const filterStart =
                 bin_type: undefined,
               },
             }),
-            axios.get(`api/input4/container_color_count`, {
+            axios.get(`api/input4/filter`, {
               params: {
                 ...queryParams,
                 cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
@@ -2375,7 +2375,7 @@ export const filterStart =
             containerClassResponse,
             binResponse,
             mapResponse,
-            colorResponse,
+            filterResponse,
             averageResponse,
             vechilePerformanceResponse
           );
@@ -2391,12 +2391,12 @@ export const filterStart =
           if(containerClassResponse?.data){
             containerClassResponse?.data?.forEach((data) => {
               underGround.push({
-                label: data?.LABEL,
-                value: data?.UNDERGROUND_COUNT,
+                LABEL: data?.LABEL,
+                VALUE: data?.UNDERGROUND_COUNT,
               });
               onGround.push({
-                label: data?.LABEL,
-                value: data?.ON_GROUND_COUNT,
+                LABEL: data?.LABEL,
+                VALUE: data?.ON_GROUND_COUNT,
               });
             });
           }
@@ -2439,7 +2439,8 @@ export const filterStart =
             });
           }
   
-           let colorData = colorResponse?.data ?? [];
+        let colorData = filterResponse?.data?.Color ?? [];
+
          
           const array = [
             { lat: "31.729939350000002", lng: "35.06660631082383" },
@@ -2472,7 +2473,6 @@ export const filterStart =
             fetchBinDataCountSuccess({
               containerClassResponse: containerClassResponse?.data,
               binData: binResponse?.data,
-              colorResponse: colorResponse?.data,
               averageData: {
                 averageBin,
                 averageLift,

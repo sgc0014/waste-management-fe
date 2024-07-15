@@ -684,6 +684,10 @@ function Dashboard() {
     'rgba(248, 189, 25, 0.6)',
     'rgba(51, 204, 255, 0.6)',
     '#ffcccc',
+    '#ccff66',
+    'rgba(248, 189, 25, 0.6)',
+    'rgba(51, 204, 255, 0.6)',
+    '#ffcccc',
     '#ccff66'
   ];
   const placesSource = {
@@ -878,40 +882,7 @@ function Dashboard() {
     average: null,
     current: null
   };
-  const containerColorInput4Source = {
-    chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
-    },
-    data: [
-      {
-        label: 'Bin Color',
-        value:
-          _.chain(colorData)
-            .filter((item) => !_.isNil(item['value']))
-            .map((item) => item['value'])
-            .sum()
-            .value() ?? 0,
-        category: colorData.map((elem, index) => {
-          return {
-            ...elem,
-            color: colors[index] ?? '#DDDDDD',
-            showLabel: '1',
-            category: elem?.category?.map((el) => {
-              return { ...el, color: colors[index] ?? '#DDDDDD' };
-            })
-          };
-        })
-      }
-    ],
-    average: colorAverageFilter ?? null,
-    current: colorCurrPerDay ?? null
-  };
+ 
   const positionSource = {
     chart: {
       showLabels: '0',
@@ -967,6 +938,7 @@ function Dashboard() {
             .sum()
             .value() ?? 0,
         category: colorData.map((elem, index) => {
+         
           return {
             ...elem,
             color: colors[index] ?? '#DDDDDD',
@@ -1773,10 +1745,10 @@ function Dashboard() {
                     options={onGround?.map((el) => ({
                       name: el['LABEL']
                     }))}
-                    name={'name'}
+                    name={name}
                     handleFilter={handleFilter}
-                    filterTitle={translate('Select Serial')}
-                    currentFilterStateData={[]}
+                    filterTitle={translate('Select Vehicle')}
+                    currentFilterStateData={selectedVechile}
                     average={onGroundSource?.average}
                     current={onGroundSource?.current}
                   />
@@ -1799,9 +1771,9 @@ function Dashboard() {
                     options={underGround?.map((el) => ({
                       name: el['LABEL']
                     }))}
-                    name={'name'}
+                    name={name}
                     handleFilter={handleFilter}
-                    filterTitle={translate('Select Serial')}
+                    filterTitle={name}
                     currentFilterStateData={[]}
                     average={underGroundSource?.average}
                     current={underGroundSource?.current}
@@ -1810,8 +1782,7 @@ function Dashboard() {
               )}
 
               {/* Bin Color */}
-              {binColor && (
-                <Grid item xs={6} md={3}>
+              <Grid item xs={6} md={3}>
                   <CardOverview
                     title={translate('Containers Color')}
                     total={
@@ -1822,19 +1793,19 @@ function Dashboard() {
                         .value() ?? 0
                     }
                     filter={selectedFilterRange}
-                    data={containerColorInput4Source?.data}
+                    data={colorSource?.data}
                     options={binColorOptions}
-                    chartConfig={containerColorInput4Source.chart}
+                    chartConfig={colorSource.chart}
                     name={'selectBinColorOptions'}
                     handleFilter={handleFilter}
                     filterTitle={translate('Select Color')}
                     currentFilterStateData={selectBinColorOptions}
                     type={'multilevel'}
-                    average={containerColorInput4Source?.average}
-                    current={containerColorInput4Source?.current}
+                    average={colorSource?.average}
+                    current={colorSource?.current}
                   />
                 </Grid>
-              )}
+            
             </Grid>
           ) :
           workplanMode ?
