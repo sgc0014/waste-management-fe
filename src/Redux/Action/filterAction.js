@@ -163,13 +163,14 @@ export const onClickChart =
     } else {
       dispatch(setFilter({ name: name, value: [label] }));
       if (name.includes("selectedCity")){
-        const selectedCityId =
+        let selectedCityId =
         !!label.length && !!Cities.length
           ? !!Cities.filter((d) => label === d?.name).length
           ?
             Cities.filter((d) => label === d?.name).map((el) => el?.id)
             :[]
           : [];
+          selectedCityId = label === 'unknown' ? [...selectedCityId,'unknown'] : selectedCityId
           dispatch(
             setAllFilter({
               selectedCityId,
@@ -178,13 +179,15 @@ export const onClickChart =
 
       }
       if (name.includes("selectedZone")){
-        const selectedZoneId =
+        let selectedZoneId =
         !!label.length && !!Zones.length
           ? !!Zones.filter((d) => label === d?.name).length
           ?
             Zones.filter((d) => label === d?.name).map((el) => el?.id)
             :[]
           : [];
+          selectedZoneId = label === 'unknown' ? [...selectedZoneId,'unknown'] : selectedZoneId
+
           dispatch(
             setAllFilter({
               selectedZoneId,
@@ -193,13 +196,15 @@ export const onClickChart =
 
       }
       if (name.includes("selectedRegion")){
-        const selectedRegionId =
+        let selectedRegionId =
           !!label.length && !!Region.length
             ? !!Region.filter((d) => label === d?.name).length
             ?
               Region.filter((d) => label === d?.name).map((el) => el?.id)
               :[]
             : [];
+          selectedRegionId = label === 'unknown' ? [...selectedRegionId,'unknown'] : selectedRegionId
+
           dispatch(
             setAllFilter({
               selectedRegionId,
@@ -208,13 +213,15 @@ export const onClickChart =
 
       }
       if (name.includes("selectedSite")){
-        const selectedSiteId =
+        let selectedSiteId =
           !!label.length && !!Sites.length
             ? !!Sites.filter((d) => label === d?.name).length
             ?
               Sites.filter((d) => label === d?.name).map((el) => el?.id)
               :[]
             : [];
+          selectedSiteId = label === 'unknown' ? [...selectedSiteId,'unknown'] : selectedSiteId
+
           dispatch(
             setAllFilter({
               selectedSiteId,
@@ -223,7 +230,7 @@ export const onClickChart =
 
       }
       if (name.includes("selectedVechile")){
-        const finalVehicleId =
+        let finalVehicleId =
         !!label.length && !!Vehicles.length
           ? !!Vehicles.filter((d) => label === d?.vehicle_name || label === d?.licence_plate).length
           ?
