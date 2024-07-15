@@ -4,7 +4,7 @@ import {
   TableContainer,
   TablePagination,
 } from "@mui/material";
-import { uniq } from "lodash";
+import { isEmpty, uniq } from "lodash";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { filterReport } from "../../../../Redux/Action/filterAction";
@@ -28,7 +28,12 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
     selectedSite
   } = useSelector((state) => state.filterReducer);
 
-  const rows = reportsData?.data ?? [];
+  const keyValues = !isEmpty(reportsData?.data)
+  ? Object.keys(reportsData?.data) ?? []
+  : [];
+  const rows =keyValues.length > 0
+  ? keyValues.map((key) => reportsData?.data[key][0]) ?? []
+  : [];
   console.log("DETAIL REPORTS ROW==>>", reportsData, rows);
   const [headCells, setHeadCells] = React.useState([]);
 
@@ -218,6 +223,19 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "ADDRESS",
       },
       {
+        id: "BIN_UUID",
+        numeric: true,
+        disablePadding: false,
+        sortable: false,
+        label: translate("BIN UUID"),
+        visible:
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("BIN_UUID")
+            : true) ?? true,
+
+        sortKey: "BIN_UUID",
+      },
+      {
         id: "GPS_LOCATION",
         numeric: true,
         disablePadding: false,
@@ -394,7 +412,6 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
             page={page}
           />
           <TableBody>
-            {console.log("rows", rows)}
             {rows.map((row, index) => {
               return (
                 <TreeTable
@@ -405,6 +422,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
                   labelId={`enhanced-table-checkbox-${index}`}
                   headCells={headCells}
                   reportsData={reportsData?.data}
+                  isExpandable={true}
                 />
               );
             })}
