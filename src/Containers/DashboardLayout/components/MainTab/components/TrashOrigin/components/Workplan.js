@@ -178,7 +178,7 @@ function Workplan({}) {
               el?.name?.toLowerCase().includes(search.toLowerCase())
             )
             .map((item) => {
-              let selected = selectedWorkplan?.includes(item?.id);
+              let selected = selectedWorkplan?.includes(item?.name);
 
               return (
                 <StyledChip1
@@ -192,7 +192,7 @@ function Workplan({}) {
                             (d) =>d !== item?.name
                           ),
                           selectedWorkplanId: selectedWorkplanId.filter(
-                            (d) =>d !== item?.id
+                            (d) =>d !== String(item?.id)
                           ),
                         })
                       );
