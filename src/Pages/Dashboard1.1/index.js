@@ -1608,13 +1608,14 @@ function Dashboard() {
               {/* Total Bins */}
               {totalBins && (
                 <Grid item xs={6} md={3}>
+                 
                   <CardOverview
                     title={translate('Total Containers')}
                     total={
                       _.chain(binData)
                         .filter((item) => !_.isNil(item['VALUE']))
+                        .uniqBy('LABEL')
                         .map((item) => item['VALUE'])
-                        .uniq()
                         .sum()
                         .value() ?? 0
                     }
