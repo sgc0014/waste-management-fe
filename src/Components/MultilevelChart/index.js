@@ -221,7 +221,7 @@ export default function MultilevelPieChart ({
           direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
         }}
       >
-        <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+        <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5,height:'60px' }}>
           {title}
         </MuiTypography>
         <MuiTypography sx={{ height: '33px' }} variant='h5'>
@@ -264,7 +264,7 @@ export default function MultilevelPieChart ({
         <ReactFC
           type='multilevelpie'
           width='100%'
-          height='300'
+          height='270'
           dataFormat='JSON'
           dataSource={{
             chart: {
