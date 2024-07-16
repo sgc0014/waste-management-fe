@@ -214,16 +214,7 @@ export const ViewContainerTypeDialog = (props) => {
               </button>
             </div>
             <div className="model-footer-right">
-              <button
-                type="button"
-                className="btn-fill btn"
-                onClick={() => {
-                  props?.onHide();
-                  props?.openEdit();
-                }}
-              >
-                {translate("Edit")}
-              </button>
+            
             </div>
           </div>
         </div>
