@@ -709,16 +709,7 @@ export const ViewContainerDialog = (props) => {
               >
                 {translate("Delete")}
               </button> */}
-              <button
-                type="button"
-                className="btn-fill btn"
-                onClick={() => {
-                  props?.openEditContainer();
-                  props?.onHide();
-                }}
-              >
-                {translate("Edit")}
-              </button>
+             
             </div>
           </div>
         </div>

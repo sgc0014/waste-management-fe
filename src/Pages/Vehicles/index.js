@@ -528,7 +528,7 @@ function Vehicles () {
   const handleAllChange = e => {
     let newDatas = []
     allVehicle?.results?.forEach(data => {
-      if (data.disable_action === false) {
+      if (data.disable_action === false && !data?.is_shared) {
         if (CheckboxList.length > 0) {
           newDatas = CheckboxList?.map(Checkbox => {
             return { ...Checkbox, [data.id]: e.target.checked }
@@ -1931,7 +1931,7 @@ function Vehicles () {
                     </Button>
                   </div>
                   <div className='model-footer-right'>
-                    {(ActionType === 'edit' || ActionType === 'view') &&
+                    {(ActionType === 'edit' || ActionType !== 'view') &&
                     CheckIsItAccessible('delete', 'vehicle') ? (
                       <Button
                         className='btn-outline'
@@ -1971,7 +1971,7 @@ function Vehicles () {
                     ) : (
                       ''
                     )}
-                    {ActionType === 'view' &&
+                    {ActionType !== 'view' &&
                       CheckIsItAccessible('change', 'vehicle') && (
                         <Button
                           className='btn-fill'
