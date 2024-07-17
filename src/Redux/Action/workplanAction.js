@@ -1730,7 +1730,7 @@ console.log('searchWorkplanList==>',searchWorkplanList)
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
-              plannedContainerCount: data?.data?.containers?.length ?? 0,
+              plannedContainerCount: data?.data?.count ?? 0,
 
               selectWorkplanLoading: false,
               searchWorkplanList:
