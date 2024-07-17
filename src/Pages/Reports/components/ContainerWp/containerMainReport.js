@@ -103,13 +103,13 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "WORK_PLAN_NAME",
       },
       {
-        id: "TOTAL_STATUS_FULL",
+        id: "TOTAL_CONTAINERS",
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("TOTAL_STATUS_FULL"),
+        label: translate("TOTAL_CONTAINERS"),
         visible:true,
-        sortKey: "TOTAL_STATUS_FULL",
+        sortKey: "TOTAL_CONTAINERS",
       },
       {
         id: "TOTAL_STATUS_FULL",
