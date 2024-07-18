@@ -912,7 +912,8 @@ const Input3Marker = (props) => {
           : '',
         binCount: data?.BIN_UNIQUE,
 
-        img_url: data?.PREVIEW_PIC_URL
+        img_url: data?.PREVIEW_PIC_URL,
+        serial: data?.SERIAL
       };
     }
     return null;
@@ -1007,28 +1008,13 @@ const Input3Marker = (props) => {
                     </Content>
                   </td>
                 </tr>
+               
                 <tr>
                   <th>
-                    <StyledTypo>Color</StyledTypo>
+                    <StyledTypo>Serial No</StyledTypo>
                   </th>
                   <td>
-                    <Content>{finalData?.color}</Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Size</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.size}</Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Capacity</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.capcity ?? '-'}</Content>
+                    <Content>{finalData?.serial ?? '-'}</Content>
                   </td>
                 </tr>
                 <tr>
