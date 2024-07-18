@@ -531,7 +531,7 @@ const VehicleCollapse = ({
         <Box>
           <Box pl={"5px"} gap={"54px"} display={"flex"} alignItems={"center"}>
             <Box display={"flex"} gap={"10px"} alignItems={"center"}>
-              <Typography style={{width:'180px',textAlign:'left'}} fontSize={"small"}>
+              <Typography style={{width:'144px',textAlign:'left'}} fontSize={"small"}>
                 {translate(name) ?? translate("Vehicle")} {`(${data.length})`}
               </Typography>
               <TextField
