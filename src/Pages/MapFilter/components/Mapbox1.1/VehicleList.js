@@ -531,7 +531,7 @@ const VehicleCollapse = ({
         <Box>
           <Box pl={"5px"} gap={"54px"} display={"flex"} alignItems={"center"}>
             <Box display={"flex"} gap={"10px"} alignItems={"center"}>
-              <Typography style={{width:'180px',textAlign:'left'}} fontSize={"small"}>
+              <Typography style={{width:'144px',textAlign:'left'}} fontSize={"small"}>
                 {translate(name) ?? translate("Vehicle")} {`(${data.length})`}
               </Typography>
               <TextField
@@ -555,6 +555,43 @@ const VehicleCollapse = ({
                   },
                 }}
               />
+                 <FormGroup>
+          <FormControlLabel
+            sx={{ flexDirection: "row-reverse" }}
+            control={
+              <StyledCheckbox
+                color={"success"}
+                checked={showAll}
+                onChange={handleShowAll}
+              />
+            }
+            label={
+              <Typography sx={{ opacity: showAll ? 1 : "0.4" }} fontSize={"small"}>
+                {translate("Show All")}
+              </Typography>
+            }
+          />
+        </FormGroup>
+                  <FormGroup>
+          <FormControlLabel
+            sx={{ flexDirection: "row-reverse" }}
+            control={
+              <StyledCheckbox
+                color={"success"}
+                checked={hideAll}
+                onChange={handleHideAll}
+              />
+            }
+            label={
+              <Typography
+                sx={{ opacity: hideAll ? 1 : "0.4" }}
+                fontSize={"small"}
+              >
+                {translate("Hide All")}
+              </Typography>
+            }
+          />
+        </FormGroup>
             </Box>
           </Box>
         </Box>
