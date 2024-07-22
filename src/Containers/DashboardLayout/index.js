@@ -157,6 +157,7 @@ const LayoutContainer = ({ children }) => {
   const [stateSelectedPickup, setSelectedPickup] = useState([]);
   const [stateContainerGroup, setStateContainerGroup] = useState([]);
   const [stateVehicleGroup, setStateVehicleGroup] = useState([]);
+  const [stateWorkplanMode, setStateWorkplanMode] = useState(false);
 
   console.log("stateSelectedContainerMeasures", stateSelectedContainerMeasures);
 
@@ -259,7 +260,8 @@ setExpand(false)
         selectedCityId,
         selectedSiteId,
         selectedRegionId,
-        selectedVehicleId:finalVehicleId
+        selectedVehicleId:finalVehicleId,
+        workplanMode:stateWorkplanMode
       })
     );
 
@@ -446,6 +448,8 @@ setExpand(false)
                   setSelectedSite={setSelectedSite}
                   selectedVechileType={selectedVechileType}
                   setSelectedVechileType={setSelectedVechileType}
+                  setStateWorkplanMode={setStateWorkplanMode}
+stateWorkplanMode={stateWorkplanMode}
                 />
               </Box>
             </Toolbar>

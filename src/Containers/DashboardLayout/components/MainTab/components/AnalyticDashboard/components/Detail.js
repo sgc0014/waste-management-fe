@@ -84,6 +84,8 @@ function Destinations({
   setStateGroupBy,
   selectedVechile,
   setSelectedVechile,
+  setStateWorkplanMode,
+  stateWorkplanMode
 }) {
   const dispatch = useDispatch();
   const {
@@ -103,13 +105,12 @@ function Destinations({
     truckWeightVechiles,
     selectedWorkplan,
     selectedWorkplanId,
-    workplanMode,
     workplanPlanned,
   } = useSelector((state) => state.filterReducer);
   const { allWorkplanList } = useSelector((state) => state.workplanReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
-  const [active, setActive] = useState(workplanMode && stateDashboardType === 'container' ? 'Workplan' : 'Geographic Analysis');
+  const [active, setActive] = useState(stateWorkplanMode && stateDashboardType === 'container' ? 'Workplan' : 'Geographic Analysis');
   const [search, setSearch] = useState('');
 
   useEffect(() => {
@@ -165,14 +166,14 @@ function Destinations({
   }, [stateDashboardType]);
 
   useEffect(() => {
-    if(workplanMode && stateDashboardType === 'container'){
+    if(stateWorkplanMode && stateDashboardType === 'container'){
 
       setActive('Workplan')
     }else{
 
       setActive(options[0]?.name);
     }
-  }, [stateDashboardType, options, workplanMode]);
+  }, [stateDashboardType, options, stateWorkplanMode]);
 
 
   const measureOptions = [
@@ -250,18 +251,13 @@ function Destinations({
                         })
                       );
                       if (d?.name === "Workplan") {
-                        dispatch(
-                          setAllFilter({
-                            workplanMode: true,
-                          })
-                        );
+                       
+                        setStateWorkplanMode(true)
                      
                       } else {
-                        dispatch(
-                          setAllFilter({
-                            workplanMode: false,
-                          })
-                        );
+                       
+                        setStateWorkplanMode(false)
+
                       }
                     }}
                   />
@@ -334,17 +330,13 @@ function Destinations({
                     })
                   );
                   if (d?.name === "Workplan") {
-                    dispatch(
-                      setAllFilter({
-                        workplanMode: true,
-                      })
-                    );
+                      
+                    setStateWorkplanMode(true)
+                     
                   } else {
-                    dispatch(
-                      setAllFilter({
-                        workplanMode: false,
-                      })
-                    );
+                   
+                    setStateWorkplanMode(false)
+
                   }
                 }}
               />
