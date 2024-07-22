@@ -57,6 +57,7 @@ import JsFileDownloader from "js-file-downloader";
 import ReportFilter from "./ReportFilter";
 import downloadReport from "@/assets/images/downloadReport.svg";
 import { filterHeaderByGroupBy } from "@/Helper";
+import ContainerMainCollection from "./containerMainCollection";
 
 
 const StyledCheckbox = styled((props) => {
@@ -386,6 +387,13 @@ export default function ContainerReport() {
             />
           </TabPanel>
           <TabPanel value={tabValue} index={3}>
+            <ContainerMainCollection
+              tabValue={tabValue}
+              setTabValue={setTabValue}
+              filterParamsData={filterParamsData}
+            />
+          </TabPanel>
+          <TabPanel value={tabValue} index={4}>
             <DetailedReport
               tabValue={tabValue}
               setTabValue={setTabValue}
@@ -798,6 +806,18 @@ export function EnhancedTableToolbar(props) {
                 <StyledCheckbox isActive={true} checked={tabValue === 3} />
                 <Typography textTransform={"capitalize"} fontSize={"small"}>
                   {" "}
+                  {translate("Main Collection")}
+                </Typography>
+              </Box>
+            }
+          />
+          <Tab
+            sx={{ padding: "12px 4px" }}
+            label={
+              <Box display={"flex"} alignItems={"center"}>
+                <StyledCheckbox isActive={true} checked={tabValue === 4} />
+                <Typography textTransform={"capitalize"} fontSize={"small"}>
+                  {" "}
                   {translate("Containers Detailed")}
                 </Typography>
               </Box>
@@ -872,7 +892,9 @@ export function EnhancedTableToolbar(props) {
             : tabValue === 1
             ? "summaryWorkplan"
             : tabValue === 2
-            ? "main"
+            ? "main":
+             tabValue === 3
+            ? "mainCollection"
             : "detailed"
         }
         altEvent={altEvent}

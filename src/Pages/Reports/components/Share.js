@@ -536,6 +536,11 @@ export default function Share({
          ? allEvents && allowAll && type === "csv"
               ? "/api/container/container_detail_status_report/download"
               : "/api/container/container_detail_status_report/download"
+      
+         : reportType === "mainCollection" 
+         ? allEvents && allowAll && type === "csv"
+              ? "/api/container/main_collection_report/download"
+              : "/api/container/main_collection_report/download"
             : reportType === "summaryCity"
             ? allEvents && allowAll && type === "csv"
               ? "/api/container/summary_collection_report/download"

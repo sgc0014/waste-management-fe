@@ -105,6 +105,8 @@ function MainTab({
   setSelectedRegion,
   selectedVechileType,
   setSelectedVechileType,
+  setStateWorkplanMode,
+stateWorkplanMode
 }) {
 
   const dispatch = useDispatch();
@@ -216,6 +218,8 @@ function MainTab({
             setSelectedSite={setSelectedSite}
             selectedVechileType={selectedVechileType}
             setSelectedVechileType={setSelectedVechileType}
+            setStateWorkplanMode={setStateWorkplanMode}
+            stateWorkplanMode={stateWorkplanMode}
           />
           <FavoriteSection
             router={router}
