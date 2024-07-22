@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux";
 import axios from "../../axiosConfig";
-import dashboardAxios from "../../axiosConfig1";
+import dashboardAxios  from "../../axiosConfig1";
+import { API }  from "../../axiosConfig";
 import {  toast } from "react-toastify";
 
 
@@ -206,28 +207,10 @@ export const handleDownloadContainerCsv = async (setExporting) => {
       setExporting(true)
     }
     const {data} = await axios.post(`container/exportAllContainersCsv/`);
-
-    const response = await axios.get(`container/download_file/${data?.file_name}`);
     
+    window.open(API +`container/download_file/${data?.file_name}`, "_blank");
 
-    // Create a blob from the CSV data
-    const blob = new Blob([response?.data], { type: 'text/csv' });
 
-    // Create a temporary URL to the blob
-    const url = window.URL.createObjectURL(blob);
-
-    // Create a link element
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', 'all_containers.csv');
-
-    // Simulate a click on the link to initiate the download
-    document.body.appendChild(link);
-    link.click();
-
-    // Clean up
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(url);
     if(setExporting){
       setExporting(false)
     }

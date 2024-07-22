@@ -755,20 +755,9 @@ export function TreeTable(props) {
             <Table>
               <TableHead>
                 <TableRow>
+                 
                   <TableCell style={getLanguageBasedAlignmentTable()}>
-                    {translate("Lift Status")}
-                  </TableCell>
-                  <TableCell style={getLanguageBasedAlignmentTable()}>
-                    {translate("Position")}
-                  </TableCell>
-                  <TableCell style={getLanguageBasedAlignmentTable()}>
-                    {translate("Capacity")}
-                  </TableCell>
-                  <TableCell style={getLanguageBasedAlignmentTable()}>
-                    {translate("Color")}
-                  </TableCell>
-                  <TableCell style={getLanguageBasedAlignmentTable()}>
-                    {translate("Size")}
+                    {translate("Container Class")}
                   </TableCell>
                   <TableCell style={getLanguageBasedAlignmentTable()}>
                     {translate("Category Picture Url")}
@@ -782,28 +771,12 @@ export function TreeTable(props) {
                 {console.log('reportsData',reportsData)}
                 {reportsData[row["LIFT_ID"]] &&
                   reportsData[row["LIFT_ID"]]
-                    .sort((a, b) => {
-                      return liftScores[a["LIFT_STATUS"]] >
-                        liftScores[b["LIFT_STATUS"]]
-                        ? 1
-                        : -1;
-                    })
+                   
                     .map((event) => (
                       <TableRow>
+                      
                         <TableCell style={getLanguageBasedAlignmentTable()}>
-                          {event["LIFT_STATUS"] ?? "-"}
-                        </TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>
-                          {event["BIN_POSITION"] ?? "-"}
-                        </TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>
-                          {event["BIN_CAPACITY"] ?? "-"}
-                        </TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>
-                          {event["BIN_COLOR"] ?? "-"}
-                        </TableCell>
-                        <TableCell style={getLanguageBasedAlignmentTable()}>
-                          {event["BIN_SIZE"] ?? "-"}
+                          {event["CONTAINER_CLASS"] ?? "-"}
                         </TableCell>
                         <TableCell style={getLanguageBasedAlignmentTable()}>
                           {(event["BIN_COLOR_URL"] ||

@@ -113,6 +113,7 @@ function DownloadReport() {
 
   const getLinkForPending = async () => {
     setPendingTask(null);
+    
     window.open(API.slice(0, -1) + pendingTask?.path, "_blank");
   };
 
