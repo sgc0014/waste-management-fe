@@ -40,7 +40,7 @@ import { Stack } from "@mui/system";
 import _, { uniq } from "lodash";
 import LayoutContainer from "../../../../Containers/DashboardLayout";
 
-import { ContentCopy } from "@mui/icons-material";
+import { ContentCopy, Favorite, FavoriteBorderOutlined } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import axios1, { API } from "../../../../axiosConfig1";
 import CustomSwitch from "../CustomSwitch";
@@ -56,6 +56,7 @@ import DetailedReport from "./containerDetailed";
 import MainReport from "./containerMainReport";
 import SummaryCityReport from "./ContainerSummaryReport";
 import ReportFilter from "./ReportFilter";
+import FavoriteModal from "@/Containers/DashboardLayout/components/FavoriteModal";
 
 
 const StyledCheckbox = styled((props) => {
@@ -514,7 +515,7 @@ export function EnhancedTableToolbar(props) {
   const [pendingTask, setPendingTask] = React.useState(null);
   const dispatch = useDispatch();
 
-  const { containerPendingProcess,group_by } = useSelector(
+  const { containerPendingProcess,group_by,favorite,openFavModal } = useSelector(
     (state) => state.filterReducer
   );
 
@@ -673,6 +674,12 @@ export function EnhancedTableToolbar(props) {
         handleClose();
       });
   };
+  const favoriteSelected = favorite && favorite.type === "filter";
+  const setOpenFavModal = (value)=>{
+    dispatch(setAllFilter({
+      openFavModal:value
+    }))
+  }
   return (
     <Toolbar
       sx={{
@@ -886,6 +893,18 @@ export function EnhancedTableToolbar(props) {
            : translate("Download")}
        </Button>
       )}
+       <Button
+          variant="outlined"
+          onClick={()=> setOpenFavModal(true)}
+          sx={{ ml: 2, textDecoration: "none", whiteSpace: "nowrap" }}
+
+        >
+       {favoriteSelected ?  <Favorite color="primary" /> : <FavoriteBorderOutlined color="primary" /> }
+        </Button>
+        <FavoriteModal
+        open={openFavModal}
+        setOpen={setOpenFavModal}
+      />
     </Toolbar>
   );
 }

@@ -283,7 +283,7 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
             <List
               color="black"
               style={{
-                fill: "#000",
+                fill:favoriteSelected ?'#fff' : "#000",
                 marginLeft:
                   localStorage.getItem("language") === "he" ? "5px" : 0,
               }}
