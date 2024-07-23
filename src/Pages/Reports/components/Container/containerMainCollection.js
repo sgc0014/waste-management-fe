@@ -84,6 +84,26 @@ function ContainerMainCollection({ tabValue, setTabValue, filterParamsData }) {
   useEffect(() => {
     setHeadCells([
       {
+        id: "CREATED_AT_DATE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+       
+        label: translate("DATE"),
+        visible:true,
+        sortKey: "CREATED_AT_DATE",
+      },
+      {
+        id: "DAY",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+       
+        label: translate("DAY"),
+        visible:true,
+        sortKey: "DAY",
+      },
+      {
         id: "CITY",
         numeric: false,
         disablePadding: false,
@@ -192,16 +212,15 @@ function ContainerMainCollection({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "SITE",
       },
       {
-        id: "CODE_ID",
+        id: "WORK_PLAN_NAME",
         numeric: false,
         disablePadding: false,
         sortable: true,
        
-        label: translate("CODE_ID"),
+        label: translate("WORK_PLAN_NAME"),
         visible:true,
-        sortKey: "CODE_ID",
+        sortKey: "WORK_PLAN_NAME",
       },
-
       {
         id: "CONTAINER_NAME",
         numeric: false,
@@ -212,6 +231,19 @@ function ContainerMainCollection({ tabValue, setTabValue, filterParamsData }) {
         visible:true,
         sortKey: "CONTAINER_NAME",
       },
+      {
+        id: "CODE_ID",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+       
+        label: translate("CODE_ID"),
+        visible:true,
+        sortKey: "CODE_ID",
+      },
+    
+
+     
 
       {
         id: "IMEI",
@@ -219,21 +251,10 @@ function ContainerMainCollection({ tabValue, setTabValue, filterParamsData }) {
         disablePadding: false,
         sortable: true,
        
-        label: translate("CONTAINER_ID"),
+        label: translate("IMEI"),
         visible: true,
         sortKey: "IMEI",
       },
-      {
-        id: "SENSOR_ID",
-        numeric: false,
-        disablePadding: false,
-        sortable: true,
-       
-        label: translate("SENSOR_ID"),
-        visible: true,
-        sortKey: "SENSOR_ID",
-      },
-
       {
         id: "CONTAINER_ADDRESS",
         numeric: false,
@@ -244,57 +265,6 @@ function ContainerMainCollection({ tabValue, setTabValue, filterParamsData }) {
         visible: true,
         sortKey: "CONTAINER_ADDRESS",
       },
-     
-
-      {
-        id: "FIRST_TRANSMISSION_CREATED_AT",
-        numeric: false,
-        disablePadding: false,
-        sortable: true,
-        label: translate("First daily Update"),
-        visible: true,
-        sortKey: "FIRST_TRANSMISSION_CREATED_AT",
-      },
-
-      {
-        id: "FIRST_TRANSMISSION_ACTUAL_VOLUME",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("ACTUAL_VOLUME (%)"),
-        visible:  true,
-        sortKey: "FIRST_TRANSMISSION_ACTUAL_VOLUME",
-      },
-
-      {
-        id: "FIRST_TRANSMISSION_ACTUAL_WEIGHT",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("ACTUAL_WEIGHT (KG)"),
-        visible:  true,
-        sortKey: "FIRST_TRANSMISSION_ACTUAL_WEIGHT",
-      },
-
-      {
-        id: "FIRST_TRANSMISSION_ACTUAL_HEIGHT",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("Actual Height"),
-        visible: true,
-        sortKey: "FIRST_TRANSMISSION_ACTUAL_HEIGHT",
-      },
-
-      {
-        id: "TEMPERATURE",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("TEMPERATURE"),
-        visible: true,
-        sortKey: "TEMPERATURE",
-      },
       {
         id: "CONTAINER_TYPE",
         numeric: false,
@@ -302,29 +272,74 @@ function ContainerMainCollection({ tabValue, setTabValue, filterParamsData }) {
         sortable: true,
        
         label: translate("CONTAINER_TYPE"),
-        visible:true,
+        visible: true,
         sortKey: "CONTAINER_TYPE",
       },
+     
       {
-        id: "DRIVER_RERORTED_COLLECTION_REASON",
+        id: "COLLECTED",
         numeric: false,
         disablePadding: false,
         sortable: true,
        
-        label: translate("DRIVER_RERORTED_COLLECTION_REASON"),
-        visible:true,
-        sortKey: "DRIVER_RERORTED_COLLECTION_REASON",
+        label: translate("COLLECTED"),
+        visible: true,
+        sortKey: "COLLECTED",
       },
+
+      
+
+
+      {
+        id: "COLLECTION_REASON",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        label: translate("COLLECTION_REASON"),
+        visible: true,
+        sortKey: "COLLECTION_REASON",
+      },
+
+      {
+        id: "DRIVER_NAME",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("DRIVER_NAME"),
+        visible:  true,
+        sortKey: "DRIVER_NAME",
+      },
+
+      {
+        id: "LICENSE_PLATE",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("LICENSE_PLATE"),
+        visible:  true,
+        sortKey: "LICENSE_PLATE",
+      },
+
+      {
+        id: "DRIVER_REPORTED_COLLECTION_REASON",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("DRIVER REPORT"),
+        visible: true,
+        sortKey: "DRIVER_REPORTED_COLLECTION_REASON",
+      },
+
       {
         id: "DRIVER_REPORTED_COLLECTION_TIME",
-        numeric: false,
+        numeric: true,
         disablePadding: false,
         sortable: true,
-       
-        label: translate("DRIVER_REPORTED_COLLECTION_TIME"),
-        visible:true,
+        label: translate("DRIVER COLLECTED CLICK TIME"),
+        visible: true,
         sortKey: "DRIVER_REPORTED_COLLECTION_TIME",
       },
+    
 
         ]);
   }, [reportsData?.data]);

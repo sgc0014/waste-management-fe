@@ -112,17 +112,6 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "WORK_PLAN_NAME",
       },
      
-     
-     
-      {
-        id: "CODE_ID",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("CODE_ID"),
-        visible:true,
-        sortKey: "CODE_ID",
-      },
       {
         id: "CONTAINER_NAME",
         numeric: true,
@@ -133,42 +122,13 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "CONTAINER_NAME",
       },
       {
-        id: "CONTAINER_ADDRESS",
+        id: "CODE_ID",
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("CONTAINER_ADDRESS"),
-        visible: true,
-        sortKey: "CONTAINER_ADDRESS",
-      },
-    
-     
-      {
-        id: "CONTAINER_TYPE",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("CONTAINER_TYPE"),
-        visible: true,
-        sortKey: "CONTAINER_TYPE",
-      },
-      {
-        id: "MAX_WASTE_HEIGHT",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("MAX_WASTE_HEIGHT"),
-        visible: true,
-        sortKey: "MAX_WASTE_HEIGHT",
-      },
-      {
-        id: "MAX_WASTE_WEIGHT",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("MAX_WASTE_WEIGHT"),
-        visible: true,
-        sortKey: "MAX_WASTE_WEIGHT",
+        label: translate("CODE_ID"),
+        visible:true,
+        sortKey: "CODE_ID",
       },
       {
         id: "IMEI",
@@ -180,6 +140,24 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         sortKey: "IMEI",
       },
       {
+        id: "CONTAINER_ADDRESS",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("CONTAINER_ADDRESS"),
+        visible: true,
+        sortKey: "CONTAINER_ADDRESS",
+      },
+      {
+        id: "CONTAINER_TYPE",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("CONTAINER_TYPE"),
+        visible: true,
+        sortKey: "CONTAINER_TYPE",
+      },
+      {
         id: "COLLECTED",
         numeric: true,
         disablePadding: false,
@@ -188,7 +166,6 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         visible: true,
         sortKey: "COLLECTED",
       },
-     
       {
         id: "COLLECTION_REASON",
         numeric: true,
@@ -221,7 +198,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("DRIVER_REPORTED_COLLECTION_REASON"),
+        label: translate("DRIVER REPORT"),
         visible: true,
         sortKey: "DRIVER_REPORTED_COLLECTION_REASON",
       },
@@ -230,10 +207,12 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("DRIVER_REPORTED_COLLECTION_TIME"),
+        label: translate("DRIVER COLLECTED CLICK TIME"),
         visible: true,
         sortKey: "DRIVER_REPORTED_COLLECTION_TIME",
       },
+     
+     
     ]);
   }, [reportsData?.data]);
 

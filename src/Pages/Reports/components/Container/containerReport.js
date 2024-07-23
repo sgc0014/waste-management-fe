@@ -373,26 +373,27 @@ export default function ContainerReport() {
             />
           </TabPanel>
           <TabPanel value={tabValue} index={1}>
-            <SummaryWorkplanReport
-              tabValue={tabValue}
-              setTabValue={setTabValue}
-              filterParamsData={filterParamsData}
-            />
-          </TabPanel>
-          <TabPanel value={tabValue} index={2}>
-            <MainReport
-              tabValue={tabValue}
-              setTabValue={setTabValue}
-              filterParamsData={filterParamsData}
-            />
-          </TabPanel>
-          <TabPanel value={tabValue} index={3}>
             <ContainerMainCollection
               tabValue={tabValue}
               setTabValue={setTabValue}
               filterParamsData={filterParamsData}
             />
           </TabPanel>
+          <TabPanel value={tabValue} index={2}>
+            <SummaryWorkplanReport
+              tabValue={tabValue}
+              setTabValue={setTabValue}
+              filterParamsData={filterParamsData}
+            />
+          </TabPanel>
+          <TabPanel value={tabValue} index={3}>
+            <MainReport
+              tabValue={tabValue}
+              setTabValue={setTabValue}
+              filterParamsData={filterParamsData}
+            />
+          </TabPanel>
+         
           <TabPanel value={tabValue} index={4}>
             <DetailedReport
               tabValue={tabValue}
@@ -775,14 +776,14 @@ export function EnhancedTableToolbar(props) {
               </Box>
             }
           />
-          <Tab
+           <Tab
             sx={{ padding: "12px 4px" }}
             label={
               <Box display={"flex"} alignItems={"center"}>
                 <StyledCheckbox isActive={true} checked={tabValue === 1} />
                 <Typography textTransform={"capitalize"} fontSize={"small"}>
                   {" "}
-                  {translate("Detailed Collection")}
+                  {translate("Main Collection")}
                 </Typography>
               </Box>
             }
@@ -794,7 +795,7 @@ export function EnhancedTableToolbar(props) {
                 <StyledCheckbox isActive={true} checked={tabValue === 2} />
                 <Typography textTransform={"capitalize"} fontSize={"small"}>
                   {" "}
-                  {translate("Containers Summary")}
+                  {translate("Detailed Collection")}
                 </Typography>
               </Box>
             }
@@ -806,11 +807,12 @@ export function EnhancedTableToolbar(props) {
                 <StyledCheckbox isActive={true} checked={tabValue === 3} />
                 <Typography textTransform={"capitalize"} fontSize={"small"}>
                   {" "}
-                  {translate("Main Collection")}
+                  {translate("Containers Summary")}
                 </Typography>
               </Box>
             }
           />
+         
           <Tab
             sx={{ padding: "12px 4px" }}
             label={
@@ -890,11 +892,12 @@ export function EnhancedTableToolbar(props) {
           tabValue === 0
             ? "summaryCity"
             : tabValue === 1
-            ? "summaryWorkplan"
-            : tabValue === 2
-            ? "main":
+            ?"mainCollection": 
+            
+             tabValue === 2
+            ? "summaryWorkplan":
              tabValue === 3
-            ? "mainCollection"
+            ? "main"
             : "detailed"
         }
         altEvent={altEvent}
