@@ -126,7 +126,7 @@ export default function FavoriteModal({ type = "filter", open, setOpen, handleFi
     setOpen(false);
   };
   const handleFavorite = () => {
-    handleFilter()
+    handleFilter && handleFilter()
 
     dispatch(favoriteDashboard({
       name: favoriteName,
