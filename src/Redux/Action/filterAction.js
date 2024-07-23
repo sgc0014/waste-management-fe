@@ -4616,6 +4616,8 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
       selectedSiteId: getDataFromQuery("selectedSiteId"),
       selectedRegionId: getDataFromQuery("selectedRegionId"),
       selectedZoneId: getDataFromQuery("selectedZoneId"),
+      selectedVehicleId: getDataFromQuery("selectedVehicleId") ? !getDataFromQuery("selectedVehicleId")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedVehicleId") : null : null,
+
     selectBinPositionOptions: getDataFromQuery("selectBinPositionOptions"),
     selectBinColorOptions: getDataFromQuery("selectBinColorOptions"),
     selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),

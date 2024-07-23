@@ -49,7 +49,7 @@ import LayoutContainer from "../../../../Containers/DashboardLayout";
 import axios1, { API } from "../../../../axiosConfig1";
 import CustomSwitch from "../CustomSwitch";
 import Share from "../Share";
-import { CheckBox, ContentCopy, FilterAlt } from "@mui/icons-material";
+import { CheckBox, ContentCopy, Favorite, FavoriteBorderOutlined, FilterAlt } from "@mui/icons-material";
 import { ToastContainer, toast } from "react-toastify";
 
 import { CopyToClipboard } from "react-copy-to-clipboard";
@@ -62,6 +62,7 @@ import { setAllFilter } from "@/Redux/Action/filterAction";
 import JsFileDownloader from "js-file-downloader";
 import ReportFilter from "./ReportFilter";
 import { filterHeaderByGroupBy } from "@/Helper";
+import FavoriteModal from "@/Containers/DashboardLayout/components/FavoriteModal";
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -850,7 +851,7 @@ export function EnhancedTableToolbar(props) {
   const [pendingTask, setPendingTask] = React.useState(null);
   const dispatch = useDispatch();
 
-  const { group_by, dashboardType, pendingProcess, inputPendingProcess } =
+  const { group_by, dashboardType, pendingProcess, inputPendingProcess,favorite ,openFavModal} =
     useSelector((state) => state.filterReducer);
 
   let allEvents =
@@ -1085,6 +1086,12 @@ export function EnhancedTableToolbar(props) {
     }
     return false;
   };
+  const favoriteSelected = favorite && favorite.type === "filter";
+  const setOpenFavModal = (value)=>{
+    dispatch(setAllFilter({
+      openFavModal:value
+    }))
+  }
   return (
     <Toolbar
       sx={{
@@ -1309,6 +1316,18 @@ export function EnhancedTableToolbar(props) {
           : translate("Download")}
       </Button>
       )}
+       <Button
+          variant="outlined"
+          onClick={()=> setOpenFavModal(true)}
+          sx={{ ml: 2, textDecoration: "none", whiteSpace: "nowrap" }}
+
+        >
+       {favoriteSelected ?  <Favorite color="primary" /> : <FavoriteBorderOutlined color="primary" /> }
+        </Button>
+        <FavoriteModal
+        open={openFavModal}
+        setOpen={setOpenFavModal}
+      />
     </Toolbar>
   );
 }

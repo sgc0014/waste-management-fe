@@ -198,6 +198,7 @@ export const VehicleCollapse = ({
   setHeadCells,
   setContainerSelectedFill,
   containerSelectedFill,
+  setPage
 }) => {
   const dispatch = useDispatch();
   const [openDialog, setOpenDialog] = React.useState(false);
@@ -206,7 +207,8 @@ export const VehicleCollapse = ({
 
   const handlePagination = (e, value) => {
     console.log("value", value);
-    dispatch(onFetchContainerStart(city, value, 10, type));
+    setPage(value)
+    dispatch(onFetchContainerStart(city, value, 10, type, search, orderBy,order));
   };
 
   const filteredData = data;
@@ -292,7 +294,7 @@ export const VehicleCollapse = ({
     setOrder(isAsc ? "desc" : "asc");
     setOrderBy(property);
     dispatch(
-      onFetchContainerStart(city, page, 10, type, search, orderBy, order)
+      onFetchContainerStart(city, page, 10, type, search, property, isAsc ? "desc" : "asc")
     );
   };
 

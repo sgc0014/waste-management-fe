@@ -23,6 +23,7 @@ import {
   GET_REGION_DETAILS,
 } from "./types.js";
 import { toast } from "react-toastify";
+import { API }  from "../../axiosConfig";
 
 export const handleDownloadCsv = async (setExporting) => {
   try {
@@ -31,29 +32,9 @@ export const handleDownloadCsv = async (setExporting) => {
     }
     const {data} = await axios.post(`region/exportAllRegionsCsv/
     `);
-    const response = await axios.get(`/region/download_file/${data?.file_name}
-    `);
+    window.open(API +`region/download_file/${data?.file_name}`, "_blank");
 
-    // const csvData = await response.text();
-
-    // Create a blob from the CSV data
-    const blob = new Blob([response?.data], { type: "text/csv" });
-
-    // Create a temporary URL to the blob
-    const url = window.URL.createObjectURL(blob);
-
-    // Create a link element
-    const link = document.createElement("a");
-    link.href = url;
-    link.setAttribute("download", "all_regions.csv");
-
-    // Simulate a click on the link to initiate the download
-    document.body.appendChild(link);
-    link.click();
-
-    // Clean up
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(url);
+   
     if (setExporting) {
       setExporting(false);
     }
