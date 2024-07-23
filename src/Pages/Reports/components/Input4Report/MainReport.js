@@ -183,6 +183,46 @@ console.log('tt',rows && !!rows.length &&  Object.keys(rows[0]).includes('ZONE')
           sortKey: 'EVENT_END'
         },
         {
+        id: "ADDRESS",
+        numeric: true,
+        disablePadding: false,
+        sortable: false,
+        label: translate("ADDRESS"),
+        visible:
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("ADDRESS")
+            : true) ?? true,
+
+        sortKey: "ADDRESS",
+      },
+    
+      {
+        id: "GPS_LOCATION",
+        numeric: true,
+        disablePadding: false,
+        sortable: false,
+        label: translate("GPS_LOCATION"),
+        visible:
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("GPS_LOCATION")
+            : true) ?? true,
+
+        sortKey: "GPS_LOCATION",
+      },
+      {
+        id: "PIC_URL",
+        numeric: true,
+        disablePadding: false,
+        sortable: false,
+        label: translate("PIC_URL"),
+        visible:
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("PIC_URL")
+            : true) ?? true,
+
+        sortKey: "PIC_URL",
+      },
+        {
           id: 'TOTAL_BINS',
           numeric: true,
           disablePadding: false,

@@ -84,6 +84,8 @@ function Destinations({
   setStateGroupBy,
   selectedVechile,
   setSelectedVechile,
+  setStateWorkplanMode,
+  stateWorkplanMode
 }) {
   const dispatch = useDispatch();
   const {
@@ -103,13 +105,12 @@ function Destinations({
     truckWeightVechiles,
     selectedWorkplan,
     selectedWorkplanId,
-    workplanMode,
     workplanPlanned,
   } = useSelector((state) => state.filterReducer);
   const { allWorkplanList } = useSelector((state) => state.workplanReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
-  const [active, setActive] = useState(workplanMode && stateDashboardType === 'container' ? 'Workplan' : 'Geographic Analysis');
+  const [active, setActive] = useState(stateWorkplanMode && stateDashboardType === 'container' ? 'Workplan' : 'Geographic Analysis');
   const [search, setSearch] = useState('');
 
   useEffect(() => {
@@ -153,26 +154,23 @@ function Destinations({
 
         ]:
         [
-            { name:'Geographic Analysis', value: 'geographic' },
-            { name: 'Vehicle/Truck Analysis', value: 'vehicle' },
-            { name: 'Vehicle/Licence Plate', value: 'vehicle_list' },
-            { name: 'Driver Analysis', value: 'driver' },
-            { name: 'Driver', value: 'driver_list' },
-            { name: 'Workplan', value: 'workplan_list' },
+          { name: 'Workplan', value: 'workplan_list',label:"View By WP" },
+            { name:'Geographic Analysis', value: 'geographic',label:"View by “Geographic Analysis”" },
+
 
           ];
     setOptions(allOptions);
   }, [stateDashboardType]);
 
   useEffect(() => {
-    if(workplanMode && stateDashboardType === 'container'){
+    if(stateWorkplanMode && stateDashboardType === 'container'){
 
       setActive('Workplan')
     }else{
 
       setActive(options[0]?.name);
     }
-  }, [stateDashboardType, options, workplanMode]);
+  }, [stateDashboardType, options, stateWorkplanMode]);
 
 
   const measureOptions = [
@@ -238,7 +236,7 @@ function Destinations({
               <Collapse orientation="horizontal" in={true} collapsedSize={100}>
                 <Box sx={{ border: "1px solid black" }} borderRadius={"21px"}>
                   <StyledChip1
-                    label={translate(d?.name)}
+                    label={d?.label ?? translate(d?.name)}
                     active={
                       active === d?.name 
                     }
@@ -251,18 +249,13 @@ function Destinations({
                         })
                       );
                       if (d?.name === "Workplan") {
-                        dispatch(
-                          setAllFilter({
-                            workplanMode: true,
-                          })
-                        );
+                       
+                        setStateWorkplanMode(true)
                      
                       } else {
-                        dispatch(
-                          setAllFilter({
-                            workplanMode: false,
-                          })
-                        );
+                       
+                        setStateWorkplanMode(false)
+
                       }
                     }}
                   />
@@ -324,7 +317,7 @@ function Destinations({
               </Collapse>
             ) : (
               <StyledChip
-                label={translate(d?.name)}
+                label={d?.label ?? translate(d?.name)}
                 active={active === d?.name}
                 onClick={() => {
                   setActive(d?.name);
@@ -335,17 +328,13 @@ function Destinations({
                     })
                   );
                   if (d?.name === "Workplan") {
-                    dispatch(
-                      setAllFilter({
-                        workplanMode: true,
-                      })
-                    );
+                      
+                    setStateWorkplanMode(true)
+                     
                   } else {
-                    dispatch(
-                      setAllFilter({
-                        workplanMode: false,
-                      })
-                    );
+                   
+                    setStateWorkplanMode(false)
+
                   }
                 }}
               />

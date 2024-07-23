@@ -636,6 +636,7 @@ const initialState = {
     },
   },
   containerReport_main_hideHeaders:[],
+  containerReport_main_collection_hideHeaders:[],
   containerReport_detailed_hideHeaders:[],
   containerReport_summaryCity_hideHeaders:[],
   containerReport_summaryWorkplan_hideHeaders:[],
@@ -649,6 +650,14 @@ const initialState = {
 
     },
     main: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    mainCollection: {
       count: 0,
       data: [],
       page: 1,
