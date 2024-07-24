@@ -1,3 +1,4 @@
+import { translate } from "@/helpers/common";
 import { onFetchWorkplanStart } from "@/Redux/Action/mapAction";
 import { fetchWorkplan } from "@/Redux/Action/workplanAction";
 import { Box, styled, Typography } from "@mui/material";
@@ -33,12 +34,13 @@ function WorkplanTab({ setActive, active, map = false }) {
     <Box display={"flex"} m={"10px 0"}>
       <CustomBox onClick={() => setActive("all")} active={active === "all"}>
         <Typography fontSize={"14px"} fontWeight={"500"}>
-          All Workplan
+          {translate("All Workplan")}
         </Typography>
       </CustomBox>
       <CustomBox onClick={() => setActive("user")} active={active === "user"}>
         <Typography fontSize={"14px"} fontWeight={"500"}>
-          My Workplan
+          {translate("My Workplan")}
+
         </Typography>
       </CustomBox>
       <CustomBox
@@ -46,7 +48,8 @@ function WorkplanTab({ setActive, active, map = false }) {
         active={active === "shared"}
       >
         <Typography fontSize={"14px"} fontWeight={"500"}>
-          Shared Workplan
+          {translate("Shared Workplan")}
+
         </Typography>
       </CustomBox>
     </Box>

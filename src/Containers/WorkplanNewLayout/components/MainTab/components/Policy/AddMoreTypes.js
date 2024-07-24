@@ -25,7 +25,7 @@ const StyledButton = styled((props) => {
   width: "100%",
   padding: "13px 8px",
   border: viewMode ? "1px solid rgba(214, 214, 214, 1)" : "unset",
-  justifyContent: viewMode ? "left" : "center",
+  justifyContent: viewMode ? localStorage.getItem("language") === "he" ? "right" : "left" : "center",
 }));
 const CheckboxLabel = styled((props) => {
   const { ...other } = props;

@@ -1573,7 +1573,7 @@
   "CREATE WORKPLAN": "צור תוכנית עבודה",
   "Created by": "נוצר על ידי",
   "Collection": "נאספו",
-  "Trash Origin": "מקורות אשפה",
+  "Trash Origin": "מקורות ניטור",
   "Period Time": "תקופת זמן",
   "Analytics Dashboard": "ניתוחים סטטיסטיים",
   "Clear Filters": "נקה מסננים",
@@ -1617,7 +1617,7 @@
   "Analysis Type": " סטטיסטיקה ומגמות",
   "Driver Performance": "ביצועי נהג",
   "Truck Performance": "ביצועי משאית",
-  "Select Waste Origin": "בחר פסולת אשפה",
+  "Select Waste Origin": "בחר מקור ניטור",
   "Choose Period of Time": "בחר תקופת זמן",
   "Vehicle Type": "סוג רכב",
   "Crane Truck": "משאית מנוף",
@@ -1733,7 +1733,13 @@
   "TOTAL_PLANNED_CONTAINERS":"TOTAL PLANNED CONTAINERS",
   "Assigned Vehicles":"רכבים משוייכים",
   "Assigned Drivers":"נהגים משוייכים",
-  "Policy Applied to":"חוקיות חלה על"
+  "Policy Applied to":"חוקיות חלה על",
+  "All Places":"כל המקומות",
+  "My Places":"כל המקומות",
+  "Shared Places":"מקומות משותפים",
+  "All Workplan":"כל תוכניות העבודה",
+  "My Workplan":"תוכניות העבודה שלי",
+  "Shared Workplan":"תוכניות עבודה משותפות"
 
 
 
