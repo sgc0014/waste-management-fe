@@ -1,3 +1,4 @@
+import { translate } from "@/helpers/common";
 import { onFetchWorkplanStart } from "@/Redux/Action/mapAction";
 import { fetchWorkplan } from "@/Redux/Action/workplanAction";
 import { Box, styled, Typography } from "@mui/material";
@@ -33,7 +34,7 @@ function ListTab({ active,setActive,tabs }) {
           active={active === tab?.value}
         >
           <Typography fontSize={"14px"} fontWeight={"500"}>
-            {tab?.title}
+            {translate(tab?.title)}
           </Typography>
         </CustomBox>
       ))}

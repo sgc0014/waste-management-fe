@@ -146,7 +146,7 @@ const Logic = ({
     <Box height={'100%'} pr={'12px'} sx={{ position: 'relative' }}>
       <Box pb={'50px'} display={'flex'} flexDirection={'column'}>
         {enableTab === null && (
-          <Box pl={'8px'}>
+          <Box pl={localStorage.getItem("language") === "he" ? '0px':'8px'}>
             <ListItem
               handleAdd={handleAdd}
               handleRemove={handleRemove}

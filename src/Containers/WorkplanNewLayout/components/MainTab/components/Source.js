@@ -119,7 +119,7 @@ const ParentCard = ({
           sx={{
             color: 'black',
             fontSize: '13px',
-            wordSpacing:data?.type === 'crane' || (data?.type === 'input3' && localStorage.getItem('language') === 'he') ? '22px': 'unset'
+            wordSpacing:data?.type === 'crane' || (data?.type === 'input3' && localStorage.getItem('language') === 'he') ? 'unset': 'unset'
           }}
           fontWeight={600}
         >
