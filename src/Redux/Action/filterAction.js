@@ -3503,7 +3503,17 @@ export const filterReport =
             "TOTAL_BINS",
             "SERIAL_URL",
             "SERIAL",
-            "CONTAINER_CLASS"
+            "CONTAINER_CLASS",
+           "LIFT_STATUS",
+    "PIC_URL",
+    "BIN_POSITION",
+    "BIN_POSITION_URL",
+    "BIN_CAPACITY",
+    "BIN_CAPACITY_URL",
+    "BIN_COLOR",
+    "BIN_COLOR_URL",
+    "BIN_SIZE",
+    "BIN_SIZE_URL",
           ]
           try {
             detailedResponse = await axios.post(`api/input4/details_report`, {
@@ -3593,7 +3603,20 @@ export const filterReport =
               "REGION",
               "SITE",
               "TOTAL_BINS",
-              "CONTAINER_CLASS"
+              "CONTAINER_CLASS",
+              "ADDRESS",
+              "GPS_LOCATION",
+              "PIC_URL",
+              "LIFT_STATUS",
+    "PIC_URL",
+    "BIN_POSITION",
+    "BIN_POSITION_URL",
+    "BIN_CAPACITY",
+    "BIN_CAPACITY_URL",
+    "BIN_COLOR",
+    "BIN_COLOR_URL",
+    "BIN_SIZE",
+    "BIN_SIZE_URL",
             ]
             mainResponse = await axios.post(`api/input4/main_report`, {
               ...queryParams,
@@ -3843,11 +3866,21 @@ export const filterReport =
           if (type === "All" || type === "main") {
           let  columns_headers = [
               "DATE",
+              "DAY",
               "WORK_PLAN_NAME",
-              "TOTAL_CONTAINERS",
-              "TOTAL_STATUS_FULL",
-              "TOTAL_STATUS_EMPTY",
-              "TOTAL_STATUS_PARTIAL",
+              "CODE_ID",
+              "CONTAINER_NAME",
+              "CONTAINER_ADDRESS",
+              "CONTAINER_TYPE",
+              "MAX_WASTE_HEIGHT",
+              "MAX_WASTE_WEIGHT",
+              "IMEI",
+              "COLLECTED",
+              "COLLECTION_REASON",
+              "DRIVER_NAME",
+              "LICENSE_PLATE",
+              "DRIVER_REPORTED_COLLECTION_REASON",
+              "DRIVER_REPORTED_COLLECTION_TIME",
           ]
             try {
               let main = {
@@ -3907,6 +3940,9 @@ export const filterReport =
               "TOTAL_PLANNED_COLLECTED",
               "TOTAL_UNPLANNED_COLLECTED",
               "TOTAL_NOT_COLLECTED",
+              "TOTAL_STATUS_FULL",    
+              "TOTAL_STATUS_EMPTY",   
+              "TOTAL_STATUS_PARTIAL"
                       ]
             try {
               let summaryWorkplan = {
@@ -3923,7 +3959,9 @@ export const filterReport =
                   page: page ?? reportsData.page,
                   offset: offset ?? reportsData.limit,
                   order: order.toUpperCase(),
-                  sort:"DATE",
+                  sort:  (sort === "EVENT_START" ? "DATE" : sort) ??
+                  "DATE",
+  
                   occurence_from: queryParams?.occurence_from ?? "2022-01-01",
                   occurence_to: queryParams?.occurence_to ?? "2022-01-01",
                   bin_type: undefined,
@@ -4050,6 +4088,54 @@ export const filterReport =
               dispatch(
                 filterContainerReportSuccess({
                   main,
+                })
+              );
+            } catch (error) {
+              console.log(error);
+              dispatch(filterReportFail());
+            }
+          }
+          if (type === "All" || type === "mainCollection") {
+            try {
+              let main = {
+                count: 0,
+                data: [],
+                page: 1,
+                limit: 10,
+              };
+              let mainResponse = {};
+              mainResponse = await axios.post(
+                `/api/container/main_collection_report`,
+                {
+                  ...containerQuery,
+                  page: page ?? reportsData.page,
+                  offset: offset ?? reportsData.limit,
+                  order: order.toUpperCase(),
+                  sort:
+                    (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
+                    "CREATED_AT_DATE",
+                  occurence_from: queryParams?.occurence_from ?? "2022-01-01",
+                  occurence_to: queryParams?.occurence_to ?? "2022-01-01",
+                  bin_type: undefined,
+                  cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+  
+                }
+                
+              );
+              main = {
+                count: mainResponse.data.total_count,
+                data: mainResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order: order.toUpperCase(),
+                sort:
+                  (sort === "EVENT_START" ? "CREATED_AT_DATE" : sort) ??
+                  "CREATED_AT_DATE",
+  
+              };
+              dispatch(
+                filterContainerReportSuccess({
+                  mainCollection: main,
                 })
               );
             } catch (error) {
@@ -4530,6 +4616,8 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
       selectedSiteId: getDataFromQuery("selectedSiteId"),
       selectedRegionId: getDataFromQuery("selectedRegionId"),
       selectedZoneId: getDataFromQuery("selectedZoneId"),
+      selectedVehicleId: getDataFromQuery("selectedVehicleId") ? !getDataFromQuery("selectedVehicleId")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedVehicleId") : null : null,
+
     selectBinPositionOptions: getDataFromQuery("selectBinPositionOptions"),
     selectBinColorOptions: getDataFromQuery("selectBinColorOptions"),
     selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),

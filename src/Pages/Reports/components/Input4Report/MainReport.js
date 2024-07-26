@@ -46,42 +46,7 @@ console.log('tt',rows && !!rows.length &&  Object.keys(rows[0]).includes('ZONE')
           visible: true,
           sortKey: 'LIFT_ID'
         },
-        {
-          id: 'PLATE_ID',
-          numeric: true,
-          disablePadding: false,
-          sortable: true,
-          label: translate('LICENSE_PLATE_ID'),
-          visible: true,
-          sortKey: 'LICENSE_PLATE_ID'
-        },
-        {
-          id: 'SERIAL',
-          numeric: true,
-          disablePadding: false,
-          sortable: true,
-          label: translate('CONTAINER_SERIAL'),
-          visible: true,
-          sortKey: 'SERIAL'
-        },
-        {
-          id: 'EVENT_START',
-          numeric: true,
-          disablePadding: false,
-          sortable: true,
-          label: translate('EVENT_START'),
-          visible: true,
-          sortKey: 'EVENT_START'
-        },
-        {
-          id: 'EVENT_END',
-          numeric: true,
-          disablePadding: false,
-          sortable: true,
-          label: translate('EVENT_END'),
-          visible: true,
-          sortKey: 'EVENT_END'
-        },
+        
         {
           id: 'CITY',
           numeric: true,
@@ -190,7 +155,73 @@ console.log('tt',rows && !!rows.length &&  Object.keys(rows[0]).includes('ZONE')
   
           sortKey: "SITE",
         },
+        {
+          id: 'PLATE_ID',
+          numeric: true,
+          disablePadding: false,
+          sortable: true,
+          label: translate('LICENSE_PLATE_ID'),
+          visible: true,
+          sortKey: 'LICENSE_PLATE_ID'
+        },
+        {
+          id: 'EVENT_START',
+          numeric: true,
+          disablePadding: false,
+          sortable: true,
+          label: translate('EVENT_START'),
+          visible: true,
+          sortKey: 'EVENT_START'
+        },
+        {
+          id: 'EVENT_END',
+          numeric: true,
+          disablePadding: false,
+          sortable: true,
+          label: translate('EVENT_END'),
+          visible: true,
+          sortKey: 'EVENT_END'
+        },
+        {
+        id: "ADDRESS",
+        numeric: true,
+        disablePadding: false,
+        sortable: false,
+        label: translate("ADDRESS"),
+        visible:
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("ADDRESS")
+            : true) ?? true,
+
+        sortKey: "ADDRESS",
+      },
     
+      {
+        id: "GPS_LOCATION",
+        numeric: true,
+        disablePadding: false,
+        sortable: false,
+        label: translate("GPS_LOCATION"),
+        visible:
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("GPS_LOCATION")
+            : true) ?? true,
+
+        sortKey: "GPS_LOCATION",
+      },
+      {
+        id: "PIC_URL",
+        numeric: true,
+        disablePadding: false,
+        sortable: false,
+        label: translate("PIC_URL"),
+        visible:
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("PIC_URL")
+            : true) ?? true,
+
+        sortKey: "PIC_URL",
+      },
         {
           id: 'TOTAL_BINS',
           numeric: true,

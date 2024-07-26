@@ -51,7 +51,9 @@ function Filter({
   setSelectedSite,
   stateSelectedRegion,
   setSelectedRegion,
-  selectedVechileType, setSelectedVechileType
+  selectedVechileType, setSelectedVechileType,
+  setStateWorkplanMode,
+  stateWorkplanMode
 }) {
   const dispatch = useDispatch();
   const {
@@ -71,7 +73,8 @@ function Filter({
     selectedRegion,
     selectedContainers,
     group_by,
-    selectedVechileType:stateSelectedVechileType
+    selectedVechileType:stateSelectedVechileType,
+    workplanMode
   } = useSelector((state) => state.filterReducer);
 
   const router = useLocation();
@@ -146,6 +149,9 @@ function Filter({
   useEffect(() => {
     setStateGroupBy(group_by);
   }, [group_by]);
+  useEffect(() => {
+    setStateWorkplanMode(workplanMode);
+  }, [workplanMode]);
 
   console.log(
     'stateSelectedContainer',
@@ -250,6 +256,8 @@ function Filter({
         handleReset={handleReset}
         selectedVechile={stateSelectedVechile}
         setSelectedVechile={setSelectedVechile}
+        setStateWorkplanMode={setStateWorkplanMode}
+        stateWorkplanMode={stateWorkplanMode}
       />
     </Box>
   );

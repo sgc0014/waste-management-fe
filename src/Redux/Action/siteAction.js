@@ -28,6 +28,8 @@ import {
   UPDATE_SINGLE_SITE_DETAIL_ERROR,
   UPDATE_SINGLE_SITE_DETAIL_REQUEST,
 } from "./types.js";
+import { API }  from "../../axiosConfig";
+
 
 export const handleDownloadCsv = async (setExporting) => {
   try {
@@ -36,27 +38,8 @@ export const handleDownloadCsv = async (setExporting) => {
     }
     const {data} = await axios.post(`site_area/exportAllSitesCsv/`);
    
-    const response = await axios.get(`site_area/download_file/${data?.file_name}`);
-    
-
-    // Create a blob from the CSV data
-    const blob = new Blob([response?.data], { type: 'text/csv' });
-
-    // Create a temporary URL to the blob
-    const url = window.URL.createObjectURL(blob);
-
-    // Create a link element
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', 'all_sites.csv');
-
-    // Simulate a click on the link to initiate the download
-    document.body.appendChild(link);
-    link.click();
-
-    // Clean up
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(url);
+    window.open(API +`site_area/download_file/${data?.file_name}`, "_blank");
+   
     if(setExporting){
       setExporting(false)
     }

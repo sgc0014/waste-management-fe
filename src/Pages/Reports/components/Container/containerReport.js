@@ -40,7 +40,7 @@ import { Stack } from "@mui/system";
 import _, { uniq } from "lodash";
 import LayoutContainer from "../../../../Containers/DashboardLayout";
 
-import { ContentCopy, FilterAlt } from "@mui/icons-material";
+import { ContentCopy, Favorite, FavoriteBorderOutlined, FilterAlt } from "@mui/icons-material";
 import { ToastContainer, toast } from "react-toastify";
 import axios1, { API } from "../../../../axiosConfig1";
 import CustomSwitch from "../CustomSwitch";
@@ -57,6 +57,8 @@ import JsFileDownloader from "js-file-downloader";
 import ReportFilter from "./ReportFilter";
 import downloadReport from "@/assets/images/downloadReport.svg";
 import { filterHeaderByGroupBy } from "@/Helper";
+import ContainerMainCollection from "./containerMainCollection";
+import FavoriteModal from "@/Containers/DashboardLayout/components/FavoriteModal";
 
 
 const StyledCheckbox = styled((props) => {
@@ -372,20 +374,28 @@ export default function ContainerReport() {
             />
           </TabPanel>
           <TabPanel value={tabValue} index={1}>
-            <SummaryWorkplanReport
+            <ContainerMainCollection
               tabValue={tabValue}
               setTabValue={setTabValue}
               filterParamsData={filterParamsData}
             />
           </TabPanel>
           <TabPanel value={tabValue} index={2}>
-            <MainReport
+            <SummaryWorkplanReport
               tabValue={tabValue}
               setTabValue={setTabValue}
               filterParamsData={filterParamsData}
             />
           </TabPanel>
           <TabPanel value={tabValue} index={3}>
+            <MainReport
+              tabValue={tabValue}
+              setTabValue={setTabValue}
+              filterParamsData={filterParamsData}
+            />
+          </TabPanel>
+         
+          <TabPanel value={tabValue} index={4}>
             <DetailedReport
               tabValue={tabValue}
               setTabValue={setTabValue}
@@ -510,7 +520,7 @@ export function EnhancedTableToolbar(props) {
   const [pendingTask, setPendingTask] = React.useState(null);
   const dispatch = useDispatch();
 
-  const { containerPendingProcess,group_by } = useSelector(
+  const { containerPendingProcess,group_by,favorite,openFavModal } = useSelector(
     (state) => state.filterReducer
   );
 
@@ -669,6 +679,12 @@ export function EnhancedTableToolbar(props) {
         handleClose();
       });
   };
+  const favoriteSelected = favorite && favorite.type === "filter";
+  const setOpenFavModal = (value)=>{
+    dispatch(setAllFilter({
+      openFavModal:value
+    }))
+  }
   return (
     <Toolbar
       sx={{
@@ -767,14 +783,14 @@ export function EnhancedTableToolbar(props) {
               </Box>
             }
           />
-          <Tab
+           <Tab
             sx={{ padding: "12px 4px" }}
             label={
               <Box display={"flex"} alignItems={"center"}>
                 <StyledCheckbox isActive={true} checked={tabValue === 1} />
                 <Typography textTransform={"capitalize"} fontSize={"small"}>
                   {" "}
-                  {translate("Detailed Collection")}
+                  {translate("Main Collection")}
                 </Typography>
               </Box>
             }
@@ -786,7 +802,7 @@ export function EnhancedTableToolbar(props) {
                 <StyledCheckbox isActive={true} checked={tabValue === 2} />
                 <Typography textTransform={"capitalize"} fontSize={"small"}>
                   {" "}
-                  {translate("Containers Summary")}
+                  {translate("Detailed Collection")}
                 </Typography>
               </Box>
             }
@@ -796,6 +812,19 @@ export function EnhancedTableToolbar(props) {
             label={
               <Box display={"flex"} alignItems={"center"}>
                 <StyledCheckbox isActive={true} checked={tabValue === 3} />
+                <Typography textTransform={"capitalize"} fontSize={"small"}>
+                  {" "}
+                  {translate("Containers Summary")}
+                </Typography>
+              </Box>
+            }
+          />
+         
+          <Tab
+            sx={{ padding: "12px 4px" }}
+            label={
+              <Box display={"flex"} alignItems={"center"}>
+                <StyledCheckbox isActive={true} checked={tabValue === 4} />
                 <Typography textTransform={"capitalize"} fontSize={"small"}>
                   {" "}
                   {translate("Containers Detailed")}
@@ -870,8 +899,11 @@ export function EnhancedTableToolbar(props) {
           tabValue === 0
             ? "summaryCity"
             : tabValue === 1
-            ? "summaryWorkplan"
-            : tabValue === 2
+            ?"mainCollection": 
+            
+             tabValue === 2
+            ? "summaryWorkplan":
+             tabValue === 3
             ? "main"
             : "detailed"
         }
@@ -893,6 +925,18 @@ export function EnhancedTableToolbar(props) {
            : translate("Download")}
        </Button>
       )}
+        <Button
+          variant="outlined"
+          onClick={()=> setOpenFavModal(true)}
+          sx={{ ml: 2, textDecoration: "none", whiteSpace: "nowrap" }}
+
+        >
+       {favoriteSelected ?  <Favorite color="primary" /> : <FavoriteBorderOutlined color="primary" /> }
+        </Button>
+        <FavoriteModal
+        open={openFavModal}
+        setOpen={setOpenFavModal}
+      />
     </Toolbar>
   );
 }

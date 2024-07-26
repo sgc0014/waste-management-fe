@@ -52,15 +52,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
 
         sortKey: "LIFT_ID",
       },
-      {
-        id: "SERIAL",
-        numeric: true,
-        disablePadding: false,
-        sortable: true,
-        label: translate("CONTAINER_SERIAL"),
-        visible: true,
-        sortKey: "SERIAL",
-      },
+      
       {
         id: 'CITY',
         numeric: true,
@@ -222,19 +214,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
 
         sortKey: "ADDRESS",
       },
-      {
-        id: "BIN_UUID",
-        numeric: true,
-        disablePadding: false,
-        sortable: false,
-        label: translate("BIN UUID"),
-        visible:
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("BIN_UUID")
-            : true) ?? true,
-
-        sortKey: "BIN_UUID",
-      },
+    
       {
         id: "GPS_LOCATION",
         numeric: true,

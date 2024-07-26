@@ -859,6 +859,7 @@ export const onFetchContainerStart =
         containerSelectedFill,
         containerRangeSymbol,
         containerRangeValue,
+        containerTab
       } = getState().mapReducer;
 
       const authState = getState().authReducer;
@@ -979,6 +980,7 @@ export const onFetchContainerStart =
                   sort:orderBy,
                   order,
             cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            listType:containerTab
 
               }
             );
@@ -1051,6 +1053,7 @@ export const onFetchContainerStart =
                 sort:orderBy,
                 order,
             cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            listType:containerTab
 
               }
             );
@@ -1168,6 +1171,7 @@ export const onFetchContainerStart =
               sort:orderBy,
               order,
             cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            listType:containerTab
 
           }
         );

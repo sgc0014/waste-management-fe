@@ -55,6 +55,7 @@ import {
   ContentCopy,
   Favorite,
   FavoriteBorder,
+  FavoriteBorderOutlined,
   FilterAlt,
 } from "@mui/icons-material";
 import { ToastContainer, toast } from "react-toastify";
@@ -69,6 +70,7 @@ import { translate } from "@/helpers/common";
 import JsFileDownloader from "js-file-downloader";
 import { filterHeaderByGroupBy, MenuProps } from "@/Helper";
 import ReportFilter from "./ReportFilter";
+import FavoriteModal from "@/Containers/DashboardLayout/components/FavoriteModal";
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -516,7 +518,7 @@ export function EnhancedTableToolbar(props) {
   const [pendingTask, setPendingTask] = React.useState(null);
   const dispatch = useDispatch();
 
-  const { group_by, dashboardType, pendingProcess, inputPendingProcess } =
+  const { group_by, dashboardType, pendingProcess, inputPendingProcess,openFavModal,favorite } =
     useSelector((state) => state.filterReducer);
 
   let allEvents =
@@ -760,6 +762,12 @@ export function EnhancedTableToolbar(props) {
     }
     return false;
   };
+  const favoriteSelected = favorite && favorite.type === "filter";
+  const setOpenFavModal = (value)=>{
+    dispatch(setAllFilter({
+      openFavModal:value
+    }))
+  }
 
   return (
     <Toolbar
@@ -985,6 +993,18 @@ export function EnhancedTableToolbar(props) {
             : translate("Download")}
         </Button>
       )}
+        <Button
+          variant="outlined"
+          onClick={()=> setOpenFavModal(true)}
+          sx={{ ml: 2, textDecoration: "none", whiteSpace: "nowrap" }}
+
+        >
+       {favoriteSelected ?  <Favorite color="primary" /> : <FavoriteBorderOutlined color="primary" /> }
+        </Button>
+        <FavoriteModal
+        open={openFavModal}
+        setOpen={setOpenFavModal}
+      />
     </Toolbar>
   );
 }

@@ -48,6 +48,7 @@ import { IOSSwitch } from "@/Components/StyledSwitch";
 import FilterDestinations from "./FilterDestination";
 import Expand from "./components/Expand";
 import momentTz from "moment-timezone";
+import ListTab from "@/Components/ListTab";
 
 
 export default function VehicleList({
@@ -198,6 +199,7 @@ export const VehicleCollapse = ({
   setHeadCells,
   setContainerSelectedFill,
   containerSelectedFill,
+  setPage
 }) => {
   const dispatch = useDispatch();
   const [openDialog, setOpenDialog] = React.useState(false);
@@ -206,7 +208,8 @@ export const VehicleCollapse = ({
 
   const handlePagination = (e, value) => {
     console.log("value", value);
-    dispatch(onFetchContainerStart(city, value, 10, type));
+    setPage(value)
+    dispatch(onFetchContainerStart(city, value, 10, type, search, orderBy,order));
   };
 
   const filteredData = data;
@@ -292,9 +295,20 @@ export const VehicleCollapse = ({
     setOrder(isAsc ? "desc" : "asc");
     setOrderBy(property);
     dispatch(
-      onFetchContainerStart(city, page, 10, type, search, orderBy, order)
+      onFetchContainerStart(city, page, 10, type, search, property, isAsc ? "desc" : "asc")
     );
   };
+  const { containerTab  } = useSelector(
+    (state) => state.mapReducer
+  );
+  const setActiveTab = (tab)=>{
+    dispatch(setAllFilter({
+      containerTab:tab
+    }))
+    dispatch(
+      onFetchContainerStart(city, page, 10, type, search, orderBy,order,)
+    );
+  }
 
   return (
     <Box>
@@ -303,6 +317,15 @@ export const VehicleCollapse = ({
         setOpenDialog={setOpenDialog}
         noBtn={true}
       />
+        <ListTab
+                tabs={[
+                  { title: "All Containers", value: "all" },
+                  { title: "My Containers", value: "user" },
+                  { title: "Shared Containers", value: "shared" },
+                ]}
+                active={containerTab}
+                setActive={setActiveTab}
+              />
       <Box
         display={"flex"}
         alignItems={"center"}

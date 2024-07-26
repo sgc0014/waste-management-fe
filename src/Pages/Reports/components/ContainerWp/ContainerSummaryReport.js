@@ -168,6 +168,34 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
         visible: true,
         sortKey: "TOTAL_NOT_COLLECTED",
       },
+      {
+        id: "TOTAL_STATUS_FULL",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("TOTAL_STATUS_FULL"),
+        visible: true,
+        sortKey: "TOTAL_STATUS_FULL",
+      },
+      {
+        id: "TOTAL_STATUS_EMPTY",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("TOTAL_STATUS_EMPTY"),
+        visible: true,
+        sortKey: "TOTAL_STATUS_EMPTY",
+      },
+
+      {
+        id: "TOTAL_STATUS_PARTIAL",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("TOTAL_STATUS_PARTIAL"),
+        visible: true,
+        sortKey: "TOTAL_STATUS_PARTIAL",
+      },
      
     ]);
   }, [reportsData?.data,]);

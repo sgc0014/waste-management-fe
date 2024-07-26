@@ -36,6 +36,7 @@ import {
   GET_LINKED_VEHICLE,
 } from "./types.js";
 import {  toast } from "react-toastify";
+import { API }  from "../../axiosConfig";
 
 export const handleDownloadCsv = async (setExporting) => {
   try {
@@ -44,27 +45,8 @@ export const handleDownloadCsv = async (setExporting) => {
     }
     const {data} = await axios.post(`fleet/exportAllVehiclesCsv/ 
     `);
-    const response = await axios.get(`fleet/download_file/${data?.file_name}`);
- 
-
-    // Create a blob from the CSV data
-    const blob = new Blob([response?.data], { type: 'text/csv' });
-
-    // Create a temporary URL to the blob
-    const url = window.URL.createObjectURL(blob);
-
-    // Create a link element
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', 'all_vehicles.csv');
-
-    // Simulate a click on the link to initiate the download
-    document.body.appendChild(link);
-    link.click();
-
-    // Clean up
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(url);
+    window.open(API +`fleet/download_file/${data?.file_name}`, "_blank");
+   
     if(setExporting){
       setExporting(false)
     }
