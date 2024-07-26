@@ -41,6 +41,38 @@ export const login = (data) => (dispatch) => {
     });
 };
 
+export const setAsMemberAsync = (id,role='Administrator') => (dispatch,getState) => {
+  const {AuthData} = getState().authReducer
+
+  axios1
+    .post(process.env.REACT_APP_BASE_API_URL + `user/SetViewByCustomer/`, {
+      customer_id:id,
+      role: role
+
+    })
+    .then(async (response) => {
+      let userDetails;
+      try {
+        const { data: resData } = await axios1.get(
+          process.env.REACT_APP_BASE_API_URL + `user/user_details/`,
+
+          
+        );
+        userDetails = resData;
+      } catch (error) {
+        console.log("error", error);
+      }
+      return {
+        type: LOGIN,
+        payload: { ...AuthData, userDetails },
+      };
+    })
+    .catch((e) => {
+      console.log("error==>", e);
+     
+    });
+};
+
 const getLoginResponse = (res, userDetails) => {
   if (res.status === 200) {
     localStorage.setItem("first_name", res.data.first_name);
