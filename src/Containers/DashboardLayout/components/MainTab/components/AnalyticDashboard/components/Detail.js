@@ -163,9 +163,15 @@ function Destinations({
   }, [stateDashboardType]);
 
   useEffect(() => {
-    if(stateWorkplanMode && stateDashboardType === 'container'){
-
+    if(stateDashboardType === 'container'){
+      if(stateWorkplanMode){
       setActive('Workplan')
+        
+      }else{
+
+        setActive('Geographic Analysis')
+      }
+
     }else{
 
       setActive(options[0]?.name);
