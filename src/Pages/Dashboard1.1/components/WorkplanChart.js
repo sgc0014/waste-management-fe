@@ -14,6 +14,7 @@ function WorkplanChart() {
     placeCollected,
     placeNotCollected,
     collectionReason,
+    workplanPlanned,
   } = useSelector((state) => state.filterReducer);
 
   const totalPlannedSource = {
@@ -35,7 +36,6 @@ function WorkplanChart() {
     current: null,
   };
 
- 
   const collectedSource = {
     chart: {
       showLabels: "0",
@@ -49,8 +49,7 @@ function WorkplanChart() {
     data:
       collected &&
       collected.map((el) => {
-        return { ...el, color: '#f8bd19',
-        };
+        return { ...el, color: "#f8bd19" };
       }),
     average: null,
     current: null,
@@ -68,7 +67,7 @@ function WorkplanChart() {
     data:
       notCollected &&
       notCollected.map((el) => {
-        return { ...el, color: '#49ccff' };
+        return { ...el, color: "#49ccff" };
       }),
     average: null,
     current: null,
@@ -86,8 +85,7 @@ function WorkplanChart() {
     data:
       placeCollected &&
       placeCollected.map((el) => {
-        return { ...el, color: "#f8bd19" ,
-        };
+        return { ...el, color: "#f8bd19" };
       }),
     average: null,
     current: null,
@@ -129,13 +127,18 @@ function WorkplanChart() {
     current: null,
   };
 
- 
   return (
     <>
       {totalPlanned && (
         <Grid item xs={6} md={2}>
           <CardOverview
-            title={translate("Total Planned")}
+            title={
+              workplanPlanned.includes("all")
+                ? translate("Total")
+                : workplanPlanned.includes("unplanned")
+                ? translate("Total Unplanned")
+                : translate("Total Planned")
+            }
             total={
               _.chain(totalPlanned)
                 .filter((item) => !_.isNil(item["VALUE"]))
@@ -163,7 +166,13 @@ function WorkplanChart() {
       {collected && (
         <Grid item xs={6} md={2}>
           <CardOverview
-            title={translate("Total Collected")}
+            title={
+              workplanPlanned.includes("all")
+                ? translate("Total Collected")
+                : workplanPlanned.includes("unplanned")
+                ? translate("Total Unplanned Collected")
+                : translate("Total Planned Collected")
+            }
             total={
               _.chain(collected)
                 .filter((item) => !_.isNil(item["VALUE"]))
@@ -191,7 +200,13 @@ function WorkplanChart() {
       {notCollected && (
         <Grid item xs={6} md={2}>
           <CardOverview
-            title={translate("Total Not Collected")}
+            title={
+              workplanPlanned.includes("all")
+                ? translate("Total Not Collected")
+                : workplanPlanned.includes("unplanned")
+                ? translate("Total Unplanned Not Collected")
+                : translate("Total Planned Not Collected")
+            }
             total={
               _.chain(notCollected)
                 .filter((item) => !_.isNil(item["VALUE"]))
@@ -219,7 +234,13 @@ function WorkplanChart() {
       {placeCollected && (
         <Grid item xs={6} md={2}>
           <CardOverview
-            title={translate("Linked Place Collected")}
+           title={
+            workplanPlanned.includes("all")
+              ? translate("Linked Place Collected")
+              : workplanPlanned.includes("unplanned")
+              ? translate("Linked Place Unplanned Collected")
+              : translate("Linked Place Planned Collected")
+          }
             total={
               _.chain(placeCollected)
                 .filter((item) => !_.isNil(item["VALUE"]))
@@ -247,7 +268,13 @@ function WorkplanChart() {
       {placeNotCollected && (
         <Grid item xs={6} md={2}>
           <CardOverview
-            title={translate("Linked Place Not Collected")}
+           title={
+            workplanPlanned.includes("all")
+              ? translate("Linked Place Not Collected")
+              : workplanPlanned.includes("unplanned")
+              ? translate("Linked Place Unplanned Not Collected")
+              : translate("Linked Place Planned Not Collected")
+          }
             total={
               _.chain(placeNotCollected)
                 .filter((item) => !_.isNil(item["VALUE"]))
@@ -276,7 +303,13 @@ function WorkplanChart() {
       {collectionReason && (
         <Grid item xs={6} md={2}>
           <CardOverview
-            title={translate("Collection Distribution by Reason")}
+            title={
+              workplanPlanned.includes("all")
+                ? translate("Collection Distribution by Reason")
+                : workplanPlanned.includes("unplanned")
+                ? translate("Unplanned Collection Distribution by Reason")
+                : translate("Planned Collection Distribution by Reason")
+            }
             total={
               _.chain(collectionReason)
                 .filter((item) => !_.isNil(item["VALUE"]))
