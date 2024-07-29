@@ -60,7 +60,7 @@ const ThresholdComponent = ({ handleReset, setActiveTab }) => {
             bottom: "2.8rem",
             left: "1rem",
             width: "94%",
-            flexDirection:  'row'
+            flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
 
           }}
         >
@@ -83,7 +83,7 @@ const ThresholdComponent = ({ handleReset, setActiveTab }) => {
 
             }}
           >
-            {translate('Select Collection Logic')}
+            Select Collection Logic
           </ContainedButton>
         </Box>
       )}

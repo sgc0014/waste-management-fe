@@ -31,7 +31,8 @@ export const StyledTabs = styled((props) => (
     width: "100%",
   },
   alignItems: "center",
-  
+  flexDirection:
+    localStorage.getItem("language") === "he" ? "row-reverse" : "row",
 }));
 
 export const StyledTab = styled((props) => <Tab disableRipple {...props} />)(

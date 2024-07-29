@@ -91,8 +91,7 @@ function BootstrapDialogTitle(props) {
           onClick={onClose}
           sx={{
             position: "absolute",
-            right: localStorage.getItem("language") === "he" ? "unset" : 8,
-            left: localStorage.getItem("language") === "he" ? 8 : "unset",
+            right: 8,
             top: 8,
             color: (theme) => theme.palette.grey[500],
           }}
@@ -206,8 +205,7 @@ const AccordionSummary1 = styled((props) => <MuiAccordionSummary {...props} />)(
       backgroundColor: "grey",
       height: "2px",
       position: "absolute",
-      left:localStorage.getItem('language') === 'he' ? 'unset': "0",
-      right:localStorage.getItem('language') === 'he' ? '0': "unset",
+      left: "0",
       bottom: "0",
     },
   })
@@ -696,8 +694,7 @@ function PreviewWorkplan() {
                   <Typography>{translate("Where")}</Typography>
                   <Typography
                     sx={{
-                      marginLeft: localStorage.getItem('language') === 'he' ?'unset' : "auto",
-                      marginRight: localStorage.getItem('language') === 'he' ?'auto' : "unset",
+                      marginLeft: "auto",
 
                       fontSize: "15px",
                     }}
@@ -1206,7 +1203,6 @@ function PreviewWorkplan() {
                     cursor: "pointer",
                     display: "flex",
                     alignItems: "center",
-                    direction: "ltr",
                   }}
                 >
                   {true && (
@@ -1287,26 +1283,6 @@ function PreviewWorkplan() {
                   <img src={chargerSvg} alt="charger" />
                   {translate("Execute Now")}
                 </Typography>
-                {editWorkplan && (
-                  <Typography
-                    sx={{
-                      height: "40px",
-                      borderRadius: "40px",
-                      padding: "8px 16px 8px 21px",
-                      backgroundColor: !editWorkplan ? "#F0EBFB" : "#7239EA",
-
-                      cursor: !editWorkplan ? "not-allowed" : "pointer",
-                      pointerEvents: !editWorkplan ? "none" : "auto",
-                      color: "white",
-                    }}
-                    onClick={() => {
-                      saveWorkplanAndExecute();
-                    }}
-                  >
-                    {" "}
-                    {translate("Save and Execute Now")}
-                  </Typography>
-                )}
               </Box>
             </Box>
           </Box>
@@ -1317,10 +1293,6 @@ function PreviewWorkplan() {
               onClose={handleClose}
               aria-labelledby="customized-dialog-title"
               open={open}
-              style={{
-                direction:
-                  localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-              }}
             >
               <BootstrapDialogTitle
                 id="customized-dialog-title"
@@ -1330,13 +1302,7 @@ function PreviewWorkplan() {
                   ? translate("Save Workplan")
                   : translate("Add Workplan to list")}
               </BootstrapDialogTitle>
-              <DialogContent
-                style={{
-                  direction:
-                    localStorage.getItem("language") === "he" ? "rtl" : "ltr",
-                }}
-                dividers
-              >
+              <DialogContent dividers>
                 <Typography sx={{ fontSize: "14px", margin: "1rem 0" }}>
                   {" "}
                   {translate("Workplan Name")}
@@ -1418,81 +1384,6 @@ function PreviewWorkplan() {
                   {translate("Workplan Name")}
                 </Typography>
 
-                <Box sx={{ display: "flex", gap: "1rem" }}>
-                  <StyledTextField
-                    placeholder={translate("Workplan")}
-                    value={wpName}
-                    onChange={(e) => {
-                      if (containsForbiddenSymbols(e.target.value)) {
-                        toast.error(
-                          translate(
-                            "Forbidden symbol detected in name. Please remove it"
-                          )
-                        );
-                      }
-                      setWPName(e.target.value);
-                    }}
-                    sx={{ flex: "1" }}
-                  ></StyledTextField>
-                </Box>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "3px",
-                  }}
-                >
-                  <Typography sx={{ fontSize: "14px" }}>Static</Typography>
-                  <Box>
-                    <Switch
-                      checked={dynamicUpdate}
-                      onClick={() =>
-                        dispatch(
-                          setWorkplanAllFilter({
-                            dynamicUpdate: !dynamicUpdate,
-                          })
-                        )
-                      }
-                    />
-                  </Box>
-                  <Typography sx={{ fontSize: "14px" }}>Dynamic</Typography>
-                </Box>
-                <button
-                  className="btn btn-success"
-                  autoFocus
-                  disabled={loading}
-                  cursor={loading ? "not-allowed" : "pointer"}
-                  style={{
-                    padding: "0 1.3rem",
-                    backgroundColor: "#41C76D",
-                    color: "white",
-                  }}
-                  onClick={() => saveWorkplanStart()}
-                >
-                  {editWorkplan ? translate("Save") : translate("Add")}
-                </button>
-              </DialogContent>
-            </BootstrapDialog>
-          </div>
-          {/* Modal */}
-          <div>
-            <BootstrapDialog
-              onClose={handleCloseSaveExecuteModal}
-              aria-labelledby="customized-dialog-title"
-              open={open1}
-            >
-              <BootstrapDialogTitle
-                id="customized-dialog-title"
-                onClose={handleCloseSaveExecuteModal}
-              >
-                {translate("Save and execute")}
-              </BootstrapDialogTitle>
-              <DialogContent dividers>
-                <Typography sx={{ fontSize: "14px", margin: "1rem 0" }}>
-                  {" "}
-                  {translate("Workplan Name")}
-                </Typography>
-
                 
                   <Box sx={{ display: "flex", gap: "1rem" }}>
                     <StyledTextField
@@ -1514,6 +1405,8 @@ function PreviewWorkplan() {
                   </Box>
                   <Box
                   sx={{
+                    display: "flex",
+                    alignItems: "center",
                     gap: "3px",
                     margin:'12px 7px'
                   }}

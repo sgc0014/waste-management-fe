@@ -20,6 +20,7 @@ const CustomBox = styled((props) => {
   cursor: "pointer",
   transition: "all .2s",
 }));
+
 function ListTab({ active,setActive,tabs }) {
  
 

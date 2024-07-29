@@ -73,7 +73,7 @@ const CollapseList = ({
           data
             .find((value) => value?.name === el || value === el)
             ?.toLowerCase()
-      ).map(d => translate(d))
+      )
       .join(", ");
   };
   useEffect(() => {
@@ -110,11 +110,7 @@ const CollapseList = ({
                 handleSetTab(null);
               }}
             >
-              {localStorage.getItem("language") === "he" ? (
-                <ArrowForwardIos sx={{ width: "10px", height: "10px" }} />
-              ) : (
-                <ArrowBackIosNewIcon sx={{ width: "10px", height: "10px" }} />
-              )}
+              <ArrowBackIosNewIcon sx={{ width: "10px", height: "10px" }} />
               <Typography3
                 sx={{ fontWeight: 400, textTransform: "capitalize" }}
               >
@@ -168,13 +164,16 @@ const CollapseList = ({
           >
             {console.log("filtered===>", filtered, selectedData)}
             {filtered.map((vechile) => {
-              const final = selectedData.map((el) => el?.value ?? el);
+              const final = selectedData.map(el => el?.value ?? el)
               const selected =
                 final?.includes(vechile?.value) ||
                 final?.includes(vechile?.name) ||
                 final?.includes(vechile) ||
                 final?.includes(vechile?.id) ||
-                final?.includes(vechile?.container_id);
+                final?.includes(vechile?.container_id)
+                ;
+
+
               const label = vechile?.name ?? vechile;
               return (
                 <Box
@@ -185,7 +184,13 @@ const CollapseList = ({
                   justifyContent={"space-between"}
                   p={"16px 0"}
                   borderBottom={"1px solid #E2E2E2"}
-                 
+                  flexDirection={
+                    localStorage.getItem("language") === "he" &&
+                      (location.pathname.includes("dashboard") ||
+                        location.pathname.includes("reports"))
+                      ? "row-reverse"
+                      : "row"
+                  }
                 >
                   <Typography3 active={selected}>
                     {vechile?.name ?? vechile?.value ?? vechile}
@@ -270,7 +275,13 @@ const CollapseList = ({
             justifyContent={"space-between"}
             p={"16px 0"}
             borderBottom={"1px solid #E2E2E2"}
-           
+            flexDirection={
+              localStorage.getItem("language") === "he" &&
+                (location.pathname.includes("dashboard") ||
+                  location.pathname.includes("reports"))
+                ? "row-reverse"
+                : "row"
+            }
           >
             <Button
               onClick={() => {
@@ -290,39 +301,25 @@ const CollapseList = ({
                   color={parentSelected ? "success.main" : "grey1.main"}
                 >
                   {selectedData?.length > 0
-                    ? `(${
-                        showSelected
-                          ? selectedData &&
-                            showSelected &&
-                            findSelectedName(selectedData)
-                          : selectedData?.length
-                      })`
+                    ? `(${showSelected
+                      ? selectedData &&
+                      showSelected &&
+                      findSelectedName(selectedData)
+                      : selectedData?.length
+                    })`
                     : ""}
                 </Typography1>
               </Typography3>
-              
-              {localStorage.getItem("language") === "he" ? (
-               <ArrowBackIosNewIcon
-               sx={{
-                 width: "12px",
-                 height: "12px",
-                 marginLeft: "5px",
-                 color: "black",
-               }}
-             />
-              ) : (
+              {
                 <ArrowForwardIos
-                sx={{
-                  width: "12px",
-                  height: "12px",
-                  marginLeft: "5px",
-                  color: "black",
-                }}
-              />
-              )}
-                
-               
-              
+                  sx={{
+                    width: "12px",
+                    height: "12px",
+                    marginLeft: "5px",
+                    color: "black",
+                  }}
+                />
+              }
 
               {parentSelected && (
                 <DoneIcon

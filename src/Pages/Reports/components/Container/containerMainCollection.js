@@ -277,14 +277,14 @@ function ContainerMainCollection({ tabValue, setTabValue, filterParamsData }) {
       },
      
       {
-        id: "COLLECTED_NOT_COLLECTED",
+        id: "COLLECTED",
         numeric: false,
         disablePadding: false,
         sortable: true,
        
-        label: translate("COLLECTED / NOT COLLECTED"),
+        label: translate("COLLECTED"),
         visible: true,
-        sortKey: "COLLECTED_NOT_COLLECTED",
+        sortKey: "COLLECTED",
       },
 
       

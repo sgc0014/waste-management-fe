@@ -70,7 +70,7 @@ const Header = ({ userPageStatus }) => {
   }
 
   if (window.location.pathname === "/container") {
-    placesType = translate("Container List");
+    placesType = translate("Container");
     FirstheaderButton = { title: "Container", url: "/container" };
   }
 
@@ -138,10 +138,6 @@ const Header = ({ userPageStatus }) => {
       title: "Vehicles",
       url: "/vehicles",
     };
-  }
-  if (window.location.pathname === "/vehiclesTypes") {
-    placesType = translate("Vehicles Types");
-   
   }
   if (window.location.pathname === "/vehicleGroups") {
     placesType = translate("Vehicle_Group_List");
@@ -280,7 +276,8 @@ const Header = ({ userPageStatus }) => {
                   <Nav.Link>
                     {translate(placesType)}{" "}
                     {(window.location.pathname === "/vehicleGroups" ||
-                     window.location.pathname === "/containerGroup") &&
+                      window.location.pathname === "/container" ||
+                      window.location.pathname === "/containerGroup") &&
                       translate("List")}
                     {window.location.pathname === "/container" && !!totalCount
                       ? ` (${totalCount})`

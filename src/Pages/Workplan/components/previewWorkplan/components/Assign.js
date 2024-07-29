@@ -106,13 +106,13 @@ function Assign() {
         <Typography1>
           {type === "truck"
             ? !isEmpty(disposal_city) || !isEmpty(disposal_vehicle)
-              ? translate("Assigned to Vehicle / City")
-              : translate("Assign to Vehicle / City")
+              ? "Assigned to Vehicle / City"
+              : "Assign to Vehicle / City"
             : type === "container"
             ? driver
-              ? translate("Assigned to Driver")
-              : translate("Assign to Driver")
-            : translate("Assign to Driver")}
+              ? "Assigned to Driver"
+              : "Assign to Driver"
+            : "Assign to Driver"}
         </Typography1>
       </FavoriteButton>
       <ClickAwayListener onClickAway={clickAwayHandler}>
@@ -141,7 +141,7 @@ function Assign() {
                     }}
                   >
                     <Typography fontWeight={500}>
-                      {translate('Assign to Vehicle/Drivers')}
+                      Assign to Vehicle/Drivers
                     </Typography>
                   </Box>
                   {console.log("type", type)}
@@ -151,7 +151,7 @@ function Assign() {
                         <InputLabel sx={{ paddingBottom: "10px" }}>
                           <Typography fontSize={"14px"} color={"black"}>
                             {" "}
-                            {translate('Assign Cities')}
+                            Assign Cities
                           </Typography>
                         </InputLabel>
                         <FormControl>
@@ -207,7 +207,7 @@ function Assign() {
                         <InputLabel sx={{ paddingBottom: "10px" }}>
                           <Typography fontSize={"14px"} color={"black"}>
                             {" "}
-                            {translate('Assign Vehicle (s)')}
+                            Assign Vehicle (S)
                           </Typography>
                         </InputLabel>
                         <FormControl>
@@ -264,7 +264,7 @@ function Assign() {
                       <Box>
                         <InputLabel sx={{ paddingBottom: "10px" }}>
                           <Typography fontSize={"14px"} color={"black"}>
-                            {translate('Assign Driver')}
+                            Assign Driver
                           </Typography>
                         </InputLabel>
                         <FormControl>
@@ -333,7 +333,7 @@ function Assign() {
                         fontSize={"small"}
                         textTransform={"capitalize"}
                       >
-                        {translate('Assign')}
+                        Assign
                       </Typography>{" "}
                     </Button>
                   </Box>

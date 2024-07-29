@@ -150,7 +150,7 @@ function Target({ setActiveTab }) {
                     color: "#B1B3C3",
                   }}
                 >
-  {translate(data.name)}
+                  {data.name}
                 </Typography>
                 <Typography
                   sx={{
