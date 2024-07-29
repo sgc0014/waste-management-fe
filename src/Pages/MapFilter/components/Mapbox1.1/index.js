@@ -1474,7 +1474,7 @@ export default function Index() {
 
       const { data: mapRoute } = await axios1.get(`/api/event_route`, {
         params: {
-          cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+          cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           occurence_from: dateFrom,
           occurence_to: dateFrom,
           plate_id_list: `'${vehicle}'`,
@@ -1634,7 +1634,7 @@ export default function Index() {
             params: {
               latitude: formattedCity?.geometry?.location?.lat() ?? "",
               longitude: formattedCity?.geometry?.location?.lng() ?? "",
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
             },
           }
@@ -1647,7 +1647,7 @@ export default function Index() {
             params: {
               page: 1,
               offset: 9999999,
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               city_list: res[0]?.city_name,
               occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
               occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
@@ -1665,7 +1665,7 @@ export default function Index() {
                 link_city: cityId?.id,
                 page: 0,
                 page_size: 9999999 ?? 0,
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
               },
             });
@@ -1681,7 +1681,7 @@ export default function Index() {
                 axios1.post(`/api/container/latest_container_details`, {
                   imei: finalContainer ? "'" + finalContainer + "'" : undefined,
     container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
-    cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+    cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
 
                 }),
@@ -1779,7 +1779,7 @@ export default function Index() {
           `/api/radius_event_data_by_lat_lng`,
           {
             params: {
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
               occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
               lat: formattedCity?.geometry?.location?.lat() ?? "",
@@ -1797,7 +1797,7 @@ export default function Index() {
                 latitude: formattedCity?.geometry?.location?.lat() ?? "",
                 longitude: formattedCity?.geometry?.location?.lng() ?? "",
                 distance: radiusCircle,
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
               },
             }
@@ -1810,7 +1810,7 @@ export default function Index() {
               axios1.post(`/api/container/latest_container_details`, {
                 imei: finalContainer ? "'" + finalContainer + "'" : undefined,
 
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
                 
               }),
@@ -1914,7 +1914,7 @@ export default function Index() {
           params: {
             page: 1,
             offset: 9999999,
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             city_list: selectedData?.name,
             occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
             occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
@@ -1977,7 +1977,7 @@ export default function Index() {
               0,
               99999
             ),
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
           },
         });
@@ -1992,7 +1992,7 @@ export default function Index() {
           axios1.post(`/api/container/latest_container_details`, {
             imei: finalContainer ? "'" + finalContainer + "'" : undefined,
     container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
-    cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+    cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
 
           }),
@@ -2023,7 +2023,7 @@ export default function Index() {
               0,
               99999
             ),
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
           },
         });
@@ -2088,7 +2088,7 @@ export default function Index() {
       {
         imei: "'" + (cont?.container_id ?? cont?.CONTAINER_ID) + "'",
     container_ids:cont?.id ? "'" + (cont?.id ) + "'" : undefined,
-    cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+    cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
 
       }

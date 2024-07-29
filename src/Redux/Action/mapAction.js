@@ -123,7 +123,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
         ...queryParams,
         page: 1,
         offset: 9999999,
-        cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+        cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
         city_list: "'" + cityData?.CITY + "'",
       },
     });
@@ -191,7 +191,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       ]);
     try {
       allSiteIdResponse = await axios3.get(
-        `site_area/allSitesByUser/${authState?.AuthData?.userDetails?.customer_id}/`
+        `site_area/allSitesByUser/${ authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id}/`
       );
     } catch (error) {
       console.log("error", error);
@@ -349,7 +349,7 @@ export const filterQueryParams = (
     occurence_to: selectedDate?.dateTo ?? "2022-01-01",
     group_by: group_by ? group_by?.value : undefined,
     measures: `'Home_Waste_Bin_Position', 'Home_Waste_Bin_Capacity', 'Home_Waste_Bin_Color', 'Home_Waste_Bin_Size'`,
-    cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+    cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
   };
 
@@ -391,7 +391,7 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
         params: {
           occurence_from: queryParams?.occurence_from,
           occurence_to: queryParams?.occurence_to,
-          cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+          cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           city: filterState?.searchMode === 'city' || filterState?.searchMode === 'country' ? cityQuery : undefined,
           site: filterState?.searchMode === 'site' ? "'" + filterState.searchValue + "'" : undefined,
           zone: filterState?.searchMode === 'zone' ? "'" + filterState.searchValue + "'" : undefined,
@@ -633,7 +633,7 @@ export const onFetchWorkplanStart =
       //       city_list: city,
       //       page: page ?? 1,
       //       max: 10 ?? 0,
-      //       cid: authState?.AuthData?.userDetails?.customer_id,
+      //       cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id,
       //       name: !!search.length ? search : undefined,
       //       occurence_from: dateFrom,
       //       occurence_to: dateTo,
@@ -690,7 +690,7 @@ export const onFetchWorkplanStart =
             occurence_to: dateTo,
             workplan_name: search && !!search.length ? search : undefined,
             status: type && !!type.length && type !== "All" ? type : undefined,
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             view_shared:shared === 'all' || shared !== 'user' ? true :shared === 'shared' ? false:undefined,
             view_shared_only:shared === 'shared' ? true : undefined,
             listType:shared
@@ -811,7 +811,7 @@ export const onFetchVehicleStart =
             (search = "")
           ),
           status: !type || type === "All" ? undefined : type.toLowerCase(),
-          cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+          cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
         },
       });
@@ -979,7 +979,7 @@ export const onFetchContainerStart =
                   containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
                   sort:orderBy,
                   order,
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             listType:containerTab
 
               }
@@ -1052,7 +1052,7 @@ export const onFetchContainerStart =
                 containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
                 sort:orderBy,
                 order,
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             listType:containerTab
 
               }
@@ -1170,7 +1170,7 @@ export const onFetchContainerStart =
               containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
               sort:orderBy,
               order,
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             listType:containerTab
 
           }
@@ -1213,7 +1213,7 @@ export const getGraphDetails =
         `/api/container/get_graph_details_v2`,{
           params:{
             container_id:containerId,group_by:period,
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
           }
         }
@@ -1273,7 +1273,7 @@ export const onFetchTruckWeight =
               (search = "")
             ),
             plate_id: finalVehicle ? "'" + finalVehicle + "'" : undefined,
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             
           },
         }),
@@ -1322,7 +1322,7 @@ export const onFetchTruckWeighDetailtList =
           ),
           vehicle_device_id:
             selectedTruckWeight?.SENSOR_WEIGHT_ID ?? "350317178670695",
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
         },
       });

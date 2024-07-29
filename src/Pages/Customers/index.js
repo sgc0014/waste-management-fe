@@ -517,7 +517,7 @@ function Customers() {
   const handleChangeView = (id) => {
     dispatch(setAsMemberAsync(id));
   };
-
+console.log('userProfile?.view_by_customer_id',userProfile?.view_by_customer_id,)
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -773,7 +773,7 @@ function Customers() {
               </Modal>
             </Col>
           </Row>
-          {AuthData?.view_by_customer_id && (
+          {userProfile?.view_by_customer_id && (
             <Row>
               <Box
                 padding={"7px 25px"}

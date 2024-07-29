@@ -54,20 +54,7 @@ export const setAsMemberAsync = (id,role='Administrator') => (dispatch,getState)
     })
     .then(async (response) => {
       let userDetails;
-      try {
-        const { data: resData } = await axiosToken.get(
-          process.env.REACT_APP_BASE_API_URL + `user/user_details/`,
-
-          
-        );
-        userDetails = resData;
-      } catch (error) {
-        console.log("error", error);
-      }
-      return {
-        type: LOGIN,
-        payload: { ...AuthData, userDetails },
-      };
+      dispatch(getProfileDetails(AuthData.user_id));
     })
     .catch((e) => {
       console.log("error==>", e);
@@ -172,7 +159,7 @@ export const getProfileDetails = (id) => (dispatch) =>
   axios
     .get(`user/getProfile/${id}/`)
     .then((response) => {
-      dispatch(getProfileDetailsResponse(response.data));
+      dispatch(getProfileDetailsResponse({...response.data,}));
     })
     .catch((err) => {
       dispatch(logout());

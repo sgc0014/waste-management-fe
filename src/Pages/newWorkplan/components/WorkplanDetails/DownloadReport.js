@@ -143,7 +143,7 @@ function DownloadReport() {
       date: !dateRange ? currentWpReportDate : undefined,
       from_date: dateRange?.from_date ?? undefined,
       to_date: dateRange?.to_date ?? undefined,
-      cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+      cid: authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
       country: authState?.userProfile?.country ?? undefined,
       total_containers: plannedContainerCount,
     };

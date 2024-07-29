@@ -361,7 +361,7 @@ export default function ContainerWpReport() {
         ? "'" + finalShowStatus + "'"
         : undefined,
       country: userCountry ?? "Israel",
-      cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+      cid: authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
       collection_reason: finalSelectedCollectionReason ? "'" + finalSelectedCollectionReason + "'" : undefined,
       planned_unplanned: finalWorkplanPlanned ? "'" + finalWorkplanPlanned + "'" : undefined
     };
