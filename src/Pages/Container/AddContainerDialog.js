@@ -1226,9 +1226,9 @@ export const AddContainerDialog = (props) => {
                       {/* <span className="require-star">*</span> */}
                     </label>
                     <textarea
-                      placeholder={translate(
-                        "Short Description Here(50 words)"
-                      )}
+                     
+                      placeholder={translate("Short Description Here(50 words)")}
+
                       type="text"
                       name="description"
                       id=""

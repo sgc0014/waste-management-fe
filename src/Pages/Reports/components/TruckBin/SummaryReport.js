@@ -94,6 +94,29 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
     }
   }, [headCells, reportsData?.data]);
 
+  const conditionForVisibility = (type) => {
+    if (selectedCity.length === 0 && selectedZone.length === 0 && selectedRegion.length === 0 && selectedSite.length === 0) {
+      return true;
+    }
+    if (selectedCity.length !== 0 && selectedZone.length !== 0 && selectedRegion.length !== 0 && selectedSite.length !== 0) {
+      return true;
+    }
+    if (selectedCity.length !== 0 && type === "city") {
+      return true;
+    }
+    if (selectedZone.length !== 0 && type !== "city" && selectedRegion.length === 0 && selectedSite.length === 0) {
+      return true;
+    }
+    if (selectedRegion.length !== 0 && type === "region") {
+      return true;
+    }
+    if (selectedSite.length !== 0 && type === "site") {
+      return true;
+    }
+    return null;
+  };
+  
+ 
   useEffect(() => {
     setHeadCells([
       {

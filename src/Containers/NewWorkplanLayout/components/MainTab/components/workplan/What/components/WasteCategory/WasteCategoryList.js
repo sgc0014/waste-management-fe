@@ -118,7 +118,7 @@ const WasteCategoryList = ({
         onClose={handleCloseDeleteModal}
         open={openDelete}
         onConfirm={handleConfirmDelete}
-        title={'Are you sure you want to delete the waste category?'}
+        title={translate('Are you sure you want to delete the waste category?')}
       />
       <Box mt={'20px'}>
         <Divider />

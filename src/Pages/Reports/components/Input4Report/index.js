@@ -565,7 +565,6 @@ export function TreeTable(props) {
               inputProps={{
                 "aria-labelledby": labelId,
               }}
-
             />
           </TableCell>
         )}
