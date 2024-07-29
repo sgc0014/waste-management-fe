@@ -163,7 +163,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("COLLECTED NOT COLLECTED"),
+        label: translate("COLLECTED / NOT COLLECTED"),
         visible: true,
         sortKey: "COLLECTED_NOT_COLLECTED",
       },
