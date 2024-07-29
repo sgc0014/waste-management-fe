@@ -183,6 +183,7 @@ function WorkplanDetails() {
     workplanType,
     completedDetails,
     currentWpReportDate,
+    selectedWorkplanCountainers
   } = useSelector((state) => state.workplanReducer);
 
   const StyledImg = (url) => {
@@ -688,7 +689,7 @@ function WorkplanDetails() {
                               value={option}
                             />
                           }
-                          label={<CheckboxLabel>{option}</CheckboxLabel>}
+                          label={<CheckboxLabel>{translate(option)}</CheckboxLabel>}
                         />
                       );
                     })}
