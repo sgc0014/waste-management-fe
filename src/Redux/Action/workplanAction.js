@@ -174,7 +174,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
         ...queryParams,
         page: 1,
         offset: 9999999,
-        cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+        cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
         city_list: "'" + cityData?.CITY + "'",
       },
     });
@@ -415,7 +415,7 @@ export const filterStart = (address) => async (dispatch, getState) => {
         params: {
           occurence_from: queryParams?.occurence_from,
           occurence_to: queryParams?.occurence_to,
-          cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+          cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           city: cityQuery,
           lat: !cityQuery ? address?.lat : undefined,
           lng: !cityQuery ? address?.lng : undefined,
@@ -674,7 +674,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       : [];
 
     let finalBody = {
-      customer: authState?.AuthData?.userDetails?.customer_id,
+      customer:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id,
       contract: authState?.AuthData?.userDetails?.contract_id,
       name: workplanState?.workplanName,
       cities: finalCityIds,
@@ -1034,7 +1034,7 @@ export const saveWorkplanPolicySave =
                 : []) ?? [],
           }
         : {
-            customer: authState?.AuthData?.userDetails?.customer_id,
+            customer:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id,
             contract: authState?.AuthData?.userDetails?.contract_id,
             name: workplanState?.policyName,
 
@@ -1343,7 +1343,7 @@ export const exportWorkplanSummary =
           isHebrew: localStorage.getItem("language") === "he" ? true : false,
           email: email,
           file_format: "xls",
-          cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+          cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
         }
       );
@@ -1644,7 +1644,7 @@ export const onSelectCurrentWorkplan =
         `/workplan/work_plan/${workplan?.id}`,
         {
           params:{
-            cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
   
               }
         }
@@ -1723,7 +1723,7 @@ export const onSelectCurrentWorkplan =
               axios.post(`/api/container/latest_container_details`, {
                 imei: finalContainer ? "'" + finalContainer + "'" : undefined,
     container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
-    cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+    cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
               }),
             ]);
@@ -2560,7 +2560,7 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
           `workplan/waste_category_update/${id}/`,
           {
             name: name, // required
-            customer: authState?.AuthData?.userDetails?.customer_id,
+            customer:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id,
             contract: authState?.AuthData?.userDetails?.contract_id,
             containers:
               containers && containers?.length
@@ -2678,7 +2678,7 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
       ) {
         const { data } = await axios3.post(`workplan/waste_category_create/`, {
           name: name, // required
-          customer: authState?.AuthData?.userDetails?.customer_id,
+          customer:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id,
           contract: authState?.AuthData?.userDetails?.contract_id,
           containers:
             containers && containers?.length

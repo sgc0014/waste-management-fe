@@ -296,7 +296,7 @@ export default function Input3Report() {
       lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
       lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
       country: userCountry ?? "Israel",
-      cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+      cid: authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
     };
 

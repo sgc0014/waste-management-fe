@@ -12,6 +12,8 @@ import {
 } from "./types";
 import { removeFilterData, reset } from "./filterAction.js";
 import { resetWorkplanFilter, setWorkplanAllFilter } from "./workplanAction.js";
+import axiosToken from "../../axiosConfig1";
+
 
 // login action
 export const login = (data) => (dispatch) => {
@@ -44,7 +46,7 @@ export const login = (data) => (dispatch) => {
 export const setAsMemberAsync = (id,role='Administrator') => (dispatch,getState) => {
   const {AuthData} = getState().authReducer
 
-  axios1
+  axiosToken
     .post(process.env.REACT_APP_BASE_API_URL + `user/SetViewByCustomer/`, {
       customer_id:id,
       role: role
@@ -52,20 +54,7 @@ export const setAsMemberAsync = (id,role='Administrator') => (dispatch,getState)
     })
     .then(async (response) => {
       let userDetails;
-      try {
-        const { data: resData } = await axios1.get(
-          process.env.REACT_APP_BASE_API_URL + `user/user_details/`,
-
-          
-        );
-        userDetails = resData;
-      } catch (error) {
-        console.log("error", error);
-      }
-      return {
-        type: LOGIN,
-        payload: { ...AuthData, userDetails },
-      };
+      dispatch(getProfileDetails(AuthData.user_id));
     })
     .catch((e) => {
       console.log("error==>", e);
@@ -170,7 +159,7 @@ export const getProfileDetails = (id) => (dispatch) =>
   axios
     .get(`user/getProfile/${id}/`)
     .then((response) => {
-      dispatch(getProfileDetailsResponse(response.data));
+      dispatch(getProfileDetailsResponse({...response.data,}));
     })
     .catch((err) => {
       dispatch(logout());

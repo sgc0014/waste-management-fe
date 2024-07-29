@@ -229,7 +229,7 @@ export default function App() {
             axios.post(`/api/container/latest_container_details`, {
               imei: finalContainer ? "'" + finalContainer + "'" : undefined,
               container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
-              cid: authState?.AuthData?.userDetails?.customer_id ?? undefined,
+              cid: authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
 
             }),
           ]);

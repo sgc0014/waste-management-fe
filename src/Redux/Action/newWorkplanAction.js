@@ -57,7 +57,7 @@ export const fetchWorkplan = () => async (dispatch, getState) => {
           city_list: city,
           page: page ?? 1,
           max: 10 ?? 0,
-          cid: authState?.AuthData?.userDetails?.customer_id,
+          cid: authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id,
           name: !!search.length ? search : undefined,
           status: type && !!type.length && type !== "All" ? type : undefined,
           occurence_from: dateFrom,
