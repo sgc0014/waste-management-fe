@@ -55,7 +55,7 @@ export const setAsMemberAsync = (id,role='Administrator') => (dispatch,getState)
     .then(async (response) => {
       let userDetails;
       try {
-        const { data: resData } = await axios1.get(
+        const { data: resData } = await axiosToken.get(
           process.env.REACT_APP_BASE_API_URL + `user/user_details/`,
 
           
