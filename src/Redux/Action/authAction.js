@@ -12,6 +12,8 @@ import {
 } from "./types";
 import { removeFilterData, reset } from "./filterAction.js";
 import { resetWorkplanFilter, setWorkplanAllFilter } from "./workplanAction.js";
+import axiosToken from "../../axiosConfig1";
+
 
 // login action
 export const login = (data) => (dispatch) => {
@@ -44,7 +46,7 @@ export const login = (data) => (dispatch) => {
 export const setAsMemberAsync = (id,role='Administrator') => (dispatch,getState) => {
   const {AuthData} = getState().authReducer
 
-  axios1
+  axiosToken
     .post(process.env.REACT_APP_BASE_API_URL + `user/SetViewByCustomer/`, {
       customer_id:id,
       role: role
