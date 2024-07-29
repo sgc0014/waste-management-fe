@@ -245,7 +245,7 @@ const WasteCategoryCreate = ({
             handleSaveRule();
           }}
         >
-          {translate('Save')}
+          Save
         </ContainedButton>
       </Box>
     </Box>

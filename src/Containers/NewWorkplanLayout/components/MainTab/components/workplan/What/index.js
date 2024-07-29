@@ -194,13 +194,11 @@ function What({
       >
         <Box
           component={Paper}
-          style={{ borderRadius: '30px',
-          direction:
-                localStorage.getItem("language") === "he" ? "rtl" : "ltr", }}
+          style={{ borderRadius: '30px' }}
           paddingBottom={'14px'}
           width={'775px'}
           boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
-        
+          dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
         >
           <Box p={'20px'}>
             {enableEdit ? (

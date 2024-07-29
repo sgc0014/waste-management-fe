@@ -430,7 +430,6 @@ const ContainerMarker = (props) => {
           onCloseClick={() => {
             handleClickContainer(null);
           }}
-          
           position={{ lat, lng }}
         >
           <Box>
@@ -444,7 +443,7 @@ const ContainerMarker = (props) => {
                   style={{ cursor: "pointer" }}
                   color={"purple"}
                 >
-                  {(containerAllDetails?.CONTAINER_NAME)}
+                  {Number(containerAllDetails?.CONTAINER_NAME)}
                 </Typography>
               </Typography>
             </Box>
@@ -823,7 +822,7 @@ const CityMarker = (props) => {
           <table>
             <tr>
               <th>
-                <StyledTypo>{translate('Truck No')}</StyledTypo>
+                <StyledTypo>Truck No</StyledTypo>
               </th>
               <td>
                 <Content>{data?.PLATE_ID}</Content>
@@ -831,7 +830,7 @@ const CityMarker = (props) => {
             </tr>
             <tr>
               <th>
-                <StyledTypo>{translate('Lift Count')}</StyledTypo>
+                <StyledTypo>Lift Count</StyledTypo>
               </th>
               <td>
                 <Content>{data?.LIFT_COUNT}</Content>

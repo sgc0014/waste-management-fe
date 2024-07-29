@@ -201,7 +201,7 @@ function AddLocationTypeModal(props) {
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  {translate("Truck Min weight")}
+                  {translate("Truck min weight:")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
@@ -216,7 +216,7 @@ function AddLocationTypeModal(props) {
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  {translate("Truck Max weight")}
+                  {translate("Truck max weight:")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control

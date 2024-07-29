@@ -254,8 +254,6 @@ function Whom({
           sx={{
             borderRadius: "30px",
             width: "753px",
-            direction:
-            localStorage.getItem("language") === "he" ? "rtl" : "ltr",
 
           }}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
@@ -323,8 +321,7 @@ function Whom({
               display={"flex"}
               alignItems={"center"}
               gap={"13px"}
-              justifyContent={localStorage.getItem('language') === 'he' ? 'end' :"right"}
-              flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse':'row'}
+              justifyContent={"right"}
             >
               {!!!selectedVechile.length && !previewMode && (
                 <Typography sx={{ color: "#EF0C1A" }}>
@@ -344,10 +341,7 @@ function Whom({
                       setValue(1);
                     }}
                   >
-                <Typography>
-
                     {translate("Assign Vehicles")}
-                    </Typography>
                   </Button>
                 ) : (
                   <Button
@@ -387,7 +381,7 @@ export const ListShow = ({
     <Box display={"flex"} flexDirection={"column"}>
       <Box p={"10px 0"}>
         <Typography fontWeight={500}>
-          {driver ? translate("Assign Driver(s)") : translate("Assign Vehicle(s)")}
+          {driver ? "Assign Driver(s)" : "Assign Vehicle(s)"}
         </Typography>
       </Box>
 

@@ -732,13 +732,7 @@ export const VehicleCollapse = ({
                           </Box>
                         </TableCell>
                       ) : (
-                        <TableCell
-                        style={{
-                          textAlign:
-                            localStorage.getItem("language") === "he"
-                              ? "right"
-                              : "left",
-                        }}>
+                        <TableCell>
                           <Box
                             display={"flex"}
                             alignItems={"center"}

@@ -703,16 +703,7 @@ export function EnhancedTableToolbar(props) {
     >
       <Button
         sx={{ background: (theme) => theme.palette.grey2.main }}
-        startIcon={
-          <img
-            alt="showing"
-            style={{
-              marginLeft:
-                localStorage.getItem("language") === "he" ? "9px" : "0px",
-            }}
-            src={showingIcon}
-          />
-        }
+        startIcon={<img alt="showing" src={showingIcon} />}
         onClick={handleClick}
       >
         <Typography fontSize={"small"} textTransform={"capitalize"}>

@@ -1583,6 +1583,7 @@ export const workplanDashboardDeleteFail = () => {
 export const onSelectWorkplan =
   (id, type, workplan) => async (dispatch, getState) => {
     const { workplanList } = getState().workplanReducer;
+
     try {
       if (id) {
         const favorite = workplanList.find((el) => el?.id === id);
@@ -1730,7 +1731,6 @@ export const onSelectCurrentWorkplan =
               ? uniqBy(containerSensorResponse?.data, "CONTAINER_ID")
               : [];
           }
-console.log('searchWorkplanList==>',searchWorkplanList)
 
           dispatch(
             setWorkplanAllFilter({
@@ -1754,8 +1754,6 @@ console.log('searchWorkplanList==>',searchWorkplanList)
             })
           );
         } catch (error) {
-console.log('searchWorkplanList==>',searchWorkplanList,getState())
-          
           dispatch(
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
@@ -1763,7 +1761,7 @@ console.log('searchWorkplanList==>',searchWorkplanList,getState())
               plannedContainerCount:0,
 
               selectWorkplanLoading: false,
-              searchWorkplanList: searchWorkplanList && !!searchWorkplanList.length
+              searchWorkplanList: searchWorkplanList
                 ? searchWorkplanList.map((el) =>
                     el?.id === latestWorkplanDetail?.id
                       ? latestWorkplanDetail
@@ -1928,7 +1926,7 @@ console.log('searchWorkplanList==>',searchWorkplanList,getState())
       dispatch(
         setWorkplanAllFilter({
           selectedWorkplan: finalWorkplan,
-          searchWorkplanList:  searchWorkplanList && !!searchWorkplanList.length
+          searchWorkplanList: searchWorkplanList
             ? searchWorkplanList.map((el) =>
                 el?.id === finalWorkplan?.id ? finalWorkplan : el
               )

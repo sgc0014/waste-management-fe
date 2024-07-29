@@ -677,7 +677,7 @@ export const What = () => {
 
         <CustomSelect
           nestedOptions
-          title={translate("Collection Cause")}
+          title={"Collection Cause"}
           selected={container_alarm}
           options={containerAlarmsOptions}
           handleClickRemove={(head) =>

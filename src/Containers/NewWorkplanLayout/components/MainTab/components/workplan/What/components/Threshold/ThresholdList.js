@@ -23,7 +23,6 @@ import whiteClipboardSvg from "../../../../../../../../../assets/images/white-cl
 import whiteDustbinsSvg from "../../../../../../../../../assets/images/white-dustbins.svg";
 import whitePencilSvg from "../../../../../../../../../assets/images/white-pencil.svg";
 import CustomDialog from "@/Components/CustomDialog";
-import { translate } from "@/helpers/common";
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
@@ -160,7 +159,7 @@ const ThresholdList = ({
           }}
         >
           <MuiTypography>
-            {translate('Create your first collection reason')} {">"}{" "}
+            Create your first collection reason {">"}{" "}
           </MuiTypography>
         </Box>
 

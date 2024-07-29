@@ -648,7 +648,6 @@ export const onFetchWorkplanStart =
               .map((el) => el?.id)
               
             : undefined;
-       
         const finalZone =
           Zones && Zones.length && city
             ? Zones

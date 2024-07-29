@@ -790,16 +790,7 @@ export function EnhancedTableToolbar(props) {
           flexDirection:
             localStorage.getItem("language") === "he" ? "row-reverse" : "row",
         }}
-        startIcon={
-          <img
-            style={{
-              marginLeft:
-                localStorage.getItem("language") === "he" ? "9px" : "0px",
-            }}
-            alt="showing"
-            src={showingIcon}
-          />
-        }
+        startIcon={<img alt="showing" src={showingIcon} />}
         onClick={handleClick}
       >
         <Typography fontSize={"small"} textTransform={"capitalize"}>
