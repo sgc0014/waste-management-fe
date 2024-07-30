@@ -47,7 +47,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     selectedSite
   } = useSelector((state) => state.workplanReducer);
 
-  const { allContainers } = useSelector((state) => state.containerReducer);
+  const { allContainersLimited:allContainers } = useSelector((state) => state.containerReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
 
@@ -416,21 +416,21 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         <Box mt={'10px'} display={'flex'} alignItems={'center'} gap="10px">
           <ParentCard
             setCurrentTab={setCurrentTab}
-            title={'Sensor Based Containers'}
+            title={'Smart Dumpsters'}
             active={'sensor-container'}
             currentTab={currentTab}
             onClick={() => setCurrentTab('sensor-container')}
           ></ParentCard>
           <ParentCard
             setCurrentTab={setCurrentTab}
-            title={'Regular Bins'}
+            title={'Residential Containers'}
             active={'regular-bins'}
             currentTab={currentTab}
             onClick={() => setCurrentTab('regular-bins')}
           ></ParentCard>
           <ParentCard
             setCurrentTab={setCurrentTab}
-            title={'Large Containers'}
+            title={'Commercial Dumpster'}
             active={'large-containers'}
             currentTab={currentTab}
             onClick={() => setCurrentTab('large-containers')}
@@ -448,7 +448,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
               }}
               enableTab={enableTab}
               handleReset={handleReset}
-              title={'Containers'}
+              title={'Container List'}
               handleSetTab={handleSetTab}
               data={
                 !!allContainers.length
@@ -659,7 +659,7 @@ const ParentCard = ({ setCurrentTab, title, active, currentTab }) => {
           }}
           fontWeight={600}
         >
-          {title}
+          {translate(title)}
         </Typography>
         {active === currentTab ? (
           <CheckCircle color="success" />
@@ -759,7 +759,7 @@ export const SliderComp = ({
         }}
       >
         <Typography color="black">
-          {title} {`(${filtered.length})`}
+          {translate(title)} {`(${filtered.length})`}
         </Typography>
         <TextField
           sx={{ maxWidth: '160px' }}
