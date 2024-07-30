@@ -64,10 +64,13 @@ import {
   handleDownloadCsv,
 } from "@/Redux/Action/regionAction.js";
 import ListTab from "@/Components/ListTab.js";
+import useDocumentGeneration from "@/hooks/useDocumentGeneration.js";
 let PageSize = 10;
 
 function Location() {
   const dispatch = useDispatch();
+  const { generateDoc, pendingProcess } = useDocumentGeneration(`region/exportAllRegionsCsv/`, `region/task_status/` ,`region/download_file/`);
+
 
   const { allLocationType, deleteLocationById } = useSelector(
     (state) => state.locationReducer
@@ -617,6 +620,9 @@ function Location() {
     }
   }, [CheckboxList]);
 
+
+
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -772,16 +778,13 @@ function Location() {
                         <CustomizedButton
                           variant=""
                           className="btn btn-opacity"
+                          disabled={pendingProcess}
                           onClick={() => {
-                            if (!exporting) {
-                              handleDownloadCsv(setExporting);
-                            }else{
-                              toast.error('Please wait for the export to complete');
-                            }
+                           generateDoc()
                           }}
                           style={{ justifyContent: "center" }}
                           name={
-                            exporting
+                            pendingProcess
                               ? translate("Exporting")
                               : translate("Export List")
                           }
