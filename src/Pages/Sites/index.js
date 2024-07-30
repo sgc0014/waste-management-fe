@@ -66,10 +66,13 @@ import {
 } from "@/Redux/Action/siteAction.js";
 import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction.js";
 import ListTab from "@/Components/ListTab.js";
+import useDocumentGeneration from "@/hooks/useDocumentGeneration.js";
 let PageSize = 10;
 
 function Location() {
   const dispatch = useDispatch();
+  const { generateDoc, pendingProcess } = useDocumentGeneration(`site_area/exportAllSitesCsv/`, `site_area/task_status/` ,`site_area/download_file/`);
+
 
   const { allLocationType, deleteLocationById } = useSelector(
     (state) => state.locationReducer
@@ -764,24 +767,20 @@ function Location() {
                       </div>
                     ) : (
                       <>
-                       <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          if (!exporting) {
-                            handleDownloadCsv(setExporting);
-                          }else{
-                            toast.error('Please wait, the report is being generated.');
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          disabled={pendingProcess}
+                          onClick={() => {
+                           generateDoc()
+                          }}
+                          style={{ justifyContent: "center" }}
+                          name={
+                            pendingProcess
+                              ? translate("Exporting")
+                              : translate("Export List")
                           }
-                        }}
-                        style={{justifyContent:'center'}}
-
-                        name={
-                          exporting
-                            ? translate("Exporting")
-                            : translate("Export List")
-                        }
-                      />
+                        />
                         {!isExpired && CheckIsItAccessible("add", "site") && (
                           <>
                             <CustomizedButton
