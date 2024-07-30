@@ -24,10 +24,22 @@ import {
 import Loader from "../LayoutContainer/loader";
 import styles from "./layout.module.css";
 import { setExpandStatus } from "@/Redux/Action/newWorkplanAction";
-import { getAllSitesWithLimitedData, getSiteList } from "@/Redux/Action/siteAction";
-import { getAllRegionWithLimitedData, getRegionList } from "@/Redux/Action/regionAction";
-import { getAllCities, getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction";
-import { getAllZonesWithLimitedData, getZoneList } from "@/Redux/Action/zoneAction";
+import {
+  getAllSitesWithLimitedData,
+  getSiteList,
+} from "@/Redux/Action/siteAction";
+import {
+  getAllRegionWithLimitedData,
+  getRegionList,
+} from "@/Redux/Action/regionAction";
+import {
+  getAllCities,
+  getAllCitiesWithLimitedData,
+} from "@/Redux/Action/cityAction";
+import {
+  getAllZonesWithLimitedData,
+  getZoneList,
+} from "@/Redux/Action/zoneAction";
 import { getAllCustomers } from "@/Redux/Action/userAction";
 import {
   getAllContainers,
@@ -82,13 +94,13 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: "none",
   ...(expand
     ? {
-      height: "186px",
-      transition: "all .4s",
-    }
+        height: "186px",
+        transition: "all .4s",
+      }
     : {
-      height: "80px",
-      transition: "all .4s",
-    }),
+        height: "80px",
+        transition: "all .4s",
+      }),
 }));
 
 const LayoutContainer = ({ children }) => {
@@ -148,20 +160,20 @@ const LayoutContainer = ({ children }) => {
   });
 
   useEffect(() => {
-    setSelectedCity(selectedCity)
-  }, [selectedCity])
+    setSelectedCity(selectedCity);
+  }, [selectedCity]);
 
   useEffect(() => {
-    setSelectedZone(selectedZone)
-  }, [selectedZone])
+    setSelectedZone(selectedZone);
+  }, [selectedZone]);
 
   useEffect(() => {
-    setSelectedSite(selectedSite)
-  }, [selectedSite])
+    setSelectedSite(selectedSite);
+  }, [selectedSite]);
 
   useEffect(() => {
-    setSelectedRegion(selectedRegion)
-  }, [selectedRegion])
+    setSelectedRegion(selectedRegion);
+  }, [selectedRegion]);
 
   const [stateSelectedDate, setStateSelectedDate] = useState({
     name: "2023",
@@ -195,7 +207,9 @@ const LayoutContainer = ({ children }) => {
   const { loading: mapLoading, vssLoading } = useSelector(
     (state) => state.mapReducer
   );
-  const { loading, selectWorkplanLoading } = useSelector((state) => state.workplanReducer);
+  const { loading, selectWorkplanLoading, performanceLoading } = useSelector(
+    (state) => state.workplanReducer
+  );
 
   const handleFilter = () => {
     dispatch(
@@ -313,7 +327,9 @@ const LayoutContainer = ({ children }) => {
   console.log("eee", visited);
   return (
     <Box id="maintab">
-      {(loading || mapLoading || vssLoading || selectWorkplanLoading) && <Loader />}
+      {(loading || mapLoading || vssLoading || selectWorkplanLoading) && (
+        <Loader />
+      )}
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
