@@ -520,9 +520,9 @@ const mapReducer = (state = initialState, action) => {
         ...state,
         containerLoading: false,
         container: {
-          containerMarker: action.payload?.containerMarker,
-          containerlist: action.payload.data,
-          total: action.payload.count,
+          containerMarker: action.payload.data ?? [],
+          containerlist: action.payload.data ?? [],
+          total: action.payload.count ?? 0,
         },
       };
     case FETCH_CONTAINER_LIST_FAIL:
