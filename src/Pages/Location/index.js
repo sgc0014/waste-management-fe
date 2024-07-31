@@ -79,10 +79,13 @@ import {
 } from "@/Redux/Action/siteAction.js";
 import { getAllVehicleLimited } from "@/Redux/Action/fleetAction.js";
 import ListTab from "@/Components/ListTab.js";
+import useDocumentGeneration from "@/hooks/useDocumentGeneration.js";
 let PageSize = 10;
 
 function Location() {
   const dispatch = useDispatch();
+  const { generateDoc, pendingProcess } = useDocumentGeneration(`location/exportAllLocationsCsv/`, `location/task_status/` ,`location/download_file/`);
+
 
   const {
     allLocation,
@@ -681,19 +684,16 @@ function Location() {
                       </div>
                     ) : (
                       <>
-                         <CustomizedButton
+                          <CustomizedButton
                           variant=""
                           className="btn btn-opacity"
+                          disabled={pendingProcess}
                           onClick={() => {
-                            if (!exporting) {
-                              handleDownloadCsv(setExporting);
-                            }else{
-                              toast.error('Please wait, the report is being generated.');
-                            }
+                           generateDoc()
                           }}
                           style={{ justifyContent: "center" }}
                           name={
-                            exporting
+                            pendingProcess
                               ? translate("Exporting")
                               : translate("Export List")
                           }

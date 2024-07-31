@@ -37,9 +37,11 @@ const useDocumentGeneration = (downloadUrl, statusUrl,generateUrl) => {
       if (status?.data?.status === 'SUCCESS') {
         setPendingTask(null);
         setPendingProcess(false);
-        new JsFileDownloader({
-          url: API + generateUrl +   status?.data?.result
-        });
+    
+      new JsFileDownloader({
+        url: API + `reports/download/?file_path=${status?.data?.result}`
+      });
+      
       } else if (status?.data?.status === 'FAILURE' || status?.data?.status === 'ERROR') {
         setPendingTask(null);
         setPendingProcess(false);
