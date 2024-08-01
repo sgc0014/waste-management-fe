@@ -1244,7 +1244,6 @@
   "Last Name": "שם משפחה",
   "First Name Here": "שם פרטי",
   "Last Name Here": "שם משפחה",
-  "Select": "בחר",
   "Assign To Driver": "שייך לנהג",
   "Assign To Vehicle": "שייך לרכב",
   "Role": "הרשאה",
@@ -1739,8 +1738,6 @@
   "Shared Places":"מקומות משותפים",
   "All Workplan":"כל תוכניות העבודה",
   "My Workplan":"תוכניות העבודה שלי",
-  "Shared Workplan":"תוכניות עבודה משותפות"
-
-
-
+  "Shared Workplan":"תוכניות עבודה משותפות",
+  "Customers_List": "רשימת לקוחות"
 }

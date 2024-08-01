@@ -1448,5 +1448,7 @@
   "ON_THE_GROUND":"On Ground",
   "UNDER_GROUND":"Under Ground",
   "ON_THE_GROUND_BINS":"On the Ground",
-  "UNDER_GROUND_BINS":"Under the Ground"
+  "UNDER_GROUND_BINS":"Under the Ground",
+  "Customers_List": "Customers List"
+
 }
