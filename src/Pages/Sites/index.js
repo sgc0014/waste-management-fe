@@ -843,7 +843,10 @@ function Location() {
                           {translate("Linked City")}
                         </th>
                         <th style={getLanguageBasedAlignmentTable()}>
-                          {translate("Linked Location")}
+                          {translate("Linked Zones")}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate("Linked Regions")}
                         </th>
 
                         {CheckIsItAccessible("menu", "customer") && (
@@ -894,13 +897,24 @@ function Location() {
                               </td>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="address-data">
-                                  {data.link_city ? data.link_city?.name : "-"}
+                                  {data.link_city &&
+                                    data.link_city
+                                      .map((el) => el?.name)
+                                      .join(", ")}
                                 </p>
                               </td>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="address-data">
-                                  {data.linked_locations &&
-                                    data.linked_locations
+                                {data.link_zone &&
+                                    data.link_zone
+                                      .map((el) => el?.name)
+                                      .join(", ")}
+                                </p>
+                              </td>
+                              <td style={getLanguageBasedAlignmentTable()}>
+                                <p className="address-data">
+                                  {data.link_region &&
+                                    data.link_region
                                       .map((el) => el?.name)
                                       .join(", ")}
                                 </p>
