@@ -30,6 +30,8 @@ import {
   FETCH_ZONE_POLYGON,
   FILTER_CONTAINER_REPORT_SUCCESS,
   FILTER_FAIL,
+  FILTER_INPUT4_REPORT_SUCCESS,
+  FILTER_INPUT_REPORT_SUCCESS,
   FILTER_REPORT_FAIL,
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
@@ -63,6 +65,10 @@ const initialState = {
   cityData: [],
   zonesData: [],
   vss_plates: [],
+  selectedZoneId:[],
+  selectedCityId:[],
+  selectedSiteId:[],
+  selectedRegionId:[],
 
   filterBy: [
     { name: "City", value: "city" },
@@ -72,19 +78,19 @@ const initialState = {
     { name: "Site", value: "site" },
   ],
   containerFilterBy: [
-    { name: "City", value: "city" },
-    { name: "Zone", value: "zone" },
-    { name: "Vehicle", value: "SENSOR_OR_WORK_PLAN_LICENCE_PLATE" },
-    { name: "Driver", value: "SENSOR_OR_WORK_PLAN_DRIVER_NAME" },
-    { name: "Region", value: "region" },
-    { name: "Site", value: "site" },
+    { name: 'City', value: 'city' },
+    { name: 'Zone', value: 'zone' },
+    { name: 'Vehicle', value: 'plate' },
+    { name: 'Driver', value: 'SENSOR_OR_WORK_PLAN_DRIVER_NAME' },
+    { name: 'Region', value: 'region' },
+    { name: 'Site', value: 'site' }
   ],
   input3FilterBy: [
-    { name: "City", value: "city" },
-    { name: "Zone", value: "zone" },
-    { name: "Vehicle", value: "plate_id" },
-    { name: "Region", value: "region" },
-    { name: "Site", value: "site" },
+    { name: 'City', value: 'city' },
+    { name: 'Zone', value: 'zone' },
+    { name: 'Vehicle', value: 'plate' },
+    { name: 'Region', value: 'region' },
+    { name: 'Site', value: 'site' }
   ],
   truckWeightFilterBy: [
     { name: "City", value: "city" },
@@ -143,12 +149,16 @@ const initialState = {
   ],
   containerMeasureOptions: [
     {
-      name: "Fullness",
+      name: "Fill level",
       value: "containerFullness",
     },
 
     {
       name: "Type",
+      value: "containerType",
+    },
+    {
+      name: "Connectivity",
       value: "containerType",
     },
   ],
@@ -176,12 +186,20 @@ const initialState = {
       value: "Lift_Status",
     },
     {
+      name: "Color",
+      value: "selectBinColorOptions",
+    },
+    {
       name: "Lift Type",
       value: "Lift_Type",
     },
     {
       name: "Dumpster ID",
       value: "lift_serial",
+    },
+    {
+      name: "Container class",
+      value: "container_class",
     },
   ],
   vehicleTypeWeightOptions: [
@@ -282,20 +300,32 @@ const initialState = {
   ],
   binColorOptions: [
     {
-      value: "color_green",
-      name: "GREEN",
+      name: 'color_green',
+      value: 'color_green' 
     },
     {
-      value: "color_blue",
-      name: "BLUE",
+      name: 'color_blue',
+      value: 'color_blue'
     },
     {
-      value: "color_orange",
-      name: "ORANGE",
+      name: 'color_orange',
+      value: 'color_orange'
     },
     {
-      value: "color_unknown",
-      name: "UNKNOWN",
+      value: "color_black", 
+      name: "color_black",
+    },
+    {
+      value: "color_gray", 
+      name: "color_gray",
+    },
+    {
+      value: "color_brown", 
+      name: "color_brown",
+    },
+     {
+      value: "color_unknown", 
+      name: "color_unknown",
     },
   ],
   binSizeOptions: [
@@ -312,25 +342,25 @@ const initialState = {
   binPositionOptions: [
     {
       value: "position_open",
-      name: "OPEN",
+      name: "Open",
     },
     {
       value: "position_close",
-      name: "CLOSE",
+      name: "Close",
     },
   ],
   liftStatusOptions: [
     {
       value: "BEGIN",
-      name: "BEGIN",
+      name: "Begin",
     },
     {
       value: "MIDDLE",
-      name: "MIDDLE",
+      name: "Middle",
     },
     {
       value: "END",
-      name: "END",
+      name: "End",
     },
   ],
 
@@ -360,26 +390,7 @@ const initialState = {
     vechileWorkingHours: [],
   },
 
-  reportsData: {
-    detailed: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
-    },
-    summary: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
-    },
-    main: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
-    },
-  },
+ 
   stateMarkers: [],
   stateCluster: [],
   loading: false,
@@ -460,15 +471,15 @@ const initialState = {
   ],
   containerFullnessOptions: [
     {
-      name: "EMPTY",
+      name: "Empty",
       value: "EMPTY",
     },
     {
-      name: "PARTIAL",
+      name: "Partial",
       value: "PARTIAL",
     },
     {
-      name: "FULL",
+      name: "Full",
       value: "FULL",
     },
   ],
@@ -537,50 +548,138 @@ const initialState = {
   driverAverageBeforeCollected: [],
   driverAverageAfterCollected: [],
   allSelectedRuleList: [],
-  weightReport: {
+  reportsData_summary_hideHeaders:[],
+  reportsData_main_hideHeaders:[],
+  reportsData_detailed_hideHeaders:[],
+  reportsData: {
     detailed: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
-    },
-    main: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
+      
+
     },
     summary: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
-    },
-  },
-  containerReport: {
-    detailed: {
-      count: 0,
-      data: [],
-      page: 1,
-      limit: 10,
+      
+
     },
     main: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
+      
+
+    },
+  },
+  
+  inputReportsData_summary_hideHeaders:[],
+  inputReportsData_main_hideHeaders:[],
+  inputReportsData_detailed_hideHeaders:[],
+  inputReportsData: {
+    detailed: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    summary: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    main: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+  },
+  weightReport_main_hideHeaders:[],
+  weightReport_detailed_hideHeaders:[],
+  weightReport_summary_hideHeaders:[],
+  weightReport: {
+    detailed: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+    },
+    main: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    summary: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+  },
+  containerReport_main_hideHeaders:[],
+  containerReport_main_collection_hideHeaders:[],
+  containerReport_detailed_hideHeaders:[],
+  containerReport_summaryCity_hideHeaders:[],
+  containerReport_summaryWorkplan_hideHeaders:[],
+  containerReport: {
+    detailed: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    main: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
+    },
+    mainCollection: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10,
+      
+
     },
     summaryCity: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
+      
+
     },
     summaryWorkplan: {
       count: 0,
       data: [],
       page: 1,
       limit: 10,
+      
+
     },
   },
   show_only_pickup_reason: [],
@@ -604,6 +703,72 @@ const initialState = {
   selectedExitPoint: [],
   truckWeightEntranceMarker: [],
   truckWeightExitMarker: [],
+  selectedVechileType:[],
+  activeDataView:'Geographic Analysis',
+  openFavModal:false,
+  input2Vechiles:[],
+  truckWeightVechiles:[],
+  selectedVehicleId:[],
+  input4Vechiles:[],
+  input4Serials:[],
+  containerConnectivity:[
+    {name:'Online',value:'Online'},
+    {name:'Offline',value:'Offline'},
+  ],
+  selectedContainerConnectivity:[],
+  containerClass:[
+    {name:'ON_THE_GROUND',value:'ON_THE_GROUND'},
+    {name:'UNDER_GROUND',value:'UNDER_GROUND'},
+  ],
+  selectedContainerClass:[],
+  selectedWorkplan:[],
+  workplanMode:false,
+  totalWorkplanRespose:[],
+  collectedRespose:[],
+  collectedPlaceResponse:[],
+  totalCollectionReasonResponse:[],
+    totalPlanned:[],
+collected:[],
+notCollected:[],
+placeCollected:[],
+placeNotCollected:[],
+collectionReason:[],
+averagePlannedCollection:[],
+averageActualCollection:[],
+averageNotCollected:[],
+selectedWorkplanId:[],
+selectedCollectionReason:[],
+workplanPlanned:['all'],
+input4Report: {
+  detailed: {
+    count: 0,
+    data: [],
+    page: 1,
+    limit: 10,
+    
+
+  },
+  summary: {
+    count: 0,
+    data: [],
+    page: 1,
+    limit: 10,
+    
+
+  },
+  main: {
+    count: 0,
+    data: [],
+    page: 1,
+    limit: 10,
+    
+
+  },
+},
+onGround:[],
+underGround:[],
+colorResponse:null,
+containerClassResponse:null
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -654,6 +819,15 @@ const filterReducer = (state = initialState, action) => {
         },
         loading: false,
       };
+    case FILTER_INPUT_REPORT_SUCCESS:
+      return {
+        ...state,
+        inputReportsData: {
+          ...state.inputReportsData,
+          ...action.payload,
+        },
+        loading: false,
+      };
     case FILTER_CONTAINER_REPORT_SUCCESS:
       return {
         ...state,
@@ -672,18 +846,33 @@ const filterReducer = (state = initialState, action) => {
         },
         loading: false,
       };
+      case FILTER_INPUT4_REPORT_SUCCESS:
+      return {
+        ...state,
+        input4Report: {
+          ...state.input4Report,
+          ...action.payload,
+        },
+        loading: false,
+      };
 
     case RESET_FILTER:
       return {
         ...state,
         selectedMeasures: initialState.selectedMeasures,
         selectedCity: initialState.selectedCity,
+        selectedVechileType: initialState.selectedVechileType,
         selectedSite: initialState.selectedSite,
         selectedRegion: initialState.selectedRegion,
         selectSerial: initialState.selectSerial,
         selectedZone: initialState.selectedZone,
         selectedVechile: initialState.selectedVechile,
-
+        selectedZoneId:[],
+        selectedCityId:[],
+        selectedSiteId:[],
+        selectedRegionId:[],
+        selectedVehicleId:[],
+  input4Vechiles:[],
         selectedRange: {
           name: "Last 7 Days",
         },
@@ -716,6 +905,15 @@ const filterReducer = (state = initialState, action) => {
         selectedContainerFullnessOptions:
           initialState.selectedContainerFullnessOptions,
         selectPickup: initialState.selectPickup,
+        selectedContainerConnectivity: initialState.selectedContainerConnectivity,
+        containerConnectivity: initialState.containerConnectivity,
+        selectedContainerClass: initialState.selectedContainerClass,
+        selectedWorkplan:[],
+        selectedWorkplanId:[],
+        workplanPlanned:initialState.workplanPlanned,
+        selectedCollectionReason:[]
+
+        
       };
     case REMOVE_FILTER_DATA:
       return {

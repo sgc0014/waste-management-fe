@@ -23,6 +23,7 @@ import whiteClipboardSvg from "../../../../../../../../../assets/images/white-cl
 import whiteDustbinsSvg from "../../../../../../../../../assets/images/white-dustbins.svg";
 import whitePencilSvg from "../../../../../../../../../assets/images/white-pencil.svg";
 import CustomDialog from "@/Components/CustomDialog";
+import { translate } from "@/helpers/common";
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
@@ -95,77 +96,6 @@ const ThresholdList = ({
     );
   };
 
-  useEffect(() => {
-    if (!!thresholdList.length) {
-      let container_ids = [];
-      let container_sites_ids = [];
-      let container_regions_ids = [];
-      let container_groups_ids = [];
-      thresholdList.map((threshold) => {
-        console.log("threshold", threshold);
-        threshold?.rules.map((rule) => {
-          if (rule?.containers && !!rule?.containers.length) {
-
-            container_ids = [...container_ids, ...rule?.containers.map(el => el?.name)]
-          }
-          if (rule?.container_sites && !!rule?.container_sites.length) {
-
-            container_sites_ids = [...container_sites_ids, ...rule?.container_sites.map(el => el?.value)]
-
-          }
-          if (rule?.container_regions && !!rule?.container_regions.length) {
-
-            container_regions_ids = [...container_regions_ids, ...rule?.container_regions.map(el => el?.value)]
-
-
-          }
-          if (rule?.container_groups && !!rule?.container_groups.length) {
-
-            container_groups_ids = [...container_groups_ids, ...rule?.container_groups.map(el => el?.value)]
-
-
-
-          }
-
-        });
-      });
-
-      getAllContainersCount(
-        {
-          site: container_sites_ids.join(','),
-          region: container_regions_ids.join(','),
-          group: container_groups_ids.join(','),
-          container: container_ids.join(',')
-
-        }
-      )
-        .then(res => {
-
-          dispatch(setWorkplanAllFilter({
-            containersCount: res?.data?.container_count,
-            target: {
-              ...target,
-              collectedContainerNumber: [0, res?.data?.container_count ?? 100],
-              total_planned: res?.data?.container_count ?? 100
-            },
-          }))
-
-        })
-        .catch((err) => {
-          dispatch(
-            setWorkplanAllFilter({
-              containersCount: 100,
-              target: {
-                ...target,
-                collectedContainerNumber: [0, 100],
-                total_planned: 100
-
-              },
-            })
-          );
-        });
-    }
-  }, [thresholdList]);
 
   const [openDelete, setOpenDelete] = useState(false);
 
@@ -230,7 +160,7 @@ const ThresholdList = ({
           }}
         >
           <MuiTypography>
-            Create your first collection reason {">"}{" "}
+            {translate('Create your first collection reason')} {">"}{" "}
           </MuiTypography>
         </Box>
 

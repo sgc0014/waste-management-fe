@@ -50,6 +50,8 @@ function getStyles(name, personName, theme) {
       personName.indexOf(name) === -1
         ? theme.typography.fontWeightRegular
         : theme.typography.fontWeightMedium,
+    direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+
   };
 }
 
@@ -105,9 +107,9 @@ export default function CardOverview({
   const open = Boolean(anchorEl);
   const id = open ? "simple-popover" : undefined;
 
-  const chartClickEvent = (eventObj, dataObj, filterName) => {
+  const chartClickEvent = (eventObj, dataObj) => {
     let label = dataObj?.categoryLabel;
-    dispatch(onClickChart(label, filterName));
+    dispatch(onClickChart(label, name));
   };
   const finalData =
     selectedSort && data.length
@@ -124,14 +126,17 @@ export default function CardOverview({
       sx={{ position: "relative" }}
       key={data && data[0] && `${data[0].value} ${name} ${selectedSort}`}
     >
-      <CardContent>
+      <CardContent style={{
+    direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+
+      }}>
         <Box sx={{ display: "flex" }}>
           <div>
             <Typography level="h2" fontSize="md" sx={{ mt: 1, mb: 0.5 }}>
               {title}
             </Typography>
           </div>
-          <FormControl sx={{ ml: 2, width: 145 }}>
+        {!!options.length &&  <FormControl sx={{ ml: 2, width: 145 }}>
             <Select
               size="small"
               displayEmpty
@@ -161,7 +166,7 @@ export default function CardOverview({
                 </MenuItem>
               ))}
             </Select>
-          </FormControl>
+          </FormControl>}
         </Box>
 
         <IconButton
@@ -194,7 +199,7 @@ export default function CardOverview({
           chart: chartConfig,
           data: finalData,
         }}
-        fcEvent-dataplotClick={(e, d) => chartClickEvent(e, d, name)}
+        fcEvent-dataplotClick={(e, d) => chartClickEvent(e, d)}
       />
 
       <Popover

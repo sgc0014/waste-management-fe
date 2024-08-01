@@ -7,19 +7,23 @@ export default function DeleteAllContainerModal(props) {
       className="delete-location"
       show={props?.ShowMultipleDeleteModal}
       onHide={props?.handleMultipleDeleteModalClose}
-      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
+      dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
     >
-      <Modal.Header closeButton >
+      <Modal.Header closeButton>
         {" "}
         <Modal.Title>{translate("Delete_Container")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+      <Modal.Body
+        dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+      >
         {" "}
         {translate(
           "Are_you_sure_you_want_to_delete_all_selected_Containers?"
         )}{" "}
       </Modal.Body>
-      <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+      <Modal.Footer
+        dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+      >
         <Button
           variant=""
           className="btn-null"

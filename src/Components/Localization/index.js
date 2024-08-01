@@ -1,20 +1,21 @@
-import { IntlProvider, FormattedMessage, FormattedNumber } from 'react-intl';
-import En from './Languages/En.json';
-import He from './Languages/He.json';
+import { IntlProvider, FormattedMessage, FormattedNumber } from "react-intl";
+import En from "./Languages/En.json";
+import He from "./Languages/He.json";
+import { useSelector } from "react-redux";
 
 export const Localization = (props) => {
   return (
     <IntlProvider
       onError={(err) => {
-        if (err.code === 'MISSING_TRANSLATION') {
+        if (err.code === "MISSING_TRANSLATION") {
           // console.warn('Missing translation', err.message);
           return;
         }
         throw err;
       }}
       messages={
-        localStorage.getItem('language')
-          ? localStorage.getItem('language') === 'en'
+        localStorage.getItem("language")
+          ? localStorage.getItem("language") === "en"
             ? En
             : He
           : En

@@ -1,6 +1,34 @@
+import { useSelector } from "react-redux";
 import axios from "../../axiosConfig";
-import dashboardAxios from "../../axiosConfig1";
+import dashboardAxios  from "../../axiosConfig1";
+import { API }  from "../../axiosConfig";
+import {  toast } from "react-toastify";
 
+
+export const getLinkedContainers = async (
+  customerIds,
+  siteIds,
+  region,
+  city,
+  zone,
+  AuthData
+) => {
+ 
+  const response = await axios.get(
+    `container/allContainerByPlaces/`,{
+      params:{
+        city_id: city && !!city.length ? city.join(","):null,
+        zone_id: zone && !!zone.length ? zone.join(","):null,
+        site_id: siteIds ? siteIds.join(","):null,
+        region_id: region ? region.join(","):null,
+        customer_id: customerIds && !!customerIds.length ? customerIds.join(",") :
+         AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id: undefined,
+
+      }
+    }
+  );
+  return response;
+};
 export const getAllContainers = async (
   page,
   pageSize,
@@ -13,7 +41,8 @@ export const getAllContainers = async (
   region,
   city,
   zone,
-
+date,
+listType='all'
 ) => {
   const pageNo = (page - 1) * pageSize;
   let url = `container/allContainers/?page=${pageNo}&page_size=${pageSize}`;
@@ -28,6 +57,8 @@ export const getAllContainers = async (
   if (selectedContainerType) url += `&container_type_id=${selectedContainerType}`;
   if (createdBy) url += `&created_by=${createdBy}`;
   if (search) url += `&search=${search}`;
+  if (date) url += `&date=${date}`;
+  if (listType) url += `&listType=${listType}`;
   const response = await axios.get(
     page && pageSize ? url : `container/allContainers/`
   );
@@ -47,8 +78,7 @@ export const getAllContainersLimited = async (
   zone,
 
 ) => {
-  const pageNo = (page - 1) * pageSize;
-  let url = `container/allContainersLimited/?page=${pageNo}&page_size=${pageSize}`;
+  let url = `container/allContainersLimited/?`;
   if (customerIds) url += `&customer_id=${customerIds}`;
   if (locationIds) url += `&location=${locationIds}`;
 
@@ -59,17 +89,20 @@ export const getAllContainersLimited = async (
 
   if (selectedContainerType) url += `&container_type_id=${selectedContainerType}`;
   if (createdBy) url += `&created_by=${createdBy}`;
-  if (search) url += `&search=${search}`;
+  if (search) url += `&name=${search}`;
   const response = await axios.get(
-    page && pageSize ? url : `container/allContainers/`
+    page && pageSize ? url : `container/allContainersLimited/`
   );
   return response;
 };
 export const getAllContainersCount = async (
-  { site, region, group, container }
+  { city,zone,site, region, group, container,customerId }
 ) => {
   let url = `/container/total_container_count/?`;
 
+  if (customerId) url += `&customer_id=${customerId}`;
+  if (city && city?.length > 0) url += `&city=${city}`;
+  if (zone && zone?.length > 0) url += `&zone=${zone}`;
   if (site && site?.length > 0) url += `&site=${site}`;
   if (region && region?.length > 0) url += `&region=${region}`;
   if (container && container?.length > 0) url += `&container=${container}`;
@@ -79,11 +112,29 @@ export const getAllContainersCount = async (
   );
   return response;
 };
-export const getContainerDetails = async (containerList) => {
+export const getLinkedContainersCount = async (
+  { containerId }
+) => {
+  let url = `/container/allPlacesByContainers/?`;
+
+  if (containerId) url += `&container_id=${containerId}`;
+
+  const response = await axios.get(
+    url
+  );
+  return response;
+};
+export const getContainerDetails = async (containerList,cid) => {
   const finalContainer =
     containerList.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+  const finalContainerIds =
+    containerList.map(elem => elem?.id).reduce((f, s) => `${f}','${s}`)
   return dashboardAxios.post(`/api/container/latest_container_details`, {
-    imei: finalContainer ? "'" + finalContainer + "'" : undefined
+    imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+    container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+    cid:cid
+
+
   })
 
 }
@@ -99,10 +150,6 @@ export const getAllOerationalStatus = async () => {
   return response;
 };
 
-export const getAllWorkPlan = async () => {
-  const response = await axios.get(`container/getWorkPlans/`);
-  return response;
-};
 
 export const addContainer = async (data) => {
   const response = await axios.post(`container/addContainer/`, data);
@@ -121,8 +168,16 @@ export const DeleteSelectedContainer = async (ids) => {
   return response;
 };
 
+export const getSingleContainerDetail = async (id) => {
+  return await axios.get(`container/accessSingleContainer/${id}/`);
+};
 export const updateSingleContainer = async (id, data) => {
   return await axios.patch(`container/updateSingleContainer/${id}/`, data);
+};
+export const updateContainerLatLng = async (containerIds) => {
+  return await axios.post(`container/updateAllContainerLatLon/`,{
+    container_id:containerIds.length ? containerIds : []
+  });
 };
 
 export const getCustomer = async () => {
@@ -138,9 +193,34 @@ export const getContainerLimited = async () => {
 };
 
 export const getContainerSiteIds = async (id) => {
-  return await axios.get(`site_area/allSitesByUser/${id}`);
+  return await axios.get(`site_area/allSitesByUser/${id}/`);
 }
 
 export const getContainerLocations = async (page, pageSize) => {
-  return await axios.get(`location/allLocationsLimited`);
+  return await axios.get(`location/allLocationsLimited/`);
 }
+
+
+export const handleDownloadContainerCsv = async (setExporting) => {
+  try {
+    if(setExporting){
+      setExporting(true)
+    }
+    const {data} = await axios.post(`container/exportAllContainersCsv/`);
+    
+    window.open(API +`container/download_file/${data?.file_name}`, "_blank");
+
+
+    if(setExporting){
+      setExporting(false)
+    }
+    toast.success('File downloaded')
+
+  } catch (error) {
+    console.error('Error downloading CSV:', error);
+    toast.error('Something went wrong.')
+    if(setExporting){
+      setExporting(false)
+    }
+  }
+};

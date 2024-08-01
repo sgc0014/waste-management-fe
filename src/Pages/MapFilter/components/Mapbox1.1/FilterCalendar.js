@@ -138,4 +138,4 @@ function FilterCalendar({ setZoom, headerDesign = false }) {
   );
 }
 
-export default FilterCalendar;
+export default React.memo(FilterCalendar);

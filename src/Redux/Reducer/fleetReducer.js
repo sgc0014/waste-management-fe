@@ -29,7 +29,9 @@ import {
   UPDATE_ALL_VEHICLE,
   REMOVE_ALL_VEHICLE,
   SET_DRIVER_PASSWORD,
-  GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS
+  GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
+  ALL_VEHICLE_GROUP_LIMITED,
+  GET_LINKED_VEHICLE
 } from '../Action/types.js';
 
 const initialState = {
@@ -50,7 +52,9 @@ const initialState = {
   deletedSelectedVehicleGroup: {},
   vehicleSchedule: [],
   getVehicleListRequestFail: false,
-  DriverPassword: {}
+  DriverPassword: {},
+  allVehicleGroupsLimited:[],
+  linkedVehicle:null,
 };
 
 const fleetReducer = (state = initialState, action) => {
@@ -99,6 +103,14 @@ const fleetReducer = (state = initialState, action) => {
         addNewVehicleLoading: false,
         addNewVehicleError: action.addNewVehicleError,
         currentAction: action.type
+      };
+    }
+
+    case ALL_VEHICLE_GROUP_LIMITED:{
+      return {
+        ...state,
+        loading: false,
+        allVehicleGroupsLimited:action.payload
       };
     }
 
@@ -296,7 +308,11 @@ const fleetReducer = (state = initialState, action) => {
         ...state,
         DriverPassword: action.payload
       };
-
+    case GET_LINKED_VEHICLE:
+    return {
+      ...state,
+      linkedVehicle:action.payload
+    }
     default:
       return state;
   }

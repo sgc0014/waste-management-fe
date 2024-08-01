@@ -8,6 +8,7 @@ import { Typography, styled } from "@mui/material";
 import Box from "@mui/material/Box";
 import Slider from "@mui/material/Slider";
 import * as React from "react";
+import { translate } from "@/helpers/common";
 
 function valuetext(value) {
   return `${value}°C`;
@@ -67,12 +68,12 @@ export default function CustomSlider({
   currentValue = null,
   onValueChange,
   isRange = false,
-  active = true
+  active = true,
 }) {
   const finalMin = customMinValue ? customMinValue : 0;
   const finaltMax = customMaxValue ? customMaxValue : 100;
   const [value, setValue] = React.useState([finalMin, finaltMax]);
-  console.log('finaltMax', finaltMax)
+  console.log("finaltMax", finaltMax);
   React.useEffect(() => {
     if (currentValue !== null) {
       setValue(currentValue);
@@ -96,10 +97,12 @@ export default function CustomSlider({
     }
   };
 
-
   console.log("newValue", value[1]);
   return (
-    <Box display={"flex"} gap={"15px"} alignItems={"center"}
+    <Box
+      display={"flex"}
+      gap={"15px"}
+      alignItems={"center"}
       sx={{
         cursor: active ? "pointer" : "not-allowed",
         pointerEvents: active ? "auto" : "none",
@@ -119,7 +122,8 @@ export default function CustomSlider({
     >
       {!hideMin && (
         <Box
-          width={"55px"}
+          width={localStorage.getItem("language") === "he" ? "73px" : "55px"}
+
           padding={"5px"}
           display={"inline-flex"}
           alignItems={"center"}
@@ -128,7 +132,7 @@ export default function CustomSlider({
         >
           <Box display={"flex"} flexDirection={"column"}>
             <Typography fontSize={"10px"} sx={{ color: "#222222" }}>
-              Min
+ {translate('Min')}
             </Typography>
             <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
               {value[0]}
@@ -170,7 +174,7 @@ export default function CustomSlider({
       </Box>
       <Box display={"inline-flex"} alignItems={"center"}>
         <Box
-          width={"55px"}
+          width={localStorage.getItem("language") === "he" ? "73px" : "55px"}
           padding={"5px"}
           display={"inline-flex"}
           alignItems={"center"}
@@ -179,7 +183,7 @@ export default function CustomSlider({
         >
           <Box display={"flex"} flexDirection={"column"}>
             <Typography fontSize={"10px"} sx={{ color: "#222222" }}>
-              Max
+{translate('Max')}
             </Typography>
             <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
               {finaltMax}

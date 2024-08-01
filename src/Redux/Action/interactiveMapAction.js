@@ -182,7 +182,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           ...queryParams,
           page: 1,
           offset: 9999999,
-          cid: authState?.AuthData?.user_id ?? undefined,
+          cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           city_list: "'" + cityData?.CITY + "'",
         },
       });
@@ -209,7 +209,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           ...queryParams,
           page: 1,
           offset: 9999999,
-          cid: authState?.AuthData?.user_id ?? undefined,
+          cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           city_list: "'" + cityData?.CITY + "'",
         },
       });
@@ -238,7 +238,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
             ...queryParams,
             page: 1,
             offset: 9999999,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             city_list: cityData?.CITY ? "'" + cityData?.CITY + "'" : undefined,
           },
         }
@@ -1027,13 +1027,13 @@ export const filterStart = () => async (dispatch, getState) => {
         axios.get(`api/lift_count`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           },
         }),
         axios.get(`api/bin_count`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           },
         }),
         axios.get(`api/bin_count_with_city`, {
@@ -1041,26 +1041,26 @@ export const filterStart = () => async (dispatch, getState) => {
             ...queryParams,
             page: 1,
             offset: 100,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             bin_type: undefined,
           },
         }),
         axios.get(`api/filter`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           },
         }),
         axios.get(`api/avg_bin_lift`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           },
         }),
         axios.get(`api/vehicle_performance`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           },
         }),
       ]);
@@ -1190,13 +1190,13 @@ export const filterStart = () => async (dispatch, getState) => {
         axios.get(`api/input3/lift_count`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           },
         }),
         axios.get(`api/input3/input3_count`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           },
         }),
         axios.get(`api/input3/input3_count_with_city`, {
@@ -1204,32 +1204,32 @@ export const filterStart = () => async (dispatch, getState) => {
             ...queryParams,
             page: 1,
             offset: 100,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             bin_type: undefined,
           },
         }),
         axios.get(`api/input3/filter`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           },
         }),
         axios.get(`api/input3/avg_input3_lift`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           },
         }),
         axios.get(`api/input3/vehicle_performance`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           },
         }),
         axios.get(`api/input3/serial_count`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           },
         }),
       ]);
@@ -1390,14 +1390,14 @@ export const filterStart = () => async (dispatch, getState) => {
           axios.get(`api/container/total_containers_count`, {
             params: {
               ...containerQuery,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               bin_type: undefined,
             },
           }),
           axios.get(`api/container/container_status`, {
             params: {
               ...containerQuery,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               bin_type: undefined,
             },
           }),
@@ -1405,7 +1405,7 @@ export const filterStart = () => async (dispatch, getState) => {
             params: {
               ...containerQuery,
 
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               bin_type: undefined,
             },
           }),
@@ -1413,7 +1413,7 @@ export const filterStart = () => async (dispatch, getState) => {
             params: {
               ...containerQuery,
 
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               bin_type: undefined,
             },
           }),
@@ -1421,7 +1421,7 @@ export const filterStart = () => async (dispatch, getState) => {
             params: {
               ...containerQuery,
 
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               bin_type: undefined,
             },
           }),
@@ -1429,7 +1429,7 @@ export const filterStart = () => async (dispatch, getState) => {
             params: {
               ...containerQuery,
 
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               bin_type: undefined,
             },
           }),
@@ -1437,7 +1437,7 @@ export const filterStart = () => async (dispatch, getState) => {
             params: {
               ...containerQuery,
 
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               bin_type: undefined,
             },
           }),
@@ -1529,7 +1529,7 @@ export const fetchAverageFilterData = () => async (dispatch, getState) => {
       axios.get(`api/get_average`, {
         params: {
           ...queryParams1,
-          cid: authState?.AuthData?.user_id ?? undefined,
+          cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           occurence_to_prev: defaultDateTo,
           occurence_from_prev: defaultDateFrom,
           occurence_to_curr: dTo,
@@ -1681,12 +1681,12 @@ export const filterReport =
               offset: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               columns_headers: [
                 "LIFT_ID",
                 "CITY",
                 "ZONE",
-                "LICENSE_PLATE_ID",
+                "PLATE_ID",
                 "EVENT_START",
                 "EVENT_END",
                 "ADDRESS",
@@ -1704,7 +1704,7 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterReportSuccess({
@@ -1720,7 +1720,7 @@ export const filterReport =
               offset: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               columns_headers: [
                 "CITY",
                 "PLATE_ID",
@@ -1747,7 +1747,7 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterReportSuccess({
@@ -1763,7 +1763,7 @@ export const filterReport =
                 offset: offset ?? reportsData.limit,
                 order,
                 sort,
-                cid: authState?.AuthData?.user_id ?? undefined,
+                cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               },
             });
             main = {
@@ -1773,7 +1773,7 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterReportSuccess({
@@ -1810,12 +1810,12 @@ export const filterReport =
               offset: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               columns_headers: [
                 "LIFT_ID",
                 "CITY",
                 "ZONE",
-                "LICENSE_PLATE_ID",
+                "PLATE_ID",
                 "EVENT_START",
                 "EVENT_END",
                 "ADDRESS",
@@ -1832,7 +1832,7 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
 
             dispatch(
@@ -1849,7 +1849,7 @@ export const filterReport =
               offset: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               columns_headers: [
                 "CITY",
                 "PLATE_ID",
@@ -1866,7 +1866,7 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterReportSuccess({
@@ -1882,10 +1882,10 @@ export const filterReport =
                 offset: offset ?? reportsData.limit,
                 order,
                 sort,
-                cid: authState?.AuthData?.user_id ?? undefined,
+                cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
                 columns_headers: [
                   "LIFT_ID",
-                  "LICENSE_PLATE_ID",
+                  "PLATE_ID",
                   "EVENT_START",
                   "EVENT_END",
                   "CITY",
@@ -1904,7 +1904,7 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterReportSuccess({
@@ -1934,7 +1934,7 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterContainerReportSuccess({
@@ -1963,7 +1963,7 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterContainerReportSuccess({
@@ -1995,7 +1995,7 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterContainerReportSuccess({
@@ -2027,7 +2027,7 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             };
             dispatch(
               filterContainerReportSuccess({
@@ -2450,7 +2450,7 @@ export const fetchWasteBinMore = () => async (dispatch, getState) => {
         ...queryParams,
         page: 1,
         offset: 100,
-        cid: authState?.AuthData?.user_id ?? undefined,
+        cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
       },
     });
     dispatch(fetchWasteBinMoreSuccess(data));

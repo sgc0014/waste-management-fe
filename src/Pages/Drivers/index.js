@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react'
 import {
   Col,
   Row,
@@ -8,24 +8,24 @@ import {
   Modal,
   Table,
   Dropdown
-} from 'react-bootstrap';
-import { toast, ToastContainer } from 'react-toastify';
-import { BiSearch } from 'react-icons/bi';
-import { HiFilter } from 'react-icons/hi';
-import { MdOutlineAdd } from 'react-icons/md';
-import Header from '../../Components/Header';
-import addLocation from '../../assets/images/add_location.svg';
-import CustomPagination from '../../CustomPagination';
-import { CheckIsItAccessible } from '../../Helper.js';
-import moment from 'moment';
+} from 'react-bootstrap'
+import { toast, ToastContainer } from 'react-toastify'
+import { BiSearch } from 'react-icons/bi'
+import { HiFilter } from 'react-icons/hi'
+import { MdOutlineAdd } from 'react-icons/md'
+import Header from '../../Components/Header'
+import addLocation from '../../assets/images/add_location.svg'
+import CustomPagination from '../../CustomPagination'
+import { CheckIsItAccessible, containsForbiddenSymbols } from '../../Helper.js'
+import moment from 'moment'
 import {
   deleteSelectedUsers,
   deleteSingleUser,
   getAllCustomers,
   getAllCustomerTypes
-} from '../../Redux/Action/userAction.js';
-import '../../Css/Drivers.css';
-import { useDispatch, useSelector } from 'react-redux';
+} from '../../Redux/Action/userAction.js'
+import '../../Css/Drivers.css'
+import { useDispatch, useSelector } from 'react-redux'
 import {
   saveDriver,
   getDrivers,
@@ -39,99 +39,104 @@ import {
   setInitialVal,
   getDeletedSingleDriver,
   getDeletedSelectedDriver,
-  inviteDriver
-} from '../../Redux/Action/driverAction';
+  inviteDriver,
+  handleDownloadCsv
+} from '../../Redux/Action/driverAction'
 import {
   getAllVehicleByCustomer,
   getAllVehicleLimited,
   getAllVehicles,
   setDriverPassword
-} from '../../Redux/Action/fleetAction.js';
-import { useLocation } from 'react-router-dom';
-import LayoutContainer from '../../Containers/LayoutContainer';
-import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
-import useDebounce from '../../Components/useDebounce/useDebounce';
+} from '../../Redux/Action/fleetAction.js'
+import { useLocation } from 'react-router-dom'
+import LayoutContainer from '../../Containers/LayoutContainer'
+import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect'
+import useDebounce from '../../Components/useDebounce/useDebounce'
 import {
   dateConversion,
   getLanguageBasedAlignmentTable,
   translate
-} from '../../helpers/common';
-import { CSVModule } from '../../Components/CSV/CSVModule.js';
-import csvUpload from '../../assets/images/csv-upload.svg';
-import { CustomizedButton } from '../../Components';
-import validator from 'validator';
-import { Switch } from '@mui/material';
-import { AddDriver } from './AddDriver';
-import { CurrencyInput } from '../../Components/Currency';
-import { INVITE_DRIVER, SET_DRIVER_PASSWORD } from '../../Redux/Action/types';
-let PageSize = 10;
+} from '../../helpers/common'
+import { CSVModule } from '../../Components/CSV/CSVModule.js'
+import csvUpload from '../../assets/images/csv-upload.svg'
+import { CustomizedButton } from '../../Components'
+import validator from 'validator'
+import { Switch } from '@mui/material'
+import { AddDriver } from './AddDriver'
+import { CurrencyInput } from '../../Components/Currency'
+import { INVITE_DRIVER, SET_DRIVER_PASSWORD } from '../../Redux/Action/types'
+import ListTab from '@/Components/ListTab'
+let PageSize = 10
 
-function Drivers(props) {
-  const isExpired = !!(localStorage.getItem('is_expired') === 'true');
-  const dispatch = useDispatch();
-  const browserLocation = useLocation();
-  const { allCustomer } = useSelector((state) => state.userReducer);
-  const { AuthData, userProfile } = useSelector((state) => state.authReducer);
+function Drivers (props) {
+  const isExpired = !!(localStorage.getItem('is_expired') === 'true')
+  const dispatch = useDispatch()
+  const browserLocation = useLocation()
+  const { allCustomer } = useSelector(state => state.userReducer)
+  const { AuthData, userProfile } = useSelector(state => state.authReducer)
 
-  const [viewAction, setviewAction] = useState(false);
-  const [editAction, seteditAction] = useState(false);
-  const [showFilterModal, setshowFilterModal] = useState(false);
-  const [CustomersOptions, setCustomersOptions] = useState([]);
-  const [Customers, setCustomers] = useState([]);
-  const [primaryInvited, setPrimaryInvited] = useState('');
+  const [viewAction, setviewAction] = useState(false)
+  const [editAction, seteditAction] = useState(false)
+  const [showFilterModal, setshowFilterModal] = useState(false)
+  const [CustomersOptions, setCustomersOptions] = useState([])
+  const [Customers, setCustomers] = useState([])
+  const [primaryInvited, setPrimaryInvited] = useState('')
   // const [EditCustomers, setEditCustomers] = useState([]);
-  const handleFilterModalClose = () => setshowFilterModal(false);
+  const handleFilterModalClose = () => setshowFilterModal(false)
 
-  const [showFilterModal1, setShowFilterModal1] = useState(false);
-  const [CreatedByFilter, setCreatedByFilter] = useState('');
+  const [showFilterModal1, setShowFilterModal1] = useState(false)
+  const [CreatedByFilter, setCreatedByFilter] = useState('')
 
-  const [addDriverShow, addDriverSetShow] = useState(false);
+  const [addDriverShow, addDriverSetShow] = useState(false)
 
-  const addDriverHandleClose = () => addDriverSetShow(false);
-  const addDriverHandleShow = () => addDriverSetShow(true);
-  const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1);
+  const addDriverHandleClose = () => addDriverSetShow(false)
+  const addDriverHandleShow = () => addDriverSetShow(true)
+  const [CurrentPageLocationTypes, setCurrentPageLocationTypes] = useState(1)
   // const [showDeleteModal, deleteModaSetShow] = useState(false);
 
   // const deleteModalHandleClose = () => deleteModaSetShow(false);
   // const deleteModalhandleShow = () => deleteModaSetShow(true);
-  const [CheckboxList, setCheckboxList] = useState([]);
-  const [buttonVisible, setbuttonVisible] = useState(false);
-  const [CheckboxListCount, setCheckboxListCount] = useState(0);
-  const [EditDriverModalShow, setEditDriverModalShow] = useState(false);
-  const [ViewDriverModalShow, setViewDriverModalShow] = useState(false);
-  const [DeleteDriverModalShow, setDeleteDriverModalShow] = useState(false);
-  const [passwordChangeModalShow, setPasswordChangeModalShow] = useState(false);
-  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
-  const [SelectedLocationGroup, setSelectedLocationGroup] = useState([]);
-  const handleMultipleDeleteModalClose = () =>
-    setShowMultipleDeleteModal(false);
-  const [DriverID, setDriverID] = useState('');
-  const { InviteDriver } = useSelector((state) => state.driverReducer);
-  const { DriverPassword } = useSelector((state) => state.fleetReducer);
+  const [CheckboxList, setCheckboxList] = useState([])
+  const [buttonVisible, setbuttonVisible] = useState(false)
+  const [CheckboxListCount, setCheckboxListCount] = useState(0)
+  const [EditDriverModalShow, setEditDriverModalShow] = useState(false)
+  const [ViewDriverModalShow, setViewDriverModalShow] = useState(false)
+  const [DeleteDriverModalShow, setDeleteDriverModalShow] = useState(false)
+  const [passwordChangeModalShow, setPasswordChangeModalShow] = useState(false)
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false)
+  const [SelectedLocationGroup, setSelectedLocationGroup] = useState([])
+  const handleMultipleDeleteModalClose = () => setShowMultipleDeleteModal(false)
+  const [DriverID, setDriverID] = useState('')
+  const { InviteDriver } = useSelector(state => state.driverReducer)
+  const { DriverPassword } = useSelector(state => state.fleetReducer)
 
-  const [buttonType, setbuttonType] = useState('');
-  const [DriverVehicle, setDriverVehicle] = useState([]);
-  const [VehicleData, setVehicleData] = useState([]);
-  const [EditDriverCustomer, setEditDriverCustomer] = useState([]);
+  const [buttonType, setbuttonType] = useState('')
+  const [DriverVehicle, setDriverVehicle] = useState([])
+  const [VehicleData, setVehicleData] = useState([])
+  const [EditDriverCustomer, setEditDriverCustomer] = useState([])
   // const [DriverCustomer, setDriverCustomer] = useState([]);
-  const [CreatedByVal, setCreatedByVal] = useState('');
+  const [CreatedByVal, setCreatedByVal] = useState('')
 
   // const [CustomersOptions, setCustomersOptions] = useState([]);
-  const [CustomersFilter, setCustomersFilter] = useState([]);
-  const [FilterVehicles, setFilterVehicles] = useState([]);
-  const [FilterVehicleStatus, setFilterVehicleStatus] = useState('');
-  const [VehicleCreatedByFilter, setVehicleCreatedByFilter] = useState([]);
+  const [CustomersFilter, setCustomersFilter] = useState([])
+  const [FilterVehicles, setFilterVehicles] = useState([])
+  const [FilterVehicleStatus, setFilterVehicleStatus] = useState('')
+  const [VehicleCreatedByFilter, setVehicleCreatedByFilter] = useState([])
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const [queryString, setQueryString] = useState('');
-  const [searchString, setSearchString] = useState('');
-  const [paginationMode, setPaginationMode] = useState('');
-  const [password, setPassword] = useState('');
-  const [cnfpassword, setCnfPassword] = useState('');
-  const [error, setError] = useState('');
-  const debouncedSearch = useDebounce(searchString, 600);
-  const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
-  const { Vehicles } = useSelector((state) => state.fleetReducer);
+  const [currentPage, setCurrentPage] = useState(1)
+  const [queryString, setQueryString] = useState('')
+  const [searchString, setSearchString] = useState('')
+  const [paginationMode, setPaginationMode] = useState('')
+  const [password, setPassword] = useState('')
+  const [cnfpassword, setCnfPassword] = useState('')
+  const [error, setError] = useState('')
+  const debouncedSearch = useDebounce(searchString, 600)
+  const [uploadCsvVisible, setUploadCsvVisible] = useState(false)
+  const [exporting, setExporting] = useState(false);
+  const [active, setActive] = useState('all');
+
+
+  const { Vehicles } = useSelector(state => state.fleetReducer)
   const {
     allDrivers,
     singleDriver,
@@ -141,54 +146,54 @@ function Drivers(props) {
     addNewDriverError,
     currentAction,
     createdByOfDriverList
-  } = useSelector((state) => state.driverReducer);
-  const { total = 0, page = 1 } = allDrivers;
+  } = useSelector(state => state.driverReducer)
+  const { total = 0, page = 1 } = allDrivers
 
   useEffect(() => {
-    Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
+    Vehicles?.length === 0 && dispatch(getAllVehicleLimited())
     CheckIsItAccessible('assignCustomer', 'customer') &&
-      dispatch(getAllCustomers());
-  }, []);
+      dispatch(getAllCustomers())
+  }, [])
 
   useEffect(() => {
     if (InviteDriver?.status === 200) {
-      toast.success(InviteDriver?.data?.details);
-      dispatch({ type: INVITE_DRIVER, payload: {} });
-      setPasswordChangeModalShow(false);
+      toast.success(InviteDriver?.data?.details)
+      dispatch({ type: INVITE_DRIVER, payload: {} })
+      setPasswordChangeModalShow(false)
     }
-  }, [InviteDriver]);
+  }, [InviteDriver])
 
   useEffect(() => {
-    dispatch(getDrivers(1, PageSize, '', debouncedSearch));
-    setPaginationMode('search');
+    dispatch(getDrivers(1, PageSize, '', debouncedSearch,active))
+    setPaginationMode('search')
     // dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch, browserLocation]);
+  }, [debouncedSearch, browserLocation,active])
 
-  const hanldePageChange = (page) => {
+  const hanldePageChange = page => {
     if (page !== currentPage) {
-      setCurrentPage(page);
+      setCurrentPage(page)
       if (paginationMode === 'search') {
-        dispatch(getDrivers(page, PageSize, '', searchString));
-        return;
+        dispatch(getDrivers(page, PageSize, '', searchString,active))
+        return
       }
       if (paginationMode === 'filter') {
-        dispatch(getDrivers(page, PageSize, queryString, ''));
-        return;
+        dispatch(getDrivers(page, PageSize, queryString, '',active))
+        return
       }
-      dispatch(getDrivers(page, PageSize));
+      dispatch(getDrivers(page, PageSize,null,null,active))
     }
-  };
+  }
 
-  const handleUpdatePasswordSubmit = (e) => {
-    e.preventDefault();
+  const handleUpdatePasswordSubmit = e => {
+    e.preventDefault()
     if (password === '' || !password) {
-      toast.error('Please enter a password.');
-      return;
+      toast.error('Please enter a password.')
+      return
     }
     if (cnfpassword === '' || !cnfpassword) {
-      toast.error('Please enter a confirm password.');
-      return;
+      toast.error('Please enter a confirm password.')
+      return
     }
     if (
       !(
@@ -199,93 +204,101 @@ function Drivers(props) {
     ) {
       setError(
         'Use 8 or more characters with a mix of letters, numbers & symbols.'
-      );
-      toast.error('Please enter a strong password.');
-      return;
+      )
+      toast.error('Please enter a strong password.')
+      return
     }
     if (password !== cnfpassword) {
-      setError('');
-      toast.error('The password and its confirm are not the same.');
-      return;
+      setError('')
+      toast.error('The password and its confirm are not the same.')
+      return
     }
     let setPasswordPayload = {
       user_email: singleDriver?.email,
       password: password,
       confirm_password: cnfpassword
-    };
-    dispatch(setDriverPassword(setPasswordPayload));
-  };
+    }
+    dispatch(setDriverPassword(setPasswordPayload))
+  }
 
   useEffect(() => {
     if (Object.keys(DriverPassword).length > 0) {
-      toast.success('Password updated successfully!!');
-      setPasswordChangeModalShow(false);
-      dispatch({ type: SET_DRIVER_PASSWORD, payload: {} });
+      toast.success('Password updated successfully!!')
+      setPasswordChangeModalShow(false)
+      dispatch({ type: SET_DRIVER_PASSWORD, payload: {} })
     }
-  }, [DriverPassword]);
+  }, [DriverPassword])
 
   // start update driver
   const editDriver = (id, DriverData) => {
-    const phoneValidation = new RegExp(/^[0-9]{10}$/);
+    const phoneValidation = new RegExp(/^[0-9]{10}$/)
     if (DriverData.first_name === '') {
-      toast.error('Please Enter First Name!');
-      return;
+      toast.error('Please Enter First Name!')
+      return
     }
     if (DriverData.last_name === '') {
-      toast.error('Please Enter Last Name!');
-      return;
+      toast.error('Please Enter Last Name!')
+      return
     }
     if (DriverData.email === '') {
-      toast.error('Please Enter Email!');
-      return;
+      toast.error('Please Enter Email!')
+      return
     }
     if (DriverData.email && !validator.isEmail(DriverData.email)) {
-      toast.error('Please Enter Valid Email!');
-      return;
+      toast.error('Please Enter Valid Email!')
+      return
     }
     if (DriverData.phone === '') {
-      toast.error('Please Enter Phone!');
-      return;
+      toast.error('Please Enter Phone!')
+      return
     }
 
     if (DriverData.phone && !phoneValidation.test(DriverData.phone)) {
-      toast.error('Please Enter valid Phone!');
-      return;
+      toast.error('Please Enter valid Phone!')
+      return
     }
 
     if (DriverData.hourly_cost && !DriverData.currency) {
-      toast.error('Please select currency!');
-      return;
+      toast.error('Please select currency!')
+      return
     }
-    let tempVehicle = [];
-    DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
-    DriverData.vehicles = tempVehicle;
+    if (!DriverVehicle) {
+      toast.error('Please select vehicle!')
+      return
+    }
+    let tempVehicle = []
+    DriverVehicle && DriverVehicle?.map(data => tempVehicle.push(data.id))
+    DriverData.vehicles = tempVehicle
 
-    let tempCusomer = [];
+    let tempCusomer = null
     if (!CheckIsItAccessible('assignCustomer', 'customer')) {
-      singleDriver?.customer?.map((data) => tempCusomer.push(data.id));
+      singleDriver?.customer
+        ? (tempCusomer = singleDriver?.customer?.id)
+        : (tempCusomer = null)
     } else {
-      EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
+      EditDriverCustomer?.map(data => tempCusomer.push(data.id))
     }
-    DriverData['customer'] = tempCusomer;
-    DriverData['login_type'] = singleDriver?.login_type;
+    if (tempCusomer) {
+      DriverData['customer'] = tempCusomer
+    }
+    DriverData['login_type'] = singleDriver?.login_type
     // if (tempCusomer.length) {
     //   DriverData.customer = tempCusomer;
     // }
-    setEditDriverModalShow(false);
-    setViewDriverModalShow(false);
-    dispatch(updateSingleDriver(id, DriverData));
-  };
+    setEditDriverModalShow(false)
+    setViewDriverModalShow(false)
+    dispatch(updateSingleDriver(id, DriverData))
+  }
 
   useEffect(() => {
     if (updatedDriver === 200) {
-      toast.success('Driver Updated Successfully');
-      setEditDriverModalShow(false);
-      setDeleteDriverModalShow(false);
-      setViewDriverModalShow(false);
-      setDriverID('');
-      dispatch(setInitialVal());
-      dispatch(getDrivers(page, PageSize, ''));
+      toast.success('Driver Updated Successfully')
+      setEditDriverModalShow(false)
+      setDeleteDriverModalShow(false)
+      setViewDriverModalShow(false)
+      setDriverID('')
+      dispatch(setInitialVal())
+      dispatch(getDrivers(page, PageSize, '',null,active))
       setDriverData({
         email: '',
         first_name: '',
@@ -293,26 +306,26 @@ function Drivers(props) {
         phone: '',
         work_status: 'Off Work',
         vehicle: []
-      });
+      })
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [updatedDriver]);
+  }, [updatedDriver])
   // end update driver
 
   //delete driver
-  const deleteDriver = (id) => {
-    dispatch(deleteSingleDriver(id));
-    dispatch(deleteSingleUser(id));
-  };
+  const deleteDriver = id => {
+    dispatch(deleteSingleDriver(id))
+    dispatch(deleteSingleUser(id))
+  }
 
   useEffect(() => {
     if (deletedDriver === 204) {
-      toast.success('Driver Deleted Successfully');
-      dispatch(getDrivers(page, PageSize, ''));
-      setEditDriverModalShow(false);
-      setDeleteDriverModalShow(false);
-      setViewDriverModalShow(false);
-      setEditDriverModalShow(false);
-      setDriverID('');
+      toast.success('Driver Deleted Successfully')
+      dispatch(getDrivers(page, PageSize, '',null,active))
+      setEditDriverModalShow(false)
+      setDeleteDriverModalShow(false)
+      setViewDriverModalShow(false)
+      setEditDriverModalShow(false)
+      setDriverID('')
       // dispatch(setInitialVal());
       setDriverData({
         email: '',
@@ -321,85 +334,90 @@ function Drivers(props) {
         phone: '',
         work_status: 'Off Work',
         vehicle: []
-      });
-      dispatch(getDeletedSingleDriver({}));
+      })
+      dispatch(getDeletedSingleDriver({}))
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deletedDriver]);
+  }, [deletedDriver])
 
   // delete driver
 
   const EditViewGroup = (type, driver_id) => {
-    seteditAction(false);
-    setviewAction(false);
-    setEditDriverModalShow(false);
-    setViewDriverModalShow(false);
-    setDeleteDriverModalShow(false);
+    seteditAction(false)
+    setviewAction(false)
+    setEditDriverModalShow(false)
+    setViewDriverModalShow(false)
+    setDeleteDriverModalShow(false)
 
     if (type === 'edit') {
-      setEditDriverModalShow(true);
-      seteditAction(true);
+      setEditDriverModalShow(true)
+      seteditAction(true)
     }
     if (type === 'view') {
-      setViewDriverModalShow(true);
-      setviewAction(true);
+      setViewDriverModalShow(true)
+      setviewAction(true)
     }
     if (type === 'delete') {
-      setDeleteDriverModalShow(true);
+      setDeleteDriverModalShow(true)
     }
 
-    setDriverID(driver_id);
-    dispatch(getSingleDriver(driver_id));
+    setDriverID(driver_id)
+    dispatch(getSingleDriver(driver_id))
     CheckIsItAccessible('assignCustomer', 'customer') &&
-      dispatch(getAllCustomers());
-  };
+      dispatch(getAllCustomers())
+  }
 
   useEffect(() => {
-    Vehicles.length > 0 && setVehicleData(Vehicles);
-  }, [Vehicles]);
+    Vehicles.length > 0 && setVehicleData(Vehicles)
+  }, [Vehicles])
 
   useEffect(() => {
     if (singleDriver) {
-      DriverData.first_name = singleDriver.first_name;
-      DriverData.last_name = singleDriver.last_name;
-      DriverData.email = singleDriver.email;
-      DriverData.phone = singleDriver.phone;
-      DriverData.work_status = singleDriver.work_status;
+      DriverData.first_name = singleDriver.first_name
+      DriverData.last_name = singleDriver.last_name
+      DriverData.email = singleDriver.email
+      DriverData.phone = singleDriver.phone
+      DriverData.work_status = singleDriver.work_status
       var createdByVal =
         singleDriver?.created_by?.username +
         ' ' +
-        moment(singleDriver?.createdAt).format('DD-MM-YYYY');
-      setCreatedByVal(createdByVal);
-      let temp = [];
+        moment(singleDriver?.createdAt).format('DD-MM-YYYY')
+      setCreatedByVal(createdByVal)
+      let temp = []
       singleDriver?.vehicles &&
-        singleDriver?.vehicles.forEach((vehicledata) => {
-          Vehicles?.forEach((data) => {
+        singleDriver?.vehicles.forEach(vehicledata => {
+          Vehicles?.forEach(data => {
             if (data.id === vehicledata.id) {
-              temp.push(data);
+              temp.push(data)
             }
-          });
-        });
-      DriverData.vehicles = temp;
-      setDriverVehicle(temp);
-      let tempcustomers = [];
-      singleDriver?.customer &&
-        singleDriver?.customer.forEach((vehicledata) => {
-          allCustomer?.results?.forEach((data) => {
-            if (data.id === vehicledata.id) {
-              tempcustomers.push({
-                id: data?.id,
-                name: data?.customer_name
-              });
+          })
+        })
+      DriverData.vehicles = temp
+      setDriverVehicle(temp)
+
+      DriverData.customer = singleDriver?.customer
+        ? [
+            {
+              id: singleDriver?.customer?.id,
+              name: singleDriver?.customer?.customer_name
             }
-          });
-        });
-      DriverData.customer = tempcustomers;
-      DriverData.currency = singleDriver?.currency;
-      DriverData.hourly_cost = singleDriver?.hourly_cost;
-      DriverData.created_by = singleDriver?.created_by;
-      setEditDriverCustomer(tempcustomers);
-      setDriverData({ ...DriverData });
+          ]
+        : []
+      DriverData.currency = singleDriver?.currency
+      DriverData.hourly_cost = singleDriver?.hourly_cost
+      DriverData.created_by = singleDriver?.created_by
+      setEditDriverCustomer(
+        singleDriver?.customer
+          ? [
+              {
+                id: singleDriver?.customer?.id,
+                name: singleDriver?.customer?.customer_name
+              }
+            ]
+          : []
+      )
+      setDriverData({ ...DriverData })
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [singleDriver]);
+  }, [singleDriver])
 
   // const handleRemoveGroupedLocation = (id) => {
   //   setDriverVehicle((locationTypeGroupLocation) =>
@@ -420,7 +438,7 @@ function Drivers(props) {
     customer: [],
     currency: '',
     hourly_cost: ''
-  });
+  })
 
   // const createDriver = (ButtonType) => {
   //   let requiredCheck = false;
@@ -512,25 +530,25 @@ function Drivers(props) {
 
   useEffect(() => {
     if (CheckboxList) {
-      let checkeduserList = 0;
-      let selectedLocation = [];
+      let checkeduserList = 0
+      let selectedLocation = []
       Object.keys(CheckboxList).forEach((key, i) => {
         if (CheckboxList[key]) {
-          selectedLocation.push(key);
-          checkeduserList++;
+          selectedLocation.push(key)
+          checkeduserList++
         }
-      });
+      })
       if (checkeduserList > 0) {
-        setCheckboxListCount(checkeduserList);
-        setSelectedLocationGroup(selectedLocation);
-        setbuttonVisible(true);
+        setCheckboxListCount(checkeduserList)
+        setSelectedLocationGroup(selectedLocation)
+        setbuttonVisible(true)
       } else {
-        setbuttonVisible(false);
+        setbuttonVisible(false)
       }
     } else {
-      setbuttonVisible(false);
+      setbuttonVisible(false)
     }
-  }, [CheckboxList]);
+  }, [CheckboxList])
 
   // const handleRemoveGroupedVehicle = (id) => {
   //   setDriverVehicle((locationTypeGroupLocation) =>
@@ -542,128 +560,128 @@ function Drivers(props) {
   // End Add Driver function
 
   /* start checkbox */
-  const handleAllChange = (e) => {
-    let newDatas = [];
-    allDrivers?.results?.forEach((data) => {
+  const handleAllChange = e => {
+    let newDatas = []
+    allDrivers?.results?.forEach(data => {
       if (data.disable_action === false) {
         if (CheckboxList.length > 0) {
-          newDatas = CheckboxList?.forEach((Checkbox) => {
-            return { ...Checkbox, [data.id]: e.target.checked };
-          });
+          newDatas = CheckboxList?.forEach(Checkbox => {
+            return { ...Checkbox, [data.id]: e.target.checked }
+          })
         } else {
-          newDatas = { ...newDatas, [data.id]: e.target.checked };
+          newDatas = { ...newDatas, [data.id]: e.target.checked }
         }
       }
-    });
-    setCheckboxList(newDatas);
-  };
+    })
+    setCheckboxList(newDatas)
+  }
 
   const handleSingleChecked = (e, id) => {
-    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
-  };
+       setCheckboxList({ ...CheckboxList, [id]: e.target.checked })
+
+   }
 
   const clearAllCheckbox = () => {
-    setCheckboxList([]);
-    setbuttonVisible(false);
-  };
+    setCheckboxList([])
+    setbuttonVisible(false)
+  }
 
   /* end checkbox */
 
   // useEffect(() => { setCurrentPage(page) }, [allDrivers])
 
   const handleMultipleDriverDelete = () => {
-    const Ids = SelectedLocationGroup.join(',');
-    dispatch(deleteMultipleDriver(Ids));
-    dispatch(deleteSelectedUsers(Ids));
-  };
+    const Ids = SelectedLocationGroup.join(',')
+    dispatch(deleteMultipleDriver(Ids))
+    dispatch(deleteSelectedUsers(Ids))
+  }
 
   useEffect(() => {
     if (SuccessDeleteDriver === 204) {
-      dispatch(getDrivers(page, PageSize, ''));
-      setShowMultipleDeleteModal(false);
+      dispatch(getDrivers(page, PageSize, '',null,active))
+      setShowMultipleDeleteModal(false)
       // dispatch(setInitialVal());
-      clearAllCheckbox();
-      toast.success('Drivers Deleted Successfully');
-      dispatch(getDeletedSelectedDriver({}));
+      clearAllCheckbox()
+      toast.success('Drivers Deleted Successfully')
+      dispatch(getDeletedSelectedDriver({}))
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [SuccessDeleteDriver]);
+  }, [SuccessDeleteDriver])
 
   useEffect(() => {
-    let temp = [];
-    allCustomer?.results?.forEach((data) => {
+    let temp = []
+    allCustomer?.results?.forEach(data => {
       temp.push({
         id: data.id,
         name: data.customer_name
-      });
-    });
-    setCustomersOptions(temp);
-  }, [allCustomer]);
+      })
+    })
+    setCustomersOptions(temp)
+  }, [allCustomer])
 
   const applyFilter = () => {
-    setPaginationMode('filter');
-    let tempCustomers = [];
-    CustomersFilter &&
-      CustomersFilter?.map((data) => tempCustomers.push(data.id));
-    let tempCities = [];
-    FilterVehicles && FilterVehicles?.map((data) => tempCities.push(data.id));
-    let queryString = '';
+    setPaginationMode('filter')
+    let tempCustomers = []
+    CustomersFilter && CustomersFilter?.map(data => tempCustomers.push(data.id))
+    let tempCities = []
+    FilterVehicles && FilterVehicles?.map(data => tempCities.push(data.id))
+    let queryString = ''
     if (FilterVehicleStatus !== '') {
-      queryString += '&work_status=' + FilterVehicleStatus;
+      queryString += '&work_status=' + FilterVehicleStatus
     }
     if (tempCities.length > 0) {
-      queryString += '&vehicle=' + tempCities.join(',');
+      queryString += '&vehicle=' + tempCities.join(',')
     }
     if (CreatedByFilter !== '') {
-      queryString += '&created_by=' + CreatedByFilter;
+      queryString += '&created_by=' + CreatedByFilter
     }
     if (tempCustomers.length > 0) {
-      queryString += '&customer=' + tempCustomers.join(',');
+      queryString += '&customer=' + tempCustomers.join(',')
     }
-    setQueryString(queryString);
-    dispatch(getDrivers(1, PageSize, queryString));
-    setShowFilterModal1(false);
-  };
+    setQueryString(queryString)
+    dispatch(getDrivers(1, PageSize, queryString,null,active))
+    setShowFilterModal1(false)
+  }
 
   const handleShowFilter = () => {
     if (!showFilterModal1) {
-      setShowFilterModal1(true);
+      setShowFilterModal1(true)
       CheckIsItAccessible('assignCustomer', 'customer') &&
-        dispatch(getAllCustomers());
-      Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
-      dispatch(getAllCreatedByOfDriver());
-    } else setShowFilterModal1(false);
-  };
+        dispatch(getAllCustomers())
+      Vehicles?.length === 0 && dispatch(getAllVehicleLimited())
+      dispatch(getAllCreatedByOfDriver())
+    } else setShowFilterModal1(false)
+  }
 
   useEffect(() => {
     if (Customers && Customers.length) {
-      const customerIds = Customers.map((customer) => customer.id);
-      dispatch(getAllVehicleByCustomer(customerIds));
+      const customerIds = Customers.map(customer => customer.id)
+      dispatch(getAllVehicleByCustomer(customerIds))
     }
-  }, [Customers]);
+  }, [Customers])
 
   useEffect(() => {
     if (EditDriverCustomer && EditDriverCustomer.length) {
-      const customerIds = EditDriverCustomer.map((customer) => customer.id);
-      dispatch(getAllVehicleByCustomer(customerIds));
+      const customerIds = EditDriverCustomer.map(customer => customer.id)
+      dispatch(getAllVehicleByCustomer(customerIds))
     }
-  }, [EditDriverCustomer]);
+  }, [EditDriverCustomer])
   const label = {
     inputProps: { 'aria-label': 'Size switch demo', color: '#7239EA' }
-  };
+  }
 
-  const handlePassowrdChange = (event) => {
-    let password = event.target.value;
-    setPassword(password);
-  };
+  const handlePassowrdChange = event => {
+    let password = event.target.value
+    setPassword(password)
+  }
 
   const primaryChoice = {
     0: 'Email',
     1: 'Phone'
-  };
+  }
 
   return (
     <LayoutContainer>
-      <div className="dashboard-view">
+      <div className='dashboard-view'>
         <Container fluid>
           <Row>
             <Col lg={12}>
@@ -673,19 +691,28 @@ function Drivers(props) {
 
           <Row>
             <Col lg={12}>
-              <div className="dashboard-table-box">
-                <div className="table-top">
-                  <div className="table-top-left">
+            <ListTab
+                tabs={[
+                  { title: "All Drivers", value: "all" },
+                  { title: "My Drivers", value: "user" },
+                  { title: "Shared Drivers", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
+              <div className='dashboard-table-box'>
+                <div className='table-top'>
+                  <div className='table-top-left'>
                     <Form.Group
-                      className="search-box"
-                      controlId="formBasicEmail"
+                      className='search-box'
+                      controlId='formBasicEmail'
                     >
                       <BiSearch />
                       <Form.Control
-                        type="search"
+                        type='search'
                         value={searchString}
                         placeholder={translate('Search_Drivers')}
-                        onChange={(e) =>
+                        onChange={e =>
                           setSearchString(e.target.value.toLowerCase())
                         }
                       />
@@ -698,23 +725,23 @@ function Drivers(props) {
                       <HiFilter /> Filter
                     </Button> */}
 
-                    <div className="filter-box">
+                    <div className='filter-box'>
                       <Button
-                        variant=""
-                        className="btn btn-filter"
+                        variant=''
+                        className='btn btn-filter'
                         onClick={handleShowFilter}
                       >
                         <HiFilter /> {translate('Filter')}
                       </Button>
                       {showFilterModal1 === true ? (
-                        <div className="filter-model filter-model-detail">
+                        <div className='filter-model filter-model-detail'>
                           <div
-                            className="filter-header"
+                            className='filter-header'
                             style={getLanguageBasedAlignmentTable()}
                           >
                             <h3>{translate('Filter_Options')}</h3>
                           </div>
-                          <div className="filter-body filterScroll">
+                          <div className='filter-body filterScroll'>
                             <Row>
                               {CheckIsItAccessible(
                                 'assignCustomer',
@@ -729,14 +756,10 @@ function Drivers(props) {
                                   </Form.Label>
                                   <CustomMultiSelect
                                     options={CustomersOptions}
-                                    displayValue="name"
+                                    displayValue='name'
                                     selectedValues={CustomersFilter}
-                                    onSelect={(data) =>
-                                      setCustomersFilter(data)
-                                    }
-                                    onRemove={(data) =>
-                                      setCustomersFilter(data)
-                                    }
+                                    onSelect={data => setCustomersFilter(data)}
+                                    onRemove={data => setCustomersFilter(data)}
                                   />
                                 </Col>
                               )}
@@ -747,10 +770,10 @@ function Drivers(props) {
                                 <Form.Label>{translate('Vehicle')}</Form.Label>
                                 <CustomMultiSelect
                                   options={VehicleData}
-                                  displayValue="vehicle_name"
+                                  displayValue='vehicle_name'
                                   selectedValues={FilterVehicles}
-                                  onSelect={(data) => setFilterVehicles(data)}
-                                  onRemove={(data) => setFilterVehicles(data)}
+                                  onSelect={data => setFilterVehicles(data)}
+                                  onRemove={data => setFilterVehicles(data)}
                                 />
                               </Col>
                               <Col
@@ -759,19 +782,19 @@ function Drivers(props) {
                               >
                                 <Form.Label>{translate('Status')}</Form.Label>
                                 <Form.Select
-                                  onChange={(e) =>
+                                  onChange={e =>
                                     setFilterVehicleStatus(e.target.value)
                                   }
                                   defaultValue={FilterVehicleStatus}
                                   value={FilterVehicleStatus}
                                 >
-                                  <option value="">
+                                  <option value=''>
                                     {translate('Select_status')}
                                   </option>
-                                  <option value="On Duty">
+                                  <option value='On Duty'>
                                     {translate('On_Duty')}
                                   </option>
-                                  <option value="Off Work">
+                                  <option value='Off Work'>
                                     {translate('Off_Work')}
                                   </option>
                                 </Form.Select>
@@ -784,16 +807,16 @@ function Drivers(props) {
                                   {translate('Created_By')}
                                 </Form.Label>
                                 <Form.Select
-                                  aria-label="Default select example"
+                                  aria-label='Default select example'
                                   defaultValue={CreatedByFilter}
-                                  onChange={(e) =>
+                                  onChange={e =>
                                     setCreatedByFilter(e.target.value)
                                   }
                                 >
-                                  <option value="">
+                                  <option value=''>
                                     {translate('Select_Created_By')}
                                   </option>
-                                  {createdByOfDriverList?.map((data) => (
+                                  {createdByOfDriverList?.map(data => (
                                     <option value={data?.id}>
                                       {data?.created_by}
                                     </option>
@@ -802,9 +825,9 @@ function Drivers(props) {
                               </Col>
                             </Row>
                           </div>
-                          <div className="filter-footer modal-footer">
+                          <div className='filter-footer modal-footer'>
                             <div
-                              className="model-footer-left"
+                              className='model-footer-left'
                               style={
                                 localStorage.getItem('language') === 'he'
                                   ? { gap: '10px' }
@@ -816,15 +839,15 @@ function Drivers(props) {
                               }
                             >
                               <button
-                                type="button"
-                                className="btn-null btn"
+                                type='button'
+                                className='btn-null btn'
                                 onClick={() => setShowFilterModal1(false)}
                               >
                                 {translate('Cancel')}
                               </button>
                               <button
-                                type="button"
-                                className="btn-fill btn"
+                                type='button'
+                                className='btn-fill btn'
                                 onClick={() => applyFilter()}
                               >
                                 {translate('Set Filters')}
@@ -860,7 +883,7 @@ function Drivers(props) {
                     )}
                     <Modal
                       show={showFilterModal}
-                      className="new-wastemgmt-model filter"
+                      className='new-wastemgmt-model filter'
                       onHide={handleFilterModalClose}
                     >
                       <Modal.Header closeButton>
@@ -879,15 +902,15 @@ function Drivers(props) {
                               lg={12}
                               style={getLanguageBasedAlignmentTable()}
                             >
-                              <Form.Group className=" " controlId="">
+                              <Form.Group className=' ' controlId=''>
                                 <Form.Label>
                                   {translate('Location_Type')}
                                 </Form.Label>
-                                <Form.Select aria-label="Default select example">
+                                <Form.Select aria-label='Default select example'>
                                   <option>{translate('Select_Type')}</option>
-                                  <option value="1">{translate('One')}</option>
-                                  <option value="2">{translate('Two')}</option>
-                                  <option value="3">
+                                  <option value='1'>{translate('One')}</option>
+                                  <option value='2'>{translate('Two')}</option>
+                                  <option value='3'>
                                     {translate('Three')}
                                   </option>
                                 </Form.Select>
@@ -897,7 +920,7 @@ function Drivers(props) {
                             <Col
                               lg={12}
                               style={getLanguageBasedAlignmentTable()}
-                              className="my-3"
+                              className='my-3'
                             >
                               <Form.Label>{translate('Created_By')}</Form.Label>
                               <Form.Select>
@@ -915,17 +938,17 @@ function Drivers(props) {
                             : 'ltr'
                         }
                       >
-                        <div className="model-footer-right">
+                        <div className='model-footer-right'>
                           <Button
-                            className="btn-null"
-                            variant=""
+                            className='btn-null'
+                            variant=''
                             onClick={() => handleFilterModalClose}
                           >
                             {translate('Reset')}
                           </Button>
                           <Button
-                            className="btn-fill"
-                            variant=""
+                            className='btn-fill'
+                            variant=''
                             onClick={() => {}}
                           >
                             {translate('Apply')}
@@ -935,7 +958,7 @@ function Drivers(props) {
                     </Modal>
                   </div>
                   <div
-                    className="table-top-right"
+                    className='table-top-right'
                     style={{
                       flexDirection:
                         localStorage.getItem('language') === 'he'
@@ -943,15 +966,15 @@ function Drivers(props) {
                           : 'row'
                     }}
                   >
-                    {buttonVisible ? (
-                      <div className="delete-items">
+                    {buttonVisible  ? (
+                      <div className='delete-items'>
                         <button>
                           <span>{CheckboxListCount}</span>
                           {translate('Selected')}
                         </button>
                         <Button
-                          className="btn-delete"
-                          variant=""
+                          className='btn-delete'
+                          variant=''
                           onClick={() => setShowMultipleDeleteModal(true)}
                         >
                           {translate('Delete_Selected')}
@@ -959,12 +982,13 @@ function Drivers(props) {
                       </div>
                     ) : (
                       <>
+                      
                         {!isExpired && (
                           <CustomizedButton
-                            variant=""
-                            className="btn btn-opacity"
+                            variant=''
+                            className='btn btn-opacity'
                             onClick={() => {
-                              setUploadCsvVisible(true);
+                              setUploadCsvVisible(true)
                             }}
                             icon={csvUpload}
                             name={translate('Import_from_CSV')}
@@ -972,10 +996,10 @@ function Drivers(props) {
                         )}
                         {!isExpired && CheckIsItAccessible('add', 'driver') && (
                           <Button
-                            variant=""
-                            className="btn btn-fill"
+                            variant=''
+                            className='btn btn-fill'
                             onClick={() => {
-                              addDriverHandleShow();
+                              addDriverHandleShow()
                               setDriverData({
                                 email: '',
                                 first_name: '',
@@ -983,7 +1007,7 @@ function Drivers(props) {
                                 phone: '',
                                 work_status: 'Off Work',
                                 vehicle: []
-                              });
+                              })
                             }}
                           >
                             <MdOutlineAdd /> {translate('Add Driver')}
@@ -1236,15 +1260,15 @@ function Drivers(props) {
                     </Modal> */}
                   </div>
                 </div>
-                <div className="dashboard-table driver-list-table">
+                <div className='dashboard-table driver-list-table'>
                   <Table responsive>
                     <thead>
                       <tr>
                         <th style={getLanguageBasedAlignmentTable()}>
                           <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                            onChange={(e) => handleAllChange(e)}
+                            className='table-check-box'
+                            aria-label='option 1'
+                            onChange={e => handleAllChange(e)}
                           />
                         </th>
                         {props?.isFromUser ? (
@@ -1296,16 +1320,16 @@ function Drivers(props) {
                       </tr>
                     </thead>
                     <tbody>
-                      {allDrivers?.results?.map((data) => {
+                      {allDrivers?.results?.map(data => {
                         return (
                           <>
                             <tr>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 {data.disable_action === false && (
                                   <Form.Check
-                                    className="table-check-box"
-                                    aria-label="option 1"
-                                    onChange={(e) =>
+                                    className='table-check-box'
+                                    aria-label='option 1'
+                                    onChange={e =>
                                       handleSingleChecked(e, data.id)
                                     }
                                     checked={CheckboxList[data.id]}
@@ -1335,12 +1359,12 @@ function Drivers(props) {
                                     </span>
                                   </td>
                                   <td style={getLanguageBasedAlignmentTable()}>
-                                    <p className="date-data">
+                                    <p className='date-data'>
                                       {data?.dates?.last_login}
                                     </p>
                                   </td>
                                   <td style={getLanguageBasedAlignmentTable()}>
-                                    <p className="date-data">
+                                    <p className='date-data'>
                                       {dateConversion(
                                         moment(data?.dates?.date_joined).format(
                                           'DD-MM-YYYY'
@@ -1356,7 +1380,7 @@ function Drivers(props) {
                               ) : (
                                 <>
                                   <td style={getLanguageBasedAlignmentTable()}>
-                                    <p className="driver-name">
+                                    <p className='driver-name'>
                                       {data?.first_name}
                                     </p>
                                   </td>
@@ -1381,7 +1405,7 @@ function Drivers(props) {
                                     {data?.created_by?.username}
                                   </td>
                                   <td style={getLanguageBasedAlignmentTable()}>
-                                    <p className="date-data">
+                                    <p className='date-data'>
                                       {moment(data.updated_at).format(
                                         'DD-MM-YYYY hh:mm:ss'
                                       )}
@@ -1390,10 +1414,10 @@ function Drivers(props) {
                                 </>
                               )}
                               <td style={getLanguageBasedAlignmentTable()}>
-                                <Dropdown className="action-dropdown">
+                                <Dropdown className='action-dropdown'>
                                   <Dropdown.Toggle
-                                    variant=""
-                                    id="dropdown-basic"
+                                    variant=''
+                                    id='dropdown-basic'
                                   >
                                     {translate('Action')}
                                   </Dropdown.Toggle>
@@ -1401,16 +1425,16 @@ function Drivers(props) {
                                     {CheckIsItAccessible('view', 'driver') && (
                                       <Dropdown.Item
                                         onClick={() => {
-                                          EditViewGroup('view', data.id);
+                                          EditViewGroup('view', data.id)
                                         }}
                                       >
                                         {translate('View')}
                                       </Dropdown.Item>
                                     )}
-                                    {CheckIsItAccessible('change', 'driver') ? (
+                                    {CheckIsItAccessible('change', 'driver') && data?.disable_action === false ? (
                                       <Dropdown.Item
                                         onClick={() => {
-                                          EditViewGroup('edit', data.id);
+                                          EditViewGroup('edit', data.id)
                                         }}
                                       >
                                         {translate('Edit')}
@@ -1418,10 +1442,10 @@ function Drivers(props) {
                                     ) : (
                                       ''
                                     )}
-                                    {CheckIsItAccessible('delete', 'driver') ? (
+                                    {CheckIsItAccessible('delete', 'driver') && data?.disable_action === false ? (
                                       <Dropdown.Item
                                         onClick={() => {
-                                          EditViewGroup('delete', data.id);
+                                          EditViewGroup('delete', data.id)
                                         }}
                                       >
                                         {translate('Delete')}
@@ -1434,18 +1458,18 @@ function Drivers(props) {
                               </td>
                             </tr>
                           </>
-                        );
+                        )
                       })}
                     </tbody>
                   </Table>
                   <Row>
                     <Col lg={12}>
                       <CustomPagination
-                        className="pagination-bar"
+                        className='pagination-bar'
                         currentPage={currentPage}
                         totalCount={total}
                         pageSize={PageSize}
-                        onPageChange={(page) => hanldePageChange(page)}
+                        onPageChange={page => hanldePageChange(page)}
                       />
                     </Col>
                   </Row>
@@ -1457,18 +1481,18 @@ function Drivers(props) {
         <CSVModule
           visibility={uploadCsvVisible}
           setVisibility={setUploadCsvVisible}
-          onSuccess={() => dispatch(getDrivers(1, PageSize))}
+          onSuccess={() => dispatch(getDrivers(1, PageSize,null,null,active))}
           uploadURL={'/fleet/uploadDrivercsv/'}
-          downloadURL={'/fleet/getSampleCSVFileForDriver/'}
+          downloadURL={'fleet/download_file/driver_template.csv'}
         />
         <ToastContainer />
         {/* View Modal */}
         <Modal
-          className="new-wastemgmt-model model-outline"
+          className='new-wastemgmt-model model-outline'
           show={viewAction ? ViewDriverModalShow : EditDriverModalShow}
           onHide={() => {
-            setEditDriverModalShow(false);
-            setViewDriverModalShow(false);
+            setEditDriverModalShow(false)
+            setViewDriverModalShow(false)
           }}
         >
           <Modal.Header closeButton>
@@ -1482,53 +1506,68 @@ function Drivers(props) {
             <Form>
               <Row>
                 <Col lg={6}>
-                  <Form.Group className="mb-3" controlId="">
+                  <Form.Group className='mb-3' controlId=''>
                     <Form.Label>{translate('First_Name')}</Form.Label>
                     <Form.Control
-                      type="name"
+                      type='name'
                       placeholder={translate('First_Name_Here')}
                       value={DriverData?.first_name}
                       readOnly={viewAction}
                       defaultValue={DriverData?.first_name}
-                      onChange={(e) => {
-                        DriverData.first_name = e.target.value;
-                        setDriverData({ ...DriverData });
+                      onChange={e => {
+                        if (containsForbiddenSymbols(e.target.value)) {
+                          toast.error(
+                            translate(
+                              "Forbidden symbol detected in name. Please remove it"
+                            )
+                          );
+                         
+                        }
+                        DriverData.first_name = e.target.value
+                        setDriverData({ ...DriverData })
                       }}
                     />
                   </Form.Group>
                 </Col>
                 <Col lg={6}>
-                  <Form.Group className="mb-3" controlId="">
+                  <Form.Group className='mb-3' controlId=''>
                     <Form.Label>{translate('Last_Name')}</Form.Label>
                     <Form.Control
-                      type="name"
+                      type='name'
                       placeholder={'Last_Name_Here'}
                       value={DriverData?.last_name}
                       readOnly={viewAction}
                       defaultValue={DriverData?.last_name}
-                      onChange={(e) => {
-                        DriverData.last_name = e.target.value;
-                        setDriverData({ ...DriverData });
+                      onChange={e => {
+                        if (containsForbiddenSymbols(e.target.value)) {
+                          toast.error(
+                            translate(
+                              "Forbidden symbol detected in name. Please remove it"
+                            )
+                          );
+                        }
+                        DriverData.last_name = e.target.value
+                        setDriverData({ ...DriverData })
                       }}
                     />
                   </Form.Group>
                 </Col>
                 <Col lg={6}>
-                  <Form.Group className="mb-3" controlId="">
+                  <Form.Group className='mb-3' controlId=''>
                     <Form.Label>{translate('Email')}</Form.Label>
                     <Form.Control
-                      type="name"
+                      type='name'
                       placeholder={translate('Email_Here')}
                       value={DriverData?.email}
                       readOnly={viewAction}
                       defaultValue={DriverData?.email}
-                      onChange={(e) => {
-                        DriverData.email = e.target.value;
-                        setDriverData({ ...DriverData });
+                      onChange={e => {
+                        DriverData.email = e.target.value
+                        setDriverData({ ...DriverData })
                       }}
                     />
-                    <div className="d-flex" style={{ alignItems: 'center' }}>
-                      <input type="radio" name="invite" id="email_primary" />
+                    <div className='d-flex' style={{ alignItems: 'center' }}>
+                      <input type='radio' name='invite' id='email_primary' />
                       <Form.Label
                         style={{
                           marginLeft: '10px',
@@ -1540,7 +1579,7 @@ function Drivers(props) {
                             ? 'primary-checked-color'
                             : 'primary-default-color'
                         }
-                        htmlFor="email_primary"
+                        htmlFor='email_primary'
                         onClick={() =>
                           setDriverData({
                             ...DriverData,
@@ -1559,21 +1598,21 @@ function Drivers(props) {
                   </Form.Group>
                 </Col>
                 <Col lg={6}>
-                  <Form.Group className="mb-3" controlId="">
+                  <Form.Group className='mb-3' controlId=''>
                     <Form.Label>{translate('Phone')}</Form.Label>
                     <Form.Control
-                      type="name"
+                      type='name'
                       placeholder={translate('Phone_Here')}
                       value={DriverData?.phone}
                       readOnly={viewAction}
                       defaultValue={DriverData?.phone}
-                      onChange={(e) => {
-                        DriverData.phone = e.target.value;
-                        setDriverData({ ...DriverData });
+                      onChange={e => {
+                        DriverData.phone = e.target.value
+                        setDriverData({ ...DriverData })
                       }}
                     />
-                    <div className="d-flex" style={{ alignItems: 'center' }}>
-                      <input type="radio" name="invite" id="phone_primary" />
+                    <div className='d-flex' style={{ alignItems: 'center' }}>
+                      <input type='radio' name='invite' id='phone_primary' />
                       <Form.Label
                         style={{
                           marginLeft: '10px',
@@ -1585,7 +1624,7 @@ function Drivers(props) {
                             ? 'primary-checked-color'
                             : 'primary-default-color'
                         }
-                        htmlFor="phone_primary"
+                        htmlFor='phone_primary'
                         onClick={() =>
                           setDriverData({
                             ...DriverData,
@@ -1604,35 +1643,35 @@ function Drivers(props) {
                   </Form.Group>
                 </Col>
                 <Col lg={6}>
-                  <Form.Group className="mb-3" controlId="">
+                  <Form.Group className='mb-3' controlId=''>
                     <Form.Label>{translate('Work_Status')}</Form.Label>
                     <Form.Select
-                      onChange={(e) => {
-                        DriverData.work_status = e.target.value;
-                        setDriverData({ ...DriverData });
+                      onChange={e => {
+                        DriverData.work_status = e.target.value
+                        setDriverData({ ...DriverData })
                       }}
                       value={DriverData?.work_status}
                     >
-                      <option value="">{translate('Select_status')}</option>
-                      <option value="Off Work">{translate('Off_Work')}</option>
-                      <option value="On Duty">{translate('On_Duty')}</option>
+                      <option value=''>{translate('Select_status')}</option>
+                      <option value='Off Work'>{translate('Off_Work')}</option>
+                      <option value='On Duty'>{translate('On_Duty')}</option>
                     </Form.Select>
                   </Form.Group>
                 </Col>
                 <Col lg={6}>
-                  <Form.Group className="mb-3" controlId="">
+                  <Form.Group className='mb-3' controlId=''>
                     <Form.Label>{translate('Hourly_Cost')}</Form.Label>
-                    <div className="d-flex">
+                    <div className='d-flex'>
                       <Col lg={6}>
                         <Form.Control
-                          type="number"
+                          type='number'
                           placeholder={translate('Hourly_Cost_Here')}
                           value={DriverData.hourly_cost || ''}
-                          onChange={(e) => {
+                          onChange={e => {
                             DriverData.hourly_cost = Number.parseFloat(
                               e.target.value
-                            );
-                            setDriverData({ ...DriverData });
+                            )
+                            setDriverData({ ...DriverData })
                           }}
                           readOnly={viewAction}
                         />
@@ -1642,8 +1681,8 @@ function Drivers(props) {
                         <CurrencyInput
                           currency={DriverData?.currency}
                           setCurrency={(key, value) => {
-                            DriverData.currency = value;
-                            setDriverData({ ...DriverData });
+                            DriverData.currency = value
+                            setDriverData({ ...DriverData })
                           }}
                           disabled={viewAction}
                         />
@@ -1656,33 +1695,33 @@ function Drivers(props) {
                     <Col lg={12} style={getLanguageBasedAlignmentTable()}>
                       {CheckIsItAccessible('assignCustomer', 'customer') && (
                         <>
-                          <Form.Group className="" controlId="">
+                          <Form.Group className='' controlId=''>
                             <Form.Label>
                               {translate('Assign_Customer(s)')}
                             </Form.Label>
                             <CustomMultiSelect
                               options={CustomersOptions}
-                              displayValue="name"
+                              displayValue='name'
                               selectedValues={EditDriverCustomer}
-                              onSelect={(data) => setEditDriverCustomer(data)}
-                              onRemove={(data) => setEditDriverCustomer(data)}
+                              onSelect={data => setEditDriverCustomer(data)}
+                              onRemove={data => setEditDriverCustomer(data)}
                               disabled={viewAction}
                             />
                           </Form.Group>
                           <br />
                         </>
                       )}
-                      <Form.Group className="" controlId="">
+                      <Form.Group className='' controlId=''>
                         <Form.Label>
                           {translate('Assign_Vehicle(s)')}
                         </Form.Label>
-                        <div className="custom-search">
+                        <div className='custom-search'>
                           <CustomMultiSelect
                             options={VehicleData}
-                            displayValue="vehicle_name"
+                            displayValue='vehicle_name'
                             selectedValues={DriverVehicle}
-                            onSelect={(data) => setDriverVehicle(data)}
-                            onRemove={(data) => setDriverVehicle(data)}
+                            onSelect={data => setDriverVehicle(data)}
+                            onRemove={data => setDriverVehicle(data)}
                             disabled={viewAction}
                           />
                         </div>
@@ -1693,12 +1732,12 @@ function Drivers(props) {
                   )}
                 </Row>
                 <Col lg={6}>
-                  <Form.Group className="my-3" controlId="">
+                  <Form.Group className='my-3' controlId=''>
                     <Form.Label>{translate('Created_by')}</Form.Label>
                     <Form.Control
-                      className="custom-input"
-                      type="name"
-                      placeholder="Admin 23-08-2022"
+                      className='custom-input'
+                      type='name'
+                      placeholder='Admin 23-08-2022'
                       readOnly
                       value={CreatedByVal}
                     />
@@ -1710,37 +1749,37 @@ function Drivers(props) {
           <Modal.Footer
             dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
           >
-            <div className="model-footer-left">
+            <div className='model-footer-left'>
               <Button
-                className="btn-null"
-                variant=""
+                className='btn-null'
+                variant=''
                 onClick={() => {
                   viewAction && !editAction
                     ? setViewDriverModalShow(false)
-                    : setEditDriverModalShow(false);
+                    : setEditDriverModalShow(false)
                 }}
               >
                 {translate('Cancel')}
               </Button>
             </div>
             {editAction && !viewAction && (
-              <div className="model-footer-right">
+              <div className='model-footer-right'>
                 <Button
-                  className="btn-outline"
-                  variant=""
+                  className='btn-outline'
+                  variant=''
                   onClick={() => {
-                    setPasswordChangeModalShow(true);
-                    setEditDriverModalShow(false);
+                    setPasswordChangeModalShow(true)
+                    setEditDriverModalShow(false)
                   }}
                 >
                   {translate('Security')}
                 </Button>
                 {CheckIsItAccessible('delete', 'driver') && (
                   <Button
-                    className="btn-outline"
-                    variant=""
+                    className='btn-outline'
+                    variant=''
                     onClick={() => {
-                      setDeleteDriverModalShow(true);
+                      setDeleteDriverModalShow(true)
                     }}
                   >
                     {translate('Delete')}
@@ -1750,13 +1789,13 @@ function Drivers(props) {
                 !editAction &&
                 CheckIsItAccessible('edit', 'driver') ? (
                   <Button
-                    className="btn-fill"
-                    variant=""
+                    className='btn-fill'
+                    variant=''
                     onClick={() => {
-                      setviewAction(false);
-                      EditViewGroup('edit', DriverID);
-                      setEditDriverCustomer([]);
-                      setCustomersOptions([]);
+                      setviewAction(false)
+                      EditViewGroup('edit', DriverID)
+                      setEditDriverCustomer([])
+                      setCustomersOptions([])
                     }}
                   >
                     {translate('Edit')}
@@ -1766,10 +1805,26 @@ function Drivers(props) {
                 )}
                 {!viewAction && editAction ? (
                   <Button
-                    className="btn-fill"
-                    variant=""
+                    className='btn-fill'
+                    variant=''
                     onClick={() => {
-                      editDriver(DriverID, DriverData);
+                      if (containsForbiddenSymbols(DriverData?.first_name)) {
+                        toast.error(
+                          translate(
+                            "Forbidden symbol detected in name. Please remove it"
+                          )
+                        );
+                        return;
+                      }
+                      if (containsForbiddenSymbols(DriverData?.last_name)) {
+                        toast.error(
+                          translate(
+                            "Forbidden symbol detected in name. Please remove it"
+                          )
+                        );
+                        return;
+                      }
+                      editDriver(DriverID, DriverData)
                     }}
                   >
                     {translate('Save')}
@@ -1784,7 +1839,7 @@ function Drivers(props) {
 
         {/* delete modal */}
         <Modal
-          className="delete-location"
+          className='delete-location'
           show={DeleteDriverModalShow}
           onHide={() => setDeleteDriverModalShow(false)}
         >
@@ -1796,15 +1851,15 @@ function Drivers(props) {
           </Modal.Body>
           <Modal.Footer>
             <Button
-              variant=""
-              className="btn-null"
+              variant=''
+              className='btn-null'
               onClick={() => setDeleteDriverModalShow(false)}
             >
               {translate('Cancel')}
             </Button>
             <Button
-              variant=""
-              className="delete"
+              variant=''
+              className='delete'
               onClick={() => deleteDriver(DriverID)}
             >
               {translate('Delete')}
@@ -1814,7 +1869,7 @@ function Drivers(props) {
 
         {passwordChangeModalShow && (
           <Modal
-            className="delete-location"
+            className='delete-location'
             show={passwordChangeModalShow}
             onHide={() => setPasswordChangeModalShow(false)}
           >
@@ -1824,50 +1879,50 @@ function Drivers(props) {
             <Modal.Body
               dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
             >
-              <Form.Group as={Col} className="mb-3">
+              <Form.Group as={Col} className='mb-3'>
                 <Form.Label>New Password</Form.Label>
                 <Form.Control
-                  type="password"
-                  id="exampleInputPassword1"
-                  placeholder="Password"
-                  onChange={(event) => handlePassowrdChange(event)}
+                  type='password'
+                  id='exampleInputPassword1'
+                  placeholder='Password'
+                  onChange={event => handlePassowrdChange(event)}
                 />
                 {error && (
                   <>
-                    <Form.Text className="password-instruction">
+                    <Form.Text className='password-instruction'>
                       {error}
                     </Form.Text>
                   </>
                 )}
               </Form.Group>
-              <Form.Group as={Col} className="mb-3">
+              <Form.Group as={Col} className='mb-3'>
                 <Form.Label>Confirm New Password</Form.Label>
                 <Form.Control
-                  type="password"
-                  className="form-control"
-                  id="exampleInputPassword1"
-                  placeholder="Password"
-                  onChange={(event) => setCnfPassword(event.target.value)}
+                  type='password'
+                  className='form-control'
+                  id='exampleInputPassword1'
+                  placeholder='Password'
+                  onChange={event => setCnfPassword(event.target.value)}
                 />
               </Form.Group>
             </Modal.Body>
             <Modal.Footer
               dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
             >
-              <div className="model-footer-left">
+              <div className='model-footer-left'>
                 <Button
-                  className="btn-fill"
-                  variant=""
+                  className='btn-fill'
+                  variant=''
                   onClick={handleUpdatePasswordSubmit}
                   style={{ marginRight: '10px' }}
                 >
                   {translate('Update')}
                 </Button>
                 <Button
-                  className="btn-null"
-                  variant=""
+                  className='btn-null'
+                  variant=''
                   onClick={() => {
-                    setPasswordChangeModalShow(false);
+                    setPasswordChangeModalShow(false)
                   }}
                 >
                   {translate('Cancel')}
@@ -1887,7 +1942,7 @@ function Drivers(props) {
         )}
 
         <Modal
-          className="delete-location"
+          className='delete-location'
           show={ShowMultipleDeleteModal}
           onHide={handleMultipleDeleteModalClose}
         >
@@ -1903,16 +1958,16 @@ function Drivers(props) {
             dir={localStorage.getItem('language') === 'he' ? 'rtl' : 'ltr'}
           >
             <Button
-              variant=""
-              className="btn-null"
+              variant=''
+              className='btn-null'
               onClick={handleMultipleDeleteModalClose}
             >
               {translate('Cancel')}
             </Button>
 
             <Button
-              variant=""
-              className="delete"
+              variant=''
+              className='delete'
               onClick={handleMultipleDriverDelete}
             >
               {translate('Delete')}
@@ -1921,7 +1976,7 @@ function Drivers(props) {
         </Modal>
       </div>
     </LayoutContainer>
-  );
+  )
 }
 
-export default Drivers;
+export default Drivers

@@ -57,7 +57,7 @@ import { Accordion } from "react-bootstrap";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { useDispatch, useSelector } from "react-redux";
-import { logout } from "../../Redux/Action/authAction";
+import { logout, postLanguage } from "../../Redux/Action/authAction";
 
 import Popper from "@mui/material/Popper";
 import {
@@ -73,14 +73,19 @@ import ConfrimModal from "../ConfirmModal/ConfirmModal";
 import { toast } from "react-toastify";
 import { handleChangeSidebar } from "../../Redux/Action/uiAction";
 import NavigateLogo from "../../../src/assets/images/nav.svg";
-import { Box, Typography, Button as MuiButton, ClickAwayListener } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Button as MuiButton,
+  ClickAwayListener,
+} from "@mui/material";
 import RoutePoint from "./components/RoutePoint";
 import { updateDriverContainerStart } from "../../Redux/Action/workplanDriverAction";
 import SelectedRoutePoint from "./components/SelectedRoutePoint";
 import { isEmpty } from "lodash";
 import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
 import { NotificationCard } from "@/Pages/Notifications/components/NotificationCard";
-
+import axios1 from "@/axiosConfig";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -102,7 +107,6 @@ const SideBar = () => {
   const handleClick = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
   };
-
 
   const open = Boolean(anchorEl);
   const id = open ? "simple-popper" : undefined;
@@ -275,7 +279,7 @@ const SideBar = () => {
   );
   const InteractiveMapTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      {translate('Interactive Map Filter')}
+      {translate("Interactive Map Filter")}
     </Tooltip>
   );
   const AlertTooltip = (props) => (
@@ -302,12 +306,13 @@ const SideBar = () => {
         style={{
           zIndex:
             path.includes("dashboard") ||
-            path.includes("reports") ||
-            path.includes("workplan") ||
-            path.includes("newWorkplan") ||
-            path.includes("interactivemap") ||
-            path.includes("previewWorkplan") ||
-            path.includes("notifications")
+              path.includes("reports") ||
+              path.includes("workplan") ||
+              path.includes("newWorkplan") ||
+              path.includes("interactivemap") ||
+              path.includes("previewWorkplan") ||
+              path.includes("alerts") ||
+              path.includes("notifications")
               ? "1100"
               : "",
         }}
@@ -620,7 +625,8 @@ const SideBar = () => {
                               style={{
                                 marginTop: "auto",
                                 position: "relative",
-                                mb:'36px'
+                                marginBottom: "36px",
+                                
                               }}
                               aria-describedby={id}
                             >
@@ -655,15 +661,16 @@ const SideBar = () => {
                           </OverlayTrigger>
                           {/* notification card popper */}
 
-                       
                           <Popper
                             id={id}
                             open={open}
                             anchorEl={anchorEl}
-                            sx={{ zIndex: "1500", marginLeft:'10px' }}
+                            sx={{ zIndex: "1500", marginLeft: "10px" }}
                           >
-                            <Box sx={{borderRadius:'10px'}}>
-                              <NotificationCard onHide={()=>setAnchorEl(null)}/>
+                            <Box sx={{ borderRadius: "10px" }}>
+                              <NotificationCard
+                                onHide={() => setAnchorEl(null)}
+                              />
                             </Box>
                           </Popper>
                         </Nav>
@@ -1036,12 +1043,22 @@ const SideBar = () => {
                                       <ul style={{ listStyle: "none" }}>
                                         <li style={{ cursor: "pointer" }}>
                                           <div
-                                            onClick={() => {
+                                            onClick={async() => {
                                               localStorage.setItem(
                                                 "language",
                                                 "he"
                                               );
-                                              window.location.reload();
+                                              dispatch(
+                                                postLanguage(
+                                                  {
+                                                    user_id: AuthData?.user_id,
+                                                    default_language: "Hebrew",
+                                                  },
+                                                  () => {
+                                                    window.location.reload();
+                                                  }
+                                                )
+                                              );
                                             }}
                                           >
                                             {translate("Hebrew")}
@@ -1049,12 +1066,22 @@ const SideBar = () => {
                                         </li>
                                         <li style={{ cursor: "pointer" }}>
                                           <div
-                                            onClick={() => {
+                                            onClick={async() => {
                                               localStorage.setItem(
                                                 "language",
                                                 "en"
                                               );
-                                              window.location.reload();
+                                              dispatch(
+                                                postLanguage(
+                                                  {
+                                                    user_id: AuthData?.user_id,
+                                                    default_language: "English",
+                                                  },
+                                                  () => {
+                                                    window.location.reload();
+                                                  }
+                                                )
+                                              );
                                             }}
                                           >
                                             English
@@ -1668,7 +1695,7 @@ const SideBar = () => {
                                   }}
                                 >
                                   {" "}
-                                  {translate("Objects & Fields Properties")}
+                                  {translate("Setting & Configuration")}
                                 </p>
                               ) : (
                                 ""

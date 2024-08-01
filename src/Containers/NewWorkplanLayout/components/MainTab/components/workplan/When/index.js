@@ -96,7 +96,6 @@ function When({
               [styles.active]: activeTab === "when",
             })}
           >
-            {console.log("eeee", "when clicked", selectedCity)}
             <Typography1 color="black">{translate("When")}</Typography1>
             {activeTab === "when" ? (
               <Typography1 color="black">
@@ -123,6 +122,8 @@ function When({
           sx={{
             borderRadius: "30px",
             width: "713px",
+            direction:
+            localStorage.getItem("language") === "he" ? "rtl" : "ltr",
           }}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
         dir={localStorage.getItem("language") === "he" ? 'rtl' : 'ltr'}

@@ -1,63 +1,64 @@
-import React, { useEffect } from 'react';
-import { styled } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import IconButton from '@mui/material/IconButton';
-import { Typography as MuiTypography } from '@mui/material/';
-import { red } from '@mui/material/colors';
-import FilterAltIcon from '@mui/icons-material/FilterAlt';
-import Popover from '@mui/material/Popover';
-import Button from '@mui/material/Button';
-import CardContent from '@mui/material/CardContent';
-import FormLabel from '@mui/material/FormLabel';
+import React, { useEffect } from "react";
+import { styled } from "@mui/material/styles";
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import IconButton from "@mui/material/IconButton";
+import { Typography as MuiTypography, Typography } from "@mui/material/";
+import { red } from "@mui/material/colors";
+import FilterAltIcon from "@mui/icons-material/FilterAlt";
+import Popover from "@mui/material/Popover";
+import Button from "@mui/material/Button";
+import CardContent from "@mui/material/CardContent";
+import FormLabel from "@mui/material/FormLabel";
 
-import { useTheme } from '@mui/material/styles';
-import OutlinedInput from '@mui/material/OutlinedInput';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
+import { useTheme } from "@mui/material/styles";
+import OutlinedInput from "@mui/material/OutlinedInput";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import Select from "@mui/material/Select";
 
-import FusionCharts from 'fusioncharts/core';
-import Doughnut2D from 'fusioncharts/viz/doughnut2d';
-import ReactFC from 'react-fusioncharts';
-import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
-import { useDispatch, useSelector } from 'react-redux';
+import FusionCharts from "fusioncharts/core";
+import Doughnut2D from "fusioncharts/viz/doughnut2d";
+import ReactFC from "react-fusioncharts";
+import FusionTheme from "fusioncharts/themes/fusioncharts.theme.fusion";
+import { useDispatch, useSelector } from "react-redux";
 import {
   filterStart,
   onClickChart,
   onClickChart1,
   resetFilterAndFilter,
-  setAllFilter
-} from '../../Redux/Action/filterAction';
-import { translate } from '../../helpers/common';
-import { HiTranslate } from 'react-icons/hi';
-import { isEmpty } from 'lodash';
-import { MenuProps } from '@/Helper';
+  setAllFilter,
+} from "../../Redux/Action/filterAction";
+import { translate } from "../../helpers/common";
+import { HiTranslate } from "react-icons/hi";
+import { isEmpty } from "lodash";
+import { MenuProps } from "@/Helper";
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
 
 const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'average'
+  shouldForwardProp: (prop) => prop !== "average",
 })(({ theme, average }) => ({
-  fontSize: '13px',
+  fontSize: "13px",
   fontWeight: 700,
   color: average >= 0 ? theme.palette.success.main : theme.palette.error.main,
-  margin: '10px'
+  margin: "10px",
 }));
 const Typography2 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'average'
+  shouldForwardProp: (prop) => prop !== "average",
 })(({ theme, average }) => ({
-  fontSize: '13px',
+  fontSize: "13px",
   fontWeight: 500,
-  margin: '10px'
+  margin: "10px",
 }));
 function getStyles(name, personName, theme) {
   return {
     fontWeight:
       personName.indexOf(name) === -1
         ? theme.typography.fontWeightRegular
-        : theme.typography.fontWeightMedium
+        : theme.typography.fontWeightMedium,
+    direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
   };
 }
 
@@ -85,7 +86,8 @@ export default function CardOverview({
   handleClickGroup,
   selectedCategory,
   selectedGroup,
-  filterType = null
+  filterType = null,
+
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -98,8 +100,14 @@ export default function CardOverview({
     selectedRegion: storeSelectedRegion,
     selectContainerTypeOptions,
     selectedVechile: storeSelectedVechile,
-    selectedDriverClass
+    selectedDriverClass,
+    workplanMode,
+    selectedWorkplan,
+    placeCollected,
+    placeNotCollected,
+    workplanPlanned
   } = useSelector((state) => state.filterReducer);
+  const { allWorkplanList } = useSelector((state) => state.workplanReducer);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
@@ -110,6 +118,8 @@ export default function CardOverview({
   const [selectedSite, setSelectedSite] = React.useState([]);
   const [selectedRegion, setSelectedRegion] = React.useState([]);
   const [selectedType, setSelectedType] = React.useState([]);
+  const [stateConnectivity, setStateConnectivity] = React.useState([]);
+  const [stateWorkplan, setStateWorkplan] = React.useState([]);
 
   useEffect(() => {
     setSelectedCity(storeSelectedCity ?? []);
@@ -139,45 +149,68 @@ export default function CardOverview({
     setSelectedDriver(selectedDriverClass);
   }, [selectedDriverClass]);
 
+  useEffect(() => {
+    setStateConnectivity(selectedContainerConnectivity);
+  }, [selectedContainerConnectivity]);
+
+  useEffect(() => {
+    setStateWorkplan(
+      allWorkplanList
+        .filter((d) => selectedWorkplan.includes(d?.id))
+        .map((el) => el?.name)
+    );
+  }, [selectedWorkplan]);
+
   const handleChange = (event) => {
-    console.log('cardEvent', event);
+    console.log("cardEvent", event.target.name, event);
     const {
-      target: { value }
+      target: { value },
     } = event;
 
-    if (event.target.name === 'selectCity') {
-      setSelectedCity(typeof value === 'string' ? value.split(',') : value);
+    if (event.target.name === "selectCity") {
+      setSelectedCity(typeof value === "string" ? value.split(",") : value);
     }
-    if (event.target.name === 'selectZone') {
-      setSelectedZone(typeof value === 'string' ? value.split(',') : value);
+    if (event.target.name === "selectZone") {
+      setSelectedZone(typeof value === "string" ? value.split(",") : value);
     }
-    if (event.target.name === 'selectSite') {
-      setSelectedSite(typeof value === 'string' ? value.split(',') : value);
+    if (event.target.name === "selectSite") {
+      setSelectedSite(typeof value === "string" ? value.split(",") : value);
     }
-    if (event.target.name === 'selectRegion') {
-      setSelectedRegion(typeof value === 'string' ? value.split(',') : value);
+    if (event.target.name === "selectRegion") {
+      setSelectedRegion(typeof value === "string" ? value.split(",") : value);
     }
-    if (event.target.name === 'selectType') {
-      setSelectedType(typeof value === 'string' ? value.split(',') : value);
+    if (event.target.name === "selectType") {
+      setSelectedType(typeof value === "string" ? value.split(",") : value);
     }
-    if (event.target.name === 'selectVechile') {
-      setSelectedVechile(typeof value === 'string' ? value.split(',') : value);
+    if (event.target.name === "selectVechile") {
+      setSelectedVechile(typeof value === "string" ? value.split(",") : value);
     }
 
-    if (event.target.name === 'selectDriver') {
-      setSelectedDriver(typeof value === 'string' ? value.split(',') : value);
+    if (event.target.name === "selectDriver") {
+      setSelectedDriver(typeof value === "string" ? value.split(",") : value);
+    }
+    if (event.target.name === "connectivity") {
+      setStateConnectivity(
+        typeof value === "string" ? value.split(",") : value
+      );
+    }
+    if (event.target.name === "workplan") {
+      setStateWorkplan(typeof value === "string" ? value.split(",") : value);
+    }
+    if (event.target.name === "workplan") {
+      setStateWorkplan(typeof value === "string" ? value.split(",") : value);
     }
 
     if (filterType === null) {
       handleFilter(value, name);
       setPersonName(
         // On autofill we get a stringified value.
-        typeof value === 'string' ? value.split(',') : value
+        typeof value === "string" ? value.split(",") : value
       );
     }
   };
   console.log(
-    'cardEvent',
+    "cardEvent",
     selectedCity,
     selectedZone,
     selectedSite,
@@ -186,17 +219,19 @@ export default function CardOverview({
   );
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
+    document.body.style.overflow = "hidden";
   };
 
   const handleClose = () => {
     setAnchorEl(null);
+    document.body.style.overflow = "auto";
   };
 
   const open = Boolean(anchorEl);
-  const id = open ? 'simple-popover' : undefined;
+  const id = open ? "simple-popover" : undefined;
 
   const handleResetFilter = () => {
-    if (filterType === 'collected') {
+    if (filterType === "collected") {
       setSelectedCity([]);
       setSelectedZone([]);
       setSelectedVechile([]);
@@ -207,13 +242,19 @@ export default function CardOverview({
       handleClose();
 
       dispatch(resetFilterAndFilter());
-    } else if (filterType === 'unplanned') {
+    } else if (filterType === "unplanned") {
       setSelectedCity([]);
       setSelectedZone([]);
       setSelectedVechile([]);
       setSelectedDriver([]);
       setSelectedSite([]);
       setSelectedType([]);
+      handleClose();
+
+      dispatch(resetFilterAndFilter());
+    } else if (filterType === "totalContainer") {
+      setStateConnectivity([]);
+      setStateWorkplan([]);
       handleClose();
 
       dispatch(resetFilterAndFilter());
@@ -238,14 +279,18 @@ export default function CardOverview({
         selectContainerTypeOptions: selectedType,
         selectedVechile,
         selectedRegion,
-        selectedDriverClass: selectedDriver
+        selectedDriverClass: selectedDriver,
+        selectedContainerConnectivity: stateConnectivity,
+        selectedWorkplan: allWorkplanList
+          .filter((d) => stateWorkplan.includes(d?.name))
+          .map((el) => el?.id),
       })
     );
 
     dispatch(filterStart());
   };
   const chartClickEvent = (eventObj, dataObj) => {
-    console.log('click detected', eventObj, dataObj);
+    console.log("click detected", eventObj, dataObj,specialDateMode,containerGroupMode,categoryMode,dataMode);
 
     if (dataObj && dataObj?.categoryLabel) {
       let label = dataObj?.categoryLabel;
@@ -253,11 +298,11 @@ export default function CardOverview({
         dispatch(
           setAllFilter({
             selectedDate: {
-              name: 'Exact Dates',
+              name: "Exact Dates",
               dateFrom: label,
-              dateTo: label
+              dateTo: label,
             },
-            dateMode: false
+            dateMode: false,
           })
         );
         dispatch(filterStart());
@@ -265,7 +310,7 @@ export default function CardOverview({
         handleClickGroup(label);
         dispatch(
           setAllFilter({
-            selectedContainerGroup: [label]
+            selectedContainerGroup: [label],
           })
         );
         dispatch(filterStart());
@@ -273,19 +318,36 @@ export default function CardOverview({
         handleClickCategory(label);
         dispatch(
           setAllFilter({
-            dateMode: false
+            dateMode: false,
           })
         );
       } else if (dataMode) {
         handleDataModeClick();
       } else {
-        console.log('click detected after', label, name);
+        if (workplanMode) {
+          if (title.includes("Linked")) {
+            const singlePlace = [...placeCollected, ...placeNotCollected].find(
+              (el) => el?.LABEL === label
+            );
+            const placeName = singlePlace?.LABEL_TYPE.includes("REGION")
+              ? "selectedRegion"
+              : singlePlace?.LABEL_TYPE.includes("SITE")
+              ? "selectedSite"
+              : singlePlace?.LABEL_TYPE.includes("ZONE")
+              ? "selectedZone"
+              : "selectedCity";
+            dispatch(
+              onClickChart(label, placeName, false, true, true)
+            );
+          }
+        }
+        console.log("click detected after 123", label, name);
 
         dispatch(onClickChart(label, name, false, true));
       }
     }
   };
-  console.log('chartClickEvent', name, data);
+  console.log("chartClickEvent", name, data);
 
   const {
     destinations,
@@ -293,46 +355,52 @@ export default function CardOverview({
     containerSiteOptions,
     containerTypeOptions,
     vechiles,
-    driverOptions
+    driverOptions,
+    containerConnectivity,
+    selectedContainerConnectivity,
   } = useSelector((state) => state.filterReducer);
 
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
   const { showSidebar = false } = useSelector((state) => state.uiReducer);
 
-
   return (
     <Card
-      sx={{ maxWidth: 345, position: 'relative', minHeight: '413px' }}
+      sx={{ maxWidth: 345, position: "relative", minHeight: "413px" }}
       key={`${total} ${showSidebar} ${
         group_by?.name
       } ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode}   ${dashboardType} ${
-        !!data.length ? data[0]?.label : 'null'
+        !!data.length ? data[0]?.label : "null"
       }`}
     >
-      <CardContent>
-        <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+      <CardContent
+        style={{
+          direction: localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+        }}
+      >
+        <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5,height:'60px' }}>
           {translate(title)}
         </MuiTypography>
-        <MuiTypography sx={{ height: '33px' }} variant="h5">
-          {!hideTotal ? total : ''}
+        <MuiTypography sx={{ height: "33px" }} variant="h5">
+          {!hideTotal ? total : ""}
         </MuiTypography>
+        
         {average !== null && (
           <Typography1 average={average} variant="h5">
-            {'('}
+            {"("}
             {average}
-            {'%)'}
+            {"%)"}
           </Typography1>
         )}
         {average !== null && current !== null && (
           <Typography2>
             {translate(`Average per day`)}
-            {' : '}
+            {" : "}
             <span style={{ fontWeight: 500 }}>{current}</span>
           </Typography2>
         )}
         <MuiTypography variant="body2" color="text.secondary">
-          {filter && !!filter.length ? `${translate(`From ${filter}`)}` : ''}
+          {filter && !!filter.length ? `${translate(`From ${filter}`)}` : ""}
         </MuiTypography>
 
         <IconButton
@@ -341,15 +409,13 @@ export default function CardOverview({
           color="neutral"
           size="sm"
           sx={{
-            position: 'absolute',
-            top: '5px',
-            right: '5px',
+            position: "absolute",
+            top: "5px",
+            right: "5px",
             visibility:
-              filterType === 'planned' ||
-              filterType === 'totalContainer' ||
-              filterType === 'notCollected'
-                ? 'hidden'
-                : 'visible'
+              filterType === "planned" || filterType === "notCollected"
+                ? "hidden"
+                : "visible",
           }}
           onClick={handleClick}
         >
@@ -361,21 +427,21 @@ export default function CardOverview({
         <ReactFC
           type="doughnut2d"
           width="100%"
-          height="300"
+          height={title === 'Collection Distribution by Reason' ? "268" : "270"}
           dataFormat="JSON"
           dataSource={{
             chart: {
               ...chartConfig,
-              showPlotBorder: '1',
-              plotBorderThickness: '2',
-              plotBorderColor: '#fff',
-              showLabels: '0',
-              showValues: '0',
+              showPlotBorder: "1",
+              plotBorderThickness: "2",
+              plotBorderColor: "#fff",
+              showLabels: "0",
+              showValues: "0",
               plotToolText: specialDateMode
-                ? '$label'
-                : '$label, $dataValue <br> $percentValue of total'
+                ? "$label"
+                : "$label, $dataValue <br> $percentValue of total",
             },
-            data: data
+            data: data,
           }}
           fcEvent-dataplotClick={chartClickEvent}
         />
@@ -386,27 +452,33 @@ export default function CardOverview({
         anchorEl={anchorEl}
         onClose={handleClose}
         anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'right'
+          vertical: "bottom",
+          horizontal: "right",
         }}
         transformOrigin={{
-          vertical: 'top',
-          horizontal: 'right'
+          vertical: "top",
+          horizontal: "right",
         }}
         disableScrollLock={true}
       >
-        <Box sx={{ p: 1 }}>
+        <Box
+          sx={{
+            p: 1,
+            direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+          }}
+        >
           <MuiTypography sx={{ p: 2 }}>
-            {translate('Filter Option')}
+            {translate("Filter Option")}
           </MuiTypography>
-          {filterType === 'weight' ? (
+          {filterType === "weight" ? (
             <Box
               display="flex"
-              sx={{ p: 1, maxHeight: '340px', overflow: 'auto' }}
-              flexDirection={'column'}
+              sx={{ p: 1, maxHeight: "340px", overflow: "auto" }}
+              flexDirection={"column"}
             >
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Select City')}</FormLabel>
+                <FormLabel>{translate("Select City")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -416,16 +488,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {destinations &&
                     destinations?.map((item) => (
@@ -440,7 +516,7 @@ export default function CardOverview({
                 </Select>
               </FormControl>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Select Zone')}</FormLabel>
+                <FormLabel>{translate("Select Zone")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -450,16 +526,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {zones &&
                     zones?.map((item) => (
@@ -474,7 +554,7 @@ export default function CardOverview({
                 </Select>
               </FormControl>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Select Region')}</FormLabel>
+                <FormLabel>{translate("Select Region")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -484,16 +564,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {Region &&
                     Region?.map((el) => el?.name).map((item) => (
@@ -508,7 +592,7 @@ export default function CardOverview({
                 </Select>
               </FormControl>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Select Site')}</FormLabel>
+                <FormLabel>{translate("Select Site")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -518,16 +602,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {Sites &&
                     Sites?.map((el) => el?.name).map((item) => (
@@ -543,7 +631,7 @@ export default function CardOverview({
               </FormControl>
 
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Vehicle Filter')}</FormLabel>
+                <FormLabel>{translate("Vehicle Filter")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -553,16 +641,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {vechiles &&
                     vechiles?.map((item) => (
@@ -577,14 +669,14 @@ export default function CardOverview({
                 </Select>
               </FormControl>
             </Box>
-          ) : filterType === 'collected' ? (
+          ) : filterType === "collected" ? (
             <Box
               display="flex"
-              sx={{ p: 1, maxHeight: '340px', overflow: 'auto' }}
-              flexDirection={'column'}
+              sx={{ p: 1, maxHeight: "340px", overflow: "auto" }}
+              flexDirection={"column"}
             >
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Select City')}</FormLabel>
+                <FormLabel>{translate("Select City")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -594,16 +686,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {destinations &&
                     destinations?.map((item) => (
@@ -618,7 +714,7 @@ export default function CardOverview({
                 </Select>
               </FormControl>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Select Zone')}</FormLabel>
+                <FormLabel>{translate("Select Zone")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -628,16 +724,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {zones &&
                     zones?.map((item) => (
@@ -652,7 +752,7 @@ export default function CardOverview({
                 </Select>
               </FormControl>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Select Region')}</FormLabel>
+                <FormLabel>{translate("Select Region")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -662,16 +762,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {Region &&
                     Region?.map((el) => el?.name).map((item) => (
@@ -686,7 +790,7 @@ export default function CardOverview({
                 </Select>
               </FormControl>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Select Site')}</FormLabel>
+                <FormLabel>{translate("Select Site")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -696,16 +800,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {Sites &&
                     Sites?.map((el) => el?.name).map((item) => (
@@ -720,7 +828,7 @@ export default function CardOverview({
                 </Select>
               </FormControl>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Driver Filter')}</FormLabel>
+                <FormLabel>{translate("Driver Filter")}</FormLabel>
 
                 <Select
                   multiple
@@ -737,16 +845,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.map((el) => el?.name).join(', ');
+                    return selected.map((el) => el?.name).join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {driverOptions &&
                     !!driverOptions.length &&
@@ -762,7 +874,7 @@ export default function CardOverview({
                 </Select>
               </FormControl>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Vehicle Filter')}</FormLabel>
+                <FormLabel>{translate("Vehicle Filter")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -772,16 +884,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {vechiles &&
                     vechiles?.map((item) => (
@@ -796,7 +912,7 @@ export default function CardOverview({
                 </Select>
               </FormControl>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Select Type')}</FormLabel>
+                <FormLabel>{translate("Select Type")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -806,16 +922,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {containerTypeOptions &&
                     containerTypeOptions?.map((item) => (
@@ -830,14 +950,14 @@ export default function CardOverview({
                 </Select>
               </FormControl>
             </Box>
-          ) : filterType === 'unplanned' ? (
+          ) : filterType === "unplanned" ? (
             <Box
               display="flex"
-              sx={{ p: 1, maxHeight: '340px', overflow: 'auto' }}
-              flexDirection={'column'}
+              sx={{ p: 1, maxHeight: "340px", overflow: "auto" }}
+              flexDirection={"column"}
             >
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Driver Filter')}</FormLabel>
+                <FormLabel>{translate("Driver Filter")}</FormLabel>
 
                 <Select
                   multiple
@@ -854,16 +974,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.map((el) => el?.name).join(', ');
+                    return selected.map((el) => el?.name).join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {driverOptions &&
                     !!driverOptions.length &&
@@ -879,7 +1003,7 @@ export default function CardOverview({
                 </Select>
               </FormControl>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Vehicle Filter')}</FormLabel>
+                <FormLabel>{translate("Vehicle Filter")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -889,16 +1013,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {vechiles &&
                     vechiles?.map((item) => (
@@ -913,7 +1041,7 @@ export default function CardOverview({
                 </Select>
               </FormControl>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate('Select Type')}</FormLabel>
+                <FormLabel>{translate("Select Type")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
@@ -923,16 +1051,20 @@ export default function CardOverview({
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
                     if (selected.length === 0) {
-                      return <em>{translate('Placeholder')}</em>;
+                      return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(', ');
+                    return selected.join(", ");
                   }}
                   MenuProps={MenuProps}
-                  inputProps={{ 'aria-label': 'Without label' }}
+                  inputProps={{ "aria-label": "Without label" }}
                 >
-                  <MenuItem disabled value="">
-                    <em>{translate('Placeholder')}</em>
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
                   </MenuItem>
                   {containerTypeOptions &&
                     containerTypeOptions?.map((item) => (
@@ -947,65 +1079,178 @@ export default function CardOverview({
                 </Select>
               </FormControl>
             </Box>
-          ) : (
-            <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-              <FormLabel>
-                {translate(filterTitle) ?? translate('Select Graph')}
-              </FormLabel>
-              <Select
-                multiple
-                displayEmpty
-                value={personName}
-                onChange={handleChange}
-                input={<OutlinedInput />}
-                renderValue={(selected) => {
-                  if (selected.length === 0) {
-                    return <em>{translate('Placeholder')}</em>;
-                  }
-
-                  return selected.join(', ');
-                }}
-                MenuProps={MenuProps}
-                inputProps={{ 'aria-label': 'Without label' }}
+          ) : filterType === "totalContainer" ? (
+            workplanMode ? (
+              <Box
+                display="flex"
+                sx={{ p: 1, maxHeight: "340px", overflow: "auto" }}
+                flexDirection={"column"}
               >
-                <MenuItem disabled value="">
-                  <em>{translate('Placeholder')}</em>
-                </MenuItem>
-                {options &&
-                  options.map((item) => (
+                   <Box color="black" display={'flex'} gap={'7px'} alignItems={'center'}>
+                <Button onClick={()=>{
+                  dispatch(setAllFilter({workplanPlanned:['planned']}))
+                }} color={workplanPlanned.includes("planned") ?'primary':'inherit'} variant="outlined"><Typography textTransform={'capitalize'}> Planned</Typography></Button>
+                <Button onClick={()=>{
+                  dispatch(setAllFilter({workplanPlanned:['unplanned']}))
+                }} color={workplanPlanned.includes("unplanned") ?'primary':'inherit'}  variant="outlined"><Typography textTransform={'capitalize'}> UnPlanned</Typography></Button>
+                <Button onClick={()=>{
+                  dispatch(setAllFilter({workplanPlanned:['all']}))
+                }} color={workplanPlanned.includes("all") ?'primary':'inherit'}  variant="outlined"><Typography textTransform={'capitalize'}> All</Typography></Button>
+                </Box>
+                <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                  <FormLabel>{translate("Workplan")}</FormLabel>
+                  <Select
+                    name="workplan"
+                    multiple
+                    displayEmpty
+                    value={stateWorkplan}
+                    onChange={handleChange}
+                    input={<OutlinedInput />}
+                    renderValue={(selected) => {
+                      if (selected.length === 0) {
+                        return <em>{translate("Placeholder")}</em>;
+                      }
+
+                      return selected.join(", ");
+                    }}
+                    MenuProps={MenuProps}
+                    inputProps={{ "aria-label": "Without label" }}
+                  >
                     <MenuItem
-                      key={item?.name}
-                      value={item?.name}
-                      style={getStyles(item?.name, personName, theme)}
+                      disabled
+                      style={getStyles(null, personName, theme)}
+                      value=""
                     >
-                      {translate(item?.name)}
+                      <em>{translate("Placeholder")}</em>
                     </MenuItem>
-                  ))}
-              </Select>
-            </FormControl>
+                    {allWorkplanList &&
+                      allWorkplanList.map((item) => (
+                        <MenuItem
+                          key={item?.name}
+                          value={item?.name}
+                          style={getStyles(item?.name, personName, theme)}
+                        >
+                          {translate(item?.name)}
+                        </MenuItem>
+                      ))}
+                  </Select>
+                </FormControl>
+              </Box>
+            ) : (
+              <Box
+                display="flex"
+                sx={{ p: 1, maxHeight: "340px", overflow: "auto" }}
+                flexDirection={"column"}
+              >
+                <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                  <FormLabel>{translate("Connectivity")}</FormLabel>
+                  <Select
+                    name="connectivity"
+                    multiple
+                    displayEmpty
+                    value={stateConnectivity}
+                    onChange={handleChange}
+                    input={<OutlinedInput />}
+                    renderValue={(selected) => {
+                      if (selected.length === 0) {
+                        return <em>{translate("Placeholder")}</em>;
+                      }
+
+                      return selected.join(", ");
+                    }}
+                    MenuProps={MenuProps}
+                    inputProps={{ "aria-label": "Without label" }}
+                  >
+                    <MenuItem
+                      disabled
+                      style={getStyles(null, personName, theme)}
+                      value=""
+                    >
+                      <em>{translate("Placeholder")}</em>
+                    </MenuItem>
+                    {containerConnectivity &&
+                      containerConnectivity.map((item) => (
+                        <MenuItem
+                          key={item?.name}
+                          value={item?.value}
+                          style={getStyles(item?.name, personName, theme)}
+                        >
+                          {translate(item?.name)}
+                        </MenuItem>
+                      ))}
+                  </Select>
+                </FormControl>
+              </Box>
+            )
+          ) : (
+            <Box
+              display="flex"
+              sx={{ p: 1, maxHeight: "340px", overflow: "auto" }}
+              flexDirection={"column"}
+            >
+              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                <FormLabel>
+                  {translate(filterTitle) ?? translate("Select Graph")}
+                </FormLabel>
+                <Select
+                  multiple
+                  displayEmpty
+                  value={personName}
+                  onChange={handleChange}
+                  input={<OutlinedInput />}
+                  renderValue={(selected) => {
+                    if (selected.length === 0) {
+                      return <em>{translate("Placeholder")}</em>;
+                    }
+
+                    return selected.join(", ");
+                  }}
+                  MenuProps={MenuProps}
+                  inputProps={{ "aria-label": "Without label" }}
+                >
+                  <MenuItem
+                    disabled
+                    style={getStyles(null, personName, theme)}
+                    value=""
+                  >
+                    <em>{translate("Placeholder")}</em>
+                  </MenuItem>
+                  {options &&
+                    options.map((item) => (
+                      <MenuItem
+                        key={item?.name}
+                        value={item?.name}
+                        style={getStyles(item?.name, personName, theme)}
+                      >
+                        {translate(item?.name ?? item)}
+                      </MenuItem>
+                    ))}
+                </Select>
+              </FormControl>
+            </Box>
           )}
 
-          <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
+          <Box sx={{ display: "flex", alignItems: "flex-end" }}>
             <Box sx={{ flexGrow: 1 }} />
             <Button
               variant="text"
               size="sm"
               color="primary"
               aria-label="Explore Bahamas Islands"
-              sx={{ ml: 'auto' }}
+              sx={{ ml: "auto" }}
               onClick={handleResetFilter}
             >
-              {translate('Reset')}
+              {translate("Reset")}
             </Button>
             <Button
               variant="contained"
               size="sm"
               color="primary"
               aria-label="Explore Bahamas Islands"
-              sx={{ ml: 'auto', fontWeight: 600 }}
+              sx={{ ml: "auto", fontWeight: 600 }}
               onClick={handleSave}
             >
-              {translate('Apply')}
+              {translate("Apply")}
             </Button>
           </Box>
         </Box>

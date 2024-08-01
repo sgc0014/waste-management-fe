@@ -47,6 +47,7 @@ function Detail({
 }) {
   const dispatch = useDispatch();
   const filterState = useSelector((state) => state.filterReducer);
+  const { allContainerType } = useSelector((state) => state.containerReducer);
   const {
     measureOptions,
     containerMeasureOptions,
@@ -58,16 +59,17 @@ function Detail({
     liftTypeOptions,
     containerTypeOptions,
     serialsList,
-    containerFullness,
     containerFullnessOptions,
-    selectedVehicleType,
     truckWeightMeasureOptions,
     vehicleTypeOptions,
     vehicleTypeWeightOptions,
-    selectedVehicleWeight,
     input3MeasureOptions,
     containerCollectedOptions,
     craneMeasure,
+    input4Serials,
+    containerConnectivity,
+    containerClass,
+    workplanMode
   } = filterState;
 
   const { Locations } = useSelector((state) => state.locationReducer);
@@ -193,7 +195,7 @@ function Detail({
     });
 
   const newOptions1 = containerMeasureOptions?.map((el) => {
-    if (el?.name?.toLowerCase().includes("fullness")) {
+    if (el?.name?.toLowerCase().includes("fill")) {
       return {
         ...el,
         options: containerFullnessOptions,
@@ -201,13 +203,6 @@ function Detail({
       };
     }
 
-    if (el?.name?.toLowerCase().includes("type")) {
-      return {
-        ...el,
-        options: containerTypeOptions,
-        showOnlyName: "selectContainerTypeOptions",
-      };
-    }
     if (el?.name?.toLowerCase().includes("status")) {
       return {
         ...el,
@@ -218,9 +213,22 @@ function Detail({
     if (el?.name?.toLowerCase().includes("type")) {
       return {
         ...el,
-        options: liftTypeOptions,
-        showOnlyName: "selectLiftTypeOptions",
-        singleSelect: true,
+        options:
+          (allContainerType?.results &&
+            allContainerType?.results.map((el) => ({
+              name: el?.name,
+              value: el?.name,
+            }))) ??
+          [],
+
+        showOnlyName: "selectContainerTypeOptions",
+      };
+    }
+    if (el?.name?.toLowerCase().includes("connectivity")) {
+      return {
+        ...el,
+        options: containerConnectivity,
+        showOnlyName: "selectedContainerConnectivity",
       };
     }
     return el;
@@ -248,7 +256,7 @@ function Detail({
           singleSelect: true,
         };
       }
-      if (el?.name?.toLowerCase().includes("Dumpster")) {
+      if (el?.name?.toLowerCase().includes("dumpster")) {
         return {
           ...el,
           options: serialsList,
@@ -258,33 +266,57 @@ function Detail({
       }
       return el;
     });
-  const newOptions4 = craneMeasure.map((el) => {
-    if (el?.name?.toLowerCase().includes("status")) {
-      return {
-        ...el,
-        options: containerCollectedOptions,
+  const newOptions4 = !craneMeasure
+    ? []
+    : craneMeasure.map((el) => {
+        if (el?.name?.toLowerCase().includes("dumpster")) {
+          return {
+            ...el,
+            options: input4Serials,
+            showOnlyName: "selectSerial",
+          };
+        }
+        if (el?.name?.toLowerCase().includes("color")) {
+          return {
+            ...el,
+            options: binColorOptions,
 
-        showOnlyName: "selectLiftStatusOptions",
-      };
-    }
-    if (el?.name?.toLowerCase().includes("type")) {
-      return {
-        ...el,
-        options: liftTypeOptions,
-        showOnlyName: "selectLiftTypeOptions",
-        singleSelect: true,
-      };
-    }
-    if (el?.name?.toLowerCase().includes("Dumpster")) {
-      return {
-        ...el,
-        options: serialsList,
+            showOnlyName: "selectBinColorOptions",
+          };
+        }
+        if (el?.name?.toLowerCase().includes("status")) {
+          return {
+            ...el,
+            options: containerCollectedOptions,
 
-        showOnlyName: "selectSerial",
-      };
-    }
-    return el;
-  });
+            showOnlyName: "selectLiftStatusOptions",
+          };
+        }
+        if (el?.name?.toLowerCase().includes("type")) {
+          return {
+            ...el,
+            options: liftTypeOptions,
+            showOnlyName: "selectLiftTypeOptions",
+            singleSelect: true,
+          };
+        }
+        if (el?.name?.toLowerCase().includes("class")) {
+          return {
+            ...el,
+            options: containerClass,
+            showOnlyName: "selectedContainerClass",
+          };
+        }
+
+        return el;
+      });
+  console.log(
+    "newOptions2",
+    newOptions2,
+    active,
+    activeData,
+    stateDashboardType
+  );
   const newOptions3 = truckWeightMeasureOptions?.map((el) => {
     if (el?.value === "vehicleType") {
       return {
@@ -326,7 +358,7 @@ function Detail({
         ? newOptions3[0]?.name
         : stateDashboardType === "truck"
         ? newOptions[0]?.name
-        : stateDashboardType === "crane"
+        : stateDashboardType === "input4"
         ? newOptions4[0]?.name
         : newOptions1[0]?.name
     );
@@ -339,7 +371,7 @@ function Detail({
         ? newOptions3
         : stateDashboardType === "truck"
         ? newOptions
-        : stateDashboardType === "crane"
+        : stateDashboardType === "input4"
         ? newOptions4
         : newOptions1;
     const defaultValue =
@@ -349,19 +381,20 @@ function Detail({
         ? newOptions3[0]
         : stateDashboardType === "truck"
         ? newOptions[0]
-        : stateDashboardType === "crane"
+        : stateDashboardType === "input4"
         ? newOptions4[0]
         : newOptions1[0];
-    setActiveData(opt.find((el) => el?.name === active) ?? defaultValue);
+    setActiveData(
+      opt.find((el) => el?.name.toLowerCase() === active.toLowerCase()) ??
+        defaultValue
+    );
   }, [stateDashboardType, active]);
-
-  console.log("activeData", activeData, stateDashboardType);
 
   return (
     <Box>
       <Box margin={"12px 0"}>
         <Typography1>
-          {stateDashboardType === "crane"
+          {stateDashboardType === "input4"
             ? translate("Dumpster Info")
             : stateDashboardType === "weightDisposal"
             ? translate("Weight Info")
@@ -407,15 +440,17 @@ function Detail({
                 }}
               />
             ))
-          : stateDashboardType === "crane"
+          : stateDashboardType === "input4"
           ? newOptions4.map((d) => (
-              <StyledChip
-                label={translate(d?.name)}
-                active={active === d?.name}
-                onClick={() => {
-                  setActive(d?.name);
-                }}
-              />
+              <>
+                <StyledChip
+                  label={translate(d?.name)}
+                  active={active === d?.name}
+                  onClick={() => {
+                    setActive(d?.name);
+                  }}
+                />
+              </>
             ))
           : newOptions1.map((d) => (
               <StyledChip
@@ -437,6 +472,7 @@ function Detail({
           overflow={"auto"}
           maxWidth={"820px"}
         >
+          {console.log("activeData==>", activeData)}
           {activeData &&
             activeData.options &&
             activeData?.options
@@ -489,9 +525,9 @@ function Detail({
                         variant="body1"
                         style={{ wordBreak: "break-word" }}
                       >
-                        {item?.value
-                          ? translate(item?.value).toUpperCase()
-                          : translate(item?.name)}
+                        {item?.name
+                          ? translate(item?.name).toUpperCase()
+                          : translate(item?.value)}
                       </Typography3>
                       {selected && (
                         <CheckCircle
@@ -530,12 +566,12 @@ function Detail({
                           margin: "0 auto",
                         }}
                       >
-                        {translate(item?.value ?? item?.name).slice(0, 12)}{" "}
-                        {item?.value
-                          ? item?.value.length >= 12
+                        {translate(item?.name ?? item?.value).slice(0, 12)}{" "}
+                        {item?.name
+                          ? item?.name.length >= 12
                             ? "..."
                             : ""
-                          : item?.name.length >= 12
+                          : item?.value.length >= 12
                           ? "..."
                           : ""}
                       </Typography>

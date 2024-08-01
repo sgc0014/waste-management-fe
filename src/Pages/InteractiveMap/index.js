@@ -17,6 +17,9 @@ function Dashboard() {
     editWorkplan,
     isCompareMode,
   } = useSelector((state) => state.workplanReducer);
+  const {
+    placeActiveTab
+  } = useSelector((state) => state.mapReducer);
   console.log("editWorkplan", editWorkplan);
 
   const { containers, searchValue, searchMode, loading } = useSelector(
@@ -26,27 +29,27 @@ function Dashboard() {
   useEffect(() => {
     dispatch(setWorkplanAllFilter({
       selectedWorkplan: null,
-      selectedWorkplanCountainers: []
+      selectedWorkplanCountainers: [],
+      plannedContainerCount:0
     }))
   }, [])
 
   useEffect(() => {
-    dispatch(getAllSitesWithLimitedData());
-    dispatch(getAllRegionWithLimitedData());
-    dispatch(getAllCitiesWithLimitedData());
-    dispatch(getAllZonesWithLimitedData());
-    dispatch(getAllZonesWithLimitedData());
+    dispatch(getAllSitesWithLimitedData(placeActiveTab));
+    dispatch(getAllRegionWithLimitedData(placeActiveTab));
+    dispatch(getAllCitiesWithLimitedData(placeActiveTab));
+    dispatch(getAllZonesWithLimitedData(placeActiveTab));
     getContainerTypeLimited()
-        .then((response) => {
-          dispatch({
-            type: ALL_CONTAINER_TYPE,
-            payload: response?.data,
-          });
-        })
-        .catch((error) => {
+      .then((response) => {
+        dispatch({
+          type: ALL_CONTAINER_TYPE,
+          payload: response?.data,
         });
-  }, [])
-  
+      })
+      .catch((error) => {
+      });
+  }, [placeActiveTab])
+
 
 
   return (

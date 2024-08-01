@@ -3,6 +3,7 @@ import {
   GET_ALL_VEHICLE_TYPES,
   GET_ALL_VEHICLE_GROUPS,
   GET_SINGLE_VEHICLE,
+  GET_SINGLE_VEHICLE_TYPE,
   GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE,
   DELETE_SINGLE_VEHICLES_TYPE,
   DELETE_MULTIPLE_VEHICLES_TYPE,
@@ -30,7 +31,8 @@ import {
   REMOVE_ALL_VEHICLE_TYPE,
   SET_DRIVER_PASSWORD,
   GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
-  GET_ALL_VEHICLE_MANUFACTURER
+  GET_ALL_VEHICLE_MANUFACTURER,
+  ALL_DISPOSAL_TYPE
 } from '../Action/types.js';
 
 const initialState = {
@@ -41,6 +43,7 @@ const initialState = {
   addNewVehicleTypeSucess: {},
   allVehicleGroup: {},
   singleVehicle: {},
+  singleVehicleType: {},
   successUpdatedVehicleType: {},
   deletedSingleVehicleType: {},
   deletedSelectedVehicles: {},
@@ -52,11 +55,17 @@ const initialState = {
   vehicleSchedule: [],
   getVehicleListRequestFail: false,
   DriverPassword: {},
-  allVehicleManufacturer: []
+  allVehicleManufacturer: [],
+  allDisposalType: [],
 };
 
 const fleetReducer = (state = initialState, action) => {
   switch (action.type) {
+    case ALL_DISPOSAL_TYPE:
+      return {
+        ...state,
+        allDisposalType: action.payload,
+      };
     case GET_ALL_VEHICLES_TYPES:
       return {
         ...state,
@@ -122,6 +131,11 @@ const fleetReducer = (state = initialState, action) => {
         currentAction: action.type
       };
 
+    case GET_SINGLE_VEHICLE_TYPE:
+      return {
+        ...state,
+        singleVehicleType: action.payload,
+      };
     case GET_SINGLE_VEHICLE:
       return {
         ...state,

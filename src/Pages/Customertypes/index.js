@@ -35,14 +35,14 @@ import {
   getZoneGroupList,
   getAllZonesWithLimitedData,
 } from "../../Redux/Action/zoneAction.js";
-import { CheckIsItAccessible } from "../../Helper.js";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper.js";
 import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { GET_SUCCESS_ADDED_CUSTOMER } from "../../Redux/Action/types.js";
-import { getLanguageBasedAlignmentTable } from "@/helpers/common.js";
+import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
 
 let PageSize = 10;
 function Customertypes() {
@@ -245,6 +245,14 @@ function Customertypes() {
   }, [successUpdatedCustomerType]);
 
   const handleSaveCustomer = (buttonType) => {
+    if (containsForbiddenSymbols(CustName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     setButtonType(buttonType);
     let requiredCheck = false;
     if (CustName === "") {
@@ -702,8 +710,16 @@ function Customertypes() {
                   </Form.Label>
                   <Form.Control
                     type="name"
-                    placeholder="Name_Here"
-                    onChange={(e) => setCustName(e.target.value)}
+                    placeholder={translate("Name_Here")}
+                    onChange={(e) => {
+                      if (containsForbiddenSymbols(e.target.value)) {
+                        toast.error(
+                          translate(
+                            "Forbidden symbol detected in name. Please remove it"
+                          )
+                        );
+                      }
+                      setCustName(e.target.value)}}
                     value={CustName}
                     readOnly={ActionType === "view"}
                   />

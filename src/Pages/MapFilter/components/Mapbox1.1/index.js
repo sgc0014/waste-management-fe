@@ -193,7 +193,8 @@ const CustomMarker = (props) => {
         ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
         : "BEGIN";
       const { data } = await axios1.get(`/api/preview_bin/${id}`, {
-        params: { preview_bin_lift_status: liftStatus },
+        params: { preview_bin_lift_status: liftStatus,
+         },
       });
       setLoading(false);
       if (!isEmpty(data)) {
@@ -429,6 +430,7 @@ const ContainerMarker = (props) => {
           onCloseClick={() => {
             handleClickContainer(null);
           }}
+          
           position={{ lat, lng }}
         >
           <Box>
@@ -442,7 +444,7 @@ const ContainerMarker = (props) => {
                   style={{ cursor: "pointer" }}
                   color={"purple"}
                 >
-                  {Number(containerAllDetails?.CONTAINER_NAME)}
+                  {(containerAllDetails?.CONTAINER_NAME)}
                 </Typography>
               </Typography>
             </Box>
@@ -821,7 +823,7 @@ const CityMarker = (props) => {
           <table>
             <tr>
               <th>
-                <StyledTypo>Truck No</StyledTypo>
+                <StyledTypo>{translate('Truck No')}</StyledTypo>
               </th>
               <td>
                 <Content>{data?.PLATE_ID}</Content>
@@ -829,7 +831,7 @@ const CityMarker = (props) => {
             </tr>
             <tr>
               <th>
-                <StyledTypo>Lift Count</StyledTypo>
+                <StyledTypo>{translate('Lift Count')}</StyledTypo>
               </th>
               <td>
                 <Content>{data?.LIFT_COUNT}</Content>
@@ -933,7 +935,7 @@ export default function Index() {
 
   const [radiusCircle, setRadiusCircle] = React.useState(1000);
 
-  const [zoom, setZoom] = React.useState(6);
+  const [zoom, setZoom] = React.useState(7);
   const [center, setCenter] = React.useState({
     lat: 32.0879994,
     lng: 34.7622266,
@@ -948,6 +950,8 @@ export default function Index() {
   const [containersMarkerList, setContainersMarkerList] = React.useState([]);
   const [newVechiles, setNewVechiles] = React.useState([]);
   const [gpsIds, setGpsIds] = React.useState([]);
+  const [expandedTab, setExpandedTab] = React.useState(['panel1','panel2','panel3']);
+
 
   const [polygons, setPolygon] = React.useState([]);
   const [polygonObj, setPolygonObj] = React.useState(null);
@@ -964,7 +968,7 @@ export default function Index() {
 
   const { isLoaded } = useJsApiLoader({
     id: "google-map-script",
-    googleMapsApiKey: "AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU",
+    googleMapsApiKey: "AIzaSyCV5mF-zT8IYNoloaQLUEUpIYJd908SCgU",
   });
 
   const {
@@ -989,19 +993,19 @@ export default function Index() {
     selectedTruckWeightDetail,
     activeMapTab,
     lastOpenActiveMapTab,
-    containerSelectedFill
+    containerSelectedFill,
+    zonePolygons,
+    containerRangeSymbol
   } = useSelector((state) => state.mapReducer);
 
-React.useEffect(() => {
- dispatch(onFetchContainerStart())
-}, [containerSelectedFill])
 
-
- const setContainerSelectedFill = (value)=>{
-    dispatch(setAllFilter({
-      containerSelectedFill:value
-    }))
-  }
+  const setContainerSelectedFill = (value) => {
+    dispatch(
+      setAllFilter({
+        containerSelectedFill: value,
+      })
+    );
+  };
   const { selectedWorkplanCountainers } = useSelector(
     (state) => state.workplanReducer
   );
@@ -1136,7 +1140,7 @@ React.useEffect(() => {
     } else {
       setGpsIds([]);
     }
-  }, [vehicleList,lastOpenActiveMapTab]);
+  }, [vehicleList, lastOpenActiveMapTab]);
 
   React.useEffect(() => {
     if (truckWeightListData) {
@@ -1152,7 +1156,7 @@ React.useEffect(() => {
     } else {
       setTruckWeightList([]);
     }
-  }, [truckWeightListData,lastOpenActiveMapTab]);
+  }, [truckWeightListData, lastOpenActiveMapTab]);
 
   /* Sending the message to web socker every 5 sec to get latest lat lng */
   React.useEffect(() => {
@@ -1180,12 +1184,18 @@ React.useEffect(() => {
       !!lastJsonMessage?.result.length &&
       !isEmpty(lastJsonMessage?.result[0]?.telemetry)
     ) {
+      console.log('lastJsonMessage?.result[0]?.telemetry',lastJsonMessage?.result[0]?.telemetry)
       setCurrentLatLng(
-        lastJsonMessage?.result.map((el) => ({
+        lastJsonMessage?.result.map((el) => (
+          el?.telemetry["position.latitude"] ?
+          {
           id: el?.id,
           latitude: el?.telemetry["position.latitude"]?.value,
           longitude: el?.telemetry["position.longitude"]?.value,
-        }))
+        }
+        :el
+        
+        ))
       );
     }
   }, [lastJsonMessage, readyState]);
@@ -1210,7 +1220,7 @@ React.useEffect(() => {
     } else {
       setVechilesList([]);
     }
-  }, [plate_event,lastOpenActiveMapTab]);
+  }, [plate_event, lastOpenActiveMapTab]);
 
   React.useEffect(() => {
     if (searchPolygon) {
@@ -1270,7 +1280,66 @@ React.useEffect(() => {
     } else {
       setPolygonObj([]);
     }
-  }, [searchPolygon,lastOpenActiveMapTab]);
+  }, [searchPolygon, lastOpenActiveMapTab]);
+  React.useEffect(() => {
+    if (zonePolygons) {
+      if (zonePolygons?.geometry) {
+        let obj;
+        if (zonePolygons?.geometry?.type === "MultiPolygon") {
+          let coordinates =
+            zonePolygons?.geometry?.coordinates.flat();
+          let coordArr = [];
+          let collection = [];
+          collection = coordinates.map((polygon) =>
+            polygon.map((ring) => ({
+              lat: ring[1],
+              lng: ring[0],
+            }))
+          );
+          console.log("collection", collection);
+          obj = {
+            type: "multi",
+            data: collection,
+          };
+        } else {
+          let coordinates =
+            zonePolygons?.geometry?.coordinates[0] ?? [];
+          let coordArr = [];
+          if (zonePolygons?.geometry) {
+            if (!!coordinates.length) {
+              coordinates.map((coordinate) =>
+                coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+              );
+            }
+          } else {
+            let coordinates =
+              zonePolygons?.geometry?.coordinates[0] ?? [];
+            let coordArr = [];
+            if (zonePolygons?.geometry) {
+              if (!!coordinates.length) {
+                coordinates.map((coordinate) =>
+                  coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+                );
+              }
+            } else {
+              coordArr = zonePolygons?.geometry?.CITY_POLYGON;
+            }
+            return coordArr;
+          }
+          obj = {
+            type: "single",
+            data: coordArr,
+          };
+        }
+
+        setPolygonObj(obj);
+      } else {
+        setPolygonObj([]);
+      }
+    } else {
+      setPolygonObj([]);
+    }
+  }, [zonePolygons]);
 
   console.log("coordArr", polygons, polygonObj);
 
@@ -1290,7 +1359,7 @@ React.useEffect(() => {
     } else {
       setContainersLiftsList([]);
     }
-  }, [containerLifts,lastOpenActiveMapTab]);
+  }, [containerLifts, lastOpenActiveMapTab]);
 
   React.useEffect(() => {
     if (containerlist) {
@@ -1320,7 +1389,7 @@ React.useEffect(() => {
       setContainersList([]);
       setContainersMarkerList([]);
     }
-  }, [containerlist,lastOpenActiveMapTab]);
+  }, [containerlist, lastOpenActiveMapTab]);
   console.log("containerMarker", containersMarkerList);
 
   React.useEffect(() => {
@@ -1380,6 +1449,7 @@ React.useEffect(() => {
   const filterState = useSelector((state) => state.mapReducer);
 
   console.log("mapSelectedCity", mapSelectedCity, polygons);
+  const { Cities } =  useSelector((state) => state.cityReducer);
 
   const handleVehicleClick = async (vehicle) => {
     setMapLoading(true);
@@ -1389,19 +1459,29 @@ React.useEffect(() => {
       const finalCity = !!filterState?.destinations.length
         ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
         : undefined;
+      const finalCityId = !!Cities.length
+        ? Cities.map(d => d?.id).reduce((f, s) => `${f}','${s}`)
+        : undefined;
       const cityQuery = mapSelectedCity
         ? mapSelectedCity?.name
           ? "'" + mapSelectedCity?.name + "'"
           : undefined
         : "'" + finalCity + "'";
+      const cityQueryId = mapSelectedCity
+        ? mapSelectedCity?.id
+          ? "'" + mapSelectedCity?.id + "'"
+          : undefined
+        : "'" + finalCityId + "'";
 
       const { data: mapRoute } = await axios1.get(`/api/event_route`, {
         params: {
-          cid: authState?.AuthData?.user_id ?? undefined,
+          cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
           occurence_from: dateFrom,
           occurence_to: dateFrom,
           plate_id_list: `'${vehicle}'`,
           city: cityQuery,
+          city_id_list: cityQueryId  ,
+
           lat: !cityQuery ? mapSelectedCity?.lat : undefined,
           lng: !cityQuery ? mapSelectedCity?.lng : undefined,
           distance: !cityQuery ? radiusCircle : undefined,
@@ -1555,6 +1635,8 @@ React.useEffect(() => {
             params: {
               latitude: formattedCity?.geometry?.location?.lat() ?? "",
               longitude: formattedCity?.geometry?.location?.lng() ?? "",
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
             },
           }
         );
@@ -1566,7 +1648,7 @@ React.useEffect(() => {
             params: {
               page: 1,
               offset: 9999999,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               city_list: res[0]?.city_name,
               occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
               occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
@@ -1584,16 +1666,25 @@ React.useEffect(() => {
                 link_city: cityId?.id,
                 page: 0,
                 page_size: 9999999 ?? 0,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
               },
             });
             if (data?.results && data?.results.length) {
               const finalContainer = data?.results
                 ?.map((elem) => elem?.container_id)
                 .reduce((f, s) => `${f}','${s}`);
+              const finalContainerIds = data?.results
+                ?.map((elem) => elem?.id)
+                .reduce((f, s) => `${f}','${s}`);
 
               const [containerSensorResponse] = await Promise.all([
                 axios1.post(`/api/container/latest_container_details`, {
                   imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+    container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+    cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
+
                 }),
               ]);
               let containerSensorData = containerSensorResponse?.data ?? [];
@@ -1689,7 +1780,7 @@ React.useEffect(() => {
           `/api/radius_event_data_by_lat_lng`,
           {
             params: {
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
               occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
               occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
               lat: formattedCity?.geometry?.location?.lat() ?? "",
@@ -1707,6 +1798,8 @@ React.useEffect(() => {
                 latitude: formattedCity?.geometry?.location?.lat() ?? "",
                 longitude: formattedCity?.geometry?.location?.lng() ?? "",
                 distance: radiusCircle,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
               },
             }
           );
@@ -1717,6 +1810,10 @@ React.useEffect(() => {
             const [containerSensorResponse] = await Promise.all([
               axios1.post(`/api/container/latest_container_details`, {
                 imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+
+              cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
+                
               }),
             ]);
             let containerSensorData = containerSensorResponse?.data ?? [];
@@ -1818,7 +1915,7 @@ React.useEffect(() => {
           params: {
             page: 1,
             offset: 9999999,
-            cid: authState?.AuthData?.user_id ?? undefined,
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
             city_list: selectedData?.name,
             occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
             occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
@@ -1881,15 +1978,24 @@ React.useEffect(() => {
               0,
               99999
             ),
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
           },
         });
         const finalContainer = data?.results
           ?.map((elem) => elem?.container_id)
           .reduce((f, s) => `${f}','${s}`);
-
+        
+        const finalContainerIds = data?.results
+          ?.map((elem) => elem?.id)
+          .reduce((f, s) => `${f}','${s}`);
         const [containerSensorResponse] = await Promise.all([
           axios1.post(`/api/container/latest_container_details`, {
             imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+    container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+    cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
+
           }),
         ]);
         let containerSensorData = containerSensorResponse?.data ?? [];
@@ -1918,6 +2024,8 @@ React.useEffect(() => {
               0,
               99999
             ),
+            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
           },
         });
 
@@ -1980,6 +2088,10 @@ React.useEffect(() => {
       `/api/container/latest_container_details`,
       {
         imei: "'" + (cont?.container_id ?? cont?.CONTAINER_ID) + "'",
+    container_ids:cont?.id ? "'" + (cont?.id ) + "'" : undefined,
+    cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
+
       }
     );
     if (data && !!data.length) {
@@ -2045,10 +2157,14 @@ React.useEffect(() => {
     setMapSelectedCity(null);
     setZoom(6);
     setLineCoord([]);
-    setContainersMarkerList(containersMarkerList.map(d=>({...d,show:true})))
-    setContainersLiftsList(containersLiftsList.map(d=>({...d,show:true})))
-    setTruckWeightList(truckWeightlist.map(d=>({...d,show:true})))
-    setContainerSelectedFill('')
+    setContainersMarkerList(
+      containersMarkerList.map((d) => ({ ...d, show: true }))
+    );
+    setContainersLiftsList(
+      containersLiftsList.map((d) => ({ ...d, show: true }))
+    );
+    setTruckWeightList(truckWeightlist.map((d) => ({ ...d, show: true })));
+    setContainerSelectedFill("");
 
     dispatch(
       setAllFilter({
@@ -2065,8 +2181,7 @@ React.useEffect(() => {
         searchMode: "country",
         searchType: "All",
         containerPageData: false,
-        selectedTruckWeightDetail: [], 
-                                                             
+        selectedTruckWeightDetail: [],
       })
     );
 
@@ -2080,8 +2195,7 @@ React.useEffect(() => {
     dispatch(onFetchWorkplanStart(undefined, 1, 10, "All"));
 
     handleVehicleClick(null);
-   
-   
+
     dispatch(filterDestinationStart());
   };
 
@@ -2090,12 +2204,13 @@ React.useEffect(() => {
   }
 
   return (
-    <Card>
+    <Card style={{ position: "relative" }}>
       <Header
-        containerSelectedFill={containerSelectedFill} 
+        expanded={expandedTab} setExpanded={setExpandedTab}
+        containerSelectedFill={containerSelectedFill}
         setContainerSelectedFill={setContainerSelectedFill}
         activeMapTab={activeMapTab}
-        setActiveMapTab={()=>{}}
+        setActiveMapTab={() => {}}
         setContainersLiftsList={setContainersLiftsList}
         containersLiftsList={containersLiftsList}
         selectedCity={selectedCity}
@@ -2141,7 +2256,8 @@ React.useEffect(() => {
         setZoom={setZoom}
       />
 
-      {(lastOpenActiveMapTab === null || lastOpenActiveMapTab === "mapFilter") && (
+      {(lastOpenActiveMapTab === null ||
+        lastOpenActiveMapTab === "mapFilter") && (
         <FilterMap
           center={center}
           zoom={zoom}
@@ -2177,72 +2293,67 @@ React.useEffect(() => {
           selectedMarker={selectedMarker}
           setSelectedMarker={setSelectedMarker}
           route={route}
-        
         />
       )}
-      {( lastOpenActiveMapTab === "container") && (
+      {lastOpenActiveMapTab === "container" && (
         <ContainerMap
-        activeMapTab={activeMapTab}
-
-        center={center}
-        zoom={zoom}
-        onLoad={onLoad}
-        onUnmount={onUnmount}
-        handleZoomChanged={handleZoomChanged}
-        mapLoading={mapLoading}
-        searchMode={searchMode}
-        allMarkers={allMarkers}
-        polygons={polygons}
-        containersList={containersList}
-        containerPins={containerPins}
-        containersMarkerList={containersMarkerList}
-        handleClickContainer={handleClickContainer}
-        containerAllDetails={containerAllDetails}
-        selectedContainer={selectedContainer}
-        workplanList={workplanList}
-        handleSaveExecuteNow={handleSaveExecuteNow}
-        handleSaveExecuteNext={handleSaveExecuteNext}
-        radiusCircle={radiusCircle}
-      
+          activeMapTab={activeMapTab}
+          center={center}
+          zoom={zoom}
+          onLoad={onLoad}
+          onUnmount={onUnmount}
+          handleZoomChanged={handleZoomChanged}
+          mapLoading={mapLoading}
+          searchMode={searchMode}
+          allMarkers={allMarkers}
+          polygons={polygons}
+          containersList={containersList}
+          containerPins={containerPins}
+          containersMarkerList={containersMarkerList}
+          handleClickContainer={handleClickContainer}
+          containerAllDetails={containerAllDetails}
+          selectedContainer={selectedContainer}
+          workplanList={workplanList}
+          handleSaveExecuteNow={handleSaveExecuteNow}
+          handleSaveExecuteNext={handleSaveExecuteNext}
+          radiusCircle={radiusCircle}
         />
       )}
-      {console.log('activeMapTab',activeMapTab)}
-        {( lastOpenActiveMapTab === "workplan") && (
+      {console.log("activeMapTab", activeMapTab)}
+      {lastOpenActiveMapTab === "workplan" && (
         <WorkplanMap
-        activeMapTab={activeMapTab}
-
-        center={center}
-        zoom={zoom}
-        onLoad={onLoad}
-        onUnmount={onUnmount}
-        handleZoomChanged={handleZoomChanged}
-        mapLoading={mapLoading}
-        handleClickContainer={handleClickContainer}
-        containerAllDetails={containerAllDetails}
-        selectedContainer={selectedContainer}
-        workplanList={workplanList}
-        handleSaveExecuteNow={handleSaveExecuteNow}
-        handleSaveExecuteNext={handleSaveExecuteNext}
-        workplanContainerRoute={workplanContainerRoute}
-        workplanRoutePolygon={workplanRoutePolygon}
-        selectedPoint={selectedPoint}
-        setSelectedPoint={setSelectedPoint}
+          activeMapTab={activeMapTab}
+          center={center}
+          zoom={zoom}
+          onLoad={onLoad}
+          onUnmount={onUnmount}
+          handleZoomChanged={handleZoomChanged}
+          mapLoading={mapLoading}
+          handleClickContainer={handleClickContainer}
+          containerAllDetails={containerAllDetails}
+          selectedContainer={selectedContainer}
+          workplanList={workplanList}
+          handleSaveExecuteNow={handleSaveExecuteNow}
+          handleSaveExecuteNext={handleSaveExecuteNext}
+          workplanContainerRoute={workplanContainerRoute}
+          workplanRoutePolygon={workplanRoutePolygon}
+          selectedPoint={selectedPoint}
+          setSelectedPoint={setSelectedPoint}
         />
       )}
-        {( lastOpenActiveMapTab === "truck") && (
+      {lastOpenActiveMapTab === "truck" && (
         <TruckWeightMap
-        activeMapTab={activeMapTab}
-
-        center={center}
-        zoom={zoom}
-        onLoad={onLoad}
-        onUnmount={onUnmount}
-        handleZoomChanged={handleZoomChanged}
-        mapLoading={mapLoading}
-        truckWeightlist={truckWeightlist}
-        handleClickTruckWeight={handleClickTruckWeight}
-        selectedTruckWeight={selectedTruckWeight}
-        polygonObj={polygonObj}
+          activeMapTab={activeMapTab}
+          center={center}
+          zoom={zoom}
+          onLoad={onLoad}
+          onUnmount={onUnmount}
+          handleZoomChanged={handleZoomChanged}
+          mapLoading={mapLoading}
+          truckWeightlist={truckWeightlist}
+          handleClickTruckWeight={handleClickTruckWeight}
+          selectedTruckWeight={selectedTruckWeight}
+          polygonObj={polygonObj}
         />
       )}
     </Card>

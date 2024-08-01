@@ -32,26 +32,110 @@ import {
   UPDATE_ALL_VEHICLE,
   SET_DRIVER_PASSWORD,
   GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
+  ALL_VEHICLE_GROUP_LIMITED,
+  GET_LINKED_VEHICLE,
 } from "./types.js";
+import {  toast } from "react-toastify";
+import { API }  from "../../axiosConfig";
+
+export const handleDownloadCsv = async (setExporting) => {
+  try {
+    if(setExporting){
+      setExporting(true)
+    }
+    const {data} = await axios.post(`fleet/exportAllVehiclesCsv/ 
+    `);
+    window.open(API +`fleet/download_file/${data?.file_name}`, "_blank");
+   
+    if(setExporting){
+      setExporting(false)
+    }
+    toast.success('File downloaded')
+
+  } catch (error) {
+    console.error('Error downloading CSV:', error);
+    toast.error('Something went wrong.')
+    if(setExporting){
+      setExporting(false)
+    }
+  }
+};
 
 // Get all vehicles
 export const getAllVehicles =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "",filterData,listType) =>
     (dispatch) => {
       const pageNo = (page - 1) * page_size;
       let baseurl =
         `/fleet/allVehicles/?` +
         queryString +
         (searchString ? `&q=${searchString}` : ``) +
+        (listType ? `&listType=${listType}` : ``) +
+        (filterData?.siteIds && filterData?.siteIds?.length > 0
+          ? `&site_id=${filterData?.siteIds}`
+          : ``) +
+        (filterData?.city && filterData?.city?.length > 0
+          ? `&city_id=${filterData?.city}`
+          : ``) +
+        (filterData?.zone && filterData?.zone?.length > 0
+          ? `&zone_id=${filterData?.zone}`
+          : ``) +
+        (filterData?.region && filterData?.region?.length > 0
+          ? `&region_id=${filterData?.region}`
+          : ``) +
+        (filterData?.location && filterData?.location?.length > 0
+          ? `&location_id=${filterData?.location}`
+          : ``) +
+        (filterData?.customer_id && filterData?.customer_id?.length > 0
+          ? `&customer=${filterData?.customer_id}`
+          : ``) +
+        (filterData?.region_type && filterData?.region_type?.length > 0
+          ? `&region_type=${filterData?.region_type}`
+          : ``) +
         (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
       axios
         .get(baseurl)
         .then((response) => dispatch(getAllVehiclesResponse(response.data)));
     };
 
-export const getAllVehicleLimited = () => (dispatch) => {
-  axios.get(`/fleet/allVehiclesLimited/`).then((response) => {
+export const getAllVehicleLimited =
+(page, page_size, queryString = "", searchString = "",filterData) =>
+(dispatch) => {
+  const pageNo = (page - 1) * page_size;
+      let baseurl =
+        `/fleet/allVehiclesLimited/?` +
+        queryString +
+        (searchString ? `&q=${searchString}` : ``) +
+        (filterData?.siteIds && filterData?.siteIds?.length > 0
+          ? `&site_id=${filterData?.siteIds}`
+          : ``) +
+        (filterData?.city && filterData?.city?.length > 0
+          ? `&city_id=${filterData?.city}`
+          : ``) +
+        (filterData?.zone && filterData?.zone?.length > 0
+          ? `&zone_id=${filterData?.zone}`
+          : ``) +
+        (filterData?.region && filterData?.region?.length > 0
+          ? `&region_id=${filterData?.region}`
+          : ``) +
+        (filterData?.location && filterData?.location?.length > 0
+          ? `&location_id=${filterData?.location}`
+          : ``) +
+        (filterData?.customer_id && filterData?.customer_id?.length > 0
+          ? `&customer=${filterData?.customer_id}`
+          : ``) +
+        (filterData?.region_type && filterData?.region_type?.length > 0
+          ? `&region_type=${filterData?.region_type}`
+          : ``) +
+        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+
+  axios.get(baseurl).then((response) => {
     return dispatch({ type: ALL_VEHICLE, payload: response.data });
+  });
+};
+export const getAllVehicleGroupLimited = () => (dispatch) => {
+  axios.get(`/fleet/allVehicleGroupLimited/`).then((response) => {
+    return dispatch({ type: ALL_VEHICLE_GROUP_LIMITED, payload: response.data });
   });
 };
 
@@ -59,7 +143,7 @@ export const getAllVehicleLimited = () => (dispatch) => {
 export const getAllVehicleByCustomer =
   (customerIds = []) =>
     (dispatch) => {
-      let baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(",")}`;
+      let baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(",")}/`;
       axios
         .get(baseurl)
         .then((response) => dispatch(getAllVehiclesResponse(response.data)))
@@ -78,7 +162,7 @@ export const getAllVehicleGroupByCustomer =
   (customerIds = []) =>
     (dispatch) =>
       axios
-        .get(`/fleet/allVehicleGroupByCustomer/${customerIds.join(",")}`)
+        .get(`/fleet/allVehicleGroupByCustomer/${customerIds.join(",")}/`)
         .then((response) => {
           dispatch(getAllVehicleGroupsResponse(response.data));
         })
@@ -89,7 +173,7 @@ export const getAllVehicleGroupByCustomer =
 
 // Get all vehicle groups
 export const getAllVehicleGroups =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "",listType='all') =>
     (dispatch) => {
       const pageNo = (page - 1) * page_size;
       axios
@@ -97,6 +181,7 @@ export const getAllVehicleGroups =
           `/fleet/allVehicleGroup/?` +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
+          (listType ? `&listType=${listType}` : ``) +
           (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
         )
         .then((response) => dispatch(getAllVehicleGroupsResponse(response.data)));
@@ -129,7 +214,7 @@ export const getAddedVehicleGroupsResponse = (AddedVehicle) => {
 };
 
 export const allVehicleByCustomer = (customerIds = []) => (dispatch) => {
-  var baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(',')}`;
+  var baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(',')}/`;
   axios.get(baseurl).then((response) => {
     return dispatch({
       type: GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
@@ -144,6 +229,7 @@ export const getAddVehicleGroupErrorResponse = (AddedVehicle) => {
     payload: { status: AddedVehicle.status, data: AddedVehicle.data?.detail },
   };
 };
+
 
 // Get single vehicle group
 export const getSingleVehicleGroup = (id) => (dispatch) =>
@@ -368,12 +454,37 @@ export const setInitialVal = () => (dispatch) => {
   ]);
 };
 
+export const getLinkedVehicle = ({cityIds,zoneIds,siteIds,regionIds, customerIds}) => (dispatch,getState) =>{
+  const {AuthData} = getState().authReducer
+
+  axios
+  .get(`/fleet/allVehicleByPlaces/`,{
+    params: {
+      zone_id: zoneIds && !!zoneIds.length ? zoneIds.join(","):null,
+      city_id: cityIds ? cityIds.join(","):null,
+      site_id: siteIds ? siteIds.join(","):null,
+      region_id: regionIds ? regionIds.join(","):null,
+      customer_id: customerIds && !!customerIds.length ? customerIds.join(",") :
+       AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id: undefined,
+
+    },
+  })
+  .then((response) =>
+    dispatch(getLinkedVehicleSuccess(response?.data?.results))
+  );
+}
+ 
+
+    export const getLinkedVehicleSuccess = (vehicleSchedule) => {
+      return { type: GET_LINKED_VEHICLE, payload: vehicleSchedule };
+    };
 export const getVehicalSchedules = () => (dispatch) =>
   axios
     .get(`/fleet/getVehicleSchedules/`)
     .then((response) =>
       dispatch(getVehicalSchedulesResponse(response?.data?.results))
     );
+
 
 export const getVehicalSchedulesResponse = (vehicleSchedule) => {
   return { type: GET_VEHICLE_SCHEDULE, payload: vehicleSchedule };

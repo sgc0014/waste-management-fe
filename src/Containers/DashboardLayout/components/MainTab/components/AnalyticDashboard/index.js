@@ -56,7 +56,9 @@ function AnalyticDashboard({
   handleFilter,
   handleReset,
   selectedVechile,
-  setSelectedVechile
+  setSelectedVechile,
+  setStateWorkplanMode,
+  stateWorkplanMode
 }) {
   const anchorRef = React.useRef(null);
   const { selectedDate } = useSelector((state) => state.filterReducer);
@@ -109,7 +111,7 @@ function AnalyticDashboard({
           setActiveTab((prev) => (prev === 'analytic' ? null : 'analytic'));
           setTimeout(() => {
             toggleExpand(activeTab ? false : true);
-          }, 600);
+          }, 400);
         }}
         position={'relative'}
         className={clsx(styles.whatBox, {
@@ -161,6 +163,7 @@ function AnalyticDashboard({
               e.stopPropagation()
 
                 handleFilter(e)
+                setActiveTab(null)
               }
                 }
             >
@@ -199,6 +202,8 @@ function AnalyticDashboard({
             }
             search={search}
             setSearch={setSearch}
+            selectedVechile={selectedVechile}
+            setSelectedVechile={setSelectedVechile}
           />
           <Detail
             stateDashboardType={stateDashboardType}
@@ -208,6 +213,8 @@ function AnalyticDashboard({
             setStateGroupBy={setStateGroupBy}
             selectedVechile={selectedVechile}
             setSelectedVechile={setSelectedVechile}
+            setStateWorkplanMode={setStateWorkplanMode}
+            stateWorkplanMode={stateWorkplanMode}
           />
         </Box>
       </Wrapper>

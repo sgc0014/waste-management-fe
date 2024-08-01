@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   Col,
   Row,
@@ -7,23 +7,23 @@ import {
   Button,
   Nav,
   Table,
-  Dropdown
-} from 'react-bootstrap';
-import moment from 'moment';
-import { CheckIsItAccessible, convertFileToBase64 } from '../../Helper.js';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import { AddLocation, CustomizedButton } from '../../Components';
-import { AddGroup, AddType } from '../../Components';
-import Header from '../../Components/Header';
-import { BiSearch } from 'react-icons/bi';
-import { HiFilter } from 'react-icons/hi';
-import addIconColor from '../../assets/images/add-iconColor.svg';
-import csvUpload from '../../assets/images/csv-upload.svg';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import '../../Css/LocationTable.css';
-import CustomPagination from '../../CustomPagination';
-import { useDispatch, useSelector } from 'react-redux';
+  Dropdown,
+} from "react-bootstrap";
+import moment from "moment";
+import { CheckIsItAccessible, convertFileToBase64 } from "../../Helper.js";
+import "bootstrap/dist/css/bootstrap.min.css";
+import { AddLocation, CustomizedButton } from "../../Components";
+import { AddGroup, AddType } from "../../Components";
+import Header from "../../Components/Header";
+import { BiSearch } from "react-icons/bi";
+import { HiFilter } from "react-icons/hi";
+import addIconColor from "../../assets/images/add-iconColor.svg";
+import csvUpload from "../../assets/images/csv-upload.svg";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import "../../Css/LocationTable.css";
+import CustomPagination from "../../CustomPagination";
+import { useDispatch, useSelector } from "react-redux";
 import {
   getLocationTypesList,
   getLocationDetail,
@@ -32,41 +32,60 @@ import {
   setInitialVal,
   deleteLocationByModelId,
   deleteSelectedLocations,
-  getAllCreatedByLocation
-} from '../../Redux/Action/locationAction';
-import { getAllCustomerNamesList } from '../../Redux/Action/userAction';
-import LayoutContainer from '../../Containers/LayoutContainer';
-import useDebounce from '../../Components/useDebounce/useDebounce';
-import { updateLocationDetail } from './../../Redux/Action/locationAction';
-import { validateLocationDetails } from '../../helpers/Validation';
-import AddLocationModal from './AddLocationModal';
-import DeleteAllLocationModal from './DeleteAllLocationModal';
-import DeleteLocationModal from './DeleteLocationModal';
-import EditLocationModal from './EditLocationModal';
-import FilterLocationModal from './FilterLocationModal';
-import ViewLocationModal from './ViewLocationModal';
+  getAllCreatedByLocation,
+  handleDownloadCsv,
+} from "../../Redux/Action/locationAction";
+import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
+import LayoutContainer from "../../Containers/LayoutContainer";
+import useDebounce from "../../Components/useDebounce/useDebounce";
+import { updateLocationDetail } from "./../../Redux/Action/locationAction";
+import DeleteAllLocationModal from "./DeleteAllLocationModal";
+import DeleteLocationModal from "./DeleteLocationModal";
+import EditLocationModal from "./EditLocationModal";
+import FilterLocationModal from "./FilterLocationModal";
+import ViewLocationModal from "./ViewLocationModal";
 import {
   EDIT_LOCATION_FAILED,
-  EDIT_LOCATION_SUCCESS
-} from '../../Redux/Action/types.js';
-import AddLocationTypeModal from './../LocationTypes/AddLocationTypeModal';
-import UploadCSV from '../../Components/CSV/UploadCSV.js';
-import { ImportCSV } from '../../Components/CSV/ImportCSV.js';
-import axios from 'axios';
-import axios1 from '../../axiosConfig.js';
-import { SuccessCSV } from '../../Components/CSV/SuccessCSV.js';
-import { ErrorCSV } from '../../Components/CSV/ErrorCSV.js';
-import { CSVModule } from '../../Components/CSV/CSVModule.js';
-import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common.js';
-import { Arrow } from '../../Components/Arrow.js';
-import { getAllCities, getAllCitiesWithLimitedData } from '@/Redux/Action/cityAction.js';
-import { getAllZones, getAllZonesWithLimitedData } from '@/Redux/Action/zoneAction.js';
-import { getAllRegion, getAllRegionWithLimitedData } from '@/Redux/Action/regionAction.js';
-import { getAllSites, getAllSitesWithLimitedData } from '@/Redux/Action/siteAction.js';
+  EDIT_LOCATION_SUCCESS,
+} from "../../Redux/Action/types.js";
+import AddLocationTypeModal from "./../LocationTypes/AddLocationTypeModal";
+import UploadCSV from "../../Components/CSV/UploadCSV.js";
+import { ImportCSV } from "../../Components/CSV/ImportCSV.js";
+import axios from "axios";
+import axios1 from "../../axiosConfig.js";
+import { SuccessCSV } from "../../Components/CSV/SuccessCSV.js";
+import { ErrorCSV } from "../../Components/CSV/ErrorCSV.js";
+import { CSVModule } from "../../Components/CSV/CSVModule.js";
+import {
+  getLanguageBasedAlignmentTable,
+  translate,
+} from "../../helpers/common.js";
+import { Arrow } from "../../Components/Arrow.js";
+import {
+  getAllCities,
+  getAllCitiesWithLimitedData,
+} from "@/Redux/Action/cityAction.js";
+import {
+  getAllZones,
+  getAllZonesWithLimitedData,
+} from "@/Redux/Action/zoneAction.js";
+import {
+  getAllRegion,
+  getAllRegionWithLimitedData,
+} from "@/Redux/Action/regionAction.js";
+import {
+  getAllSites,
+  getAllSitesWithLimitedData,
+} from "@/Redux/Action/siteAction.js";
+import { getAllVehicleLimited } from "@/Redux/Action/fleetAction.js";
+import ListTab from "@/Components/ListTab.js";
+import useDocumentGeneration from "@/hooks/useDocumentGeneration.js";
 let PageSize = 10;
 
 function Location() {
   const dispatch = useDispatch();
+  const { generateDoc, pendingProcess } = useDocumentGeneration(`location/exportAllLocationsCsv/`, `location/task_status/` ,`location/download_file/`);
+
 
   const {
     allLocation,
@@ -76,7 +95,7 @@ function Location() {
     successSelectedDeleteLocation,
     successAddLocation,
     createdByLocationList,
-    allLocationGroup
+    allLocationGroup,
   } = useSelector((state) => state.locationReducer);
 
   const [typeModalStatus, setTypeModalStatus] = useState(false);
@@ -120,53 +139,57 @@ function Location() {
     useState(false);
   const [selectAllLocation, setSelectAllLocation] = useState(false);
   const [showPopup, setshowPopup] = useState(false);
-  const [coords, setcoords] = useState({ lat: '', lng: '' });
+  const [coords, setcoords] = useState({ lat: "", lng: "" });
   const [currentPage, setCurrentPage] = useState(1);
-  const [editId, setEditId] = useState('');
-  const [locationGroup, setLocationGroup] = useState('');
+  const [editId, setEditId] = useState("");
+  const [locationGroup, setLocationGroup] = useState("");
   const [CheckboxList, setCheckboxList] = useState([]);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedLocation, setSelectedLocation] = useState([]);
-  const [AddLocationBtnType, setAddLocationBtnType] = useState('');
-  const [LocationTypeFilter, setLocationTypeFilter] = useState('');
-  const [CreatedByFilter, setCreatedByFilter] = useState('');
+  const [AddLocationBtnType, setAddLocationBtnType] = useState("");
+  const [LocationTypeFilter, setLocationTypeFilter] = useState("");
+  const [CreatedByFilter, setCreatedByFilter] = useState("");
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [FilterModal, setFilterModal] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [active, setActive] = useState('all');
+
+
   const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
     useState([]);
   const [LocationCreatedByFilter, setLocationCreatedByFilter] = useState([]);
-  const [queryString, setQueryString] = useState('');
-  const [searchString, setSearchString] = useState('');
-  const [paginationMode, setPaginationMode] = useState('');
+  const [queryString, setQueryString] = useState("");
+  const [searchString, setSearchString] = useState("");
+  const [paginationMode, setPaginationMode] = useState("");
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const debouncedSearch = useDebounce(searchString, 600);
-  const isExpired = !!(localStorage.getItem('is_expired') === 'true');
+  const isExpired = !!(localStorage.getItem("is_expired") === "true");
 
   const handleSaveLocationGroup = () => {
-    if (locationGroup !== '') {
+    if (locationGroup !== "") {
       const requestData = { locationId: editId, groupId: locationGroup };
       dispatch(saveLocationToGroup(requestData));
     } else {
-      toast.error('Please select location group');
+      toast.error("Please select location group");
     }
   };
 
   const onDeleteLocationModalHide = () => {
     setVisibilityDeleteLocationModel(false);
-    if (deleteLocationTypeModelBase === 'EDIT') {
+    if (deleteLocationTypeModelBase === "EDIT") {
       setVisibilityEditLocationModel(true);
-    } else if (deleteLocationTypeModelBase === 'VIEW') {
+    } else if (deleteLocationTypeModelBase === "VIEW") {
       setVisibilityViewLocationModel(true);
     }
   };
 
   const onDeleteLocationModalCancel = () => {
     setVisibilityDeleteLocationModel(false);
-    if (deleteLocationTypeModelBase === 'EDIT') {
+    if (deleteLocationTypeModelBase === "EDIT") {
       setVisibilityEditLocationModel(true);
-    } else if (deleteLocationTypeModelBase === 'VIEW') {
+    } else if (deleteLocationTypeModelBase === "VIEW") {
       setVisibilityViewLocationModel(true);
     }
   };
@@ -177,7 +200,7 @@ function Location() {
   };
 
   const generateQueryString = (queryObject = {}) => {
-    let queryString = '';
+    let queryString = "";
 
     for (const key in queryObject) {
       const value = queryObject[key];
@@ -187,18 +210,18 @@ function Location() {
   };
 
   const applyFilter = () => {
-    setPaginationMode('filter');
+    setPaginationMode("filter");
     const customerIds = CustomersFilter.map((data) => data.id);
 
     const queryObject = {
       location_type: LocationTypeFilter,
       created_by: CreatedByFilter,
-      customer: customerIds.join(',')
+      customer: customerIds.join(","),
     };
     let queryString = generateQueryString(queryObject);
 
     setQueryString(queryString);
-    dispatch(getLocationDetail(1, PageSize, queryString, debouncedSearch));
+    dispatch(getLocationDetail(currentPage, PageSize, queryString, debouncedSearch,null,active));
     setFilterModal(false);
   };
 
@@ -208,10 +231,10 @@ function Location() {
   };
 
   useEffect(() => {
-    dispatch(getLocationDetail(1, PageSize, queryString, debouncedSearch));
-    setPaginationMode('search');
+    dispatch(getLocationDetail(currentPage, PageSize, queryString, debouncedSearch,null,active));
+    setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch]);
+  }, [debouncedSearch,active]);
 
   useEffect(() => {
     // setCurrentPage(page);
@@ -231,7 +254,7 @@ function Location() {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
           id: data?.created_by?.id,
-          name: data?.created_by?.username
+          name: data?.created_by?.username,
         });
       }
     });
@@ -243,16 +266,16 @@ function Location() {
   }, [allLocation]);
 
   const resetFilter = () => {
-    setCreatedByFilter('');
-    setLocationTypeFilter('');
+    setCreatedByFilter("");
+    setLocationTypeFilter("");
     setFilterModal(false);
-    dispatch(getLocationDetail(1, PageSize, '', ''));
+    dispatch(getLocationDetail(currentPage, PageSize, "", "",active));
   };
 
   useEffect(() => {
     if (successUpdateLocation) {
-      toast.success(translate('Location_Updated_Sucessfully.'));
-      dispatch(getLocationDetail(1, PageSize, '', ''));
+      toast.success(translate("Location_Updated_Sucessfully."));
+      dispatch(getLocationDetail(currentPage, PageSize, "", "",active));
       setVisibilityEditLocationModel(false);
       // it's for reseting object.
       dispatch({ type: EDIT_LOCATION_FAILED, payload: {} });
@@ -261,8 +284,8 @@ function Location() {
 
   useEffect(() => {
     if (successAddLocationToGroup?.id) {
-      toast.success(translate('Location_added_to_group_Successfully.'));
-      setLocationGroup('');
+      toast.success(translate("Location_added_to_group_Successfully."));
+      setLocationGroup("");
       setshowGroupModal(false);
       // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -270,7 +293,7 @@ function Location() {
 
   useEffect(() => {
     getLocation();
-    CheckIsItAccessible('assignCustomer', 'customer') &&
+    CheckIsItAccessible("assignCustomer", "customer") &&
       dispatch(getAllCustomerNamesList());
     dispatch(getLocationTypesList());
     dispatch(getAllCreatedByLocation());
@@ -278,6 +301,7 @@ function Location() {
     dispatch(getAllZonesWithLimitedData());
     dispatch(getAllRegionWithLimitedData());
     dispatch(getAllSitesWithLimitedData());
+    dispatch(getAllVehicleLimited());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -315,7 +339,8 @@ function Location() {
       site,
       region,
       zone,
-      city
+      city,
+      vehicles
     } = locationDetailsProps;
     const { lat, lng } = coords;
 
@@ -331,24 +356,25 @@ function Location() {
       site,
       region,
       zone,
-      city
+      city,
+      vehicles
     };
   };
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
-      toast.success(translate('Location_Added_Sucessfully.'));
+      toast.success(translate("Location_Added_Sucessfully."));
       setCurrentPage(1);
-      if (!(AddLocationBtnType === 'save&add')) {
+      if (!(AddLocationBtnType === "save&add")) {
         setVisibilityAddLocationModel(false);
       }
       // dispatch(setInitialVal());
-      if (!CheckIsItAccessible('assignCustomer', 'customer')) {
+      if (!CheckIsItAccessible("assignCustomer", "customer")) {
         dispatch(getLocationTypesList());
       }
-      CheckIsItAccessible('assignCustomer', 'customer') &&
+      CheckIsItAccessible("assignCustomer", "customer") &&
         dispatch(getAllCustomerNamesList());
-      dispatch(getLocationDetail(1, PageSize, '', ''));
+      dispatch(getLocationDetail(currentPage, PageSize, "", "",active));
     } else if (
       successAddLocation.status === 409 ||
       successAddLocation.status === 404 ||
@@ -356,7 +382,7 @@ function Location() {
       successAddLocation.status === 500
     ) {
       toast.error(
-        successAddLocation.data.detail || translate('Something_went_wrong!')
+        successAddLocation.data.detail || translate("Something_went_wrong!")
       );
       // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -375,19 +401,16 @@ function Location() {
 
   // Start Edit Location function
   function editLocation(locationDetails) {
-    const isValidLocationDetails = validateLocationDetails(locationDetails);
-    if (isValidLocationDetails) {
-      const locationDetailsJson = generateLocationDetailsJson(locationDetails);
-      dispatch(
-        updateLocationDetail(locationDetailsForEdit?.id, locationDetailsJson)
-      );
-      // if (successUpdateLocation) {
-      //   toast.success("Location_Updated_Sucessfully.");
-      //   setVisibilityEditLocationModel(false);
-      //   dispatch(getLocationDetail(1, PageSize, "", ""));
+    const locationDetailsJson = generateLocationDetailsJson(locationDetails);
+    dispatch(
+      updateLocationDetail(locationDetailsForEdit?.id, locationDetailsJson)
+    );
+    // if (successUpdateLocation) {
+    //   toast.success("Location_Updated_Sucessfully.");
+    //   setVisibilityEditLocationModel(false);
+    //   dispatch(getLocationDetail(currentPage, PageSize, "", ""));
 
-      // }
-    }
+    // }
   }
   // End Edit Location function
 
@@ -402,27 +425,27 @@ function Location() {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(showPosition);
     } else {
-      alert(translate('Geolocation_is_not_supported_by_this_browser.'));
+      alert(translate("Geolocation_is_not_supported_by_this_browser."));
     }
   };
 
   const showPosition = (position) => {
     const coordsdata1 = {
       lat: position.coords.latitude,
-      lng: position.coords.longitude
+      lng: position.coords.longitude,
     };
     setcoords((coordsData) => ({
       ...coordsData,
-      ...coordsdata1
+      ...coordsdata1,
     }));
   };
 
   useEffect(() => {
     if (deleteLocationById === 204) {
-      dispatch(getLocationDetail(1, PageSize, '', ''));
+      dispatch(getLocationDetail(currentPage, PageSize, "", "",active));
       // dispatch(setInitialVal());
       clearAllCheckbox();
-      toast.success(translate('Location Successfully Deleted'));
+      toast.success(translate("Location Successfully Deleted"));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deleteLocationById]);
 
@@ -453,8 +476,8 @@ function Location() {
   };
   /* end checkbox */
 
-  function cancelButtonLT(type = '') {
-    if (type === 'addtype') {
+  function cancelButtonLT(type = "") {
+    if (type === "addtype") {
       setVisibilityAddLocationTypeModel(true);
     }
     if (selectAllLocation) {
@@ -466,10 +489,10 @@ function Location() {
 
   function handleCreateNewLocationTypeShow(type) {
     setAddLocationTypeModelBase(type);
-    if (type === 'EDIT_LOCATION') {
+    if (type === "EDIT_LOCATION") {
       setVisibilityEditLocationModel(false);
     }
-    if (type === 'ADD_LOCATION') {
+    if (type === "ADD_LOCATION") {
       setVisibilityAddLocationModel(false);
     }
     setVisibilityAddLocationTypeModel(true);
@@ -480,15 +503,15 @@ function Location() {
   }
 
   const handleMultipleLocationDelete = () => {
-    const Ids = SelectedLocation.join(',');
+    const Ids = SelectedLocation.join(",");
     dispatch(deleteSelectedLocations(Ids));
     setSelectedLocation([]);
   };
 
   useEffect(() => {
     if (successSelectedDeleteLocation === 204) {
-      toast.success(translate('Location_deleted_successfully'));
-      dispatch(getLocationDetail(1, PageSize, '', '', orderByAsc));
+      toast.success(translate("Location_deleted_successfully"));
+      dispatch(getLocationDetail(currentPage, PageSize, "", "", orderByAsc,active));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
       dispatch(setInitialVal());
@@ -499,7 +522,7 @@ function Location() {
     if (page !== currentPage) {
       setCurrentPage(page);
       dispatch(
-        getLocationDetail(page, PageSize, queryString, searchString, orderByAsc)
+        getLocationDetail(page, PageSize, queryString, searchString, orderByAsc,active)
       );
     }
   };
@@ -515,14 +538,15 @@ function Location() {
   const onSortByClick = () => {
     setOrderByAsc(!orderByAsc);
     dispatch(
-      getLocationDetail(1, PageSize, queryString, debouncedSearch, !orderByAsc)
+      getLocationDetail(currentPage, PageSize, queryString, debouncedSearch, !orderByAsc,active)
     );
   };
 
-  const roles = ['admin', 'serviceProvider', 'serviceProviderAdmin'];
+  const roles = ["admin", "serviceProvider", "serviceProviderAdmin"];
 
   return (
     <LayoutContainer>
+    
       <div className="dashboard-view">
         <Container fluid>
           <Row>
@@ -552,7 +576,7 @@ function Location() {
                     setLocationDetailsForDelete(data);
                     setVisibilityDeleteLocationModel(true);
                     setVisibilityEditLocationModel(false);
-                    setDeleteLocationTypeModelBase('EDIT');
+                    setDeleteLocationTypeModelBase("EDIT");
                   }}
                   locationDetails={locationDetailsForEdit}
                 />
@@ -572,7 +596,7 @@ function Location() {
                     setLocationDetailsForDelete(data);
                     setVisibilityDeleteLocationModel(true);
                     setVisibilityViewLocationModel(false);
-                    setDeleteLocationTypeModelBase('VIEW');
+                    setDeleteLocationTypeModelBase("VIEW");
                   }}
                   showGroupModal={showGroupModal}
                   setshowGroupModal={setshowGroupModal}
@@ -588,12 +612,22 @@ function Location() {
           <CSVModule
             visibility={uploadCsvVisible}
             setVisibility={setUploadCsvVisible}
-            onSuccess={() => dispatch(getLocationDetail(1, PageSize))}
-            uploadURL={'/location/uploadLocationCSV/'}
-            downloadURL={'/location/getSampleCSVFileForLocation/'}
+            onSuccess={() => dispatch(getLocationDetail(currentPage, PageSize,'','',active))}
+            uploadURL={"/location/uploadLocationCSV/"}
+            downloadURL={"location/download_file/location_template.csv"}
           />
           <Row>
+
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Locations", value: "all" },
+                  { title: "My Locations", value: "user" },
+                  { title: "Shared Locations", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left" id>
@@ -601,7 +635,7 @@ function Location() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder={translate('Search')}
+                        placeholder={translate("Search")}
                         value={searchString}
                         onChange={(e) => handleSearch(e.target.value)}
                       />
@@ -612,7 +646,7 @@ function Location() {
                         className="btn btn-filter"
                         onClick={handleFilterModal}
                       >
-                        <HiFilter /> {translate('Filter')}
+                        <HiFilter /> {translate("Filter")}
                       </Button>
                       {FilterModal && (
                         <FilterLocationModal
@@ -636,20 +670,34 @@ function Location() {
                       <div className="delete-items">
                         <div>
                           <span>{CheckboxListCount}</span>
-                          {translate('Selected')}
+                          {translate("Selected")}
                         </div>
-                        {CheckIsItAccessible('delete', 'location') && (
+                        {CheckIsItAccessible("delete", "location") &&  (
                           <Button
                             className="btn-delete"
                             variant=""
                             onClick={() => setShowMultipleDeleteModal(true)}
                           >
-                            {translate('delete_selected')}
+                            {translate("delete_selected")}
                           </Button>
                         )}
                       </div>
                     ) : (
                       <>
+                          <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          disabled={pendingProcess}
+                          onClick={() => {
+                           generateDoc()
+                          }}
+                          style={{ justifyContent: "center" }}
+                          name={
+                            pendingProcess
+                              ? translate("Exporting")
+                              : translate("Export List")
+                          }
+                        />
                         {!isExpired && (
                           <CustomizedButton
                             variant=""
@@ -658,37 +706,37 @@ function Location() {
                               setUploadCsvVisible(true);
                             }}
                             icon={csvUpload}
-                            name={translate('Import_from_CSV')}
+                            name={translate("Import_from_CSV")}
                           />
                         )}
                         {!isExpired &&
-                          CheckIsItAccessible('add', 'locationgroup') && (
+                          CheckIsItAccessible("add", "locationgroup") && (
                             <CustomizedButton
                               onClick={() => {
                                 openLocationGroupModal();
                                 setFilterModal(false);
                               }}
                               icon={addIconColor}
-                              name={translate('Add_Location_Group')}
+                              name={translate("Add_Location_Group")}
                             />
                           )}
                         {!isExpired &&
-                          CheckIsItAccessible('add', 'locationtype') && (
+                          CheckIsItAccessible("add", "locationtype") && (
                             <CustomizedButton
                               variant=""
                               className="btn btn-opacity"
                               onClick={() => {
-                                cancelButtonLT('addtype');
+                                cancelButtonLT("addtype");
                                 setTypeModalStatus(true);
                                 setFilterModal(false);
                               }}
                               icon={addIconColor}
-                              name={translate('Add_Location_Type')}
-                            // onClick={setshowDeleteModalLT}
+                              name={translate("Add_Location_Type")}
+                              // onClick={setshowDeleteModalLT}
                             />
                           )}
                         {!isExpired &&
-                          CheckIsItAccessible('add', 'location') && (
+                          CheckIsItAccessible("add", "location") && (
                             <>
                               <CustomizedButton
                                 variant=""
@@ -697,22 +745,22 @@ function Location() {
                                   setVisibilityAddLocationModel(true);
                                   if (
                                     !CheckIsItAccessible(
-                                      'assignCustomer',
-                                      'customer'
+                                      "assignCustomer",
+                                      "customer"
                                     )
                                   ) {
                                     dispatch(getLocationTypesList());
                                   }
                                   dispatch(getLocationGroupsList());
                                   CheckIsItAccessible(
-                                    'assignCustomer',
-                                    'customer'
+                                    "assignCustomer",
+                                    "customer"
                                   ) && dispatch(getAllCustomerNamesList());
                                   setFilterModal(false);
                                   setTypeModalStatus(false);
                                 }}
                                 icon={addIconColor}
-                                name={translate('Add_Location')}
+                                name={translate("Add_Location")}
                               />
                             </>
                           )}
@@ -731,21 +779,33 @@ function Location() {
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('location_name')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('TYPE')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('ADDRESS')}</th>
-                        {CheckIsItAccessible('menu', 'customer') && (
-                          <th style={getLanguageBasedAlignmentTable()}>{translate('customer(s)')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate("location_name")}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate("TYPE")}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate("ADDRESS")}
+                        </th>
+                        {CheckIsItAccessible("menu", "customer") && (
+                          <th style={getLanguageBasedAlignmentTable()}>
+                            {translate("customer(s)")}
+                          </th>
                         )}
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('DESCRIPTION_(OPTIONAL)')}</th>
-                        <th style={getLanguageBasedAlignmentTable()}>{translate('CREATED_BY')}</th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate("DESCRIPTION_(OPTIONAL)")}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate("CREATED_BY")}
+                        </th>
                         <th style={getLanguageBasedAlignmentTable()}>
                           <span
-                            style={{ display: 'flex' }}
+                            style={{ display: "flex" }}
                             className="cursor-pointer"
                             onClick={onSortByClick}
                           >
-                            {translate('CREATED_AT')}
+                            {translate("CREATED_AT")}
                             <Arrow rotate={orderByAsc} />
                           </span>
                         </th>
@@ -768,12 +828,16 @@ function Location() {
                                   />
                                 )}
                               </td>
-                              <td style={getLanguageBasedAlignmentTable()}>{data.name}</td>
-                              <td style={getLanguageBasedAlignmentTable()}>{data?.type?.['name']}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>
+                                {data.name}
+                              </td>
+                              <td style={getLanguageBasedAlignmentTable()}>
+                                {data?.type?.["name"]}
+                              </td>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="address-data">{data.address}</p>
                               </td>
-                              {CheckIsItAccessible('menu', 'customer') && (
+                              {CheckIsItAccessible("menu", "customer") && (
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   <div className="customer-box">
                                     <span
@@ -819,11 +883,13 @@ function Location() {
                                   {data.description}
                                 </p>
                               </td>
-                              <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.username}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>
+                                {data?.created_by?.username}
+                              </td>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="date-data">
-                                  {moment(data.updated_at).format(
-                                    'DD-MM-YYYY hh:mm:ss'
+                                  {moment(data.created_at).format(
+                                    "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
                               </td>
@@ -833,10 +899,10 @@ function Location() {
                                     variant=""
                                     id="dropdown-basic"
                                   >
-                                    {translate('Action')}
+                                    {translate("Action")}
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    {CheckIsItAccessible('view', 'location') ? (
+                                    {CheckIsItAccessible("view", "location") ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
@@ -846,14 +912,14 @@ function Location() {
                                           setshowGroupModal(false);
                                         }}
                                       >
-                                        {translate('View')}
+                                        {translate("View")}
                                       </Dropdown.Item>
                                     ) : (
-                                      ''
+                                      ""
                                     )}
                                     {CheckIsItAccessible(
-                                      'change',
-                                      'location'
+                                      "change",
+                                      "location"
                                     ) ? (
                                       <Dropdown.Item
                                         href="#"
@@ -863,24 +929,24 @@ function Location() {
                                           setTypeModalStatus(false);
                                         }}
                                       >
-                                        {translate('Edit')}
+                                        {translate("Edit")}
                                       </Dropdown.Item>
                                     ) : (
-                                      ''
+                                      ""
                                     )}
 
                                     {(roles.indexOf(AuthData?.role) !== -1 &&
                                       CheckIsItAccessible(
-                                        'delete',
-                                        'location'
+                                        "delete",
+                                        "location"
                                       )) ||
-                                      (AuthData?.role === 'customer' &&
-                                        AuthData?.user_id ===
+                                    (AuthData?.role === "customer" &&
+                                      AuthData?.user_id ===
                                         data?.created_by?.id &&
-                                        CheckIsItAccessible(
-                                          'delete',
-                                          'location'
-                                        )) ? (
+                                      CheckIsItAccessible(
+                                        "delete",
+                                        "location"
+                                      )) ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           setLocationDetailsForDelete(data);
@@ -889,10 +955,10 @@ function Location() {
                                           );
                                         }}
                                       >
-                                        {translate('Delete')}
+                                        {translate("Delete")}
                                       </Dropdown.Item>
                                     ) : (
-                                      ''
+                                      ""
                                     )}
                                   </Dropdown.Menu>
                                 </Dropdown>
@@ -904,7 +970,7 @@ function Location() {
                         <tr>
                           <td colSpan="9">
                             <div className="no-record-found">
-                              <p>{translate('no_record_found')}</p>
+                              <p>{translate("no_record_found")}</p>
                             </div>
                           </td>
                         </tr>
@@ -931,14 +997,14 @@ function Location() {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    {translate('Created_by')}
-                    <button>{translate('Projaix')}</button>
+                    {translate("Created_by")}
+                    <button>{translate("Projaix")}</button>
                   </p>
                 </div>
                 <div className="footer-right">
-                  <Nav.Link>{translate('About')}</Nav.Link>
-                  <Nav.Link>{translate('Support')}</Nav.Link>
-                  <Nav.Link>{translate('Purchase')}</Nav.Link>
+                  <Nav.Link>{translate("About")}</Nav.Link>
+                  <Nav.Link>{translate("Support")}</Nav.Link>
+                  <Nav.Link>{translate("Purchase")}</Nav.Link>
                 </div>
               </div>
             </Col>
@@ -950,22 +1016,22 @@ function Location() {
             <AddLocationTypeModal
               visibility={visibilityAddLocationTypeModel}
               onHide={() => {
-                if (addLocationTypeModelBase === 'ADD_LOCATION') {
+                if (addLocationTypeModelBase === "ADD_LOCATION") {
                   setVisibilityAddLocationModel(true);
                 }
                 setVisibilityAddLocationTypeModel(false);
-                setAddLocationTypeModelBase('');
+                setAddLocationTypeModelBase("");
               }}
               onCancel={() => {
-                if (addLocationTypeModelBase === 'ADD_LOCATION') {
+                if (addLocationTypeModelBase === "ADD_LOCATION") {
                   setVisibilityAddLocationModel(true);
                 }
                 setVisibilityAddLocationTypeModel(false);
-                setAddLocationTypeModelBase('');
+                setAddLocationTypeModelBase("");
               }}
               onSave={() => {
                 setVisibilityAddLocationTypeModel(false);
-                setAddLocationTypeModelBase('');
+                setAddLocationTypeModelBase("");
               }}
             />
           )}

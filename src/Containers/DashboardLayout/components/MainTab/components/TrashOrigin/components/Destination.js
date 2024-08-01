@@ -64,10 +64,13 @@ function Destinations({
   stateSelectedRegion,
   setSelectedRegion,
   stateDashboardType,
-  handleFilter
+  handleFilter,
+  stateGroupBy,
+  setStateGroupBy
 }) {
   const sliderRef = useRef();
 
+  const { filterBy } = useSelector((state) => state.filterReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
@@ -81,31 +84,36 @@ function Destinations({
   useEffect(() => {
     setOptions([
       {
-        name: translate('City'),
+        name: 'City',
         options: Cities,
         selected: selectedCity,
         setSelected: setSelectedCity
       },
       {
-        name: translate('Zone'),
+        name: 'Zone',
         options: Zones,
         selected: selectedZone,
         setSelected: setSelectedZone
       },
       {
-        name: translate('Region'),
+        name: 'Region',
         options: Region,
         selected: stateSelectedRegion,
         setSelected: setSelectedRegion
       },
       {
-        name: translate('Site'),
+        name: 'Site',
         options: Sites,
         selected: stateSelectedSite,
         setSelected: setSelectedSite
       }
     ]);
   }, [selectedCity, selectedZone, stateSelectedSite, stateSelectedRegion]);
+
+  useEffect(() => {
+   setActive(stateGroupBy?.name)
+  }, [stateGroupBy])
+  
 
   useEffect(() => {
     setActiveData(options.find((el) => el?.name === active));
@@ -157,10 +165,11 @@ function Destinations({
         >
           {options.map((d) => (
             <StyledChip
-              label={d?.name}
+              label={translate(d?.name)}
               active={active === d?.name}
               onClick={() => {
                 setActive(d?.name);
+                
               }}
             />
           ))}
@@ -245,6 +254,7 @@ function Destinations({
                             selected.filter((name) => name !== item?.name)
                           );
                         } else {
+                          setStateGroupBy(filterBy.find(data => data?.name === active) ?? filterBy[0]?.name)
                           setSelected([...selected, item?.name]);
                         }
                         // handleFilter(false)
@@ -296,10 +306,11 @@ function Destinations({
                         sx={{
                           fontSize: '12px',
                           maxWidth: '97px',
-                          margin: '0 auto'
+                          margin: '0 auto',
+                          minHeight:'36px'
                         }}
                       >
-                        {translate(item?.name)?.slice(0, 12)}{' '}
+                        {translate(item?.name)?.slice(0, 15)}{' '}
                         {item?.name.length >= 12 ? '...' : ''}
                       </Typography>
                     </Tooltip>

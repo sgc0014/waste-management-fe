@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import Vector from "../../assets/images/Vector.png";
-import { translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
 import {
   Add_CONTAINER,
   DELETE_SINGLE_CONTAINER_SUCCESS,
@@ -79,7 +79,7 @@ export const ViewContainerDialog = (props) => {
             <form className="">
               <div className="row">
                 <div className="col-lg-6">
-                  <div className="mb-3" >
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()} >
                     <label className="form-label">
                       {translate("Container Name")}
                       <span className="require-star"></span>
@@ -95,7 +95,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("Type")}{" "}
                       <span className="require-star">*</span>{" "}
@@ -111,7 +111,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("Waste_Fraction")}
                       <span className="require-star">*</span>{" "}
@@ -129,7 +129,7 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6"></div>
 
                 <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("Container_ID")}
                       <span className="require-star">*</span>
@@ -146,7 +146,7 @@ export const ViewContainerDialog = (props) => {
                 </div>
 
                 <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("Sensor_ID")}
                       <span className="require-star">*</span>
@@ -162,7 +162,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">{translate("Code ID")}</label>
                     <input
                       placeholder=""
@@ -176,7 +176,7 @@ export const ViewContainerDialog = (props) => {
                 </div>
 
                 <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">{translate("Sim_ID")}</label>
                     <input
                       placeholder=""
@@ -190,7 +190,7 @@ export const ViewContainerDialog = (props) => {
                 </div>
 
                 <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("Collection_Cost")}
                       <span className="require-star"></span>
@@ -217,7 +217,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-3">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("Full Alarm")}
                       <span className="require-star">*</span>
@@ -234,7 +234,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-3">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("Empty Alarm")}
                       <span className="require-star">*</span>
@@ -258,7 +258,7 @@ export const ViewContainerDialog = (props) => {
                 </div>
 
                 <div className="col-lg-12">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label gps" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       {translate("Container Geolocation")}
                       <Box>
@@ -284,7 +284,7 @@ export const ViewContainerDialog = (props) => {
                     </label>
                     <div className="row">
                       <div className="col-lg-6">
-                        <div className="mb-3">
+                        <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                           <input
                             placeholder={translate("Container Lat")}
                             name="latitude"
@@ -297,7 +297,7 @@ export const ViewContainerDialog = (props) => {
                         </div>
                       </div>
                       <div className="col-lg-6">
-                        <div className="mb-3">
+                        <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                           <input
                             placeholder={translate("Container Lng")}
                             name="longitude"
@@ -313,7 +313,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-12 ps-3">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("Container_Map_Address")}
                       <span className="require-star">*</span>{" "}
@@ -384,13 +384,13 @@ export const ViewContainerDialog = (props) => {
                           readonly=""
                           id=""
                           className="form-control"
-                          value={!!data?.city.length ? data?.city[0]?.name : ''}
+                          value={data?.link_city ? data?.link_city?.name : ''}
 
                         />
                       </div>
                     </div>
                     <div className="col-lg-6 ps-3">
-                      <div className="mb-3">
+                      <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                         <label className="form-label">
                           {translate("Zone")}
                           <span className="require-star">*</span>{" "}
@@ -401,7 +401,7 @@ export const ViewContainerDialog = (props) => {
                           readonly=""
                           id=""
                           className="form-control"
-                          value={!!data?.zone.length ? data?.zone[0]?.name : ''}
+                          value={data?.link_zone ? data?.link_zone?.name : ''}
 
                         />
                       </div>
@@ -409,7 +409,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                   <div className="row">
                     <div className="col-lg-6">
-                      <div className="mb-3">
+                      <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                         <label className="form-label">
                           {translate("Link Region")}
                         </label>
@@ -419,12 +419,12 @@ export const ViewContainerDialog = (props) => {
                           readonly=""
                           id=""
                           className="form-control"
-                          value={!!data?.region.length ? data?.region[0]?.name : ''}
+                          value={data?.link_region ? data?.link_region?.name : ''}
                         />
                       </div>
                     </div>
                     <div className="col-lg-3">
-                      <div className="mb-3">
+                      <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                         <label className="form-label">
                           {translate("Link Site")}
                         </label>
@@ -434,13 +434,13 @@ export const ViewContainerDialog = (props) => {
                           readonly=""
                           id=""
                           className="form-control"
-                          value={!!data?.site.length ? data?.site[0]?.name : ''}
+                          value={data?.link_site ? data?.link_site?.name : ''}
 
                         />
                       </div>
                     </div>
                     <div className="col-lg-3">
-                      <div className="mb-3">
+                      <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                         <label className="form-label">
                           {translate("Location")}
                           <span className="require-star">*</span>{" "}
@@ -459,7 +459,7 @@ export const ViewContainerDialog = (props) => {
 
                 </div>
                 {/* <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("Linked_Vehicle(S)")}
                     </label>
@@ -475,7 +475,7 @@ export const ViewContainerDialog = (props) => {
                 </div> */}
                 {/* {CheckIsItAccessible("assignCustomer", "customer") && (
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                       <label className="form-label">
                         {translate("Linked_Customer(S)")}
                       </label>
@@ -497,7 +497,7 @@ export const ViewContainerDialog = (props) => {
                     </div>
                     <div className="mb-3 row">
                       <div className="col-lg-6">
-                        <div className="mb-3">
+                        <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                           <label className="form-label">
                             {translate("Last_Collection")}
                           </label>
@@ -522,7 +522,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                 </div> */}
                 {/* <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("By_Vehicle")}
                     </label>
@@ -537,7 +537,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("By_Driver")}
                     </label>
@@ -552,7 +552,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                 </div> */}
                 {/* <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">{translate("Status")}</label>
                     <div className="viwe progress">
                       <div
@@ -566,7 +566,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                 </div> */}
                 {/* <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("Operational_Status")}
                     </label>
@@ -586,7 +586,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                   <div className="mb-3 row">
                     <div className="col-lg-6">
-                      <div className="mb-3">
+                      <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                         <label className="form-label">
                           {translate("Work_Plan")}
                         </label>
@@ -610,7 +610,7 @@ export const ViewContainerDialog = (props) => {
                   </div>
                 </div> */}
                 {/* <div className="col-lg-6">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("Container_Collection_Days")}
                     </label>
@@ -667,13 +667,14 @@ export const ViewContainerDialog = (props) => {
                   </div>
                 </div> */}
                 <div className="col-lg-12">
-                  <div className="mb-3">
+                  <div className="mb-3"  style={getLanguageBasedAlignmentTable()}>
                     <label className="form-label">
                       {translate("Description")}
                       {/* <span className="require-star">*</span> */}
                     </label>
                     <textarea
-                      placeholder="Short Dercription Here (50 words)"
+                      placeholder={translate("Short Description Here(50 words)")}
+
                       type="text"
                       name="description"
                       id=""
@@ -708,16 +709,7 @@ export const ViewContainerDialog = (props) => {
               >
                 {translate("Delete")}
               </button> */}
-              <button
-                type="button"
-                className="btn-fill btn"
-                onClick={() => {
-                  props?.openEditContainer();
-                  props?.onHide();
-                }}
-              >
-                {translate("Edit")}
-              </button>
+             
             </div>
           </div>
         </div>

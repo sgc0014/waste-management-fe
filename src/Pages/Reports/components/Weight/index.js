@@ -26,6 +26,7 @@ import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import showingIcon from '@/assets/images/showing.svg';
+import downloadReport from "@/assets/images/downloadReport.svg";
 
 import {
   FormControlLabel,
@@ -40,7 +41,7 @@ import { Stack } from '@mui/system';
 import _, { uniq } from 'lodash';
 import LayoutContainer from '../../../../Containers/DashboardLayout';
 
-import { ContentCopy, FilterAlt } from '@mui/icons-material';
+import { ContentCopy, Favorite, FavoriteBorderOutlined, FilterAlt } from '@mui/icons-material';
 import { toast } from 'react-toastify';
 import axios1, { API } from '../../../../axiosConfig1';
 import CustomSwitch from '../CustomSwitch';
@@ -54,6 +55,8 @@ import Summary from './Summary';
 import Main from './Main';
 import JsFileDownloader from 'js-file-downloader';
 import ReportFilter from './ReportFilter';
+import { filterHeaderByGroupBy } from '@/Helper';
+import FavoriteModal from '@/Containers/DashboardLayout/components/FavoriteModal';
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -145,13 +148,19 @@ export default function ContainerReport() {
     serials,
     serialsList,
     selectedSite,
-    selectedRegion,
     selectedEntrancePoint,
-    selectedExitPoint
+    selectedExitPoint,
+    selectedRegion,selectedZoneId,selectedCityId,selectedSiteId,selectedRegionId,selectedVehicleId
+
   } = useSelector((state) => state.filterReducer);
   console.log('selectedDate', selectedDate);
-  const { allSite } = useSelector((state) => state.siteReducer);
-  const { allRegion } = useSelector((state) => state.regionReducer);
+
+
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const authState = useSelector((state) => state.authReducer);
   const userCountry = authState?.AuthData?.country;
@@ -217,7 +226,9 @@ export default function ContainerReport() {
 
       defaultDateTo,
       defaultDateFrom,
-      dashboardType: dashboardType ? dashboardType : 'truck'
+      dashboardType: dashboardType ? dashboardType : 'truck',
+      cid: authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
     };
     const queryString = Object.keys(queryParams)
       .filter((key) => queryParams[key] !== undefined)
@@ -234,14 +245,34 @@ export default function ContainerReport() {
       //update query
       window.history.pushState({ path: currentURL }, '', currentURL);
     }
-
+    const finalZoneId =
+    !!selectedZone.length && !!selectedZoneId.length
+      ? selectedZoneId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalCityId =
+    !!selectedCity.length && !!selectedCityId.length
+      ? selectedCityId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalSiteId =
+    !!selectedSite.length && !!selectedSiteId.length
+      ? selectedSiteId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalRegionId =
+    !!selectedRegion.length && !!selectedRegionId.length
+      ? selectedRegionId.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+      const finalVehicleId =
+      !!selectedVechile.length && !!selectedVehicleId.length
+        ? selectedVehicleId.reduce((f, s) => `${f}','${s}`)
+        : undefined;
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
-    console.log('selectSerial===>', selectSerial);
+        console.log('selectSerial===>', selectSerial);
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
       : undefined;
+     
     const finalSerial = !!selectSerial.length
       ? selectSerial.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -278,10 +309,11 @@ export default function ContainerReport() {
     const finalSite = !!selectedSite.length
       ? selectedSite.reduce((f, s) => `${f}','${s}`)
       : undefined;
+    
     const finalRegion = !!selectedRegion.length
       ? selectedRegion.reduce((f, s) => `${f}','${s}`)
       : undefined;
-
+    
     const finalEntrance = !!selectedEntrancePoint.length
       ? selectedExitPoint.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -290,11 +322,17 @@ export default function ContainerReport() {
       : undefined;
     const params = {
       bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
-      zones: finalZone ? "'" + finalZone + "'" : undefined,
+      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+      zone_id_list: finalZoneId ? "'" + finalZoneId + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
-      sites: finalSite ? "'" + finalSite + "'" : undefined,
-      regions: finalRegion ? "'" + finalRegion + "'" : undefined,
-      entrance_locations: finalEntrance ? "'" + finalEntrance + "'" : undefined,
+      city_id_list: finalCityId ? "'" + finalCityId + "'" : undefined,
+      site: finalSite ? "'" + finalSite + "'" : undefined,
+      site_id: finalSiteId ? "'" + finalSiteId + "'" : undefined,
+      region: finalRegion ? "'" + finalRegion + "'" : undefined,
+      region_id: finalRegionId ? "'" + finalRegionId + "'" : undefined,
+      vehicle_ids: finalVehicleId ?"'" +  finalVehicleId  + "'": undefined,
+
+     entrance_locations: finalEntrance ? "'" + finalEntrance + "'" : undefined,
       exit_locations: finalExit ? "'" + finalExit + "'" : undefined,
       serial:
         finalSerial && dashboardType === 'input3'
@@ -432,6 +470,13 @@ export function EnhancedTableHead(props) {
               align={headCell.numeric ? 'right' : 'left'}
               padding={headCell.disablePadding ? 'none' : 'normal'}
               sortDirection={orderBy === headCell.id ? order : false}
+              sx={{
+                borderLeft:
+                "1px solid #000",
+                borderBottom: "1px solid #000",
+                borderTop: "1px solid #000",
+
+              }}
             >
               {headCell.sortable ? (
                 <TableSortLabel
@@ -493,7 +538,7 @@ export function EnhancedTableToolbar(props) {
   const [pendingTask, setPendingTask] = React.useState(null);
   const dispatch = useDispatch();
 
-  const { containerPendingProcess } = useSelector(
+  const { containerPendingProcess,group_by,favorite,openFavModal } = useSelector(
     (state) => state.filterReducer
   );
 
@@ -626,7 +671,7 @@ export function EnhancedTableToolbar(props) {
       page: !allEvents ? page : 1,
       order: order.toUpperCase(),
       sort: orderBy,
-      columns_headers: uniq(finalHeaders),
+      columns_headers: uniq(filterHeaderByGroupBy(finalHeaders,group_by)),
       all_event: allEvents ? true : false,
       isHebrew: localStorage.getItem('language')
         ? localStorage.getItem('language') === 'he'
@@ -652,6 +697,13 @@ export function EnhancedTableToolbar(props) {
         handleClose();
       });
   };
+
+  const favoriteSelected = favorite && favorite.type === "filter";
+  const setOpenFavModal = (value)=>{
+    dispatch(setAllFilter({
+      openFavModal:value
+    }))
+  }
   return (
     <Toolbar
       sx={{
@@ -663,7 +715,9 @@ export function EnhancedTableToolbar(props) {
               theme.palette.primary.main,
               theme.palette.action.activatedOpacity
             )
-        })
+        }),
+        mb:'25px'
+
       }}
     >
       <Button
@@ -842,17 +896,31 @@ export function EnhancedTableToolbar(props) {
         allowAll={true}
       />
       {tabValue === 0 && (
-        <Button
-          variant="outlined"
-          sx={{ ml: 2, textDecoration: 'none' }}
-          onClick={() => generateDoc()}
-          disabled={loading || pendingTask || containerPendingProcess}
-        >
-          {pendingTask || containerPendingProcess
-            ? 'Generating'
-            : translate('Download Report')}
-        </Button>
+      
+         <Button
+         variant="outlined"
+         endIcon={<img style={{margin:'0 5px'}} src={downloadReport} alt={'icon'} />}
+         sx={{ ml: 2, textDecoration: "none",whiteSpace:'nowrap' }}
+         onClick={() => generateDoc()}
+         disabled={loading || pendingTask || containerPendingProcess}
+       >
+    {pendingTask || containerPendingProcess
+           ? "Generating"
+           : translate("Download")}
+       </Button>
       )}
+         <Button
+          variant="outlined"
+          onClick={()=> setOpenFavModal(true)}
+          sx={{ ml: 2, textDecoration: "none", whiteSpace: "nowrap" }}
+
+        >
+       {favoriteSelected ?  <Favorite color="primary" /> : <FavoriteBorderOutlined color="primary" /> }
+        </Button>
+        <FavoriteModal
+        open={openFavModal}
+        setOpen={setOpenFavModal}
+      />
     </Toolbar>
   );
 }
@@ -999,7 +1067,7 @@ export function TreeTable(props) {
           ?.filter((el) => el?.visible)
           .map((head) =>
             head?.id === 'EVENT_ID' ? (
-              <TableCell component="th" id={labelId} scope="row" padding="none">
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}} component="th" id={labelId} scope="row" padding="none">
                 {
                   <>
                     <ExpandMore
@@ -1020,9 +1088,9 @@ export function TreeTable(props) {
                 </IconButton>
               </TableCell>
             ) : head?.id === 'TOTAL_BINS' ? (
-              <TableCell>{row['TOTAL_BINS'] ?? '-'}</TableCell>
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}}>{row['TOTAL_BINS'] ?? '-'}</TableCell>
             ) : head?.id === 'actions' ? (
-              <TableCell>
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}}>
                 <Button
                   id="demo-customized-button"
                   aria-controls={open ? 'demo-customized-menu' : undefined}
@@ -1067,17 +1135,17 @@ export function TreeTable(props) {
               head?.id.includes('END_TIME') ||
               head?.id.includes('EVENT_START') ||
               head?.id.includes('EVENT_END') ? (
-              <TableCell>
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}}>
                 {moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}
               </TableCell>
             ) : (
-              <TableCell>{row[head?.id]}</TableCell>
+              <TableCell sx={{borderLeft:  "1px solid rgba(224, 224, 224, 1)"}}>{row[head?.id]}</TableCell>
             )
           )}
       </TableRow>
       {expanded ? (
         <TableRow>
-          <TableCell colSpan="8">
+          <TableCell  colSpan="8">
             <Table>
               <TableHead>
                 <TableRow>

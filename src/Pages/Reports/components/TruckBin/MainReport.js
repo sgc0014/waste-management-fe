@@ -2,132 +2,261 @@ import {
   Table,
   TableBody,
   TableContainer,
-  TablePagination
-} from '@mui/material';
-import { isEmpty, uniq } from 'lodash';
-import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from './index';
-import { translate } from '@/helpers/common';
-import { filterReport } from '@/Redux/Action/filterAction';
+  TablePagination,
+} from "@mui/material";
+import { isEmpty, uniq } from "lodash";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from "./index";
+import { translate } from "@/helpers/common";
+import { filterReport, setAllFilter } from "@/Redux/Action/filterAction";
+import { conditionForVisibility, updateQueryParam } from "@/Helper";
 
 function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const {
     reportsData: { main: reportsData },
-    dashboardType
+    dashboardType,
+    reportsData_main_hideHeaders,
+    reportsData_detailed_hideHeaders,
+    reportsData_summary_hideHeaders,
+    selectedCity,
+    selectedZone,
+    selectedRegion,
+    selectedSite,
   } = useSelector((state) => state.filterReducer);
-  const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('EVENT_START');
+
+  const [order, setOrder] = React.useState("desc");
+  const [orderBy, setOrderBy] = React.useState("EVENT_START");
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: 'EVENT_ID',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('EVENT_ID'),
-      visible: true,
-      sortKey: 'LIFT_ID'
-    },
-    {
-      id: 'PLATE_ID',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('LICENSE_PLATE_ID'),
-      visible: true,
-      sortKey: 'LICENSE_PLATE_ID'
-    },
+  const [headCells, setHeadCells] = React.useState([]);
 
-    {
-      id: 'START_TIME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EVENT_START'),
-      visible: true,
-      sortKey: 'EVENT_START'
-    },
-    {
-      id: 'END_TIME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EVENT_END'),
-      visible: true,
-      sortKey: 'EVENT_END'
-    },
-    {
-      id: 'CITY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('City'),
-      visible: true,
-      sortKey: 'CITY'
-    },
-    {
-      id: 'ZONE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('ZONE'),
-      visible: true,
-      sortKey: 'ZONE'
-    },
+  useEffect(() => {
+    if (headCells) {
+      console.log("test==>", headCells);
+      let filteredCells = headCells
+        .filter((el) => !el?.visible)
+        .map((d) => d?.id);
 
-    {
-      id: 'TOTAL_BINS',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('TOTAL_BINS'),
-      sortKey: 'TOTAL_BINS'
+      let queryParams = {
+        reportsData_main_hideHeaders: filteredCells,
+        reportsData_detailed_hideHeaders,
+        reportsData_summary_hideHeaders,
+      };
+      dispatch(
+        setAllFilter({
+          reportsData_main_hideHeaders: filteredCells,
+        })
+      );
+
+      if (!!filteredCells.length) {
+       
+          let currentURL =
+          window &&
+          window.location.protocol +
+            "//" +
+            window.location.host +
+            window.location.pathname +
+            `${window.location.search + "&" + updateQueryParam(queryParams,window.location.search.substring(1),)}`;
+        window.history.pushState({ path: currentURL }, "", currentURL);
+      }
     }
-    // {
-    //   id: 'actions',
-    //   numeric: true,
-    //   sortable: false,
-    //   disablePadding: false,
-    //   label: 'Actions',
-    //   visible: true
+  }, [headCells, reportsData?.data]);
 
-    // }
-  ]);
+  useEffect(() => {
+    setHeadCells([
+      {
+        id: "EVENT_ID",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("EVENT_ID"),
+        visible:true,
+        sortKey: "LIFT_ID",
+      },
+      {
+        id: "PLATE_ID",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+
+        label: translate("LICENSE_PLATE_ID"),
+        visible:true,
+        sortKey: "PLATE_ID",
+      },
+
+      {
+        id: "START_TIME",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("EVENT_START"),
+        visible:true,
+        sortKey: "EVENT_START",
+      },
+      {
+        id: "END_TIME",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("EVENT_END"),
+        visible:true,
+        sortKey: "EVENT_END",
+      },
+      {
+        id: "CITY",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+
+        label: translate("City"),
+
+        visible:
+          (rows && !!rows.length
+            ? conditionForVisibility(
+                "city",
+                selectedCity,
+                selectedZone,
+                selectedRegion,
+                selectedSite
+              )
+              ?  Object.keys(rows[0]).includes("CITY")
+              : false
+            : conditionForVisibility(
+                "city",
+                selectedCity,
+                selectedZone,
+                selectedRegion,
+                selectedSite
+              )) ?? true,
+
+        sortKey: "CITY",
+      },
+      {
+        id: "ZONE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+
+        label: translate("ZONE"),
+        visible: (rows && !!rows.length
+            ? conditionForVisibility(
+                "zone",
+                selectedCity,
+                selectedZone,
+                selectedRegion,
+                selectedSite
+              )
+              ?  Object.keys(rows[0]).includes("ZONE")
+              : false
+            : conditionForVisibility(
+                "zone",
+                selectedCity,
+                selectedZone,
+                selectedRegion,
+                selectedSite
+              )) ?? true,
+        sortKey: "ZONE",
+      },
+      {
+        id: "REGION",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        
+        label: translate("REGION"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "region",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ?  Object.keys(rows[0]).includes("REGION")
+            : false
+          : conditionForVisibility(
+              "region",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
+        sortKey: "REGION",
+      },
+      {
+        id: "SITE",
+        numeric: false,
+        disablePadding: false,
+        sortable: true,
+        
+        label: translate("SITE"),
+        visible: (rows && !!rows.length
+          ? conditionForVisibility(
+              "site",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )
+            ?  Object.keys(rows[0]).includes("SITE")
+            : false
+          : conditionForVisibility(
+              "site",
+              selectedCity,
+              selectedZone,
+              selectedRegion,
+              selectedSite
+            )) ?? true,
+
+        sortKey: "SITE",
+      },
+
+      {
+        id: "TOTAL_BINS",
+        numeric: true,
+        disablePadding: false,
+        sortable: true,
+        label: translate("TOTAL_BINS"),
+        visible:  true,
+        sortKey: "TOTAL_BINS",
+      },
+    ]);
+  }, [reportsData?.data]);
 
   const keyValues = !isEmpty(reportsData?.data)
     ? Object.keys(reportsData?.data) ?? []
     : [];
   const rows =
-    dashboardType === 'input3'
+    dashboardType === "input3"
       ? reportsData?.data
       : keyValues.length > 0
       ? keyValues.map((key) => reportsData?.data[key][0]) ?? []
       : [];
 
-  console.log('MAIN REPORTS ROW==>>', reportsData);
+  console.log("MAIN REPORTS ROW==>>", reportsData);
 
   const authState = useSelector((state) => state.authReducer);
 
   const dispatch = useDispatch();
 
   const handleRequestSort = async (event, property) => {
-    const isAsc = orderBy === property && order === 'asc';
-    setOrder(isAsc ? 'desc' : 'asc');
+    const isAsc = orderBy === property && order === "asc";
+    setOrder(isAsc ? "desc" : "asc");
     setOrderBy(property);
     setPage(1);
 
     dispatch(
-      filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'main')
+      filterReport(1, rowsPerPage, isAsc ? "desc" : "asc", property, "main")
     );
   };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n['EVENT_ID']);
+      const newSelected = rows.map((n) => n["EVENT_ID"]);
 
       setSelected(uniq([...selected, ...newSelected]));
       return;
@@ -157,14 +286,14 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'main'));
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, "main"));
   };
 
   const handleChangeRowsPerPage = (event) => {
     const newRowsPerPage = parseInt(event.target.value, 10);
     setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'main'));
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy, "main"));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
@@ -187,12 +316,13 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         headers={headCells.filter((head) => head?.visible).map((el) => el?.id)}
         allowAll={true}
       />
-      <TableContainer>
+      <TableContainer  sx={{ maxHeight: 'calc(100vh - 279px)' }}>
         <Table
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
-          size={'medium'}
+          size={"medium"}
           key={rows.length}
+          stickyHeader
         >
           <EnhancedTableHead
             numSelected={selected.length}
@@ -210,19 +340,19 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
             page={page}
           />
           <TableBody>
-            {console.log('rows', rows)}
+            {console.log("rows", rows)}
             {rows.map((row, index) => {
               return (
                 <TreeTable
                   key={
-                    dashboardType === 'input3'
-                      ? row['LIFT_ID']
-                      : row['EVENT_ID']
+                    dashboardType === "input3"
+                      ? row["LIFT_ID"]
+                      : row["EVENT_ID"]
                   }
                   row={row}
                   onClick={handleClick}
                   isItemSelected={isSelected(
-                    dashboardType === 'input3' ? row['LIFT_ID'] : row['LIFT_ID']
+                    dashboardType === "input3" ? row["LIFT_ID"] : row["LIFT_ID"]
                   )}
                   labelId={`enhanced-table-checkbox-${index}`}
                   headCells={headCells}
@@ -236,6 +366,8 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       <TablePagination
         rowsPerPageOptions={[10, 25, 50]}
         component="div"
+        sx={{direction:'ltr'}}
+
         count={reportsData.count}
         rowsPerPage={rowsPerPage}
         page={page - 1}

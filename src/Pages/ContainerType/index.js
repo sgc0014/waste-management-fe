@@ -10,7 +10,9 @@ import {
   DeleteSelectedContainerType,
   DeleteSingleContainerType,
   getAllContainer,
+  getContainerCategory,
   getContainerTypeLimited,
+  getSingleContainerTypeDetail,
 } from "../../API/Container/ContainerType.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination.js";
@@ -24,6 +26,7 @@ import {
   ALL_CONTAINER_USER,
   GET_ALL_OPERATIONAL_STATUS_SUCCESS,
   GET_ALL_WASTE_FRACTIONS_SUCCESS,
+  GET_ALL_CONTAINER_CATEGORY_SUCCESS,
 } from "../../Redux/Action/types.js";
 import { ToastContainer, toast } from "react-toastify";
 import {
@@ -39,7 +42,6 @@ import {
   getAllContainerUser,
   getAllOerationalStatus,
   getAllWasteFractions,
-  getAllWorkPlan,
   getContainerLimited,
 } from "../../API/Container/Container.js";
 import {
@@ -54,6 +56,7 @@ import { AddContainerDialog } from "../Container/AddContainerDialog.js";
 import { FilterContainerTypeDialog } from "./FilterContainerTypeDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
+import ListTab from "@/Components/ListTab.js";
 
 const Test = () => {
   const dispatch = useDispatch();
@@ -76,6 +79,7 @@ const Test = () => {
     allWasteFractions,
     allContainersLimited,
     getAllContainerType,
+    allContainerCategory
   } = useSelector((state) => state.containerReducer);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
@@ -96,6 +100,8 @@ const Test = () => {
   const [manufacture, setManufacture] = useState([]);
   const [searchString, setSearchString] = useState("");
   const debouncedSearch = useDebounce(searchString, 600);
+  const [active, setActive] = useState('all');
+
 
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
@@ -162,10 +168,22 @@ const Test = () => {
       debouncedSearch
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch]);
+  }, [debouncedSearch,active]);
 
   useEffect(() => {
-    // getAllContainerTypeList();
+    if(allContainerCategory.length === 0){
+
+    getContainerCategory().then((response) => {
+      dispatch({
+        type: GET_ALL_CONTAINER_CATEGORY_SUCCESS,
+        payload: response?.data?.results,
+      });
+    })
+    .catch((error) => {
+      toast.error("Something went wrong. Please try again!!");
+    });;
+  }
+
     !Object.keys(AllCustomer)?.includes("results") &&
       dispatch(allCustomersList());
   }, []);
@@ -187,7 +205,8 @@ const Test = () => {
       shapeId,
       manufactureId,
       createdBy,
-      debouncedSearch
+      debouncedSearch,
+      active
     )
       .then((response) => {
         dispatch({
@@ -276,8 +295,11 @@ const Test = () => {
 
   const openEditContainerTypeModal = (data) => {
     setALLContainerPosition();
-    setSingleContainerType(data);
-    setEditContainerTypeDialogShow(true);
+    getSingleContainerTypeDetail(data?.id).then(res=>{
+      setSingleContainerType(res?.data);
+      setEditContainerTypeDialogShow(true);
+    })
+    
   };
   const handleApply = () => {
     const positionId = position.length > 0 ? position[0]?.id : "";
@@ -294,7 +316,8 @@ const Test = () => {
       shapeId,
       manufactureId,
       createdBy,
-      debouncedSearch
+      debouncedSearch,
+      active
     )
       .then((response) => {
         dispatch({
@@ -369,6 +392,16 @@ const Test = () => {
           </Row>
           <Row>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Container Types", value: "all" },
+                  { title: "My Container Types", value: "user" },
+                  { title: "Shared Container Types", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
@@ -507,7 +540,8 @@ const Test = () => {
                           <tr key={index}>
                             <td style={getLanguageBasedAlignmentTable()}>
                               <div className="table-check-box">
-                                <input
+{item?.is_shared === false &&    
+item?.disable_action === false &&                            <input
                                   aria-label="option 1"
                                   type="checkbox"
                                   className="form-check-input"
@@ -515,7 +549,7 @@ const Test = () => {
                                     handleSingleChecked(e, item.id)
                                   }
                                   checked={CheckboxList[item.id]}
-                                />
+                                />}
                               </div>
                             </td>
                             <td style={getLanguageBasedAlignmentTable()}>{item?.name}</td>
@@ -540,8 +574,12 @@ const Test = () => {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
-                                        setViewContainerTypeDialogShow(true);
-                                        setSingleContainerType(item);
+                                        
+                                        getSingleContainerTypeDetail(item?.id).then(res=>{
+                                          setSingleContainerType(res?.data);
+                                          setViewContainerTypeDialogShow(true);
+
+                                        })
                                       }}
                                     >
                                       {translate("View")}
@@ -549,7 +587,8 @@ const Test = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible(
+                                  {item?.disable_action === false &&
+                                   item?.is_shared === false && CheckIsItAccessible(
                                     "change",
                                     "containertype"
                                   ) ? (
@@ -564,7 +603,9 @@ const Test = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible(
+                                  {item?.disable_action === false &&
+                          item?.is_shared === false &&
+                                  CheckIsItAccessible(
                                     "delete",
                                     "containertype"
                                   ) ? (

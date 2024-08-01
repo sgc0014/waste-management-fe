@@ -64,6 +64,7 @@ const CheckboxLabel = styled((props) => {
 }));
 export default function App() {
   const dispatch = useDispatch();
+  const  authState= useSelector((state) => state.authReducer); 
   const [dateAnchorEl, setStartDateEl] = React.useState(null);
   const openDate = Boolean(dateAnchorEl);
 
@@ -201,6 +202,7 @@ export default function App() {
       });
 
       let allContainers = [];
+      let count = 0;
 
       //get total container count
       try {
@@ -212,14 +214,23 @@ export default function App() {
           WpStatus.data?.containers &&
           !!WpStatus.data?.containers.length
         ) {
+          count = WpStatus.data?.containers.length;
           const finalContainer = !!data?.data?.containers.length
             ? WpStatus.data?.containers
                 .map((el) => el?.imei)
                 .reduce((f, s) => `${f}','${s}`)
             : [];
+          const finalContainerIds = !!data?.data?.containers.length
+            ? WpStatus.data?.containers
+                .map((el) => el?.id)
+                .reduce((f, s) => `${f}','${s}`)
+            : [];
           const [containerSensorResponse] = await Promise.all([
             axios.post(`/api/container/latest_container_details`, {
               imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+              container_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+              cid: authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
+
             }),
           ]);
           allContainers = containerSensorResponse?.data
@@ -245,6 +256,7 @@ export default function App() {
             ...data?.result,
           },
           selectedWorkplanCountainers: allContainers,
+          plannedContainerCount: count ?? 0,
         })
       );
     } catch (error) {

@@ -3,39 +3,39 @@ import {
   Typography as MuiTypography,
   Paper,
   Popper,
-  styled
-} from '@mui/material';
-import { Box } from '@mui/system';
-import clsx from 'clsx';
-import React from 'react';
-import { translate } from '../../../../../helpers/common';
-import styles from '../../../layout.module.css';
-import Calendar from './Calendar';
-import ResetButton from './ResetButton';
-import Wrapper from './Wrapper';
-import moment from 'moment';
-import { useSelector } from 'react-redux';
+  styled,
+} from "@mui/material";
+import { Box } from "@mui/system";
+import clsx from "clsx";
+import React from "react";
+import { translate } from "../../../../../helpers/common";
+import styles from "../../../layout.module.css";
+import Calendar from "./Calendar";
+import ResetButton from "./ResetButton";
+import Wrapper from "./Wrapper";
+import moment from "moment";
+import { useSelector } from "react-redux";
 
 const Typography = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'open'
+  shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open, expand }) => ({
-  fontSize: '15px',
+  fontSize: "15px",
   fontWeight: 400,
-  lineHeight: '22.5px'
+  lineHeight: "22.5px",
 }));
 const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
   fontSize: '14px',
   fontWeight: 400,
   lineHeight: '18px'
 }));
 const Typography2 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '12px',
+  fontSize: "12px",
   fontWeight: 500,
-  lineHeight: '18px'
+  lineHeight: "18px",
 }));
 
 function When({
@@ -52,19 +52,19 @@ function When({
   setStateIsFlexible,
   stateIsDynamicDate,
   setStateIsDynamicDate,
-  stateDashboardType
+  stateDashboardType,
 }) {
   const anchorRef = React.useRef(null);
   const { selectedDate } = useSelector((state) => state.filterReducer);
 
   const getText = () => {
-    console.log('stateSelectedDate', selectedDate);
+    console.log("stateSelectedDate", selectedDate);
     if (selectedDate?.dateFrom && selectedDate?.dateTo) {
-      return `${moment(selectedDate.dateFrom).format('DD/MM/YY')}-${moment(
+      return `${moment(selectedDate.dateFrom).format("DD/MM/YY")}-${moment(
         selectedDate?.dateTo
-      ).format('DD/MM/YY')}`;
+      ).format("DD/MM/YY")}`;
     }
-    return '';
+    return "";
   };
 
   const Icon = (color = '#7239EA') => {
@@ -104,7 +104,7 @@ function When({
           setActiveTab((prev) => (prev === 'when' ? null : 'when'));
           setTimeout(() => {
             toggleExpand(activeTab ? false : true);
-          }, 600);
+          }, 400);
         }}
         position={'relative'}
         className={clsx(styles.normalBox, {
@@ -127,7 +127,7 @@ function When({
         expand={activeTab}
         activeTab={activeTab}
         anchorRef={anchorRef}
-        activeValue={'when'}
+        activeValue={"when"}
       >
         <Box
           component={Paper}

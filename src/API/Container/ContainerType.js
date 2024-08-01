@@ -8,7 +8,8 @@ export const getAllContainer = async (
   shape,
   manufacture,
   createdBy,
-  search
+  search,
+  listType='all'
 ) => {
   const pageNo = (page - 1) * pageSize;
   let url = `container/allContainerType/?page=${pageNo}&page_size=${pageSize}`;
@@ -18,14 +19,25 @@ export const getAllContainer = async (
   if (manufacture) url += `&manufacture=${manufacture}`;
   if (createdBy) url += `&created_by=${createdBy}`;
   if (search) url += `&search=${search}`;
+  if (listType) url += `&listType=${listType}`;
   const response = await axios.get(
     page && pageSize ? url : `container/allContainerType/`
   );
   return response;
 };
 
-export const getContainerTypeLimited = async (page, pageSize) => {
-  return await axios.get(`container/allContainerTypeLimited`);
+export const getContainerTypeLimited = async (customerIds) => {
+  let url = `container/allContainerTypeLimited/?`;
+console.log('customerIds',customerIds)
+  if (customerIds) url += `customer=${customerIds}&`;
+console.log('url',url)
+
+
+  return await axios.get(url);
+}
+export const getContainerCategory = async () => {
+  let url = `container/allContainerCategory/`;
+  return await axios.get(url);
 }
 
 export const DeleteSingleContainerType = async (id) => {
@@ -53,7 +65,9 @@ export const getAllContainerPostion = async () => {
 export const updateSingleContainerType = async (id, data) => {
   return await axios.patch(`container/updateSingleContainerType/${id}/`, data)
 }
-
+export const getSingleContainerTypeDetail = async (id) => {
+  return await axios.get(`container/accessSingleContainerType/${id}/`);
+};
 export const getContainerManufacture = () => {
   return axios.get(`/container/getContainerManufacturer/`);
 }

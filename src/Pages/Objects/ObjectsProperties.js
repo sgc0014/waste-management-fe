@@ -22,6 +22,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomPagination from "../../CustomPagination";
+import { translate } from "@/helpers/common";
 
 let PageSize = 10;
 function ObjectsProperties() {
@@ -80,7 +81,7 @@ function ObjectsProperties() {
                             Object Property Name
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="Name_Here" />
+                          <Form.Control type="name" placeholder={translate("Name_Here")} />
                         </Form.Group>
                       </Col>
                       <Col lg={12}>
@@ -234,7 +235,7 @@ function ObjectsProperties() {
                                                 </Form.Label>
                                                 <Form.Control
                                                   type="name"
-                                                  placeholder="Name_Here"
+                                                  placeholder={translate("Name_Here")}
                                                 />
                                               </Form.Group>
                                             </Col>

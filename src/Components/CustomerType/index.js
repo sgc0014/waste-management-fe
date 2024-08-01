@@ -22,7 +22,7 @@ import {
   getSingleCustomerType,
   updateSingleCustomerType,
 } from "../../Redux/Action/userAction.js";
-import { CheckIsItAccessible } from "../../Helper.js";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper.js";
 import { ToastContainer, toast } from "react-toastify";
 import { translate } from './../../helpers/common';
 
@@ -142,7 +142,15 @@ const CustomerType = (props) => {
                     type="name"
                     placeholder={translate("Name_Here")}
                     value={CustomerTypeName}
-                    onChange={(e) => setCustomerTypeName(e.target.value)}
+                    onChange={(e) => {
+                      if (containsForbiddenSymbols(e.target.value)) {
+                        toast.error(
+                          translate(
+                            "Forbidden symbol detected in name. Please remove it"
+                          )
+                        );
+                      }
+                      setCustomerTypeName(e.target.value)}}
                     readOnly={props.ActionType === "view"}
                   />
                 </Form.Group>
@@ -203,7 +211,16 @@ const CustomerType = (props) => {
               <Button
                 className="btn-outline"
                 variant=""
-                onClick={() => handleAddSave("save&add")}
+                onClick={() =>{
+                  if (containsForbiddenSymbols(CustomerTypeName)) {
+                    toast.error(
+                      translate(
+                        "Forbidden symbol detected in name. Please remove it"
+                      )
+                    );
+                    return;
+                  }
+                  handleAddSave("save&add")}}
               >
                 Save & Add Another
               </Button>
@@ -215,9 +232,18 @@ const CustomerType = (props) => {
                 className="btn-fill"
                 variant=""
                 onClick={() =>
-                  props.ActionType === "add"
+             {
+              if (containsForbiddenSymbols(CustomerTypeName)) {
+                toast.error(
+                  translate(
+                    "Forbidden symbol detected in name. Please remove it"
+                  )
+                );
+                return;
+              }
+              props.ActionType === "add"
                     ? handleAddSave("save")
-                    : handleEditSave()
+                    : handleEditSave()}
                 }
               >
                 Save

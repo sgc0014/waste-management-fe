@@ -65,6 +65,8 @@ import { EditCityModal } from "./EditCityModal";
 import { postAddOperatorToCity } from "./../../Redux/Action/cityAction";
 import { translate } from "../../helpers/common";
 import DeleteAllCityModal from "./DeleteAllCityModal";
+import { getAllVehicleByCustomer } from "@/Redux/Action/fleetTypeAction";
+import ListTab from "@/Components/ListTab";
 
 let PageSize = 10;
 
@@ -102,7 +104,7 @@ function Cities() {
   const { allCustomer, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { allVehicle,Vehicles } = useSelector((state) => state.fleetReducer);
   const [addCityshow, setaddCityshow] = useState(false);
   const [editCityshow, seteditCityshow] = useState(false);
   const [addCityContactshow, setaddCityContactshow] = useState(false);
@@ -168,6 +170,7 @@ function Cities() {
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [active, setActive] = useState('all');
 
   useEffect(() => {
     if (CheckboxList) {
@@ -197,8 +200,8 @@ function Cities() {
 
   useEffect(() => {
     // dispatch(setInitialVal());
-    dispatch(getAllCities(1, PageSize, "", debouncedSearch));
-  }, [browserLocation, debouncedSearch]);
+    dispatch(getAllCities(currentPage, PageSize, "", debouncedSearch,null,active));
+  }, [browserLocation, debouncedSearch,active]);
 
   useEffect(() => {
     if (Object.keys(allCity).includes("results") && initial) {
@@ -291,7 +294,7 @@ function Cities() {
     if (successAddedCities.status === 201) {
       toast.success("City created successfully");
       setCurrentPage(1);
-      dispatch(getAllCities(1, PageSize, "", ""));
+      dispatch(getAllCities(currentPage, PageSize, "", "",null,active));
       dispatch(setInitialVal());
       setaddCityshow(false);
     } else if (successAddedCities?.data?.detail) {
@@ -302,7 +305,7 @@ function Cities() {
   useEffect(() => {
     if (currentAction === "GET_UPDATED_CITY_DETAILS") {
       toast.success("City updated successfully");
-      dispatch(getAllCities(1, PageSize, "", ""));
+      dispatch(getAllCities(currentPage, PageSize, "", "",null,active));
       dispatch(getCityDetails(ActionId));
       dispatch(setInitialVal());
       editCityHandleClose();
@@ -329,6 +332,17 @@ function Cities() {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
+
+  let vehiclesList =!!CityCustomer.length ? Vehicles : allVehicle?.results
+  useEffect(() => {
+    if (showVehicleModal) {
+      if (!!CityCustomer.length) {
+        dispatch(getAllVehicleByCustomer(CityCustomer.map((d) => d?.id)));
+      } else {
+        dispatch(getAllVehicles(1, 99999));
+      }
+    }
+  }, [showVehicleModal]);
 
   useEffect(() => {
     let vehicles = 0;
@@ -378,7 +392,7 @@ function Cities() {
   useEffect(() => {
     if (successDeletedCity === 204) {
       toast.success("City deleted successfully");
-      dispatch(getAllCities(1, PageSize, "", ""));
+      dispatch(getAllCities(currentPage, PageSize, "", "",null,active));
       setshowDeleteModal(false);
       dispatch(setInitialVal());
       // clearAllCheckbox();
@@ -732,14 +746,14 @@ function Cities() {
     if (page !== currentPage) {
       setCurrentPage(page);
       if (paginationMode === "search") {
-        dispatch(getAllCities(page, PageSize, "", searchString));
+        dispatch(getAllCities(page, PageSize, "", searchString,null,active));
         return;
       }
       if (paginationMode === "filter") {
-        dispatch(getAllCities(page, PageSize, queryString, ""));
+        dispatch(getAllCities(page, PageSize, queryString, "",null,active));
         return;
       }
-      dispatch(getAllCities(page, PageSize));
+      dispatch(getAllCities(page, PageSize, "", "",null,active));
     }
   };
 
@@ -807,11 +821,7 @@ function Cities() {
         handleMultipleLocationDelete={handleMultipleLocationDelete}
       />
       <div className="dashboard-view">
-        {singleCityLoading || isLoading ? (
-          <div className="loader-box">
-            <div className="loader"></div>
-          </div>
-        ) : null}
+        
         <Container fluid>
           <Row>
             <Col lg={12}>
@@ -940,6 +950,7 @@ function Cities() {
                   </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
+               
                   <div className="dashboard-table-box">
                     <div className="dashboard-table customers-list-table">
                       <Table responsive>
@@ -1051,7 +1062,7 @@ function Cities() {
                                 aria-label="option 1"
                                 value="all"
                                 checked={
-                                  allVehicle?.results?.length ===
+                                  vehiclesList?.length ===
                                     selectedVehicles.length &&
                                   selectedVehicles.length > 0
                                 }
@@ -1059,7 +1070,7 @@ function Cities() {
                                   handleChecked(
                                     e,
                                     selectedVehicles,
-                                    allVehicle?.results,
+                                    vehiclesList,
                                     setSelectedVehicles
                                   )
                                 }
@@ -1074,7 +1085,7 @@ function Cities() {
                           </tr>
                         </thead>
                         <tbody>
-                          {allVehicle?.results?.map((vehicle, index) => {
+                          {vehiclesList?.map((vehicle, index) => {
                             return (
                               <tr key={index}>
                                 <td>
@@ -1089,7 +1100,7 @@ function Cities() {
                                       handleChecked(
                                         e,
                                         selectedVehicles,
-                                        allVehicle?.results,
+                                        vehiclesList,
                                         setSelectedVehicles
                                       )
                                     }
@@ -1153,6 +1164,15 @@ function Cities() {
 
           <Row>
             <Col xl={4} lg={12} md={4}>
+            <ListTab
+                tabs={[
+                  { title: "All Cities", value: "all" },
+                  { title: "My Cities", value: "user" },
+                  { title: "Shared Cities", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
                   {CheckIsItAccessible("add", "city") && (
@@ -1201,6 +1221,7 @@ function Cities() {
                     </div>
                   </div>
                 </div>
+                
                 <div className="zone-list">
                   <ul className="zone-list-data">
                     <li style={{ alignItems: "center" }}>
@@ -1381,11 +1402,7 @@ function Cities() {
                                     {translate("Overview")}
                                   </Nav.Link>
                                 </Nav.Item>
-                                <Nav.Item>
-                                  <Nav.Link eventKey="contacts">
-                                    {translate("Contacts")}
-                                  </Nav.Link>
-                                </Nav.Item>
+
                                 {CheckIsItAccessible(
                                   "assignCustomer",
                                   "customer"
@@ -1420,84 +1437,18 @@ function Cities() {
                                 <Tab.Pane eventKey="overview" id="overview">
                                   <Row className="overview-row">
                                     <Col sm={6}>
-                                      <h3 className="tab-title">
-                                        {translate("Show_on_Map")}
-                                      </h3>
+                                    
                                     </Col>
                                     <Col
                                       sm={6}
                                       className="justify-content-end d-flex"
                                     >
-                                      <Button
-                                        variant="light"
-                                        className="city-location-btn-Show btn"
-                                        disabled={ActionType === "view"}
-                                      >
-                                        {translate("Show")}
-                                      </Button>
-                                      <Button
-                                        variant="light"
-                                        className="city-location-btn-clear btn"
-                                        disabled={ActionType === "view"}
-                                      >
-                                        {translate("Clear_Map")}
-                                      </Button>
+                                      
                                     </Col>
                                   </Row>
                                   <Row>
-                                    <Col lg={4} md={4}>
-                                      <ul className="show-location-list">
-                                        <li>
-                                          <span className="blue"></span>{" "}
-                                          <h5>{translate("Locations_(5)")}</h5>
-                                          <Form.Check
-                                            type="switch"
-                                            className=""
-                                            id="custom-switch"
-                                            disabled={ActionType === "view"}
-                                            checked
-                                          />
-                                        </li>
-                                        <li>
-                                          <span className="purple"></span>{" "}
-                                          <h5>
-                                            {translate("Location")} <br></br>
-                                            {translate("Groups_(5)")}
-                                          </h5>
-                                          <Form.Check
-                                            type="switch"
-                                            className=""
-                                            id="custom-switch"
-                                            disabled={ActionType === "view"}
-                                            checked
-                                          />
-                                        </li>
-                                        <li>
-                                          <span className="grey"></span>{" "}
-                                          <h5>{translate("Zone_(5)")}</h5>
-                                          <Form.Check
-                                            type="switch"
-                                            className=""
-                                            id="custom-switch"
-                                            disabled={ActionType === "view"}
-                                          />
-                                        </li>
-                                        <li>
-                                          <span className="light-orange"></span>{" "}
-                                          <h5>
-                                            {translate("Zone")} <br></br>
-                                            {translate("Groups_(5)")}
-                                          </h5>
-                                          <Form.Check
-                                            type="switch"
-                                            className=""
-                                            id="custom-switch"
-                                            disabled={ActionType === "view"}
-                                          />
-                                        </li>
-                                      </ul>
-                                    </Col>
-                                    <Col lg={8} md={8}>
+                                   
+                                    <Col lg={11} md={11}>
                                       <div
                                         className="city-map-box"
                                         style={{ height: "440px" }}
@@ -1518,468 +1469,7 @@ function Cities() {
                                     </Col>
                                   </Row>
                                 </Tab.Pane>
-                                <Tab.Pane eventKey="contacts" id="contacts">
-                                  <Row>
-                                    <Col lg={12}>
-                                      <div className="add-contact">
-                                        <p>{translate("City_Contacts")}</p>
-                                        <Button
-                                          className="btn-add-contact btn"
-                                          variant=""
-                                          onClick={addCityContactHandleShow}
-                                          disabled={ActionType === "view"}
-                                        >
-                                          + {translate("Add_Contact")}
-                                        </Button>
-
-                                        <Modal
-                                          show={addCityContactshow}
-                                          onHide={addCityContactHandleClose}
-                                          className="add-new-city"
-                                        >
-                                          <Modal.Header closeButton>
-                                            <Modal.Title>
-                                              {translate(
-                                                "Add_New_City_Contact"
-                                              )}
-                                            </Modal.Title>
-                                          </Modal.Header>
-                                          <Modal.Body>
-                                            <div className=".new-wastemgmt-model">
-                                              <Row>
-                                                <Col lg={12}>
-                                                  <Form.Group
-                                                    className="mb-3"
-                                                    controlId="formBasicEmail"
-                                                  >
-                                                    <Form.Label>
-                                                      {translate("Name")}
-                                                      <span className="require-star">
-                                                        *
-                                                      </span>{" "}
-                                                    </Form.Label>
-                                                    <Form.Control
-                                                      type="Text"
-                                                      placeholder={translate(
-                                                        "Name_Here"
-                                                      )}
-                                                      value={cityContactName}
-                                                      onChange={(e) =>
-                                                        setCityContactName(
-                                                          e.target.value
-                                                        )
-                                                      }
-                                                      disabled={
-                                                        ActionType === "view"
-                                                      }
-                                                    />
-                                                  </Form.Group>
-                                                </Col>
-                                                <Col lg={12}>
-                                                  <Form.Group
-                                                    className="mb-3"
-                                                    controlId="formBasicEmail"
-                                                  >
-                                                    <Form.Label>
-                                                      {translate("Position")}
-                                                      <span className="require-star">
-                                                        *
-                                                      </span>{" "}
-                                                    </Form.Label>
-                                                    <Form.Control
-                                                      type="Text"
-                                                      placeholder={translate(
-                                                        "Position_Here"
-                                                      )}
-                                                      value={
-                                                        cityContactPosition
-                                                      }
-                                                      onChange={(e) =>
-                                                        setCityContactPosition(
-                                                          e.target.value
-                                                        )
-                                                      }
-                                                      disabled={
-                                                        ActionType === "view"
-                                                      }
-                                                    />
-                                                  </Form.Group>
-                                                </Col>
-                                                <Col lg={12}>
-                                                  <Form.Group
-                                                    className="mb-3"
-                                                    controlId="formBasicEmail"
-                                                  >
-                                                    <Form.Label>
-                                                      {" "}
-                                                      {translate("Email")}
-                                                      <span className="require-star">
-                                                        *
-                                                      </span>{" "}
-                                                    </Form.Label>
-                                                    <Form.Control
-                                                      type="Text"
-                                                      placeholder={translate(
-                                                        "Email_Here"
-                                                      )}
-                                                      value={cityContactEmail}
-                                                      onChange={(e) =>
-                                                        setCityContactEmail(
-                                                          e.target.value
-                                                        )
-                                                      }
-                                                      disabled={
-                                                        ActionType === "view"
-                                                      }
-                                                    />
-                                                  </Form.Group>
-                                                </Col>
-                                                <Col lg={12}>
-                                                  <Form.Group
-                                                    className="mb-3"
-                                                    controlId="formBasicEmail"
-                                                  >
-                                                    <Form.Label>
-                                                      {translate("Phone")}
-                                                      <span className="require-star">
-                                                        *
-                                                      </span>
-                                                    </Form.Label>
-                                                    <Form.Control
-                                                      type="tel"
-                                                      placeholder={translate(
-                                                        "Phone_Here"
-                                                      )}
-                                                      value={cityContactPhone}
-                                                      onChange={(e) =>
-                                                        setCityContactPhone(
-                                                          e.target.value
-                                                        )
-                                                      }
-                                                      disabled={
-                                                        ActionType === "view"
-                                                      }
-                                                    />
-                                                  </Form.Group>
-                                                </Col>
-                                                <Col lg={12}>
-                                                  <Form.Group
-                                                    className="mb-3"
-                                                    controlId="formBasicEmail"
-                                                  >
-                                                    <Form.Label>
-                                                      {translate("Mobile")}{" "}
-                                                      <span className="require-star">
-                                                        *
-                                                      </span>{" "}
-                                                    </Form.Label>
-                                                    <Form.Control
-                                                      type="number"
-                                                      placeholder={translate(
-                                                        "Mobile Here"
-                                                      )}
-                                                      value={cityContactMobile}
-                                                      onChange={(e) =>
-                                                        setCityContactMobile(
-                                                          e.target.value
-                                                        )
-                                                      }
-                                                      disabled={
-                                                        ActionType === "view"
-                                                      }
-                                                    />
-                                                  </Form.Group>
-                                                </Col>
-                                              </Row>
-                                            </div>
-                                          </Modal.Body>
-                                          <Modal.Footer>
-                                            <div className="model-footer-left">
-                                              <Button
-                                                className="btn-null"
-                                                variant=""
-                                                onClick={
-                                                  addCityContactHandleClose
-                                                }
-                                              >
-                                                {translate("Close")}
-                                              </Button>
-                                            </div>
-                                            <div className="model-footer-right">
-                                              {/* <Button
-                                              className="btn-fill"
-                                              variant=""
-                                              onClick={
-                                                addCityContactHandleClose
-                                              }
-                                            >
-                                              Delete
-                                            </Button> */}
-                                              <Button
-                                                className="btn-fill"
-                                                variant=""
-                                                onClick={handleSaveCityContact}
-                                                disabled={ActionType === "view"}
-                                              >
-                                                {translate("Save")}
-                                              </Button>
-                                            </div>
-                                          </Modal.Footer>
-                                        </Modal>
-                                      </div>
-                                    </Col>
-                                    <Row>
-                                      {selectedCityContacts?.results &&
-                                        selectedCityContacts?.results?.map(
-                                          (customer, index) => (
-                                            <Col lg={6} key={index}>
-                                              <div className="contact-box">
-                                                <div className="contact-profile-image">
-                                                  <img alt="" />
-                                                </div>
-                                                <div className="contact-profile-details">
-                                                  <h3>{customer.name}</h3>
-                                                  <p>{customer.email}</p>
-                                                  <p className="contact-email-id">
-                                                    {customer.phone}
-                                                  </p>
-
-                                                  <Button
-                                                    className="btn-edit"
-                                                    variant=""
-                                                    onClick={() => {
-                                                      handleEditCityContact(
-                                                        customer
-                                                      );
-                                                    }}
-                                                    disabled={
-                                                      ActionType === "view"
-                                                    }
-                                                  >
-                                                    <img
-                                                      src={settings_icon}
-                                                      alt=""
-                                                      className="me-2"
-                                                    />
-                                                    {translate("Edit")}
-                                                  </Button>
-
-                                                  <Button
-                                                    className="btn-remove"
-                                                    variant=""
-                                                    onClick={() =>
-                                                      handleDeleteCityContact(
-                                                        customer.id
-                                                      )
-                                                    }
-                                                    disabled={
-                                                      ActionType === "view"
-                                                    }
-                                                  >
-                                                    <img
-                                                      src={deletec}
-                                                      alt=""
-                                                      className="me-2"
-                                                    />{" "}
-                                                    {translate("Remove")}
-                                                  </Button>
-                                                </div>
-                                              </div>
-                                            </Col>
-                                          )
-                                        )}
-                                      <Modal
-                                        show={editCityContactshow}
-                                        onHide={editCityContactHandleClose}
-                                        className="add-new-city"
-                                      >
-                                        <Modal.Header closeButton>
-                                          <Modal.Title>
-                                            {translate("Edit_City_Contact")}
-                                          </Modal.Title>
-                                        </Modal.Header>
-                                        <Modal.Body>
-                                          <div className=".new-wastemgmt-model">
-                                            <Row>
-                                              <Col lg={12}>
-                                                <Form.Group
-                                                  className="mb-3"
-                                                  controlId="formBasicEmail"
-                                                >
-                                                  <Form.Label>
-                                                    {translate("Name")}{" "}
-                                                    <span className="require-star">
-                                                      *
-                                                    </span>{" "}
-                                                  </Form.Label>
-                                                  <Form.Control
-                                                    type="Text"
-                                                    placeholder={translate(
-                                                      "Name"
-                                                    )}
-                                                    value={cityContactName}
-                                                    onChange={(e) =>
-                                                      setCityContactName(
-                                                        e.target.value
-                                                      )
-                                                    }
-                                                  />
-                                                </Form.Group>
-                                              </Col>
-                                              <Col lg={12}>
-                                                <Form.Group
-                                                  className="mb-3"
-                                                  controlId="formBasicEmail"
-                                                >
-                                                  <Form.Label>
-                                                    {translate("Position")}{" "}
-                                                    <span className="require-star">
-                                                      *
-                                                    </span>{" "}
-                                                  </Form.Label>
-                                                  <Form.Control
-                                                    type="Text"
-                                                    placeholder={translate(
-                                                      "Position_Here"
-                                                    )}
-                                                    value={cityContactPosition}
-                                                    onChange={(e) =>
-                                                      setCityContactPosition(
-                                                        e.target.value
-                                                      )
-                                                    }
-                                                  />
-                                                </Form.Group>
-                                              </Col>
-                                              <Col lg={12}>
-                                                <Form.Group
-                                                  className="mb-3"
-                                                  controlId="formBasicEmail"
-                                                >
-                                                  <Form.Label>
-                                                    {" "}
-                                                    {translate("Email")}
-                                                    <span className="require-star">
-                                                      *
-                                                    </span>{" "}
-                                                  </Form.Label>
-                                                  <Form.Control
-                                                    type="Text"
-                                                    placeholder={translate(
-                                                      "Email"
-                                                    )}
-                                                    value={cityContactEmail}
-                                                    onChange={(e) =>
-                                                      setCityContactEmail(
-                                                        e.target.value
-                                                      )
-                                                    }
-                                                  />
-                                                </Form.Group>
-                                              </Col>
-                                              <Col lg={12}>
-                                                <Form.Group
-                                                  className="mb-3"
-                                                  controlId="formBasicEmail"
-                                                >
-                                                  <Form.Label>
-                                                    {translate("Phone")}
-                                                    <span className="require-star">
-                                                      *
-                                                    </span>{" "}
-                                                  </Form.Label>
-                                                  <Form.Control
-                                                    type="Text"
-                                                    placeholder="Phone Number"
-                                                    value={cityContactPhone}
-                                                    onChange={(e) =>
-                                                      setCityContactPhone(
-                                                        e.target.value
-                                                      )
-                                                    }
-                                                  />
-                                                </Form.Group>
-                                              </Col>
-                                              <Col lg={12}>
-                                                <Form.Group
-                                                  className="mb-3"
-                                                  controlId="formBasicEmail"
-                                                >
-                                                  <Form.Label>
-                                                    {translate("Mobile")}{" "}
-                                                    <span className="require-star">
-                                                      *
-                                                    </span>{" "}
-                                                  </Form.Label>
-                                                  <Form.Control
-                                                    type="Text"
-                                                    placeholder={translate(
-                                                      "Mobile_Number"
-                                                    )}
-                                                    value={cityContactMobile}
-                                                    onChange={(e) =>
-                                                      setCityContactMobile(
-                                                        e.target.value
-                                                      )
-                                                    }
-                                                  />
-                                                </Form.Group>
-                                              </Col>
-                                            </Row>
-                                          </div>
-                                        </Modal.Body>
-                                        <Modal.Footer>
-                                          <div className="model-footer-left">
-                                            <Button
-                                              className="btn-null"
-                                              variant=""
-                                              onClick={
-                                                editCityContactHandleClose
-                                              }
-                                            >
-                                              {translate("Close")}
-                                            </Button>
-                                          </div>
-                                          <div className="model-footer-right">
-                                            <Button
-                                              className="btn-outline"
-                                              variant=""
-                                              onClick={() =>
-                                                handleDeleteCityContact(
-                                                  cityContactEditID
-                                                )
-                                              }
-                                            >
-                                              {translate("Delete")}
-                                            </Button>
-                                            <Button
-                                              className="btn-fill"
-                                              variant=""
-                                              onClick={handleSaveCityContact}
-                                            >
-                                              {translate("Save")}
-                                            </Button>
-                                          </div>
-                                        </Modal.Footer>
-                                      </Modal>
-                                      <div className="pagination-right">
-                                        <CustomPagination
-                                          className="pagination-bar"
-                                          currentPage={
-                                            selectedCityContacts?.page
-                                          }
-                                          totalCount={
-                                            selectedCityContacts?.total
-                                          }
-                                          pageSize={PageSize}
-                                          onPageChange={(page) =>
-                                            handleContactsPageChange(page)
-                                          }
-                                        />
-                                      </div>
-                                    </Row>
-                                  </Row>
-                                </Tab.Pane>
+                              
                                 {CheckIsItAccessible(
                                   "assignCustomer",
                                   "customer"
@@ -2296,7 +1786,6 @@ function Cities() {
                                               className="btn btn-fill"
                                               onClick={() => {
                                                 setshowVehicleModal(true);
-                                                dispatch(getAllVehicles());
                                               }}
                                               disabled={ActionType === "view"}
                                             >

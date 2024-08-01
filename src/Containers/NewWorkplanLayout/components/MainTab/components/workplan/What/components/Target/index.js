@@ -50,7 +50,7 @@ function Target({ setActiveTab }) {
 
   const taskList = [
     {
-      name: "Collected Containers (num)",
+      name: translate("Collected Containers (num)"),
       range: collectedContainerNumber,
       id: "collectedContainerNumber",
       customMinValue: 0,
@@ -150,7 +150,7 @@ function Target({ setActiveTab }) {
                     color: "#B1B3C3",
                   }}
                 >
-                  {data.name}
+  {translate(data.name)}
                 </Typography>
                 <Typography
                   sx={{

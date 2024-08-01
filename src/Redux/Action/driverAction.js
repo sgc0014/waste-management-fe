@@ -18,8 +18,74 @@ import {
   REMOVE_ALL_DRIVER,
   ADD_ALL_DRIVER,
   RESET_CURRUNT_ACTION_DRIVER,
-  INVITE_DRIVER
+  INVITE_DRIVER,
+  GET_LINKED_DRIVER
 } from "../Action/types";
+import {  toast } from "react-toastify";
+
+
+export const getLinkedDriver = ({ customerIds,vehicleIds}) => (dispatch,getState) =>{
+  const {AuthData} = getState().authReducer
+
+  axios
+  .get(`/fleet/allDriverByVehicle/`,{
+    params: {
+      vehicle_id: vehicleIds ? vehicleIds.join(","):null,
+      customer_id: customerIds && !!customerIds.length ? customerIds.join(",") :
+       AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id: undefined,
+
+    },
+  })
+  .then((response) =>
+    dispatch(getLinkedDriverSuccess(response?.data?.results))
+  );
+}
+ 
+
+    export const getLinkedDriverSuccess = (vehicleSchedule) => {
+      return { type: GET_LINKED_DRIVER, payload: vehicleSchedule };
+    };
+
+export const handleDownloadCsv = async (setExporting) => {
+  try {
+    if(setExporting){
+      setExporting(true)
+    }
+    const {data} = await axios.post(`/api/fleet/exportAllDriversCsv/`);
+    const response = await axios.get(`fleet/download_file/${data?.file_name}`);
+ 
+   
+    // Create a blob from the CSV data
+    const blob = new Blob([response?.data], { type: 'text/csv' });
+
+    // Create a temporary URL to the blob
+    const url = window.URL.createObjectURL(blob);
+
+    // Create a link element
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'all_drivers.csv');
+
+    // Simulate a click on the link to initiate the download
+    document.body.appendChild(link);
+    link.click();
+
+    // Clean up
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+    if(setExporting){
+      setExporting(false)
+    }
+    toast.success('File downloaded')
+
+  } catch (error) {
+    console.error('Error downloading CSV:', error);
+    toast.error('Something went wrong.')
+    if(setExporting){
+      setExporting(false)
+    }
+  }
+};
 
 export const getAllDriverByCustomer =
   (customerIds = []) =>
@@ -73,7 +139,7 @@ export const inviteDriver = (id) => (dispatch)=>{
 
 //GET ALL DRIVERS
 export const getDrivers =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "",listType="all") =>
   (dispatch) => {
     const pageNo = (page - 1) * page_size;
     axios
@@ -81,6 +147,7 @@ export const getDrivers =
         `/fleet/allDriver/?` +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
+          (listType ? `&listType=${listType}` : ``) +
           (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
       )
       .then((response) => dispatch(getAllDrivers(response.data)));

@@ -179,10 +179,11 @@ function WorkplanDetails() {
   const {
     activeWorkplanResult,
     selectedWorkplan,
-    selectedWorkplanCountainers,
+    plannedContainerCount,
     workplanType,
     completedDetails,
     currentWpReportDate,
+    selectedWorkplanCountainers
   } = useSelector((state) => state.workplanReducer);
 
   const StyledImg = (url) => {
@@ -393,7 +394,6 @@ function WorkplanDetails() {
           </StyledBox1>
         )}
 
-        <PastCalendar />
 
         {/* <Box sx={{ paddingRight: "2rem" }}>
             <Typography
@@ -469,7 +469,7 @@ function WorkplanDetails() {
               {console.log("workplan", workplan)}
               {workplan && workplan?.day_week_month
                 ? workplan?.day_week_month === "DAY"
-                  ? "Daily" +
+                  ? translate("Daily") +
                     " " +
                     workplan.schedule_date?.split("T")[1]?.split(":")[0] +
                     " : " +
@@ -477,7 +477,7 @@ function WorkplanDetails() {
                     " " +
                     workplan.start_time_type
                   : workplan?.day_week_month === "WEEK"
-                  ? "Weekly" +
+                  ? translate("Weekly") +
                     " " +
                     (workplan?.week_days && !!workplan?.week_days.length
                       ? workplan?.week_days.join(", ") +
@@ -489,48 +489,47 @@ function WorkplanDetails() {
                         workplan.start_time_type
                       : " ")
                   : workplan?.day_week_month === "INSTANT"
-                  ? "Instant"
+                  ? translate("Instant")
                   : ""
                 : "-"}
             </StyledTypo2>
           </StyledBox1>
         )}
         {console.log("workplan==>", workplan)}
-        {(!workplan || (workplan && workplan?.assigned_drivers)) && (
+        {(!workplan || (workplan?.policies && !!workplan?.policies.length)) && (
           <StyledBox1>
             <StyledTypo1>
               {StyledImg(person1Svg)}
               {translate("Assigned to")}
             </StyledTypo1>{" "}
             <StyledTypo2>
-              {workplan
-                ? workplan?.assigned_drivers
-                  ? isArray(workplan?.assigned_drivers)
-                    ? workplan?.assigned_drivers
-                        ?.map((el) => `${el?.first_name} ${el?.last_name}`)
-                        .join(", ")
-                    : workplan?.assigned_drivers
-                  : "-"
-                : "-"}
+              {workplan?.policies
+                ?.map((p) =>
+                p?.assigned_drivers ? p?.assigned_drivers.map(
+                    (el) => `${el?.first_name} ${el?.last_name}`
+                  )
+                  :[]
+                )
+                .join(", ")}
             </StyledTypo2>
           </StyledBox1>
         )}
-        {(!workplan || (workplan && workplan?.assigned_vehicles)) && (
+        {(!workplan || (workplan?.policies && !!workplan?.policies.length)) && (
           <StyledBox1>
             <StyledTypo1>
               {StyledImg(person1Svg)}
               {translate("Assigned Vehicle")}
             </StyledTypo1>{" "}
             <StyledTypo2>
-              {workplan
-                ? workplan?.assigned_vehicles
-                  ? isArray(workplan?.assigned_vehicles)
-                    ? workplan?.assigned_vehicles
-                        ?.map((el) => `${el?.vehicle_name} `)
-                        .join(", ")
-                    : workplan?.assigned_vehicles
-                  : "-"
-                : "-"}
+             
+                 {workplan?.policies
+                ?.map((p) =>
+                p?.assigned_vehicles ? p?.assigned_vehicles.map(
+                    (el) => `${el?.vehicle_name}`
+                  )
+                  :[]
+                )
+                .join(", ")}
             </StyledTypo2>
           </StyledBox1>
         )}
@@ -586,7 +585,7 @@ function WorkplanDetails() {
     <Card sx={{ height: "100%", position: "relative" }}>
       <Box p={2}>
         {completedDetailsMode ? (
-          <Box textAlign={"left"}>
+          <Box textAlign={ localStorage.getItem('language') === 'he'?"right" : "left"}>
             <Typography fontSize={"18px"}>{translate("Details")}</Typography>
             <Box
               width={"100%"}
@@ -690,7 +689,7 @@ function WorkplanDetails() {
                               value={option}
                             />
                           }
-                          label={<CheckboxLabel>{option}</CheckboxLabel>}
+                          label={<CheckboxLabel>{translate(option)}</CheckboxLabel>}
                         />
                       );
                     })}
@@ -740,11 +739,13 @@ function WorkplanDetails() {
 
                 <Box></Box>
                 <DateComponent />
+        <PastCalendar />
+
               </Box>
             </Box>
           </Box>
         ) : (
-          <Box textAlign={"left"}>
+          <Box textAlign={ localStorage.getItem('language') === 'he'?"right" : "left"}>
             <Typography fontSize={"18px"}>{translate("Details")}</Typography>
             <Box
               width={"100%"}
@@ -790,7 +791,7 @@ function WorkplanDetails() {
                     }}
                     width={"87px"}
                   >
-                    {selectedWorkplan?.status ?? "INACTIVE"}
+                    {translate(selectedWorkplan?.status) ?? "INACTIVE"}
                   </Box>
                 )}
                 <DownloadReport />
@@ -812,19 +813,20 @@ function WorkplanDetails() {
                 {translate("Total number of Planned Container")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-                {(selectedWorkplanCountainers &&
-                  selectedWorkplanCountainers?.length) ??
-                  "-"}
+                {(plannedContainerCount) ??
+                  '-'}
               </StyledTypo2>
             </StyledBox1>
             <StyledBox1>
               <StyledTypo1>{translate("Target")}</StyledTypo1>{" "}
               <StyledTypo2>
-                {selectedWorkplan?.collection_container_number ?? "-"}
+                {selectedWorkplan?.target ?? "-"}
               </StyledTypo2>
             </StyledBox1>
             <Divider />
             <DateComponent />
+        <PastCalendar />
+
           </Box>
         )}
       </Box>

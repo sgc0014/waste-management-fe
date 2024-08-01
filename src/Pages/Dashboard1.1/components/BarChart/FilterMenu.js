@@ -65,7 +65,10 @@ function FilterMenu({ handleClose, selectedSort, setSelectedSort }) {
   ]
 
   return (
-    <Box sx={{ p: 1 }}>
+    <Box sx={{ p: 1,
+      direction:
+              localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+           }}>
       <Typography sx={{ p: 2 }}>{translate("Filter Option")}</Typography>
       <Divider />
       <Grid container direction="column" spacing={2}>
@@ -84,6 +87,7 @@ function FilterMenu({ handleClose, selectedSort, setSelectedSort }) {
                 setSelectedMenu(value)
 
               }}
+             
               renderInput={(params) => (
                 <TextField
                   {...params}

@@ -9,14 +9,15 @@ import { toast } from 'react-toastify';
 
 import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
 
-import { CheckIsItAccessible } from '../../Helper';
+import { CheckIsItAccessible, containsForbiddenSymbols } from '../../Helper';
 import { validateLocationTypeDetails } from '../../helpers/Validation';
 
 import { updateSingleLocationTypeDetails } from '../../Redux/Action/locationAction';
-import { updateVehicleType } from '../../Redux/Action/fleetTypeAction';
+import { getAllDisposalTypes, getSingleVehicleType, updateVehicleType } from '../../Redux/Action/fleetTypeAction';
 import { getAllCustomerNamesList, getAllCustomers } from '../../Redux/Action/userAction';
 import { EDIT_LOCATION_TYPE_REQUEST, GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE } from '../../Redux/Action/types';
 import { translate } from '../../helpers/common';
+import { isEmpty } from 'lodash';
 
 function EditLocationTypeModal(props) {
   const dispatch = useDispatch();
@@ -25,9 +26,9 @@ function EditLocationTypeModal(props) {
 
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
 
-  const { successUpdatedVehicleType } = useSelector((state) => state.fleetTypeReducer);
+  const { successUpdatedVehicleType,singleVehicleType } = useSelector((state) => state.fleetTypeReducer);
 
-  const { addNewVehicleTypeSucess, allVehicleManufacturer } = useSelector((state) => state.fleetTypeReducer);
+  const { allDisposalType, allVehicleManufacturer } = useSelector((state) => state.fleetTypeReducer);
 
 
   const [customersOptions, setCustomersOptions] = useState([]);
@@ -37,7 +38,7 @@ function EditLocationTypeModal(props) {
   const [manufacturer, setManufacturer] = useState([]);
 
   const [vehicleTypeName, setVehicleTypeName] = useState("");
-  const [disposalType, setDisposalType] = useState("");
+  const [disposalType, setDisposalType] = useState([]);
   const [truckMinWeight, setTruckMinWeight] = useState("");
   const [truckMaxWeight, setTruckMaxWeight] = useState("");
   const [description, setDescription] = useState("");
@@ -46,6 +47,9 @@ function EditLocationTypeModal(props) {
 
   useEffect(() => {
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
+    if (allDisposalType.length === 0) {
+      dispatch(getAllDisposalTypes());
+    }
   }, []);
 
   useEffect(() => {
@@ -56,21 +60,36 @@ function EditLocationTypeModal(props) {
   }, [allCustomerNamesList]);
 
   useEffect(() => {
-    setVehicleTypeName(locationTypeDetails?.name);
-    setDisposalType(locationTypeDetails?.disposal_type || "");
-    setCustomerGroups(
-      locationTypeDetails?.customer?.map((data) => ({
-        id: data.id,
-        name: data.customer_name,
-      })));
-    setTruckMinWeight(locationTypeDetails?.truck_min_weight)
-    setTruckMaxWeight(locationTypeDetails?.truck_max_weight)
-    setDescription(locationTypeDetails?.description)
-    if (locationTypeDetails?.vehicle_manufacturer) {
-      setManufacturer([locationTypeDetails?.vehicle_manufacturer])
+   
+    if(locationTypeDetails){
+      dispatch(getSingleVehicleType(locationTypeDetails?.id))
     }
 
   }, [locationTypeDetails]);
+  useEffect(() => {
+    if(singleVehicleType && !isEmpty(singleVehicleType)){
+
+    
+    setVehicleTypeName(singleVehicleType?.name);
+    setDisposalType(singleVehicleType?.disposal_type || []);
+    setCustomerGroups(
+      singleVehicleType?.customer?.map((data) => ({
+        id: data.id,
+        name: data.customer_name,
+      })));
+    setTruckMinWeight(singleVehicleType?.truck_min_weight)
+    setTruckMaxWeight(singleVehicleType?.truck_max_weight)
+    setDescription(singleVehicleType?.description)
+    if (singleVehicleType?.vehicle_manufacturer) {
+      setManufacturer([singleVehicleType?.vehicle_manufacturer])
+    }
+
+   
+  }
+
+  
+
+  }, [singleVehicleType]);
 
   useEffect(() => {
     if (successUpdatedVehicleType && successUpdatedVehicleType === 200) {
@@ -78,6 +97,8 @@ function EditLocationTypeModal(props) {
       dispatch({ type: GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE, payload: {} });
 
       props.onSave()
+
+      
     }
   }, [successUpdatedVehicleType]);
 
@@ -88,8 +109,8 @@ function EditLocationTypeModal(props) {
       toast.error("Please Enter Name.");
       return false;
     }
-    if (disposalType === "") {
-      toast.error("Please Disposal Type Name.");
+    if (disposalType.length === 0) {
+      toast.error("Please select Disposal Type");
       return false;
     }
     if (manufacturer.length === 0) {
@@ -114,13 +135,21 @@ function EditLocationTypeModal(props) {
 
 
   function handleSaveLocationTypeDetails() {
+    if (containsForbiddenSymbols(vehicleTypeName)) {
+      toast.error(
+        translate(
+          "Forbidden symbol detected in name. Please remove it"
+        )
+      );
+      return;
+    }
     const isValidLocationTypeDetails = validateLocationTypeDetails({ vehicleTypeName, disposalType, manufacturer, truckMinWeight, truckMaxWeight });
 
     const customerIds = customerGroups.length ? customerGroups?.map((customerGroup) => customerGroup?.id) : [];
     const locationTypesDetailsJson = {
       name: vehicleTypeName,
       customer: customerIds,
-      disposal_type: disposalType,
+      disposal_type: disposalType ? disposalType.map(d=>d?.id) : null,
       truck_min_weight: truckMinWeight,
       truck_max_weight: truckMaxWeight,
       vehicle_manufacturer: manufacturer.length ? manufacturer[0]?.id : [],
@@ -164,9 +193,17 @@ function EditLocationTypeModal(props) {
                 <Form.Control
                   type="text"
                   name="nameLocationType"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   value={vehicleTypeName}
-                  onChange={(e) => setVehicleTypeName(e.target.value)}
+                  onChange={(e) =>{
+                    if (containsForbiddenSymbols(e.target.value)) {
+                      toast.error(
+                        translate(
+                          "Forbidden symbol detected in name. Please remove it"
+                        )
+                      );
+                    }
+                    setVehicleTypeName(e.target.value)}}
 
                 />
               </Form.Group>
@@ -178,13 +215,12 @@ function EditLocationTypeModal(props) {
                   {translate("Disposal Type")}
                   <span className="require-star">*</span>
                 </Form.Label>
-                <Form.Control
-                  type="text"
-                  name="nameLocationType"
-                  placeholder="Name_Here"
-                  value={disposalType}
-                  onChange={(e) => setDisposalType(e.target.value)}
-
+                <CustomMultiSelect
+                  options={allDisposalType}
+                  displayValue="name"
+                  selectedValues={disposalType}
+                  onSelect={(data) => setDisposalType(data)}
+                  onRemove={(data) => setDisposalType(data)}
                 />
               </Form.Group>
             </Col>
@@ -192,13 +228,13 @@ function EditLocationTypeModal(props) {
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  {translate("Truck min weight:")}
+                  {translate("Truck Min weight")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="number"
                   name="nameLocationType"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   value={truckMinWeight}
                   onChange={(e) => setTruckMinWeight(e.target.value)}
 
@@ -208,13 +244,13 @@ function EditLocationTypeModal(props) {
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  {translate("Truck max weight:")}
+                  {translate("Truck Max weight")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="text"
                   name="nameLocationType"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   value={truckMaxWeight}
                   onChange={(e) => setTruckMaxWeight(e.target.value)}
 

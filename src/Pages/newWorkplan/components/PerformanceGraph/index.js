@@ -1,7 +1,7 @@
 import { Grid, Card, Box, Typography, styled, Button } from "@mui/material";
 
 import React, { useEffect } from "react";
-import { FilterAlt } from "@mui/icons-material";
+import { FilterAlt, Translate } from "@mui/icons-material";
 import {
   AreaChart,
   Area,
@@ -83,7 +83,6 @@ const StyledTypo1 = styled((props) => {
   const { active, ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-
   fontSize: "13px",
 }));
 const StyledTypo = styled((props) => {
@@ -101,7 +100,6 @@ const StyledTypo = styled((props) => {
 export const PerformanceGraph = () => {
   const dispatch = useDispatch();
   const [checked, setChecked] = React.useState(false);
-
 
   const [lineGrEl, setAnchorlineGrEl] = React.useState(null);
   const [pieGrEl, setAnchorpieGrEl] = React.useState(null);
@@ -137,15 +135,13 @@ export const PerformanceGraph = () => {
   const handleShow = () => {
     if (!performanceLoading) {
       if (!!searchWorkplanList.length || selectedWorkplan) {
-
         dispatch(fetchWorkplanPerformance());
-        handleWhereClose()
+        handleWhereClose();
       } else {
-        toast.error("No workplan to show results for")
+        toast.error("No workplan to show results for");
       }
-
     }
-  }
+  };
 
   const {
     selectedWorkplan,
@@ -163,7 +159,7 @@ export const PerformanceGraph = () => {
     selectedRegions,
     selectedZones,
     selectedCustomerGraph,
-    performanceLoading
+    performanceLoading,
   } = useSelector((state) => state.workplanReducer);
 
   const { Sites } = useSelector((state) => state.siteReducer);
@@ -184,157 +180,192 @@ export const PerformanceGraph = () => {
       })
     );
     dispatch(fetchWorkplanPerformance());
-
   };
-  let formattedVehicleData = []
+  let formattedVehicleData = [];
   const convertedArray =
     vehicleData &&
-    Object.keys(vehicleData) && !!Object.keys(vehicleData).length && Object.keys(vehicleData).filter(label => !label.includes('total')).map(key => {
-      let name = ''
-      let color = '#657798'
-      let data = null
-      if (key.includes("unplanned_count")) {
-        name = 'Unplanned Collected'
-        color = '#DDB77F'
-        data = { name: name, value: vehicleData?.total_count === 0 ? 0 : Math.ceil((vehicleData[key] / vehicleData?.total_count) * 100), fill: color };
-        formattedVehicleData.push(data)
+    Object.keys(vehicleData) &&
+    !!Object.keys(vehicleData).length &&
+    Object.keys(vehicleData)
+      .filter((label) => !label.includes("total"))
+      .map((key) => {
+        let name = "";
+        let color = "#657798";
+        let data = null;
+        if (key.includes("unplanned_count")) {
+          name = "Unplanned Collected";
+          color = "#DDB77F";
+          data = {
+            name: name,
+            value:
+              vehicleData?.total_count === 0
+                ? 0
+                : Math.ceil(
+                    (vehicleData[key] / vehicleData?.total_count) * 100
+                  ),
+            fill: color,
+          };
+          formattedVehicleData.push(data);
+        } else if (key.includes("collected_planned_count")) {
+          name = "Planned Collected";
+          color = "#657798";
+          data = {
+            name: name,
+            value:
+              vehicleData?.total_count === 0
+                ? 0
+                : Math.ceil(
+                    (vehicleData[key] / vehicleData?.total_count) * 100
+                  ),
+            fill: color,
+          };
+          formattedVehicleData.push(data);
+        } else if (key.includes("skipped_planned_count")) {
+          name = "Skipped";
+          color = "#6395F9";
+          data = {
+            name: name,
+            value:
+              vehicleData?.total_count === 0
+                ? 0
+                : Math.ceil(
+                    (vehicleData[key] / vehicleData?.total_count) * 100
+                  ),
+            fill: color,
+          };
+          formattedVehicleData.push(data);
+        } else if (key.includes("missed_planned_count")) {
+          name = "Missed";
+          color = "#62DAAB";
+          data = {
+            name: name,
+            value:
+              vehicleData?.total_count === 0
+                ? 0
+                : Math.ceil(
+                    (vehicleData[key] / vehicleData?.total_count) * 100
+                  ),
+            fill: color,
+          };
+          formattedVehicleData.push(data);
+        }
+        console.log("keyyyy", key);
 
-      } else if (key.includes('collected_planned_count')) {
-        name = 'Planned Collected'
-        color = '#657798'
-        data = { name: name, value: vehicleData?.total_count === 0 ? 0 : Math.ceil((vehicleData[key] / vehicleData?.total_count) * 100), fill: color };
-        formattedVehicleData.push(data)
-      }
+        return key;
+      });
 
-      else if (key.includes("skipped_planned_count")) {
-        name = 'Skipped'
-        color = '#6395F9'
-        data = { name: name, value: vehicleData?.total_count === 0 ? 0 : Math.ceil((vehicleData[key] / vehicleData?.total_count) * 100), fill: color };
-        formattedVehicleData.push(data)
-
-      } else if (key.includes("missed_planned_count")) {
-        name = 'Missed'
-        color = '#62DAAB'
-        data = { name: name, value: vehicleData?.total_count === 0 ? 0 : Math.ceil((vehicleData[key] / vehicleData?.total_count) * 100), fill: color };
-        formattedVehicleData.push(data)
-
-      }
-      console.log("keyyyy", key)
-
-      return key
-    })
-
-  console.log("convertedArray", convertedArray, vehicleData, formattedVehicleData);
+  console.log(
+    "convertedArray",
+    convertedArray,
+    vehicleData,
+    formattedVehicleData
+  );
 
   const [selectedType, setSelectedType] = React.useState(null);
 
   const handleWhomClick = (event) => {
     setSelectedType("whom");
-    setPerformanceBy("vehicle")
+    setPerformanceBy("vehicle");
 
     setAnchorpieGrEl(event.currentTarget);
   };
 
   const handleWhereClick = (event) => {
     setSelectedType("where");
-    setPerformanceBy("cities")
+    setPerformanceBy("cities");
     setAnchorWhereEl(event.currentTarget);
   };
 
   const getSum = (array) => {
     let num = 0;
 
-    array.map(data => {
+    array.map((data) => {
       if (data?.VALUE) {
-        num = data?.VALUE + num
-
+        num = data?.VALUE + num;
       }
-      return data
-    })
-    return num
-  }
+      return data;
+    });
+    return num;
+  };
 
   useEffect(() => {
     if (selectedType && selectedType === "where") {
-
       dispatch(getAllSitesWithLimitedData());
       dispatch(getAllRegionWithLimitedData());
       dispatch(getAllCitiesWithLimitedData());
       dispatch(getAllZonesWithLimitedData());
-      dispatch(getAllCustomers())
-
+      dispatch(getAllCustomers());
     }
     if (selectedType && selectedType === "whom") {
-
       dispatch(getAllVehicleLimited());
       dispatch(getLimitedDriver());
       dispatch(getAllCustomers());
-
     }
-
-
   }, [selectedType]);
 
   const getDriverList = () => {
     if (selectedWorkplan) {
-      return selectedWorkplan?.assigned_drivers ?? []
+      return selectedWorkplan?.assigned_drivers ?? [];
     }
-    return Drivers ?? []
-  }
+    return Drivers ?? [];
+  };
   const getVehicleList = () => {
     if (selectedWorkplan) {
-      return selectedWorkplan?.assigned_vehicles ?? []
+      return selectedWorkplan?.assigned_vehicles ?? [];
     }
-    return Vehicles ?? []
-  }
+    return Vehicles ?? [];
+  };
   const getCitiesList = () => {
     if (selectedWorkplan) {
-      return selectedWorkplan?.cities ?? []
+      return selectedWorkplan?.cities ?? [];
     }
-    return Cities ?? []
-  }
+    return Cities ?? [];
+  };
   const getRegionsList = () => {
     if (selectedWorkplan) {
-      return selectedWorkplan?.regions ?? []
+      return selectedWorkplan?.regions ?? [];
     }
-    return Region ?? []
-  }
+    return Region ?? [];
+  };
   const getSitesList = () => {
     if (selectedWorkplan) {
-      return selectedWorkplan?.sites ?? []
+      return selectedWorkplan?.sites ?? [];
     }
-    return Sites ?? []
-  }
+    return Sites ?? [];
+  };
   const getZonesList = () => {
     if (selectedWorkplan) {
-      return selectedWorkplan?.zones ?? []
+      return selectedWorkplan?.zones ?? [];
     }
-    return Zones ?? []
-  }
+    return Zones ?? [];
+  };
   const getCustomersList = () => {
     if (selectedWorkplan && selectedWorkplan?.customer) {
-      if (selectedWorkplan?.customer && selectedWorkplan?.customer?.hasOwnProperty('customer_name') && !!selectedWorkplan?.customer?.customer_name.length) {
-        return [selectedWorkplan?.customer] ?? []
-
+      if (
+        selectedWorkplan?.customer &&
+        selectedWorkplan?.customer?.hasOwnProperty("customer_name") &&
+        !!selectedWorkplan?.customer?.customer_name.length
+      ) {
+        return [selectedWorkplan?.customer] ?? [];
       } else {
-        return []
+        return [];
       }
     }
-    return ((allCustomer &&
-      allCustomer.results) ? allCustomer.results : []) ?? []
-  }
+    return (
+      (allCustomer && allCustomer.results ? allCustomer.results : []) ?? []
+    );
+  };
 
   const CustomTooltip = ({ active, payload, label }) => {
-    console.log('payload', payload, label)
+    console.log("payload", payload, label);
     if (active && payload && payload.length) {
       return (
         <Card >
           <Box p={'10px'} textAlign={'left'}>
-            <Typography fontSize={'small'} className="label">{`Workplan : ${payload[0].value}`}</Typography>
-            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection && !performanceLoading ? 'Collected' : "Duration(Hours)"} : ${payload[1].value}`}</Typography>
-            <Typography fontSize={'small'} className="label">{`WP Instance : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${translate('Workplan')} : ${payload[0].value}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection && !performanceLoading ? translate('Collected') : translate("Duration(Hours)")} : ${payload[1].value}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${translate('WP Instance')} : ${payload[0].payload?.WORK_PLAN_INSTANCE}`}</Typography>
           </Box>
-
         </Card>
       );
     }
@@ -342,15 +373,14 @@ export const PerformanceGraph = () => {
     return null;
   };
   const CustomOtherTooltip = ({ active, payload, label }) => {
-    console.log('payload', payload, label)
+    console.log("payload", payload, label);
     if (active && payload && payload.length) {
       return (
         <Card >
           <Box p={'10px'} textAlign={'left'}>
-            <Typography fontSize={'small'} className="label">{`Label : ${payload[0].payload?.LABEL}`}</Typography>
-            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection && !performanceLoading ? 'Collected' : "Duration(Hours)"} : ${payload[0].payload?.VALUE}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${translate('Label')} : ${payload[0].payload?.LABEL}`}</Typography>
+            <Typography fontSize={'small'} className="label">{`${performanceContainerCollection && !performanceLoading ? translate('Collected') : translate("Duration(Hours)")} : ${payload[0].payload?.VALUE}`}</Typography>
           </Box>
-
         </Card>
       );
     }
@@ -358,15 +388,16 @@ export const PerformanceGraph = () => {
     return null;
   };
   const CustomPieTooltip = ({ active, payload, label }) => {
-    console.log('payload', payload, label)
+    console.log("payload", payload, label);
     if (active && payload && payload.length) {
       return (
-        <Card textAlign={'left'}>
-          <Box p={'10px'}>
-
-            <Typography fontSize={'small'} className="label">{` ${payload[0].payload?.name} : ${payload[0].payload?.value}%`}</Typography>
+        <Card textAlign={"left"}>
+          <Box p={"10px"}>
+            <Typography
+              fontSize={"small"}
+              className="label"
+            >{` ${payload[0].payload?.name} : ${payload[0].payload?.value}%`}</Typography>
           </Box>
-
         </Card>
       );
     }
@@ -378,7 +409,7 @@ export const PerformanceGraph = () => {
     <Grid container spacing={4}>
       {/* Pie chart */}
       <Grid sx={{}} xs={12} item>
-        <Card sx={{ height: '340px' }}>
+        <Card sx={{ height: "340px" }}>
           <Box
             sx={{
               display: "flex",
@@ -450,7 +481,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    {translate("Cities")}  ({getCitiesList()?.length ?? 0})
+                    {translate("Cities")} ({getCitiesList()?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("zones")}
@@ -479,7 +510,6 @@ export const PerformanceGraph = () => {
                   >
                     {translate("Sites")} ({getSitesList()?.length ?? 0})
                   </Typography>
-
                 </Box>
                 {/* options list  for vehicle and driver */}
                 {performanceBy === "cities" ? (
@@ -514,10 +544,9 @@ export const PerformanceGraph = () => {
                                 } else {
                                   dispatch(
                                     setWorkplanAllFilter({
-                                      selectedCities:
-                                        selectedCities.filter(
-                                          (el) => el !== driver?.id
-                                        ),
+                                      selectedCities: selectedCities.filter(
+                                        (el) => el !== driver?.id
+                                      ),
                                     })
                                   );
                                 }
@@ -534,185 +563,171 @@ export const PerformanceGraph = () => {
                         />
                       ))}
                   </Box>
+                ) : performanceBy === "zones" ? (
+                  <Box
+                    sx={{
+                      marginTop: "1rem",
+                      display: "flex",
+                      flexDirection: "column",
+                      maxHeight: "200px",
+                      minHeight: "200px",
 
-
-                )
-                  :
-
-                  performanceBy === "zones" ? (
-                    <Box
-                      sx={{
-                        marginTop: "1rem",
-                        display: "flex",
-                        flexDirection: "column",
-                        maxHeight: "200px",
-                        minHeight: "200px",
-
-                        paddingBottom: "10px",
-                        overflow: "auto",
-                      }}
-                    >
-                      {getZonesList() &&
-                        getZonesList().map((driver) => (
-                          <FormControlLabel
-                            control={
-                              <Checkbox
-                                checked={selectedZones.includes(driver?.id)}
-                                onChange={(e, checked) => {
-                                  if (checked) {
-                                    dispatch(
-                                      setWorkplanAllFilter({
-                                        selectedZones: [
-                                          ...selectedZones,
-                                          driver?.id,
-                                        ],
-                                      })
-                                    );
-                                  } else {
-                                    dispatch(
-                                      setWorkplanAllFilter({
-                                        selectedZones:
-                                          selectedZones.filter(
-                                            (el) => el !== driver?.id
-                                          ),
-                                      })
-                                    );
-                                  }
-                                }}
-                                color="success"
-                                size="small"
-                              />
-                            }
-                            label={
-                              <Typography sx={{ fontSize: "12px" }}>
-                                {driver?.name}
-                              </Typography>
-                            }
-                          />
-                        ))}
-                    </Box>
-
-                  ) : performanceBy === "region" ? (
-                    <Box
-                      sx={{
-                        marginTop: "1rem",
-                        display: "flex",
-                        flexDirection: "column",
-                        maxHeight: "200px",
-                        minHeight: "200px",
-
-                        paddingBottom: "10px",
-                        overflow: "auto",
-                      }}
-                    >
-                      {getRegionsList() &&
-                        getRegionsList().map((driver) => (
-                          <FormControlLabel
-                            control={
-                              <Checkbox
-                                checked={selectedRegions.includes(driver?.id)}
-                                onChange={(e, checked) => {
-                                  if (checked) {
-                                    dispatch(
-                                      setWorkplanAllFilter({
-                                        selectedRegions: [
-                                          ...selectedRegions,
-                                          driver?.id,
-                                        ],
-                                      })
-                                    );
-                                  } else {
-                                    dispatch(
-                                      setWorkplanAllFilter({
-                                        selectedRegions:
-                                          selectedRegions.filter(
-                                            (el) => el !== driver?.id
-                                          ),
-                                      })
-                                    );
-                                  }
-                                }}
-                                color="success"
-                                size="small"
-                              />
-                            }
-                            label={
-                              <Typography sx={{ fontSize: "12px" }}>
-                                {driver?.name}
-                              </Typography>
-                            }
-                          />
-                        ))}
-                    </Box>
-
-                  ) :
-                    performanceBy === "sites" ? (
-                      <Box
-                        sx={{
-                          marginTop: "1rem",
-                          display: "flex",
-                          flexDirection: "column",
-                          maxHeight: "200px",
-                          minHeight: "200px",
-
-                          paddingBottom: "10px",
-                          overflow: "auto",
-                        }}
-                      >
-                        {getSitesList() &&
-                          getSitesList().map((driver) => (
-                            <FormControlLabel
-                              control={
-                                <Checkbox
-                                  checked={selectedSites.includes(driver?.id)}
-                                  onChange={(e, checked) => {
-                                    if (checked) {
-                                      dispatch(
-                                        setWorkplanAllFilter({
-                                          selectedSites: [
-                                            ...selectedSites,
-                                            driver?.id,
-                                          ],
-                                        })
-                                      );
-                                    } else {
-                                      dispatch(
-                                        setWorkplanAllFilter({
-                                          selectedSites:
-                                            selectedSites.filter(
-                                              (el) => el !== driver?.id
-                                            ),
-                                        })
-                                      );
-                                    }
-                                  }}
-                                  color="success"
-                                  size="small"
-                                />
-                              }
-                              label={
-                                <Typography sx={{ fontSize: "12px" }}>
-                                  {driver?.name}
-                                </Typography>
-                              }
+                      paddingBottom: "10px",
+                      overflow: "auto",
+                    }}
+                  >
+                    {getZonesList() &&
+                      getZonesList().map((driver) => (
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={selectedZones.includes(driver?.id)}
+                              onChange={(e, checked) => {
+                                if (checked) {
+                                  dispatch(
+                                    setWorkplanAllFilter({
+                                      selectedZones: [
+                                        ...selectedZones,
+                                        driver?.id,
+                                      ],
+                                    })
+                                  );
+                                } else {
+                                  dispatch(
+                                    setWorkplanAllFilter({
+                                      selectedZones: selectedZones.filter(
+                                        (el) => el !== driver?.id
+                                      ),
+                                    })
+                                  );
+                                }
+                              }}
+                              color="success"
+                              size="small"
                             />
-                          ))}
-                      </Box>
+                          }
+                          label={
+                            <Typography sx={{ fontSize: "12px" }}>
+                              {driver?.name}
+                            </Typography>
+                          }
+                        />
+                      ))}
+                  </Box>
+                ) : performanceBy === "region" ? (
+                  <Box
+                    sx={{
+                      marginTop: "1rem",
+                      display: "flex",
+                      flexDirection: "column",
+                      maxHeight: "200px",
+                      minHeight: "200px",
 
-                    )
-                      :
+                      paddingBottom: "10px",
+                      overflow: "auto",
+                    }}
+                  >
+                    {getRegionsList() &&
+                      getRegionsList().map((driver) => (
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={selectedRegions.includes(driver?.id)}
+                              onChange={(e, checked) => {
+                                if (checked) {
+                                  dispatch(
+                                    setWorkplanAllFilter({
+                                      selectedRegions: [
+                                        ...selectedRegions,
+                                        driver?.id,
+                                      ],
+                                    })
+                                  );
+                                } else {
+                                  dispatch(
+                                    setWorkplanAllFilter({
+                                      selectedRegions: selectedRegions.filter(
+                                        (el) => el !== driver?.id
+                                      ),
+                                    })
+                                  );
+                                }
+                              }}
+                              color="success"
+                              size="small"
+                            />
+                          }
+                          label={
+                            <Typography sx={{ fontSize: "12px" }}>
+                              {driver?.name}
+                            </Typography>
+                          }
+                        />
+                      ))}
+                  </Box>
+                ) : performanceBy === "sites" ? (
+                  <Box
+                    sx={{
+                      marginTop: "1rem",
+                      display: "flex",
+                      flexDirection: "column",
+                      maxHeight: "200px",
+                      minHeight: "200px",
 
-                      (
-                        <p>-</p>
-                      )}
+                      paddingBottom: "10px",
+                      overflow: "auto",
+                    }}
+                  >
+                    {getSitesList() &&
+                      getSitesList().map((driver) => (
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={selectedSites.includes(driver?.id)}
+                              onChange={(e, checked) => {
+                                if (checked) {
+                                  dispatch(
+                                    setWorkplanAllFilter({
+                                      selectedSites: [
+                                        ...selectedSites,
+                                        driver?.id,
+                                      ],
+                                    })
+                                  );
+                                } else {
+                                  dispatch(
+                                    setWorkplanAllFilter({
+                                      selectedSites: selectedSites.filter(
+                                        (el) => el !== driver?.id
+                                      ),
+                                    })
+                                  );
+                                }
+                              }}
+                              color="success"
+                              size="small"
+                            />
+                          }
+                          label={
+                            <Typography sx={{ fontSize: "12px" }}>
+                              {driver?.name}
+                            </Typography>
+                          }
+                        />
+                      ))}
+                  </Box>
+                ) : (
+                  <p>-</p>
+                )}
 
                 <FillButton
                   onClick={() => {
-                    handleShow()
-
+                    handleShow();
                   }}
                 >
-                  {performanceLoading ? translate("loading") : translate("Show")}
+                  {performanceLoading
+                    ? translate("loading")
+                    : translate("Show")}
                 </FillButton>
               </Box>
             </Popover>
@@ -817,7 +832,9 @@ export const PerformanceGraph = () => {
                         <FormControlLabel
                           control={
                             <Checkbox
-                              checked={selectedVehicleGraph.includes(driver?.id)}
+                              checked={selectedVehicleGraph.includes(
+                                driver?.id
+                              )}
                               onChange={(e, checked) => {
                                 if (checked) {
                                   dispatch(
@@ -903,70 +920,71 @@ export const PerformanceGraph = () => {
                         />
                       ))}
                   </Box>
-                ) :
-                  performanceBy === "customer" ? (
-                    <Box
-                      sx={{
-                        marginTop: "1rem",
-                        display: "flex",
-                        flexDirection: "column",
-                        maxHeight: "200px",
-                        minHeight: "200px",
+                ) : performanceBy === "customer" ? (
+                  <Box
+                    sx={{
+                      marginTop: "1rem",
+                      display: "flex",
+                      flexDirection: "column",
+                      maxHeight: "200px",
+                      minHeight: "200px",
 
-                        paddingBottom: "10px",
-                        overflow: "auto",
-                      }}
-                    >
-                      {getCustomersList() &&
-                        getCustomersList().map((driver) => (
-                          <FormControlLabel
-                            control={
-                              <Checkbox
-                                checked={selectedCustomerGraph.includes(driver?.id)}
-                                onChange={(e, checked) => {
-                                  if (checked) {
-                                    dispatch(
-                                      setWorkplanAllFilter({
-                                        selectedCustomerGraph: [
-                                          ...selectedCustomerGraph,
-                                          driver?.id,
-                                        ],
-                                      })
-                                    );
-                                  } else {
-                                    dispatch(
-                                      setWorkplanAllFilter({
-                                        selectedCustomerGraph:
-                                          selectedCustomerGraph.filter(
-                                            (el) => el !== driver?.id
-                                          ),
-                                      })
-                                    );
-                                  }
-                                }}
-                                color="success"
-                                size="small"
-                              />
-                            }
-                            label={
-                              <Typography sx={{ fontSize: "12px" }}>
-                                {driver?.customer_name}
-                              </Typography>
-                            }
-                          />
-                        ))}
-                    </Box>
-                  )
-                    : '-'
-                }
+                      paddingBottom: "10px",
+                      overflow: "auto",
+                    }}
+                  >
+                    {getCustomersList() &&
+                      getCustomersList().map((driver) => (
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={selectedCustomerGraph.includes(
+                                driver?.id
+                              )}
+                              onChange={(e, checked) => {
+                                if (checked) {
+                                  dispatch(
+                                    setWorkplanAllFilter({
+                                      selectedCustomerGraph: [
+                                        ...selectedCustomerGraph,
+                                        driver?.id,
+                                      ],
+                                    })
+                                  );
+                                } else {
+                                  dispatch(
+                                    setWorkplanAllFilter({
+                                      selectedCustomerGraph:
+                                        selectedCustomerGraph.filter(
+                                          (el) => el !== driver?.id
+                                        ),
+                                    })
+                                  );
+                                }
+                              }}
+                              color="success"
+                              size="small"
+                            />
+                          }
+                          label={
+                            <Typography sx={{ fontSize: "12px" }}>
+                              {driver?.customer_name}
+                            </Typography>
+                          }
+                        />
+                      ))}
+                  </Box>
+                ) : (
+                  "-"
+                )}
                 <FillButton
                   onClick={() => {
-                    handleShow()
+                    handleShow();
                   }}
-
                 >
-                  {performanceLoading ? translate("loading") : translate("Show")}
-
+                  {performanceLoading
+                    ? translate("loading")
+                    : translate("Show")}
                 </FillButton>
               </Box>
             </Popover>
@@ -1008,13 +1026,8 @@ export const PerformanceGraph = () => {
                   cy="50%"
                   outerRadius={80}
                   innerRadius={50}
-                >
-
-
-
-                </Pie>
+                ></Pie>
                 <Tooltip content={<CustomPieTooltip />} />
-
               </PieChart>
             </ResponsiveContainer>
             <Box
@@ -1023,21 +1036,18 @@ export const PerformanceGraph = () => {
                 flexDirection: "column",
                 gap: "10px",
                 alignItems: "start",
-                width: '380px'
+                width: "380px",
               }}
             >
-              {formattedVehicleData.map(data => (
-                <Box display={'flex'} gap={'5px'} alignItems={'center'}>
+              {formattedVehicleData.map((data) => (
+                <Box display={"flex"} gap={"5px"} alignItems={"center"}>
                   <StyledBox color={data?.fill} />
 
-                  <StyledTypo1 sx={{ textAlign: 'center' }}>
-                    {data?.value ?? "-"} %{" "}
-                    {translate(data?.name)}
+                  <StyledTypo1 sx={{ textAlign: "center" }}>
+                    {data?.value ?? "-"} % {translate(data?.name)}
                   </StyledTypo1>
                 </Box>
-
               ))}
-
             </Box>
           </Box>
         </Card>
@@ -1132,7 +1142,6 @@ export const PerformanceGraph = () => {
               </Box>
             </Popover> */}
           </Box>{" "}
-
           <Box
             sx={{
               display: "flex",
@@ -1142,30 +1151,29 @@ export const PerformanceGraph = () => {
             }}
           >
             <Typography sx={{ fontSize: "12px" }}>
-              <span style={{ color: "#CECCDB" }}>{translate('Total')} :</span>{" "}
+              <span style={{ color: "#CECCDB" }}>{translate("Total")} :</span>{" "}
               <span>
-                {(performanceData && getSum(performanceData)) ?? "-"} {performanceContainerCollection && !performanceLoading ? translate("Containers") : translate("Hours")}
+                {(performanceData && getSum(performanceData)) ?? "-"}{" "}
+                {performanceContainerCollection && !performanceLoading
+                  ? translate("Containers")
+                  : translate("Hours")}
               </span>
             </Typography>
           </Box>
           <Box
             key={performanceGroupBy}
             style={{
-              width: "100%", height: "270px",
+              width: "100%",
+              height: "270px",
               padding: " 10px  25px 0 25px",
-
-            }}>
-            {performanceGroupBy === "daily" ?
-
+            }}
+          >
+            {performanceGroupBy === "daily" ? (
               <ResponsiveContainer width="100%" height="100%">
                 <ScatterChart
                   width={730}
                   height={250}
-                  data={
-                    performanceData ?
-                      performanceData
-                      : []
-                  }
+                  data={performanceData ? performanceData : []}
                   margin={{ top: 35, right: 30, left: -10, bottom: 0 }}
                   style={{ paddingTop: "5px", borderRadius: "5px" }}
                 >
@@ -1185,18 +1193,22 @@ export const PerformanceGraph = () => {
                   </defs>
                   <XAxis
                     allowDuplicatedCategory={false}
-                    dataKey="LABEL" tick={{ fontSize: 10 }} />
+                    dataKey="LABEL"
+                    tick={{ fontSize: 10 }}
+                  />
                   <YAxis
-                    name={'Value'}
+                    name={"Value"}
                     dataKey="VALUE"
                     label={{
-                      value: performanceContainerCollection && !performanceLoading ? 'Collected' : "Duration(Hours)",
+                      value:
+                        performanceContainerCollection && !performanceLoading
+                          ? "Collected"
+                           :translate("Duration (Hours)"),
                       position: "top",
                       offset: 13,
                       style: {
                         transform: "translate(45px, -7px)",
                       },
-
                     }}
                     tick={{ fontSize: 10 }}
                   />
@@ -1211,16 +1223,12 @@ export const PerformanceGraph = () => {
                   />
                 </ScatterChart>
               </ResponsiveContainer>
-              :
+            ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart
                   width={730}
                   height={250}
-                  data={
-                    performanceData ?
-
-                      performanceData : []
-                  }
+                  data={performanceData ? performanceData : []}
                   margin={{ top: 35, right: 30, left: -10, bottom: 0 }}
                   style={{ paddingTop: "5px", borderRadius: "5px" }}
                 >
@@ -1241,7 +1249,10 @@ export const PerformanceGraph = () => {
                   <XAxis dataKey="LABEL" tick={{ fontSize: 10 }} />
                   <YAxis
                     label={{
-                      value: performanceContainerCollection && !performanceLoading ? 'Collected' : "Duration(Hours)",
+                      value:
+                        performanceContainerCollection && !performanceLoading
+                          ? "Collected"
+                           :translate("Duration (Hours)"),
                       position: "top",
                       offset: 13,
                       style: {
@@ -1261,7 +1272,7 @@ export const PerformanceGraph = () => {
                   />
                 </AreaChart>
               </ResponsiveContainer>
-            }
+            )}
           </Box>
           <Box
             sx={{
@@ -1315,9 +1326,15 @@ export const PerformanceGraph = () => {
   );
 };
 
-export const RowSection = (name, label, selected, onSelect, onRemove, options,) => {
+export const RowSection = (
+  name,
+  label,
+  selected,
+  onSelect,
+  onRemove,
+  options
+) => {
   return (
-
     <Box
       sx={{
         marginTop: "1rem",
@@ -1330,7 +1347,7 @@ export const RowSection = (name, label, selected, onSelect, onRemove, options,) 
         overflow: "auto",
       }}
     >
-      {console.log('options', options, label)}
+      {console.log("options", options, label)}
 
       {options &&
         options.map((driver) => (
@@ -1340,9 +1357,9 @@ export const RowSection = (name, label, selected, onSelect, onRemove, options,) 
                 checked={selected}
                 onChange={(e, checked) => {
                   if (checked) {
-                    onSelect(driver)
+                    onSelect(driver);
                   } else {
-                    onRemove(driver)
+                    onRemove(driver);
                   }
                 }}
                 color="success"
@@ -1357,6 +1374,5 @@ export const RowSection = (name, label, selected, onSelect, onRemove, options,) 
           />
         ))}
     </Box>
-  )
-
-}
+  );
+};

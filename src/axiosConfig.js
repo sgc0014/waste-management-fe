@@ -1,7 +1,14 @@
 import axios from "axios";
 
+export const API = process.env.REACT_APP_BASE_API_URL;
+
 const axios1 = axios.create({
   baseURL: process.env.REACT_APP_BASE_API_URL,
+  headers:{
+    'Cache-Control': 'no-cache',
+    'Pragma': 'no-cache',
+    'Expires': '0',
+  }
 });
 
 axios1.interceptors.request.use((config) => {

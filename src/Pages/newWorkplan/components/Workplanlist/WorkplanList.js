@@ -42,6 +42,9 @@ import { translate } from "@/helpers/common";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { Status } from "./Status";
 import { useNavigate } from "react-router-dom";
+import _ from "lodash";
+import { getLinkedVehicle } from "@/Redux/Action/fleetAction";
+import fileSvg from "@/assets/images/file.svg";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -111,6 +114,7 @@ function WorkplanList({ handleChange }) {
     totalPage,
     page,
     selectedWorkplan,
+    selectedWorkplanId,
     ruleList,
   } = useSelector((state) => state.workplanReducer);
   console.log("searchWorkplanList", workplanList);
@@ -206,12 +210,14 @@ function WorkplanList({ handleChange }) {
 
     if (edit) {
       dispatch(setWorkplanAllFilter({ FromInteractivePage: false }));
+
       navigate(`/previewWorkplan/${workplan?.id}`);
     } else {
       //select deselect workplan on click
       if (workplan?.id === selectedWorkplan?.id) {
         dispatch(
           setWorkplanAllFilter({
+            selectedWorkplanId: null,
             selectedWorkplan: null,
             activeWorkplanResult: null,
             currentWpReportDate: null,
@@ -224,8 +230,10 @@ function WorkplanList({ handleChange }) {
         dispatch(
           setWorkplanAllFilter({
             selectWorkplanLoading: true,
+            selectedWorkplanId: workplan?.id,
           })
         );
+
         dispatch(onSelectCurrentWorkplan(workplan, edit));
       }
     }
@@ -234,6 +242,24 @@ function WorkplanList({ handleChange }) {
   };
 
   const isRtl = localStorage.getItem("language") === "he";
+
+  const sortedWorkplan = workplanList
+    ? workplanList.sort((a, b) => {
+        // Sort by createdAt in descending order
+        const dateComparison =
+          new Date(b.last_executed) - new Date(a.last_executed);
+        // if (a?.status === "INACTIVE" && b?.status === "INACTIVE") {
+        //   return -1;
+        // }
+        // if (a?.status === "DEACTIVATED" && b?.status === "DEACTIVATED") {
+        //   return -1;
+        // }
+        // if (a?.status === "ENDED" && b?.status === "ENDED") {
+        //   return -1;
+        // }
+        return dateComparison;
+      })
+    : [];
   return (
     <Box sx={{ width: "100%", overflow: "hidden" }}>
       <div
@@ -263,14 +289,15 @@ function WorkplanList({ handleChange }) {
             boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
             borderRadius: "6px",
             marginTop: "6px",
-            padding:isRtl ? "24px 19px 2px 2px" : "24px 2px 2px 19px",
+            padding: isRtl ? "24px 19px 2px 2px" : "24px 2px 2px 19px",
             width: "209px",
           },
         }}
       >
-        <Box display={"flex"} flexDirection={"column"}
-        dir={isRtl ? 'rtl' : 'ltr'}
-        
+        <Box
+          display={"flex"}
+          flexDirection={"column"}
+          dir={isRtl ? "rtl" : "ltr"}
         >
           <Box
             display={"flex"}
@@ -334,10 +361,11 @@ function WorkplanList({ handleChange }) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {workplanList &&
-              workplanList.map((workplan, i) => (
+            {sortedWorkplan &&
+              sortedWorkplan.map((workplan, i) => (
                 <TableRow
                   hover
+                  selected={selectedWorkplanId === workplan?.id}
                   name={"tableRow"}
                   role="checkbox"
                   tabIndex={-1}
@@ -366,16 +394,41 @@ function WorkplanList({ handleChange }) {
                             alignItems={"center"}
                             gap={"5px"}
                           >
-                            <StyledTypo1
-                              color={
-                                selectedWorkplan?.id === workplan?.id
-                                  ? "success.main"
-                                  : "primary"
-                              }
+                            <Box
+                              display="inline-flex"
+                              flexDirection={"column"}
+                              gap={"1px"}
                             >
-                              {" "}
-                              {workplan?.name}
-                            </StyledTypo1>
+                              <StyledTypo1
+                                color={
+                                  selectedWorkplan?.id === workplan?.id
+                                    ? "success.main"
+                                    : "primary"
+                                }
+                              >
+                                {" "}
+                                {workplan?.name}
+                              </StyledTypo1>
+                              {workplan?.is_shared && (
+                                <Box
+                                  display="inline-flex"
+                                  alignItems={"center"}
+                                  gap={"4px"}
+                                >
+                                  <img
+                                    src={fileSvg}
+                                    alt="shareIcon"
+                                    style={{ maxWidth: "10px" }}
+                                  />
+                                  <Typography
+                                    sx={{ color: "#ED0675", fontSize: "11px" }}
+                                  >
+                                    {" "}
+                                    {"SHARED"}
+                                  </Typography>
+                                </Box>
+                              )}
+                            </Box>
                             {i % 2 === 0 ? (
                               <FavoriteBorder
                                 color={
@@ -466,6 +519,7 @@ function WorkplanList({ handleChange }) {
                               ? { textAlign: "right" }
                               : {}
                           }
+                          onClick={(e) => e.stopPropagation()}
                         >
                           <Status
                             workplan={workplan}
@@ -494,8 +548,10 @@ function WorkplanList({ handleChange }) {
             onChange={handleChange}
             renderItem={(params) => (
               <PaginationItem
-              slots={{ next:isRtl ? KeyboardArrowLeft :KeyboardArrowRight, previous:isRtl ? KeyboardArrowRight: KeyboardArrowLeft }}
-    
+                slots={{
+                  next: isRtl ? KeyboardArrowLeft : KeyboardArrowRight,
+                  previous: isRtl ? KeyboardArrowRight : KeyboardArrowLeft,
+                }}
                 // slots={{
                 //   previous: isRtl ? (
                 //     <KeyboardArrowRight />

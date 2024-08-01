@@ -1,5 +1,7 @@
 import axios from "../../axiosConfig.js";
 import axios3 from "../../axiosConfig3.js";
+import {  toast } from "react-toastify";
+
 import {
   ADD_ALL_SITES,
   ALL_SITES,
@@ -26,12 +28,37 @@ import {
   UPDATE_SINGLE_SITE_DETAIL_ERROR,
   UPDATE_SINGLE_SITE_DETAIL_REQUEST,
 } from "./types.js";
+import { API }  from "../../axiosConfig";
+
+
+export const handleDownloadCsv = async (setExporting) => {
+  try {
+    if(setExporting){
+      setExporting(true)
+    }
+    const {data} = await axios.post(`site_area/exportAllSitesCsv/`);
+   
+    window.open(API +`site_area/download_file/${data?.file_name}`, "_blank");
+   
+    if(setExporting){
+      setExporting(false)
+    }
+    toast.success('File downloaded')
+
+  } catch (error) {
+    console.error('Error downloading CSV:', error);
+    toast.error('Something went wrong.')
+    if(setExporting){
+      setExporting(false)
+    }
+  }
+};
 
 export const getSiteTypesListByCustomer =
   (customerIds = []) =>
     (dispatch) => {
       axios
-        .get(`/site_area/allSiteTypeByCustomer/${customerIds.join(",")}`)
+        .get(`/site_area/allSiteTypeByCustomer/${customerIds.join(",")}/`)
         .then((response) => {
           return dispatch({ type: GET_ALL_SITE_TYPE_BY_CUSTOMER, payload: response.data });
         })
@@ -44,7 +71,7 @@ export const getSiteTypesListByCustomer =
 
 // Get zone types
 export const getSiteTypesList =
-  (page, page_size, queryString = "", searchString = "",) =>
+  (page, page_size, queryString = "", searchString = "",listType='all') =>
     (dispatch) => {
       const pageNo = (page - 1) * page_size;
 
@@ -53,6 +80,7 @@ export const getSiteTypesList =
           "/site_area/allSiteTypes/?" +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
+          (listType ? `&listType=${listType}` : ``) +
 
           (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
         )
@@ -65,14 +93,15 @@ export const getAllSiteTypes = (allZoneTypes) => {
 
 // Get zones
 export const getSiteList =
-  (page, page_size, queryString = "", searchString = "", filterData) =>
+  (page, page_size, queryString = "", searchString = "", filterData,listType='all') =>
     (dispatch) => {
       console.log("filterData", filterData)
       const pageNo = (page - 1) * page_size;
       let baseurl =
         `/site_area/allSites/?` +
         (searchString ? `&q=${searchString}` : ``) +
-        (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `&site_id=${filterData?.siteIds}` : ``) +
+        (listType ? `&listType=${listType}` : ``) +
+        (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `site_id=${filterData?.siteIds}&` : ``) +
         (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
         (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
         (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
@@ -81,24 +110,42 @@ export const getSiteList =
         (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
       axios.get(baseurl).then((response) => dispatch(getAllSites(response.data)));
     };
-export const getSiteLinked = (ids) => (dispatch) => {
+
+export const getSiteLinked = ({zoneIds,regionIds,cityIds, customerIds}) => (dispatch,getState) => {
+  const {AuthData} = getState().authReducer
+
   axios
-    .get(`/site_area/allPlacesSite/?site_id=${ids.join(',')}`)
+    .get(`/site_area/allSiteByPlaces/`, {
+      params: {
+        zone_id: zoneIds ? zoneIds.join(","):null,
+        region_id: regionIds ? regionIds.join(","):null,
+        city_id: cityIds && !!cityIds.length ? cityIds.join(","):null,
+        customer_id:
+          customerIds && !!customerIds.length
+            ? customerIds.join(",")
+            :AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id : undefined,
+      },
+    })
     .then((response) => {
       if (response.status === 200) {
         dispatch(getSiteDetailsResponse(response.data));
       }
     })
-    .catch((e) => {
-    });
+    .catch((e) => {});
 };
 
 export const getSiteDetailsResponse = (city) => {
   return { type: GET_SITE_DETAILS, payload: city };
 };
 
-export const getAllSitesWithLimitedData = () => (dispatch) => {
-  axios.get(`site_area/allSitesLimited/`).then((response) => {
+export const getAllSitesWithLimitedData = (listType='all') => (dispatch) => {
+  let baseurl =
+    `/site_area/allSitesLimited/?` 
+  axios.get(baseurl,{
+    params:{
+      listType
+    }
+  }).then((response) => {
     return dispatch({ type: ALL_SITES, payload: response?.data?.results });
   });
 };
@@ -106,7 +153,7 @@ export const getAllSitesWithLimitedData = () => (dispatch) => {
 export const allSiteByCustomer =
   (customerIds = []) =>
     (dispatch) => {
-      let baseurl = `/site_area/allSiteByCustomer/${customerIds.join(",")}`;
+      let baseurl = `/site_area/allSiteByCustomer/${customerIds.join(",")}/`;
       axios.get(baseurl).then((response) => dispatch(getAllSites(response.data)));
     };
 
@@ -199,7 +246,7 @@ export const getUpdateSingleSiteResponse = (updateSingleZone) => {
 
 // delete all zone types
 export const deleteSelectedSiteType = (id) => (dispatch) =>
-  axios
+id &&  axios
     .delete(`site_area/deleteSelectedSiteType/${id}/`)
     .then((response) => dispatch(getDeleteSiteTypeResponse(response.status)));
 
@@ -287,7 +334,7 @@ export const fetchSiteDefault = () => async (dispatch, getState) => {
   try {
     const userDetails = authState?.AuthData?.userDetails;
 
-    const allSiteResponse = await axios3.get(`site_area/allSitesByUser/${authState?.AuthData?.user_id}`);
+    const allSiteResponse = await axios3.get(`site_area/allSitesByUser/${authState?.AuthData?.user_id}/`);
 
     let siteIdOptions = [];
 

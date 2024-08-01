@@ -1,7 +1,7 @@
 import { Button, Col, Form, Modal, Row } from "react-bootstrap";
 import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import { useState } from "react";
 import mapicon from "../../assets/images/activity_zone.png";
 import delete_icon from "../../assets/images/delete.svg";
@@ -31,6 +31,7 @@ export const AddCityModal = ({ visibility, onHide }) => {
 
   const handleCityName = (event) => {
     const cityVal = event.target.value;
+   
     setCityLocation(cityVal);
     if (cityVal !== "") {
       fetch(
@@ -63,6 +64,10 @@ export const AddCityModal = ({ visibility, onHide }) => {
       PolygonCoordinates,
       tempCustomers,
     });
+    if (containsForbiddenSymbols(CityName)) {
+      toast.error(translate("Forbidden symbol detected in name. Please remove it"));
+      return
+    }
     const cityData = {
       name: CityName,
       city_coordinates: selectedOption,
@@ -72,13 +77,17 @@ export const AddCityModal = ({ visibility, onHide }) => {
   };
   return (
     <Modal
-      dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}
-
-      className="new-wastemgmt-model" show={visibility} onHide={onHide}>
+      dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+      className="new-wastemgmt-model"
+      show={visibility}
+      onHide={onHide}
+    >
       <Modal.Header closeButton>
         <Modal.Title>{translate("Add_New_City")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+      <Modal.Body
+        dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+      >
         <Col lg={6}>
           <Form.Group className="mb-3" controlId="">
             <Form.Label>
@@ -87,7 +96,11 @@ export const AddCityModal = ({ visibility, onHide }) => {
             <Form.Control
               type="name"
               placeholder={translate("Search_City")}
-              onChange={(e) => setCityName(e.target.value)}
+              onChange={(e) => {
+                if (containsForbiddenSymbols(e.target.value)) {
+                  toast.error(translate("Forbidden symbol detected. Please remove it"));
+                }
+                setCityName(e.target.value)}}
               value={CityName}
             />
             {/* <img src={mapImage} alt="" className="mt-4" /> */}
@@ -104,7 +117,8 @@ export const AddCityModal = ({ visibility, onHide }) => {
               onChange={(e) => handleCityName(e)}
               value={CityLocation}
             />
-            {AutocompleteList.length > 0 && selectedOption?.display_name !== CityLocation ? (
+            {AutocompleteList.length > 0 &&
+            selectedOption?.display_name !== CityLocation ? (
               <div className="dropdowndiv">
                 <ul className="dropdowndivul">
                   {AutocompleteList.map((todo) => {
@@ -149,7 +163,8 @@ export const AddCityModal = ({ visibility, onHide }) => {
               <Col lg={12}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>
-                    {translate("Assign_to_Customer")} <span className="require-star">*</span>{" "}
+                    {translate("Assign_to_Customer")}{" "}
+                    <span className="require-star">*</span>{" "}
                   </Form.Label>
                   <CustomMultiSelect
                     options={CustomerOptions}

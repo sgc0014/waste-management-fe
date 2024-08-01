@@ -1,67 +1,60 @@
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Button,
   Col,
   Container,
   Dropdown,
-  Form,
-  Nav,
-  Row,
-  Table,
+  Row
 } from "react-bootstrap";
-import { BiSearch } from "react-icons/bi";
-import { HiFilter } from "react-icons/hi";
 import { CustomizedButton, Header } from "../../Components/index.js";
 
-import LayoutContainer from "../../Containers/LayoutContainer/index.js";
-import CustomPagination from "../../CustomPagination.js";
-import { CheckIsItAccessible } from "../../Helper.js";
-import { AddContainerGroupDialog } from "./AddContainerGroupDialog.js";
-import { EditContainerGroupDialog } from "./EditContainerGroupDialog.js";
-import { ViewContainerGroupDialog } from "./ViewContainerGroupDialog.js";
-import addIconColor from "../../assets/images/add-iconColor.svg";
 import { useDispatch, useSelector } from "react-redux";
+import { ToastContainer, toast } from "react-toastify";
+import {
+  getAllContainersLimited,
+  getAllOerationalStatus,
+  getAllWasteFractions,
+} from "../../API/Container/Container.js";
 import {
   DeleteSelectedContainerGroup,
   DeleteSingleContainerGroup,
   getAllContainerGroup,
   getAllContainerGroupUser,
+  getSingleContainerGroupDetail,
 } from "../../API/Container/ContainerGroup.js";
-import { ToastContainer, toast } from "react-toastify";
+import { getContainerTypeLimited } from "../../API/Container/ContainerType.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import LayoutContainer from "../../Containers/LayoutContainer/index.js";
+import CustomPagination from "../../CustomPagination.js";
+import { CheckIsItAccessible } from "../../Helper.js";
+import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
+import {
+  getAllVehicleLimited
+} from "../../Redux/Action/fleetAction.js";
+import { getAllLocationWithLimitedData } from "../../Redux/Action/locationAction.js";
 import {
   ALL_CONTAINER,
   ALL_CONTAINER_GROUP,
   ALL_CONTAINER_GROUP_USER,
   ALL_CONTAINER_TYPE,
-  ALL_CONTAINER_USER,
   Add_CONTAINER_GROUP,
   GET_ALL_OPERATIONAL_STATUS_SUCCESS,
   GET_ALL_WASTE_FRACTIONS_SUCCESS,
   GET_ALL_WORK_PLAN_SUCCESS,
   REMOVE_CONTAINER_GROUP,
-  REMOVE_SINGLE_CONTAINER_GROUP_SUCCESS,
+  REMOVE_SINGLE_CONTAINER_GROUP_SUCCESS
 } from "../../Redux/Action/types.js";
-import { allCustomersList } from "../../Redux/Action/userAction.js";
-import {
-  getAllContainerUser,
-  getAllOerationalStatus,
-  getAllWasteFractions,
-  getAllWorkPlan,
-  getContainerLimited,
-} from "../../API/Container/Container.js";
-import DeleteAllContainerGroupDialog from "./DeleteAllContainerGroupDialog.js";
-import useDebounce from "../../Components/useDebounce/useDebounce.js";
-import { FilterContainerGroupDialog } from "./FilterContainerGroupDialog.js";
-import { getContainerTypeLimited } from "../../API/Container/ContainerType.js";
-import { AddContainerDialog } from "../Container/AddContainerDialog.js";
-import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
+import { allCustomersList, getAllCustomers } from "../../Redux/Action/userAction.js";
 import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
-import { getAllLocationWithLimitedData } from "../../Redux/Action/locationAction.js";
-import {
-  getAllVehicleLimited,
-  getAllVehicles,
-} from "../../Redux/Action/fleetAction.js";
+import addIconColor from "../../assets/images/add-iconColor.svg";
 import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
+import { AddContainerDialog } from "../Container/AddContainerDialog.js";
+import { AddContainerGroupDialog } from "./AddContainerGroupDialog.js";
+import DeleteAllContainerGroupDialog from "./DeleteAllContainerGroupDialog.js";
+import { EditContainerGroupDialog } from "./EditContainerGroupDialog.js";
+import { FilterContainerGroupDialog } from "./FilterContainerGroupDialog.js";
+import { ViewContainerGroupDialog } from "./ViewContainerGroupDialog.js";
+import ListTab from "@/Components/ListTab.js";
 // import { getAllContainerGroup } from "../../API/Container/ContainerGroup.js";
 
 const Test = () => {
@@ -102,6 +95,7 @@ const Test = () => {
   const [selectedCustomer, setSelectedCustomer] = useState([]);
   const [selectedContainer, setSelectedContainer] = useState([]);
   const [createdBy, setCreatedBy] = useState("");
+  const [active, setActive] = useState("all");
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
@@ -128,7 +122,8 @@ const Test = () => {
       customer,
       createdBy,
       container,
-      search
+      search,
+      active
     )
       .then((response) => {
         dispatch({
@@ -170,7 +165,7 @@ const Test = () => {
     );
     setCurrentPage(1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch]);
+  }, [debouncedSearch,active]);
   const handleSingleChecked = (e, id) => {
     setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
   };
@@ -234,8 +229,10 @@ const Test = () => {
   };
   useEffect(() => {
     // getAllContainerGroupList();
+    CheckIsItAccessible("assignCustomer", "customer") &&
+    dispatch(getAllCustomers());
     !Object.keys(allContainersLimited)?.includes("results") &&
-      getContainerLimited()
+      getAllContainersLimited()
         .then((response) => {
           dispatch({
             type: ALL_CONTAINER,
@@ -245,7 +242,7 @@ const Test = () => {
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
-    allContainerGroupUser.length === 0 &&
+  (  !allContainerGroupUser || allContainerGroupUser.length === 0 )&&
       getAllContainerGroupUser()
         .then((response) => {
           dispatch({
@@ -260,17 +257,7 @@ const Test = () => {
     !Object.keys(AllCustomer)?.includes("results") &&
       dispatch(allCustomersList());
 
-    allWorkPlan?.length === 0 &&
-      getAllWorkPlan()
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_WORK_PLAN_SUCCESS,
-            payload: response?.data?.results,
-          });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
+   
   }, []);
   const handlePageChange = (page) => {
     if (page !== currentPage) {
@@ -309,7 +296,8 @@ const Test = () => {
       customerIds.join(","),
       createdBy,
       containerIds.join(","),
-      debouncedSearch
+      debouncedSearch,
+      active
     )
       .then((response) => {
         dispatch({
@@ -337,17 +325,7 @@ const Test = () => {
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
-    allContainerUser.length === 0 &&
-      getAllContainerUser()
-        .then((response) => {
-          dispatch({
-            type: ALL_CONTAINER_USER,
-            payload: response?.data?.results,
-          });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
+  
     Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
     Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
     Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
@@ -387,6 +365,16 @@ const Test = () => {
           <ToastContainer />
           <Row>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Container Groups", value: "all" },
+                  { title: "My Container Groups", value: "user" },
+                  { title: "Shared Container Groups", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
@@ -508,7 +496,6 @@ const Test = () => {
                           </th>
                           <th style={getLanguageBasedAlignmentTable()}>{translate("Container Group Name")}</th>
                           <th style={getLanguageBasedAlignmentTable()}>{translate("Description")}</th>
-                          <th style={getLanguageBasedAlignmentTable()}>{translate("GROUPED CONTAINERS")}</th>
                           {/* <th className="w-2">{translate("Workplan")}</th> */}
                           <th style={getLanguageBasedAlignmentTable()}>{translate("Created_by")}</th>
 
@@ -520,7 +507,7 @@ const Test = () => {
                           return (
                             <tr key={item?.id}>
                               <td style={getLanguageBasedAlignmentTable()}>
-                                <div className="table-check-box">
+                              {item?.disable_action === false &&  <div className="table-check-box">
                                   <input
                                     aria-label="option 1"
                                     type="checkbox"
@@ -530,7 +517,7 @@ const Test = () => {
                                     }
                                     checked={CheckboxList[item.id]}
                                   />
-                                </div>
+                                </div>}
                               </td>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 <span className="customer-list mb-1 ">
@@ -539,27 +526,7 @@ const Test = () => {
                               </td>
 
                               <td style={getLanguageBasedAlignmentTable()}>{item?.description}</td>
-                              <td style={getLanguageBasedAlignmentTable()}>
-                                {item?.containers?.length > 0 && (
-                                  <div
-                                    className="customer-box"
-                                    onClick={() =>
-                                      setViewUpdateModal(!viewUpdateModal)
-                                    }
-                                  >
-                                    {item?.containers?.map((inner_item) => {
-                                      return (
-                                        <span
-                                          className="customer-list mb-1"
-                                          key={inner_item?.id}
-                                        >
-                                          {inner_item?.name}
-                                        </span>
-                                      );
-                                    })}
-                                  </div>
-                                )}
-                              </td>
+                             
                               {/* <td style={getLanguageBasedAlignmentTable()}>{item?.work_plan?.title}</td> */}
                               <td style={getLanguageBasedAlignmentTable()}>{item?.created_by?.username}</td>
 
@@ -580,8 +547,13 @@ const Test = () => {
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
-                                          setSingleContainerGroup(item);
-                                          setViewContainerGroupDialogShow(true);
+                                          getSingleContainerGroupDetail(item?.id).then(res=>{
+
+                                            setSingleContainerGroup(res?.data);
+                                            setViewContainerGroupDialogShow(true);
+                                         
+                                          })
+                                         
                                         }}
                                       >
                                         {translate("View")}
@@ -589,15 +561,18 @@ const Test = () => {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible(
+                                    {item?.disable_action === false &&CheckIsItAccessible(
                                       "change",
                                       "containergroup"
                                     ) ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
-                                          setSingleContainerGroup(item);
-                                          setEditContainerGroupDialogShow(true);
+                                          getSingleContainerGroupDetail(item?.id).then(res=>{
+                                            setSingleContainerGroup(res?.data);
+                                            setEditContainerGroupDialogShow(true);
+                                          })
+                                         
                                         }}
                                       >
                                         {translate("Edit")}{" "}
@@ -605,7 +580,7 @@ const Test = () => {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible(
+                                    {item?.disable_action === false &&CheckIsItAccessible(
                                       "delete",
                                       "containergroup"
                                     ) ? (

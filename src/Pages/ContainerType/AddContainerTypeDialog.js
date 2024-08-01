@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Col, Form } from "react-bootstrap";
-import { CheckIsItAccessible } from "../../Helper";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { translate } from "../../helpers/common";
 import { useDispatch, useSelector } from "react-redux";
@@ -30,16 +30,22 @@ export const AddContainerTypeDialog = (props) => {
     container_volume: "",
     container_weight: "",
     currency: "",
+    container_category:[]
   });
   const { AllCustomer } = useSelector((state) => state.userReducer);
-  const { getAllContainerPosition, conatinerManufacture, containerShape } =
-    useSelector((state) => state.containerReducer);
+  const {
+    getAllContainerPosition,
+    conatinerManufacture,
+    containerShape,
+    allContainerCategory,
+  } = useSelector((state) => state.containerReducer);
   const [customerGroups, setCustomerGroups] = useState([]);
   const [positionGroups, setPositionGroups] = useState([]);
   const [selectedContainerShape, setSelectedContainerShape] = useState([]);
   const [selectedContainerManufacture, setSelectedContainerManufacture] =
     useState([]);
   const [disableSave, setDisableSave] = useState(false);
+  const [containerType, setContainerType] = useState([]);
 
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
@@ -100,6 +106,12 @@ export const AddContainerTypeDialog = (props) => {
   };
 
   const onHandleSubmit = async (type) => {
+    if (containsForbiddenSymbols(form?.name)) {
+      toast.error(
+        translate("Forbidden symbol detected in name. Please remove it")
+      );
+      return;
+    }
     const validationStatus = await validateContainerTypeDetails(form);
     if (validationStatus) {
       setDisableSave(true);
@@ -121,9 +133,9 @@ export const AddContainerTypeDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-              ": " +
-              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-            "Something went wrong. Please try again!!"
+                ": " +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              "Something went wrong. Please try again!!"
           );
         });
     }
@@ -181,7 +193,10 @@ export const AddContainerTypeDialog = (props) => {
               onClick={props?.onHide}
             ></button>
           </div>
-          <div className="modal-body" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+          <div
+            className="modal-body"
+            dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+          >
             <form className="">
               <div className="row">
                 <div className="row">
@@ -198,9 +213,39 @@ export const AddContainerTypeDialog = (props) => {
                         id=""
                         className="form-control"
                         value={form?.name}
-                        onChange={(e) =>
-                          onHandleChange(e?.target?.name, e?.target?.value)
-                        }
+                        onChange={(e) => {
+                          if (containsForbiddenSymbols(e.target.value)) {
+                            toast.error(
+                              translate(
+                                "Forbidden symbol detected in name. Please remove it"
+                              )
+                            );
+                          }
+                          onHandleChange(e?.target?.name, e?.target?.value);
+                        }}
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translate("Container Category")}
+                        <span className="require-star">*</span>
+                      </label>
+                      <CustomMultiSelect
+                        options={allContainerCategory}
+                        displayValue="name"
+                        selectedValues={containerType}
+                        onSelect={(data) => {
+                          setForm({ ...form, ["container_category"]: data.map(d=>d?.id) });
+
+                          setContainerType(data);
+                        }}
+                        onRemove={(data) => {
+                          setForm({ ...form, ["container_category"]: data.map(d=>d?.id) });
+
+                          setContainerType(data);
+                        }}
                       />
                     </div>
                   </div>
@@ -405,7 +450,10 @@ export const AddContainerTypeDialog = (props) => {
               </div>
             </form>
           </div>
-          <div className="modal-footer" dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
+          <div
+            className="modal-footer"
+            dir={localStorage.getItem("language") === "he" ? "rtl" : "ltr"}
+          >
             <div className="model-footer-left">
               <button
                 type="button"

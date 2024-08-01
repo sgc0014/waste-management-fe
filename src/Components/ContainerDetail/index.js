@@ -59,6 +59,7 @@ const StyledTypo4 = styled((props) => {
 }));
 function SimpleDialog(props) {
   const dispatch = useDispatch();
+  const  authState= useSelector((state) => state.authReducer); 
   const { graphData } = useSelector((state) => state.mapReducer);
   const { onClose, open, openDialog: containerData } = props;
   const [period, setPeriod] = useState("week");
@@ -73,13 +74,18 @@ function SimpleDialog(props) {
   }, [containerData, period]);
 
   useEffect(() => {
-    getContainerDetails(containerData)
+    getContainerDetails(containerData,authState?.AuthData?.userDetails?.customer_id ?? undefined)
     setPeriod("week")
   }, [containerData])
 
-  const getContainerDetails = async (cont) => {
+  const getContainerDetails = async (cont,cid) => {
     const { data } = await axios.post(`/api/container/latest_container_details`, {
-      imei: "'" + cont?.container_id + "'",
+      imei: "'" + (cont?.container_id ?? cont?.CONTAINER_ID ?? cont?.IMEI ) + "'",
+    container_ids:cont?.id ? "'" + (cont?.id ) + "'" : undefined,
+    cid:cid
+    
+     
+
     })
     if (data && !!data.length) {
       setContainerAllDetails(data[0])
@@ -106,7 +112,7 @@ function SimpleDialog(props) {
 
   return (
     <Dialog components={"card"} onClose={handleClose} open={open}>
-      <Card>
+      <Card style={{direction:localStorage.getItem('language') === 'he'?'rtl':'ltr'}}>
         <Box p={"20px 30px"} display={"flex"} gap={"10px"} alignItems={"start"}>
           <Box width={"300px"}>
             <Box pb={"30px"}>
@@ -116,7 +122,7 @@ function SimpleDialog(props) {
 
             <Box>
               <Box display={"flex"} mb={"10px"} gap={'5px'} alignItems={"center"}>
-                <StyledTypo style={{ textTransform: 'capitalize' }}>Container Name:</StyledTypo>  <StyledTypo>{containerAllDetails?.CONTAINER_NAME ?? "-"}</StyledTypo>
+                <StyledTypo style={{ textTransform: 'capitalize' }}>{translate('Container Name')}:</StyledTypo>  <StyledTypo>{containerAllDetails?.CONTAINER_NAME ?? "-"}</StyledTypo>
               </Box>
               <Box display={"flex"} mb={"10px"} alignItems={"center"}>
                 <DeleteOutline />{" "}
@@ -172,8 +178,7 @@ function SimpleDialog(props) {
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Last updated')}</StyledTypo1>
                 <StyledTypo2>
-                  {console.log('containerAllDetails?.UPDATED_AT', containerAllDetails?.UPDATED_AT)}
-                  {moment.utc(containerAllDetails?.UPDATED_AT)
+                 {moment.utc(containerAllDetails?.UPDATED_AT)
                     .tz("Israel")
                     .format("LT ddd, MMM DD") ?? "-"}
                 </StyledTypo2>
@@ -281,6 +286,14 @@ function SimpleDialog(props) {
             >
               <Box sx={{ display: "flex", gap: "10px" }}>
                 <StyledTypo4
+                  onClick={() => handlePeriodChange("daily")}
+                  sx={{ color: `${period === "daily" && "#7D5AF9"}` }}
+                >
+
+                  {translate('Daily')}
+
+                </StyledTypo4>
+                <StyledTypo4
                   onClick={() => handlePeriodChange("week")}
                   sx={{ color: `${period === "week" && "#7D5AF9"}` }}
                 >
@@ -353,7 +366,7 @@ function SimpleDialog(props) {
                         gap="10px"
                       >
                         <Box width={"33%"}>
-                          <StyledTypo2>{row?.LABEL}</StyledTypo2>
+                          <StyledTypo2>{row?.LABEL ?translate(row?.LABEL) : row?.LABEL}</StyledTypo2>
                         </Box>
                         <Box width={"33%"}>
                           <StyledTypo2>{row?.ACTUAL_VOLUME}</StyledTypo2>

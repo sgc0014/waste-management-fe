@@ -70,11 +70,17 @@ function Vehicles({
   selectedVechile,
   setSelectedVechile,
   stateDashboardType,
-  handleFilter
+  handleFilter,
+  selectedVechileType,
+  setSelectedVechileType,
 }) {
   const sliderRef = useRef();
 
-  const { inputVechiles } = useSelector((state) => state.filterReducer);
+  const { inputVechiles, input4Vechiles,input2Vechiles ,truckWeightVechiles} = useSelector(
+    (state) => state.filterReducer
+  );
+  const { allVehicleType } = useSelector((state) => state.fleetTypeReducer);
+
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const [active, setActive] = useState("plate");
@@ -89,11 +95,24 @@ function Vehicles({
           translate("Licence Plate") +
           `(${
             selectedVechile.length === 0
-              ? Vehicles.length
+              ? stateDashboardType === "truck"
+                ? input2Vechiles.length
+                : stateDashboardType === "input4"
+                ? input4Vechiles.length
+                : stateDashboardType === "input3"
+                ? inputVechiles.length
+                : truckWeightVechiles.length
               : selectedVechile.length
           })`,
         value: "plate",
-        options: stateDashboardType === "truck" ? Vehicles : inputVechiles,
+        options:
+          stateDashboardType === "truck"
+            ? input2Vechiles
+            : stateDashboardType === "input4"
+            ? input4Vechiles
+            : stateDashboardType === "input3"
+            ? inputVechiles
+            : truckWeightVechiles,
         selected: selectedVechile,
         setSelected: setSelectedVechile,
       },
@@ -101,12 +120,12 @@ function Vehicles({
         name: translate("Truck Type"),
         value: "type",
 
-        options: [],
-        selected: selectedVechile,
-        setSelected: setSelectedVechile,
+        options: allVehicleType?.results,
+        selected: selectedVechileType,
+        setSelected: setSelectedVechileType,
       },
     ]);
-  }, [selectedVechile, stateDashboardType]);
+  }, [selectedVechile, stateDashboardType, selectedVechileType]);
 
   useEffect(() => {
     setActiveData(options.find((el) => el?.value === active));

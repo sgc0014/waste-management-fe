@@ -3,7 +3,12 @@ import axios from 'axios';
 export const API = 'https://bi.projaix.com/'
 
 const axios1 = axios.create({
-  baseURL: API
+  baseURL: API,
+  headers:{
+    'Cache-Control': 'no-cache',
+    'Pragma': 'no-cache',
+    'Expires': '0',
+  }
 });
 
 axios1.interceptors.request.use((config) => {

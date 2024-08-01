@@ -34,6 +34,7 @@ import {
   ADD_ALL_CITIES,
   REMOVE_ALL_CITIES,
   UPDATE_ALL_CITIES,
+  GET_LINKED_CITY,
 } from "../Action/types.js";
 
 const initialState = {
@@ -99,6 +100,12 @@ const cityReducer = (state = initialState, action) => {
     //       currentAction: action.type,
     //     };
 
+    case GET_LINKED_CITY:
+    return{
+       ...state,
+      linkedCity: action.payload,
+    };
+
     case GET_CITY_DETAILS_REQUEST:
       return {
         ...state,
@@ -125,6 +132,7 @@ const cityReducer = (state = initialState, action) => {
         getCityDetailsError: null,
         selectedCityDetails: action.payload,
         currentAction: action.type,
+        
       };
 
     case GET_CITY_CONTACTS:

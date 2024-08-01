@@ -20,34 +20,66 @@ import {
   UPDATE_SINGLE_REGION_DETAIL,
   UPDATE_SINGLE_REGION_DETAIL_ERROR,
   UPDATE_SINGLE_REGION_DETAIL_REQUEST,
-  GET_REGION_DETAILS
+  GET_REGION_DETAILS,
 } from "./types.js";
+import { toast } from "react-toastify";
+import { API }  from "../../axiosConfig";
 
-export const getRegionTypesListByCustomer = (customerIds = []) => (dispatch) => {
-  axios
-    .get(`/region/allRegionTypeByCustomer/${customerIds.join(",")}`)
-    .then((response) => dispatch({ type: GET_ALL_REGION_TYPE_BY_CUSTOMER, payload: response.data })
-    )
-    .catch((error) => ({
-      type: GET_ALL_REGION_TYPE_BY_CUSTOMER,
-      payload: error.response,
-    }));
+export const handleDownloadCsv = async (setExporting) => {
+  try {
+    if (setExporting) {
+      setExporting(true);
+    }
+    const {data} = await axios.post(`region/exportAllRegionsCsv/
+    `);
+    window.open(API +`region/download_file/${data?.file_name}`, "_blank");
+
+   
+    if (setExporting) {
+      setExporting(false);
+    }
+    toast.success("File downloaded");
+  } catch (error) {
+    console.error("Error downloading CSV:", error);
+    toast.error("Something went wrong.");
+    if (setExporting) {
+      setExporting(false);
+    }
+  }
 };
+
+export const getRegionTypesListByCustomer =
+  (customerIds = []) =>
+  (dispatch) => {
+    axios
+      .get(`/region/allRegionTypeByCustomer/${customerIds.join(",")}/`)
+      .then((response) =>
+        dispatch({
+          type: GET_ALL_REGION_TYPE_BY_CUSTOMER,
+          payload: response.data,
+        })
+      )
+      .catch((error) => ({
+        type: GET_ALL_REGION_TYPE_BY_CUSTOMER,
+        payload: error.response,
+      }));
+  };
 
 // Get zone types
 export const getRegionTypesList =
-  (page, page_size, queryString = "", searchString = "") =>
-    (dispatch) => {
-      const pageNo = (page - 1) * page_size;
-      axios
-        .get(
-          "/region/allRegionTypes/?" +
+  (page, page_size, queryString = "", searchString = "",listType='all') =>
+  (dispatch) => {
+    const pageNo = (page - 1) * page_size;
+    axios
+      .get(
+        "/region/allRegionTypes/?" +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
+          (listType ? `&listType=${listType}` : ``) +
           (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
-        )
-        .then((response) => dispatch(getAllRegionTypes(response.data)));
-    };
+      )
+      .then((response) => dispatch(getAllRegionTypes(response.data)));
+  };
 
 export const getAllRegionTypes = (allZoneTypes) => {
   return { type: GET_ALL_REGION_TYPE_DETAIL, payload: allZoneTypes };
@@ -55,52 +87,90 @@ export const getAllRegionTypes = (allZoneTypes) => {
 
 // Get zones
 export const getRegionList =
-  (page, page_size, queryString = "", searchString = "", filterData) =>
-    (dispatch) => {
-      console.log("filterData", filterData)
+  (page, page_size, queryString = "", searchString = "", filterData,listType) =>
+  (dispatch) => {
+    console.log("filterData", filterData);
 
-      const pageNo = (page - 1) * page_size;
-      let baseurl =
-        `/region/allRegions/?` +
-        (searchString ? `&q=${searchString}` : ``) +
-        (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `&site_id=${filterData?.siteIds}` : ``) +
-        (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
-        (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
-        (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
-        (filterData?.location && filterData?.location?.length > 0 ? `&location_id=${filterData?.location}` : ``) +
-        (filterData?.customer_id && filterData?.customer_id?.length > 0 ? `&customer=${filterData?.customer_id}` : ``) +
-        (filterData?.region_type && filterData?.region_type?.length > 0 ? `&region_type=${filterData?.region_type}` : ``) +
-        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
-      axios.get(baseurl).then((response) => dispatch(getAllRegion(response.data)));
-    };
+    const pageNo = (page - 1) * page_size;
+    let baseurl =
+      `/region/allRegions/?` +
+      (searchString ? `&q=${searchString}` : ``) +
+      (listType ? `&listType=${listType}` : ``) +
+      (filterData?.siteIds && filterData?.siteIds?.length > 0
+        ? `&site_id=${filterData?.siteIds}`
+        : ``) +
+      (filterData?.city && filterData?.city?.length > 0
+        ? `&city_id=${filterData?.city}`
+        : ``) +
+      (filterData?.zone && filterData?.zone?.length > 0
+        ? `&zone_id=${filterData?.zone}`
+        : ``) +
+      (filterData?.region && filterData?.region?.length > 0
+        ? `&region_id=${filterData?.region}`
+        : ``) +
+      (filterData?.location && filterData?.location?.length > 0
+        ? `&location_id=${filterData?.location}`
+        : ``) +
+      (filterData?.customer_id && filterData?.customer_id?.length > 0
+        ? `&customer=${filterData?.customer_id}`
+        : ``) +
+      (filterData?.region_type && filterData?.region_type?.length > 0
+        ? `&region_type=${filterData?.region_type}`
+        : ``) +
+      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+    axios
+      .get(baseurl)
+      .then((response) => dispatch(getAllRegion(response.data)));
+  };
 
-export const getRegionLinked = (ids) => (dispatch) => {
+export const getRegionLinked = ({zoneId,siteIds,cityIds, customerIds}) => (dispatch,getState) => {
+  const {AuthData} = getState().authReducer
+
   axios
-    .get(`/region/allPlacesRegion/?region_id=${ids.join(',')}`)
+    .get(`/region/allRegionByPlaces/`, {
+      params: {
+        zone_id: zoneId ? zoneId.join(","):null,
+        site_id: siteIds ? siteIds.join(","):null,
+        city_id: cityIds && !!cityIds.length ? cityIds.join(","):null,
+        customer_id:
+          customerIds && !!customerIds.length
+            ? customerIds.join(",")
+            :AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id : undefined,
+      },
+    })
     .then((response) => {
       if (response.status === 200) {
         dispatch(getRegionDetailsResponse(response.data));
       }
     })
-    .catch((e) => {
-    });
+    .catch((e) => {});
 };
 export const getRegionDetailsResponse = (city) => {
   return { type: GET_REGION_DETAILS, payload: city };
 };
 
-export const getAllRegionWithLimitedData = () => (dispatch) => {
-  axios.get(`region/allRegionsLimited/`).then((response) => {
+export const getAllRegionWithLimitedData = (listType='all') =>
+ (dispatch) => {
+  let baseurl =
+    `/region/allRegionsLimited/?` 
+
+  axios.get(baseurl,{
+    params:{
+      listType
+    }
+  }).then((response) => {
     return dispatch({ type: ALL_REGION, payload: response?.data?.results });
   });
 };
 
 export const allRegionByCustomer =
   (customerIds = []) =>
-    (dispatch) => {
-      let baseurl = `/region/allRegionByCustomer/${customerIds.join(",")}`;
-      axios.get(baseurl).then((response) => dispatch(getAllRegion(response.data)));
-    };
+  (dispatch) => {
+    let baseurl = `/region/allRegionByCustomer/${customerIds.join(",")}/`;
+    axios
+      .get(baseurl)
+      .then((response) => dispatch(getAllRegion(response.data)));
+  };
 
 export const getAllRegion = (allZones) => {
   return { type: GET_ALL_REGION_DETAIL, payload: allZones };
@@ -128,7 +198,7 @@ export const deleteSingleRegion = (id, cb) => (dispatch) =>
     if (response?.status === 204) {
       dispatch({ type: REMOVE_ALL_REGION, payload: id });
       if (cb) {
-        cb()
+        cb();
       }
     }
     dispatch(getSitedeletedSuccess(response.status));
@@ -138,7 +208,7 @@ export const deleteSelectedRegion = (ids, cb) => (dispatch) =>
     if (response?.status === 204) {
       dispatch({ type: REMOVE_ALL_REGION, payload: ids });
       if (cb) {
-        cb()
+        cb();
       }
     }
     dispatch(getSitedeletedSuccess(response.status));
@@ -149,7 +219,7 @@ export const getSitedeletedSuccess = (AddedZone) => {
 };
 
 // get single zone details
-export const getSingleSite = (id) => (dispatch) =>
+export const getSingleRegion = (id) => (dispatch) =>
   axios
     .get(`region/accessSingleRegion/${id}/`)
     .then((response) => dispatch(getSingleSiteResponse(response.data)));
@@ -178,6 +248,7 @@ export const updateSingleRegion = (id, data) => (dispatch) => {
         updatedData["id"] = id;
         dispatch({ type: UPDATE_ALL_ZONES, payload: updatedData });
         dispatch(getUpdateSingleSiteResponse(response));
+        dispatch(getSingleSiteResponse(response?.data));
       } else {
         dispatch(updateSingleSiteError(response));
       }
@@ -191,15 +262,15 @@ export const getUpdateSingleSiteResponse = (updateSingleZone) => {
 
 // delete all zone types
 export const deleteSelectedRegionType = (id, cb) => (dispatch) =>
-  axios
-    .delete(`region/deleteSelectedRegionType/${id}/`)
-    .then((response) => {
-      dispatch(getDeleteRegionTypeResponse(response.status)
-      )
-    });
+id && axios.delete(`region/deleteSelectedRegionType/${id}/`).then((response) => {
+    dispatch(getDeleteRegionTypeResponse(response.status));
+  });
 
 export const getDeleteRegionTypeResponse = (updateSingleZone) => {
-  return { type: SUCCESS_DELETE_SELECTED_REGION_TYPE, payload: updateSingleZone };
+  return {
+    type: SUCCESS_DELETE_SELECTED_REGION_TYPE,
+    payload: updateSingleZone,
+  };
 };
 
 // GET ALL CREATED BY OF ZONE

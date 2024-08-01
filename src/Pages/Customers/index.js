@@ -10,7 +10,7 @@ import {
   Table,
   Dropdown,
 } from "react-bootstrap";
-import { CheckIsItAccessible } from "../../Helper.js";
+import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper.js";
 import { BiSearch } from "react-icons/bi";
 import moment from "moment";
 import { HiFilter } from "react-icons/hi";
@@ -43,6 +43,8 @@ import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
+import { Box, Typography, Button as MuiButton } from "@mui/material";
+import { setAsMemberAsync } from "@/Redux/Action/authAction.js";
 
 let PageSize = 10;
 function Customers() {
@@ -66,6 +68,7 @@ function Customers() {
   } = useSelector((state) => state.userReducer);
   const { total = 0, page = 1 } = allCustomer;
   const { Cities } = useSelector((state) => state.cityReducer);
+  const { AuthData, userProfile } = useSelector((state) => state.authReducer);
 
   // const [showFilterModal, setshowFilterModal] = useState(false);
   // const [modalIsOpen, setModalIsOpen] = useState(false);
@@ -328,6 +331,12 @@ function Customers() {
     return true;
   };
   const handleSaveCustomer = (buttonType) => {
+    if (containsForbiddenSymbols(CustName)) {
+      toast.error(
+        translate("Forbidden symbol detected in name. Please remove it")
+      );
+      return;
+    }
     setButtonType(buttonType);
     const validateStatus = validateCustomerDetails({
       CustName,
@@ -390,6 +399,12 @@ function Customers() {
   }, [successAddCustomer]);
 
   const handleUpdateCustomer = () => {
+    if (containsForbiddenSymbols(CustName)) {
+      toast.error(
+        translate("Forbidden symbol detected in name. Please remove it")
+      );
+      return;
+    }
     const validateStatus = validateCustomerDetails({
       CustName,
       CustType,
@@ -499,6 +514,10 @@ function Customers() {
     } else setFilterModal(false);
   };
 
+  const handleChangeView = (id) => {
+    dispatch(setAsMemberAsync(id));
+  };
+console.log('userProfile?.view_by_customer_id',userProfile?.view_by_customer_id,)
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -518,8 +537,8 @@ function Customers() {
                     {ActionType === "add"
                       ? "Add New"
                       : ActionType === "edit"
-                        ? "Edit"
-                        : "View"}{" "}
+                      ? "Edit"
+                      : "View"}{" "}
                     Customer
                   </Modal.Title>
                 </Modal.Header>
@@ -534,8 +553,17 @@ function Customers() {
                           </Form.Label>
                           <Form.Control
                             type="name"
-                            placeholder="Name_Here"
-                            onChange={(e) => setCustName(e.target.value)}
+                            placeholder={translate("Name_Here")}
+                            onChange={(e) => {
+                              if (containsForbiddenSymbols(e.target.value)) {
+                                toast.error(
+                                  translate(
+                                    "Forbidden symbol detected in name. Please remove it"
+                                  )
+                                );
+                              }
+                              setCustName(e.target.value);
+                            }}
                             value={CustName}
                             readOnly={ActionType === "view"}
                           />
@@ -703,7 +731,7 @@ function Customers() {
                       ""
                     )}
                     {(ActionType === "edit" || ActionType === "view") &&
-                      CheckIsItAccessible("delete", "customer") ? (
+                    CheckIsItAccessible("delete", "customer") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -745,7 +773,41 @@ function Customers() {
               </Modal>
             </Col>
           </Row>
-
+          {userProfile?.view_by_customer_id && (
+            <Row>
+              <Box
+                padding={"7px 25px"}
+                borderRadius={"7px"}
+                color="white"
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"space-between"}
+                width={"98%"}
+                sx={{ background: "#5068E8" }}
+                m={"10px auto"}
+              >
+                <Typography fontSize={"15px"} color="white">
+                  You are viewing this page as Member
+                </Typography>
+                <MuiButton
+                  onClick={() => {
+                    dispatch(setAsMemberAsync(AuthData?.user_id));
+                  }}
+                  style={{ height: "27px", borderRadius: "20px" }}
+                  color="inherit"
+                  variant={"outlined"}
+                >
+                  <Typography
+                    fontSize={"13px"}
+                    textTransform={"capitalize"}
+                    color="white"
+                  >
+                    View as Admin
+                  </Typography>
+                </MuiButton>
+              </Box>
+            </Row>
+          )}
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
@@ -776,7 +838,10 @@ function Customers() {
                           className="filter-model filter-model-detail"
                           show={FilterModal}
                         >
-                          <div className="filter-header" style={getLanguageBasedAlignmentTable()}>
+                          <div
+                            className="filter-header"
+                            style={getLanguageBasedAlignmentTable()}
+                          >
                             <h3>Filter Options</h3>
                           </div>
                           <div className="filter-body">
@@ -785,31 +850,37 @@ function Customers() {
                                 "assignCustomer",
                                 "customer"
                               ) && (
-                                  <Col lg={12} style={getLanguageBasedAlignmentTable()}>
-                                    <Form.Label>Customer Type</Form.Label>
-                                    <Form.Select
-                                      aria-label="Default select example"
-                                      defaultValue={LocationTypeFilter}
-                                      onChange={(e) =>
-                                        setLocationTypeFilter(e.target.value)
+                                <Col
+                                  lg={12}
+                                  style={getLanguageBasedAlignmentTable()}
+                                >
+                                  <Form.Label>Customer Type</Form.Label>
+                                  <Form.Select
+                                    aria-label="Default select example"
+                                    defaultValue={LocationTypeFilter}
+                                    onChange={(e) =>
+                                      setLocationTypeFilter(e.target.value)
+                                    }
+                                  >
+                                    <option value="">Select Type</option>
+                                    {allCustomerType?.results?.map(
+                                      (cusData) => {
+                                        return (
+                                          <>
+                                            <option value={cusData.id}>
+                                              {cusData.name}
+                                            </option>
+                                          </>
+                                        );
                                       }
-                                    >
-                                      <option value="">Select Type</option>
-                                      {allCustomerType?.results?.map(
-                                        (cusData) => {
-                                          return (
-                                            <>
-                                              <option value={cusData.id}>
-                                                {cusData.name}
-                                              </option>
-                                            </>
-                                          );
-                                        }
-                                      )}
-                                    </Form.Select>
-                                  </Col>
-                                )}
-                              <Col lg={12} style={getLanguageBasedAlignmentTable()}>
+                                    )}
+                                  </Form.Select>
+                                </Col>
+                              )}
+                              <Col
+                                lg={12}
+                                style={getLanguageBasedAlignmentTable()}
+                              >
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
                                   aria-label="Default select example"
@@ -829,7 +900,18 @@ function Customers() {
                             </Row>
                           </div>
                           <div className="filter-footer modal-footer">
-                            <div className="model-footer-left" style={localStorage.getItem('language') === 'he' ? { gap: '10px' } : { width: '100%', justifyContent: 'end', gap: '10px' }}>
+                            <div
+                              className="model-footer-left"
+                              style={
+                                localStorage.getItem("language") === "he"
+                                  ? { gap: "10px" }
+                                  : {
+                                      width: "100%",
+                                      justifyContent: "end",
+                                      gap: "10px",
+                                    }
+                              }
+                            >
                               <button
                                 type="button"
                                 className="btn-null btn"
@@ -911,15 +993,25 @@ function Customers() {
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th style={getLanguageBasedAlignmentTable()}>CUSTOMER Name</th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          CUSTOMER Name
+                        </th>
                         <th style={getLanguageBasedAlignmentTable()}>Type</th>
                         <th style={getLanguageBasedAlignmentTable()}>City</th>
                         {/* <th style={getLanguageBasedAlignmentTable()}>ZONE</th>
                         <th style={getLanguageBasedAlignmentTable()}>ZONE GROUP</th> */}
-                        <th style={getLanguageBasedAlignmentTable()}>CONTACT INFORMATION</th>
-                        <th style={getLanguageBasedAlignmentTable()}>CREATED BY</th>
-                        <th style={getLanguageBasedAlignmentTable()}>CREATED AT</th>
-                        <th style={getLanguageBasedAlignmentTable()}>Actions</th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          CONTACT INFORMATION
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          CREATED BY
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          CREATED AT
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          Actions
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -937,8 +1029,12 @@ function Customers() {
                                   checked={CheckboxList[data.id]}
                                 />
                               </td>
-                              <td style={getLanguageBasedAlignmentTable()}>{data.customer_name}</td>
-                              <td style={getLanguageBasedAlignmentTable()}>{data?.customer_type?.name}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>
+                                {data.customer_name}
+                              </td>
+                              <td style={getLanguageBasedAlignmentTable()}>
+                                {data?.customer_type?.name}
+                              </td>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 {data.city.length > 0 ? (
                                   <span className="table-badge">
@@ -957,7 +1053,9 @@ function Customers() {
                                 {/* Jhone | 23, street London +30 5678 445 454 */}
                                 {data.name} | {data.address} {data.mobile}
                               </td>
-                              <td style={getLanguageBasedAlignmentTable()}>{data?.created_by?.email}</td>
+                              <td style={getLanguageBasedAlignmentTable()}>
+                                {data?.created_by?.email}
+                              </td>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="date-data">
                                   {moment(data?.updated_at).format(
@@ -973,46 +1071,52 @@ function Customers() {
                                   >
                                     Action
                                   </Dropdown.Toggle>
-                                  <Dropdown.Menu>
+                                  <Dropdown.Menu style={{ height: "177px" }}>
                                     {CheckIsItAccessible(
                                       "view",
                                       "customer"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            editCustomerOpen("view", data.id)
-                                          }
-                                        >
-                                          View
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          editCustomerOpen("view", data.id)
+                                        }
+                                      >
+                                        View
+                                      </Dropdown.Item>
+                                    )}
                                     {CheckIsItAccessible(
                                       "change",
                                       "customer"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            editCustomerOpen("edit", data.id)
-                                          }
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          editCustomerOpen("edit", data.id)
+                                        }
+                                      >
+                                        Edit
+                                      </Dropdown.Item>
+                                    )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "customer"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleDeleteCustomer(data.id)
-                                          }
-                                        >
-                                          Delete
-                                        </Dropdown.Item>
-                                      )}
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          handleDeleteCustomer(data.id)
+                                        }
+                                      >
+                                        Delete
+                                      </Dropdown.Item>
+                                    )}
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => handleChangeView(data.id)}
+                                    >
+                                      View as Member
+                                    </Dropdown.Item>
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

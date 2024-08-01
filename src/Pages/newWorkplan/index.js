@@ -1,15 +1,14 @@
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import {
   Grid
 } from "@mui/material";
-import LayoutContainer from "../../Containers/NewWorkplanLayout";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import LayoutContainer from "../../Containers/WorkplanNewLayout";
 import CompareMap from "./components/CompareMap";
 import { PerformanceGraph } from "./components/PerformanceGraph";
 import WorkplanDetails from "./components/WorkplanDetails";
 import WorkplanList from "./components/Workplanlist";
-import PreviewWorkplan from "./components/previewWorkplan";
-import { useDispatch, useSelector } from "react-redux";
-import { useEffect } from "react";
-import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 
 
 

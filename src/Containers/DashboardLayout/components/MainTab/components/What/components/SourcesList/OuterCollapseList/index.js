@@ -2,6 +2,7 @@ import { Box, IconButton, Typography } from "@mui/material";
 import { BiChevronsDown } from "react-icons/bi";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
+import { translate } from "@/helpers/common";
 export const OuterCollapseList = ({
   children,
   currentTab,
@@ -35,7 +36,7 @@ export const OuterCollapseList = ({
             handleSetTab(null);
           }}
         >
-          {title}{" "}
+          {translate(title)}{" "}
           {currentTab === thisTab ? (
             <span style={{ fontSize: "1.2rem" }}>
               <BiChevronsDown />

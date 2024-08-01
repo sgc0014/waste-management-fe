@@ -3,6 +3,8 @@ import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { useSelector } from "react-redux";
 import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import SingleCalendarPicker from "@/Components/SingleCalendarPicker";
+import moment from "moment";
 
 export const FilterContainerDialog = ({
   onHide,
@@ -23,6 +25,8 @@ export const FilterContainerDialog = ({
   setSelectedCity,
   selectedZone,
   setSelectedZone,
+  containerDate,
+  setContainerDate
 }) => {
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const {
@@ -47,6 +51,18 @@ export const FilterContainerDialog = ({
         style={{ maxHeight: "345px", overflow: "scroll" }}
       >
         <Row>
+        <Col lg={12} style={getLanguageBasedAlignmentTable()} className="">
+            <Form.Label>{translate("Date")}</Form.Label>
+            <SingleCalendarPicker
+        date={containerDate}
+        onChange={(newValue) => {
+        
+         setContainerDate(newValue ?moment(newValue).format('YYYY-MM-DD'):null)
+        }}
+        showChip={false}
+        clearAction={true}
+      />
+          </Col>
           <Col lg={12} style={getLanguageBasedAlignmentTable()} className="">
             <Form.Label>{translate("Container Type")}</Form.Label>
             <Form.Select
@@ -60,6 +76,7 @@ export const FilterContainerDialog = ({
               ))}
             </Form.Select>
           </Col>
+        
           {CheckIsItAccessible("assignCustomer", "customer") && (
             <Col lg={12} style={getLanguageBasedAlignmentTable()}>
               <Form.Label>{translate("Customer(s)")}</Form.Label>

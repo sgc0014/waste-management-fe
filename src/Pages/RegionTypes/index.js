@@ -38,6 +38,7 @@ import DeleteAllSiteTypeModal from './DeleteAllSiteTypeModal';
 import DeleteSiteTypeModal from './DeleteSiteTypeModal';
 import FilterSiteTypeModal from './FilterSiteTypeModal';
 import ViewSiteTypeModal from './ViewSiteTypeModal';
+import ListTab from '@/Components/ListTab';
 
 let PageSize = 10;
 
@@ -98,6 +99,7 @@ function Zones() {
   const [searchString, setSearchString] = useState('');
   const [paginationMode, setPaginationMode] = useState('');
   const debouncedSearch = useDebounce(searchString, 600);
+  const [active, setActive] = useState('all');
 
   //Start  Display Data
   useEffect(() => {
@@ -107,7 +109,6 @@ function Zones() {
   useEffect(() => {
     CheckIsItAccessible('assignCustomer', 'customer') &&
       dispatch(getAllCustomerNamesList());
-    dispatch(deleteSelectedRegionType());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -170,7 +171,7 @@ function Zones() {
         }
         setSiteTypes([response.data]);
         // setallRegionTypes(response);
-        dispatch(getRegionTypesList(1, PageSize));
+        dispatch(getRegionTypesList(currentPage, PageSize, queryString, '',active));
       })
       .catch((error) => {
         toast.error(error?.response?.data?.detail);
@@ -210,7 +211,7 @@ function Zones() {
         toast.success('Region Type Deleted Successfully.');
         handleDeleteModalClose();
         handleEditClose();
-        dispatch(getRegionTypesList(1, PageSize));
+        dispatch(getRegionTypesList(currentPage, PageSize, queryString, '',active));
         clearAllCheckbox();
       });
   }
@@ -237,7 +238,7 @@ function Zones() {
     axios
       .get(
         process.env.REACT_APP_BASE_API_URL +
-          `region/accessSingleRegionType/${id}`,
+          `region/accessSingleRegionType/${id}/`,
         config
       )
       .then((response) => {
@@ -279,7 +280,7 @@ function Zones() {
       )
       .then((response) => {
         setSiteTypes([response.data]);
-        dispatch(getRegionTypesList(1, PageSize));
+        dispatch(getRegionTypesList(currentPage, PageSize, queryString, '',active));
         toast.success('Region Type Updated Successfully.');
         handleEditClose();
       });
@@ -340,15 +341,15 @@ function Zones() {
   };
 
   useEffect(() => {
-    dispatch(getRegionTypesList(1, PageSize, queryString, debouncedSearch));
+    dispatch(getRegionTypesList(currentPage, PageSize, queryString, debouncedSearch,active));
     setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch, browserLocation]);
+  }, [debouncedSearch, browserLocation,active]);
 
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      dispatch(getRegionTypesList(page, PageSize, queryString, searchString));
+      dispatch(getRegionTypesList(page, PageSize, queryString, searchString,active));
     }
   };
 
@@ -370,13 +371,13 @@ function Zones() {
       queryString += '&customer=' + tempCustomers.join(',');
     }
     setQueryString(queryString);
-    dispatch(getRegionTypesList(1, PageSize, queryString, searchString));
+    dispatch(getRegionTypesList(currentPage, PageSize, queryString, searchString));
     setFilterModal(false);
   };
 
   useEffect(() => {
     if (SuccessDeleteSelectedRegionType === 204) {
-      dispatch(getRegionTypesList(1, PageSize));
+      dispatch(getRegionTypesList(currentPage, PageSize, queryString, searchString,active));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -416,6 +417,15 @@ function Zones() {
               <Header />
             </Col>
             <Col lg={12}>
+            <ListTab
+                tabs={[
+                  { title: "All Region Types", value: "all" },
+                  { title: "My Region Types", value: "user" },
+                  { title: "Shared Region Types", value: "shared" },
+                ]}
+                active={active}
+                setActive={setActive}
+              />
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
@@ -554,7 +564,7 @@ function Zones() {
                                 </td>
                                 <td style={getLanguageBasedAlignmentTable()}>
                                   <p className="date-data">
-                                    {moment(data.updated_at).format(
+                                    {moment(data.created_at).format(
                                       'DD-MM-YYYY hh:mm:ss'
                                     )}
                                   </p>
@@ -581,10 +591,10 @@ function Zones() {
                                           {translate('View')}
                                         </Dropdown.Item>
                                       )}
-                                      {CheckIsItAccessible(
+                                      {data.disable_action === false &&CheckIsItAccessible(
                                         'change',
-                                        'zonetype'
-                                      ) && (
+                                        'regiontype'
+                                      ) &&  data?.disable_action === false && (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {
@@ -594,18 +604,18 @@ function Zones() {
                                           {translate('Edit')}
                                         </Dropdown.Item>
                                       )}
-                                      {(roles.indexOf(AuthData?.role) !== -1 &&
+                                      {((roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'location'
+                                          'regiontype'
                                         )) ||
                                       (AuthData?.role === 'customer' &&
                                         AuthData?.user_id ===
                                           data?.created_by?.id &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'location'
-                                        )) ? (
+                                          'regiontype'
+                                        )) ) && data?.disable_action === false?  (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {

@@ -38,8 +38,23 @@ import {
   DELETE_MULTIPLE_VEHICLES_TYPE,
   GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE,
   GET_ALL_VEHICLE_MANUFACTURER,
-  DELETE_SINGLE_VEHICLES_TYPE
+  DELETE_SINGLE_VEHICLES_TYPE,
+  ALL_DISPOSAL_TYPE,
+  GET_SINGLE_VEHICLE_TYPE
 } from "./types.js";
+
+// Get all disposal type
+export const getAllDisposalTypes =
+  (page, page_size, queryString = "", searchString = "") =>
+    (dispatch) => {
+      const pageNo = (page - 1) * page_size;
+      let baseurl =
+        `/fleet/allVehicleDisposalType/`
+      axios
+        .get(baseurl)
+        .then((response) => dispatch({ type: ALL_DISPOSAL_TYPE, payload: response.data?.results ?? [] }));
+    };
+
 
 // Get all vehicles
 export const getAllVehiclesTypes =
@@ -66,10 +81,10 @@ export const getAllVehicleLimited = () => (dispatch) => {
 export const getAllVehicleByCustomer =
   (customerIds = []) =>
     (dispatch) => {
-      let baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(",")}`;
+      let baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(",")}/`;
       axios
         .get(baseurl)
-        .then((response) => dispatch(getAllVehiclesTypeResponse(response.data)))
+        .then((response) => dispatch({ type: ALL_VEHICLE, payload: response.data }))
         .catch((error) => ({
           type: GET_ALL_VEHICLE_REQUEST_FAIL,
           payload: error.response,
@@ -99,7 +114,7 @@ export const getAddedVehicleGroupsResponse = (AddedVehicle) => {
 };
 
 export const allVehicleByCustomer = (customerIds = []) => (dispatch) => {
-  var baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(',')}`;
+  var baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(',')}/`;
   axios.get(baseurl).then((response) => {
     return dispatch({
       type: GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
@@ -172,11 +187,14 @@ export const deletedSelectedVehicleGroups = (deleteSelectedVehicles) => {
 };
 
 // Get single vehicle
-export const getSingleVehicle = (id) => (dispatch) =>
+export const getSingleVehicleType = (id) => (dispatch) =>
   axios
-    .get(`/fleet/accessSingleVehicle/${id}`)
-    .then((response) => dispatch(getSingleVehicleResponse(response.data)));
+    .get(`/fleet/accessSingleVehicleType/${id}/`)
+    .then((response) => dispatch(getSingleVehicleTypeResponse(response.data)));
 
+export const getSingleVehicleTypeResponse = (SingleVehicle) => {
+  return { type: GET_SINGLE_VEHICLE_TYPE, payload: SingleVehicle };
+};
 export const getSingleVehicleResponse = (SingleVehicle) => {
   return { type: GET_SINGLE_VEHICLE, payload: SingleVehicle };
 };
@@ -211,12 +229,13 @@ export const getSingleVehicletYPEUpdateResponse = (SingleVehicle) => {
 };
 
 // Get all vehicle types
-export const getAllVehicleTypes = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
+export const getAllVehicleTypes = (page, page_size, queryString = "", searchString = "",listType) => (dispatch) => {
   const pageNo = (page - 1) * page_size;
   let baseurl =
     `/fleet/allVehicleTypes/?` +
     queryString +
     (searchString ? `&q=${searchString}` : ``) +
+    (listType ? `&listType=${listType}` : ``) +
     (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
   axios
     .get(baseurl)
@@ -224,7 +243,7 @@ export const getAllVehicleTypes = (page, page_size, queryString = "", searchStri
 }
 export const getAllVehicleManufacturer = () => (dispatch) =>
   axios
-    .get("/fleet/allVehicleManufacturer")
+    .get("/fleet/allVehicleManufacturer/")
     .then((response) => dispatch(getAllVehicleManufacturerResponse(response.data)));
 
 export const getAllVehicleTypesResponse = (allVehicles) => {

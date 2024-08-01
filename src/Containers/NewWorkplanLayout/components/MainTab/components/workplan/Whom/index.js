@@ -69,6 +69,7 @@ function Whom({
     previewMode,
     vehicleListing,
   } = useSelector((state) => state.workplanReducer);
+  const {Vehicles} = useSelector(state => state.fleetReducer)
   console.log("vehicleListing", vehicleListing);
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch();
@@ -253,6 +254,8 @@ function Whom({
           sx={{
             borderRadius: "30px",
             width: "753px",
+            direction:
+            localStorage.getItem("language") === "he" ? "rtl" : "ltr",
 
           }}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
@@ -308,7 +311,7 @@ function Whom({
             ) : (
               <ListShow
                 driver={false}
-                data={vehicleListing}
+                data={Vehicles}
                 selectedData={selectedVechile}
                 handleAdd={handleAddVehicle}
                 handleRemove={handleRemoveVehicle}
@@ -320,7 +323,8 @@ function Whom({
               display={"flex"}
               alignItems={"center"}
               gap={"13px"}
-              justifyContent={"right"}
+              justifyContent={localStorage.getItem('language') === 'he' ? 'end' :"right"}
+              flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse':'row'}
             >
               {!!!selectedVechile.length && !previewMode && (
                 <Typography sx={{ color: "#EF0C1A" }}>
@@ -340,7 +344,10 @@ function Whom({
                       setValue(1);
                     }}
                   >
+                <Typography>
+
                     {translate("Assign Vehicles")}
+                    </Typography>
                   </Button>
                 ) : (
                   <Button
@@ -380,7 +387,7 @@ export const ListShow = ({
     <Box display={"flex"} flexDirection={"column"}>
       <Box p={"10px 0"}>
         <Typography fontWeight={500}>
-          {driver ? "Assign Driver(s)" : "Assign Vehicle(s)"}
+          {driver ? translate("Assign Driver(s)") : translate("Assign Vehicle(s)")}
         </Typography>
       </Box>
 

@@ -1,23 +1,23 @@
-import { setAllFilter } from '@/Redux/Action/filterAction';
+import { setAllFilter } from "@/Redux/Action/filterAction";
 import {
   CheckCircle,
   Close,
   KeyboardArrowLeft,
-  KeyboardArrowRight
-} from '@mui/icons-material';
-import { Box, IconButton, Tooltip, Typography } from '@mui/material';
-import { styled } from '@mui/system';
-import { useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+  KeyboardArrowRight,
+} from "@mui/icons-material";
+import { Box, IconButton, Tooltip, Typography } from "@mui/material";
+import { styled } from "@mui/system";
+import { useRef, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 const Typography3 = styled(Typography, {
-  shouldForwardProp: (prop) => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '14px',
+  fontSize: "14px",
   fontWeight: 600,
-  lineHeight: '36px'
+  lineHeight: "36px",
 }));
-function DriverName({}) {
+function DriverName({ search, setSearch }) {
   const sliderRef = useRef();
   const dispatch = useDispatch();
 
@@ -25,53 +25,52 @@ function DriverName({}) {
     (state) => state.filterReducer
   );
 
-  const [active, setActive] = useState('City');
+  const [active, setActive] = useState("City");
   const [options, setOptions] = useState([]);
   const [activeData, setActiveData] = useState(null);
-  const [search, setSearch] = useState('');
 
-  console.log('activeData', activeData);
+  console.log("activeData", activeData);
 
   const scrollToLeft = () => {
     const sliderElement = sliderRef.current;
 
-  if (sliderElement) {
-    sliderElement.scrollTo({
-      left: sliderElement.scrollLeft + 100,
-      behavior: 'smooth',
-    });
-  }
+    if (sliderElement) {
+      sliderElement.scrollTo({
+        left: sliderElement.scrollLeft + 100,
+        behavior: "smooth",
+      });
+    }
   };
 
   const scrollToRight = () => {
     const sliderElement = sliderRef.current;
 
-  if (sliderElement) {
-    sliderElement.scrollTo({
-      left: sliderElement.scrollLeft - 100,
-      behavior: 'smooth',
-    });
-  }
+    if (sliderElement) {
+      sliderElement.scrollTo({
+        left: sliderElement.scrollLeft - 100,
+        behavior: "smooth",
+      });
+    }
   };
 
   const setSelected = (value) => {
     dispatch(
       setAllFilter({
-        selectedDriverClass: value
+        selectedDriverClass: value,
       })
     );
   };
   return (
     <Box>
-      <Box position={'relative'}>
-        <Box position={'absolute'} left={'1px'} top={'32px'}>
+      <Box position={"relative"}>
+        <Box position={"absolute"} left={"1px"} top={"32px"}>
           {/* {isScrollable && ( */}
           <IconButton onClick={scrollToRight}>
             <KeyboardArrowLeft />
           </IconButton>
           {/* )} */}
         </Box>
-        <Box position={'absolute'} right={'1px'} top={'32px'}>
+        <Box position={"absolute"} right={"1px"} top={"32px"}>
           {/* {isScrollable && ( */}
           <IconButton onClick={scrollToLeft}>
             <KeyboardArrowRight />
@@ -79,15 +78,15 @@ function DriverName({}) {
           {/* )} */}
         </Box>
         <Box
-          ml={'51px'}
-          mr={'51px'}
-          pb={'25px'}
-          display={'flex'}
-          alignItems={'center'}
-          gap={'8px'}
-          maxHeight={'189px'}
-          overflow={'auto'}
-          maxWidth={'820px'}
+          ml={"51px"}
+          mr={"51px"}
+          pb={"25px"}
+          display={"flex"}
+          alignItems={"center"}
+          gap={"8px"}
+          maxHeight={"189px"}
+          overflow={"auto"}
+          maxWidth={"820px"}
           ref={sliderRef}
         >
           {driverOptions &&
@@ -98,27 +97,27 @@ function DriverName({}) {
               .map((item) => {
                 let selected = selectedDriverClass;
                 return (
-                  <Box key={item?.id} sx={{ cursor: 'pointer' }}>
+                  <Box key={item?.id} sx={{ cursor: "pointer" }}>
                     <Box
                       display="flex"
-                      justifyContent={'center'}
+                      justifyContent={"center"}
                       alignItems="center"
                       width="94px"
-                      borderRadius={'12px'}
+                      borderRadius={"12px"}
                       height="94px"
                       bgcolor="#F8F8F8"
                       position="relative"
-                      margin={'0 auto'}
+                      margin={"0 auto"}
                       sx={{
                         border: selected?.includes(item?.id)
-                          ? '1px solid '
-                          : 'none',
+                          ? "1px solid "
+                          : "none",
                         borderColor: selected?.includes(item?.id)
-                          ? 'success.main'
-                          : 'none'
+                          ? "success.main"
+                          : "none",
                       }}
                       onClick={() => {
-                        console.log('selected', selected, item);
+                        console.log("selected", selected, item);
                         if (selected?.includes(item?.id)) {
                           setSelected(
                             selected.filter((name) => name !== item?.id)
@@ -131,8 +130,8 @@ function DriverName({}) {
                       <Typography3
                         color={
                           selected?.includes(item?.id)
-                            ? 'success.main'
-                            : 'black'
+                            ? "success.main"
+                            : "black"
                         }
                         variant="body1"
                       >
@@ -141,26 +140,26 @@ function DriverName({}) {
                       {selected?.includes(item?.id) && (
                         <CheckCircle
                           sx={{
-                            color: 'success.main',
-                            position: 'absolute',
-                            bottom: '6px',
-                            right: '4px'
+                            color: "success.main",
+                            position: "absolute",
+                            bottom: "6px",
+                            right: "4px",
                           }}
                         />
                       )}
                       {selected?.includes(item?.id) && (
                         <IconButton
                           sx={{
-                            position: 'absolute',
-                            top: '2px',
-                            right: '2px',
-                            bgcolor: '#E6E6E6'
+                            position: "absolute",
+                            top: "2px",
+                            right: "2px",
+                            bgcolor: "#E6E6E6",
                           }}
                         >
                           <Close
                             sx={{
-                              color: 'text.primary',
-                              fontSize: '12px'
+                              color: "text.primary",
+                              fontSize: "12px",
                             }}
                           />
                         </IconButton>
@@ -170,17 +169,17 @@ function DriverName({}) {
                       <Typography
                         color={
                           selected?.includes(item?.id)
-                            ? 'success.main'
-                            : 'black'
+                            ? "success.main"
+                            : "black"
                         }
                         sx={{
-                          fontSize: '12px',
-                          maxWidth: '97px',
-                          margin: '0 auto'
+                          fontSize: "12px",
+                          maxWidth: "97px",
+                          margin: "0 auto",
                         }}
                       >
-                        {item?.name?.slice(0, 12)}{' '}
-                        {item?.name.length >= 12 ? '...' : ''}
+                        {item?.name?.slice(0, 12)}{" "}
+                        {item?.name.length >= 12 ? "..." : ""}
                       </Typography>
                     </Tooltip>
                   </Box>

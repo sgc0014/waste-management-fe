@@ -11,6 +11,7 @@ import Destination from './components/Destination';
 import Detail from './components/Detail';
 import Vehicles from './components/Vehicles';
 import { ContainedButton } from '@/Components/Buttons';
+import Workplan from './components/Workplan';
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'active'
@@ -42,7 +43,8 @@ function TrashOrigin({
   setStateDashboardType,
   stateGroupBy,
   setStateGroupBy,
-  handleFilter
+  handleFilter,
+  selectedVechileType, setSelectedVechileType
 }) {
   const [search, setSearch] = useState('');
 
@@ -51,7 +53,8 @@ function TrashOrigin({
     selectedCity: storeSelectedCity,
     selectedSite: storeSelectedSite,
     selectedRegion: storeSelectedRegion,
-    selectedZone: storeSelectedZone
+    selectedZone: storeSelectedZone,
+    workplanMode
   } = useSelector((state) => state.filterReducer);
 
   const getText = () => {
@@ -99,12 +102,12 @@ function TrashOrigin({
     <div ref={anchorRef}>
       <Box>
         <Box
-          onClick={() => {
-            setActiveTab((prev) => (prev === 'where' ? null : 'where'));
-            setTimeout(() => {
-              toggleExpand(activeTab ? false : true);
-            }, 600);
-          }}
+         onClick={() => {
+          setActiveTab((prev) => (prev === 'where' ? null : 'where'));
+          setTimeout(() => {
+            toggleExpand(activeTab ? false : true);
+          }, 400);
+        }}
           position={'relative'}
           className={clsx(styles.normalBox, {
             [styles.active]: activeTab === 'where'
@@ -143,6 +146,10 @@ function TrashOrigin({
               setStateDashboardType={setStateDashboardType}
               search={search}
               setSearch={setSearch}
+              selectedVechile={selectedVechile}
+              setSelectedVechile={setSelectedVechile}
+
+
             />
             <Box height={'calc(44vh - 113px)'} overflow={'auto'}>
               <Detail
@@ -154,6 +161,9 @@ function TrashOrigin({
                 handleFilter={handleFilter}
               />
               <Destination
+              stateGroupBy={stateGroupBy}
+              setStateGroupBy={setStateGroupBy}
+
                 selectedCity={selectedCity}
                 selectedZone={selectedZone}
                 selectedVechile={selectedVechile}
@@ -170,7 +180,9 @@ function TrashOrigin({
                 search={search}
                 handleFilter={handleFilter}
               />
-              <Vehicles
+             {workplanMode && stateDashboardType === 'container' ?
+             <Workplan />
+             :<Vehicles
                 selectedCity={selectedCity}
                 selectedZone={selectedZone}
                 selectedVechile={selectedVechile}
@@ -186,7 +198,9 @@ function TrashOrigin({
                 stateDashboardType={stateDashboardType}
                 search={search}
                 handleFilter={handleFilter}
-              />
+                selectedVechileType={selectedVechileType}
+                setSelectedVechileType={setSelectedVechileType}
+              />}
             </Box>
             <Box m={'10px 15px 0 0'}>
               <ContainedButton

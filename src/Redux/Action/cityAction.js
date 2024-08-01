@@ -37,6 +37,7 @@ import {
   ADD_ALL_CITIES,
   REMOVE_ALL_CITIES,
   UPDATE_ALL_CITIES,
+  GET_LINKED_CITY,
 } from "./types.js";
 
 export const getAllCityOperators = () => (dispatch) => {
@@ -82,20 +83,35 @@ export const getCityDetails = (id) => (dispatch) => {
     });
 };
 
-export const getCityLinked = (ids) => (dispatch) => {
+export const getCityLinked = ({zoneIds,siteIds,regionIds, customerIds}) => (dispatch,getState) => {
   dispatch(getCityDetailsRequest());
+  const {AuthData} = getState().authReducer
+  console.log('zoneIds',zoneIds)
   axios
-    .get(`city/allPlacesCity/?city_id=${ids.join(',')}`)
+    .get(`city/allCityByPlaces/`,{
+      params: {
+        zone_id: zoneIds && !!zoneIds.length ? zoneIds.join(","):null,
+        site_id: siteIds ? siteIds.join(","):null,
+        region_id: regionIds ? regionIds.join(","):null,
+        customer_id: customerIds && !!customerIds.length ? customerIds.join(",") :
+         AuthData?.userDetails?.customer_id? AuthData?.userDetails?.customer_id: undefined,
+
+      },
+    })
     .then((response) => {
       if (response.status === 200) {
-        dispatch(getCityDetailsResponse(response.data));
-      } else dispatch(getCityDetailsError(response));
+        dispatch(getLinkedCity(response.data));
+      }
     })
     .catch((e) => {
-      dispatch(getCityDetailsError(e.response));
     });
 };
 
+// Update city details
+export const getLinkedCity = (payload) => ({
+  type: GET_LINKED_CITY,
+  payload:payload
+});
 // Update city details
 export const updateCityDetailsRequest = () => ({
   type: GET_UPDATED_CITY_DETAILS_REQUEST,
@@ -163,9 +179,8 @@ export const getCityVehiclesResponse = (Vehicles) => {
 const getAllCitiesRequest = () => ({
   type: GET_ALL_CITIES_REQUEST,
 });
-
 export const getAllCities =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "",filterData,listType='all') =>
     (dispatch) => {
       dispatch(getAllCitiesRequest());
       const pageNo = (page - 1) * page_size;
@@ -173,14 +188,29 @@ export const getAllCities =
         `/city/allCities/?` +
         queryString +
         (searchString ? `&q=${searchString}` : ``) +
+        (listType ? `&listType=${listType}` : ``) +
+        (filterData?.siteIds && filterData?.siteIds?.length > 0 ? `site_id=${filterData?.siteIds}&` : ``) +
+        (filterData?.city && filterData?.city?.length > 0 ? `&city_id=${filterData?.city}` : ``) +
+        (filterData?.zone && filterData?.zone?.length > 0 ? `&zone_id=${filterData?.zone}` : ``) +
+        (filterData?.region && filterData?.region?.length > 0 ? `&region_id=${filterData?.region}` : ``) +
+        (filterData?.site_type && filterData?.site_type?.length > 0 ? `&type=${filterData?.site_type}` : ``) +
+        (filterData?.customer_id && filterData?.customer_id?.length > 0 ? `&customer=${filterData?.customer_id}` : ``) +
+       
         (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
       axios
         .get(baseurl)
         .then((response) => dispatch(getAllCitiesResponse(response.data)));
     };
 
-export const getAllCitiesWithLimitedData = () => (dispatch) => {
-  axios.get(`city/allCitiesLimited/`).then((response) => {
+export const getAllCitiesWithLimitedData = (listType='all') => (dispatch) => {
+  
+  let baseurl =
+  `/city/allCitiesLimited/?` 
+  axios.get(baseurl,{
+    params:{
+      listType
+    }
+  }).then((response) => {
     return dispatch({ type: ALL_CITIES, payload: response.data });
   });
 };
@@ -189,7 +219,7 @@ export const getAllCitiesByCustomer =
   (customerIds = []) =>
     (dispatch) => {
       dispatch(getAllCitiesRequest());
-      let baseurl = `/city/allCityByCustomer/${customerIds.join(",")}`;
+      let baseurl = `/city/allCityByCustomer/${customerIds.join(",")}/`;
       axios
         .get(baseurl)
         .then((response) => {

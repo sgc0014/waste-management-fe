@@ -15,22 +15,44 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import {
+  fetchDefaultSuccess,
   fetchDriverList,
   fetchWorkplan,
   setWorkplanAllFilter,
 } from "../../Redux/Action/workplanAction";
 
-import { fetchGroupData } from "../../Redux/Action/workplanAction";
 import Loader from "../LayoutContainer/loader";
 import styles from "./layout.module.css";
 import { setExpandStatus } from "@/Redux/Action/newWorkplanAction";
-import { getAllSitesWithLimitedData, getSiteList } from "@/Redux/Action/siteAction";
-import { getAllRegionWithLimitedData, getRegionList } from "@/Redux/Action/regionAction";
-import { getAllCities, getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction";
-import { getAllZonesWithLimitedData, getZoneList } from "@/Redux/Action/zoneAction";
+import {
+  getAllSitesWithLimitedData,
+  getSiteList,
+} from "@/Redux/Action/siteAction";
+import {
+  getAllRegionWithLimitedData,
+  getRegionList,
+} from "@/Redux/Action/regionAction";
+import {
+  getAllCities,
+  getAllCitiesWithLimitedData,
+} from "@/Redux/Action/cityAction";
+import {
+  getAllZonesWithLimitedData,
+  getZoneList,
+} from "@/Redux/Action/zoneAction";
 import { getAllCustomers } from "@/Redux/Action/userAction";
-import { getAllContainers } from "@/API/Container/Container";
-import { GET_ALL_CONTAINER_SUCCESS } from "@/Redux/Action/types";
+import {
+  getAllContainers,
+  getAllContainersLimited,
+} from "@/API/Container/Container";
+import {
+  GET_ALL_CONTAINER_GROUP_LIMITED_SUCCESS,
+  GET_ALL_CONTAINER_LIMITED_SUCCESS,
+  GET_ALL_CONTAINER_SUCCESS,
+} from "@/Redux/Action/types";
+import { getAllVehicleLimited } from "@/Redux/Action/fleetAction";
+import _ from "lodash";
+import { getAllContainerGroupLimited } from "@/API/Container/ContainerGroup";
 
 const drawerWidth = 100;
 
@@ -72,13 +94,13 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: "none",
   ...(expand
     ? {
-      height: "186px",
-      transition: "all .4s",
-    }
+        height: "186px",
+        transition: "all .4s",
+      }
     : {
-      height: "80px",
-      transition: "all .4s",
-    }),
+        height: "80px",
+        transition: "all .4s",
+      }),
 }));
 
 const LayoutContainer = ({ children }) => {
@@ -95,7 +117,21 @@ const LayoutContainer = ({ children }) => {
     repeat,
     period,
     previewMode,
+    searchWorkplanList,
+    driverList,
+    containerGroupOptions
   } = useSelector((state) => state.workplanReducer);
+
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { allCustomer } = useSelector((state) => state.userReducer);
+  const { allContainersLimited } = useSelector(
+    (state) => state.containerReducer
+  );
+
 
 
   const {
@@ -124,20 +160,20 @@ const LayoutContainer = ({ children }) => {
   });
 
   useEffect(() => {
-    setSelectedCity(selectedCity)
-  }, [selectedCity])
+    setSelectedCity(selectedCity);
+  }, [selectedCity]);
 
   useEffect(() => {
-    setSelectedZone(selectedZone)
-  }, [selectedZone])
+    setSelectedZone(selectedZone);
+  }, [selectedZone]);
 
   useEffect(() => {
-    setSelectedSite(selectedSite)
-  }, [selectedSite])
+    setSelectedSite(selectedSite);
+  }, [selectedSite]);
 
   useEffect(() => {
-    setSelectedRegion(selectedRegion)
-  }, [selectedRegion])
+    setSelectedRegion(selectedRegion);
+  }, [selectedRegion]);
 
   const [stateSelectedDate, setStateSelectedDate] = useState({
     name: "2023",
@@ -171,7 +207,9 @@ const LayoutContainer = ({ children }) => {
   const { loading: mapLoading, vssLoading } = useSelector(
     (state) => state.mapReducer
   );
-  const { loading, selectWorkplanLoading } = useSelector((state) => state.workplanReducer);
+  const { loading, selectWorkplanLoading, performanceLoading } = useSelector(
+    (state) => state.workplanReducer
+  );
 
   const handleFilter = () => {
     dispatch(
@@ -195,17 +233,6 @@ const LayoutContainer = ({ children }) => {
     handleClickAway();
   };
 
-  useEffect(() => {
-    dispatch(fetchWorkplan());
-    dispatch(fetchDriverList());
-    // dispatch(fetchWorkplanRule());
-  }, []);
-
-  useEffect(() => {
-    if (expand) {
-      dispatch(fetchGroupData());
-    }
-  }, [expand]);
 
   console.log("finalTest", enableEdit, activeTabEdit);
   useEffect(() => {
@@ -254,23 +281,55 @@ const LayoutContainer = ({ children }) => {
       dispatch(getAllCitiesWithLimitedData());
       dispatch(getAllZonesWithLimitedData());
       dispatch(getAllCustomers())
-      getAllContainers(
-        1,
-        99999999999).then((response) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_SUCCESS,
-            payload: response?.data?.results,
-          });
-        })
+     
     }
+   
+    if (!allCustomer?.results || _.isEmpty(allCustomer?.results)) {
+      dispatch(getAllCustomers());
+    }
+    if (
+      _.isEmpty(searchWorkplanList) 
+    ) {
+      dispatch(fetchWorkplan());
+    }
+    if (_.isEmpty(driverList)) {
+      dispatch(fetchDriverList());
+    }
+  }, []);
 
+  useEffect(() => {
+    if(activeTab === 'what'){
 
-  }, [expand, activeTab]);
+    if (_.isEmpty(allContainersLimited)) {
+    
+    }
+    if (_.isEmpty(containerGroupOptions)) {
+      getAllContainerGroupLimited(1, 99999999999).then((response) => {
+        dispatch(
+          fetchDefaultSuccess({
+            containerGroupOptions: response?.data?.results.map(
+              (elem) => ({ name: elem?.name, value: elem?.id })
+            ) ?? [],
+            containergroupResponse: response?.data?.results ?? []
+          })
+        );
+        dispatch({
+          type: GET_ALL_CONTAINER_GROUP_LIMITED_SUCCESS,
+          payload: response?.data?.results,
+        });
+      });
+    }
+  }
+
+  }, [activeTab])
+  
 
   console.log("eee", visited);
   return (
     <Box id="maintab">
-      {(loading || mapLoading || vssLoading || selectWorkplanLoading) && <Loader />}
+      {(loading || mapLoading || vssLoading || selectWorkplanLoading) && (
+        <Loader />
+      )}
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}

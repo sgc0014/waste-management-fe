@@ -1,13 +1,14 @@
 import { Button, Col, Form, Modal, Row } from 'react-bootstrap';
 import MapboxPolygon from '../../Components/Map/MapboxPolygon';
 import { Wrapper } from '@googlemaps/react-wrapper';
-import { CheckIsItAccessible } from '../../Helper';
+import { CheckIsItAccessible, containsForbiddenSymbols,  } from '../../Helper';
 import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
 import zoneIcon from '../../assets/images/activity_zone.svg';
 import deleteIcon from '../../assets/images/delete.svg';
 import { translate } from '../../helpers/common';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllCitiesByCustomer } from '@/Redux/Action/cityAction';
+import { toast } from 'react-toastify';
 
 export const EditZone = ({
   EditZoneName,
@@ -42,11 +43,18 @@ export const EditZone = ({
   const dispatch = useDispatch();
 
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
+  const { getAllZoneTypeResponse } = useSelector((state) => state.zoneReducer);
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setEditCustomers(selectedCustomerList);
+    setEditSelectedVehicle([])
+    seteditSelectedVehicleGroups([])
+    setEditCities([])
     const customerIds = selectedCustomerList.map((el) => el?.id);
-
+    seteditSelectedVehicleGroups([])
+    setEditSelectedVehicle([])
+    setEditCities([])
+    setEditZoneType('')
     if (
       customerIds.length > 0 &&
       CheckIsItAccessible('assignCustomer', 'customer')
@@ -69,7 +77,11 @@ export const EditZone = ({
               type="text"
               placeholder="Zone A"
               value={EditZoneName}
-              onChange={(e) => setEditZoneName(e.target.value)}
+              onChange={(e) => {
+                if (containsForbiddenSymbols(e.target.value)) {
+                  toast.error(translate("Forbidden symbol detected. Please remove it"));
+                }
+                setEditZoneName(e.target.value)}}
               readOnly={!MapEditMode}
             />
           </Form.Group>
@@ -77,19 +89,25 @@ export const EditZone = ({
             aria-label="Default select example"
             onChange={(e) => setEditZoneType(e.target.value)}
             disabled={!MapEditMode}
+            value={EditZoneType}
           >
             <option>{translate('Select_Zone_Type')}</option>
-            {allZoneType?.results?.map((data, index) => {
-              return (
-                <option
-                  key={index}
-                  value={data.id}
-                  selected={EditZoneType === data.id}
-                >
-                  {data.name}
-                </option>
-              );
-            })}
+            {
+                  EditCustomers && !!EditCustomers.length ?
+                  getAllZoneTypeResponse?.results?.map((data, index) => {
+                    return (
+                      <option key={index} value={data.id}>
+                        {data.name}
+                      </option>
+                    );
+                  }):
+                  allZoneType?.results?.map((data, index) => {
+                    return (
+                      <option key={index} value={data.id}>
+                        {data.name}
+                      </option>
+                    );
+                  })}
           </Form.Select>
         </div>
         <div className="zone-map-right">
@@ -116,7 +134,12 @@ export const EditZone = ({
                   <Button
                     variant=""
                     className="zone-btn-save"
-                    onClick={saveModelHandleShow}
+                    onClick={()=> {
+                        if (containsForbiddenSymbols(EditZoneName)) {
+                          toast.error(translate("Forbidden symbol detected. Please remove it"));
+                          return
+                        }
+                      saveModelHandleShow()}}
                     disabled={!MapEditMode}
                   >
                     {translate('Save')}

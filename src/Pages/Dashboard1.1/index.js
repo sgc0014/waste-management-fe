@@ -12,6 +12,7 @@ import { setFilter } from '../../Redux/Action/filterAction';
 import BarChart from './components/BarChart';
 import MapBox from './components/Mapbox';
 import ContainerChart from '@/Components/ContainerChart';
+import WorkplanChart from './components/WorkplanChart';
 
 function AverageChart(props) {
   const { averageBin, averageLift, name } = props;
@@ -360,6 +361,233 @@ function TotalChart(props) {
     />
   );
 }
+function TotalInput4Chart(props) {
+  const [currentValue, setCurrentValue] = useState('ON_THE_GROUND');
+
+  const { onGround,underGround, name } = props;
+  const chartSource = {
+    chart: {
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion'
+    }
+  };
+
+  const final =currentValue === 'ON_THE_GROUND'? onGround : underGround;
+
+  const vechileOptions = [
+    {
+      label: translate('ON_THE_GROUND'),
+      value: 'ON_THE_GROUND'
+    },
+    {
+      label: translate('UNDER_GROUND'),
+      value: 'UNDER_GROUND'
+    }
+  ];
+  return (
+    <BarChart
+      title={translate('Total Vehicle')}
+      total="3489"
+      filter="Last Week"
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy('VALUE', 'desc').value()}
+      currentValue={translate(currentValue)}
+      setCurrentValue={setCurrentValue}
+      options={vechileOptions}
+      name={name}
+    />
+  );
+}
+function AverageInput4Chart(props) {
+  const { averageBin, averageLift, name } = props;
+  const chartSource = {
+    chart: {
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion',
+      color: 'red'
+    }
+  };
+  const { dashboardType } = useSelector((state) => state.filterReducer);
+
+  const [currentValue, setCurrentValue] = useState( 'Average Container'
+  );
+
+  useEffect(() => {
+    setCurrentValue( 'Average Container'
+    );
+  }, [dashboardType]);
+
+  const final =
+    currentValue === 'Average Container'
+      ? averageBin
+      : averageLift;
+
+  const avgOptions = [
+    {
+      label:
+      translate('Average Container'),
+      value: 'Average Container'
+    },
+    {
+      label: translate('Average Lift'),
+      value: 'Average Lift'
+    }
+  ];
+  return (
+    <BarChart
+      title={translate('Avg')}
+      total="3489"
+      filter="Last Week"
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy('value', 'desc').value()}
+      currentValue={translate(currentValue)}
+      setCurrentValue={setCurrentValue}
+      options={avgOptions}
+      filterByType={true}
+      name={name}
+    />
+  );
+}
+function AveragePlannedCollection({ name }) {
+  const chartSource = {
+    chart: {
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion',
+      color: 'red'
+    }
+  };
+  const {
+    averagePlannedCollection,
+   
+  } = useSelector((state) => state.filterReducer);
+
+  const [currentValue, setCurrentValue] = useState('Average Container');
+
+  const final =
+  averagePlannedCollection
+
+  
+  const avgOptions = [
+    {
+      label: translate('Active'),
+      value: 'Active'
+    },
+    {
+      label: translate('InActive'),
+      value: 'InActive'
+    }
+  ];
+  return (
+    <BarChart
+      title={translate('Average Planned Collection')}
+      total="3489"
+      filter="Last Week"
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy('VALUE', 'desc').value()}
+      currentValue={translate(currentValue)}
+      setCurrentValue={setCurrentValue}
+      options={[]}
+      filterByType={true}
+      name={'selectedWorkplan'}
+
+      filterType={'truckPerformance'}
+    />
+  );
+}
+function AverageActualCollection({ name }) {
+  const chartSource = {
+    chart: {
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion',
+      color: 'red'
+    }
+  };
+  const {
+    averageActualCollection
+  } = useSelector((state) => state.filterReducer);
+
+  const [currentValue, setCurrentValue] = useState('Average Container');
+
+  const final =
+  averageActualCollection
+
+  
+  const avgOptions = [
+    {
+      label: translate('Active'),
+      value: 'Active'
+    },
+    {
+      label: translate('InActive'),
+      value: 'InActive'
+    }
+  ];
+  return (
+    <BarChart
+      title={translate('Average Actual Collection')}
+      total="3489"
+      filter="Last Week"
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy('VALUE', 'desc').value()}
+      currentValue={translate(currentValue)}
+      setCurrentValue={setCurrentValue}
+      options={[]}
+      filterByType={true}
+      name={'selectedWorkplan'}
+     
+      filterType={'truckPerformance'}
+    />
+  );
+}
+function AverageNotCollection({ name }) {
+  const chartSource = {
+    chart: {
+      showLabels: '0',
+      alignCaptionWithCanvas: '0',
+      theme: 'fusion',
+      color: 'red'
+    }
+  };
+  const {
+    averageNotCollected
+  } = useSelector((state) => state.filterReducer);
+
+  const [currentValue, setCurrentValue] = useState('Average Container');
+
+  const final =
+  averageNotCollected
+
+  
+  const avgOptions = [
+    {
+      label: translate('Active'),
+      value: 'Active'
+    },
+    {
+      label: translate('InActive'),
+      value: 'InActive'
+    }
+  ];
+  return (
+    <BarChart
+      title={translate('Average Not Collected')}
+      total="3489"
+      filter="Last Week"
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy('VALUE', 'desc').value()}
+      currentValue={translate(currentValue)}
+      setCurrentValue={setCurrentValue}
+      options={[]}
+      filterByType={true}
+      name={'selectedWorkplan'}
+      filterType={'truckPerformance'}
+    />
+  );
+}
 
 function Dashboard() {
   const dispatch = useDispatch();
@@ -441,9 +669,22 @@ function Dashboard() {
     exitNetWeight,
     netWeight,
     placesWeight,
-    selectedVehicleWeight
+    selectedVehicleWeight,
+    totalPlanned,
+    collected,
+    notCollected,
+    placeCollected,
+    placeNotCollected,
+    collectionReason,
+    workplanMode,
+    onGround,
+    underGround
   } = useSelector((state) => state.filterReducer);
   const colors = [
+    'rgba(248, 189, 25, 0.6)',
+    'rgba(51, 204, 255, 0.6)',
+    '#ffcccc',
+    '#ccff66',
     'rgba(248, 189, 25, 0.6)',
     'rgba(51, 204, 255, 0.6)',
     '#ffcccc',
@@ -605,6 +846,43 @@ function Dashboard() {
     average: null,
     current: null
   };
+  const onGroundSource = {
+    chart: {
+      showLabels: '0',
+      showLegend: '0',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data:
+      onGround &&
+      onGround.map((el) => {
+        return { ...el, color: '#f8bd19' };
+      }),
+    average: null,
+    current: null
+  };
+  const underGroundSource = {
+    chart: {
+      showLabels: '0',
+      showLegend: '0',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data:
+      underGround &&
+      underGround.map((el) => {
+        return { ...el, color: '#f8bd19' };
+      }),
+    average: null,
+    current: null
+  };
+ 
   const positionSource = {
     chart: {
       showLabels: '0',
@@ -660,6 +938,7 @@ function Dashboard() {
             .sum()
             .value() ?? 0,
         category: colorData.map((elem, index) => {
+         
           return {
             ...elem,
             color: colors[index] ?? '#DDDDDD',
@@ -955,6 +1234,7 @@ function Dashboard() {
     average: null,
     current: null
   };
+  
 
   const handleFilter = (value, name) => {
     dispatch(
@@ -981,7 +1261,9 @@ function Dashboard() {
     : group_by?.name.toLowerCase().includes('region')
     ? 'selectedRegion'
     : group_by?.name.toLowerCase().includes('site')
-    ? 'selectedSite'
+    ? 'selectedSite':
+    dashboardType === 'container' && workplanMode?
+    "selectedWorkplan"
     : 'selectedZone';
 
   return (
@@ -1285,7 +1567,8 @@ function Dashboard() {
                 </Grid>
               )}
             </Grid>
-          ) : dashboardType === 'input3' ? (
+          ) : 
+          dashboardType === 'input3' ? (
             <Grid
               container
               spacing={2}
@@ -1325,13 +1608,14 @@ function Dashboard() {
               {/* Total Bins */}
               {totalBins && (
                 <Grid item xs={6} md={3}>
+                 
                   <CardOverview
                     title={translate('Total Containers')}
                     total={
                       _.chain(binData)
                         .filter((item) => !_.isNil(item['VALUE']))
+                        .uniqBy('LABEL')
                         .map((item) => item['VALUE'])
-                        .uniq()
                         .sum()
                         .value() ?? 0
                     }
@@ -1405,14 +1689,148 @@ function Dashboard() {
                 </Grid>
               )}
             </Grid>
-          ) : (
+          ):
+          dashboardType === 'input4' ? (
             <Grid
               container
               spacing={2}
               sx={{
                 padding: '2rem 0'
               }}
-              s
+            >
+              {/* Total Lifts */}
+              {totalLifts && (
+                <Grid item xs={6} md={3}>
+                  <CardOverview
+                    title={translate('Total Lifts')}
+                    total={
+                      _.chain(binData)
+                        .filter((item) => !_.isNil(item['VALUE']))
+                        .uniqBy('LABEL')
+                        .map((item) => item['VALUE'])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    chartConfig={binSource.chart}
+                    data={binSource.data}
+                    options={binData?.map((el) => ({
+                      name: el['LABEL']
+                    }))}
+                    name={name}
+                    handleFilter={handleFilter}
+                    filterTitle={translate('Select Vehicle')}
+                    currentFilterStateData={selectedVechile}
+                    average={binSource?.average}
+                    current={binSource?.current}
+                  />
+                </Grid>
+              )}
+
+            
+              {/* Serial lifts */}
+              {totalSerial && (
+                <Grid item xs={6} md={3}>
+                  <CardOverview
+                    title={translate('Total On Ground')}
+                    total={
+                      _.chain(onGround)
+                        .filter((item) => !_.isNil(item['VALUE']))
+                        .map((item) => item['VALUE'])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    chartConfig={onGroundSource.chart}
+                    data={onGroundSource.data}
+                    options={onGround?.map((el) => ({
+                      name: el['LABEL']
+                    }))}
+                    name={name}
+                    handleFilter={handleFilter}
+                    filterTitle={translate('Select Vehicle')}
+                    currentFilterStateData={selectedVechile}
+                    average={onGroundSource?.average}
+                    current={onGroundSource?.current}
+                  />
+                </Grid>
+              )}
+               {totalSerial && (
+                <Grid item xs={6} md={3}>
+                  <CardOverview
+                    title={translate('Total Under Ground')}
+                    total={
+                      _.chain(underGround)
+                        .filter((item) => !_.isNil(item['VALUE']))
+                        .map((item) => item['VALUE'])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    chartConfig={underGroundSource.chart}
+                    data={underGroundSource.data}
+                    options={underGround?.map((el) => ({
+                      name: el['LABEL']
+                    }))}
+                    name={name}
+                    handleFilter={handleFilter}
+                    filterTitle={name}
+                    currentFilterStateData={[]}
+                    average={underGroundSource?.average}
+                    current={underGroundSource?.current}
+                  />
+                </Grid>
+              )}
+
+              {/* Bin Color */}
+              <Grid item xs={6} md={3}>
+                  <CardOverview
+                    title={translate('Containers Color')}
+                    total={
+                      _.chain(colorData)
+                        .filter((item) => !_.isNil(item['value']))
+                        .map((item) => item['value'])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    data={colorSource?.data}
+                    options={binColorOptions}
+                    chartConfig={colorSource.chart}
+                    name={'selectBinColorOptions'}
+                    handleFilter={handleFilter}
+                    filterTitle={translate('Select Color')}
+                    currentFilterStateData={selectBinColorOptions}
+                    type={'multilevel'}
+                    average={colorSource?.average}
+                    current={colorSource?.current}
+                  />
+                </Grid>
+            
+            </Grid>
+          ) :
+          workplanMode ?
+          ( <Grid
+            container
+            spacing={2}
+            sx={{
+              padding: '2rem 0'
+            }}
+            
+          >
+            <WorkplanChart />
+            </Grid>
+
+          )
+:
+          (
+            <Grid
+              container
+              spacing={2}
+              sx={{
+                padding: '2rem 0'
+              }}
+              
             >
               {/* Total Lifts */}
               {totalResponse && (
@@ -1506,7 +1924,8 @@ function Dashboard() {
                   currentFilterStateData={selectedVechile}
                   average={plannedSource?.average}
                   current={plannedSource?.current}
-                  filterType={'planned'}
+                  filterType={'collected'}
+
                 />
               </Grid>
               <Grid item xs={6} md={2}>
@@ -1578,6 +1997,7 @@ function Dashboard() {
                 padding: '2rem 0'
               }}
             >
+              {console.log('averageBin',averageBin,'averageLift',averageLift)}
               {/* Average */}
               {average && (
                 <Grid item xs={6} md={4}>
@@ -1607,7 +2027,48 @@ function Dashboard() {
                 </Grid>
               )}
             </Grid>
-          ) : dashboardType === 'input3' ? (
+          ) : 
+          dashboardType === 'input4' ? (
+            <Grid
+              container
+              spacing={2}
+              sx={{
+                padding: '2rem 0'
+              }}
+            >
+              {/* Average */}
+              {average && (
+                <Grid item xs={6} md={4}>
+                  <AverageInput4Chart
+                    averageBin={averageBin}
+                    averageLift={averageLift}
+                    name={name}
+                  />
+                </Grid>
+              )}
+              {/* Total Vehicle */}
+              {totalVechile && (
+                <Grid item xs={6} md={4}>
+                  <TotalInput4Chart name={name} 
+                  onGround={onGround} underGround={underGround}
+                  />
+                </Grid>
+              )}
+              {/* Vehicle Performance */}
+              {vechilePerformance && (
+                <Grid item xs={6} md={4}>
+                  <VechileChart
+                    vechileBin={vechileBin}
+                    vechileLift={vechileLift}
+                    vechileWorkingDays={vechileWorkingDays}
+                    vechileWorkingHours={vechileWorkingHours}
+                    name={name}
+                  />
+                </Grid>
+              )}
+            </Grid>
+          ):
+          dashboardType === 'input3' ? (
             <Grid
               container
               spacing={2}
@@ -1646,7 +2107,36 @@ function Dashboard() {
             </Grid>
           ) : dashboardType === 'weightDisposal' ? (
             <></>
-          ) : (
+          ) 
+         : dashboardType === 'container' && workplanMode ? (
+          <Grid
+          container
+          spacing={2}
+          sx={{
+            padding: '2rem 0'
+          }}
+        >
+          { (
+            <Grid item xs={6} md={4}>
+              <AveragePlannedCollection name={name} />
+            </Grid>
+          )}
+          {/* Total Vehicle */}
+          { (
+            <Grid item xs={6} md={4}>
+              <AverageActualCollection name={name} />
+            </Grid>
+          )}
+          {/* Vehicle Performance */}
+          { (
+            <Grid item xs={6} md={4}>
+              <AverageNotCollection name={name} />
+            </Grid>
+          )}
+        </Grid>
+          ) 
+          
+          : (
             <Grid
               container
               spacing={2}

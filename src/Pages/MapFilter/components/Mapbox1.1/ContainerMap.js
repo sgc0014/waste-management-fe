@@ -1,14 +1,14 @@
-import Box from '@mui/material/Box';
-import { Avatar } from '@mui/material';
-import Card from '@mui/material/Card';
-import Typography from '@mui/material/Typography';
-import { styled } from '@mui/material/styles';
-import { isArray, isEmpty } from 'lodash';
-import * as React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import useWebSocket from 'react-use-websocket';
-import axios3 from '../../../../axiosConfig3';
-import ImageIcon from '@mui/icons-material/Image';
+import Box from "@mui/material/Box";
+import { Avatar } from "@mui/material";
+import Card from "@mui/material/Card";
+import Typography from "@mui/material/Typography";
+import { styled } from "@mui/material/styles";
+import { isArray, isEmpty } from "lodash";
+import * as React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import useWebSocket from "react-use-websocket";
+import axios3 from "../../../../axiosConfig3";
+import ImageIcon from "@mui/icons-material/Image";
 
 import {
   Circle,
@@ -19,32 +19,32 @@ import {
   MarkerClusterer,
   Polygon,
   Polyline,
-  useJsApiLoader
-} from '@react-google-maps/api';
+  useJsApiLoader,
+} from "@react-google-maps/api";
 
-import axios1 from '../../../../axiosConfig1';
-import '../custom.css';
+import axios1 from "../../../../axiosConfig1";
+import "../custom.css";
 
 // import Test from '../../../../assets/images/Marker.png';
-import { translate } from '@/helpers/common';
-import { CircularProgress } from '@mui/material';
-import { orderBy } from 'lodash';
-import moment from 'moment';
-import momentTz from 'moment-timezone';
-import { toast } from 'react-toastify';
+import { translate } from "@/helpers/common";
+import { CircularProgress } from "@mui/material";
+import { orderBy } from "lodash";
+import moment from "moment";
+import momentTz from "moment-timezone";
+import { toast } from "react-toastify";
 import {
   filterDestinationStart,
   filterStart,
-  setAllFilter
-} from '../../../../Redux/Action/mapAction';
+  setAllFilter,
+} from "../../../../Redux/Action/mapAction";
 import {
   executeWorkplanSuccess,
-  saveWorkplanSuccess
-} from '../../../../Redux/Action/workplanAction';
-import alarmSvg from '../../../../assets/images/alarm.svg';
-import deleteDriver from '../../../../assets/images/deleteDriver.svg';
-import thermostat from '../../../../assets/images/thermostat.svg';
-import Header from './Header';
+  saveWorkplanSuccess,
+} from "../../../../Redux/Action/workplanAction";
+import alarmSvg from "../../../../assets/images/alarm.svg";
+import deleteDriver from "../../../../assets/images/deleteDriver.svg";
+import thermostat from "../../../../assets/images/thermostat.svg";
+import Header from "./Header";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -52,13 +52,13 @@ const MenuProps = {
   PaperProps: {
     style: {
       maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250
-    }
-  }
+      width: 250,
+    },
+  },
 };
 const containerStyle = {
-  width: '100%',
-  height: '80vh'
+  width: "100%",
+  height: "calc(100vh - 300px)",
 };
 
 const StyledTypo = styled((props) => {
@@ -66,40 +66,40 @@ const StyledTypo = styled((props) => {
   return <Typography {...other} />;
 })(({ theme }) => ({
   fontWeight: 300,
-  fontSize: '12px',
-  lineHeight: '20px',
-  color: '#7E8299'
+  fontSize: "12px",
+  lineHeight: "20px",
+  color: "#7E8299",
 }));
 const StyledTypo1 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#CECCDB',
-  fontSize: '14px'
+  color: "#CECCDB",
+  fontSize: "14px",
 }));
 const StyledTypo3 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#707070',
-  fontSize: '11px'
+  color: "#707070",
+  fontSize: "11px",
 }));
 const StyledTypo2 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#363636',
-  fontSize: '12px',
-  fontWeight: 500
+  color: "#363636",
+  fontSize: "12px",
+  fontWeight: 500,
 }));
 const Content = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  fontSize: '12px',
-  lineHeight: '20px',
-  color: '#3F4254',
-  fontWeight: 300
+  fontSize: "12px",
+  lineHeight: "20px",
+  color: "#3F4254",
+  fontWeight: 300,
 }));
 
 const controller = new AbortController();
@@ -120,7 +120,7 @@ const CustomMarker = (props) => {
     mark,
     num,
     isLast,
-    visible = true
+    visible = true,
   } = props;
 
   const [loading, setLoading] = React.useState(false);
@@ -147,34 +147,34 @@ const CustomMarker = (props) => {
         plate_id: data?.PLATE_ID,
         datetime: data?.EVENT_START,
         position: data?.POSITION_OPEN
-          ? 'Open'
+          ? "Open"
           : data?.POSITION_CLOSE
-          ? 'Close'
-          : '',
+          ? "Close"
+          : "",
         size: data?.SIZE_240_360
-          ? '240/360'
+          ? "240/360"
           : data?.SIZE_770_1100
-          ? '770/1100'
-          : '',
+          ? "770/1100"
+          : "",
         color: data?.COLOR_BLUE
-          ? 'BLUE'
+          ? "BLUE"
           : data?.COLOR_GREEN
-          ? 'GREEN'
+          ? "GREEN"
           : data?.COLOR_ORANGE
-          ? 'ORANGE'
+          ? "ORANGE"
           : data?.COLOR_UNKNOWN
-          ? 'UNKNOWN'
-          : '',
+          ? "UNKNOWN"
+          : "",
         capacity: data?.CAPACITY_0
-          ? '0%'
+          ? "0%"
           : data?.CAPACITY_50
-          ? '50%'
+          ? "50%"
           : data?.CAPACITY_100
-          ? '100%'
-          : '',
+          ? "100%"
+          : "",
         binCount: data?.BIN_UNIQUE,
 
-        img_url: data?.PREVIEW_PIC_URL
+        img_url: data?.PREVIEW_PIC_URL,
       };
     }
     return null;
@@ -184,9 +184,9 @@ const CustomMarker = (props) => {
     try {
       const liftStatus = !!selectLiftStatusOptions.length
         ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
-        : 'BEGIN';
+        : "BEGIN";
       const { data } = await axios1.get(`/api/preview_bin/${id}`, {
-        params: { preview_bin_lift_status: liftStatus }
+        params: { preview_bin_lift_status: liftStatus },
       });
       setLoading(false);
       if (!isEmpty(data)) {
@@ -200,10 +200,10 @@ const CustomMarker = (props) => {
   };
   const color =
     mark?.FULL_ALARM === 1
-      ? '#EF0C1A'
+      ? "#EF0C1A"
       : mark?.ACTUAL_VOLUME <= mark?.EMPTY_ALARM_THRESHOLD
-      ? '#41C76D'
-      : '#FFC530';
+      ? "#41C76D"
+      : "#FFC530";
   const svg = `
       <svg width="50" height="50" viewBox="0 0 60 81" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M30.0336 80.2488C29.0354 80.2488 28.124 79.8148 27.473 79.0336C21.0496 71.0043 0 43.7918 0 29.9902C0 13.4544 13.4544 0 29.9902 0C46.5261 0 59.9804 13.4544 59.9804 29.9902C59.9804 43.8352 38.9743 71.0477 32.5075 79.0336C31.9433 79.8148 31.0318 80.2488 30.0336 80.2488ZM30.0336 6.72718C17.2303 6.72718 6.81398 17.1435 6.81398 29.9468C6.81398 42.7502 17.2303 53.1664 30.0336 53.1664C42.837 53.1664 53.2533 42.7502 53.2533 29.9468C53.2533 17.1435 42.837 6.72718 30.0336 6.72718Z" fill="url(#paint0_linear_1097_10904)"/>
@@ -240,9 +240,9 @@ const CustomMarker = (props) => {
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
         url:
-          'data:image/svg+xml;charset=utf-8,' +
+          "data:image/svg+xml;charset=utf-8," +
           encodeURIComponent(isLast ? flagSVG : svg),
-        fillColor: '#EB00FF'
+        fillColor: "#EB00FF",
       }}
       onClick={() => {
         setShowInfoWindow(null);
@@ -271,10 +271,10 @@ const CustomMarker = (props) => {
                 alt={finalData?.plate_id}
                 src={finalData?.img_url}
                 sx={{
-                  width: '100%',
+                  width: "100%",
                   height: 90,
-                  marginTop: '10px',
-                  marginBottom: '10px'
+                  marginTop: "10px",
+                  marginBottom: "10px",
                 }}
                 variant="rounded"
               >
@@ -283,7 +283,7 @@ const CustomMarker = (props) => {
               <table>
                 <tr>
                   <th>
-                    <StyledTypo>Truck No</StyledTypo>
+                    <StyledTypo>{translate("Truck No")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.plate_id}</Content>
@@ -291,27 +291,27 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Date</StyledTypo>
+                    <StyledTypo>{translate("Date")}</StyledTypo>
                   </th>
                   <td>
                     <Content>
-                      {moment(finalData?.datetime).format('YYYY-MM-DD')}
+                      {moment(finalData?.datetime).format("YYYY-MM-DD")}
                     </Content>
                   </td>
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Time</StyledTypo>
+                    <StyledTypo>{translate("Time")}</StyledTypo>
                   </th>
                   <td>
                     <Content>
-                      {moment(finalData?.datetime).format('hh:mm:ss')}
+                      {moment(finalData?.datetime).format("hh:mm:ss")}
                     </Content>
                   </td>
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Color</StyledTypo>
+                    <StyledTypo>{translate("Color")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.color}</Content>
@@ -319,7 +319,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Size</StyledTypo>
+                    <StyledTypo>{translate("Size")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.size}</Content>
@@ -327,15 +327,15 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Capacity</StyledTypo>
+                    <StyledTypo>{translate("Capacity")}</StyledTypo>
                   </th>
                   <td>
-                    <Content>{finalData?.capcity ?? '-'}</Content>
+                    <Content>{finalData?.capcity ?? "-"}</Content>
                   </td>
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Bin Count</StyledTypo>
+                    <StyledTypo>{translate("Bin Count")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.binCount}</Content>
@@ -362,7 +362,7 @@ const ContainerMarker = (props) => {
     containerAllDetails,
     handleSaveExecuteNow,
     handleSaveExecuteNext,
-    visible = true
+    visible = true,
   } = props;
   const sensorError = (item) =>
     Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999 ? true : false;
@@ -371,14 +371,14 @@ const ContainerMarker = (props) => {
   // const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
   const color =
     data?.is_online === false || sensorError(data)
-      ? '#808080'
+      ? "#808080"
       : data?.FULL_ALARM === 1
-      ? '#EF0C1A'
+      ? "#EF0C1A"
       : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD
-      ? '#41C76D'
-      : '#FFC530';
+      ? "#41C76D"
+      : "#FFC530";
 
-  console.log('data', data);
+  console.log("data", data);
 
   const svg = `
   <svg width="30" height="40" viewBox="0 0 59 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -396,10 +396,10 @@ const ContainerMarker = (props) => {
   
 
   `;
-  console.log(' showDetail', selectedContainer);
+  console.log(" showDetail", selectedContainer);
 
   const handleClick = (e) => {
-    console.log(' click', e);
+    console.log(" click", e);
 
     handleClickContainer(data);
   };
@@ -410,12 +410,11 @@ const ContainerMarker = (props) => {
       position={{ lat, lng }}
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF'
+        url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
+        fillColor: "#EB00FF",
       }}
       onClick={handleClick}
       visible={visible}
-      
     >
       {selectedContainer === data?.CONTAINER_ID && (
         <InfoWindowF
@@ -427,341 +426,183 @@ const ContainerMarker = (props) => {
         >
           <Box>
             <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
-              <Typography fontSize={'medium'} fontWeight={'300'}>
-                {translate('Container')} :{' '}
+              <Typography fontSize={"medium"} fontWeight={"300"}>
+                {translate("Container")} :{" "}
                 <Typography
-                  component={'span'}
-                  fontSize={'medium'}
-                  fontWeight={'400'}
-                  style={{ cursor: 'pointer' }}
-                  color={'purple'}
+                  component={"span"}
+                  fontSize={"medium"}
+                  fontWeight={"400"}
+                  style={{ cursor: "pointer" }}
+                  color={"purple"}
                 >
-                  {(containerAllDetails?.CONTAINER_NAME)}
+                  {containerAllDetails?.CONTAINER_NAME}
                 </Typography>
               </Typography>
             </Box>
             <Box>
-              <StyledTypo2 fontSize={'small'} fontWeight={'400'}>
+              <StyledTypo2 fontSize={"small"} fontWeight={"400"}>
                 {containerAllDetails?.CONTAINER_ADDRESS}
               </StyledTypo2>
-              <Box textAlign={'left'}>
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Container Id')} :{' '}
+              <Box textAlign={"left"}>
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Container Id")} :{" "}
                   <StyledTypo2
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
                   >
-                    {Number(containerAllDetails?.CONTAINER_ID) ?? '-'}
+                    {Number(containerAllDetails?.CONTAINER_ID) ?? "-"}
                   </StyledTypo2>
                 </StyledTypo2>
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Type')} :{' '}
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Type")} :{" "}
                   <StyledTypo2
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
                   >
-                    {containerAllDetails?.CONTAINER_TYPE ?? '-'}
+                    {containerAllDetails?.CONTAINER_TYPE ?? "-"}
                   </StyledTypo2>
                 </StyledTypo2>
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Last updated')}:{' '}
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Last updated")}:{" "}
                   <StyledTypo2
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
                   >
+                  
                     {containerAllDetails?.UPDATED_AT
-                      ? momentTz(containerAllDetails?.UPDATED_AT)
-                          .tz('Israel')
-                          .format('LT ddd, MMM DD') ?? '-'
-                      : '-'}
+                      ? momentTz.utc(containerAllDetails?.UPDATED_AT)
+                          .tz("Israel")
+                          .format("LT ddd, MMM DD") ?? "-"
+                      : "-"}
+                      
+                      
                   </StyledTypo2>
                 </StyledTypo2>
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Code Id')}:{' '}
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Code Id")}:{" "}
                   <StyledTypo2
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
                   >
-                    {data?.code_id ?? '-'}
+                    {data?.code_id ?? "-"}
                     {}
                   </StyledTypo2>
                 </StyledTypo2>
-                <Box pt={'10px'} pb={'10px'}>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Last Collected')}:{' '}
+                <Box pt={"10px"} pb={"10px"}>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Last Collected")}:{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
-                      {containerAllDetails?.LAST_PICKUP_DATE ?? '-'}
+                      {containerAllDetails?.LAST_PICKUP_DATE ?? "-"}
                     </StyledTypo2>
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Next Collection')} :{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Next Collection")} :{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
                       {data?.next_schedule_date
                         ? moment(data?.next_schedule_date).format(
-                            'YYYY-MM-DD LT'
+                            "YYYY-MM-DD LT"
                           )
-                        : '- '}
+                        : "- "}
                     </StyledTypo2>
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Volume')}{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Volume")}{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
                       {Math.round(containerAllDetails?.ACTUAL_VOLUME)}%
                     </StyledTypo2>
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Weight')} :{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Weight")} :{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
                       {Math.round(containerAllDetails?.ACTUAL_WEIGHT)}KG
                     </StyledTypo2>
                   </StyledTypo2>
                 </Box>
 
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Visit Frequency')} :{' '}
+                <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                  {translate("Visit Frequency")} :{" "}
                   <StyledTypo2
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
                   >
-                    {translate('Once a week')}
+                    {translate("Once a week")}
                   </StyledTypo2>
                 </StyledTypo2>
               </Box>
               <Box
-                pt={'15px'}
-                display={'flex'}
-                alignItems={'center'}
-                gap={'14px'}
+                pt={"15px"}
+                display={"flex"}
+                alignItems={"center"}
+                gap={"14px"}
               >
                 <Box
-                  display={'flex'}
-                  alignItems={'center'}
+                  display={"flex"}
+                  alignItems={"center"}
                   sx={{
-                    width: '33%',
-                    height: '58px',
-                    borderRadius: '6.18px',
-                    background: '#41C76D'
+                    width: "33%",
+                    height: "58px",
+                    borderRadius: "6.18px",
+                    background: "#41C76D",
                   }}
-                  justifyContent={'center'}
+                  justifyContent={"center"}
                 >
-                  <img src={deleteDriver} alt={'del'} />
+                  <img src={deleteDriver} alt={"del"} />
                 </Box>
                 <Box
-                  display={'flex'}
-                  alignItems={'center'}
-                  flexDirection={'column'}
-                  pt={'14px'}
+                  display={"flex"}
+                  alignItems={"center"}
+                  flexDirection={"column"}
+                  pt={"14px"}
                   sx={{
-                    width: '33%',
-                    height: '58px',
-                    borderRadius: '6.18px',
-                    background: '#E2963D'
+                    width: "33%",
+                    height: "58px",
+                    borderRadius: "6.18px",
+                    background: "#E2963D",
                   }}
-                  justifyContent={'center'}
+                  justifyContent={"center"}
                 >
-                  <img src={thermostat} alt={'dthermostatel'} />
-                  <p style={{ color: '#fff' }}>
+                  <img src={thermostat} alt={"dthermostatel"} />
+                  <p style={{ color: "#fff" }}>
                     {containerAllDetails?.TEMPERATURE}C
                   </p>
                 </Box>
                 <Box
-                  display={'flex'}
-                  alignItems={'center'}
+                  display={"flex"}
+                  alignItems={"center"}
                   sx={{
-                    width: '33%',
-                    height: '58px',
-                    borderRadius: '6.18px',
-                    background: '#FFB9BD'
+                    width: "33%",
+                    height: "58px",
+                    borderRadius: "6.18px",
+                    background: "#FFB9BD",
                   }}
-                  justifyContent={'center'}
+                  justifyContent={"center"}
                 >
-                  <img src={alarmSvg} alt={'alarmSvg'} />
+                  <img src={alarmSvg} alt={"alarmSvg"} />
                 </Box>
               </Box>
             </Box>
           </Box>
-        </InfoWindowF>
-      )}
-    </Marker>
-  );
-};
-const TruckWeightMarker = (props) => {
-  const {
-    clusterer,
-    lat,
-    lng,
-    data,
-    handleClickTruckWeight,
-    selectedTruckWeight,
-    visible = true
-  } = props;
-
-  //const colors =[ '#FFC530','#41C76D','#EF0C1A']
-  // const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
-
-  console.log('data', data);
-
-  const svg = `
-  <svg width="34" height="47" viewBox="0 0 34 47" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_315_13163)">
-<path d="M16.9824 0C7.60332 0 0 7.75148 0 17.3133C0 25.2942 11.8552 41.0011 15.7568 45.9477C16.3821 46.7382 17.5826 46.7382 18.2079 45.9477C22.1096 41.0011 33.9647 25.3197 33.9647 17.3133C33.9647 7.75148 26.3614 0 16.9824 0ZM16.9824 31.2863C9.42906 31.2863 3.30143 25.0393 3.30143 17.3388C3.30143 9.63829 9.42906 3.39126 16.9824 3.39126C24.5357 3.39126 30.6633 9.63829 30.6633 17.3388C30.6633 25.0393 24.5357 31.2863 16.9824 31.2863Z" fill="#41C76D"/>
-<mask id="mask0_315_13163" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="9" y="9" width="16" height="17">
-<path d="M24.7798 9.3999H9.22046V25.2624H24.7798V9.3999Z" fill="white"/>
-</mask>
-<g mask="url(#mask0_315_13163)">
-<path d="M14.7132 16.5563C14.5397 17.8528 15.4334 19.0511 16.7055 19.2282C17.9773 19.4053 19.1538 18.4942 19.3272 17.1976C19.5007 15.9011 18.6073 14.7019 17.3352 14.5251C16.0628 14.3483 14.8869 15.2591 14.7132 16.5563Z" fill="black"/>
-<path d="M12.1909 17.0854C12.2033 18.3964 12.7144 19.6232 13.6302 20.5388C13.6995 20.6076 13.7865 20.6509 13.8821 20.6645C14.021 20.6837 14.1617 20.6344 14.2596 20.5331C14.431 20.3545 14.4283 20.0667 14.2528 19.8911C12.7094 18.3473 12.6852 15.812 14.1994 14.2382C15.0615 13.3421 16.3079 12.9088 17.5337 13.0793C18.3746 13.1962 19.1388 13.5781 19.7449 14.1843C21.288 15.7275 21.3122 18.2631 19.7986 19.8376C19.7154 19.9236 19.67 20.0382 19.6712 20.159C19.6723 20.2796 19.7198 20.3929 19.8042 20.4774C19.9723 20.6464 20.2673 20.6431 20.4327 20.4711C22.2896 18.541 22.2602 15.4301 20.3673 13.5369C19.6237 12.7933 18.6855 12.3246 17.6543 12.1812C16.1514 11.9722 14.6233 12.5044 13.565 13.604C12.6669 14.5379 12.1788 15.7744 12.1909 17.0854Z" fill="black"/>
-<path d="M21.4076 12.4468C21.2273 12.2663 20.9097 12.2702 20.7333 12.4536C20.6445 12.5463 20.5962 12.6687 20.5976 12.7988C20.5991 12.9287 20.6501 13.0496 20.7407 13.1407C22.8433 15.2431 22.8754 18.6975 20.8135 20.8414C19.6388 22.0624 17.9411 22.6524 16.2714 22.4209C15.1265 22.2621 14.0844 21.741 13.2592 20.9156C11.1566 18.8132 11.1238 15.3586 13.1861 13.2144C13.3695 13.0237 13.3671 12.7161 13.1798 12.5279C12.9985 12.3475 12.6841 12.3508 12.5074 12.5345C10.0774 15.0609 10.1154 19.1316 12.5923 21.6087C13.5647 22.5808 14.7917 23.1942 16.1414 23.3818C18.1077 23.6552 20.1083 22.9597 21.4931 21.5206C23.9228 18.9948 23.8848 14.9244 21.4076 12.4468Z" fill="black"/>
-<path d="M22.4512 11.3625C22.2589 11.171 21.9241 11.1755 21.7377 11.3695C21.5439 11.5715 21.5472 11.8972 21.7451 12.0953C24.4131 14.7627 24.4547 19.1465 21.8374 21.8656C21.7436 21.9633 21.692 22.0926 21.6934 22.2297C21.6949 22.3668 21.7486 22.4952 21.8445 22.5908C21.9223 22.669 22.0208 22.7175 22.1285 22.7325C22.2845 22.7541 22.4447 22.6994 22.5553 22.5842C25.5613 19.4601 25.5141 14.4262 22.4512 11.3625Z" fill="black"/>
-<path d="M12.2542 21.9599C9.58651 19.2928 9.54554 14.9096 12.1619 12.1896C12.256 12.0921 12.3076 11.9623 12.3062 11.8255C12.3047 11.6881 12.251 11.5599 12.1551 11.4638C11.964 11.2734 11.6314 11.2776 11.4441 11.4713C8.43887 14.5954 8.48578 19.6292 11.5485 22.6932C11.6269 22.7711 11.7254 22.8195 11.8334 22.8349C11.9906 22.8565 12.1507 22.8015 12.2622 22.6857C12.456 22.484 12.4524 22.1583 12.2542 21.9599Z" fill="black"/>
-</g>
-</g>
-<defs>
-<clipPath id="clip0_315_13163">
-<rect width="34" height="47" fill="white"/>
-</clipPath>
-</defs>
-</svg>
-
-  
-
-  `;
-
-  const handleClick = (e) => {
-    console.log(' click', e);
-
-    handleClickTruckWeight(data?.id ?? data?.SENSOR_WEIGHT_ID);
-  };
-  return (
-    <Marker
-      clusterer={clusterer}
-      position={{ lat, lng }}
-      icon={{
-        // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF'
-      }}
-      onClick={handleClick}
-      visible={visible}
-    >
-      {(data?.id
-        ? selectedTruckWeight === data?.id
-        : selectedTruckWeight === data?.SENSOR_WEIGHT_ID) && (
-        <InfoWindowF
-          visible={
-            data?.id
-              ? selectedTruckWeight === data?.id
-              : selectedTruckWeight === data?.SENSOR_WEIGHT_ID
-          }
-          onCloseClick={() => {
-            handleClickTruckWeight(null);
-          }}
-          position={{ lat, lng }}
-        >
-          {
-            <Box>
-              <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
-                <Typography fontSize={'medium'} fontWeight={'300'}>
-                  {translate('Truck Weight')} :{' '}
-                  <Typography
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
-                    style={{ cursor: 'pointer' }}
-                    color={'purple'}
-                  >
-                    {Number(data?.SENSOR_WEIGHT_ID)}
-                  </Typography>
-                </Typography>
-              </Box>
-              <Box>
-                <Box textAlign={'left'}>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Weight Net')} :{' '}
-                    <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
-                    >
-                      {data?.WEIGHT_DATA_NET ?? '-'}
-                    </StyledTypo2>
-                  </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('Weight Gross')}:{' '}
-                    <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
-                    >
-                      {data?.WEIGHT_DATA_GROSS ?? '-'}
-                    </StyledTypo2>
-                  </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Updated at:{' '}
-                    {
-                      <StyledTypo2
-                        component={'span'}
-                        fontSize={'medium'}
-                        fontWeight={'400'}
-                      >
-                        {console.log(
-                          'selectedTruckWeight',
-                          selectedTruckWeight,
-                          data
-                        )}
-
-                        {data?.TRUCK_UPDATE_TIME
-                          ? momentTz
-                              .utc(
-                                data?.TRUCK_UPDATE_TIME,
-                                'YYYY/MM/DD HH:mm:ss'
-                              )
-                              .tz('Israel')
-                              .format('YYYY/MM/DD HH:mm:ss')
-                          : data?.WEIGHT_DATA_TIME
-                          ? momentTz
-                              .utc(data?.WEIGHT_DATA_TIME, 'DD/MM/YY HH:mm')
-                              .format('YYYY/MM/DD HH:mm')
-                          : '-'}
-                      </StyledTypo2>
-                    }
-                  </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    {translate('GPS ID')}:{' '}
-                    <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
-                    >
-                      {data?.TRUCK_GPS_ID ?? '-'}
-                      {}
-                    </StyledTypo2>
-                  </StyledTypo2>
-                </Box>
-              </Box>
-            </Box>
-          }
         </InfoWindowF>
       )}
     </Marker>
@@ -774,69 +615,7 @@ const CustomMarker1 = (props) => {
   return <Marker position={{ lat, lng }}></Marker>;
 };
 
-const CityMarker = (props) => {
-  const { lat, lng, data, handleClick, visible = true } = props;
-  const [showInfoWindow, setShowInfoWindow] = React.useState(false);
-
-  const handleMouseOver = (e) => {
-    setShowInfoWindow(data?.PLATE_ID);
-  };
-  const handleMouseExit = (e) => {
-    setShowInfoWindow(null);
-  };
-
-  const svg = `
-  <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M25 1.19922C29.5301 1.19922 34.0601 3.25853 37.3547 6.5531C40.6492 10.2595 42.7083 14.3776 42.7083 19.3195C42.7083 24.2613 40.6492 29.6149 37.3547 32.9095L25 45.6761L12.6454 32.9095C9.3508 29.6149 7.29175 24.6731 7.29175 19.3195C7.29175 14.3776 8.93898 10.2595 12.6454 6.5531C15.9399 3.25853 20.47 1.19922 25 1.19922Z" fill="#EF5411"/>
-  <path d="M25 36.4584C33.9169 36.4584 41.1457 29.2297 41.1457 20.3127C41.1457 11.3957 33.9169 4.16699 25 4.16699C16.083 4.16699 8.85425 11.3957 8.85425 20.3127C8.85425 29.2297 16.083 36.4584 25 36.4584Z" fill="white"/>
-  <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${data?.LIFT_COUNT}</text>
-  </svg>`;
-
-  return (
-    <Marker
-      position={{ lat, lng }}
-      onMouseOver={handleMouseOver}
-      onMouseOut={handleMouseExit}
-      onClick={() => {
-        handleClick(data);
-      }}
-      icon={{
-        // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF'
-      }}
-      visible={visible}
-    >
-      {showInfoWindow === data?.PLATE_ID && (
-        <InfoWindow
-          visible={showInfoWindow === data?.PLATE_ID}
-          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
-        >
-          <table>
-            <tr>
-              <th>
-                <StyledTypo>Truck No</StyledTypo>
-              </th>
-              <td>
-                <Content>{data?.PLATE_ID}</Content>
-              </td>
-            </tr>
-            <tr>
-              <th>
-                <StyledTypo>Lift Count</StyledTypo>
-              </th>
-              <td>
-                <Content>{data?.LIFT_COUNT}</Content>
-              </td>
-            </tr>
-          </table>
-        </InfoWindow>
-      )}
-    </Marker>
-  );
-};
-
- function ContainerMap({
+function ContainerMap({
   center,
   zoom,
   onLoad,
@@ -856,9 +635,9 @@ const CityMarker = (props) => {
   handleSaveExecuteNow,
   handleSaveExecuteNext,
   radiusCircle,
-  activeMapTab
+  activeMapTab,
 }) {
-  console.log('containersMarkerList',containersMarkerList)
+  console.log("containersMarkerList", containersMarkerList);
   const dispatch = useDispatch();
   const {
     loading,
@@ -879,25 +658,20 @@ const CityMarker = (props) => {
     vehicle: { vehicleList },
     truckWeight: { truckWeightList: truckWeightListData },
     searchPolygon,
-    selectedTruckWeightDetail
+    selectedTruckWeightDetail,
   } = useSelector((state) => state.mapReducer);
 
-
   const { isLoaded } = useJsApiLoader({
-    id: 'google-map-script',
-    googleMapsApiKey: 'AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU'
+    id: "google-map-script",
+    googleMapsApiKey: "AIzaSyCV5mF-zT8IYNoloaQLUEUpIYJd908SCgU",
   });
-
 
   const { selectedWorkplanCountainers } = useSelector(
     (state) => state.workplanReducer
   );
-
+ 
   return (
-    <Card
-    >
-     
-
+    <Card>
       {isLoaded ? (
         <GoogleMap
           mapContainerStyle={containerStyle}
@@ -906,18 +680,19 @@ const CityMarker = (props) => {
           onLoad={onLoad}
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
+          key={polygons}
         >
           {mapLoading && (
             <Box
               sx={{
-                position: 'absolute',
+                position: "absolute",
                 inset: 0,
-                background: '#fff',
+                background: "#fff",
                 zIndex: 999,
-                background: 'rgba(0, 0, 0, 0.5)',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center'
+                background: "rgba(0, 0, 0, 0.5)",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
               }}
             >
               <CircularProgress />
@@ -929,7 +704,7 @@ const CityMarker = (props) => {
               {allMarkers &&
                 allMarkers.map((mark, i) => (
                   <CustomMarker1
-                    key={mark['EVENT_ID']}
+                    key={mark["EVENT_ID"]}
                     lat={mark?.lat}
                     lng={mark?.lng}
                   />
@@ -942,9 +717,9 @@ const CityMarker = (props) => {
                 <Polygon
                   paths={polygons}
                   options={{
-                    fillColor: '#E4E3E1',
-                    strokeColor: '#228B22',
-                    strokeWeight: 1
+                    fillColor: "#E4E3E1",
+                    strokeColor: "#228B22",
+                    strokeWeight: 1,
                   }}
                 />
               )}
@@ -969,10 +744,7 @@ const CityMarker = (props) => {
             </>
           ) : (
             <>
-             
-
-       
-              { (
+              {
                 <MarkerClusterer
                   minimumClusterSize={5}
                   gridSize={80}
@@ -989,10 +761,7 @@ const CityMarker = (props) => {
                       .map((mark) => {
                         return (
                           <ContainerMarker
-                            clusterer={
-                            
-                              clusterer
-                            }
+                            clusterer={clusterer}
                             lat={mark?.latitude}
                             lng={mark?.longitude}
                             data={mark}
@@ -1002,14 +771,12 @@ const CityMarker = (props) => {
                             workplanList={workplanList}
                             handleSaveExecuteNow={handleSaveExecuteNow}
                             handleSaveExecuteNext={handleSaveExecuteNext}
-                           
                           />
                         );
                       })
                   }
                 </MarkerClusterer>
-              )}
-            
+              }
             </>
           )}
         </GoogleMap>
@@ -1019,4 +786,4 @@ const CityMarker = (props) => {
     </Card>
   );
 }
-export default React.memo(ContainerMap)
+export default React.memo(ContainerMap);
