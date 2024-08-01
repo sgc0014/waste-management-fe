@@ -115,8 +115,8 @@ const SideBar = () => {
   const location = useLocation();
   let path = location.pathname;
   const showConfiguration = localStorage.getItem("can_acces_config") === "true";
-  const myPorfileRef = useRef(null);
   const { showSidebar = false } = useSelector((state) => state.uiReducer);
+  const myPorfileRef = useRef(null);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
   const {
     containerList,

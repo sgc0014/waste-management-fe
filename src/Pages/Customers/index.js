@@ -773,41 +773,7 @@ console.log('userProfile?.view_by_customer_id',userProfile?.view_by_customer_id,
               </Modal>
             </Col>
           </Row>
-          {userProfile?.view_by_customer_id && (
-            <Row>
-              <Box
-                padding={"7px 25px"}
-                borderRadius={"7px"}
-                color="white"
-                display={"flex"}
-                alignItems={"center"}
-                justifyContent={"space-between"}
-                width={"98%"}
-                sx={{ background: "#5068E8" }}
-                m={"10px auto"}
-              >
-                <Typography fontSize={"15px"} color="white">
-                  You are viewing this page as Member
-                </Typography>
-                <MuiButton
-                  onClick={() => {
-                    dispatch(setAsMemberAsync(AuthData?.user_id));
-                  }}
-                  style={{ height: "27px", borderRadius: "20px" }}
-                  color="inherit"
-                  variant={"outlined"}
-                >
-                  <Typography
-                    fontSize={"13px"}
-                    textTransform={"capitalize"}
-                    color="white"
-                  >
-                    View as Admin
-                  </Typography>
-                </MuiButton>
-              </Box>
-            </Row>
-          )}
+         
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
