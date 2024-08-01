@@ -58,11 +58,14 @@ export const setAsMemberAsync =
           "permissions",
           JSON.stringify(response.data.permissions)
         );
+        
         dispatch({
           type: LOGIN,
           payload: { ...AuthData, permissions: response.data.permissions },
         });
         dispatch(getProfileDetails(AuthData.user_id));
+        window.location.reload();
+
       })
       .catch((e) => {
         console.log("error==>", e);
@@ -125,7 +128,7 @@ const getLoginResponse = (res, userDetails) => {
           : "en"
         : "en") ?? "en"
     );
-    // window.location.reload();
+    window.location.reload();
 
     return {
       type: LOGIN,
