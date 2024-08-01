@@ -46,6 +46,7 @@ import {
   checkIfTokenExpired,
   getProfileDetails
 } from '@/Redux/Action/authAction'
+import ContractList from '@/Pages/AdminDashboard/Contract/ListContract'
 
 const PreviewWorkplan = React.lazy(() =>
   import('@/Pages/newWorkplan/components/previewWorkplan')
@@ -101,10 +102,15 @@ const NewWorkplan = React.lazy(() => import('../Pages/newWorkplan'))
 
 const SetPassword = React.lazy(() => import('../Pages/Users/SetPassword'))
 
-export default function RoutesWrapper () {
-  const { isLoggedIn } = useSelector(state => state.authReducer)
-  const dispatch = useDispatch()
-  const router = useLocation()
+const AdminDash = React.lazy(() => import('@/Pages/AdminDashboard/setup'));
+const AdminGeneral = React.lazy(() => import('@/Pages/AdminDashboard/general'));
+const AdminContract = React.lazy(() => import('@/Pages/AdminDashboard/Contract/AddContract'));
+
+
+export default function RoutesWrapper() {
+  const { isLoggedIn } = useSelector((state) => state.authReducer);
+  const dispatch = useDispatch();
+  const router = useLocation();
 
   useSetFilterFromQuery()
   const { vechiles, destinations, loading } = useSelector(
@@ -222,6 +228,12 @@ export default function RoutesWrapper () {
           <Route path='/driver-login' element={<DriverLogin />} />
           <Route path='/driver-dashboard' element={<DriverDashboard />} />
 
+          <Route path="/alerts" element={<Alerts />} />
+          <Route path="/notifications" element={<Notifications />} />
+          <Route path="/admin/setup" element={<AdminDash />} />
+          <Route path="/admin/general" element={<AdminGeneral />} />
+          <Route path="/admin/contract/add" element={<AdminContract />} />
+          <Route path="/admin/contract/list" element={<ContractList />} />
           <Route path='/alerts' element={<Alerts />} />
           <Route path='/notifications' element={<Notifications />} />
         </Route>

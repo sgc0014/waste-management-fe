@@ -3,6 +3,7 @@ import { Col, Row, Form, Container } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import Agreements from "../../assets/images/Agreements.png";
 import ContractRates from "../../assets/images/Contract-Rates.png";
+import adminCust from "../../assets/images/adminCust.png";
 import Contracts from "../../assets/images/Contracts.png";
 import CustomFields from "../../assets/images/Custom-Fields.png";
 import Header from "../../Components/Header";
@@ -46,8 +47,12 @@ const Setup = () => {
                 <Form.Check
                   type="checkbox"
                   id="Contracts"
+                 
                   label={
-                    <div className="setup-box">
+                    <div  onClick={()=>{
+                      navigate("/admin/contract/list")
+                      
+                    }} className="setup-box">
                       <div className="setup-icon">
                         <img src={Contracts} alt="" />
                       </div>
@@ -80,6 +85,20 @@ const Setup = () => {
                         <img src={ContractRates} alt="" />
                       </div>
                       <h3>Contract Rates</h3>
+                    </div>
+                  }
+                />
+              </Col>
+              <Col lg={3} md={3} sm={6} xs={6}>
+                <Form.Check
+                  type="checkbox"
+                  id="adminCust"
+                  label={
+                    <div className="setup-box">
+                      <div className="setup-icon">
+                        <img src={adminCust} alt="" />
+                      </div>
+                      <h3>Customers</h3>
                     </div>
                   }
                 />

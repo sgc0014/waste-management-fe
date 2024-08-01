@@ -38,9 +38,9 @@ import interactiveMapInactiveSvg from "../../assets/images/interactiveMapInactiv
 import accountcircle from "../../assets/images/account_circle.svg";
 import workplanSvg from "../../assets/images/workplan.svg";
 import inactiveWorkplanSvg from "../../assets/images/inActivemapFilter.svg";
-import basic_setup from "../../assets/images/basic_setup.png";
+import basic_setup from "../../assets/images/basic_setup.svg";
 import contractsIcon from "../../assets/images/Contracts.svg";
-import tune from "../../assets/images/tune.png";
+import tune from "../../assets/images/tune.svg";
 import settings_sidebar from "../../assets/images/settings-sidebar.svg";
 import delete_sidebar from "../../assets/images/delete-sidebar.svg";
 import userIcon from "../../../src/assets/images/userIcon.svg";
@@ -153,6 +153,9 @@ const SideBar = () => {
   const handleLogout = () => {
     dispatch(logout());
     navigate("/");
+  };
+  const handleAdminDash = () => {
+    navigate("/admin/setup");
   };
 
   const [sidebarShow, setSidebarShow] = useState(false);
@@ -1112,6 +1115,12 @@ const SideBar = () => {
                                 )}
                                 <li>
                                   <div
+                                    onClick={handleAdminDash}
+                                    style={{ cursor: "pointer" }}
+                                  >
+                                    {translate("Admin Dashboard")}
+                                  </div>
+                                  <div
                                     onClick={handleLogout}
                                     style={{ cursor: "pointer" }}
                                   >
@@ -1133,7 +1142,7 @@ const SideBar = () => {
                     path !== "/roles" &&
                     path !== "/myprofile" &&
                     path !== "/generalSettings" &&
-                    path !== "/admin/setup" &&
+                    !path.includes("/admin") &&
                     path !== "/admin/general" &&
                     path !== "/driver-dashboard" &&
                     path.indexOf("userdetail") === -1 ? (
@@ -1967,7 +1976,7 @@ const SideBar = () => {
                         </div>
                       </>
                     )}
-                    {(path === "/admin/setup" || path === "/admin/general") && (
+                    {(path.includes("/admin/")) && (
                       <>
                         <div
                           className="sidebar-view"
@@ -1977,35 +1986,151 @@ const SideBar = () => {
                             <h6>{translate("Admin Dashboard")}</h6>
                           </div>
                           <div className="sidebar-view-sub-menu">
-                            <div className="subMenu-List">
-                              <Accordion defaultActiveKey="2">
-                                <Accordion.Item eventKey="1">
-                                  <Nav className="profile-menu">
-                                    <Nav.Link
+                            <div
+                              className="subMenu-List"
+                              style={{ padding: "0 0 0 36px " }}
+                            >
+                              <Accordion
+                                defaultActiveKey={getDefaultActiveKey(
+                                  "MANAGEMENT"
+                                )}
+                              >
+                                {
+                                  <Accordion.Item eventKey="1">
+                                    <Accordion.Header
                                       onClick={() => navigate("/admin/setup")}
-                                      className={
-                                        path === "/admin/setup" ? "active" : ""
-                                      }
                                     >
                                       <img
                                         src={basic_setup}
                                         alt="basic_setup"
                                       />
                                       {translate("Basic Setup")}
-                                    </Nav.Link>
-                                    <Nav.Link
+                                    </Accordion.Header>
+                                    <Accordion.Body>
+                                      <Nav
+                                        className=""
+                                        style={{ textAlign: "left" }}
+                                      >
+                                        <Nav.Link
+                                          onClick={() => navigate("/admin/sla")}
+                                          className={
+                                            path === "/admin/sla"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("SLAs")} {"(3)"}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/contract/list")
+                                          }
+                                          className={
+                                            path === "/admin/contract/list"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Contracts")} {"(3)"}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/customfields")
+                                          }
+                                          className={
+                                            path === "/admin/customfields"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Custom Fields")}{" "}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/contract")
+                                          }
+                                          className={
+                                            path === "/admin/contract"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Contract Rates")}{" "}
+                                        </Nav.Link>
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/customers")
+                                          }
+                                          className={
+                                            path === "/admin/customers"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Customers")}{" "}
+                                        </Nav.Link>
+                                      </Nav>
+                                    </Accordion.Body>
+                                  </Accordion.Item>
+                                }
+                                {
+                                  <Accordion.Item eventKey="2">
+                                    <Accordion.Header
                                       onClick={() => navigate("/admin/general")}
-                                      className={
-                                        path === "/admin/general"
-                                          ? "active"
-                                          : ""
-                                      }
                                     >
                                       <img src={tune} alt="tune" />
                                       {translate("General")}
-                                    </Nav.Link>
-                                  </Nav>
-                                </Accordion.Item>
+                                    </Accordion.Header>
+                                    <Accordion.Body>
+                                      <Nav
+                                        className=""
+                                        style={{ textAlign: "left" }}
+                                      >
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/white")
+                                          }
+                                          className={
+                                            path === "/admin/white"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("White label")} {""}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/roles")
+                                          }
+                                          className={
+                                            path === "/admin/roles"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Roles")} {""}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/subscription")
+                                          }
+                                          className={
+                                            path === "/admin/subscription"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Subscription")}{" "}
+                                        </Nav.Link>
+                                      </Nav>
+                                    </Accordion.Body>
+                                  </Accordion.Item>
+                                }
                               </Accordion>
                             </div>
                           </div>
