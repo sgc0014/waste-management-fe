@@ -35,7 +35,7 @@ const AdminContract = () => {
             <div className="admin-dashboard-box">
               <div className="edit-contract-box">
                 <div className="edit-contract-top-nav">
-                  <Nav.Link href="/admin/sla">
+                  <Nav.Link href="/admin/contract/list">
                     {" "}
                     <img src={leftArrow} alt="" /> Contract List
                   </Nav.Link>
