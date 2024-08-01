@@ -404,7 +404,7 @@ const SideBar = () => {
                           )}
                           {(localStorage.getItem("role") ===
                             "serviceProvider" ||
-                            localStorage.getItem("role") === "admin") && (
+                            localStorage.getItem("role") === "admin") && (CheckIsItAccessible("view", "contract")) && (
                             // {CheckIsItAccessible("menu", "contract") ? (
                             <OverlayTrigger
                               placement={
@@ -1183,7 +1183,7 @@ const SideBar = () => {
                                   {/* iubuyi */}
 
                                   <Accordion.Item eventKey="0">
-                                    <Accordion.Header>
+                                   {(CheckIsItAccessible("view", "city") || CheckIsItAccessible("view", "zone") || CheckIsItAccessible("view", "location") || CheckIsItAccessible("view", "region") || CheckIsItAccessible("view", "site")) && <Accordion.Header>
                                       <img src={listicon5} alt="" />
                                       <Nav.Link
                                         className={
@@ -1195,7 +1195,7 @@ const SideBar = () => {
                                       >
                                         {translate("Places")}
                                       </Nav.Link>
-                                    </Accordion.Header>
+                                    </Accordion.Header>}
                                     <Accordion.Body>
                                       <Nav className="">
                                         {CheckIsItAccessible("view", "city") ? (
