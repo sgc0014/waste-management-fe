@@ -50,6 +50,8 @@ export const SinglePolicy = ({
   const [containers, setContainers] = useState([]);
   const [quickEditPolicy, setQuickEditPolicy] = useState();
   const [openPopup, setOpenPopup] = useState(false);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+
 
   useEffect(() => {
     if (openPopup) {
@@ -104,7 +106,17 @@ export const SinglePolicy = ({
     dispatch(deleteWorkplanPolicySave(openDelete));
     setOpenDelete(false);
   };
+const savePolicy = (updateType)=>{
+  dispatch(
+    setWorkplanAllFilter({
+      policy_update_type: updateType
+    })
+  );
+  dispatch(saveWorkplanPolicySave(showConfirmModal,()=>{
+    setShowConfirmModal(false)
+  }));
 
+}
   return (
     <Stack mt={"15px"} flexDirection={"column"}>
       <Stack flexDirection={"row"} gap={"5px"}>
@@ -209,6 +221,14 @@ export const SinglePolicy = ({
           </Button>
         </Stack>
       </Stack>
+      <CustomDialog
+        onClose={()=>savePolicy('FORCE')}
+        open={showConfirmModal}
+        onConfirm={()=> savePolicy('GRACEFUL')}
+        title={"Perform Graceful or Force Update?"}
+          YesButtonTitle="Graceful"
+        NoButtonTitle="Force"
+      /> 
       <Stack mt={"10px"} flexDirection={"row"} gap={"5px"}>
         <AddMoreTypes
         containers={containers}
@@ -235,9 +255,9 @@ export const SinglePolicy = ({
               ...quickEditPolicy,
               assigned_vehicles: data,
             };
-            console.log("vehicle 1", data, finlalPolicy);
             setVehicle(data);
-            dispatch(saveWorkplanPolicySave(finlalPolicy));
+            console.log('finlalPolicy',finlalPolicy)
+            setShowConfirmModal(finlalPolicy);
           }}
         />
         <AddMoreTypes
@@ -267,9 +287,11 @@ export const SinglePolicy = ({
               ...quickEditPolicy,
               assigned_drivers: data,
             };
-            console.log("vehicle driver 1", data);
             setDriver(data);
-            dispatch(saveWorkplanPolicySave(finlalPolicy));
+            console.log('finlalPolicy',finlalPolicy)
+
+            setShowConfirmModal(finlalPolicy);
+
           }}
           driver={true}
         />
@@ -298,7 +320,8 @@ export const SinglePolicy = ({
               ...quickEditPolicy,
               [Object.keys(data)[0]]: data[Object.keys(data)[0]],
             };
-            dispatch(saveWorkplanPolicySave(finlalPolicy));
+            setShowConfirmModal(finlalPolicy);
+
           }}
         />
       </Stack>

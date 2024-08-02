@@ -433,6 +433,7 @@ const initialState = {
   allWorkplanList:[],
   activeWpTab:'all',
   update_type:'GRACEFUL',
+  policy_update_type:'GRACEFUL',
 
 };
 

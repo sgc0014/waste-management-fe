@@ -22,6 +22,7 @@ import { getSiteLinked } from "@/Redux/Action/siteAction";
 import { getLinkedContainersGroups } from "@/API/Container/ContainerGroup";
 import { GET_ALL_CONTAINER_GROUP_LIMITED_SUCCESS, GET_ALL_CONTAINER_LIMITED_SUCCESS } from "@/Redux/Action/types";
 import { getLinkedContainers } from "@/API/Container/Container";
+import CustomDialog from "@/Components/CustomDialog";
 
 function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
   const { selectedZone, selectedCity, selectedRegion, selectedSite } =
@@ -43,6 +44,7 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
   const [containerRegion, setContainerRegion] = useState([]);
   const [containerSite, setContainerSite] = useState([]);
   const [containers, setContainers] = useState([]);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
 
   useEffect(() => {
     if (policy) {
@@ -194,7 +196,17 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
 
 }, [policy]);
 
+const savePolicy = (updateType)=>{
+  dispatch(
+    setWorkplanAllFilter({
+      policy_update_type: updateType
+    })
+  );
+  dispatch(saveWorkplanPolicySave(showConfirmModal,()=>{
+    setShowConfirmModal(false)
+  }));
 
+}
   return (
     <div>
       {" "}
@@ -426,6 +438,14 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
             </Box>
           </Box>
         </Grid>
+        <CustomDialog
+        onClose={()=>savePolicy('FORCE')}
+        open={showConfirmModal}
+        onConfirm={()=> savePolicy('GRACEFUL')}
+        title={"Perform Graceful or Force Update?"}
+          YesButtonTitle="Graceful"
+        NoButtonTitle="Force"
+      /> 
         <Grid item container xs={4}>
           <Box width={"100%"}>
             <AddMoreTypes
@@ -455,7 +475,8 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                 };
                 console.log("vehicle 1", data, finlalPolicy);
                 setVehicle(data);
-                dispatch(saveWorkplanPolicySave(finlalPolicy));
+                setShowConfirmModal(finlalPolicy);
+
               }}
             />
             <AddMoreTypes
@@ -484,7 +505,8 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                 };
                 console.log("vehicle driver 1", data);
                 setDriver(data);
-                dispatch(saveWorkplanPolicySave(finlalPolicy));
+                setShowConfirmModal(finlalPolicy);
+
               }}
               driver={true}
             />
@@ -514,7 +536,8 @@ function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
                   ...policy,
                   [Object.keys(data)[0]]: data[Object.keys(data)[0]],
                 };
-                dispatch(saveWorkplanPolicySave(finlalPolicy));
+                setShowConfirmModal(finlalPolicy);
+
               }}
             />
           </Box>

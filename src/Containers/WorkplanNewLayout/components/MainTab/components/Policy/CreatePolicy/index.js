@@ -33,6 +33,8 @@ import { AddMoreTypes } from "../AddMoreTypes";
 import { AddPolicyTo } from "../AddPolicyTo";
 import { getAllContainersCount } from "@/API/Container/Container";
 import { containsForbiddenSymbols } from "@/Helper";
+import ConfrimModal from "@/Components/ConfirmModal/ConfirmModal";
+import CustomDialog from "@/Components/CustomDialog";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -107,6 +109,7 @@ function CreatePolicy({
   const [policyMode, setPolicyMode] = useState("edit");
 
   const [enteredName, setEnteredName] = useState("");
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
 
   useEffect(() => {
     setEnteredName(name);
@@ -245,6 +248,43 @@ function CreatePolicy({
     containerSite,
     containers
   ]);
+
+  const savePolicy= (updateType='GRACEFUL') => {
+    if (!containersCountLoading) {
+      if (value !== 2) {
+        dispatch(
+          setWorkplanAllFilter({
+            thresholdTab: value + 1,
+          })
+        );
+      } else {
+        if (!workplanPolicyLoading) {
+          dispatch(
+            setWorkplanAllFilter({
+              assigned_containerCities: containerCities,
+              assigned_containerZones: containerZones,
+              assigned_containerGroup: containerGroup,
+              assigned_containerRegion: containerRegion,
+              assigned_containerSite: containerSite,
+              assigned_containers: containers,
+              assigned_driver: driver,
+              assigned_vehicle: vehicle,
+              policy_update_type: updateType
+            })
+          );
+          dispatch(
+            saveWorkplanPolicySave(null, () => {
+              setCreate(false);
+            })
+          );
+        }
+      }
+    } else {
+      toast.info(
+        "Collected container is loading. Please wait"
+      );
+    }
+  }
 
   return (
     <Box display={"flex"} alignItems={"start"} pr={"10px"}>
@@ -726,7 +766,17 @@ function CreatePolicy({
                   setStateDashboardType={setStateDashboardType}
                 />
               </Box>
-              <Box
+              
+       <CustomDialog
+        onClose={()=>savePolicy('FORCE')}
+        open={showConfirmModal}
+        onConfirm={()=> savePolicy('GRACEFUL')}
+        title={"Perform Graceful or Force Update?"}
+          YesButtonTitle="Graceful"
+        NoButtonTitle="Force"
+      /> 
+      
+                   <Box
                 sx={{
                   justifySelf:localStorage.getItem("language") === "he" ? "left" : "flex-end",
                   display: "flex",
@@ -749,39 +799,7 @@ function CreatePolicy({
                   <ContainedButton
                     bgColor={value === 2 ? "#5E5E5E" : undefined}
                     onClick={() => {
-                      if (!containersCountLoading) {
-                        if (value !== 2) {
-                          dispatch(
-                            setWorkplanAllFilter({
-                              thresholdTab: value + 1,
-                            })
-                          );
-                        } else {
-                          if (!workplanPolicyLoading) {
-                            dispatch(
-                              setWorkplanAllFilter({
-                                assigned_containerCities: containerCities,
-                                assigned_containerZones: containerZones,
-                                assigned_containerGroup: containerGroup,
-                                assigned_containerRegion: containerRegion,
-                                assigned_containerSite: containerSite,
-                                assigned_containers: containers,
-                                assigned_driver: driver,
-                                assigned_vehicle: vehicle,
-                              })
-                            );
-                            dispatch(
-                              saveWorkplanPolicySave(null, () => {
-                                setCreate(false);
-                              })
-                            );
-                          }
-                        }
-                      } else {
-                        toast.info(
-                          "Collected container is loading. Please wait"
-                        );
-                      }
+                     setShowConfirmModal(true)
                     }}
                   >
                     {value === 2
