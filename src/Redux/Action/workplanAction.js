@@ -736,6 +736,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             .map((d) => d?.collection_container_number ?? 0)
             .reduce((a, b) => a + b, 0)
         : 0,
+        update_type:workplanState?.editWorkplan ? workplanState?.update_type : undefined
     };
     if (workplanState?.editWorkplan) {
       const { data } = await axios3.patch(
