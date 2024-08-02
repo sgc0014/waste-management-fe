@@ -1033,6 +1033,181 @@ const Input3Marker = (props) => {
     </Marker>
   );
 };
+const Input4Marker = (props) => {
+  const { selectLiftStatusOptions } = useSelector(
+    (state) => state?.filterReducer
+  );
+  const [showInfoWindow, setShowInfoWindow] = React.useState(false);
+  const [finalData, setFinalData] = React.useState(null);
+
+  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer, mark } =
+    props;
+
+  const [loading, setLoading] = React.useState(false);
+
+  const handleMouseOver = (e) => {
+    setShowInfoWindow(id);
+  };
+  const handleMouseExit = (e) => {
+    setShowInfoWindow(null);
+  };
+
+  React.useEffect(() => {
+    if (!finalData && (showInfoWindow || selectedMarker === id)) {
+      setLoading(true);
+      fetchMarkerData(id);
+    }
+  }, [showInfoWindow, selectedMarker]);
+
+  const formatPopupData = (data) => {
+    if (data) {
+      return {
+        lat: data?.lat,
+        lng: data?.lng,
+        plate_id: data?.PLATE_ID,
+        datetime: data?.EVENT_START,
+        position: data?.POSITION_OPEN
+          ? 'Open'
+          : data?.POSITION_CLOSE
+          ? 'Close'
+          : '',
+        size: data?.SIZE_240_360
+          ? '240/360'
+          : data?.SIZE_770_1100
+          ? '770/1100'
+          : '',
+        color: data?.COLOR_BLUE
+          ? 'BLUE'
+          : data?.COLOR_GREEN
+          ? 'GREEN'
+          : data?.COLOR_ORANGE
+          ? 'ORANGE'
+          : data?.COLOR_UNKNOWN
+          ? 'UNKNOWN'
+          : '',
+        capacity: data?.CAPACITY_0
+          ? '0%'
+          : data?.CAPACITY_50
+          ? '50%'
+          : data?.CAPACITY_100
+          ? '100%'
+          : '',
+        binCount: data?.BIN_UNIQUE,
+
+        img_url: data?.PREVIEW_PIC_URL,
+        serial: data?.SERIAL
+      };
+    }
+    return null;
+  };
+
+  const fetchMarkerData = async (id, hover) => {
+    try {
+      const liftStatus = !!selectLiftStatusOptions.length
+        ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
+        : 'BEGIN';
+      const { data } = await axios1.get(`/api/input4/preview_input4/${id}`, {
+        params: { preview_bin_lift_status: liftStatus }
+      });
+      setLoading(false);
+      if (!isEmpty(data)) {
+        setFinalData(formatPopupData(data[0]));
+      }
+    } catch (error) {
+      setLoading(false);
+
+      console.log(error);
+    }
+  };
+
+  return (
+    <Marker
+      position={{ lat, lng }}
+      onMouseOver={handleMouseOver}
+      onMouseOut={handleMouseExit}
+      onClick={() => {
+        setShowInfoWindow(null);
+        setSelectedMarker(id);
+      }}
+      clusterer={clusterer}
+    >
+      {(showInfoWindow === id || selectedMarker === id) && (
+        <InfoWindow
+          visible={mark && (showInfoWindow === id || selectedMarker === id)}
+          onCloseClick={() => {
+            handleMouseExit();
+            setShowInfoWindow(null);
+            setSelectedMarker(null);
+          }}
+          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
+          position={mark ? { lat, lng } : undefined}
+        >
+          {!finalData ? (
+            <Box>
+              <StyledTypo>Loading</StyledTypo>
+            </Box>
+          ) : (
+            <Box>
+              <Avatar
+                alt={finalData?.plate_id}
+                src={finalData?.img_url}
+                sx={{
+                  width: '100%',
+                  height: 90,
+                  marginTop: '10px',
+                  marginBottom: '10px'
+                }}
+                variant="rounded"
+              >
+                <ImageIcon />
+              </Avatar>
+              <table>
+                <tr>
+                  <th>
+                    <StyledTypo>Truck No</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.plate_id}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Date</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>
+                      {moment(finalData?.datetime).format('YYYY-MM-DD')}
+                    </Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Time</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>
+                      {moment(finalData?.datetime).format('hh:mm:ss')}
+                    </Content>
+                  </td>
+                </tr>
+               
+             
+                <tr>
+                  <th>
+                    <StyledTypo>Bin Count</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.binCount}</Content>
+                  </td>
+                </tr>
+              </table>
+            </Box>
+          )}
+        </InfoWindow>
+      )}
+    </Marker>
+  );
+};
 
 const CityMarker = (props) => {
   const { lat, lng, data, handleClick } = props;
@@ -1416,6 +1591,38 @@ export default function MapBox() {
                 allMarkers?.map((mark) => {
                   return (
                     <Input3Marker
+                      clusterer={clusterer}
+                      key={mark['EVENT_ID']}
+                      lat={mark?.lat}
+                      lng={mark?.lng}
+                      onClick={onClickMarker}
+                      id={mark['EVENT_ID']}
+                      // data={
+                      //   formatPopupData(markerDetails.find(el => el['EVENT_ID'] === mark['EVENT_ID'])
+                      //   )
+
+                      // }
+                      selectedMarker={selectedMarker}
+                      setSelectedMarker={setSelectedMarker}
+                      mark={mark}
+                    />
+                  );
+                })
+              }
+            </MarkerClusterer>
+          ): dashboardType === 'input4' ? (
+            <MarkerClusterer
+              minimumClusterSize={50}
+              gridSize={80}
+              maxZoom={30}
+              zoomOnClick={true}
+            >
+              {/* Child components, such as markers, info windows, etc. */}
+              {(clusterer) =>
+                allMarkers &&
+                allMarkers?.map((mark) => {
+                  return (
+                    <Input4Marker
                       clusterer={clusterer}
                       key={mark['EVENT_ID']}
                       lat={mark?.lat}

@@ -6,7 +6,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import * as React from 'react';
 
 function SimpleDialog(props) {
-  const { onClose, open, title, onConfirm } = props;
+  const { onClose, open, title, onConfirm,YesButtonTitle,NoButtonTitle } = props;
 
   const handleClose = () => {
     onClose();
@@ -29,13 +29,13 @@ function SimpleDialog(props) {
         <Button variant="contained" onClick={onConfirm}>
           <Typography fontSize={'14px'} textTransform={'capitalize'}>
             {' '}
-            {translate('Confirm')}
+            {translate(YesButtonTitle)}
           </Typography>
         </Button>
         <Button variant="outlined" onClick={handleClose} color="error">
           <Typography fontSize={'14px'} textTransform={'capitalize'}>
             {' '}
-            {translate('Decline')}
+            {translate(NoButtonTitle)}
           </Typography>
         </Button>
       </Box>
@@ -43,7 +43,7 @@ function SimpleDialog(props) {
   );
 }
 
-export default function CustomDialog({ open, onClose, onConfirm, title }) {
+export default function CustomDialog({ open, onClose, onConfirm, title,YesButtonTitle='Confirm',NoButtonTitle='Decline' }) {
   return (
     <div>
       <SimpleDialog
@@ -51,6 +51,8 @@ export default function CustomDialog({ open, onClose, onConfirm, title }) {
         onClose={onClose}
         onConfirm={onConfirm}
         title={title}
+        YesButtonTitle={YesButtonTitle}
+        NoButtonTitle={NoButtonTitle}
       />
     </div>
   );

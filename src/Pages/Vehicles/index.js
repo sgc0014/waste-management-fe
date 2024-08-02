@@ -90,10 +90,13 @@ import useZonePlaces from '@/hooks/useZonePlaces'
 import useRegionPlaces from '@/hooks/useRegionPlaces'
 import useSitePlaces from '@/hooks/useSitePlaces'
 import ListTab from '@/Components/ListTab'
+import useDocumentGeneration from '@/hooks/useDocumentGeneration'
 
 let PageSize = 10
 
 function Vehicles () {
+  const { generateDoc, pendingProcess } = useDocumentGeneration(`fleet/exportAllVehiclesCsv/`, `fleet/task_status/` ,`fleet/download_file/`);
+
   const isExpired = !!(localStorage.getItem('is_expired') === 'true')
   const addAssignCustomerRef = React.createRef(null)
   const dispatch = useDispatch()
@@ -2251,18 +2254,17 @@ function Vehicles () {
                     ) : (
                       <>
                           <>
+                         
                           <Button
+                          disabled={pendingProcess}
+
                                     variant=''
                                     className='btn invite-user-btn'
                                     onClick={() => {
-                                      if (!exporting) {
-                                        handleDownloadCsv(setExporting);
-                                      }else{
-                                        toast.error('Please wait, the report is being generated.');
-                                      }
-                                    }}
+                                      generateDoc()
+                                     }}
                                   >
-                                   {exporting
+                                   {pendingProcess
                               ? translate("Exporting")
                               : translate("Export List")}
                                   </Button>

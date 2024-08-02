@@ -24,6 +24,7 @@ import listicon4 from "../../../src/assets/images/user-shield.svg";
 import listicon4_inactive from "../../../src/assets/images/listicon4_inactive.svg";
 import listicon5 from "../../../src/assets/images/location.svg";
 import listicon6 from "../../../src/assets/images/groups.svg";
+import listicon6_inactive from "../../../src/assets/images/groups_inactive.svg"
 import listicon7 from "../../../src/assets/images/car.svg";
 import alarmActiveSvg from "../../../src/assets/images/alarmActiveSvg.svg";
 import alarmInactiveSvg from "../../../src/assets/images/AlarmInactiveSvg.svg";
@@ -38,9 +39,9 @@ import interactiveMapInactiveSvg from "../../assets/images/interactiveMapInactiv
 import accountcircle from "../../assets/images/account_circle.svg";
 import workplanSvg from "../../assets/images/workplan.svg";
 import inactiveWorkplanSvg from "../../assets/images/inActivemapFilter.svg";
-import basic_setup from "../../assets/images/basic_setup.png";
+import basic_setup from "../../assets/images/basic_setup.svg";
 import contractsIcon from "../../assets/images/Contracts.svg";
-import tune from "../../assets/images/tune.png";
+import tune from "../../assets/images/tune.svg";
 import settings_sidebar from "../../assets/images/settings-sidebar.svg";
 import delete_sidebar from "../../assets/images/delete-sidebar.svg";
 import userIcon from "../../../src/assets/images/userIcon.svg";
@@ -154,6 +155,9 @@ const SideBar = () => {
     dispatch(logout());
     navigate("/");
   };
+  const handleAdminDash = () => {
+    navigate("/admin/setup");
+  };
 
   const [sidebarShow, setSidebarShow] = useState(false);
   const sidebarHandleClose = () => setSidebarShow(false);
@@ -231,6 +235,13 @@ const SideBar = () => {
       {translate("Setting & Configuration")}
     </Tooltip>
   );
+
+  const CustomersTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
+      {translate("Customers")}
+    </Tooltip>
+  );
+
   const ContractTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       {translate("My Contracts")}
@@ -303,13 +314,13 @@ const SideBar = () => {
         style={{
           zIndex:
             path.includes("dashboard") ||
-              path.includes("reports") ||
-              path.includes("workplan") ||
-              path.includes("newWorkplan") ||
-              path.includes("interactivemap") ||
-              path.includes("previewWorkplan") ||
-              path.includes("alerts") ||
-              path.includes("notifications")
+            path.includes("reports") ||
+            path.includes("workplan") ||
+            path.includes("newWorkplan") ||
+            path.includes("interactivemap") ||
+            path.includes("previewWorkplan") ||
+            path.includes("alerts") ||
+            path.includes("notifications")
               ? "1100"
               : "",
         }}
@@ -398,7 +409,29 @@ const SideBar = () => {
                                   }
                                   alt=""
                                 />
-                                {/* <MdOutlineWork /> */}
+                              </Nav.Link>
+                            </OverlayTrigger>
+                          )}
+
+                          {CheckIsItAccessible("view", "customer") && (
+                            <OverlayTrigger
+                              placement={
+                                localStorage.getItem("language") === "he"
+                                  ? "left"
+                                  : "right"
+                              }
+                              delay={{ show: 250, hide: 400 }}
+                              overlay={CustomersTooltip}
+                            >
+                              <Nav.Link
+                                onClick={() => navigate("/customers")}
+                                className={
+                                  location.pathname.includes("customers") || location.pathname.includes("customertypes")
+                                    ? "active"
+                                    : ""
+                                }
+                              >
+                                <img src={location.pathname.includes("customers") || location.pathname.includes("customertypes") ? listicon6 : listicon6_inactive} alt="" />
                               </Nav.Link>
                             </OverlayTrigger>
                           )}
@@ -623,7 +656,6 @@ const SideBar = () => {
                                 marginTop: "auto",
                                 position: "relative",
                                 marginBottom: "36px",
-                                
                               }}
                               aria-describedby={id}
                             >
@@ -1040,7 +1072,7 @@ const SideBar = () => {
                                       <ul style={{ listStyle: "none" }}>
                                         <li style={{ cursor: "pointer" }}>
                                           <div
-                                            onClick={async() => {
+                                            onClick={async () => {
                                               localStorage.setItem(
                                                 "language",
                                                 "he"
@@ -1063,7 +1095,7 @@ const SideBar = () => {
                                         </li>
                                         <li style={{ cursor: "pointer" }}>
                                           <div
-                                            onClick={async() => {
+                                            onClick={async () => {
                                               localStorage.setItem(
                                                 "language",
                                                 "en"
@@ -1112,6 +1144,12 @@ const SideBar = () => {
                                 )}
                                 <li>
                                   <div
+                                    onClick={handleAdminDash}
+                                    style={{ cursor: "pointer" }}
+                                  >
+                                    {translate("Admin Dashboard")}
+                                  </div>
+                                  <div
                                     onClick={handleLogout}
                                     style={{ cursor: "pointer" }}
                                   >
@@ -1133,31 +1171,21 @@ const SideBar = () => {
                     path !== "/roles" &&
                     path !== "/myprofile" &&
                     path !== "/generalSettings" &&
-                    path !== "/admin/setup" &&
+                    !path.includes("/admin") &&
                     path !== "/admin/general" &&
                     path !== "/driver-dashboard" &&
+                    path !== "/customers" &&
+                    path !== "/customertypes" &&
                     path.indexOf("userdetail") === -1 ? (
                       <div>
-                        {path !== "/contracts" && (
-                          <div className="sidebar-view">
-                            <div
-                              className="sidebar-view-page-title"
-                              style={getLanguageBasedAlignmentTable()}
-                            >
-                              <h6
-                                style={{
-                                  textAlign:
-                                    localStorage.getItem("language") === "he"
-                                      ? "right"
-                                      : "left",
-                                }}
+                        {path !== "/contracts" &&
+                           (
+                            <div className="sidebar-view">
+                              <div
+                                className="sidebar-view-page-title"
+                                style={getLanguageBasedAlignmentTable()}
                               >
-                                {translate("Configuration")}
-                              </h6>
-                            </div>
-                            <div className="sidebar-view-sub-menu">
-                              {localStorage.getItem("role") === "admin" && (
-                                <p
+                                <h6
                                   style={{
                                     textAlign:
                                       localStorage.getItem("language") === "he"
@@ -1165,24 +1193,38 @@ const SideBar = () => {
                                         : "left",
                                   }}
                                 >
-                                  {translate("Fleet & Customers Management")}
-                                </p>
-                              )}
-                              <div
-                                className={`subMenu-List ${
-                                  localStorage.getItem("language") === "he"
-                                    ? "rtl"
-                                    : ""
-                                }`}
-                              >
-                                <Accordion
-                                  defaultActiveKey={getDefaultActiveKey(
-                                    "MANAGEMENT"
-                                  )}
+                                  {translate("Configuration")}
+                                </h6>
+                              </div>
+                              <div className="sidebar-view-sub-menu">
+                                {localStorage.getItem("role") === "admin" && (
+                                  <p
+                                    style={{
+                                      textAlign:
+                                        localStorage.getItem("language") ===
+                                        "he"
+                                          ? "right"
+                                          : "left",
+                                    }}
+                                  >
+                                    {translate("Fleet & Customers Management")}
+                                  </p>
+                                )}
+                                <div
+                                  className={`subMenu-List ${
+                                    localStorage.getItem("language") === "he"
+                                      ? "rtl"
+                                      : ""
+                                  }`}
                                 >
-                                  {/* iubuyi */}
+                                  <Accordion
+                                    defaultActiveKey={getDefaultActiveKey(
+                                      "MANAGEMENT"
+                                    )}
+                                  >
+                                    {/* iubuyi */}
 
-                                  <Accordion.Item eventKey="0">
+ <Accordion.Item eventKey="0">
                                    {(CheckIsItAccessible("view", "city") || CheckIsItAccessible("view", "zone") || CheckIsItAccessible("view", "location") || CheckIsItAccessible("view", "region") || CheckIsItAccessible("view", "site")) && <Accordion.Header>
                                       <img src={listicon5} alt="" />
                                       <Nav.Link
@@ -1205,58 +1247,70 @@ const SideBar = () => {
                                               path === "/cities" ? "active" : ""
                                             }
                                           >
-                                            <li
-                                              style={{ listStyleType: "disc" }}
+                                          
+                                              <li
+                                                style={{
+                                                  listStyleType: "disc",
+                                                }}
+                                              >
+                                                {translate("Cities")}
+                                              </li>
+                                            </Nav.Link>
+                                          ) : (
+                                            ""
+                                          )}
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "zone"
+                                          ) ? (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                // (window.location.href = "zones")
+                                                navigate("/zones")
+                                              }
+                                              className={
+                                                path === "/zones"
+                                                  ? "active"
+                                                  : ""
+                                              }
                                             >
-                                              {translate("Cities")}
-                                            </li>
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
-                                        {CheckIsItAccessible("view", "zone") ? (
-                                          <Nav.Link
-                                            onClick={() =>
-                                              // (window.location.href = "zones")
-                                              navigate("/zones")
-                                            }
-                                            className={
-                                              path === "/zones" ? "active" : ""
-                                            }
-                                          >
-                                            <li
-                                              style={{ listStyleType: "disc" }}
+                                              <li
+                                                style={{
+                                                  listStyleType: "disc",
+                                                }}
+                                              >
+                                                {translate("Zones")}
+                                              </li>
+                                            </Nav.Link>
+                                          ) : (
+                                            ""
+                                          )}
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "zonetype"
+                                          ) ? (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                navigate("/zonetypes")
+                                              }
+                                              className={
+                                                path === "/zonetypes"
+                                                  ? "active"
+                                                  : ""
+                                              }
                                             >
-                                              {translate("Zones")}
-                                            </li>
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
-                                        {CheckIsItAccessible(
-                                          "view",
-                                          "zonetype"
-                                        ) ? (
-                                          <Nav.Link
-                                            onClick={() =>
-                                              navigate("/zonetypes")
-                                            }
-                                            className={
-                                              path === "/zonetypes"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            <li
-                                              style={{ listStyleType: "disc" }}
-                                            >
-                                              {translate("Zone Types")}
-                                            </li>
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
-                                        {/* {CheckIsItAccessible(
+                                              <li
+                                                style={{
+                                                  listStyleType: "disc",
+                                                }}
+                                              >
+                                                {translate("Zone Types")}
+                                              </li>
+                                            </Nav.Link>
+                                          ) : (
+                                            ""
+                                          )}
+                                          {/* {CheckIsItAccessible(
                                           "view",
                                           "zonegroup"
                                         ) ? (
@@ -1279,136 +1333,160 @@ const SideBar = () => {
                                         ) : (
                                           ""
                                         )} */}
-                                        {CheckIsItAccessible(
-                                          "view",
-                                          "region"
-                                        ) ? (
-                                          <Nav.Link
-                                            onClick={() => navigate("/region")}
-                                            className={
-                                              path === "/region" ? "active" : ""
-                                            }
-                                          >
-                                            <li
-                                              style={{ listStyleType: "disc" }}
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "region"
+                                          ) ? (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                navigate("/region")
+                                              }
+                                              className={
+                                                path === "/region"
+                                                  ? "active"
+                                                  : ""
+                                              }
                                             >
-                                              {translate("Region")}
-                                            </li>
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
-                                        {CheckIsItAccessible(
-                                          "view",
-                                          "region"
-                                        ) ? (
-                                          <Nav.Link
-                                            onClick={() =>
-                                              navigate("/regiontypes")
-                                            }
-                                            className={
-                                              path === "/regiontypes"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            <li
-                                              style={{ listStyleType: "disc" }}
+                                              <li
+                                                style={{
+                                                  listStyleType: "disc",
+                                                }}
+                                              >
+                                                {translate("Region")}
+                                              </li>
+                                            </Nav.Link>
+                                          ) : (
+                                            ""
+                                          )}
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "region"
+                                          ) ? (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                navigate("/regiontypes")
+                                              }
+                                              className={
+                                                path === "/regiontypes"
+                                                  ? "active"
+                                                  : ""
+                                              }
                                             >
-                                              {translate("Region Types")}
-                                            </li>
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
-                                        {CheckIsItAccessible("view", "site") ? (
-                                          <Nav.Link
-                                            onClick={() =>
-                                              // (window.location.href = "zones")
-                                              navigate("/sites")
-                                            }
-                                            className={
-                                              path === "/sites" ? "active" : ""
-                                            }
-                                          >
-                                            <li
-                                              style={{ listStyleType: "disc" }}
+                                              <li
+                                                style={{
+                                                  listStyleType: "disc",
+                                                }}
+                                              >
+                                                {translate("Region Types")}
+                                              </li>
+                                            </Nav.Link>
+                                          ) : (
+                                            ""
+                                          )}
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "site"
+                                          ) ? (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                // (window.location.href = "zones")
+                                                navigate("/sites")
+                                              }
+                                              className={
+                                                path === "/sites"
+                                                  ? "active"
+                                                  : ""
+                                              }
                                             >
-                                              {translate("Sites")}
-                                            </li>
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
-                                        {CheckIsItAccessible("view", "site") ? (
-                                          <Nav.Link
-                                            onClick={() =>
-                                              // (window.location.href = "zones")
-                                              navigate("/sitestypes")
-                                            }
-                                            className={
-                                              path === "/sitestypes"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            <li
-                                              style={{ listStyleType: "disc" }}
+                                              <li
+                                                style={{
+                                                  listStyleType: "disc",
+                                                }}
+                                              >
+                                                {translate("Sites")}
+                                              </li>
+                                            </Nav.Link>
+                                          ) : (
+                                            ""
+                                          )}
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "site"
+                                          ) ? (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                // (window.location.href = "zones")
+                                                navigate("/sitestypes")
+                                              }
+                                              className={
+                                                path === "/sitestypes"
+                                                  ? "active"
+                                                  : ""
+                                              }
                                             >
-                                              {translate("Sites Types")}
-                                            </li>
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
+                                              <li
+                                                style={{
+                                                  listStyleType: "disc",
+                                                }}
+                                              >
+                                                {translate("Sites Types")}
+                                              </li>
+                                            </Nav.Link>
+                                          ) : (
+                                            ""
+                                          )}
 
-                                        {CheckIsItAccessible(
-                                          "view",
-                                          "location"
-                                        ) ? (
-                                          <Nav.Link
-                                            onClick={() =>
-                                              navigate("/location")
-                                            }
-                                            className={
-                                              path === "/location"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            <li
-                                              style={{ listStyleType: "disc" }}
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "location"
+                                          ) ? (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                navigate("/location")
+                                              }
+                                              className={
+                                                path === "/location"
+                                                  ? "active"
+                                                  : ""
+                                              }
                                             >
-                                              {translate("Location")}{" "}
-                                            </li>
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
-                                        {CheckIsItAccessible(
-                                          "view",
-                                          "locationtype"
-                                        ) ? (
-                                          <Nav.Link
-                                            onClick={() =>
-                                              navigate("/locationtypes")
-                                            }
-                                            className={
-                                              path === "/locationtypes"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            <li
-                                              style={{ listStyleType: "disc" }}
+                                              <li
+                                                style={{
+                                                  listStyleType: "disc",
+                                                }}
+                                              >
+                                                {translate("Location")}{" "}
+                                              </li>
+                                            </Nav.Link>
+                                          ) : (
+                                            ""
+                                          )}
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "locationtype"
+                                          ) ? (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                navigate("/locationtypes")
+                                              }
+                                              className={
+                                                path === "/locationtypes"
+                                                  ? "active"
+                                                  : ""
+                                              }
                                             >
-                                              {translate("Location Types")}{" "}
-                                            </li>
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
-                                        {/* {CheckIsItAccessible(
+                                              <li
+                                                style={{
+                                                  listStyleType: "disc",
+                                                }}
+                                              >
+                                                {translate("Location Types")}{" "}
+                                              </li>
+                                            </Nav.Link>
+                                          ) : (
+                                            ""
+                                          )}
+                                          {/* {CheckIsItAccessible(
                                           "view",
                                           "locationgroup"
                                         ) ? (
@@ -1431,273 +1509,204 @@ const SideBar = () => {
                                         ) : (
                                           ""
                                         )} */}
-                                      </Nav>
-                                    </Accordion.Body>
-                                  </Accordion.Item>
-                                  {
-                                    // (localStorage.getItem("role") ===
-                                    //   "admin" || localStorage.getItem("role") ===
-                                    //   "serviceProvider" || localStorage.getItem("role") ===
-                                    //   "serviceProviderAdmin") &&
-                                    //   (
-                                    CheckIsItAccessible("view", "customer") ||
+                                        </Nav>
+                                      </Accordion.Body>
+                                    </Accordion.Item>
+                                    {CheckIsItAccessible("view", "vehicle") ||
                                     CheckIsItAccessible(
                                       "view",
-                                      "customer_type"
-                                    ) ? (
-                                      // )
-                                      <Accordion.Item eventKey="1">
+                                      "vehiclegroup"
+                                    ) ||
+                                    CheckIsItAccessible("view", "driver") ? (
+                                      <Accordion.Item eventKey="2">
                                         <Accordion.Header>
-                                          {/* <TiGroup /> */}
-                                          <img src={listicon6} alt="" />
-                                          <Nav.Link
-                                            // onClick={() => navigate("/customers")}
-                                            className={
-                                              path === "/customers"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            {translate("Customers")}
-                                          </Nav.Link>
+                                          <img src={listicon7} alt="" />
+                                          {translate("Fleet")}
                                         </Accordion.Header>
                                         <Accordion.Body>
-                                          {CheckIsItAccessible(
-                                            "view",
-                                            "customer"
-                                          ) ? (
-                                            <Nav className="">
+                                          <Nav className="">
+                                            {CheckIsItAccessible(
+                                              "view",
+                                              "vehicle"
+                                            ) ? (
                                               <Nav.Link
                                                 onClick={() =>
-                                                  navigate("/customers")
+                                                  navigate("/vehicles")
                                                 }
                                                 className={
-                                                  path === "/customers"
+                                                  path === "/vehicles"
                                                     ? "active"
                                                     : ""
                                                 }
                                               >
-                                                {translate("Customers")}
+                                                {translate("Vehicles")}
                                               </Nav.Link>
-                                            </Nav>
-                                          ) : (
-                                            ""
-                                          )}
-                                          {CheckIsItAccessible(
-                                            "view",
-                                            "customer_type"
-                                          ) ? (
-                                            <Nav className="">
+                                            ) : (
+                                              ""
+                                            )}
+                                            <Nav.Link
+                                              onClick={() =>
+                                                navigate("/vehiclesTypes")
+                                              }
+                                              className={
+                                                path === "/vehiclesTypes"
+                                                  ? "active"
+                                                  : ""
+                                              }
+                                            >
+                                              <li>
+                                                {translate("Vehicles Types")}{" "}
+                                              </li>
+                                            </Nav.Link>
+                                            {CheckIsItAccessible(
+                                              "view",
+                                              "vehiclegroup"
+                                            ) ? (
                                               <Nav.Link
                                                 onClick={() =>
-                                                  navigate("/customertypes")
+                                                  navigate("/vehicleGroups")
                                                 }
                                                 className={
-                                                  path === "/customertypes"
+                                                  path === "/vehicleGroups"
                                                     ? "active"
                                                     : ""
                                                 }
                                               >
-                                                {translate("Customers Type")}
+                                                {translate("Vehicle Groups")}
                                               </Nav.Link>
-                                            </Nav>
-                                          ) : (
-                                            ""
-                                          )}
+                                            ) : (
+                                              ""
+                                            )}
+                                            {CheckIsItAccessible(
+                                              "view",
+                                              "driver"
+                                            ) ? (
+                                              <Nav.Link
+                                                onClick={() =>
+                                                  navigate("/drivers")
+                                                }
+                                                className={
+                                                  path === "/drivers"
+                                                    ? "active"
+                                                    : ""
+                                                }
+                                              >
+                                                {translate("Drivers")}
+                                              </Nav.Link>
+                                            ) : (
+                                              ""
+                                            )}
+                                          </Nav>
                                         </Accordion.Body>
                                       </Accordion.Item>
                                     ) : (
                                       ""
-                                    )
-                                  }
-                                  {CheckIsItAccessible("view", "vehicle") ||
-                                  CheckIsItAccessible("view", "vehiclegroup") ||
-                                  CheckIsItAccessible("view", "driver") ? (
-                                    <Accordion.Item eventKey="2">
-                                      <Accordion.Header>
-                                        <img src={listicon7} alt="" />
-                                        {translate("Fleet")}
-                                      </Accordion.Header>
-                                      <Accordion.Body>
-                                        <Nav className="">
-                                          {CheckIsItAccessible(
-                                            "view",
-                                            "vehicle"
-                                          ) ? (
-                                            <Nav.Link
-                                              onClick={() =>
-                                                navigate("/vehicles")
-                                              }
-                                              className={
-                                                path === "/vehicles"
-                                                  ? "active"
-                                                  : ""
-                                              }
-                                            >
-                                              {translate("Vehicles")}
-                                            </Nav.Link>
-                                          ) : (
-                                            ""
-                                          )}
-                                          <Nav.Link
-                                            onClick={() =>
-                                              navigate("/vehiclesTypes")
-                                            }
-                                            className={
-                                              path === "/vehiclesTypes"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            <li>
-                                              {translate("Vehicles Types")}{" "}
-                                            </li>
-                                          </Nav.Link>
-                                          {CheckIsItAccessible(
-                                            "view",
-                                            "vehiclegroup"
-                                          ) ? (
-                                            <Nav.Link
-                                              onClick={() =>
-                                                navigate("/vehicleGroups")
-                                              }
-                                              className={
-                                                path === "/vehicleGroups"
-                                                  ? "active"
-                                                  : ""
-                                              }
-                                            >
-                                              {translate("Vehicle Groups")}
-                                            </Nav.Link>
-                                          ) : (
-                                            ""
-                                          )}
-                                          {CheckIsItAccessible(
-                                            "view",
-                                            "driver"
-                                          ) ? (
-                                            <Nav.Link
-                                              onClick={() =>
-                                                navigate("/drivers")
-                                              }
-                                              className={
-                                                path === "/drivers"
-                                                  ? "active"
-                                                  : ""
-                                              }
-                                            >
-                                              {translate("Drivers")}
-                                            </Nav.Link>
-                                          ) : (
-                                            ""
-                                          )}
-                                        </Nav>
-                                      </Accordion.Body>
-                                    </Accordion.Item>
-                                  ) : (
-                                    ""
-                                  )}
-                                  {(CheckIsItAccessible("view", "container") ||
-                                    CheckIsItAccessible(
+                                    )}
+                                    {(CheckIsItAccessible(
                                       "view",
-                                      "containergroup"
+                                      "container"
                                     ) ||
-                                    CheckIsItAccessible(
-                                      "view",
-                                      "containertype"
-                                    )) && (
-                                    <Accordion.Item eventKey="3">
-                                      <Accordion.Header>
-                                        <img
-                                          src={listicon15}
-                                          style={{ height: "14px" }}
-                                          alt=""
-                                        />
-                                        {translate("Containers")}
-                                      </Accordion.Header>
-                                      <Accordion.Body>
-                                        <Nav className="">
-                                          {CheckIsItAccessible(
-                                            "view",
-                                            "container"
-                                          ) && (
-                                            <Nav.Link
-                                              onClick={() =>
-                                                navigate("/container")
-                                              }
-                                              className={
-                                                path === "/container"
-                                                  ? "active"
-                                                  : ""
-                                              }
-                                            >
-                                              {translate("Containers_1")}{" "}
-                                            </Nav.Link>
-                                          )}
-                                          {CheckIsItAccessible(
-                                            "view",
-                                            "containertype"
-                                          ) && (
-                                            <Nav.Link
-                                              onClick={() =>
-                                                navigate("/containerType")
-                                              }
-                                              className={
-                                                path === "/containerType"
-                                                  ? "active"
-                                                  : ""
-                                              }
-                                            >
-                                              {translate("Container Types")}{" "}
-                                            </Nav.Link>
-                                          )}
-                                          {CheckIsItAccessible(
-                                            "view",
-                                            "containergroup"
-                                          ) && (
-                                            <Nav.Link
-                                              onClick={() =>
-                                                navigate("/containerGroup")
-                                              }
-                                              className={
-                                                path === "/containerGroup"
-                                                  ? "active"
-                                                  : ""
-                                              }
-                                            >
-                                              {translate("Container Groups")}{" "}
-                                            </Nav.Link>
-                                          )}
-                                        </Nav>
-                                      </Accordion.Body>
-                                    </Accordion.Item>
-                                  )}
-                                </Accordion>
-                              </div>
-                              {(CheckIsItAccessible("view", "object") ||
-                                CheckIsItAccessible("view", "city")) &&
-                              localStorage.getItem("role") === "admin" ? (
-                                <p
-                                  style={{
-                                    textAlign:
-                                      localStorage.getItem("language") === "he"
-                                        ? "right"
-                                        : "left",
-                                  }}
-                                >
-                                  {" "}
-                                  {translate("Setting & Configuration")}
-                                </p>
-                              ) : (
-                                ""
-                              )}
-                              <div className="subMenu-List">
-                                <Accordion
-                                  defaultActiveKey={getDefaultActiveKey(
-                                    "OBJECTS"
-                                  )}
-                                >
-                                  {/* {localStorage.getItem("role") === "admin" &&
+                                      CheckIsItAccessible(
+                                        "view",
+                                        "containergroup"
+                                      ) ||
+                                      CheckIsItAccessible(
+                                        "view",
+                                        "containertype"
+                                      )) && (
+                                      <Accordion.Item eventKey="3">
+                                        <Accordion.Header>
+                                          <img
+                                            src={listicon15}
+                                            style={{ height: "14px" }}
+                                            alt=""
+                                          />
+                                          {translate("Containers")}
+                                        </Accordion.Header>
+                                        <Accordion.Body>
+                                          <Nav className="">
+                                            {CheckIsItAccessible(
+                                              "view",
+                                              "container"
+                                            ) && (
+                                              <Nav.Link
+                                                onClick={() =>
+                                                  navigate("/container")
+                                                }
+                                                className={
+                                                  path === "/container"
+                                                    ? "active"
+                                                    : ""
+                                                }
+                                              >
+                                                {translate("Containers_1")}{" "}
+                                              </Nav.Link>
+                                            )}
+                                            {CheckIsItAccessible(
+                                              "view",
+                                              "containertype"
+                                            ) && (
+                                              <Nav.Link
+                                                onClick={() =>
+                                                  navigate("/containerType")
+                                                }
+                                                className={
+                                                  path === "/containerType"
+                                                    ? "active"
+                                                    : ""
+                                                }
+                                              >
+                                                {translate("Container Types")}{" "}
+                                              </Nav.Link>
+                                            )}
+                                            {CheckIsItAccessible(
+                                              "view",
+                                              "containergroup"
+                                            ) && (
+                                              <Nav.Link
+                                                onClick={() =>
+                                                  navigate("/containerGroup")
+                                                }
+                                                className={
+                                                  path === "/containerGroup"
+                                                    ? "active"
+                                                    : ""
+                                                }
+                                              >
+                                                {translate("Container Groups")}{" "}
+                                              </Nav.Link>
+                                            )}
+                                          </Nav>
+                                        </Accordion.Body>
+                                      </Accordion.Item>
+                                    )}
+                                  </Accordion>
+                                </div>
+                                {(CheckIsItAccessible("view", "object") ||
+                                  CheckIsItAccessible("view", "city")) &&
+                                localStorage.getItem("role") === "admin" ? (
+                                  <p
+                                    style={{
+                                      textAlign:
+                                        localStorage.getItem("language") ===
+                                        "he"
+                                          ? "right"
+                                          : "left",
+                                    }}
+                                  >
+                                    {" "}
+                                    {translate("Setting & Configuration")}
+                                  </p>
+                                ) : (
+                                  ""
+                                )}
+                                <div className="subMenu-List">
+                                  <Accordion
+                                    defaultActiveKey={getDefaultActiveKey(
+                                      "OBJECTS"
+                                    )}
+                                  >
+                                    {/* {localStorage.getItem("role") === "admin" &&
                                       (CheckIsItAccessible("menu", "object") ||
                                         CheckIsItAccessible(
                                           "menu",
@@ -1781,68 +1790,67 @@ const SideBar = () => {
                                     ) : (
                                       ""
                                     )} */}
-                                </Accordion>
+                                  </Accordion>
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        )}
+                          )}
                       </div>
                     ) : path === "/users" ||
                       path === "/roles" ||
                       (path.indexOf("userdetail") !== -1 &&
-                        path !== "/driver-dashboard") ? (
-                      <>
+                        path !== "/driver-dashboard" &&
+                        path !== "/customertypes") ? (
+                      <div
+                        className="sidebar-view"
+                        style={getLanguageBasedAlignmentTable()}
+                      >
                         <div
-                          className="sidebar-view"
+                          className="sidebar-view-page-title"
                           style={getLanguageBasedAlignmentTable()}
                         >
-                          <div
-                            className="sidebar-view-page-title"
-                            style={getLanguageBasedAlignmentTable()}
-                          >
-                            <h6>{translate("Users Management")}</h6>
-                          </div>
-                          <div className="sidebar-view-sub-menu">
-                            <div className="subMenu-List">
-                              <Accordion defaultActiveKey="1">
-                                <Accordion.Item eventKey="1">
-                                  <Accordion.Header>
-                                    {/* <TiGroup /> */}
-                                    <img src={listicon6} alt="" />
-                                    <Nav.Link>
-                                      {translate("Users & Roles")}
+                          <h6>{translate("Users Management")}</h6>
+                        </div>
+                        <div className="sidebar-view-sub-menu">
+                          <div className="subMenu-List">
+                            <Accordion defaultActiveKey="1">
+                              <Accordion.Item eventKey="1">
+                                <Accordion.Header>
+                                  {/* <TiGroup /> */}
+                                  <img src={listicon6} alt="" />
+                                  <Nav.Link>
+                                    {translate("Users & Roles")}
+                                  </Nav.Link>
+                                </Accordion.Header>
+                                <Accordion.Body>
+                                  <Nav className="">
+                                    <Nav.Link
+                                      onClick={() => navigate("/users")}
+                                      className={
+                                        path === "/users" ? "active" : ""
+                                      }
+                                    >
+                                      {translate("User List")}
                                     </Nav.Link>
-                                  </Accordion.Header>
-                                  <Accordion.Body>
+                                  </Nav>
+                                  {CheckIsItAccessible("view", "role") && (
                                     <Nav className="">
                                       <Nav.Link
-                                        onClick={() => navigate("/users")}
+                                        onClick={() => navigate("/roles")}
                                         className={
-                                          path === "/users" ? "active" : ""
+                                          path === "/roles" ? "active" : ""
                                         }
                                       >
-                                        {translate("User List")}
+                                        {translate("Roles List")}
                                       </Nav.Link>
                                     </Nav>
-                                    {CheckIsItAccessible("view", "role") && (
-                                      <Nav className="">
-                                        <Nav.Link
-                                          onClick={() => navigate("/roles")}
-                                          className={
-                                            path === "/roles" ? "active" : ""
-                                          }
-                                        >
-                                          {translate("Roles List")}
-                                        </Nav.Link>
-                                      </Nav>
-                                    )}
-                                  </Accordion.Body>
-                                </Accordion.Item>
-                              </Accordion>
-                            </div>
+                                  )}
+                                </Accordion.Body>
+                              </Accordion.Item>
+                            </Accordion>
                           </div>
                         </div>
-                      </>
+                      </div>
                     ) : path === "/driver-dashboard" ? (
                       <>
                         <div
@@ -1920,6 +1928,123 @@ const SideBar = () => {
                     ) : (
                       ""
                     )}
+                    {(path === "/customers" || path === "/customertypes") && (
+                      <div className="sidebar-view">
+                        <div
+                          className="sidebar-view-page-title"
+                          style={getLanguageBasedAlignmentTable()}
+                        >
+                          <h6
+                            style={{
+                              textAlign:
+                                localStorage.getItem("language") === "he"
+                                  ? "right"
+                                  : "left",
+                            }}
+                          >
+                            {translate("Configuration")}
+                          </h6>
+                        </div>
+                        <div className="sidebar-view-sub-menu">
+                          {localStorage.getItem("role") === "admin" && (
+                            <p
+                              style={{
+                                textAlign:
+                                  localStorage.getItem("language") === "he"
+                                    ? "right"
+                                    : "left",
+                              }}
+                            >
+                              {translate("Fleet & Customers Management")}
+                            </p>
+                          )}
+                          <div
+                            className={`subMenu-List ${
+                              localStorage.getItem("language") === "he"
+                                ? "rtl"
+                                : ""
+                            }`}
+                          >
+                            <Accordion
+                              defaultActiveKey={getDefaultActiveKey(
+                                "MANAGEMENT"
+                              )}
+                            >
+                              {
+                                <Accordion.Item eventKey="1">
+                                  <Accordion.Header>
+                                    <img src={listicon6} alt="" />
+                                    <Nav.Link
+                                      className={
+                                        path === "/customers" ? "active" : ""
+                                      }
+                                    >
+                                      {translate("Customers")}
+                                    </Nav.Link>
+                                  </Accordion.Header>
+                                  <Accordion.Body>
+                                    {CheckIsItAccessible("view", "customer") ? (
+                                      <Nav className="">
+                                        <Nav.Link
+                                          onClick={() => navigate("/customers")}
+                                          className={
+                                            path === "/customers"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Customers_List")}
+                                        </Nav.Link>
+                                      </Nav>
+                                    ) : (
+                                      ""
+                                    )}
+                                    {CheckIsItAccessible(
+                                      "view",
+                                      "customer_type"
+                                    ) ? (
+                                      <Nav className="">
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/customertypes")
+                                          }
+                                          className={
+                                            path === "/customertypes"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Customers Type")}
+                                        </Nav.Link>
+                                      </Nav>
+                                    ) : (
+                                      ""
+                                    )}
+                                  </Accordion.Body>
+                                </Accordion.Item>
+                              }
+                            </Accordion>
+                          </div>
+                          {(CheckIsItAccessible("view", "object") ||
+                            CheckIsItAccessible("view", "city")) &&
+                          localStorage.getItem("role") === "admin" ? (
+                            <p
+                              style={{
+                                textAlign:
+                                  localStorage.getItem("language") === "he"
+                                    ? "right"
+                                    : "left",
+                              }}
+                            >
+                              {" "}
+                              {translate("Setting & Configuration")}
+                            </p>
+                          ) : (
+                            ""
+                          )}
+                        </div>
+                      </div>
+                    )}
                     {(path === "/myprofile" || path === "/generalSettings") && (
                       <>
                         <div
@@ -1967,7 +2092,7 @@ const SideBar = () => {
                         </div>
                       </>
                     )}
-                    {(path === "/admin/setup" || path === "/admin/general") && (
+                    {path.includes("/admin/") && (
                       <>
                         <div
                           className="sidebar-view"
@@ -1977,35 +2102,151 @@ const SideBar = () => {
                             <h6>{translate("Admin Dashboard")}</h6>
                           </div>
                           <div className="sidebar-view-sub-menu">
-                            <div className="subMenu-List">
-                              <Accordion defaultActiveKey="2">
-                                <Accordion.Item eventKey="1">
-                                  <Nav className="profile-menu">
-                                    <Nav.Link
+                            <div
+                              className="subMenu-List"
+                              style={{ padding: "0 0 0 36px " }}
+                            >
+                              <Accordion
+                                defaultActiveKey={getDefaultActiveKey(
+                                  "MANAGEMENT"
+                                )}
+                              >
+                                {
+                                  <Accordion.Item eventKey="1">
+                                    <Accordion.Header
                                       onClick={() => navigate("/admin/setup")}
-                                      className={
-                                        path === "/admin/setup" ? "active" : ""
-                                      }
                                     >
                                       <img
                                         src={basic_setup}
                                         alt="basic_setup"
                                       />
                                       {translate("Basic Setup")}
-                                    </Nav.Link>
-                                    <Nav.Link
+                                    </Accordion.Header>
+                                    <Accordion.Body>
+                                      <Nav
+                                        className=""
+                                        style={{ textAlign: "left" }}
+                                      >
+                                        <Nav.Link
+                                          onClick={() => navigate("/admin/sla")}
+                                          className={
+                                            path === "/admin/sla"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("SLAs")} {"(3)"}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/contract/list")
+                                          }
+                                          className={
+                                            path === "/admin/contract/list"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Contracts")} {"(3)"}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/customfields")
+                                          }
+                                          className={
+                                            path === "/admin/customfields"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Custom Fields")}{" "}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/contract")
+                                          }
+                                          className={
+                                            path === "/admin/contract"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Contract Rates")}{" "}
+                                        </Nav.Link>
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/customers")
+                                          }
+                                          className={
+                                            path === "/admin/customers"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Customers")}{" "}
+                                        </Nav.Link>
+                                      </Nav>
+                                    </Accordion.Body>
+                                  </Accordion.Item>
+                                }
+                                {
+                                  <Accordion.Item eventKey="2">
+                                    <Accordion.Header
                                       onClick={() => navigate("/admin/general")}
-                                      className={
-                                        path === "/admin/general"
-                                          ? "active"
-                                          : ""
-                                      }
                                     >
                                       <img src={tune} alt="tune" />
                                       {translate("General")}
-                                    </Nav.Link>
-                                  </Nav>
-                                </Accordion.Item>
+                                    </Accordion.Header>
+                                    <Accordion.Body>
+                                      <Nav
+                                        className=""
+                                        style={{ textAlign: "left" }}
+                                      >
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/white")
+                                          }
+                                          className={
+                                            path === "/admin/white"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("White label")} {""}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/roles")
+                                          }
+                                          className={
+                                            path === "/admin/roles"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Roles")} {""}
+                                        </Nav.Link>
+
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/admin/subscription")
+                                          }
+                                          className={
+                                            path === "/admin/subscription"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          {translate("Subscription")}{" "}
+                                        </Nav.Link>
+                                      </Nav>
+                                    </Accordion.Body>
+                                  </Accordion.Item>
+                                }
                               </Accordion>
                             </div>
                           </div>

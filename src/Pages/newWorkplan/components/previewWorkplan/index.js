@@ -91,7 +91,8 @@ function BootstrapDialogTitle(props) {
           onClick={onClose}
           sx={{
             position: "absolute",
-            right: 8,
+            right: localStorage.getItem("language") === "he" ? "unset" : 8,
+            left: localStorage.getItem("language") === "he" ? 8 : "unset",
             top: 8,
             color: (theme) => theme.palette.grey[500],
           }}
@@ -205,7 +206,8 @@ const AccordionSummary1 = styled((props) => <MuiAccordionSummary {...props} />)(
       backgroundColor: "grey",
       height: "2px",
       position: "absolute",
-      left: "0",
+      left:localStorage.getItem('language') === 'he' ? 'unset': "0",
+      right:localStorage.getItem('language') === 'he' ? '0': "unset",
       bottom: "0",
     },
   })
@@ -252,6 +254,7 @@ function PreviewWorkplan() {
     wasteOrigin,
     dashboardType,
     dynamicUpdate,
+    update_type
   } = useSelector((state) => state.workplanReducer);
 
   const { expandStatus } = useSelector((state) => state.newWorkplanReducer);
@@ -694,7 +697,8 @@ function PreviewWorkplan() {
                   <Typography>{translate("Where")}</Typography>
                   <Typography
                     sx={{
-                      marginLeft: "auto",
+                      marginLeft: localStorage.getItem('language') === 'he' ?'unset' : "auto",
+                      marginRight: localStorage.getItem('language') === 'he' ?'auto' : "unset",
 
                       fontSize: "15px",
                     }}
@@ -1203,6 +1207,7 @@ function PreviewWorkplan() {
                     cursor: "pointer",
                     display: "flex",
                     alignItems: "center",
+                    direction: "ltr",
                   }}
                 >
                   {true && (
@@ -1220,7 +1225,7 @@ function PreviewWorkplan() {
                 </Typography>
               </Box>
               <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              { ((editWorkplan && editWorkplan?.disable_action === false) || !editWorkplan) && <Typography
+              { ((editWorkplan  ) || !editWorkplan) && <Typography
                   sx={{
                     height: "40px",
                     borderRadius: "40px",
@@ -1242,7 +1247,7 @@ function PreviewWorkplan() {
                   )}
                   {translate("Save and execute")}
                 </Typography>}
-              {((editWorkplan && editWorkplan?.disable_action === false) || !editWorkplan)  &&  <Typography
+              {((editWorkplan   ) || !editWorkplan)  &&  <Typography
                   sx={{
                     height: "40px",
                     borderRadius: "40px",
@@ -1264,25 +1269,8 @@ function PreviewWorkplan() {
                   )}
                   {translate("Save to My List")}
                 </Typography>}
-                <Typography
-                  sx={{
-                    height: "40px",
-                    borderRadius: "40px",
-                    padding: "8px 16px 8px 21px",
-                    backgroundColor: !editWorkplan ? "#F0EBFB" : "#7239EA",
-
-                    cursor: !editWorkplan ? "not-allowed" : "pointer",
-                    pointerEvents: !editWorkplan ? "none" : "auto",
-                    color: "white",
-                  }}
-                  onClick={() => {
-                    setOpenExecute(true);
-                  }}
-                >
-                  {" "}
-                  <img src={chargerSvg} alt="charger" />
-                  {translate("Execute Now")}
-                </Typography>
+               
+               
               </Box>
             </Box>
           </Box>
@@ -1293,6 +1281,10 @@ function PreviewWorkplan() {
               onClose={handleClose}
               aria-labelledby="customized-dialog-title"
               open={open}
+              style={{
+                direction:
+                  localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+              }}
             >
               <BootstrapDialogTitle
                 id="customized-dialog-title"
@@ -1302,7 +1294,13 @@ function PreviewWorkplan() {
                   ? translate("Save Workplan")
                   : translate("Add Workplan to list")}
               </BootstrapDialogTitle>
-              <DialogContent dividers>
+              <DialogContent
+                style={{
+                  direction:
+                    localStorage.getItem("language") === "he" ? "rtl" : "ltr",
+                }}
+                dividers
+              >
                 <Typography sx={{ fontSize: "14px", margin: "1rem 0" }}>
                   {" "}
                   {translate("Workplan Name")}
@@ -1348,6 +1346,29 @@ function PreviewWorkplan() {
                   </Box>
                   <Typography sx={{ fontSize: "14px" }}>Dynamic</Typography>
                 </Box>
+               {editWorkplan && <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "3px",
+                    margin:'12px 7px'
+                  }}
+                >
+                  <Typography sx={{ fontSize: "14px" }}>Graceful Update</Typography>
+                  <Box>
+                    <Switch
+                      checked={update_type === 'FORCE'}
+                      onClick={() =>
+                        dispatch(
+                          setWorkplanAllFilter({
+                            update_type:update_type === 'GRACEFUL' ? 'FORCE' : 'GRACEFUL',
+                          })
+                        )
+                      }
+                    />
+                  </Box>
+                  <Typography sx={{ fontSize: "14px" }}>Force Update</Typography>
+                </Box>}
                 <button
                   className="btn btn-success"
                   autoFocus
@@ -1384,31 +1405,28 @@ function PreviewWorkplan() {
                   {translate("Workplan Name")}
                 </Typography>
 
-                
-                  <Box sx={{ display: "flex", gap: "1rem" }}>
-                    <StyledTextField
-                      placeholder={translate("Workplan")}
-                      value={wpName}
-                      onChange={(e) => {
-                        if (containsForbiddenSymbols(e.target.value)) {
-                          toast.error(
-                            translate(
-                              "Forbidden symbol detected in name. Please remove it"
-                            )
-                          );
-                        }
-                        setWPName(e.target.value);
-                      }}
-                      sx={{ flex: "1" }}
-                    ></StyledTextField>
-                   
-                  </Box>
-                  <Box
+                <Box sx={{ display: "flex", gap: "1rem" }}>
+                  <StyledTextField
+                    placeholder={translate("Workplan")}
+                    value={wpName}
+                    onChange={(e) => {
+                      if (containsForbiddenSymbols(e.target.value)) {
+                        toast.error(
+                          translate(
+                            "Forbidden symbol detected in name. Please remove it"
+                          )
+                        );
+                      }
+                      setWPName(e.target.value);
+                    }}
+                    sx={{ flex: "1" }}
+                  ></StyledTextField>
+                </Box>
+                <Box
                   sx={{
                     display: "flex",
                     alignItems: "center",
                     gap: "3px",
-                    margin:'12px 7px'
                   }}
                 >
                   <Typography sx={{ fontSize: "14px" }}>Static</Typography>
@@ -1426,23 +1444,48 @@ function PreviewWorkplan() {
                   </Box>
                   <Typography sx={{ fontSize: "14px" }}>Dynamic</Typography>
                 </Box>
-              {((editWorkplan && editWorkplan?.disable_action === false) || !editWorkplan) &&  <button
-                      className="btn btn-success"
-                      autoFocus
-                      disabled={loading}
-                      cursor={loading ? "not-allowed" : "pointer"}
-                      style={{
-                        padding: "0 1.3rem",
-                        backgroundColor: "#41C76D",
-                        color: "white",
-                      }}
-                      onClick={() => saveWorkplanAndExecute()}
-                    >
-                      {translate("Save and execute")}
-                    </button>}
+                {editWorkplan && <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "3px",
+                    margin:'12px 7px'
+                  }}
+                >
+                  <Typography sx={{ fontSize: "14px" }}>Graceful Update</Typography>
+                  <Box>
+                    <Switch
+                      checked={update_type === 'FORCE'}
+                      onClick={() =>
+                        dispatch(
+                          setWorkplanAllFilter({
+                            update_type:update_type === 'GRACEFUL' ? 'FORCE' : 'GRACEFUL',
+                          })
+                        )
+                      }
+                    />
+                  </Box>
+                  <Typography sx={{ fontSize: "14px" }}>Force Update</Typography>
+                </Box>}
+                {((editWorkplan ) || !editWorkplan) &&  <button
+                  className="btn btn-success"
+                  autoFocus
+                  disabled={loading}
+                  cursor={loading ? "not-allowed" : "pointer"}
+                  style={{
+                    padding: "0 1.3rem",
+                    backgroundColor: "#41C76D",
+                    color: "white",
+                  }}
+                  onClick={() => saveWorkplanStart()}
+                >
+                  {editWorkplan ? translate("Save") : translate("Add")}
+                </button>
+}
               </DialogContent>
             </BootstrapDialog>
           </div>
+      
         </>
       </LayoutContainer>
     </div>

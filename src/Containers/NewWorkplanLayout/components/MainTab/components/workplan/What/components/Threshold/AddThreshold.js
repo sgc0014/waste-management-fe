@@ -442,7 +442,7 @@ const ThresholdAdd = ({
                 onClick={(e) =>
                   handleThresholdChange(type?.value, "threshold_type")
                 }
-                title={type?.label}
+                title={translate(type?.label)}
                 active={threshold_type.includes(type?.value)}
               />
             </Box>
@@ -642,7 +642,7 @@ const ThresholdAdd = ({
                   onValueChange={(value) =>
                     handleThresholdChange(value, "threshold_value")
                   }
-                  customMinValue={50}
+                  customMinValue={30}
                   customMaxValue={100}
                   active={customFullness}
                 />

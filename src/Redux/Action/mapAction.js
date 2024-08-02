@@ -648,6 +648,7 @@ export const onFetchWorkplanStart =
               .map((el) => el?.id)
               
             : undefined;
+       
         const finalZone =
           Zones && Zones.length && city
             ? Zones
@@ -884,233 +885,47 @@ export const onFetchContainerStart =
        
         let containerMarker = null;
 
-          try {
-            const { data } = await axios1.post(
-              `/api/container/map_list_all_containers`,
-              {
-                type_ahead_string: searchContainer ? searchContainer : undefined,
-                search_keyword: containerHeadCells.filter(el => el?.visible).length !== 0 ?
-                  containerHeadCells.filter(el => el?.visible).map(el => (el?.id === 'CONTAINER_ID' ? 'IMEI' : el?.id === 'ADDRESS' ? 'CONTAINER_ADDRESS' : el?.id)) :
-                  [
-                    "IMEI",
-                    "ADDRESS",
-                    "SENSOR_ID",
-                    "SITE",
-                    "CITY",
-                    "ZONE",
-                    "REGION",
-                    "DESCRIPTION",
-                    "UPDATED_AT",
-                    "LAST_PICKUP_DATE",
-                    "CREATED_AT_DATE",
-                    "CONTAINER_TYPE",
-                    "CONTAINER_NAME",
-                    "DAYS",
-                    "ACTUAL_VOLUME",
-                    "LATITUDE",
-                    "LONGITUDE",
-                    "FULL_ALARM",
-                    "EMPTY_ALARM_THRESHOLD",
-                    "TAG_COLLECTED",
-                    "CONTAINER_ONLINE",
-                    "CONTAINER_OFFLINE",
-                    "IS_COLLECTED"],
-                city_list:
-                  searchMode === "city"
-                    ? searchValue === null
-                      ? "all"
-                      : "'" + searchValue + "'"
-                    : undefined ?? undefined,
-                    zone_id_list: searchMode === "zone" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                    city_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                    site_id:  searchMode === "site" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                    // plate_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                    region_id:  searchMode === "region" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                site:
-                  searchMode === "site"
-                    ? searchValue === null
-                      ? undefined
-                      : "'" + searchValue + "'"
-                    : undefined ?? undefined,
-                region:
-                  searchMode === "region"
-                    ? searchValue === null
-                      ? undefined
-                      : "'" + searchValue + "'"
-                    : undefined ?? undefined,
-                    zone:
-                    searchMode === "zone"
-                      ? searchValue === null
-                        ? undefined
-                        : "'" + searchValue + "'"
-                      : undefined ?? undefined,
-                container_offline:
-                  searchType && searchType.toLowerCase() === "offline"
-                    ? "1"
-                    : undefined,
-                container_online:
-                  searchType && searchType.toLowerCase() === "online"
-                    ? "1"
-                    : undefined,
-                container_collected:
-                  searchType && searchType.toLowerCase() === "collected"
-                    ? "1"
-                    : undefined,
-                container_not_collected:
-                  searchType && searchType === "notCollected" ? "1" : undefined,
-                page: 1,
-                offset: 999999,
-                containers_ids: finalContainerIds
-                  ? "'" + finalContainerIds + "'"
-                  : undefined,
-                occurence_from: dateFrom,
-                occurence_to: dateTo,
-                is_customer_admin: authState?.AuthData?.is_customer_admin,
-                is_customer_user_administrator:
-                  authState?.AuthData?.is_customer_administrator_user,
-                is_customer: authState?.AuthData?.is_customer,
-                user_id: authState?.AuthData?.user_id ?? undefined,
-                filter:
-                containerSelectedFill && !!containerSelectedFill.length
-                  ? containerSelectedFill.toUpperCase()
-                  : null,
-                  containerRangeSymbol:containerRangeSymbol ? containerRangeSymbol : null,
-                  containerRangeStartValue:containerRangeValue[0] ? containerRangeValue[0] : null,
-                  containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
-                  sort:orderBy,
-                  order,
-            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
-            listType:containerTab
-
-              }
-            );
-            containerMarker = data
-          } catch (error) {
-            console.log(error)
-          }
-          try {
-            const { data: containerLiftResponse } = await axios1.post(
-              `/api/container/list_all_containers`,
-              {
-                type_ahead_string: searchContainer ? searchContainer : undefined,
-                city_list:
-                  searchMode === "city"
-                    ? searchValue === null
-                      ? "all"
-                      : "'" + searchValue + "'"
-                    : undefined ?? undefined,
-                site:
-                  searchMode === "site"
-                    ? searchValue === null
-                      ? undefined
-                      : "'" + searchValue + "'"
-                    : undefined ?? undefined,
-                region:
-                  searchMode === "region"
-                    ? searchValue === null
-                      ? undefined
-                      : "'" + searchValue + "'"
-                    : undefined ?? undefined,
-                    zone:
-                    searchMode === "zone"
-                      ? searchValue === null
-                        ? undefined
-                        : "'" + searchValue + "'"
-                      : undefined ?? undefined,
-                      zone_id_list: searchMode === "zone" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                      city_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                      site_id:  searchMode === "site" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                      // plate_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                      region_id:  searchMode === "region" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                container_offline:
-                  searchType && searchType.toLowerCase() === "offline"
-                    ? "1"
-                    : undefined,
-                container_online:
-                  searchType && searchType.toLowerCase() === "online"
-                    ? "1"
-                    : undefined,
-                container_collected: "1",
-                page: 1,
-                offset: 999999,
-                containers_ids: finalContainerIds
-                  ? "'" + finalContainerIds + "'"
-                  : undefined,
-                occurence_from: dateFrom,
-                occurence_to: dateTo,
-                is_customer_admin: authState?.AuthData?.is_customer_admin,
-                is_customer_user_administrator:
-                  authState?.AuthData?.is_customer_administrator_user,
-                is_customer: authState?.AuthData?.is_customer,
-                user_id: authState?.AuthData?.user_id ?? undefined,
-                filter:
-                containerSelectedFill && !!containerSelectedFill.length
-                  ? containerSelectedFill.toUpperCase()
-                  : null,
-                containerRangeSymbol:containerRangeSymbol ? containerRangeSymbol : null,
-                containerRangeStartValue:containerRangeValue[0] ? containerRangeValue[0] : null,
-                containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
-                sort:orderBy,
-                order,
-            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
-            listType:containerTab
-
-              }
-            );
-            dispatch(setAllFilter({
-              containerLifts: containerLiftResponse?.data ?? []
-            }))
-          } catch (error) {
-            console.log(error)
-          }
-
-
         const { data } = await axios1.post(
-          `/api/container/list_all_containers`,
+          `/api/container/map_list_all_containers`,
           {
             type_ahead_string: searchContainer ? searchContainer : undefined,
-            search_keyword:
-              containerHeadCells.filter((el) => el?.visible).length !== 0
-                ? containerHeadCells
-                    .filter((el) => el?.visible)
-                    .map((el) =>
-                      el?.id === "CONTAINER_ID"
-                        ? "IMEI"
-                        : el?.id === "ADDRESS"
-                        ? "CONTAINER_ADDRESS"
-                        : el?.id
-                    )
-                : [
-                    "IMEI",
-                    "ADDRESS",
-                    "SENSOR_ID",
-                    "SITE",
-                    "CITY",
-                    "ZONE",
-                    "REGION",
-                    "DESCRIPTION",
-                    "UPDATED_AT",
-                    "LAST_PICKUP_DATE",
-                    "CREATED_AT_DATE",
-                    "CONTAINER_TYPE",
-                    "CONTAINER_NAME",
-                    "DAYS",
-                    "ACTUAL_VOLUME",
-                    "LATITUDE",
-                    "LONGITUDE",
-                    "FULL_ALARM",
-                    "EMPTY_ALARM_THRESHOLD",
-                    "TAG_COLLECTED",
-                    "CONTAINER_ONLINE",
-                    "CONTAINER_OFFLINE",
-                    "IS_COLLECTED",
-                  ],
+            search_keyword: containerHeadCells.filter(el => el?.visible).length !== 0 ?
+              containerHeadCells.filter(el => el?.visible).map(el => (el?.id === 'CONTAINER_ID' ? 'IMEI' : el?.id === 'ADDRESS' ? 'CONTAINER_ADDRESS' : el?.id)) :
+              [
+                "IMEI",
+                "ADDRESS",
+                "SENSOR_ID",
+                "SITE",
+                "CITY",
+                "ZONE",
+                "REGION",
+                "DESCRIPTION",
+                "UPDATED_AT",
+                "LAST_PICKUP_DATE",
+                "CREATED_AT_DATE",
+                "CONTAINER_TYPE",
+                "CONTAINER_NAME",
+                "DAYS",
+                "ACTUAL_VOLUME",
+                "LATITUDE",
+                "LONGITUDE",
+                "FULL_ALARM",
+                "EMPTY_ALARM_THRESHOLD",
+                "TAG_COLLECTED",
+                "CONTAINER_ONLINE",
+                "CONTAINER_OFFLINE",
+                "IS_COLLECTED"],
             city_list:
               searchMode === "city"
                 ? searchValue === null
                   ? "all"
                   : "'" + searchValue + "'"
                 : undefined ?? undefined,
+                zone_id_list: searchMode === "zone" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                city_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                site_id:  searchMode === "site" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                // plate_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
+                region_id:  searchMode === "region" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
             site:
               searchMode === "site"
                 ? searchValue === null
@@ -1129,11 +944,6 @@ export const onFetchContainerStart =
                     ? undefined
                     : "'" + searchValue + "'"
                   : undefined ?? undefined,
-                  zone_id_list: searchMode === "zone" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                  city_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                  site_id:  searchMode === "site" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                  // plate_id_list:  searchMode === "city" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
-                  region_id:  searchMode === "region" ? searchId ?  "'" + searchId + "'"  : undefined  : undefined ,
             container_offline:
               searchType && searchType.toLowerCase() === "offline"
                 ? "1"
@@ -1148,8 +958,8 @@ export const onFetchContainerStart =
                 : undefined,
             container_not_collected:
               searchType && searchType === "notCollected" ? "1" : undefined,
-            page: page,
-            offset: 10,
+            page: 1,
+            offset: 999999,
             containers_ids: finalContainerIds
               ? "'" + finalContainerIds + "'"
               : undefined,
@@ -1161,22 +971,26 @@ export const onFetchContainerStart =
             is_customer: authState?.AuthData?.is_customer,
             user_id: authState?.AuthData?.user_id ?? undefined,
             filter:
-              containerSelectedFill && !!containerSelectedFill.length
-                ? containerSelectedFill.toUpperCase()
-                : null,
-               
+            containerSelectedFill && !!containerSelectedFill.length
+              ? containerSelectedFill.toUpperCase()
+              : null,
               containerRangeSymbol:containerRangeSymbol ? containerRangeSymbol : null,
               containerRangeStartValue:containerRangeValue[0] ? containerRangeValue[0] : null,
               containerRangeEndValue:containerRangeValue[1] ? containerRangeValue[1] : null,
               sort:orderBy,
               order,
-            cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
-            listType:containerTab
-
+        cid:  authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
+        listType:containerTab,
+       
           }
         );
+        containerMarker = data?.data
+       console.log('containerMarker',containerMarker)
 
-        dispatch(fetchContainerSuccess(data, containerMarker?.data ?? []));
+        dispatch(setAllFilter({
+          containerLifts: containerMarker ?( containerMarker.filter(el => el?.IS_COLLECTED === 'COLLECTED') ?? []): []
+        }))
+        dispatch(fetchContainerSuccess(containerMarker,data?.count ));
       }
     } catch (error) {
       console.log("error", error);
@@ -1191,10 +1005,10 @@ export const fetchContainerStart = (value) => {
   };
 };
 
-export const fetchContainerSuccess = (value, containerMarker) => {
+export const fetchContainerSuccess = (data,count) => {
   return {
     type: FETCH_CONTAINER_LIST_SUCCESS,
-    payload: { ...value, containerMarker },
+    payload:{data,count},
   };
 };
 

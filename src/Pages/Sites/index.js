@@ -66,10 +66,13 @@ import {
 } from "@/Redux/Action/siteAction.js";
 import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction.js";
 import ListTab from "@/Components/ListTab.js";
+import useDocumentGeneration from "@/hooks/useDocumentGeneration.js";
 let PageSize = 10;
 
 function Location() {
   const dispatch = useDispatch();
+  const { generateDoc, pendingProcess } = useDocumentGeneration(`site_area/exportAllSitesCsv/`, `site_area/task_status/` ,`site_area/download_file/`);
+
 
   const { allLocationType, deleteLocationById } = useSelector(
     (state) => state.locationReducer
@@ -764,24 +767,20 @@ function Location() {
                       </div>
                     ) : (
                       <>
-                       <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          if (!exporting) {
-                            handleDownloadCsv(setExporting);
-                          }else{
-                            toast.error('Please wait, the report is being generated.');
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          disabled={pendingProcess}
+                          onClick={() => {
+                           generateDoc()
+                          }}
+                          style={{ justifyContent: "center" }}
+                          name={
+                            pendingProcess
+                              ? translate("Exporting")
+                              : translate("Export List")
                           }
-                        }}
-                        style={{justifyContent:'center'}}
-
-                        name={
-                          exporting
-                            ? translate("Exporting")
-                            : translate("Export List")
-                        }
-                      />
+                        />
                         {!isExpired && CheckIsItAccessible("add", "site") && (
                           <>
                             <CustomizedButton
@@ -844,7 +843,10 @@ function Location() {
                           {translate("Linked City")}
                         </th>
                         <th style={getLanguageBasedAlignmentTable()}>
-                          {translate("Linked Location")}
+                          {translate("Linked Zones")}
+                        </th>
+                        <th style={getLanguageBasedAlignmentTable()}>
+                          {translate("Linked Regions")}
                         </th>
 
                         {CheckIsItAccessible("menu", "customer") && (
@@ -895,13 +897,24 @@ function Location() {
                               </td>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="address-data">
-                                  {data.link_city ? data.link_city?.name : "-"}
+                                  {data.link_city &&
+                                    data.link_city
+                                      .map((el) => el?.name)
+                                      .join(", ")}
                                 </p>
                               </td>
                               <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="address-data">
-                                  {data.linked_locations &&
-                                    data.linked_locations
+                                {data.link_zone &&
+                                    data.link_zone
+                                      .map((el) => el?.name)
+                                      .join(", ")}
+                                </p>
+                              </td>
+                              <td style={getLanguageBasedAlignmentTable()}>
+                                <p className="address-data">
+                                  {data.link_region &&
+                                    data.link_region
                                       .map((el) => el?.name)
                                       .join(", ")}
                                 </p>

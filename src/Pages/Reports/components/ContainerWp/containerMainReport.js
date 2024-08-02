@@ -111,7 +111,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         visible:  true,
         sortKey: "WORK_PLAN_NAME",
       },
-     
+    
       {
         id: "CONTAINER_NAME",
         numeric: true,
@@ -157,14 +157,15 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         visible: true,
         sortKey: "CONTAINER_TYPE",
       },
+     
       {
-        id: "COLLECTED",
+        id: "COLLECTED_NOT_COLLECTED",
         numeric: true,
         disablePadding: false,
         sortable: true,
-        label: translate("COLLECTED"),
+        label: translate("COLLECTED / NOT COLLECTED"),
         visible: true,
-        sortKey: "COLLECTED",
+        sortKey: "COLLECTED_NOT_COLLECTED",
       },
       {
         id: "COLLECTION_REASON",

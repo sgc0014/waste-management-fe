@@ -87,6 +87,7 @@ export default function CardOverview({
   selectedCategory,
   selectedGroup,
   filterType = null,
+
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -104,10 +105,24 @@ export default function CardOverview({
     selectedWorkplan,
     placeCollected,
     placeNotCollected,
-    workplanPlanned
+    workplanPlanned,
   } = useSelector((state) => state.filterReducer);
   const { allWorkplanList } = useSelector((state) => state.workplanReducer);
+  const {
+    destinations,
+    zones,
+    containerSiteOptions,
+    containerTypeOptions,
+    vechiles,
+    driverOptions,
+    containerConnectivity,
+    selectedContainerConnectivity = [],
+  } = useSelector((state) => state.filterReducer);
 
+  
+  const { Sites } = useSelector((state) => state.siteReducer);
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { showSidebar = false } = useSelector((state) => state.uiReducer);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
   const [selectedCity, setSelectedCity] = React.useState([]);
@@ -196,6 +211,9 @@ export default function CardOverview({
     if (event.target.name === "workplan") {
       setStateWorkplan(typeof value === "string" ? value.split(",") : value);
     }
+    if (event.target.name === "workplan") {
+      setStateWorkplan(typeof value === "string" ? value.split(",") : value);
+    }
 
     if (filterType === null) {
       handleFilter(value, name);
@@ -267,7 +285,6 @@ export default function CardOverview({
   };
   const handleSave = () => {
     handleClose();
-
     dispatch(
       setAllFilter({
         selectedCity,
@@ -344,22 +361,6 @@ export default function CardOverview({
       }
     }
   };
-  console.log("chartClickEvent", name, data);
-
-  const {
-    destinations,
-    zones,
-    containerSiteOptions,
-    containerTypeOptions,
-    vechiles,
-    driverOptions,
-    containerConnectivity,
-    selectedContainerConnectivity,
-  } = useSelector((state) => state.filterReducer);
-
-  const { Sites } = useSelector((state) => state.siteReducer);
-  const { Region } = useSelector((state) => state.regionReducer);
-  const { showSidebar = false } = useSelector((state) => state.uiReducer);
 
   return (
     <Card

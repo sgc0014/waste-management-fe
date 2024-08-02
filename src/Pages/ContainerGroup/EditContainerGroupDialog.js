@@ -174,7 +174,7 @@ export const EditContainerGroupDialog = (props) => {
           await getAllContainerGroupList();
 
           props?.setSingleContainerGroup({});
-          toast.success("Container Type Updated Successfully!");
+          toast.success("Container Group Updated Successfully!");
         })
         .catch((err) => {
           toast.error(

@@ -81,11 +81,15 @@ export default function VehicleList({
     dispatch(
       onFetchContainerStart(searchValue, page, (page - 1) * 10, searchType)
     );
+    setPage(1)
   };
 
   React.useEffect(() => {
     const delayDebounceFn = setTimeout(() => {
+    setPage(1)
+
       dispatch(
+
         onFetchContainerStart(undefined, page, (page - 1) * 10, searchType)
       );
       // Send Axios request here
@@ -107,6 +111,7 @@ export default function VehicleList({
         containerPageData: true,
       })
     );
+    setPage(1)
 
     dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType));
   };
@@ -188,7 +193,6 @@ const CheckboxLabel = styled((props) => {
 export const VehicleCollapse = ({
   data,
   city,
-  page,
   total,
   type,
   setType,
@@ -199,20 +203,26 @@ export const VehicleCollapse = ({
   setHeadCells,
   setContainerSelectedFill,
   containerSelectedFill,
-  setPage
+  setPage,
+  page
 }) => {
   const dispatch = useDispatch();
   const [openDialog, setOpenDialog] = React.useState(false);
   const [pageEvents, setPageEvents] = React.useState(false);
   const [selectedFill, setSelectedFill] = React.useState(containerSelectedFill);
 
-  const handlePagination = (e, value) => {
-    console.log("value", value);
-    setPage(value)
-    dispatch(onFetchContainerStart(city, value, 10, type, search, orderBy,order));
+  const rowsPerPage = 10;
+
+  // Calculate the data for the current page
+  const paginatedData = data.slice((page - 1) * rowsPerPage, page * rowsPerPage);
+
+  // Handle page change
+  const handlePagination = (event, value) => {
+    setPage(value);
   };
 
-  const filteredData = data;
+
+
   const handleClickContainer = (data) => {
     dispatch(
       setAllFilter({
@@ -231,8 +241,9 @@ export const VehicleCollapse = ({
         containerPageData: true,
       })
     );
+    setPage(1)
 
-    dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType));
+    dispatch(onFetchContainerStart(city, 1, 10, newType));
   };
 
   const handleSelect = () => {
@@ -294,8 +305,10 @@ export const VehicleCollapse = ({
     const isAsc = orderBy === property && order === "asc";
     setOrder(isAsc ? "desc" : "asc");
     setOrderBy(property);
+    setPage(1)
+
     dispatch(
-      onFetchContainerStart(city, page, 10, type, search, property, isAsc ? "desc" : "asc")
+      onFetchContainerStart(city, 1, 10, type, search, property, isAsc ? "desc" : "asc")
     );
   };
   const { containerTab  } = useSelector(
@@ -305,8 +318,10 @@ export const VehicleCollapse = ({
     dispatch(setAllFilter({
       containerTab:tab
     }))
+    setPage(1)
+
     dispatch(
-      onFetchContainerStart(city, page, 10, type, search, orderBy,order,)
+      onFetchContainerStart(city, 1, 10, type, search, orderBy,order,)
     );
   }
 
@@ -613,6 +628,7 @@ export const VehicleCollapse = ({
                                         containerRangeValue: containerValue,
                                       })
                                     );
+                                    setPage(1)
                                     dispatch(onFetchContainerStart());
                                   }}
                                 >
@@ -681,8 +697,8 @@ export const VehicleCollapse = ({
             </TableRow>
           </TableHead>
           <TableBody>
-            {filteredData &&
-              filteredData?.map((data) => (
+            {paginatedData &&
+              paginatedData?.map((data) => (
                 <TableRow hover onClick={() => handleClickContainer(data)}>
                   {headCells
                     .filter((el) => el?.visible)
@@ -732,7 +748,13 @@ export const VehicleCollapse = ({
                           </Box>
                         </TableCell>
                       ) : (
-                        <TableCell>
+                        <TableCell
+                        style={{
+                          textAlign:
+                            localStorage.getItem("language") === "he"
+                              ? "right"
+                              : "left",
+                        }}>
                           <Box
                             display={"flex"}
                             alignItems={"center"}
@@ -759,6 +781,7 @@ export const VehicleCollapse = ({
           margin={"0 auto"}
         >
           <Pagination
+          page={page}
             onChange={handlePagination}
             size={"small"}
             count={Math.ceil(total / 10)}

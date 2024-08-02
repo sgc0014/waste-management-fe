@@ -599,7 +599,7 @@ function Zones() {
                                       {data.disable_action === false &&CheckIsItAccessible(
                                         'change',
                                         'sitetype'
-                                      ) && data?.disable_action === false (
+                                      ) && data?.disable_action === false &&(
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() => {

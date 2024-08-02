@@ -83,6 +83,7 @@ import { StyledCheckbox } from "@/Components/StyledCheckbox.js";
 import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction.js";
 import { getAllSitesWithLimitedData } from "@/Redux/Action/siteAction.js";
 import ListTab from "@/Components/ListTab.js";
+import useDocumentGeneration from "@/hooks/useDocumentGeneration.js";
 
 const Typography5 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -104,6 +105,8 @@ const CheckboxLabel = styled((props) => {
   textTransform: "uppercase",
 }));
 const ContainerList = () => {
+  const { generateDoc, pendingProcess } = useDocumentGeneration(`container/exportAllContainersCsv/`, `container/task_status/` ,`container/download_file/`);
+
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const dispatch = useDispatch();
   const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);
@@ -1002,25 +1005,20 @@ const ContainerList = () => {
                     </div>
                   ) : (
                     <div className="table-top-right">
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          if (!exporting) {
-                            handleDownloadContainerCsv(setExporting);
-                          } else {
-                            toast.error(
-                              "Please wait, the report is being generated."
-                            );
+                       <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          disabled={pendingProcess}
+                          onClick={() => {
+                           generateDoc()
+                          }}
+                          style={{ justifyContent: "center" }}
+                          name={
+                            pendingProcess
+                              ? translate("Exporting")
+                              : translate("Export List")
                           }
-                        }}
-                        style={{ justifyContent: "center" }}
-                        name={
-                          exporting
-                            ? translate("Exporting")
-                            : translate("Export List")
-                        }
-                      />
+                        />
                       {!isExpired &&
                         CheckIsItAccessible("add", "container") && (
                           <>

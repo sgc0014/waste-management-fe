@@ -163,7 +163,7 @@
   "Vehicle Performance": "ביצועי רכב",
   "Average Container": "מיכל ממוצע",
   "Containers Collected": "מיכלים נאספו",
-  "Total Containers": "סך הכל מיכל",
+  "Total Containers": "כלל כלי אצירה",
   "Container Volume": "נפח מיכל",
   "Container Weight": "משקל מיכל",
   "Container Status": "מצב כלי אצירה",
@@ -475,7 +475,7 @@
   "Save_to_Favorite_Dashboard": "שמור ללוח המסננים המועדפים",
   "Dashboard": "מסך ראשי",
   "DASHBOARD": "מסך ראשי",
-  "Favorite": "מעודף",
+  "Favorite": "הכנס שם",
   "Average Bin": "ממוצע פחים",
   "Avg": "ממוצע",
   "Average Lift": "ממוצע הנפות",
@@ -1244,7 +1244,6 @@
   "Last Name": "שם משפחה",
   "First Name Here": "שם פרטי",
   "Last Name Here": "שם משפחה",
-  "Select": "בחר",
   "Assign To Driver": "שייך לנהג",
   "Assign To Vehicle": "שייך לרכב",
   "Role": "הרשאה",
@@ -1277,7 +1276,7 @@
   "No data to display": "אין מידע להציג",
   "Select Type": "בחר סוג",
   "Select Region": "בחר מרחב",
-  "EMPTY": "מלא",
+  "EMPTY": "ריק",
   "Weight Collected": "סך הכל משקל",
   "Driver Filter": "מסנן נהג",
   "Vehicle Filter": "מסנן רכב",
@@ -1739,8 +1738,6 @@
   "Shared Places":"מקומות משותפים",
   "All Workplan":"כל תוכניות העבודה",
   "My Workplan":"תוכניות העבודה שלי",
-  "Shared Workplan":"תוכניות עבודה משותפות"
-
-
-
+  "Shared Workplan":"תוכניות עבודה משותפות",
+  "Customers_List": "רשימת לקוחות"
 }

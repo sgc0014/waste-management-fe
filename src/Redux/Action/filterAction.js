@@ -3868,7 +3868,7 @@ export const filterReport =
               "MAX_WASTE_HEIGHT",
               "MAX_WASTE_WEIGHT",
               "IMEI",
-              "COLLECTED",
+              "COLLECTED_NOT_COLLECTED",
               "COLLECTION_REASON",
               "DRIVER_NAME",
               "LICENSE_PLATE",
