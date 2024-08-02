@@ -736,6 +736,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             .map((d) => d?.collection_container_number ?? 0)
             .reduce((a, b) => a + b, 0)
         : 0,
+        update_type:workplanState?.editWorkplan ? workplanState?.update_type : undefined
     };
     if (workplanState?.editWorkplan) {
       const { data } = await axios3.patch(
@@ -1091,6 +1092,7 @@ export const saveWorkplanPolicySave =
             zones: [],
             regions: [],
             sites: [],
+
           };
 
       if (workplanState?.editWorkplanPolicy ?? quickEditPolicy) {
@@ -1124,6 +1126,8 @@ export const saveWorkplanPolicySave =
                 ? quickEditPolicy?.regions.map((d) => d?.id)
                 : [],
               sites: quickEditPolicy?.sites ? quickEditPolicy?.sites.map((d) => d?.id) : [],
+              update_type:workplanState?.policy_update_type
+
             }
           : {
               assigned_drivers:
@@ -1142,6 +1146,8 @@ export const saveWorkplanPolicySave =
                 workplanState?.assigned_containerRegion.map((d) => d?.id) ?? [],
               sites:
                 workplanState?.assigned_containerSite.map((d) => d?.id) ?? [],
+                update_type:workplanState?.policy_update_type
+
             };
 
         const { data } = await axios3.patch(
