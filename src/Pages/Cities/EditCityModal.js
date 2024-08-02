@@ -26,6 +26,8 @@ export const EditCityModal = ({
   const [CustomerOptions, setCustomerOptions] = useState([]);
   const [CityCustomer, setCityCustomer] = useState([]);
   const { allCustomer } = useSelector((state) => state.userReducer);
+  const authState = useSelector((state) => state.authReducer);
+
   useEffect(() => {
     setCityName(cityDetailsForEdit?.CityName);
     setCityLocation(cityDetailsForEdit?.CityLocation);
@@ -60,7 +62,8 @@ export const EditCityModal = ({
     };
 
     if (tempCustomers.length > 0) {
-      cityData["customer"] = tempCustomers;
+      cityData["customer"] = authState?.userProfile?.view_by_customer_id  ?  [...tempCustomers,authState?.userProfile?.view_by_customer_id ] :tempCustomers
+      ;
     }
     if (containsForbiddenSymbols(CityName)) {
       toast.error(translate("Forbidden symbol detected in name. Please remove it"));

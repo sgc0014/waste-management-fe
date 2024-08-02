@@ -43,7 +43,7 @@ export const login = (data) => (dispatch) => {
 };
 
 export const setAsMemberAsync =
-  (id, role = "Administrator") =>
+  (id, role = "Administrator", navigate) =>
   (dispatch, getState) => {
     const { AuthData } = getState().authReducer;
 
@@ -58,14 +58,17 @@ export const setAsMemberAsync =
           "permissions",
           JSON.stringify(response.data.permissions)
         );
-        
+
         dispatch({
           type: LOGIN,
           payload: { ...AuthData, permissions: response.data.permissions },
         });
-        dispatch(getProfileDetails(AuthData.user_id));
-        window.location.reload();
+        dispatch(
+          getProfileDetails(AuthData.user_id, () => {
+            navigate("/dashboard");
 
+          })
+        );
       })
       .catch((e) => {
         console.log("error==>", e);
@@ -165,11 +168,14 @@ export const logoutAction = () => {
 };
 
 // Get profile detials
-export const getProfileDetails = (id) => (dispatch) =>
+export const getProfileDetails = (id, cb) => (dispatch) =>
   axios
     .get(`user/getProfile/${id}/`)
     .then((response) => {
       dispatch(getProfileDetailsResponse({ ...response.data }));
+      if (cb) {
+        cb();
+      }
     })
     .catch((err) => {
       dispatch(logout());

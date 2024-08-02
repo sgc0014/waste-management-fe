@@ -1,7 +1,7 @@
 import { isEmpty } from 'lodash'
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import {
   fetchFavoriteDashboard
 } from '../Redux/Action/filterAction'
@@ -107,6 +107,7 @@ export default function RoutesWrapper () {
   const { isLoggedIn } = useSelector(state => state.authReducer)
   const dispatch = useDispatch()
   const router = useLocation()
+  const navigate = useNavigate()
 
   useSetFilterFromQuery()
   const { vechiles, destinations, loading } = useSelector(
@@ -196,7 +197,8 @@ export default function RoutesWrapper () {
                 </Typography>
                 <Button
                   onClick={() => {
-                    dispatch(setAsMemberAsync(null));
+    dispatch(setAsMemberAsync(null,'Administrator',navigate));
+
                   }}
                   style={{ height: "27px", borderRadius: "20px" }}
                   color="inherit"

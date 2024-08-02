@@ -38,7 +38,7 @@ import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination";
 import { ToastContainer, toast } from "react-toastify";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
@@ -69,7 +69,7 @@ function Customers() {
   const { total = 0, page = 1 } = allCustomer;
   const { Cities } = useSelector((state) => state.cityReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
-
+const navigate = useNavigate()
   // const [showFilterModal, setshowFilterModal] = useState(false);
   // const [modalIsOpen, setModalIsOpen] = useState(false);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
@@ -515,9 +515,8 @@ function Customers() {
   };
 
   const handleChangeView = (id) => {
-    dispatch(setAsMemberAsync(id));
+    dispatch(setAsMemberAsync(id,'Administrator',navigate));
   };
-console.log('userProfile?.view_by_customer_id',userProfile?.view_by_customer_id,)
   return (
     <LayoutContainer>
       <div className="dashboard-view">

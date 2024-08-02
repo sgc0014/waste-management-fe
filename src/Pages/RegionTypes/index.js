@@ -53,6 +53,8 @@ function Zones() {
     SuccessDeleteSelectedRegionType,
     createdByOfRegionTypeList
   } = useSelector((state) => state.regionReducer);
+  const authState = useSelector((state) => state.authReducer);
+
   const { total = 0, page = 1 } = allRegionType;
   const { allCustomer, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
@@ -156,7 +158,8 @@ function Zones() {
     const usersData = {
       name: siteTypesName,
       description: siteTypesDescription,
-      customer: tempCustomers
+      customer:  authState?.userProfile?.view_by_customer_id  ?  [...tempCustomers,authState?.userProfile?.view_by_customer_id ] :tempCustomers,
+
     };
     axios
       .post(baseSiteTypesurl, usersData, config)
@@ -274,7 +277,8 @@ function Zones() {
         {
           name: nameEdit,
           description: nameDescriptionEdit,
-          customer: tempCustomers
+          customer:  authState?.userProfile?.view_by_customer_id  ?  [...tempCustomers,authState?.userProfile?.view_by_customer_id ] :tempCustomers,
+
         },
         config
       )

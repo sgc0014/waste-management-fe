@@ -22,6 +22,7 @@ export const AddCityModal = ({ visibility, onHide }) => {
   const [CustomerOptions, setCustomerOptions] = useState([]);
   const [CityCustomer, setCityCustomer] = useState([]);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
+  const authState = useSelector((state) => state.authReducer);
 
   useEffect(() => {
     if (allCustomerNamesList?.length > 0) {
@@ -71,7 +72,7 @@ export const AddCityModal = ({ visibility, onHide }) => {
     const cityData = {
       name: CityName,
       city_coordinates: selectedOption,
-      customer: tempCustomers,
+      customer:  authState?.userProfile?.view_by_customer_id  ?  [...tempCustomers,authState?.userProfile?.view_by_customer_id ] :tempCustomers,
     };
     validateStatus && dispatch(addCity(cityData));
   };
