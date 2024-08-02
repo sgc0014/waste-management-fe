@@ -1,7 +1,7 @@
 import { isEmpty } from 'lodash'
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import {
   fetchFavoriteDashboard
 } from '../Redux/Action/filterAction'
@@ -44,8 +44,10 @@ import Loader from '@/Containers/LayoutContainer/loader'
 import Alerts from '@/Pages/Alerts'
 import {
   checkIfTokenExpired,
-  getProfileDetails
+  getProfileDetails,
+  setAsMemberAsync
 } from '@/Redux/Action/authAction'
+import { Box, Button, Typography } from '@mui/material'
 import ContractList from '@/Pages/AdminDashboard/Contract/ListContract'
 
 const PreviewWorkplan = React.lazy(() =>
@@ -111,6 +113,7 @@ export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
   const dispatch = useDispatch();
   const router = useLocation();
+    const navigate = useNavigate()
 
   useSetFilterFromQuery()
   const { vechiles, destinations, loading } = useSelector(
@@ -175,10 +178,51 @@ export default function RoutesWrapper() {
   }, []);
 
   const language = localStorage.getItem('language') ?? 'en'
-
+  const showConfiguration = localStorage.getItem("can_acces_config") === "true";
+  const { showSidebar = false } = useSelector((state) => state.uiReducer);
   return (
     <div className='App' dir={language.includes('he') ? 'rtl' : 'ltl'}>
+        {userProfile?.view_by_customer_id && (
+              <Box
+                padding={"7px 25px"}
+                borderRadius={"7px"}
+                color="white"
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"space-between"}
+                sx={{ background: "#5068E8" }}
+                m={"10px auto"} 
+                position={'fixed'}
+                zIndex={99999}
+                width={'34%'}
+                bottom={'1px'}
+                right={'4px'}
+              >
+                <Typography fontSize={"15px"} color="white">
+                  You are viewing this page as Member
+                </Typography>
+                <Button
+                  onClick={() => {
+    dispatch(setAsMemberAsync(null,'Administrator',navigate));
+
+                  }}
+                  style={{ height: "27px", borderRadius: "20px" }}
+                  color="inherit"
+                  variant={"outlined"}
+                >
+                  <Typography
+                    fontSize={"13px"}
+                    textTransform={"capitalize"}
+                    color="white"
+                  >
+                    View as Admin
+                  </Typography>
+                </Button>
+              </Box>
+          )}
+
       <Routes>
+    
         <Route
           element={
             <React.Suspense fallback={<Loader />}>
@@ -252,6 +296,7 @@ export default function RoutesWrapper() {
         <Route path='/reset/password/:id' element={<UserVerify />} />
         <Route path='/driver/setPassword/:id' element={<SetPassword />} />
       </Routes>
+
     </div>
   )
 }

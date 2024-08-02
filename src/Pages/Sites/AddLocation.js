@@ -65,6 +65,8 @@ function AddLocation(props) {
     [customerGroups]
   );
   const { linkedCity } = useSelector((state) => state.cityReducer);
+  const authState = useSelector((state) => state.authReducer);
+
   useEffect(() => {
     if (!!zones.length || !!region.length) {
       dispatch(
@@ -203,7 +205,8 @@ function AddLocation(props) {
         name,
         description,
         locationType,
-        customerIds,
+        customerIds:  authState?.userProfile?.view_by_customer_id  ?  [...customerIds,authState?.userProfile?.view_by_customer_id ] :customerIds,
+
         cities: cities ? cities.map((d) => d?.id) : null,
         zones: zones ? zones.map((d) => d?.id) : null,
         region: region ? region[0]?.id : null,

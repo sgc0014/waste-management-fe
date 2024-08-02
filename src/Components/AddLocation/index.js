@@ -48,6 +48,7 @@ function AddLocation(props) {
   const { Cities, allCity ,} = useSelector((state) => state.cityReducer);
   const { allRegion, Region, } = useSelector((state) => state.regionReducer);
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
+  const authState = useSelector((state) => state.authReducer);
   
 
   const [locationName, setLocationName] = useState("");
@@ -273,7 +274,8 @@ console.log('vehicleOptions',vehicleOptions)
       longitude: lng,
       geofence_radius: geofenceRadius,
       type: locationType,
-      customer: customerIds,
+      customer:  authState?.userProfile?.view_by_customer_id  ?  [...customerIds,authState?.userProfile?.view_by_customer_id ] :customerIds,
+
       site: site,
       region: region,
       zone: zones,

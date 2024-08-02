@@ -67,6 +67,8 @@ function Zones() {
     (state) => state.userReducer
   );
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
+  const authState = useSelector((state) => state.authReducer);
+
   const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState('');
   const [show, setShow] = useState(false);
 
@@ -166,7 +168,8 @@ function Zones() {
     const usersData = {
       name: zoneTypesName,
       description: zoneTypesDescription,
-      customer: tempCustomers
+      customer:  authState?.userProfile?.view_by_customer_id  ?  [...tempCustomers,authState?.userProfile?.view_by_customer_id ] :tempCustomers,
+
     };
     axios
       .post(baseZoneTypesurl, usersData, config)
@@ -283,7 +286,8 @@ function Zones() {
         {
           name: nameEdit,
           description: nameDescriptionEdit,
-          customer: tempCustomers
+      customer:  authState?.userProfile?.view_by_customer_id  ?  [...tempCustomers,authState?.userProfile?.view_by_customer_id ] :tempCustomers,
+
         },
         config
       )

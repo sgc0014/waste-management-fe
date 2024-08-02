@@ -32,6 +32,7 @@ export const AddZoneModal = (props) => {
   const { Vehicles, allVehicle, allVehicleGroup } = useSelector(
     (state) => state.fleetReducer
   );
+  const authState = useSelector((state) => state.authReducer);
 
   const [zoneName, setZoneName] = useState('');
   const [selectedZoneType, setSelectedZoneType] = useState('');
@@ -169,12 +170,13 @@ export const AddZoneModal = (props) => {
       polygon_latlng: polygonFeature,
       marker_latlng: feature
     };
-
+let finalCustomer =  selectedCustomer?.map((data) => data.id)
     const usersData = {
       polygons: cordinates_data,
       name: zoneName,
       type: selectedZoneType,
-      customer: selectedCustomer?.map((data) => data.id),
+      customer:  authState?.userProfile?.view_by_customer_id  ?  [...finalCustomer,authState?.userProfile?.view_by_customer_id ] :finalCustomer,
+
       vehicles: selectedVehicles?.map((data) => data.id),
       vehicle_groups: selectedVehicleGroups?.map((data) => data.id),
       link_city: !!cities ? cities.map((el) => el?.id)[0] : null,

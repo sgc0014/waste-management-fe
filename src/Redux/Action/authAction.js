@@ -14,7 +14,6 @@ import { removeFilterData, reset } from "./filterAction.js";
 import { resetWorkplanFilter, setWorkplanAllFilter } from "./workplanAction.js";
 import axiosToken from "../../axiosConfig1";
 
-
 // login action
 export const login = (data) => (dispatch) => {
   axios1
@@ -43,24 +42,38 @@ export const login = (data) => (dispatch) => {
     });
 };
 
-export const setAsMemberAsync = (id,role='Administrator') => (dispatch,getState) => {
-  const {AuthData} = getState().authReducer
+export const setAsMemberAsync =
+  (id, role = "Administrator", navigate) =>
+  (dispatch, getState) => {
+    const { AuthData } = getState().authReducer;
 
-  axiosToken
-    .post(process.env.REACT_APP_BASE_API_URL + `user/SetViewByCustomer/`, {
-      customer_id:id,
-      role: role
+    axiosToken
+      .post(process.env.REACT_APP_BASE_API_URL + `user/SetViewByCustomer/`, {
+        customer_id: id,
+        role: role,
+      })
+      .then(async (response) => {
+        let userDetails;
+        localStorage.setItem(
+          "permissions",
+          JSON.stringify(response.data.permissions)
+        );
 
-    })
-    .then(async (response) => {
-      let userDetails;
-      dispatch(getProfileDetails(AuthData.user_id));
-    })
-    .catch((e) => {
-      console.log("error==>", e);
-     
-    });
-};
+        dispatch({
+          type: LOGIN,
+          payload: { ...AuthData, permissions: response.data.permissions },
+        });
+        dispatch(
+          getProfileDetails(AuthData.user_id, () => {
+            navigate("/dashboard");
+
+          })
+        );
+      })
+      .catch((e) => {
+        console.log("error==>", e);
+      });
+  };
 
 const getLoginResponse = (res, userDetails) => {
   if (res.status === 200) {
@@ -109,7 +122,7 @@ const getLoginResponse = (res, userDetails) => {
     localStorage.setItem("showCustomer", res.data.is_city_customer);
     localStorage.setItem("role", role);
     localStorage.setItem("userrole", res.data.role);
-    localStorage.setItem('permissions', JSON.stringify(res.data.permissions));
+    localStorage.setItem("permissions", JSON.stringify(res.data.permissions));
     localStorage.setItem(
       "language",
       (userDetails?.default_language
@@ -155,11 +168,14 @@ export const logoutAction = () => {
 };
 
 // Get profile detials
-export const getProfileDetails = (id) => (dispatch) =>
+export const getProfileDetails = (id, cb) => (dispatch) =>
   axios
     .get(`user/getProfile/${id}/`)
     .then((response) => {
-      dispatch(getProfileDetailsResponse({...response.data,}));
+      dispatch(getProfileDetailsResponse({ ...response.data }));
+      if (cb) {
+        cb();
+      }
     })
     .catch((err) => {
       dispatch(logout());

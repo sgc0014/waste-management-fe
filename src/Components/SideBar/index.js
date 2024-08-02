@@ -116,8 +116,8 @@ const SideBar = () => {
   const location = useLocation();
   let path = location.pathname;
   const showConfiguration = localStorage.getItem("can_acces_config") === "true";
-  const myPorfileRef = useRef(null);
   const { showSidebar = false } = useSelector((state) => state.uiReducer);
+  const myPorfileRef = useRef(null);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
   const {
     containerList,
@@ -437,7 +437,7 @@ const SideBar = () => {
                           )}
                           {(localStorage.getItem("role") ===
                             "serviceProvider" ||
-                            localStorage.getItem("role") === "admin") && (
+                            localStorage.getItem("role") === "admin") && (CheckIsItAccessible("view", "contract")) && (
                             // {CheckIsItAccessible("menu", "contract") ? (
                             <OverlayTrigger
                               placement={
@@ -1224,36 +1224,30 @@ const SideBar = () => {
                                   >
                                     {/* iubuyi */}
 
-                                    <Accordion.Item eventKey="0">
-                                      <Accordion.Header>
-                                        <img src={listicon5} alt="" />
-                                        <Nav.Link
-                                          className={
-                                            path === "/location" ||
-                                            path === "/zones"
-                                              ? "active"
-                                              : ""
-                                          }
-                                        >
-                                          {translate("Places")}
-                                        </Nav.Link>
-                                      </Accordion.Header>
-                                      <Accordion.Body>
-                                        <Nav className="">
-                                          {CheckIsItAccessible(
-                                            "view",
-                                            "city"
-                                          ) ? (
-                                            <Nav.Link
-                                              onClick={() =>
-                                                navigate("/cities")
-                                              }
-                                              className={
-                                                path === "/cities"
-                                                  ? "active"
-                                                  : ""
-                                              }
-                                            >
+ <Accordion.Item eventKey="0">
+                                   {(CheckIsItAccessible("view", "city") || CheckIsItAccessible("view", "zone") || CheckIsItAccessible("view", "location") || CheckIsItAccessible("view", "region") || CheckIsItAccessible("view", "site")) && <Accordion.Header>
+                                      <img src={listicon5} alt="" />
+                                      <Nav.Link
+                                        className={
+                                          path === "/location" ||
+                                          path === "/zones"
+                                            ? "active"
+                                            : ""
+                                        }
+                                      >
+                                        {translate("Places")}
+                                      </Nav.Link>
+                                    </Accordion.Header>}
+                                    <Accordion.Body>
+                                      <Nav className="">
+                                        {CheckIsItAccessible("view", "city") ? (
+                                          <Nav.Link
+                                            onClick={() => navigate("/cities")}
+                                            className={
+                                              path === "/cities" ? "active" : ""
+                                            }
+                                          >
+                                          
                                               <li
                                                 style={{
                                                   listStyleType: "disc",

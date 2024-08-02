@@ -65,6 +65,8 @@ const Zones = () => {
   const { Vehicles, allVehicleGroup, allVehicle } = useSelector(
     (state) => state.fleetReducer
   );
+  const authState = useSelector((state) => state.authReducer);
+
   const { total = 0, page = 1 } = allZone;
   const { showLoader } = useSelector((state) => state.contractReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -299,13 +301,14 @@ const Zones = () => {
       editSelectedVehicleGroups?.forEach((data) =>
         tempVehicleGroups.push(data.id)
       );
+      let finalCustomer =tempCustomers 
 
     const usersData = {
       polygons: cordinates_data,
       name: EditZoneName,
       type: EditZoneType,
       vehicles: tempVehicles,
-      ...(tempCustomers && tempCustomers.length && { customer: tempCustomers }),
+      customer:  authState?.userProfile?.view_by_customer_id  ?  [...finalCustomer,authState?.userProfile?.view_by_customer_id ] :finalCustomer,
       vehicle_groups: tempVehicleGroups,
       link_city: EditCities ? EditCities.map((el) => el?.id)[0] : null,
     };

@@ -47,6 +47,7 @@ function EditLocationModel(props) {
 
   const { allRegion, Region, } = useSelector((state) => state.regionReducer);
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
+  const authState = useSelector((state) => state.authReducer);
 
   const [locationName, setLocationName] = useState("");
   const [locationType, setLocationType] = useState("");
@@ -375,7 +376,8 @@ useEffect(() => {
         coords,
         geofenceRadius,
         locationType: locationId,
-        customerIds,
+        customerIds:  authState?.userProfile?.view_by_customer_id  ?  [...customerIds,authState?.userProfile?.view_by_customer_id ] :customerIds,
+        
         city: cities ? cities[0]?.id : null,
         zone: zones ? zones[0]?.id : null,
         region: region ? region[0]?.id : null,

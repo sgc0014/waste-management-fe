@@ -44,6 +44,7 @@ function AddLocation(props) {
   const { Locations, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
+  const authState = useSelector((state) => state.authReducer);
 
   console.log("Cities, allCity", Cities, allCity);
   console.log("Zones, allZone", Zones, allZone);
@@ -251,7 +252,8 @@ console.log('customerIds',customerIds)
         name,
         description,
         locationType,
-        customerIds,
+        customerIds:  authState?.userProfile?.view_by_customer_id  ?  [...customerIds,authState?.userProfile?.view_by_customer_id ] :customerIds,
+
         cities: cities ? cities.map((d) => d?.id) : null,
         zones: zones ? zones.map((d) => d?.id) : null,
         region: region ? region[0]?.id : null,

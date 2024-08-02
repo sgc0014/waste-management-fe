@@ -38,7 +38,7 @@ import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination";
 import { ToastContainer, toast } from "react-toastify";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
@@ -69,7 +69,7 @@ function Customers() {
   const { total = 0, page = 1 } = allCustomer;
   const { Cities } = useSelector((state) => state.cityReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
-
+const navigate = useNavigate()
   // const [showFilterModal, setshowFilterModal] = useState(false);
   // const [modalIsOpen, setModalIsOpen] = useState(false);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
@@ -515,9 +515,8 @@ function Customers() {
   };
 
   const handleChangeView = (id) => {
-    dispatch(setAsMemberAsync(id));
+    dispatch(setAsMemberAsync(id,'Administrator',navigate));
   };
-console.log('userProfile?.view_by_customer_id',userProfile?.view_by_customer_id,)
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -773,41 +772,7 @@ console.log('userProfile?.view_by_customer_id',userProfile?.view_by_customer_id,
               </Modal>
             </Col>
           </Row>
-          {userProfile?.view_by_customer_id && (
-            <Row>
-              <Box
-                padding={"7px 25px"}
-                borderRadius={"7px"}
-                color="white"
-                display={"flex"}
-                alignItems={"center"}
-                justifyContent={"space-between"}
-                width={"98%"}
-                sx={{ background: "#5068E8" }}
-                m={"10px auto"}
-              >
-                <Typography fontSize={"15px"} color="white">
-                  You are viewing this page as Member
-                </Typography>
-                <MuiButton
-                  onClick={() => {
-                    dispatch(setAsMemberAsync(AuthData?.user_id));
-                  }}
-                  style={{ height: "27px", borderRadius: "20px" }}
-                  color="inherit"
-                  variant={"outlined"}
-                >
-                  <Typography
-                    fontSize={"13px"}
-                    textTransform={"capitalize"}
-                    color="white"
-                  >
-                    View as Admin
-                  </Typography>
-                </MuiButton>
-              </Box>
-            </Row>
-          )}
+         
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
