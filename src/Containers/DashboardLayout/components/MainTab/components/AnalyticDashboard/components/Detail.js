@@ -301,24 +301,7 @@ function Destinations({
                       );
                     }}
                   />
-                   <StyledChip3
-                    label={translate("All")}
-                    active={workplanPlanned.includes("all")}
-                    onClick={() => {
-                      setActive(d?.name);
-
-                      dispatch(
-                        setAllFilter({
-                          activeDataView: d?.name,
-                        })
-                      );
-                      dispatch(
-                        setAllFilter({
-                          workplanPlanned: ["all"],
-                        })
-                      );
-                    }}
-                  />
+                
                 </Box>
               </Collapse>
             ) : (

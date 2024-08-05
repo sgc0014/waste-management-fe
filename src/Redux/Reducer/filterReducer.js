@@ -738,7 +738,7 @@ averageActualCollection:[],
 averageNotCollected:[],
 selectedWorkplanId:[],
 selectedCollectionReason:[],
-workplanPlanned:['all'],
+workplanPlanned:['planned'],
 input4Report: {
   detailed: {
     count: 0,
