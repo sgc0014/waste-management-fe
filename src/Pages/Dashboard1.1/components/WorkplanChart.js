@@ -129,7 +129,7 @@ function WorkplanChart() {
 
   return (
     <>
-      {totalPlanned && (
+      {totalPlanned &&  !workplanPlanned.includes("unplanned") &&(
         <Grid item xs={6} md={2}>
           <CardOverview
             title={
@@ -164,7 +164,7 @@ function WorkplanChart() {
         </Grid>
       )}
       {collected && (
-        <Grid item xs={6} md={2}>
+        <Grid item xs={6} md={workplanPlanned.includes("unplanned") ? 4 :2}>
           <CardOverview
             title={
               workplanPlanned.includes("all")
@@ -197,7 +197,7 @@ function WorkplanChart() {
           />
         </Grid>
       )}
-      {notCollected && (
+      {notCollected && !workplanPlanned.includes("unplanned") && (
         <Grid item xs={6} md={2}>
           <CardOverview
             title={
@@ -232,7 +232,7 @@ function WorkplanChart() {
         </Grid>
       )}
       {placeCollected && (
-        <Grid item xs={6} md={2}>
+        <Grid item xs={6} md={workplanPlanned.includes("unplanned") ? 4:2}>
           <CardOverview
            title={
             workplanPlanned.includes("all")
@@ -265,7 +265,7 @@ function WorkplanChart() {
           />
         </Grid>
       )}
-      {placeNotCollected && (
+      {placeNotCollected && !workplanPlanned.includes("unplanned") && (
         <Grid item xs={6} md={2}>
           <CardOverview
            title={
@@ -301,7 +301,7 @@ function WorkplanChart() {
       )}
 
       {collectionReason && (
-        <Grid item xs={6} md={2}>
+        <Grid item xs={6} md={workplanPlanned.includes("unplanned") ? 4 :2}>
           <CardOverview
             title={
               workplanPlanned.includes("all")
