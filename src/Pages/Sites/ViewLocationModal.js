@@ -1,6 +1,7 @@
 import { CheckIsItAccessible } from "@/Helper.js";
 import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction.js";
 import {
+  getSingleSite,
   getSiteTypesList,
   getSiteTypesListByCustomer,
   saveSite,
@@ -26,13 +27,14 @@ import {
   getRegionList,
   allRegionByCustomer,
 } from "@/Redux/Action/regionAction";
+import { isEmpty } from "lodash";
 
 function AddLocation(props) {
   const { siteDetails } = props;
   console.log("siteDetails", siteDetails);
   const dispatch = useDispatch();
 
-  const { allSiteType, SuccessAddSite } = useSelector(
+  const { allSiteType, SuccessAddSite,singleSite } = useSelector(
     (state) => state.siteReducer
   );
   const { allRegion } = useSelector((state) => state.regionReducer);
@@ -63,17 +65,29 @@ function AddLocation(props) {
     setCustomerGroups([]);
   };
   useEffect(() => {
-    setCustomerGroups(siteDetails?.customer ?? []);
-    setName(siteDetails?.name);
-    setLocationType(siteDetails?.type?.id || "");
-    setDescription(siteDetails?.description);
-    setCities(siteDetails?.city ?? []);
-    setZones(siteDetails?.zone ?? []);
-    setRegion([siteDetails?.region]);
-
-    setExit_point([siteDetails?.exit_point] ?? [])
-    setEntrance_point([siteDetails?.entrance_point] ?? [])
+    if (siteDetails && !isEmpty(siteDetails)) {
+      dispatch(getSingleSite(siteDetails?.id));
+    } 
   }, [siteDetails]);
+  useEffect(() => {
+    if (singleSite && !isEmpty(singleSite)) {
+      console.log('singleSite',singleSite)
+      setCustomerGroups(singleSite?.customer ?? []);
+      setName(singleSite?.name);
+      setLocationType(singleSite?.type?.id || "");
+      setDescription(singleSite?.description);
+      setCities(singleSite?.link_city ? singleSite?.link_city : []);
+      setZones(singleSite?.link_zone ? singleSite?.link_zone : []);
+      setRegion(singleSite?.link_region ? [singleSite?.link_region] : []);
+
+      setExit_point([singleSite?.exit_point] ?? []);
+      setEntrance_point([singleSite?.entrance_point] ?? []);
+      const customerIds =
+        singleSite?.customer && singleSite?.customer.map((el) => el?.id);
+console.log('customerIds',customerIds)
+    
+    } 
+  }, [singleSite]);
 
   useEffect(() => {
     if (SuccessAddSite.status === 201) {
