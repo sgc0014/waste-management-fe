@@ -914,9 +914,8 @@ function Location() {
                               <td style={getLanguageBasedAlignmentTable()}>
                                 <p className="address-data">
                                   {data.link_region &&
-                                    data.link_region
-                                      .map((el) => el?.name)
-                                      .join(", ")}
+                                   ( data.link_region?.name ?? '')
+                                    }
                                 </p>
                               </td>
                               {CheckIsItAccessible("menu", "customer") && (
