@@ -1290,8 +1290,10 @@ const ContainerList = () => {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
-                                        setViewContainerDialogShow(true);
-                                        setSingleContainer(item);
+                                        getSingleContainerDetail(item?.id).then((response) => {
+                                          setSingleContainer(response?.data);
+                                          setViewContainerDialogShow(true);
+                                        });
                                       }}
                                     >
                                       {translate("View")}
@@ -1357,7 +1359,7 @@ const ContainerList = () => {
                 <ViewContainerDialog
                   onHide={() => setViewContainerDialogShow(false)}
                   data={singleContainer}
-                  openEditContainer={() => setEditContainerDialogShow(true)}
+                  openEditContainer={() => setViewContainerDialogShow(true)}
                   setContainerOnAction={setContainerOnAction}
                 />
               )}

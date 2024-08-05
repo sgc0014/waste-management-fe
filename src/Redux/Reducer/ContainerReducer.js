@@ -118,7 +118,6 @@ const containerReducer = (state = initialState, action) => {
       });
       return {
         ...state,
-        getAllContainerType: newData
       };
 
     case GET_ALL_CONTAINER_POSITION:

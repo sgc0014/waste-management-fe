@@ -103,6 +103,7 @@ function ViewLocationModel(props) {
            moment(singlelocationDetail?.createdAt).format("DD-MM-YYYY")
        );
        setGeofenceRadius(singlelocationDetail?.geofence_radius ?? 500);
+       
        setCoords({
          lat: singlelocationDetail?.latitude,
          lng: singlelocationDetail?.longitude,
@@ -365,16 +366,18 @@ function ViewLocationModel(props) {
             </Col>
             <Col lg={6} className="my-3">
               <Form.Label>{translate("Geofence_radius")} </Form.Label>
-              <Form.Select
-                defaultValue={geofenceRadius}
-                value={geofenceRadius}
-                onChange={(e) => setGeofenceRadius(parseInt(e.target.value))}
-                disabled={true}
-              >
-                <option value={500}>{translate("500_meters")}</option>
-                <option value={1000}>{translate("1000_meters")}</option>
-                <option value={1500}>{translate("1500_meters")}</option>
-              </Form.Select>
+              <input
+                  placeholder={translate("Geofence_radius")}
+                  name="geofenceRadius"
+                  type="number"
+                  id=""
+                  className="form-control"
+                  min="0"
+                  value={geofenceRadius}
+                  onChange={(e) => {
+                  
+                  }}
+                />
             </Col>
             <Col lg={6} className="my-3">
               <p className="model-text-details">

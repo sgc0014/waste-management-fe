@@ -376,6 +376,7 @@ function Drivers (props) {
       DriverData.last_name = singleDriver.last_name
       DriverData.email = singleDriver.email
       DriverData.phone = singleDriver.phone
+      DriverData.login_type = singleDriver.login_type
       DriverData.work_status = singleDriver.work_status
       var createdByVal =
         singleDriver?.created_by?.username +
@@ -437,7 +438,8 @@ function Drivers (props) {
     vehicle: [],
     customer: [],
     currency: '',
-    hourly_cost: ''
+    hourly_cost: '',
+    login_type:0
   })
 
   // const createDriver = (ButtonType) => {
@@ -1567,7 +1569,7 @@ function Drivers (props) {
                       }}
                     />
                     <div className='d-flex' style={{ alignItems: 'center' }}>
-                      <input type='radio' name='invite' id='email_primary' />
+                      <input type='radio' checked={primaryChoice[DriverData?.login_type] === 'Email'} name='invite' id='email_primary' />
                       <Form.Label
                         style={{
                           marginLeft: '10px',
@@ -1589,6 +1591,8 @@ function Drivers (props) {
                         defaultChecked={
                           primaryChoice[DriverData?.login_type] === 'Email'
                         }
+                        
+                        
                       >
                         {primaryChoice[DriverData?.login_type] === 'Email'
                           ? 'Primary Contact'
@@ -1612,7 +1616,8 @@ function Drivers (props) {
                       }}
                     />
                     <div className='d-flex' style={{ alignItems: 'center' }}>
-                      <input type='radio' name='invite' id='phone_primary' />
+                      <input type='radio' checked={primaryChoice[DriverData?.login_type] === 'Phone'} name='invite' id='phone_primary' />
+                      
                       <Form.Label
                         style={{
                           marginLeft: '10px',
@@ -1631,6 +1636,7 @@ function Drivers (props) {
                             login_type: 1
                           })
                         }
+                        
                         defaultChecked={
                           primaryChoice[DriverData?.login_type] === 'Phone'
                         }

@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
+  getAllContainer,
   getContainerManufacture,
   getContainerShape,
   updateSingleContainerType,
 } from "../../API/Container/ContainerType";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import {
+  GET_ALL_CONTAINER_TYPE_SUCCESS,
   GET_CONTAINER_MANUFACTURE,
   GET_CONTAINER_SHAPE,
   UPDATE_CONATINER_TYPE,
@@ -44,7 +46,19 @@ export const EditContainerTypeDialog = (props) => {
     setCustomerGroups(selectedCustomerList);
     setForm({ ...form, ["customer"]: selectedCustomerList });
   };
-
+  const getAllContainerTypeList = () => {
+    getAllContainer(1, 10)
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_TYPE_SUCCESS,
+          payload: response?.data?.results,
+        });
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+    props.setCurrentPage(1);
+  };
   const onHandleSubmit = (e) => {
     e.preventDefault();
     if (containsForbiddenSymbols(form?.name)) {
@@ -77,8 +91,10 @@ export const EditContainerTypeDialog = (props) => {
         payload: form,
       });
       updateSingleContainerType(form?.id, data)
-        .then(() => {
+        .then(async () => {
           toast.success("Container Type Updated Successfully!");
+           getAllContainerTypeList();
+
         })
         .catch((err) => {
           toast.error(
