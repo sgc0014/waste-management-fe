@@ -461,7 +461,7 @@ function Zones() {
                           <span>{CheckboxListCount}</span>
                           {translate('Selected')}
                         </div>
-                        {CheckIsItAccessible('delete', 'zonetype') && (
+                        {CheckIsItAccessible('delete', 'sitetype') && (
                           <Button
                             className="btn-delete"
                             variant=""
@@ -541,7 +541,9 @@ function Zones() {
                             <>
                               <tr key={index}>
                                 <td style={getLanguageBasedAlignmentTable()}>
-                                  {data.disable_action === false && (
+                                  {(data.disable_action === false || (AuthData?.role === 'customer' &&
+                                        AuthData?.user_id ===
+                                          data?.created_by?.id ))&& (
                                     <Form.Check
                                       className="table-check-box"
                                       aria-label="option 1"
