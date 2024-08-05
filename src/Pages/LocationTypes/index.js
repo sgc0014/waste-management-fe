@@ -527,7 +527,7 @@ function LocationTypes() {
                                             {translate('Edit')}
                                           </Dropdown.Item>
                                         )}
-                                      {((roles.indexOf(AuthData?.role) !== -1 &&
+                                      {((
                                         CheckIsItAccessible(
                                           'delete',
                                           'location'
