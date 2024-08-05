@@ -511,7 +511,7 @@ data?.is_shared === false &&                                    <Form.Check
                                       </Dropdown.Item>
 
                                    {  CheckIsItAccessible(
-                                          "delete",
+                                          "edit",
                                           "vehicletype"
                                         )  && data?.disable_action === false && 
                                         data?.is_shared === false &&      <Dropdown.Item
