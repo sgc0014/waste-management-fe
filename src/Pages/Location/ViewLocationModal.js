@@ -82,46 +82,46 @@ function ViewLocationModel(props) {
   }, [latitude, longitude]);
 
 
-  useEffect(() => {
-    if(singlelocationDetail){
-
-    const customer_ids = singlelocationDetail?.customer?.map((data) => data.id);
-    setCustomerIds(customer_ids);
-    setLocationName(singlelocationDetail?.name);
-    setLocationType(singlelocationDetail?.type || "");
-    setDescription(singlelocationDetail?.description);
-    setAddress(singlelocationDetail?.address);
-    setRegion(
-      singlelocationDetail?.link_region ? [singlelocationDetail?.link_region] : []
-    );
-    setCities(singlelocationDetail?.link_city ? [singlelocationDetail?.link_city] : []);
-    setZones(singlelocationDetail?.link_zone ? [singlelocationDetail?.link_zone] : []);
-    setSite(singlelocationDetail?.link_site ? [singlelocationDetail?.link_site] : []);
-    setCreatedBy(
-      singlelocationDetail?.created_by?.username +
-        " " +
-        moment(singlelocationDetail?.createdAt).format("DD-MM-YYYY")
-    );
-    setGeofenceRadius(singlelocationDetail?.geofence_radius ?? 500);
-    setCoords({
-      lat: singlelocationDetail?.latitude,
-      lng: singlelocationDetail?.longitude,
-    });
-    if (singlelocationDetail?.latitude != null) {
-      const fixedLatitude = parseFloat(Number(singlelocationDetail.latitude).toFixed(6));
-      setLatitude(fixedLatitude);
-    }
-    if (singlelocationDetail?.latitude != null) {
-      const fixedLongitude = parseFloat(Number(singlelocationDetail.longitude).toFixed(6));
-      setLongitude(fixedLongitude);
-    }
-    setCustomerGroups(
-      singlelocationDetail?.customer ? singlelocationDetail?.customer : []
-    );
-  }
-  }, [singlelocationDetail]);
-
-
+     useEffect(() => {
+       if(singlelocationDetail){
+   
+       const customer_ids = singlelocationDetail?.customer?.map((data) => data.id);
+       setCustomerIds(customer_ids);
+       setLocationName(singlelocationDetail?.name);
+       setLocationType(singlelocationDetail?.type || "");
+       setDescription(singlelocationDetail?.description);
+       setAddress(singlelocationDetail?.address);
+       setRegion(
+         singlelocationDetail?.link_region ? [singlelocationDetail?.link_region] : []
+       );
+       setCities(singlelocationDetail?.link_city ? [singlelocationDetail?.link_city] : []);
+       setZones(singlelocationDetail?.link_zone ? [singlelocationDetail?.link_zone] : []);
+       setSite(singlelocationDetail?.link_site ? [singlelocationDetail?.link_site] : []);
+       setCreatedBy(
+         singlelocationDetail?.created_by?.username +
+           " " +
+           moment(singlelocationDetail?.createdAt).format("DD-MM-YYYY")
+       );
+       setGeofenceRadius(singlelocationDetail?.geofence_radius ?? 500);
+       setCoords({
+         lat: singlelocationDetail?.latitude,
+         lng: singlelocationDetail?.longitude,
+       });
+       if (singlelocationDetail?.latitude != null) {
+         const fixedLatitude = parseFloat(Number(singlelocationDetail.latitude).toFixed(6));
+         setLatitude(fixedLatitude);
+       }
+       if (singlelocationDetail?.latitude != null) {
+         const fixedLongitude = parseFloat(Number(singlelocationDetail.longitude).toFixed(6));
+         setLongitude(fixedLongitude);
+       }
+       setCustomerGroups(
+         singlelocationDetail?.customer ? singlelocationDetail?.customer : []
+       );
+    
+     }
+     }, [singlelocationDetail]);
+   
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
 
@@ -277,7 +277,7 @@ function ViewLocationModel(props) {
                 <Form.Control
                   type="name"
                   placeholder="Location type"
-                  value={locationType}
+                  value={locationType?.name}
                   readOnly={true}
                 />
               </Form.Group>
