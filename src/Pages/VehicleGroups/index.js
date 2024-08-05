@@ -783,15 +783,10 @@ function VehicleGroups() {
         singleVehicleGroup?.link_site.forEach((locations) => {
           tempVehicleSite.push(locations);
         });
-
-      singleVehicleGroup?.customer &&
-        singleVehicleGroup?.customer.forEach((cusdata) => {
-          allCustomer?.results?.forEach(
-            (data) =>
-              data.id === cusdata.id &&
-              tempcustomer.push({ id: data.id, name: data.customer_name })
-          );
-        });
+if(singleVehicleGroup?.customer){
+  tempcustomer = singleVehicleGroup?.customer 
+}
+    
       setRegion(tempVehicleRegion);
       setSite(tempVehicleSite);
       setVehicleZone([...tempzone]);
@@ -802,7 +797,7 @@ function VehicleGroups() {
       setVehicleLocation([...tempVehicleLocation]);
       setVehicleLocationType([...tempVehicleLocationType]);
       setVehicleStatus(singleVehicleGroup.status);
-      setVehicleCustomer([...tempcustomer]);
+      setVehicleCustomer(tempcustomer);
       setScheduleName(singleVehicleGroup.schedule_name);
       setCurrency(singleVehicleGroup?.currency);
       setHourlyCost(singleVehicleGroup?.hourly_cost);
