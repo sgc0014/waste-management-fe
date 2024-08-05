@@ -17,6 +17,7 @@ import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect"
 export const ViewContainerDialog = (props) => {
   const dispatch = useDispatch();
   const data = props?.data;
+  console.log('data==>',data)
   const coords = {
     lat: data?.latitude,
     lng: data?.longitude,
