@@ -364,20 +364,7 @@ console.log('customerIds',customerIds)
           </Button>
         </div>
         <div className="model-footer-right">
-          {CheckIsItAccessible("delete", "location") && (
-            <Button
-              className="btn-outline"
-              variant=""
-              onClick={() => {
-                props.onDelete(siteDetails);
-              }}
-            >
-              {translate("Delete")}
-            </Button>
-          )}
-          <Button className="btn-fill" variant="" onClick={props.onEdit}>
-            {translate("Edit")}
-          </Button>
+         
         </div>
       </Modal.Footer>
     </Modal>
