@@ -84,7 +84,7 @@ export const EditContainerDialog = (props) => {
       ? [props?.singleContainer?.waste_fraction?.id]
       : null,
     address: props?.singleContainer?.address ?? "",
-    // collection_day: props?.singleContainer?.collection_day ?? [],
+    collection_cost: props?.singleContainer?.collection_cost ?? null,
     latitude: props?.singleContainer?.latitude ?? null,
     longitude: props?.singleContainer?.longitude ?? null,
     currency: props?.singleContainer?.currency ?? "",
@@ -402,6 +402,7 @@ export const EditContainerDialog = (props) => {
       // formData["work_plan"] = workPlan.length ? workPlan[0] : null;
       // formData["collection_day"] = dayName;
       formData["customer"] = customer;
+      formData["collection_cost"] = form?.collection_cost;
       // formData["vehicles"] = vehicle;
       formData["container_type"] = form?.container_type?.id ?? null;
       formData["location"] = form?.location?.id ?? null;
