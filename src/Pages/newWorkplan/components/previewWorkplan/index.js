@@ -1346,29 +1346,7 @@ function PreviewWorkplan() {
                   </Box>
                   <Typography sx={{ fontSize: "14px" }}>Dynamic</Typography>
                 </Box>
-               {editWorkplan && <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "3px",
-                    margin:'12px 7px'
-                  }}
-                >
-                  <Typography sx={{ fontSize: "14px" }}>Graceful Update</Typography>
-                  <Box>
-                    <Switch
-                      checked={update_type === 'FORCE'}
-                      onClick={() =>
-                        dispatch(
-                          setWorkplanAllFilter({
-                            update_type:update_type === 'GRACEFUL' ? 'FORCE' : 'GRACEFUL',
-                          })
-                        )
-                      }
-                    />
-                  </Box>
-                  <Typography sx={{ fontSize: "14px" }}>Force Update</Typography>
-                </Box>}
+              
                 <button
                   className="btn btn-success"
                   autoFocus
