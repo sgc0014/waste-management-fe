@@ -526,7 +526,7 @@ data?.is_shared === false &&                                    <Form.Check
                                         {translate("Edit")}
                                       </Dropdown.Item>}
                                       {data?.disable_action === false &&
-                                      data?.is_shared === false &&    ( (roles.indexOf(AuthData?.role) !== -1 &&
+                                      data?.is_shared === false &&    ( (
                                         CheckIsItAccessible(
                                           "delete",
                                           "vehicletype"
