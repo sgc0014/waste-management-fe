@@ -197,6 +197,8 @@ console.log('customerIds',customerIds)
       (selectedZoneDetails) => selectedZoneDetails.id
     );
   };
+  console.log('selectedZoneList',region)
+
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList);
 
@@ -247,6 +249,7 @@ console.log('customerIds',customerIds)
 
     if (isValidLocationDetails) {
       let customerIds = customerGroups.map((data) => data.id);
+      console.log('link region==>',region)
       const locationDetailsJson = generateSiteDetailsJson({
         name,
         description,
@@ -254,10 +257,12 @@ console.log('customerIds',customerIds)
         customerIds,
         cities: cities ? cities.map((d) => d?.id) : null,
         zones: zones ? zones.map((d) => d?.id) : null,
-        region: region ? region[0]?.id : null,
+        region: region ? region.map((d) => d?.id): null,
         entrance_point: entrance_point,
         exit_point: exit_point,
       });
+      console.log('link region==> 1',locationDetailsJson)
+
       dispatch(updateSingleSite(siteDetails?.id, locationDetailsJson));
     }
   }
