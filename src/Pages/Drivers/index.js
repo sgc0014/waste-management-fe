@@ -281,7 +281,6 @@ function Drivers (props) {
     if (tempCusomer) {
       DriverData['customer'] = tempCusomer
     }
-    DriverData['login_type'] = singleDriver?.login_type
     // if (tempCusomer.length) {
     //   DriverData.customer = tempCusomer;
     // }
