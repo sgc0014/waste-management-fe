@@ -618,17 +618,17 @@ function Zones() {
                                           {translate('Edit')}
                                         </Dropdown.Item>
                                       )}
-                                      {data.disable_action === false && ((roles.indexOf(AuthData?.role) !== -1 &&
+                                      {data.disable_action === false && ((
                                         CheckIsItAccessible(
                                           'delete',
-                                          'location'
+                                          'zonetype'
                                         )) ||
-                                      (AuthData?.role === 'customer' &&
+                                      ((AuthData?.role === 'customer' &&
                                         AuthData?.user_id ===
-                                          data?.created_by?.id &&
+                                          data?.created_by?.id) &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'location'
+                                          'zonetype'
                                         )))  ? (
                                         <Dropdown.Item
                                           href="#"

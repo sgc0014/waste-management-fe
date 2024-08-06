@@ -401,27 +401,7 @@ function ViewLocationModel(props) {
         </Form>
       </Modal.Body>
       <Modal.Footer dir={localStorage.getItem('language') === "he" ? "rtl" : "ltr"}>
-        <div className="model-footer-left">
-          <Button className="btn-null" variant="" onClick={props.onCancel}>
-            {translate("Cancel")}
-          </Button>
-        </div>
-        <div className="model-footer-right">
-          {CheckIsItAccessible("delete", "location") && (
-            <Button
-              className="btn-outline"
-              variant=""
-              onClick={() => {
-                props.onDelete(locationDetails);
-              }}
-            >
-              {translate("Delete")}
-            </Button>
-          )}
-          <Button className="btn-fill" variant="" onClick={props.onEdit}>
-            {translate("Edit")}
-          </Button>
-        </div>
+       
       </Modal.Footer>
     </Modal>
   );
