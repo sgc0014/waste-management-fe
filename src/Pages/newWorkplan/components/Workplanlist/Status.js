@@ -19,6 +19,7 @@ import { translate } from "@/helpers/common";
 import shareSvg from "@/assets/images/share.svg";
 
 import Share from "./Share";
+import ExecutionDialog from "./ExecutionDialog";
 
 export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
   const [pieGrEl, setAnchorpieGrEl] = useState(null);
@@ -108,7 +109,7 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
 
   return (
     <>
-      <CustomDialog
+      <ExecutionDialog
         onClose={handleCloseExecuteModal}
         open={openExecute}
         onConfirm={handleConfirmExecute}

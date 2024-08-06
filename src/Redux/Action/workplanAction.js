@@ -736,7 +736,6 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             .map((d) => d?.collection_container_number ?? 0)
             .reduce((a, b) => a + b, 0)
         : 0,
-        update_type:workplanState?.editWorkplan ? workplanState?.update_type : undefined
     };
     if (workplanState?.editWorkplan) {
       const { data } = await axios3.patch(
@@ -761,6 +760,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
               {
                 work_plan_id: workplanState?.editWorkplan?.id,
                 trigger_type: "MANUAL",
+                update_type:workplanState?.editWorkplan ? workplanState?.update_type : undefined
+
               }
             );
             // dispatch(resetWorkplan());
@@ -1126,7 +1127,6 @@ export const saveWorkplanPolicySave =
                 ? quickEditPolicy?.regions.map((d) => d?.id)
                 : [],
               sites: quickEditPolicy?.sites ? quickEditPolicy?.sites.map((d) => d?.id) : [],
-              update_type:workplanState?.policy_update_type
 
             }
           : {
@@ -1146,7 +1146,6 @@ export const saveWorkplanPolicySave =
                 workplanState?.assigned_containerRegion.map((d) => d?.id) ?? [],
               sites:
                 workplanState?.assigned_containerSite.map((d) => d?.id) ?? [],
-                update_type:workplanState?.policy_update_type
 
             };
 
@@ -1325,6 +1324,10 @@ export const executeWorkplanSave =
       const { data } = await axios3.post(`/workplan/initialize/`, {
         work_plan_id: workplan?.id,
         trigger_type: "MANUAL",
+        update_type: workplanState?.update_type 
+
+
+
       });
       dispatch(onSelectCurrentWorkplan(workplan, false));
       dispatch(executeWorkplanSuccess(data));
@@ -1752,7 +1755,7 @@ console.log('searchWorkplanList==>',searchWorkplanList)
                     )
                     ? searchWorkplanList.map((el) =>
                         el?.id === latestWorkplanDetail?.id
-                          ? latestWorkplanDetail
+                          ? {...el,latestWorkplanDetail}
                           : el
                       )
                     : [...searchWorkplanList, latestWorkplanDetail]
