@@ -2098,7 +2098,7 @@ const SideBar = () => {
                         </div>
                       </>
                     )}
-                    {path.includes("/admin/") && (
+                    {false && (
                       <>
                         <div
                           className="sidebar-view"
