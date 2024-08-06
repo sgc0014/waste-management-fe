@@ -26,10 +26,34 @@ function SimpleDialog(props) {
       onClose={handleClose}
       open={open}
     >
-      <DialogTitle>
+      <DialogTitle sx={{borderBottom:'1px solid #e1e1e1'}}>
         {title ?? "Are you sure you want to end the workplan ? "}
       </DialogTitle>
-      {
+      
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: "3px",
+            margin: "9px 0px 0px 30px",
+          }}
+        >
+          <Typography sx={{ fontSize: "14px",width:'120px' }}>Graceful Update</Typography>
+          <Box>
+            <Switch
+              checked={update_type === "GRACEFUL"}
+              onClick={() =>
+                dispatch(
+                  setWorkplanAllFilter({
+                    update_type:
+                    update_type === "GRACEFUL" ? "FORCE" : "GRACEFUL",
+
+                  })
+                )
+              }
+            />
+          </Box>
+        </Box>
         <Box
           sx={{
             display: "flex",
@@ -38,7 +62,7 @@ function SimpleDialog(props) {
             margin: "3px 0px 0px 30px",
           }}
         >
-          <Typography sx={{ fontSize: "14px" }}>Graceful Update</Typography>
+          <Typography sx={{ fontSize: "14px" ,width:'120px'}}>Force Update</Typography>
           <Box>
             <Switch
               checked={update_type === "FORCE"}
@@ -52,9 +76,8 @@ function SimpleDialog(props) {
               }
             />
           </Box>
-          <Typography sx={{ fontSize: "14px" }}>Force Update</Typography>
         </Box>
-      }
+      
       <Box
         minWidth={"300px"}
         display={"flex"}
