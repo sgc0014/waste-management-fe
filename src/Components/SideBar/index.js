@@ -58,7 +58,7 @@ import { Accordion } from "react-bootstrap";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { useDispatch, useSelector } from "react-redux";
-import { logout, postLanguage } from "../../Redux/Action/authAction";
+import { logout, postLanguage, setAsMemberAsync } from "../../Redux/Action/authAction";
 
 import Popper from "@mui/material/Popper";
 import {
@@ -152,8 +152,19 @@ const SideBar = () => {
   useOutsideAlerter(myPorfileRef, setshowUserDetail);
 
   const handleLogout = () => {
-    dispatch(logout());
-    navigate("/");
+     // If admin is using view by customer,, call setAsMemberAsync function to set null and then logout
+    if(userProfile?.view_by_customer_id){
+
+      dispatch(setAsMemberAsync(null,'Administrator',navigate,()=>{
+
+        dispatch(logout());
+        navigate("/");
+      }));
+    }else{
+      dispatch(logout());
+      navigate("/");
+    }
+
   };
   const handleAdminDash = () => {
     navigate("/admin/setup");

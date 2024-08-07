@@ -596,9 +596,11 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         axios3.get(`container/allContainerTypeLimitedDashboard/`),
       ]);
     try {
+      if(authState?.userProfile?.view_by_customer_id || authState?.AuthData?.userDetails?.customer_id){
       siteResponse = await axios3.get(
         `site_area/allSitesByUser/${authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id}/`
       );
+    }
     } catch (error) {
       console.log("error", error);
     }
