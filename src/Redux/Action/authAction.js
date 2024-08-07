@@ -43,7 +43,7 @@ export const login = (data) => (dispatch) => {
 };
 
 export const setAsMemberAsync =
-  (id, role = "Administrator", navigate) =>
+  (id, role = "Administrator", navigate,cb) =>
   (dispatch, getState) => {
     const { AuthData } = getState().authReducer;
 
@@ -66,7 +66,7 @@ export const setAsMemberAsync =
         dispatch(
           getProfileDetails(AuthData.user_id, () => {
             navigate("/dashboard");
-
+if(cb){cb()}
           })
         );
       })
