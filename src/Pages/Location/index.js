@@ -935,7 +935,7 @@ function Location() {
                                       ""
                                     )}
 
-                                    {(roles.indexOf(AuthData?.role) !== -1 &&
+                                    {(
                                       CheckIsItAccessible(
                                         "delete",
                                         "location"
