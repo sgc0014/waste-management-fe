@@ -1076,12 +1076,15 @@ const navigate = useNavigate()
                                         Delete
                                       </Dropdown.Item>
                                     )}
-                                    <Dropdown.Item
+                                   {CheckIsItAccessible(
+                                      "delete",
+                                      "customer"
+                                    ) &&  <Dropdown.Item
                                       href="#"
                                       onClick={() => handleChangeView(data.id)}
                                     >
                                       View as Member
-                                    </Dropdown.Item>
+                                    </Dropdown.Item>}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
