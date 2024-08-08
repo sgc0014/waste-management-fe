@@ -2176,7 +2176,7 @@ if(singleVehicleGroup?.customer){
                                     {CheckIsItAccessible(
                                       "delete",
                                       "vehiclegroup"
-                                    ) && (
+                                    ) && data.disable_action === false && (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() =>

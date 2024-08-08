@@ -259,7 +259,7 @@ console.log('customerIds',customerIds)
 
         cities: cities ? cities.map((d) => d?.id) : null,
         zones: zones ? zones.map((d) => d?.id) : null,
-        region: region ? region.map((d) => d?.id): null,
+        region: region && !!region.length ? region[0]?.id: null,
         entrance_point: entrance_point,
         exit_point: exit_point,
       });
