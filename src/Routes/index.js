@@ -203,7 +203,9 @@ export default function RoutesWrapper() {
                 </Typography>
                 <Button
                   onClick={() => {
-    dispatch(setAsMemberAsync(null,'Administrator',navigate));
+    dispatch(setAsMemberAsync(null,'Administrator',navigate,()=>{
+      window.location.reload()
+    }));
 
                   }}
                   style={{ height: "27px", borderRadius: "20px" }}
