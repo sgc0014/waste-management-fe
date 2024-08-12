@@ -11,8 +11,8 @@ import React from "react";
 import { KeyboardArrowLeft, KeyboardArrowRight, Search } from "@mui/icons-material";
 import { isArray } from "lodash";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
-import { translate } from "@/helpers/common";
 import { CheckboxLabel } from "./SinglePolicy";
+import { useTranslation } from "react-i18next";
 
 export const AnchorPopOver = ({
   options,
@@ -27,6 +27,8 @@ export const AnchorPopOver = ({
   driver = false,
   name,
 }) => {
+  const {t:translate} = useTranslation()
+
   const [anchorEl, setAnchorEl] = React.useState(null);
   console.log("options", options);
 

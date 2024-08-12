@@ -28,7 +28,6 @@ import {
 import errorSvg from "@/assets/images/error.svg";
 import greenSuccessSvg from "@/assets/images/greenSuccess.svg";
 import successSvg from "@/assets/images/success.svg";
-import { translate } from "@/helpers/common";
 import {
   Add,
   Done,
@@ -42,6 +41,7 @@ import { toast } from "react-toastify";
 import CustomSlider from "./CustomSlider";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import moment from "moment";
+import { useTranslation } from "react-i18next";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
@@ -110,6 +110,7 @@ const CheckboxLabel = styled((props) => {
 const ThresholdAdd = ({}) => {
   const dispatch = useDispatch();
   const sliderRef = useRef();
+  const {t:translate} = useTranslation()
 
   const {
     threshold,
@@ -585,6 +586,8 @@ export const TypeButton = ({
   last = false,
   getColor,
 }) => {
+  const {t:translate} = useTranslation()
+  
   return (
     <Box
       onClick={onClick}

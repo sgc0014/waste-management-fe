@@ -17,8 +17,8 @@ import moment from "moment";
 import CustomDialog from "@/Components/CustomDialog";
 import { AddMoreTypes } from "./AddMoreTypes";
 import { AddPolicyTo } from "./AddPolicyTo";
-import { translate } from "@/helpers/common";
 import { getLinkedDriver } from "@/Redux/Action/driverAction";
+import { useTranslation } from "react-i18next";
 
 export const SinglePolicy = ({
   Vehicles,
@@ -37,6 +37,8 @@ export const SinglePolicy = ({
   selectedZone,
   workplanPolicy
 }) => {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const [openDelete, setOpenDelete] = useState(false);
 

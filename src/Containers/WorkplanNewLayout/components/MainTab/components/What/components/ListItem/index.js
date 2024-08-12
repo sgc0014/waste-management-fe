@@ -13,8 +13,8 @@ import DoneIcon from '@mui/icons-material/Done'
 import {
   setFilterControl
 } from '../../../../../../../../Redux/Action/filterAction'
-import { translate } from '../../../../../../../../helpers/common'
 import { useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 
 const Typography3 = styled(MuiTypography, {
@@ -27,6 +27,8 @@ const Typography3 = styled(MuiTypography, {
 }))
 export const AltListItem = ({ value, handleAddFilterType, selected }) => {
   const location = useLocation()
+  const {t:translate} = useTranslation()
+
   return (
     <Box
       width={'100%'}
@@ -70,6 +72,7 @@ export const AltListItem = ({ value, handleAddFilterType, selected }) => {
 export const ListItem = ({ name, value, handleToggle, label }) => {
   const dispatch = useDispatch()
   const location = useLocation()
+  const {t:translate} = useTranslation()
 
   return (
     <Box

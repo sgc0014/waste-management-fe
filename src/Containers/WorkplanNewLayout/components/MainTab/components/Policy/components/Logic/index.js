@@ -23,9 +23,9 @@ import CollapseList from './CollapseList'
 
 import { BackButton, ContainedButton } from '@/Components/Buttons'
 import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction'
-import { translate } from '@/helpers/common'
 import { useDispatch, useSelector } from 'react-redux'
 import { ManagedRoute } from './ManagedRoute'
+import { useTranslation } from 'react-i18next'
 
 export const StyledBox = styled(props => {
   const { ...other } = props
@@ -81,6 +81,7 @@ const Logic = ({
 }) => {
   const { thresholdList } = useSelector(state => state.workplanReducer)
   const [enableTab, setEnableTab] = useState(null)
+  const {t:translate} = useTranslation()
 
   const [activeTasks, setActiveTasks] = useState([])
   const [parentSelected, setParentSelected] = useState(['Fastest'])
@@ -273,6 +274,8 @@ export const Priority = ({
   const { selectedThresholdList, thresholdList } = useSelector(
     state => state.workplanReducer
   )
+  const {t:translate} = useTranslation()
+
   const [dustbins, setDustbins] = useState([
     {
       accepts: ['Box'],
@@ -561,6 +564,7 @@ export const Droppable = ({ name, onDrop, lastDroppedItem, color, key }) => {
       canDrop: monitor.canDrop()
     })
   })
+  const {t:translate} = useTranslation()
 
   console.log('lastDroppedItem', lastDroppedItem)
 
@@ -597,6 +601,7 @@ export const Droppable = ({ name, onDrop, lastDroppedItem, color, key }) => {
 }
 export const AddNewRoute = () => {
   const anchorElRouteList = React.useRef(null)
+  const {t:translate} = useTranslation()
 
   const [openRouteList, setOpenRouteList] = React.useState(false)
 

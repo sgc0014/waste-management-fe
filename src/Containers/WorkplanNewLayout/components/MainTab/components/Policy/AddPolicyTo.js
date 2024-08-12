@@ -1,4 +1,4 @@
-import { translate } from "@/helpers/common";
+
 import { Button, Popover, Typography, styled } from "@mui/material";
 import { Box } from "@mui/system";
 import React, { memo, useEffect, useMemo, useState } from "react";
@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { AnchorPopOver } from "./AnchorPopOver";
 import { getLinkedContainersCount } from "@/API/Container/Container";
 import { GET_LINKED_CONTAINER } from "@/Redux/Action/types";
+import { useTranslation } from "react-i18next";
 
 const StyledButton = styled((props) => {
   const { ...other } = props;
@@ -39,6 +40,8 @@ export const AddPolicyTo = memo(
     selectHeader,
     viewMode = false,
   }) => {
+  const {t:translate} = useTranslation()
+
     const dispatch = useDispatch()
     const [containerCities, setContainerCities] = useState([]);
     const [containerZones, setContainerZones] = useState([]);

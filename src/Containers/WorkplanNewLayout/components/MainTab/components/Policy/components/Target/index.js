@@ -17,9 +17,9 @@ import {
   setWorkplanFilter,
 } from "@/Redux/Action/workplanAction";
 import { max } from "lodash";
-import { translate } from "@/helpers/common";
 import { toast } from "react-toastify";
 import { getAllContainersCount } from "@/API/Container/Container";
+import { useTranslation } from "react-i18next";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -38,9 +38,8 @@ function Target({
   containerSite,
   containers,
 }) {
-  {
-    console.log("containerCities", containerCities);
-  }
+  const {t:translate} = useTranslation()
+
 
   const dispatch = useDispatch();
 

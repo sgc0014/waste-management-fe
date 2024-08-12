@@ -1,9 +1,9 @@
 import { setFilter, setFilterControl } from "@/Redux/Action/filterAction";
-import { translate } from "@/helpers/common";
 import { CheckCircle, Close } from "@mui/icons-material";
 import { Box, Chip, IconButton, Tooltip, Typography } from "@mui/material";
 import { styled } from "@mui/system";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 const StyledChip = styled((props) => {
@@ -71,6 +71,7 @@ function Detail({
   } = filterState;
 
   const { Locations } = useSelector((state) => state.locationReducer);
+  const {t:translate} = useTranslation()
 
   const [active, setActive] = useState("City");
   const [activeData, setActiveData] = useState(null);

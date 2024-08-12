@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import DriverName from './DriverName';
 import VehiclesComp from './Vehicles';
-import { translate } from '@/helpers/common';
+import { useTranslation } from 'react-i18next';
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -61,6 +61,8 @@ function Destinations({
     },
     inputVechiles
   } = useSelector((state) => state.filterReducer);
+  const {t:translate} = useTranslation()
+
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const [active, setActive] = useState('Geographic Analysis');

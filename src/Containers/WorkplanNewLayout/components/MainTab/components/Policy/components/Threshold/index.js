@@ -11,7 +11,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { setWorkplanAllFilter } from "../../../../../../../../../Redux/Action/workplanAction";
 import CollapseList from "../../../../../../../../DashboardLayout/components/MainTab/components/What/components/CollapseList";
 import ResetButton from "../../../../ResetButton";
-import { translate } from "@/helpers/common";
 import ThresholdList from "./ThresholdList";
 import ThresholdAdd from "./AddThreshold";
 import ThresholdView from "./ViewThreshold";

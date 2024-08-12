@@ -12,10 +12,10 @@ import React, { memo,  useEffect,  useMemo } from "react";
 import { Close, Search } from "@mui/icons-material";
 import { isArray } from "lodash";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
-import { translate } from "@/helpers/common";
 import { useDispatch, useSelector } from "react-redux";
 import useVehiclePlaces from "@/hooks/useVehiclePlaces";
 import { getLinkedDriver } from "@/Redux/Action/driverAction";
+import { useTranslation } from "react-i18next";
 
 const StyledButton = styled((props) => {
   const { ...other } = props;
@@ -63,6 +63,8 @@ export const AddMoreTypes =
 
   }) => {
     const dispatch = useDispatch()
+  const {t:translate} = useTranslation()
+
     console.log('vehicle==>',vehicle,selected)
     const { linkedVehicle } = useSelector((state) => state.fleetReducer);
     const { linkedDriver } = useSelector((state) => state.driverReducer);

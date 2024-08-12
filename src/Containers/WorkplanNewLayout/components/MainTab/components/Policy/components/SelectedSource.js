@@ -3,7 +3,7 @@ import { Box, Typography, TextField, InputAdornment } from '@mui/material';
 import { styled } from '@mui/system';
 
 import { Search } from '@mui/icons-material';
-import { translate } from '@/helpers/common';
+import { useTranslation } from 'react-i18next';
 
 const Typography1 = styled((props) => {
   const { ...other } = props;
@@ -17,6 +17,7 @@ const SelectedSource = ({
    origin
 }) => {
 
+  const {t:translate} = useTranslation()
 
   const onSetDashboard = (data) => {
     // setStateDashboardType(data);

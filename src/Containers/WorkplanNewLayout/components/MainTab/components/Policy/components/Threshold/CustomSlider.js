@@ -8,7 +8,7 @@ import { Typography, styled } from "@mui/material";
 import Box from "@mui/material/Box";
 import Slider from "@mui/material/Slider";
 import * as React from "react";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 function valuetext(value) {
   return `${value}°C`;
@@ -70,6 +70,8 @@ export default function CustomSlider({
   isRange = false,
   active = true
 }) {
+  const {t:translate} = useTranslation()
+
   const finalMin = customMinValue ? customMinValue : 0;
   const finaltMax = customMaxValue ? customMaxValue : 100;
   const [value, setValue] = React.useState([finalMin, finaltMax]);

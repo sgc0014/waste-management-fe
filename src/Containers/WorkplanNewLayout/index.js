@@ -26,7 +26,6 @@ import {
   setAllFilter,
 } from "../../Redux/Action/filterAction";
 import { useLocation } from "react-router-dom";
-import { translate } from "../../helpers/common";
 import {
   getAllSitesWithLimitedData,
   getSiteList,
@@ -60,6 +59,7 @@ import {
 } from "@/Redux/Action/workplanAction";
 import { fetchDefaultData } from "@/Redux/Action/mapAction";
 import { getAllContainerGroupLimited } from "@/API/Container/ContainerGroup";
+import { useTranslation } from "react-i18next";
 
 const drawerWidth = 100;
 
@@ -140,6 +140,7 @@ const LayoutContainer = ({ children }) => {
     selectedContainer,
     selectedRegion
   } = useSelector((state) => state.workplanReducer);
+  const {t:translate} = useTranslation()
 
   const [open, setOpen] = React.useState(false);
   const [openFavModal, setOpenFavModal] = React.useState(false);

@@ -1,5 +1,4 @@
 import { fetchWorkplanRoutesSave } from "@/Redux/Action/workplanAction";
-import { translate } from "@/helpers/common";
 import { Box } from "@mui/system";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -7,6 +6,7 @@ import CollapseList from "./CollapseList";
 import { SingleRoute } from "./SingleRoute";
 import { getAllLocationWithLimitedData } from "@/Redux/Action/locationAction";
 import _ from 'lodash'
+import { useTranslation } from "react-i18next";
 
 
 export const ManagedRoute = ({
@@ -17,6 +17,8 @@ export const ManagedRoute = ({
   parentSelected,
   setEnableTab,
 }) => {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch()
   const { managedRoute } = useSelector((state) => state.workplanReducer);
 

@@ -10,8 +10,6 @@ import {
 } from "@mui/material";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-
-import { translate } from "@/helpers/common";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import {
   CheckCircle,
@@ -20,6 +18,7 @@ import {
   KeyboardArrowRight,
   Search,
 } from "@mui/icons-material";
+import { useTranslation } from "react-i18next";
 
 const StyledChip1 = styled((props) => {
   const { ...other } = props;
@@ -59,6 +58,7 @@ const Typography3 = styled(MuiTypography, {
 const Rules = ({ handleReset, enableTab, setEnableTab }) => {
   const dispatch = useDispatch();
   const sliderRef = useRef();
+  const {t:translate} = useTranslation()
 
   const {
     selectedContainers,

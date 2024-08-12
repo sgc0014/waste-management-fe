@@ -9,11 +9,10 @@ import {
 } from "@mui/material";
 import { Box } from "@mui/system";
 import { useState } from "react";
-
-import { translate } from "@/helpers/common";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import ArrowForwardIos from "@mui/icons-material/ArrowForwardIos";
 import DoneIcon from "@mui/icons-material/Done";
+import { useTranslation } from "react-i18next";
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -49,6 +48,8 @@ const CollapseList = ({
   activeTasks,
   addNewRoute
 }) => {
+  const {t:translate} = useTranslation()
+
   const [search, setSearch] = useState("");
   return (
     <Box>
