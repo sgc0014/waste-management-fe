@@ -102,7 +102,6 @@ import {
   WORKPLAN_DASHBOARD_DELETE_START,
   WORKPLAN_DASHBOARD_DELETE_SUCCESS,
 } from "../Action/types.js";
-import { translate } from "@/helpers/common.js";
 
 const initialState = {
   totalContainers: 0,
@@ -280,25 +279,25 @@ const initialState = {
     {
       id: "ACTIVE",
       value: "ACTIVE",
-      name: translate("ACTIVE"),
+      name: ("ACTIVE"),
       color: "#0EA5E9",
     }, //workplan executed
     {
       id: "INACTIVE",
       value: "INACTIVE",
-      name: translate("INACTIVE"),
+      name: ("INACTIVE"),
       color: "#FFBC51",
     }, //workplan currently in_progress
     {
       id: "ENDED",
       value: "ENDED",
-      name: translate("ENDED"),
+      name: ("ENDED"),
       color: "#1CB000",
     }, //workplan ended
     {
       id: "IN_PROGRESS",
       value: "IN_PROGRESS",
-      name: translate("IN PROGRESS"),
+      name: ("IN PROGRESS"),
       color: "#9B35CB",
     }, //workplan not scheduled for today or not executed
   ],

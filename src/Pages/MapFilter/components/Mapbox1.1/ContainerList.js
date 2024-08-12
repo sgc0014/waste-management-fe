@@ -665,7 +665,7 @@ export const VehicleCollapse = ({
                             fontSize={"12px"}
                             sx={{ color: "#707070" }}
                           >
-                            {head?.label}
+                            {translate(head?.label)}
                           </Typography>
                         </TableSortLabel>
                         
@@ -686,12 +686,12 @@ export const VehicleCollapse = ({
                             fontSize={"12px"}
                             sx={{ color: "#707070" }}
                           >
-                            {head?.label}
+                            {translate(head?.label)}
                           </Typography>
                         </TableSortLabel>
                       ) : (
                         <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
-                          {head?.label}
+                          {translate(head?.label)}
                         </Typography>
                       )}
                     </TableCell>

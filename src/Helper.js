@@ -1,4 +1,4 @@
-import { translate } from './helpers/common';
+
 
 export const thresholdType = [
   { label: 'Full', value: 'FULL' },
@@ -16,10 +16,10 @@ export const pickUpRepeat = [
 ];
 
 export const getWorkplanType = {
-  open: translate('Active'),
-  active: translate('IN PROGRESS'),
-  completed: translate('FINISHED'),
-  INACTIVE: translate('IN ACTIVE')
+  open: ('Active'),
+  active: ('IN PROGRESS'),
+  completed: ('FINISHED'),
+  INACTIVE: ('IN ACTIVE')
 };
 export function CheckIsItAccessible(type, module) {
   var permi = localStorage.getItem('permissions');
@@ -127,12 +127,12 @@ export function inWords(num) {
   str +=
     n[5] != 0
       ? (str != '' ? 'and ' : '') +
-        ((a[Number(n[5])] && translate(a[Number(n[5])])) ||
-        (b[n[5][0]] && translate(b[n[5][0]])) + ' ' + a[n[5][1]]
-          ? translate(a[n[5][1]])
+        ((a[Number(n[5])] && (a[Number(n[5])])) ||
+        (b[n[5][0]] && (b[n[5][0]])) + ' ' + a[n[5][1]]
+          ? (a[n[5][1]])
           : '') +
         ' ' +
-        translate('only')
+        ('only')
       : '';
   return str;
 }
