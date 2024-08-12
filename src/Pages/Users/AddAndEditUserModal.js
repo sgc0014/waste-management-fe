@@ -14,10 +14,10 @@ import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import validator from "validator";
 import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction";
-import { translate } from "@/helpers/common";
 import { getRegionList } from "@/Redux/Action/regionAction";
 import { fetchSiteDefault } from "@/Redux/Action/siteAction";
 import { getAllZones, getZoneList } from "@/Redux/Action/zoneAction";
+import { useTranslation } from "react-i18next";
 
 export const AddAndEditUserModal = ({
   visibility,
@@ -26,6 +26,8 @@ export const AddAndEditUserModal = ({
   ActionId,
   singleUserForEdit,
 }) => {
+  const {t:translate} = useTranslation()
+
   const [FirstName, setFirstName] = useState("");
   const [LastName, setLastName] = useState("");
   const [Email, setEmail] = useState("");

@@ -24,7 +24,7 @@ import {
   Search,
 } from "@mui/icons-material";
 import { useState } from "react";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 const StyledChip = styled((props) => {
   const { ...other } = props;
   return <Chip {...other} />;
@@ -54,6 +54,7 @@ const PopoverSearch = ({
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
   const [searchValue, setSearchValue] = useState("");
+  const {t:translate} = useTranslation()
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);

@@ -19,8 +19,8 @@ import {
 } from "@mui/material";
 import moment from "moment";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
-import { translate } from "@/helpers/common";
 import { useLocation } from "react-router-dom";
 
 const CustomTextField = styled((props) => (
@@ -112,6 +112,8 @@ function SingleCalendarRangePicker({ dateFrom, dateTo, onChange, label,placehold
   function formatCheckInOutDate(date) {
     return moment(date).format("YYYY-MM-DD");
   }
+  const {t:translate} = useTranslation()
+
   return (
     <Box position={"relative"} sx={{ maxWidth: "220px" }}>
       <Box ref={anchorRef} display={"inline-flex"}>

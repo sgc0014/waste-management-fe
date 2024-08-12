@@ -1,8 +1,11 @@
 
 import { Modal, Button } from 'react-bootstrap';
-import { translate } from '../../helpers/common';
+import { useTranslation } from 'react-i18next';
+
 
 function DeleteAllZoneTypeModal(props) {
+  const {t:translate} = useTranslation()
+
   return (
     <Modal
       className="delete-location"

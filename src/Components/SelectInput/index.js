@@ -7,9 +7,9 @@ import TextField from "@mui/material/TextField";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import InputAdornment from "@mui/material/InputAdornment";
 import { Divider, styled } from "@mui/material";
-import { translate } from "@/helpers/common";
 import { Close, Search } from "@mui/icons-material";
 import { StyledCheckbox } from "../StyledCheckbox";
+import { useTranslation } from "react-i18next";
 
 const StyledButton = styled((props) => {
   const { ...other } = props;
@@ -41,6 +41,7 @@ function SelectInput({
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [search, setSearch] = React.useState("");
   const [selectedOptions, setSelectedOptions] = React.useState([]);
+  const {t:translate} = useTranslation()
 
   React.useEffect(() => {
     setSelectedOptions(selectedValues ?? []);

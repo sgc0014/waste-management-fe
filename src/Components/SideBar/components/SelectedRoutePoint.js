@@ -6,7 +6,8 @@ import { useDispatch } from 'react-redux';
 import { updateDriverContainerStart } from '../../../Redux/Action/workplanDriverAction';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
-import { translate } from '@/helpers/common';
+import { useTranslation } from 'react-i18next';
+
 
 
 const StyledTypo = styled((props) => {
@@ -53,6 +54,7 @@ function SelectedRoutePoint({ selectedContainer }) {
     }
     setOpen(false)
   };
+  const {t:translate} = useTranslation()
 
   return (
     <div >

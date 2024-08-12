@@ -16,7 +16,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 import { useDispatch, useSelector } from 'react-redux';
 import { setWorkplanAllFilter } from '../Redux/Action/workplanAction';
-import { translate } from '@/helpers/common';
+import { useTranslation } from 'react-i18next';
 
 
 
@@ -34,6 +34,7 @@ function SimpleDialog(props) {
     onClose();
   };
 
+  const {t:translate} = useTranslation()
 
 
 

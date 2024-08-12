@@ -38,13 +38,13 @@ import {
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import FilterAlt from "@mui/icons-material/FilterAlt";
-import { translate } from "@/helpers/common";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { Status } from "./Status";
 import { useNavigate } from "react-router-dom";
 import _ from "lodash";
 import { getLinkedVehicle } from "@/Redux/Action/fleetAction";
 import fileSvg from "@/assets/images/file.svg";
+import { useTranslation } from "react-i18next";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -121,6 +121,7 @@ function WorkplanList({ handleChange }) {
   const dispatch = useDispatch();
   const [anchorEl, setAnchorEl] = useState(null);
   const navigate = useNavigate();
+  const {t:translate} = useTranslation()
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);

@@ -13,13 +13,14 @@ import moment from "moment";
 import { styled } from "@mui/system";
 import { useState } from "react";
 import { useSelector } from "react-redux";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 function Header({
   selectedWorkplan,
   routeMode,
   setRouteMode,
 }) {
+  const {t:translate} = useTranslation()
 
   const [selectedValue, setSelectedValue] = useState("Planned");
 

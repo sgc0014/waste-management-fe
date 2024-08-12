@@ -16,10 +16,10 @@ import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import ArrowForwardIos from "@mui/icons-material/ArrowForwardIos";
 import DoneIcon from "@mui/icons-material/Done";
 import SearchIcon from "@mui/icons-material/Search";
-import { translate } from "@/helpers/common";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import { Data } from "@react-google-maps/api";
 import { useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -92,6 +92,7 @@ const CollapseList = ({
   }, [search, data, enableTab, activeTab]);
 
   const location = useLocation();
+  const {t:translate} = useTranslation()
 
   return (
     <Box>

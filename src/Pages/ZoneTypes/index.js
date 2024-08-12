@@ -45,13 +45,15 @@ import DeleteAllZoneTypeModal from './DeleteAllZoneTypeModal';
 import FilterZoneTypeModal from './FilterZoneTypeModal';
 import {
   getLanguageBasedAlignmentTable,
-  translate
 } from './../../helpers/common';
 import ListTab from '@/Components/ListTab';
+import { useTranslation } from 'react-i18next';
 
 let PageSize = 10;
 
 function Zones() {
+  const {t:translate} = useTranslation()
+
   const isExpired = !!(localStorage.getItem('is_expired') === 'true');
   const browserLocation = useLocation();
   const baseZoneTypesurl =

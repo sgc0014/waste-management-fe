@@ -5,7 +5,7 @@ import { assignWorkplanSave, executeWorkplanSave, saveWorkplanSave } from '../Re
 import { toast } from 'react-toastify';
 import SaveWorkplanModal from '../Components/SaveWorkplan'
 import StarSvg from '../assets/images/star.svg'
-import { translate } from '@/helpers/common';
+import { useTranslation } from 'react-i18next';
 
 
 
@@ -20,6 +20,7 @@ function Execute({ autoSelect, preSelectedWorkplan, toggleExpand }) {
 
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
+  const {t:translate} = useTranslation()
 
 
   const handleClickSaveAndExecute = () => {

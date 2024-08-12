@@ -5,14 +5,15 @@ import { Col, Form, Modal, Row, Button } from 'react-bootstrap';
 import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
 import FloatingLabel from 'react-bootstrap/FloatingLabel';
 import { CheckIsItAccessible } from '../../Helper';
-import { translate } from '../../helpers/common';
 import { getSingleVehicleType } from '@/Redux/Action/fleetTypeAction';
 import { isEmpty } from 'lodash';
+import { useTranslation } from 'react-i18next';
 
 function ViewLocationTypeModel(props) {
   const dispatch = useDispatch()
   const { locationTypeDetails } = props;
   const { singleVehicleType, allVehicleManufacturer } = useSelector((state) => state.fleetTypeReducer);
+  const {t:translate} = useTranslation()
 
 
   const [locationDescription, setLocationDescription] = useState("");

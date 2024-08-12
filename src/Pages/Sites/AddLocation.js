@@ -19,7 +19,6 @@ import {
 import { SUCCESS_ADD_SITE } from "@/Redux/Action/types.js";
 import { allZoneByCustomer, getLinkedZone } from "@/Redux/Action/zoneAction.js";
 import { validateSiteDetails } from "@/helpers/Validation.js";
-import { translate } from "@/helpers/common.js";
 import useCityList from "@/hooks/useCityPlaces";
 import useRegionPlaces from "@/hooks/useRegionPlaces";
 import useZonePlaces from "@/hooks/useZonePlaces";
@@ -27,6 +26,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import { useEffect, useMemo, useState } from "react";
 import { Button, Col, Form, Modal, Row } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -66,6 +66,7 @@ function AddLocation(props) {
   );
   const { linkedCity } = useSelector((state) => state.cityReducer);
   const authState = useSelector((state) => state.authReducer);
+  const {t:translate} = useTranslation()
 
   useEffect(() => {
     if (!!zones.length || !!region.length) {

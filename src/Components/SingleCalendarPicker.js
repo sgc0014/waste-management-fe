@@ -28,8 +28,8 @@ import {
 import moment from "moment";
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { translate } from "@/helpers/common";
 import { useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -226,6 +226,8 @@ function SingleCalendarPicker({
   const handleCalendarChipClick = (data) => {
     setActive(data);
   };
+  const {t:translate} = useTranslation()
+
   return (
     <Box
       position={"relative"}

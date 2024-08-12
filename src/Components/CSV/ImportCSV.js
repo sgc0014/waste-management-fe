@@ -4,9 +4,12 @@ import ProgressBar from "react-bootstrap/ProgressBar";
 import spreadsheetIcon from "../../assets/images/spreadsheet-icon.png";
 import "../../Css/csv.css";
 import { downloadFileFrom } from "../../helpers/common";
-import { translate } from './../../helpers/common';
+import { useTranslation } from "react-i18next";
+
 
 export const ImportCSV = (props) => {
+  const {t:translate} = useTranslation()
+
   return (
     <Modal
       show={props?.visibility}

@@ -23,7 +23,7 @@ import {
 } from "@/Redux/Action/workplanAction";
 import { ReactComponent as WorkplanBtn } from "@/assets/images/workplanBtn.svg";
 import FavoriteButton from "./FavoriteButton";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "isFavorite",
@@ -39,6 +39,8 @@ const Typography1 = styled(Typography, {
 }));
 function Assign() {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const {
     selectedWorkplan,
     destinations,

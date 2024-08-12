@@ -36,7 +36,6 @@ import chargerSvg from "@/assets/images/charger.svg";
 import clockSvg from "@/assets/images/clock.svg";
 import heartSvg from "@/assets/images/heart.svg";
 import listIcon from "@/assets/images/listIcon.svg";
-import { translate } from "@/helpers/common";
 import {
   ArrowBackIosNew,
   ArrowForwardIos,
@@ -59,6 +58,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import PolicyTab from "./components/PolicyTab";
 import { containsForbiddenSymbols } from "@/Helper";
+import { useTranslation } from "react-i18next";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -417,6 +417,8 @@ function PreviewWorkplan() {
     editWorkplanPressed,
     selectedPolicy,
   } = useSelector((state) => state.workplanReducer);
+  const {t:translate} = useTranslation()
+
   const saveWorkplanAndExecute = () => {
     if (containsForbiddenSymbols(wpName)) {
       toast.error(

@@ -50,10 +50,12 @@ import {
   postUpdateProfileDetails,
   postUpdateProfilePicture
 } from '../../Redux/Action/authAction';
-import { translate } from '@/helpers/common';
 import CountrySelect from './countrySelect';
+import { useTranslation } from 'react-i18next';
 
 const Profile = (props) => {
+  const {t:translate} = useTranslation()
+
   const {
     successDeleteUser,
     // successUpdateUser,

@@ -27,7 +27,6 @@ import {
 
 import { FillButton } from "@/Components/Buttons";
 import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect";
-import { translate } from "@/helpers/common";
 import { Search } from "@mui/icons-material";
 import FormControl from "@mui/material/FormControl";
 import MenuItem from "@mui/material/MenuItem";
@@ -42,6 +41,7 @@ import { getAllZonesWithLimitedData } from "@/Redux/Action/zoneAction";
 import { getAllCustomers } from "@/Redux/Action/userAction";
 import { getAllVehicleLimited } from "@/Redux/Action/fleetAction";
 import { getLimitedDriver } from "@/Redux/Action/driverAction";
+import { useTranslation } from "react-i18next";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -118,6 +118,7 @@ function WorkpanListHeader({
   const { Drivers } = useSelector((state) => state.driverReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
+  const {t:translate} = useTranslation()
 
   useEffect(() => {
     if (filterOpen) {

@@ -13,10 +13,10 @@ import errorPng from "../../assets/images/error.png";
 
 
 import { getGraphDetails } from "@/Redux/Action/mapAction";
-import { translate } from "@/helpers/common";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "../../axiosConfig1";
 import { ContainerDetailsChart } from "./components/ContainerDetailsChart";
+import { useTranslation } from "react-i18next";
 
 
 const StyledTypo = styled((props) => {
@@ -64,6 +64,7 @@ function SimpleDialog(props) {
   const { onClose, open, openDialog: containerData } = props;
   const [period, setPeriod] = useState("week");
   const [containerAllDetails, setContainerAllDetails] = useState("week");
+  const {t:translate} = useTranslation()
 
   useEffect(() => {
     if (containerData) {

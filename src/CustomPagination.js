@@ -1,7 +1,7 @@
 import React from "react";
 import { usePagination, DOTS } from "./usePagination";
 import { Pagination } from "react-bootstrap";
-import { translate } from "./helpers/common";
+import { useTranslation } from "react-i18next";
 
 function CustomPagination(props) {
   const {
@@ -11,6 +11,7 @@ function CustomPagination(props) {
     currentPage,
     pageSize,
   } = props;
+  const {t:translate} = useTranslation()
 
   const paginationRange = usePagination({
     currentPage,

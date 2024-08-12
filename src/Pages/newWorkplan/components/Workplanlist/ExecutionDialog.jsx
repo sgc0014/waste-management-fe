@@ -1,13 +1,16 @@
-import { translate } from "@/helpers/common";
+
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import { Box, Switch, Typography } from "@mui/material";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 function SimpleDialog(props) {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const { onClose, open, title, onConfirm, YesButtonTitle, NoButtonTitle } =
     props;

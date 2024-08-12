@@ -2,13 +2,15 @@ import { useState } from "react";
 import { Col, Form } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../CustomMultiSelect/CustomMultiSelect";
-import { translate } from "../../helpers/common";
 import { useDispatch, useSelector } from "react-redux";
 import { Add_CONTAINER_TYPE } from "../../Redux/Action/types";
 import { AddContainerType } from "../../API/Container/ContainerType";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 export const AddContainerTypeDialog = (props) => {
+  const {t:translate} = useTranslation()
+
   // const dispatch= useDispatch();
   const [form, setForm] = useState({});
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);

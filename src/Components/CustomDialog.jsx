@@ -1,12 +1,14 @@
-import { translate } from '@/helpers/common';
+
 import { Box, Typography } from '@mui/material';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogTitle from '@mui/material/DialogTitle';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 function SimpleDialog(props) {
   const { onClose, open, title, onConfirm,YesButtonTitle,NoButtonTitle } = props;
+  const {t:translate} = useTranslation()
 
   const handleClose = () => {
     onClose();

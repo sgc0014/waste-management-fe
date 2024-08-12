@@ -2,7 +2,8 @@ import { Button, ClickAwayListener, Grow, Paper, Popover, Popper } from '@mui/ma
 import { Box } from '@mui/system'
 import React from 'react'
 import Calendar from '../Containers/WorkplanLayout/components/MainTab/components/workplan/When/Calendar';
-import { translate } from '@/helpers/common';
+import { useTranslation } from 'react-i18next';
+
 
 function CalendarComponent({ }) {
 
@@ -24,6 +25,8 @@ function CalendarComponent({ }) {
     }
     setAnchorEl(null);
   };
+  const {t:translate} = useTranslation()
+
 
   return (
     <div>

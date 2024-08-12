@@ -16,8 +16,8 @@ import {
 import { StyledCheckbox } from "./StyledCheckbox";
 import { Close, Search } from "@mui/icons-material";
 import playList from "../assets/images/playlist.svg";
-import { translate } from "../helpers/common";
 import { isArray } from "lodash";
+import { useTranslation } from "react-i18next";
 
 const CheckboxLabel = styled((props) => {
   const { ...other } = props;
@@ -58,6 +58,7 @@ export function CustomSelect({
   hideSelectAll = false,
 }) {
   console.log("previewMode", title, previewMode, typeOptions);
+  const {t:translate} = useTranslation()
 
   return (
     <div style={{ width: "100%", marginTop: "10px", marginBottom: "21px" }}>
@@ -236,6 +237,7 @@ const AddMore = ({
   };
 
   const [search, setSearch] = React.useState("");
+  const {t:translate} = useTranslation()
 
   return (
     <>
@@ -433,6 +435,7 @@ const AddMoreTypes = ({
       );
     }
   };
+  const {t:translate} = useTranslation()
 
   const [search, setSearch] = React.useState("");
 

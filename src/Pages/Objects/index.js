@@ -22,7 +22,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomPagination from "../../CustomPagination";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 let PageSize = 10;
 function Objects() {
@@ -36,6 +36,8 @@ function Objects() {
   const [objectViewShow, objectViewSetShow] = useState(false);
   const [objectEditShow, objectEditSetShow] = useState(false);
   const [currentPage] = useState(1);
+  const {t:translate} = useTranslation()
+
 
   const deleteModelHandleClose = () => deleteModelSetShow(false);
   const deleteModelHandleShow = () => deleteModelSetShow(true);

@@ -7,7 +7,6 @@ import calendar1Svg from "../../../../assets/images/calendar1.svg";
 import calendar2Svg from "../../../../assets/images/calendar2.svg";
 
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
-import { translate } from "@/helpers/common";
 import {
   Box,
   Button,
@@ -27,6 +26,7 @@ import axios from "@/axiosConfig1";
 import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
 import { uniqBy } from "lodash";
+import { useTranslation } from "react-i18next";
 
 const StyledBox1 = styled((props) => {
   const { ...other } = props;
@@ -64,6 +64,8 @@ const CheckboxLabel = styled((props) => {
 }));
 export default function App() {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const  authState= useSelector((state) => state.authReducer); 
   const [dateAnchorEl, setStartDateEl] = React.useState(null);
   const openDate = Boolean(dateAnchorEl);

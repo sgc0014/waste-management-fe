@@ -5,7 +5,8 @@ import spreadsheetIcon from "../../assets/images/spreadsheet-icon.png";
 import { Form } from "react-bootstrap";
 import { toast } from "react-toastify";
 import "../../Css/csv.css";
-import { downloadFileFrom, translate } from "../../helpers/common";
+import { downloadFileFrom,  } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 
 
@@ -28,6 +29,8 @@ const UploadCSV = (props) => {
   function handleClick() {
     document.getElementById("file-input")?.click();
   }
+  const {t:translate} = useTranslation()
+
   return (
     <Modal
       className="csv_model upload_csv"

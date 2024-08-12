@@ -16,11 +16,12 @@ import { updateSingleLocationTypeDetails } from '../../Redux/Action/locationActi
 import { getAllDisposalTypes, getSingleVehicleType, updateVehicleType } from '../../Redux/Action/fleetTypeAction';
 import { getAllCustomerNamesList, getAllCustomers } from '../../Redux/Action/userAction';
 import { EDIT_LOCATION_TYPE_REQUEST, GET_SUCCESS_SINGLE_VEHICLE_UPDATE_TYPE } from '../../Redux/Action/types';
-import { translate } from '../../helpers/common';
 import { isEmpty } from 'lodash';
+import { useTranslation } from 'react-i18next';
 
 function EditLocationTypeModal(props) {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const { locationTypeDetails } = props;
 

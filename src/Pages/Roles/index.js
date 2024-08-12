@@ -23,12 +23,13 @@ import "../../Css/Roles.css";
 import { ToastContainer, toast } from "react-toastify";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
-import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
-import { translate } from "@/helpers/common.js";
+import { useTranslation } from "react-i18next";
 
 const Roles = () => {
   const dispatch = useDispatch();
   const browserLocation = useLocation();
+  const {t:translate} = useTranslation()
+
   const { allRoles, singleRole, allCustomer, successUpdateRole } = useSelector(
     (state) => state.userReducer
   );

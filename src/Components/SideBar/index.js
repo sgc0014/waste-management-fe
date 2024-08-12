@@ -84,10 +84,11 @@ import RoutePoint from "./components/RoutePoint";
 import { updateDriverContainerStart } from "../../Redux/Action/workplanDriverAction";
 import SelectedRoutePoint from "./components/SelectedRoutePoint";
 import { isEmpty } from "lodash";
-import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
+import { getLanguageBasedAlignmentTable } from "@/helpers/common.js";
 import { NotificationCard } from "@/Pages/Notifications/components/NotificationCard";
 import axios1 from "@/axiosConfig";
 import { changeLanguage } from "i18next";
+import { useTranslation } from "react-i18next";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -105,6 +106,7 @@ function useOutsideAlerter(ref, setState) {
 
 const SideBar = () => {
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const {t:translate} = useTranslation()
 
   const handleClick = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);

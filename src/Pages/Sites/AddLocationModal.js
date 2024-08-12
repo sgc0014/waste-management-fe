@@ -23,11 +23,11 @@ import "../../Css/LocationTable.css";
 import { useDispatch, useSelector } from "react-redux";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import { validateLocationDetails } from "../../helpers/Validation.js";
-import { translate } from "../../helpers/common.js";
 import { allSiteByCustomer, getSiteTypesList, getSiteTypesListByCustomer, saveSite } from "@/Redux/Action/siteAction.js";
 import { allZoneByCustomer } from "@/Redux/Action/zoneAction.js";
 import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction.js";
 import Cities from "../Cities/index.js";
+import { useTranslation } from "react-i18next";
 
 
 function AddLocationModel(props) {
@@ -60,6 +60,7 @@ function AddLocationModel(props) {
     setCities([])
 
   }
+  const {t:translate} = useTranslation()
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);

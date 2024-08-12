@@ -15,13 +15,15 @@ import {
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import CustomMultiSelect from "../CustomMultiSelect/CustomMultiSelect";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 const AddGroup = (props) => {
   const { show, handleClose } = props;
   const { Locations, successAddLocationGroup } = useSelector(
     (state) => state.locationReducer
   );
+  const {t:translate} = useTranslation()
+
   const { allCustomer } = useSelector((state) => state.userReducer);
   const dispatch = useDispatch();
 

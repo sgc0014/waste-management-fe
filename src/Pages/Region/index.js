@@ -44,7 +44,6 @@ import csvUpload from "../../assets/images/csv-upload.svg";
 import { validateLocationDetails } from "../../helpers/Validation.js";
 import {
   getLanguageBasedAlignmentTable,
-  translate,
 } from "../../helpers/common.js";
 import AddLocation from "./AddLocation.js";
 import AddLocationTypeModal from "./AddLocationModal.js";
@@ -65,11 +64,13 @@ import {
 } from "@/Redux/Action/regionAction.js";
 import ListTab from "@/Components/ListTab.js";
 import useDocumentGeneration from "@/hooks/useDocumentGeneration.js";
+import { useTranslation } from "react-i18next";
 let PageSize = 10;
 
 function Location() {
   const dispatch = useDispatch();
   const { generateDoc, pendingProcess } = useDocumentGeneration(`region/exportAllRegionsCsv/`, `region/task_status/` ,`region/download_file/`);
+  const {t:translate} = useTranslation()
 
 
   const { allLocationType, deleteLocationById } = useSelector(

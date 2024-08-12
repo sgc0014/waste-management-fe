@@ -43,7 +43,6 @@ import estSvg from "../../../../assets/images/est.svg";
 
 import { ChevronLeft, ChevronRight, FilterAlt } from "@mui/icons-material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
-import { translate } from "@/helpers/common";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { getWorkplanType } from "@/Helper";
@@ -59,6 +58,7 @@ import axios2 from "../../../../axiosConfig";
 import PastCalendar from "./PastCalendar";
 import DownloadReport from "./DownloadReport";
 import { isArray } from "lodash";
+import { useTranslation } from "react-i18next";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -146,6 +146,7 @@ function WorkplanDetails() {
     "WORKPLAN DURATION",
   ]);
   const [isAllSelected, setIsAllSelected] = React.useState(true);
+  const {t:translate} = useTranslation()
 
   const [completedDetailsMode, setCompletedDetailsMode] = React.useState(false);
 
@@ -844,6 +845,8 @@ const InfoRow1 = ({ type = "success", completedDetails }) => {
         100
     );
   };
+  const {t:translate} = useTranslation()
+
   return (
     <>
       <Box pt={"15px"}>
@@ -934,6 +937,8 @@ const InfoRow1 = ({ type = "success", completedDetails }) => {
   );
 };
 const InfoRow = ({ type = "success", value, target, actual }) => {
+  const {t:translate} = useTranslation()
+
   const calculatePercentage = () => {
     if (target === 0 || target === null) {
       return 0;

@@ -3,11 +3,11 @@ import { Form } from "react-bootstrap";
 import styles from "./CustomMultiSelect.module.css";
 import closeIcon from "../../assets/images/close.svg";
 import { useState } from "react";
-import { translate } from "../../helpers/common";
 import checkMarkSvg from "../../assets/images/checkmark.svg";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
 import { Box, Tooltip } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -43,6 +43,8 @@ const CustomMultiSelect = ({
   onSearch = null,
   isContainerName = false,
 }) => {
+  const {t:translate} = useTranslation()
+
   const [openSelectMenu, setOpenSelectMenu] = useState(false);
   const [openSelectMenu1, setOpenSelectMenu1] = useState(false);
   const [searchString, setSearchString] = useState("");

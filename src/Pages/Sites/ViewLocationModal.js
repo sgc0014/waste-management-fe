@@ -22,12 +22,12 @@ import {
   saveLocation,
 } from "@/Redux/Action/locationAction.js";
 import { validateLocationDetails } from "@/helpers/Validation.js";
-import { translate } from "@/helpers/common.js";
 import {
   getRegionList,
   allRegionByCustomer,
 } from "@/Redux/Action/regionAction";
 import { isEmpty } from "lodash";
+import { useTranslation } from "react-i18next";
 
 function AddLocation(props) {
   const { siteDetails } = props;
@@ -44,6 +44,8 @@ function AddLocation(props) {
   const { Locations, allLocationByCustomer } = useSelector(
     state => state.locationReducer
   )
+  const {t:translate} = useTranslation()
+
   console.log("Cities, allCity", Cities, allCity);
   console.log("Zones, allZone", Zones, allZone);
 

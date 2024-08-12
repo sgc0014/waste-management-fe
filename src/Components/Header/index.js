@@ -14,9 +14,11 @@ import navigationBar from "../../../src/assets/images/global-navigation-bar.svg"
 import { logout } from "../../Redux/Action/authAction";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 const Header = ({ userPageStatus }) => {
+  const {t:translate} = useTranslation()
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { LoginError, isLoggedIn } = useSelector((state) => state.userReducer);

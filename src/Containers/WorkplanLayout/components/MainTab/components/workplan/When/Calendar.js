@@ -3,7 +3,6 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CloseIcon from "@mui/icons-material/Close";
 import DoneIcon from "@mui/icons-material/Done";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { translate } from "@/helpers/common";
 import {
   Chip,
   ClickAwayListener,
@@ -30,6 +29,7 @@ import {
 import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import CalendarTodayIcon from "@/assets/images/calendar.svg";
+import { useTranslation } from "react-i18next";
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open, expand }) => ({
@@ -144,6 +144,7 @@ function Calendar({
     period,
     day_week_month,
   } = useSelector((state) => state.workplanReducer);
+  const {t:translate} = useTranslation()
 
   const [value, setValue] = useState(0);
   const [date, setDate] = useState([null, null]);

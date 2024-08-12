@@ -17,11 +17,12 @@ import {
   getAllVehicleGroupByCustomer
 } from './../../Redux/Action/fleetAction';
 import { setInitialVal } from './../../Redux/Action/zoneAction';
-import { translate } from '../../helpers/common';
 import { getAllCitiesByCustomer } from '@/Redux/Action/cityAction';
+import { useTranslation } from 'react-i18next';
 
 export const AddZoneModal = (props) => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const { allZoneType, SuccessAddZone,getAllZoneTypeResponse } = useSelector(
     (state) => state.zoneReducer

@@ -31,7 +31,6 @@ import { getAllCustomerNamesList } from '../../Redux/Action/userAction';
 import addIconColor from '../../assets/images/add-iconColor.svg';
 import {
   getLanguageBasedAlignmentTable,
-  translate
 } from '../../helpers/common';
 import AddSiteTypeModal from './AddSiteTypeModal';
 import DeleteAllSiteTypeModal from './DeleteAllSiteTypeModal';
@@ -39,10 +38,13 @@ import DeleteSiteTypeModal from './DeleteSiteTypeModal';
 import FilterSiteTypeModal from './FilterSiteTypeModal';
 import ViewSiteTypeModal from './ViewSiteTypeModal';
 import ListTab from '@/Components/ListTab';
+import { useTranslation } from 'react-i18next';
 
 let PageSize = 10;
 
 function Zones() {
+  const {t:translate} = useTranslation()
+
   const isExpired = !!(localStorage.getItem('is_expired') === 'true');
   const browserLocation = useLocation();
   const baseSiteTypesurl =

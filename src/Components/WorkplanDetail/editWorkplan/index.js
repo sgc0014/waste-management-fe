@@ -42,7 +42,7 @@ import FavoriteButton from "../../FavoriteButton";
 import Assign from "../../Assign";
 import Execute from "../../Execute";
 import { getWorkplanType } from "@/Helper";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 const ActiveTypo = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "isFavorite",
@@ -87,6 +87,8 @@ function EditWorkplan({ onClose }) {
     drivers,
     vehicles,
   } = useSelector((state) => state.workplanReducer);
+  const {t:translate} = useTranslation()
+
   const { selectedWorkplan } = useSelector((state) => state.mapReducer);
 
   const [checked, setChecked] = useState("where");
@@ -759,6 +761,8 @@ export const When = () => {
     period,
     day_week_month,
   } = useSelector((state) => state.workplanReducer);
+  const {t:translate} = useTranslation()
+
   return (
     <Box p={"20px"}>
       <Box>
@@ -884,6 +888,8 @@ export const What = () => {
       })
     );
   };
+  const {t:translate} = useTranslation()
+
   return (
     <Box p={"20px"}>
       <Box>

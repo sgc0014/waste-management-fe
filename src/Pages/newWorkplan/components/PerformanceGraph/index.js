@@ -1,7 +1,6 @@
 import { Grid, Card, Box, Typography, styled, Button } from "@mui/material";
 
 import React, { useEffect } from "react";
-import { FilterAlt, Translate } from "@mui/icons-material";
 import {
   AreaChart,
   Area,
@@ -38,7 +37,6 @@ import {
 import GroupsIcon from "@mui/icons-material/Groups";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { FillButton } from "@/Components/Buttons";
-import { translate } from "@/helpers/common";
 import { getAllSitesWithLimitedData } from "@/Redux/Action/siteAction";
 import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction";
 import { getAllCitiesWithLimitedData } from "@/Redux/Action/cityAction";
@@ -47,6 +45,7 @@ import { getAllCustomers } from "@/Redux/Action/userAction";
 import { getAllVehicleLimited } from "@/Redux/Action/fleetAction";
 import { getAllDrivers, getLimitedDriver } from "@/Redux/Action/driverAction";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 const StyledSwitch = styled(Switch)(({ checked, theme }) => ({
   "&  .MuiSwitch-thumb": {
@@ -169,6 +168,7 @@ export const PerformanceGraph = () => {
   const { Drivers } = useSelector((state) => state.driverReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
+  const {t:translate} = useTranslation()
 
   //To do vehicle addd to workplan reducer
   const { vechiles } = useSelector((state) => state.filterReducer);

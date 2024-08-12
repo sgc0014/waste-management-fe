@@ -29,7 +29,6 @@ import {
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import {
   getLanguageBasedAlignmentTable,
-  translate,
 } from "../../helpers/common";
 import AddLocationTypeModal from "./AddLocationTypeModal";
 import DeleteAllLocationTypeModel from "./DeleteAllLocationModel";
@@ -39,10 +38,12 @@ import FilterLocationTypeModel from "./FilterLocationTypeModel";
 import ViewLocationTypeModel from "./ViewLocationTypeModel";
 import moment from "moment";
 import ListTab from "@/Components/ListTab";
+import { useTranslation } from "react-i18next";
 
 let PageSize = 10;
 function LocationTypes() {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const { allLocationType, successAddLocationType, successAddLocation } =
     useSelector((state) => state.locationReducer);

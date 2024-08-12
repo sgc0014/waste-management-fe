@@ -1,8 +1,9 @@
-import { translate } from "@/helpers/common";
+
 import { onFetchWorkplanStart } from "@/Redux/Action/mapAction";
 import { fetchWorkplan } from "@/Redux/Action/workplanAction";
 import { Box, styled, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 
 const CustomBox = styled((props) => {
@@ -22,6 +23,7 @@ const CustomBox = styled((props) => {
 }));
 function ListTab({ active,setActive,tabs }) {
  
+  const {t:translate} = useTranslation()
 
   return (
     <Box display={"flex"} m={"14px 0"}>

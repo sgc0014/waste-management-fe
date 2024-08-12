@@ -22,10 +22,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomPagination from "../../CustomPagination";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 let PageSize = 10;
 function ObjectsTypes() {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allObject } = useSelector((state) => state.objectReducer);

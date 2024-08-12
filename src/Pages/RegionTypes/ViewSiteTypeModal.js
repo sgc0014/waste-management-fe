@@ -1,10 +1,12 @@
 import { Modal, Form, Row, Col, FloatingLabel, Button } from 'react-bootstrap';
 import { CheckIsItAccessible, containsForbiddenSymbols } from '../../Helper';
 import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
-import { translate } from '../../helpers/common';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 function ViewSiteTypeModal(props) {
+  const {t:translate} = useTranslation()
+
   return (
     <Modal
       className="new-wastemgmt-model"

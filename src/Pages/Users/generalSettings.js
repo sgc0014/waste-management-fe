@@ -23,7 +23,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { getProfileDetails } from "../../Redux/Action/authAction";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 const GeneralSettings = () => {
   const {
@@ -44,6 +44,8 @@ const GeneralSettings = () => {
   } = useSelector((state) => state.contractReducer);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const {t:translate} = useTranslation()
+
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
   const { user_id } = AuthData;
   // const [InviteUserShow, setShow] = useState(false);

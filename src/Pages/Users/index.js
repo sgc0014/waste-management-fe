@@ -57,12 +57,15 @@ import {
 } from "../../Redux/Action/types";
 import { Switch } from "@mui/material";
 import Drivers from "../Drivers";
-import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common";
+import { getLanguageBasedAlignmentTable } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 let PageSize = 10;
 
 const Users = () => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const browserLocation = useLocation();
   const {
     allCustomerUsers,

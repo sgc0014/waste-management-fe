@@ -12,7 +12,7 @@ import { CheckIsItAccessible } from "../../Helper.js";
 import addLocation from "../../assets/images/add_location.svg";
 import { getAllCustomers } from "../../Redux/Action/userAction";
 import CustomMultiSelect from '../CustomMultiSelect/CustomMultiSelect.js';
-import { translate } from './../../helpers/common';
+import { useTranslation } from 'react-i18next';
 
 const AddType = (props) => {
   const { show, handleClose, handleAddLocation } = props;
@@ -20,6 +20,8 @@ const AddType = (props) => {
   const { successAddLocationType } = useSelector(
     (state) => state.locationReducer
   );
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const [nameLocationType, setnameLocationType] = useState('');
   const [locationTypeAttribute, setlocationTypeAttribute] = useState('');

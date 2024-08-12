@@ -24,9 +24,11 @@ import {
 } from "../../Redux/Action/userAction.js";
 import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper.js";
 import { ToastContainer, toast } from "react-toastify";
-import { translate } from './../../helpers/common';
+import { useTranslation } from "react-i18next";
 
 const CustomerType = (props) => {
+  const {t:translate} = useTranslation()
+
   const { show, handleClose, ActionId } = props;
   const dispatch = useDispatch();
   const {
