@@ -5,8 +5,8 @@ import { useDispatch, useSelector } from "react-redux";
 
 import ResetButton from "../../ResetButton";
 import CollapseList from "./CollapseList";
-import { translate } from "../../../../../../../helpers/common";
 import { setAllFilter } from "../../../../../../../Redux/Action/filterAction";
+import { useTranslation } from "react-i18next";
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -37,6 +37,8 @@ const SourceComponent = ({
   setStateContainerGroup,
 }) => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const { vechiles, containers, containerGroupOptions, inputVechiles } =
     useSelector((state) => state.filterReducer);
 

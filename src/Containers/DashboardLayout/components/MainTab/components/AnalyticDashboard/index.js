@@ -10,12 +10,12 @@ import clsx from 'clsx';
 import moment from 'moment';
 import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
-import { translate } from '@/helpers/common';
 import styles from '../../../../layout.module.css';
 import SourceOrigin from '../Source';
 import Wrapper from '../Wrapper';
 import Detail from './components/Detail';
 import charger from '@/assets/images/charger.svg';
+import { useTranslation } from 'react-i18next';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -63,6 +63,7 @@ function AnalyticDashboard({
   const anchorRef = React.useRef(null);
   const { selectedDate } = useSelector((state) => state.filterReducer);
   const [search, setSearch] = useState('');
+  const {t:translate} = useTranslation()
 
   const getText = () => {
     console.log('stateSelectedDate', selectedDate);

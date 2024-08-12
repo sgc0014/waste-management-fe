@@ -9,9 +9,9 @@ import { useDispatch, useSelector } from "react-redux";
 
 import ArrowForwardIos from "@mui/icons-material/ArrowForwardIos";
 import { useLocation } from "react-router-dom";
-import { translate } from "../../../../../../../../helpers/common";
 import CollapseList from "../CollapseList";
 import { setFilter } from "@/Redux/Action/filterAction";
+import { useTranslation } from "react-i18next";
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -68,6 +68,7 @@ const NestedCollapseList = ({
   ]
   const filterState = useSelector((state) => state.filterReducer);
   console.log('filterState', filterState)
+  const {t:translate} = useTranslation()
 
 
   const handleSetNestedTab = (value) => {

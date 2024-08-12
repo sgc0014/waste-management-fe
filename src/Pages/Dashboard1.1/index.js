@@ -7,15 +7,15 @@ import CardOverview from '../../Components/ChartOverview';
 import ContainerChartOverview from '../../Components/ContainerChartOverview';
 
 import LayoutContainer from '../../Containers/DashboardLayout';
-import { translate } from '../../helpers/common';
 import { setFilter } from '../../Redux/Action/filterAction';
 import BarChart from './components/BarChart';
 import MapBox from './components/Mapbox';
 import ContainerChart from '@/Components/ContainerChart';
 import WorkplanChart from './components/WorkplanChart';
+import { useTranslation } from 'react-i18next';
 
 function AverageChart(props) {
-  const { averageBin, averageLift, name } = props;
+  const { averageBin, averageLift, name,translate } = props;
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -69,7 +69,7 @@ function AverageChart(props) {
     />
   );
 }
-function ContainerAverageCollectedChart({ name }) {
+function ContainerAverageCollectedChart({ name,translate }) {
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -131,7 +131,8 @@ function VechileChart(props) {
     vechileLift,
     vechileWorkingDays,
     vechileWorkingHours,
-    name
+    name,
+    translate
   } = props;
   const chartSource = {
     chart: {
@@ -201,7 +202,7 @@ function VechileChart(props) {
     />
   );
 }
-function ContainerDriverCollectedChart({ name }) {
+function ContainerDriverCollectedChart({ name,translate }) {
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -262,7 +263,7 @@ function ContainerDriverCollectedChart({ name }) {
     />
   );
 }
-function ContainerVehicleCollectedChart({ name }) {
+function ContainerVehicleCollectedChart({ name,translate }) {
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -326,7 +327,7 @@ function ContainerVehicleCollectedChart({ name }) {
 function TotalChart(props) {
   const [currentValue, setCurrentValue] = useState('Active');
 
-  const { liftData, name } = props;
+  const { liftData, name,translate } = props;
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -364,7 +365,7 @@ function TotalChart(props) {
 function TotalInput4Chart(props) {
   const [currentValue, setCurrentValue] = useState('ON_THE_GROUND');
 
-  const { onGround,underGround, name } = props;
+  const { onGround,underGround, name,translate } = props;
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -400,7 +401,7 @@ function TotalInput4Chart(props) {
   );
 }
 function AverageInput4Chart(props) {
-  const { averageBin, averageLift, name } = props;
+  const { averageBin, averageLift, name,translate } = props;
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -450,7 +451,7 @@ function AverageInput4Chart(props) {
     />
   );
 }
-function AveragePlannedCollection({ name }) {
+function AveragePlannedCollection({ name,translate }) {
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -497,7 +498,7 @@ function AveragePlannedCollection({ name }) {
     />
   );
 }
-function AverageActualCollection({ name }) {
+function AverageActualCollection({ name,translate }) {
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -543,7 +544,7 @@ function AverageActualCollection({ name }) {
     />
   );
 }
-function AverageNotCollection({ name }) {
+function AverageNotCollection({ name,translate }) {
   const chartSource = {
     chart: {
       showLabels: '0',
@@ -591,6 +592,8 @@ function AverageNotCollection({ name }) {
 
 function Dashboard() {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const {
     isFlexible,
     selectedDate,
@@ -2005,13 +2008,16 @@ function Dashboard() {
                     averageBin={averageBin}
                     averageLift={averageLift}
                     name={name}
+                    translate={translate}
                   />
                 </Grid>
               )}
               {/* Total Vehicle */}
               {totalVechile && (
                 <Grid item xs={6} md={4}>
-                  <TotalChart liftData={liftData} name={name} />
+                  <TotalChart liftData={liftData} name={name} 
+                    translate={translate}
+                    />
                 </Grid>
               )}
               {/* Vehicle Performance */}
@@ -2023,6 +2029,8 @@ function Dashboard() {
                     vechileWorkingDays={vechileWorkingDays}
                     vechileWorkingHours={vechileWorkingHours}
                     name={name}
+                    translate={translate}
+
                   />
                 </Grid>
               )}
@@ -2043,6 +2051,8 @@ function Dashboard() {
                     averageBin={averageBin}
                     averageLift={averageLift}
                     name={name}
+                    translate={translate}
+
                   />
                 </Grid>
               )}
@@ -2051,6 +2061,8 @@ function Dashboard() {
                 <Grid item xs={6} md={4}>
                   <TotalInput4Chart name={name} 
                   onGround={onGround} underGround={underGround}
+                  translate={translate}
+
                   />
                 </Grid>
               )}
@@ -2063,6 +2075,8 @@ function Dashboard() {
                     vechileWorkingDays={vechileWorkingDays}
                     vechileWorkingHours={vechileWorkingHours}
                     name={name}
+                    translate={translate}
+
                   />
                 </Grid>
               )}
@@ -2083,13 +2097,17 @@ function Dashboard() {
                     averageBin={averageBin}
                     averageLift={averageLift}
                     name={name}
+                    translate={translate}
+
                   />
                 </Grid>
               )}
               {/* Total Vehicle */}
               {totalVechile && (
                 <Grid item xs={6} md={4}>
-                  <TotalChart liftData={liftData} name={name} />
+                  <TotalChart liftData={liftData} name={name}
+                    translate={translate}
+                    />
                 </Grid>
               )}
               {/* Vehicle Performance */}
@@ -2101,6 +2119,8 @@ function Dashboard() {
                     vechileWorkingDays={vechileWorkingDays}
                     vechileWorkingHours={vechileWorkingHours}
                     name={name}
+                    translate={translate}
+
                   />
                 </Grid>
               )}
@@ -2118,19 +2138,25 @@ function Dashboard() {
         >
           { (
             <Grid item xs={6} md={4}>
-              <AveragePlannedCollection name={name} />
+              <AveragePlannedCollection name={name}
+                    translate={translate}
+               />
             </Grid>
           )}
           {/* Total Vehicle */}
           { (
             <Grid item xs={6} md={4}>
-              <AverageActualCollection name={name} />
+              <AverageActualCollection name={name}
+                    translate={translate}
+               />
             </Grid>
           )}
           {/* Vehicle Performance */}
           { (
             <Grid item xs={6} md={4}>
-              <AverageNotCollection name={name} />
+              <AverageNotCollection name={name}
+                    translate={translate}
+               />
             </Grid>
           )}
         </Grid>
@@ -2146,19 +2172,25 @@ function Dashboard() {
             >
               {average && (
                 <Grid item xs={6} md={4}>
-                  <ContainerAverageCollectedChart name={name} />
+                  <ContainerAverageCollectedChart name={name}
+                    translate={translate}
+                   />
                 </Grid>
               )}
               {/* Total Vehicle */}
               {driverPerformance && (
                 <Grid item xs={6} md={4}>
-                  <ContainerDriverCollectedChart name={name} />
+                  <ContainerDriverCollectedChart name={name}
+                    translate={translate}
+                   />
                 </Grid>
               )}
               {/* Vehicle Performance */}
               {vechilePerformance && (
                 <Grid item xs={6} md={4}>
-                  <ContainerVehicleCollectedChart name={name} />
+                  <ContainerVehicleCollectedChart name={name}
+                    translate={translate}
+                   />
                 </Grid>
               )}
             </Grid>
@@ -2169,4 +2201,4 @@ function Dashboard() {
   );
 }
 
-export default Dashboard;
+export default (Dashboard);

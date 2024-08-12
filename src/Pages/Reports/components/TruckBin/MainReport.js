@@ -8,9 +8,9 @@ import { isEmpty, uniq } from "lodash";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from "./index";
-import { translate } from "@/helpers/common";
 import { filterReport, setAllFilter } from "@/Redux/Action/filterAction";
 import { conditionForVisibility, updateQueryParam } from "@/Helper";
+import { useTranslation } from "react-i18next";
 
 function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const {
@@ -24,6 +24,8 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     selectedRegion,
     selectedSite,
   } = useSelector((state) => state.filterReducer);
+  const {t:translate} = useTranslation()
+
 
   const [order, setOrder] = React.useState("desc");
   const [orderBy, setOrderBy] = React.useState("EVENT_START");

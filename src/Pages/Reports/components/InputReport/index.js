@@ -54,7 +54,6 @@ import { ToastContainer, toast } from "react-toastify";
 
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import moment from "moment";
-import { translate } from "../../../../helpers/common";
 import DetailedReport from "./DetailedReport";
 import SummaryReport from "./SummaryReport";
 import MainReport from "./MainReport";
@@ -63,6 +62,7 @@ import JsFileDownloader from "js-file-downloader";
 import ReportFilter from "./ReportFilter";
 import { filterHeaderByGroupBy } from "@/Helper";
 import FavoriteModal from "@/Containers/DashboardLayout/components/FavoriteModal";
+import { useTranslation } from "react-i18next";
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -113,6 +113,7 @@ function TabPanel(props) {
 }
 export default function Input3Report() {
   const [tabValue, setTabValue] = React.useState(0);
+  const {t:translate} = useTranslation()
 
   const {
     zones,
@@ -490,6 +491,7 @@ export function TreeTable(props) {
     reportsData,
     noCheckbox,
   } = props;
+  const {t:translate} = useTranslation()
 
   const [expanded, setExpanded] = React.useState(false);
 
@@ -844,6 +846,8 @@ export function EnhancedTableToolbar(props) {
     hidePageEvents = false,
     allowAll = false,
   } = props;
+  const {t:translate} = useTranslation()
+
   const [allEvents1, setAllEvents1] = React.useState(true);
   const [allEvents2, setAllEvents2] = React.useState(true);
   const [allEvents3, setAllEvents3] = React.useState(true);

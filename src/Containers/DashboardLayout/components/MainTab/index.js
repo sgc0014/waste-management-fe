@@ -33,9 +33,9 @@ import {
   setAllFilter,
   setFilterTabValue,
 } from "../../../../Redux/Action/filterAction";
-import { translate } from "../../../../helpers/common";
 import FavoriteModal from "../FavoriteModal";
 import Filter from "./components/Filter";
+import { useTranslation } from "react-i18next";
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "isFavorite",
@@ -108,6 +108,7 @@ function MainTab({
   setStateWorkplanMode,
 stateWorkplanMode
 }) {
+  const {t:translate} = useTranslation()
 
   const dispatch = useDispatch();
   const router = useLocation();
@@ -236,6 +237,7 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal }) => {
   const { favorite, favoriteList, filterTabValue, vechiles } = useSelector(
     (state) => state.filterReducer
   );
+  const {t:translate} = useTranslation()
 
   const setFav = (fav, set = false) => {
     if (!set && favorite && favorite?.id === fav?.id) {

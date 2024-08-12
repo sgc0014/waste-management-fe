@@ -50,13 +50,13 @@ import { filterHeaderByGroupBy } from "@/Helper";
 import { setAllFilter } from "@/Redux/Action/filterAction";
 import JsFileDownloader from "js-file-downloader";
 import moment from "moment";
-import { translate } from "../../../../helpers/common";
 import Share from "../Share";
 import DetailedReport from "./containerDetailed";
 import MainReport from "./containerMainReport";
 import SummaryCityReport from "./ContainerSummaryReport";
 import ReportFilter from "./ReportFilter";
 import FavoriteModal from "@/Containers/DashboardLayout/components/FavoriteModal";
+import { useTranslation } from "react-i18next";
 
 
 const StyledCheckbox = styled((props) => {
@@ -108,6 +108,7 @@ function TabPanel(props) {
 }
 export default function ContainerWpReport() {
   const [tabValue, setTabValue] = React.useState(0);
+  const {t:translate} = useTranslation()
 
   const {
     zones,
@@ -514,6 +515,8 @@ export function EnhancedTableToolbar(props) {
   const [detailedReports, setDetailedReports] = React.useState(true);
   const [pendingTask, setPendingTask] = React.useState(null);
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
 
   const { containerPendingProcess,group_by,favorite,openFavModal } = useSelector(
     (state) => state.filterReducer
@@ -982,6 +985,8 @@ export function TreeTable(props) {
   } = props;
 
   const [expanded, setExpanded] = React.useState(false);
+  const {t:translate} = useTranslation()
+
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);

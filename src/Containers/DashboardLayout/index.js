@@ -25,7 +25,6 @@ import {
   setAllFilter,
 } from "../../Redux/Action/filterAction";
 import { useLocation } from "react-router-dom";
-import { translate } from "../../helpers/common";
 import {
   getAllSitesWithLimitedData,
   getSiteList,
@@ -53,6 +52,7 @@ import { getAllZonesWithLimitedData } from "@/Redux/Action/zoneAction";
 import { getAllVehicleLimited } from "@/Redux/Action/fleetAction";
 import { getContainerTypeLimited } from "@/API/Container/ContainerType";
 import { fetchWorkplanLimited } from "@/Redux/Action/workplanAction";
+import { useTranslation } from "react-i18next";
 
 const drawerWidth = 100;
 
@@ -118,6 +118,8 @@ const AppBar = styled(MuiAppBar, {
 const LayoutContainer = ({ children }) => {
   const dispatch = useDispatch();
   const router = useLocation();
+  const {t:translate} = useTranslation()
+
   const { favorite,  } = useSelector((state) => state.filterReducer);
   const { allWorkplanList } = useSelector((state) => state.workplanReducer);
   const { Cities } = useSelector((state) => state.cityReducer);

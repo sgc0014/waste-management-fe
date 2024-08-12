@@ -14,7 +14,6 @@ import {
 } from "@mui/material";
 import { Box } from "@mui/system";
 import { ToastContainer } from "react-toastify";
-import { translate } from "../../../../helpers/common";
 import Filter from "./components/Filter";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
@@ -29,6 +28,7 @@ import {
   FavoriteOutlined,
 } from "@mui/icons-material";
 import FavoriteModal from "../FavoriteModal";
+import { useTranslation } from "react-i18next";
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "isFavorite",
@@ -61,6 +61,8 @@ function MainTab({
   setActiveTab,
   lastOpenActiveMapTab,
 }) {
+  const {t:translate} = useTranslation()
+
   const [openFavModal, setOpenFavModal] = useState(false);
 
   const dispatch = useDispatch();
@@ -139,6 +141,8 @@ export const FavoriteSection = ({ router, dispatch, setOpenFavModal,favoriteList
   const { favorite,  filterTabValue, vechiles } = useSelector(
     (state) => state.filterReducer
   );
+  const {t:translate} = useTranslation()
+
 
   const setFav = (fav, set = false) => {
     if (!set && favorite && favorite?.id === fav?.id) {

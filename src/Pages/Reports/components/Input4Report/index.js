@@ -56,7 +56,7 @@ import { CopyToClipboard } from "react-copy-to-clipboard";
 import moment from "moment";
 import {
   getLanguageBasedAlignmentTable,
-  translate,
+
 } from "../../../../helpers/common";
 import DetailedReport from "./DetailedReport";
 import SummaryReport from "./SummaryReport";
@@ -66,6 +66,7 @@ import JsFileDownloader from "js-file-downloader";
 import ReportFilter from "./ReportFilter";
 import { filterHeaderByGroupBy } from "@/Helper";
 import FavoriteModal from "@/Containers/DashboardLayout/components/FavoriteModal";
+import { useTranslation } from "react-i18next";
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -142,12 +143,7 @@ export default function Input4Report() {
     selectedRegion,selectedZoneId,selectedCityId,selectedSiteId,selectedRegionId,selectedVehicleId
 
   } = useSelector((state) => state.filterReducer);
-
-  const { Cities } = useSelector((state) => state.cityReducer);
-  const { Sites } = useSelector((state) => state.siteReducer);
-  const { Region } = useSelector((state) => state.regionReducer);
-  const { Zones } = useSelector((state) => state.zoneReducer);
-  const { Vehicles } = useSelector((state) => state.fleetReducer);
+  const {t:translate} = useTranslation()
 
   const authState = useSelector((state) => state.authReducer);
   const userCountry = authState?.AuthData?.country;
@@ -496,6 +492,7 @@ export function TreeTable(props) {
     noCheckbox,
     isExpandable
   } = props;
+  const {t:translate} = useTranslation()
 
   const [expanded, setExpanded] = React.useState(false);
 
@@ -882,6 +879,7 @@ export function EnhancedTableToolbar(props) {
   const [detailedReports, setDetailedReports] = React.useState(true);
   const [pendingTask, setPendingTask] = React.useState(null);
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const { group_by, dashboardType, pendingProcess, inputPendingProcess,favorite,openFavModal } =
     useSelector((state) => state.filterReducer);

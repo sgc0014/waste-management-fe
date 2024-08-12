@@ -9,9 +9,9 @@ import { uniq } from 'lodash';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { filterReport } from '../../../../Redux/Action/filterAction';
-import { translate } from '../../../../helpers/common';
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '.';
 import { conditionForVisibility } from '@/Helper';
+import { useTranslation } from 'react-i18next';
 
 function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState('desc');
@@ -20,6 +20,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
+  const {t:translate} = useTranslation()
 
   const {
    

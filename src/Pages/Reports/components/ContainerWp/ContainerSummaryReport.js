@@ -14,12 +14,12 @@ import {
   EnhancedTableToolbar,
   TreeTable,
 } from "./containerReport";
-import { translate } from "../../../../helpers/common";
 import {
   filterReport,
   setAllFilter,
 } from "../../../../Redux/Action/filterAction";
 import { conditionForVisibility, updateQueryParam } from "@/Helper";
+import { useTranslation } from "react-i18next";
 
 function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -42,6 +42,8 @@ function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
   } = useSelector((state) => state.filterReducer);
 
   const rows = reportsData?.data ?? [];
+  const {t:translate} = useTranslation()
+
 
   const [headCells, setHeadCells] = React.useState([]);
   useEffect(() => {

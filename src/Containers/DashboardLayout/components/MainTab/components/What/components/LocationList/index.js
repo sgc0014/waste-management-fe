@@ -1,13 +1,15 @@
 import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
-import { translate } from '@/helpers/common';
 import { Box } from '@mui/material';
 import { useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { OuterCollapseList } from './OuterCollapseList';
 import CollapseList from './RuleCollapseList';
+import { useTranslation } from 'react-i18next';
 
 function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const [currentTab, setCurrentTab] = useState('');
   const ruleRef = useRef(null);
   const {

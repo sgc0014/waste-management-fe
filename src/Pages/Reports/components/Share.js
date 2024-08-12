@@ -19,11 +19,11 @@ import avatar from "../../../assets/images/avatar.svg";
 import axios1 from "../../../axiosConfig1";
 import { ToastContainer, toast } from "react-toastify";
 import { useSelector } from "react-redux";
-import { translate } from "./../../../helpers/common";
 import moment from "moment";
 import { uniq } from "lodash";
 import { ArrowRight, KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material";
 import { filterHeaderByGroupBy } from "@/Helper";
+import { useTranslation } from "react-i18next";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -48,6 +48,8 @@ function SimpleDialog(props) {
     onClose();
   };
   const { AuthData } = useSelector((state) => state.authReducer);
+  const {t:translate} = useTranslation()
+
 
   const handleListItemClick = (value) => {
     onClose(value);
@@ -202,6 +204,8 @@ export default function Share({
   headers = [],
   allowAll = false,
 }) {
+  const {t:translate} = useTranslation()
+
   console.log("share modal", page);
 
   const { dashboardType,workplanMode } = useSelector((state) => state.filterReducer);

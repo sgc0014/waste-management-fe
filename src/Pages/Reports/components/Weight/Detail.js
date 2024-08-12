@@ -4,9 +4,9 @@ import { uniq } from 'lodash';
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '.';
-import { translate } from '../../../../helpers/common';
 import { filterReport, setAllFilter } from '../../../../Redux/Action/filterAction';
 import { updateQueryParam } from '@/Helper';
+import { useTranslation } from 'react-i18next';
 
 function Detail({
   tabValue,
@@ -17,6 +17,8 @@ function Detail({
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
+  const {t:translate} = useTranslation()
+
 
 
 

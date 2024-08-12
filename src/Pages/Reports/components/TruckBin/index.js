@@ -66,11 +66,11 @@ import DetailedReport from "./DetailedReport";
 import SummaryReport from "./SummaryReport";
 import MainReport from "./MainReport";
 import { setAllFilter } from "@/Redux/Action/filterAction";
-import { translate } from "@/helpers/common";
 import JsFileDownloader from "js-file-downloader";
 import { filterHeaderByGroupBy, MenuProps } from "@/Helper";
 import ReportFilter from "./ReportFilter";
 import FavoriteModal from "@/Containers/DashboardLayout/components/FavoriteModal";
+import { useTranslation } from "react-i18next";
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
@@ -121,6 +121,7 @@ function TabPanel(props) {
 }
 export default function TruckReport() {
   const [tabValue, setTabValue] = React.useState(0);
+  const {t:translate} = useTranslation()
 
   const {
     zones,
@@ -511,6 +512,8 @@ export function EnhancedTableToolbar(props) {
     hidePageEvents = false,
     allowAll = false,
   } = props;
+  const {t:translate} = useTranslation()
+
   const [allEvents1, setAllEvents1] = React.useState(true);
   const [allEvents2, setAllEvents2] = React.useState(true);
   const [allEvents3, setAllEvents3] = React.useState(true);
@@ -1080,6 +1083,8 @@ const ExpandMore = styled((props) => {
 }));
 
 export function TreeTable(props) {
+  const {t:translate} = useTranslation()
+
   const {
     row,
     onClick,

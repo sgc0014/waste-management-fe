@@ -1,4 +1,3 @@
-import { translate } from "@/helpers/common";
 import { setAllFilter } from "@/Redux/Action/filterAction";
 import { fetchWorkplanLimited } from "@/Redux/Action/workplanAction";
 import {
@@ -16,6 +15,7 @@ import {
 } from "@mui/material";
 import { styled } from "@mui/system";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
 const StyledChip = styled((props) => {
@@ -69,6 +69,8 @@ const Typography3 = styled(Typography, {
 }));
 function Workplan({}) {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const { allWorkplanList } = useSelector((state) => state.workplanReducer);
 
   const sliderRef = useRef();

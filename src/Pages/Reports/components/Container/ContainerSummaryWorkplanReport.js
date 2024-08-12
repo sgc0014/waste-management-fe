@@ -14,14 +14,16 @@ import {
   EnhancedTableToolbar,
   TreeTable,
 } from "./containerReport";
-import { translate } from "../../../../helpers/common";
 import {
   filterReport,
   setAllFilter,
 } from "../../../../Redux/Action/filterAction";
 import { conditionForVisibility, updateQueryParam } from "@/Helper";
+import { useTranslation } from "react-i18next";
 
 function SummaryWorkplanReport({ tabValue, setTabValue, filterParamsData }) {
+  const {t:translate} = useTranslation()
+
   const [order, setOrder] = React.useState("desc");
   const [orderBy, setOrderBy] = React.useState("CREATED_AT_DATE");
   const [selected, setSelected] = React.useState([]);

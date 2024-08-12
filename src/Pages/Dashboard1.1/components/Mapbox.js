@@ -48,8 +48,8 @@ import './custom.css';
 // import Test from '../../../assets/images/Marker.png';
 import { CircularProgress, IconButton, Popper } from '@mui/material';
 import PlacesWithStandaloneSearchBox from './searchBox';
-import { translate } from '../../../helpers/common';
 import MapHeader from './MapHeader';
+import { useTranslation } from 'react-i18next';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -93,8 +93,11 @@ const CustomMarker = (props) => {
   const { selectLiftStatusOptions ,workplanMode} = useSelector(
     (state) => state?.filterReducer
   );
+  
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
   const [finalData, setFinalData] = React.useState(null);
+
+  const {t:translate} = useTranslation()
 
   const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer, mark } =
     props;

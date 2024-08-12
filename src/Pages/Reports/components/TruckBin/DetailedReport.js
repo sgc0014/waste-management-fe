@@ -1,5 +1,4 @@
 import { filterReport, setAllFilter } from "@/Redux/Action/filterAction";
-import { translate } from "@/helpers/common";
 import {
   Table,
   TableBody,
@@ -11,6 +10,7 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from "./index";
 import { conditionForVisibility, updateQueryParam } from "@/Helper";
+import { useTranslation } from "react-i18next";
 
 function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -19,6 +19,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
+  const {t:translate} = useTranslation()
+
 
   const {
     reportsData: { detailed: reportsData },
