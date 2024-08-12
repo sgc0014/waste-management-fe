@@ -87,6 +87,7 @@ import { isEmpty } from "lodash";
 import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
 import { NotificationCard } from "@/Pages/Notifications/components/NotificationCard";
 import axios1 from "@/axiosConfig";
+import { changeLanguage } from "i18next";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -1088,6 +1089,7 @@ const SideBar = () => {
                                                 "language",
                                                 "he"
                                               );
+                                              changeLanguage('he')
                                               dispatch(
                                                 postLanguage(
                                                   {
@@ -1111,6 +1113,8 @@ const SideBar = () => {
                                                 "language",
                                                 "en"
                                               );
+                                              changeLanguage('en')
+
                                               dispatch(
                                                 postLanguage(
                                                   {
