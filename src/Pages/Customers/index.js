@@ -42,12 +42,15 @@ import { useLocation, useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
-import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
+import { getLanguageBasedAlignmentTable } from "@/helpers/common.js";
 import { Box, Typography, Button as MuiButton } from "@mui/material";
 import { setAsMemberAsync } from "@/Redux/Action/authAction.js";
+import { useTranslation } from "react-i18next";
 
 let PageSize = 10;
 function Customers() {
+  const {t:translate} = useTranslation()
+
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const browserLocation = useLocation();
   const [show, setShow] = useState(false);

@@ -37,12 +37,14 @@ import DeleteLocationTypeModel from './DeleteLocationModel';
 import FilterLocationTypeModel from './FilterLocationTypeModel';
 import { getAllCustomerNamesList } from '../../Redux/Action/userAction';
 import { isEmpty } from 'lodash';
-import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
+import { getLanguageBasedAlignmentTable } from '../../helpers/common';
 import ListTab from '@/Components/ListTab';
+import { useTranslation } from 'react-i18next';
 
 let PageSize = 10;
 function LocationTypes() {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const { allLocationType, successAddLocationType, successAddLocation } =
     useSelector((state) => state.locationReducer);

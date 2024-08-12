@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Col, Form } from "react-bootstrap";
 import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import { translate } from "../../helpers/common";
 import { useDispatch, useSelector } from "react-redux";
 import {
   GET_ALL_CONTAINER_TYPE_SUCCESS,
@@ -18,9 +17,12 @@ import {
 import { toast } from "react-toastify";
 import { validateContainerTypeDetails } from "../../helpers/Validation";
 import { CurrencyInput } from "../../Components/Currency";
+import { useTranslation } from "react-i18next";
 
 export const AddContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const [form, setForm] = useState({
     name: "",
     // capacity: "",

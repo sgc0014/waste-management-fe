@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 
 import {
   getLanguageBasedAlignmentTable,
-  translate,
+
 } from "../../../helpers/common";
 
 import { Divider } from "@mui/material";
@@ -40,9 +40,11 @@ import useZonePlaces from "@/hooks/useZonePlaces";
 import useRegionPlaces from "@/hooks/useRegionPlaces";
 import useSitePlaces from "@/hooks/useSitePlaces";
 import useLocationPlaces from "@/hooks/useLocationPlaces";
+import { useTranslation } from "react-i18next";
 
 export const CreateAlert = ({ visibility, onHide }) => {
   const { Vehicles } = useSelector((state) => state.fleetReducer);
+  const {t:translate} = useTranslation()
 
   const { alertLoading, selectedAlert, ruleList } = useSelector(
     (state) => state.alertReducer

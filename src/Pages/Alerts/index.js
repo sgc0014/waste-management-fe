@@ -56,7 +56,7 @@ import {
 import moment from "moment";
 import CustomDialog from "@/Components/CustomDialog";
 import { IOSSwitch } from "@/Components/StyledSwitch";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 let PageSize = 10;
 
@@ -72,6 +72,8 @@ const StyledTypo = styled((props) => {
 
 const Alerts = () => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   // const [editUserShow, editUserSetShow] = useState(false);
   const [currentPage, setcurrentPage] = useState(1);
   const [openDelete, setOpenDelete] = React.useState(false);
@@ -586,6 +588,7 @@ const Alerts = () => {
 const Toggler = ({ data }) => {
   const dispatch = useDispatch()
   const [Enabled, setEnabled] = useState(true);
+  const {t:translate} = useTranslation()
 
   useEffect(() => {
     setEnabled(data?.is_active);

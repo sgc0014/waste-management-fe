@@ -2,7 +2,8 @@ import { Col, Form, Row } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { useSelector } from "react-redux";
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const FilterContainerGroupDialog = ({
   onHide,
@@ -14,6 +15,8 @@ export const FilterContainerGroupDialog = ({
   setCreatedBy,
   handleApply,
 }) => {
+  const {t:translate} = useTranslation()
+
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const { allContainersLimited, allContainerGroupUser } = useSelector(
     (state) => state.containerReducer

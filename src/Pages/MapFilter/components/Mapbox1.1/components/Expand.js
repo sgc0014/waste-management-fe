@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Box, Divider, Button, styled, Collapse, Fade } from "@mui/material";
 import { KeyboardArrowDown, KeyboardArrowUp } from "@mui/icons-material";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 const CustomButton = styled(Button)({
   background: "#DEDEDE",
@@ -26,6 +26,8 @@ const CustomButton = styled(Button)({
 
 function Expand({ ExpandView, CollapseView,defaultValue=false }) {
   const [isCollapse, setCollapse] = useState(defaultValue);
+  const {t:translate} = useTranslation()
+
   return (
     <div>
       <Collapse in={!isCollapse} collapsedSize={25}>

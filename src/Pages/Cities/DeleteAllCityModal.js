@@ -1,7 +1,9 @@
 import { Button, Modal } from "react-bootstrap";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 export default function DeleteAllCityModal(props) {
+  const {t:translate} = useTranslation()
+
   return (
     <Modal
       className="delete-location"

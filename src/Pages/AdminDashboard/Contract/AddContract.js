@@ -4,7 +4,6 @@ import Header from "@/Components/Header";
 import LayoutContainer from "@/Containers/LayoutContainer";
 import "@/Css/AdminDashboard.css";
 import leftArrow from "@/assets/images/left-arrow-nav.svg";
-import { translate } from "@/helpers/common";
 import {
   Col,
   Container,
@@ -15,8 +14,11 @@ import {
 } from "react-bootstrap";
 
 import { Field, Formik } from "formik";
+import { useTranslation } from "react-i18next";
 
 const AdminContract = () => {
+  const {t:translate} = useTranslation()
+
   const [showEditModal, setshowEditModal] = useState(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const [showViewModal, setshowViewModal] = useState(false);

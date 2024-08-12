@@ -50,7 +50,6 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import ContainerList from "./ContainerList";
 import VehicleList from "./VehicleList";
 
-import { translate } from "@/helpers/common";
 import ContainerRoute from "./ContainerRoute";
 import TruckWeightTab from "./TruckWeight";
 import TruckWeightList from "./TruckWeightList";
@@ -70,6 +69,7 @@ import FilterHeader from "./FilterHeader";
 import CustomSwitch from "@/Pages/Reports/components/CustomSwitch";
 import CustomCheckbox from "@/Components/CustomCheckbox";
 import SliderDrawer from "./components/SliderDrawer";
+import { useTranslation } from "react-i18next";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -122,6 +122,8 @@ function Header({
   expanded,
   setExpanded,
 }) {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const {
     activeMapTab,
@@ -1022,6 +1024,8 @@ export const WhatPopover = memo(
     const selectVehicle = (value) => {
       onClick(value);
     };
+  const {t:translate} = useTranslation()
+
     return (
       <Box
         display="flex"
@@ -1489,6 +1493,7 @@ export const MapFilter = memo(
         }
       );
     };
+    const {t:translate} = useTranslation()
 
     return (
       <SliderDrawer
@@ -1708,6 +1713,8 @@ export const MapSearch = memo(
     options,
     handleCityData,
   }) => {
+  const {t:translate} = useTranslation()
+
     return (
       <>
         <Box
@@ -1937,6 +1944,7 @@ export const ContainerFilter = memo(
     const handleChangeTab = (event, newValue) => {
       setValue(newValue);
     };
+    const {t:translate} = useTranslation()
 
     const [placeValue, setPlaceValue] = useState(null);
     const [inputValue, setInputValue] = useState("");
@@ -2254,6 +2262,7 @@ export const WorkplanFilter = memo(
         })
       );
     };
+    const {t:translate} = useTranslation()
 
     const [value, setValue] = useState(0);
 
@@ -2451,6 +2460,7 @@ export const TruckWeight = memo(
     setZoom,
   }) => {
     const dispatch = useDispatch();
+    const {t:translate} = useTranslation()
 
     const { selectedCity, activeMapTab, lastOpenActiveMapTab } = useSelector(
       (state) => state.mapReducer

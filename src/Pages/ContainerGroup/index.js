@@ -47,7 +47,7 @@ import {
 import { allCustomersList, getAllCustomers } from "../../Redux/Action/userAction.js";
 import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
+import { getLanguageBasedAlignmentTable } from "../../helpers/common.js";
 import { AddContainerDialog } from "../Container/AddContainerDialog.js";
 import { AddContainerGroupDialog } from "./AddContainerGroupDialog.js";
 import DeleteAllContainerGroupDialog from "./DeleteAllContainerGroupDialog.js";
@@ -55,10 +55,13 @@ import { EditContainerGroupDialog } from "./EditContainerGroupDialog.js";
 import { FilterContainerGroupDialog } from "./FilterContainerGroupDialog.js";
 import { ViewContainerGroupDialog } from "./ViewContainerGroupDialog.js";
 import ListTab from "@/Components/ListTab.js";
+import { useTranslation } from "react-i18next";
 // import { getAllContainerGroup } from "../../API/Container/ContainerGroup.js";
 
 const Test = () => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const [addContainerGroupDialogShow, setAddContainerGroupDialogShow] =
     useState(false);
   const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);

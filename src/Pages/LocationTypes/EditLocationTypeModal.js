@@ -18,10 +18,11 @@ import {
   getAllCustomers
 } from './../../Redux/Action/userAction';
 import { EDIT_LOCATION_TYPE_REQUEST } from '../../Redux/Action/types';
-import { translate } from '../../helpers/common';
+import { useTranslation } from 'react-i18next';
 
 function EditLocationTypeModal(props) {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const { locationTypeDetails } = props;
 

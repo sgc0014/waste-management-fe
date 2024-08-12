@@ -3,7 +3,6 @@ import {
   onSelectCurrentWorkplan,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
-import { translate } from "@/helpers/common";
 import { DateRange, Search } from "@mui/icons-material";
 import {
   Box,
@@ -38,6 +37,7 @@ import FilterHeader from "./FilterHeader";
 import FilterDestinations from "./FilterDestination";
 import Expand from "./components/Expand";
 import WorkplanTab from "@/Pages/newWorkplan/components/Workplanlist/WorkplanTab";
+import { useTranslation } from "react-i18next";
 
 const CustomBox = styled((props) => {
   const { ...other } = props;
@@ -63,6 +63,7 @@ function WorkplanList({ setZoom }) {
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const workplanType = [
     { value: "ACTIVE", label: translate("Active"), color: "#41C76D" }, //workplan executed
@@ -197,6 +198,7 @@ const WorkplanListTable = ({
   };
 
   const navigate = useNavigate();
+  const {t:translate} = useTranslation()
 
   return (
     <Box>

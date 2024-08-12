@@ -2,7 +2,7 @@ import { Col, Form, Row } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { useDispatch, useSelector } from "react-redux";
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable } from "../../helpers/common";
 import { useEffect } from "react";
 import {
   getAllContainerTypeUser,
@@ -15,6 +15,7 @@ import {
   GET_CONTAINER_SHAPE,
 } from "../../Redux/Action/types";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 export const FilterContainerTypeDialog = ({
   onHide,
@@ -30,6 +31,8 @@ export const FilterContainerTypeDialog = ({
   manufacture,
   setManufacture,
 }) => {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const {

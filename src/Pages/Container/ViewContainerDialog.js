@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import Vector from "../../assets/images/Vector.png";
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable } from "../../helpers/common";
 import {
   Add_CONTAINER,
   DELETE_SINGLE_CONTAINER_SUCCESS,
@@ -14,8 +14,11 @@ import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
 import { Box, Checkbox, Divider, FormControlLabel, Typography } from "@mui/material";
 import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect";
+import { useTranslation } from "react-i18next";
 export const ViewContainerDialog = (props) => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const data = props?.data;
   console.log('data==>',data)
   const coords = {

@@ -25,7 +25,6 @@ import {
 import containerSvg from "../../../../assets/images/container.svg";
 import onlineContainer from "../../../../assets/images/onlineContainer.svg";
 
-import { translate } from "@/helpers/common";
 import offlineContainer from "../../../../assets/images/offlineContainer.svg";
 import offlineLift from "../../../../assets/images/offlineLift.svg";
 import offlineVehicle from "../../../../assets/images/offlineVehicle.svg";
@@ -37,6 +36,7 @@ import FilterCalendar from "./FilterCalendar";
 import FilterDestinations from "./FilterDestination";
 import { IOSSwitch } from "@/Components/StyledSwitch";
 import Expand from "./components/Expand";
+import { useTranslation } from "react-i18next";
 
 const Accordion = styled((props) => (
   <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -95,6 +95,8 @@ function VehicleList({
   containerLiftHideAll,
 }) {
   console.log("newVechiles", newVechiles);
+  const {t:translate} = useTranslation()
+
   const { selectedVechile, vechiles, searchValue, searchType } = useSelector(
     (state) => state.mapReducer
   );
@@ -523,6 +525,7 @@ const VehicleCollapse = ({
         el?.name?.toLowerCase()?.includes(search?.toLowerCase())
       : true
   );
+  const {t:translate} = useTranslation()
 
   return (
     
@@ -652,6 +655,7 @@ export const VehicleShow = ({
       : isOnline
       ? onlineLift
       : offlineLift;
+      const {t:translate} = useTranslation()
 
   return (
     <Box
@@ -717,6 +721,8 @@ function ParentSwitch({
   secondTitle,
   img,
 }) {
+  const {t:translate} = useTranslation()
+
   return (
     <Box
       p={"14px 16px"}

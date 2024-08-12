@@ -55,7 +55,6 @@ import useDebounce from '../../Components/useDebounce/useDebounce'
 import {
   dateConversion,
   getLanguageBasedAlignmentTable,
-  translate
 } from '../../helpers/common'
 import { CSVModule } from '../../Components/CSV/CSVModule.js'
 import csvUpload from '../../assets/images/csv-upload.svg'
@@ -66,9 +65,12 @@ import { AddDriver } from './AddDriver'
 import { CurrencyInput } from '../../Components/Currency'
 import { INVITE_DRIVER, SET_DRIVER_PASSWORD } from '../../Redux/Action/types'
 import ListTab from '@/Components/ListTab'
+import { useTranslation } from 'react-i18next'
 let PageSize = 10
 
 function Drivers (props) {
+  const {t:translate} = useTranslation()
+
   const isExpired = !!(localStorage.getItem('is_expired') === 'true')
   const dispatch = useDispatch()
   const browserLocation = useLocation()

@@ -14,12 +14,14 @@ import {
   filterDestinationStart,
   setAllFilter
 } from '../../../../Redux/Action/mapAction';
-import { translate } from '@/helpers/common';
 import { getSiteList } from '@/Redux/Action/siteAction';
 import { getRegionList } from '@/Redux/Action/regionAction';
+import { useTranslation } from 'react-i18next';
 
 function FilterHeader({  setZoom, headerDesign = false }) {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const { destinations, zones, locations, searchMode, searchValue, cityData, zonesData } =
     useSelector((state) => state.mapReducer);
   const [currentSearch, setCurrentSearch] = React.useState(null);

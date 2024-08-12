@@ -1,4 +1,4 @@
-import { translate } from "@/helpers/common";
+
 import {
   Box,
   Divider,
@@ -20,8 +20,11 @@ import {
   onFetchTruckWeighDetailtList,
   setAllFilter,
 } from "@/Redux/Action/mapAction";
+import { useTranslation } from "react-i18next";
 
 function VehicleRoute({ truckWeightList, setZoom }) {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const [openDialog, setOpenDialog] = React.useState(false);
   const { selectedTruckWeight } = useSelector((state) => state.mapReducer);

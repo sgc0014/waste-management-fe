@@ -14,12 +14,13 @@ import {
   setInitialVal,
 } from "../../Redux/Action/locationAction";
 import { getAllCustomers } from "./../../Redux/Action/userAction";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 let saveButtonType = "";
 
 function AddLocationTypeGroupModal(props) {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const [locationTypeGroupName, setLocationTypeGroupName] = useState("");
   const [locationTypeGroupDescription, setLocationTypeGroupDescription] =

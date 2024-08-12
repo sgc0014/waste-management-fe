@@ -63,7 +63,7 @@ import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import {
   getLanguageBasedAlignmentTable,
-  translate,
+
 } from "../../helpers/common.js";
 import { FilterContainerDialog } from "./FilterContainerDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
@@ -84,6 +84,7 @@ import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction.js";
 import { getAllSitesWithLimitedData } from "@/Redux/Action/siteAction.js";
 import ListTab from "@/Components/ListTab.js";
 import useDocumentGeneration from "@/hooks/useDocumentGeneration.js";
+import { useTranslation } from "react-i18next";
 
 const Typography5 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -106,6 +107,7 @@ const CheckboxLabel = styled((props) => {
 }));
 const ContainerList = () => {
   const { generateDoc, pendingProcess } = useDocumentGeneration(`container/exportAllContainersCsv/`, `container/task_status/` ,`container/download_file/`);
+  const {t:translate} = useTranslation()
 
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const dispatch = useDispatch();

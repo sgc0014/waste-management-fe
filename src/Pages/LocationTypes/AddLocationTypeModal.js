@@ -13,12 +13,13 @@ import { getAllCustomers } from "../../Redux/Action/userAction";
 import { validateLocationTypeDetails } from "../../helpers/Validation";
 import { toast } from "react-toastify";
 import { setInitialVal } from "./../../Redux/Action/locationAction";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 let actionSaveButtonType = "";
 
 function AddLocationTypeModal(props) {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { successAddLocationType } = useSelector(

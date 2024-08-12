@@ -25,8 +25,6 @@ import {
 import axios1 from "../../../../axiosConfig1";
 import "../custom.css";
 
-// import Test from '../../../../assets/images/Marker.png';
-import { translate } from "@/helpers/common";
 import { CircularProgress } from "@mui/material";
 import { orderBy } from "lodash";
 import moment from "moment";
@@ -52,6 +50,7 @@ import FilterMap from "./FilterMap";
 import ContainerMap from "./ContainerMap";
 import WorkplanMap from "./WorkplanMap";
 import TruckWeightMap from "./TruckWeightMap";
+import { useTranslation } from "react-i18next";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -129,6 +128,7 @@ const CustomMarker = (props) => {
     isLast,
     visible = true,
   } = props;
+  const {t:translate} = useTranslation()
 
   const [loading, setLoading] = React.useState(false);
 
@@ -411,6 +411,7 @@ const ContainerMarker = (props) => {
 
     handleClickContainer(data);
   };
+  const {t:translate} = useTranslation()
 
   return (
     <Marker
@@ -661,6 +662,8 @@ const TruckWeightMarker = (props) => {
 
     handleClickTruckWeight(data?.id ?? data?.SENSOR_WEIGHT_ID);
   };
+  const {t:translate} = useTranslation()
+
   return (
     <Marker
       clusterer={clusterer}
@@ -799,6 +802,7 @@ const CityMarker = (props) => {
   <path d="M25 36.4584C33.9169 36.4584 41.1457 29.2297 41.1457 20.3127C41.1457 11.3957 33.9169 4.16699 25 4.16699C16.083 4.16699 8.85425 11.3957 8.85425 20.3127C8.85425 29.2297 16.083 36.4584 25 36.4584Z" fill="white"/>
   <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${data?.LIFT_COUNT}</text>
   </svg>`;
+  const {t:translate} = useTranslation()
 
   return (
     <Marker
@@ -877,6 +881,7 @@ const VechileMarker = (props) => {
   <path d="M45.5252 25.3912L43.1465 19.9308C43.0383 19.7146 42.8762 19.6064 42.6599 19.6064H34.2261C33.9558 19.6064 33.6855 19.8227 33.6855 20.1471V31.6084H29.847L29.3605 28.3646L28.2792 28.6349L28.7117 31.6084H14.8717C14.5473 31.6084 14.3311 31.8246 14.3311 32.149V36.2578C14.3311 36.5821 14.5473 36.7984 14.8717 36.7984H15.3042C14.9798 34.5818 16.7098 32.5274 18.9804 32.5274C20.332 32.5274 21.5214 33.2843 22.1701 34.3656C22.8189 33.2843 24.0083 32.5274 25.3598 32.5274C27.7386 32.5274 29.4145 34.744 29.0361 36.7984H37.4699C37.0914 34.744 38.7674 32.5274 41.1461 32.5274C43.4708 32.5274 45.1468 34.6359 44.8224 36.6903C45.2549 36.5281 45.5793 36.0956 45.5793 35.5549V32.2031V32.0949V25.6074C45.5793 25.5533 45.5793 25.4993 45.5252 25.3912ZM44.498 27.3915H36.7671V20.6877H42.2815L44.498 25.7155V27.3915Z" fill="black"/>
   </svg>
   `;
+  const {t:translate} = useTranslation()
 
   return (
     <Marker

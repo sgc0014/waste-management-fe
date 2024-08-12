@@ -10,10 +10,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { addCity } from "../../Redux/Action/cityAction";
 import { validateCityDetails } from "../../helpers/Validation";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const AddCityModal = ({ visibility, onHide }) => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const [CityName, setCityName] = useState("");
   const [CityLocation, setCityLocation] = useState("");
   const [AutocompleteList, setAutocompleteList] = useState([]);

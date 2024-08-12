@@ -5,7 +5,7 @@ import { Col, Form, Modal, Row, Button } from 'react-bootstrap';
 import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiSelect';
 import FloatingLabel from 'react-bootstrap/FloatingLabel';
 import { CheckIsItAccessible } from './../../Helper';
-import { translate } from '../../helpers/common';
+import { translate } from '@/helpers/common';
 
 function ViewLocationTypeModel(props) {
   const { locationTypeDetails } = props;

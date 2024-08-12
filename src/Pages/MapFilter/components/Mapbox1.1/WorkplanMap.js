@@ -25,8 +25,6 @@ import {
 import axios1 from '../../../../axiosConfig1';
 import '../custom.css';
 
-// import Test from '../../../../assets/images/Marker.png';
-import { translate } from '@/helpers/common';
 import { CircularProgress } from '@mui/material';
 import { orderBy } from 'lodash';
 import moment from 'moment';
@@ -45,6 +43,7 @@ import alarmSvg from '../../../../assets/images/alarm.svg';
 import deleteDriver from '../../../../assets/images/deleteDriver.svg';
 import thermostat from '../../../../assets/images/thermostat.svg';
 import Header from './Header';
+import { useTranslation } from 'react-i18next';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -404,6 +403,7 @@ const ContainerMarker = (props) => {
 
     handleClickContainer(data);
   };
+  const {t:translate} = useTranslation()
 
   return (
     <Marker

@@ -55,7 +55,8 @@ import {
   getAllVehicles,
 } from "@/Redux/Action/fleetAction.js";
 import { CSVModule } from "@/Components/CSV/CSVModule.js";
-import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
+import { getLanguageBasedAlignmentTable
+ } from "@/helpers/common.js";
 import useDebounce from "@/Components/useDebounce/useDebounce.js";
 import { isArray } from "lodash";
 import moment from "moment-timezone";
@@ -72,6 +73,7 @@ import { StyledCheckbox } from "@/Components/StyledCheckbox.js";
 import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction.js";
 import { getAllSitesWithLimitedData } from "@/Redux/Action/siteAction.js";
 import DeleteAllContractDialog from "./DeleteAllContractDialog";
+import { useTranslation } from "react-i18next";
 
 const Typography5 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -102,6 +104,7 @@ const ContractList = () => {
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalLengthContainer, setTotalLengthContainer] = useState(0);
+  const {t:translate} = useTranslation()
 
   const {
     allContainers,

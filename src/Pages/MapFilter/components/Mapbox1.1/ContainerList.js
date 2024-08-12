@@ -41,14 +41,13 @@ import {
 import offlineContainer from "../../../../assets/images/offlineContainer.svg";
 import onlineContainer from "../../../../assets/images/onlineContainer.svg";
 import FilterCalendar from "./FilterCalendar";
-import CustomSwitch from "@/Pages/Reports/components/CustomSwitch";
-import { translate } from "@/helpers/common";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { IOSSwitch } from "@/Components/StyledSwitch";
 import FilterDestinations from "./FilterDestination";
 import Expand from "./components/Expand";
 import momentTz from "moment-timezone";
 import ListTab from "@/Components/ListTab";
+import { useTranslation } from "react-i18next";
 
 
 export default function VehicleList({
@@ -56,6 +55,8 @@ export default function VehicleList({
   containerSelectedFill,
   setContainerSelectedFill,
 }) {
+  const {t:translate} = useTranslation()
+
   const {
     container: { total, containerlist: containersList },
     searchContainer: search,
@@ -206,6 +207,8 @@ export const VehicleCollapse = ({
   setPage,
   page
 }) => {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const [openDialog, setOpenDialog] = React.useState(false);
   const [pageEvents, setPageEvents] = React.useState(false);
@@ -804,6 +807,8 @@ const AnchorPopOver = ({
   handleClickOption,
   placeholder
 }) => {
+  const {t:translate} = useTranslation()
+
   const [anchorEl, setAnchorEl] = React.useState(null);
   console.log("previewMode", previewMode);
 

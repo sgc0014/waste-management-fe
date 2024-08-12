@@ -4,10 +4,11 @@ import { deleteSelectedLocationTypes, setInitialVal } from '../../Redux/Action/l
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { useEffect } from 'react';
-import { translate } from '../../helpers/common';
+import { useTranslation } from 'react-i18next';
 
 function DeleteAllLocationTypeModel(props) {
   const { selectLocationTypes } = props;
+  const {t:translate} = useTranslation()
 
   const dispatch = useDispatch();
 

@@ -17,7 +17,6 @@ import {
 } from "../../Redux/Action/types";
 import { validateContainerGroupDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
-import { translate } from "../../helpers/common";
 import { CurrencyInput } from "../../Components/Currency";
 import { Form } from "react-bootstrap";
 import { getContainerTypeLimited } from "@/API/Container/ContainerType";
@@ -45,6 +44,7 @@ import {
 import { getLocationByCustomer } from "@/Redux/Action/locationAction";
 import SelectInput from "@/Components/SelectInput";
 import _ from "lodash";
+import { useTranslation } from "react-i18next";
 
 export const AddContainerGroupDialog = (props) => {
   const [form, setForm] = useState({
@@ -53,6 +53,8 @@ export const AddContainerGroupDialog = (props) => {
     currency: "",
   });
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const { allWorkPlan, allContainers } = useSelector(
     (state) => state.containerReducer
   );

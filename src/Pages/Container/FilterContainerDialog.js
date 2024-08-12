@@ -2,9 +2,10 @@ import { Col, Form, Row } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { useSelector } from "react-redux";
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable } from "../../helpers/common";
 import SingleCalendarPicker from "@/Components/SingleCalendarPicker";
 import moment from "moment";
+import { useTranslation } from "react-i18next";
 
 export const FilterContainerDialog = ({
   onHide,
@@ -35,6 +36,7 @@ export const FilterContainerDialog = ({
     allContainerLocations,
     allContainerSiteIds,
   } = useSelector((state) => state.containerReducer);
+  const {t:translate} = useTranslation()
 
   const { Region } = useSelector((state) => state.regionReducer);
   const { Sites } = useSelector((state) => state.siteReducer);

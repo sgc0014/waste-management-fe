@@ -46,13 +46,15 @@ import ViewLocationTypeGroupModal from './ViewLocationTypeGroupModal';
 import AddLocationTypeGroupModal from './AddLocationTypeGroupModal';
 import FilterLocationTypeGroupModel from './FilterLocationTypeGroupModel';
 import AddLocationTypeModal from './../LocationTypes/AddLocationTypeModal';
-import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
+import { getLanguageBasedAlignmentTable } from '../../helpers/common';
 import ListTab from '@/Components/ListTab';
+import { useTranslation } from 'react-i18next';
 let PageSize = 10;
 
 function LocationTypeGroup() {
   const dispatch = useDispatch();
   const browserLocation = useLocation();
+  const {t:translate} = useTranslation()
 
   const { allLocationGroup, successAddLocation } = useSelector(
     (state) => state.locationReducer

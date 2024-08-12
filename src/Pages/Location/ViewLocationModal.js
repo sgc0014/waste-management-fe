@@ -14,13 +14,15 @@ import { useDispatch, useSelector } from "react-redux";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 import { CheckIsItAccessible } from "../../Helper";
 import ViewGroupModal from "./ViewGroupModal";
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable } from "../../helpers/common";
 import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect";
 import { getSingleLocation } from "@/Redux/Action/locationAction";
+import { useTranslation } from "react-i18next";
 
 function ViewLocationModel(props) {
   const { locationDetails } = props;
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const { singlelocationDetail } = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);

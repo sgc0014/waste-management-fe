@@ -1,4 +1,4 @@
-import { translate } from "@/helpers/common";
+
 import { DateRange, Search } from "@mui/icons-material";
 import {
   Box,
@@ -26,6 +26,7 @@ import onlineDump from "../../../../assets/images/onlineDump.svg";
 import FilterCalendar from "./FilterCalendar";
 import FilterDestinations from "./FilterDestination";
 import Expand from "./components/Expand";
+import { useTranslation } from "react-i18next";
 
 const OfflineTruck = () => {
   return (
@@ -78,6 +79,7 @@ export default function TruckWeightList({
   const {
     selectedDate: { dateFrom, dateTo }
   } = useSelector((state) => state.mapReducer);
+  const {t:translate} = useTranslation()
 
   return (
     <div>
@@ -169,6 +171,7 @@ const TruckWeightListTable = ({
     // dispatch(onFetchWorkplanStart(city, page, 10, type, value))
     setSearchWord(value);
   };
+  const {t:translate} = useTranslation()
 
   return (
     <Box>

@@ -63,14 +63,16 @@ import { FilterCityModal } from "./FilterCityModal";
 import { DeleteCityModal } from "./DeleteCityModal";
 import { EditCityModal } from "./EditCityModal";
 import { postAddOperatorToCity } from "./../../Redux/Action/cityAction";
-import { translate } from "../../helpers/common";
 import DeleteAllCityModal from "./DeleteAllCityModal";
 import { getAllVehicleByCustomer } from "@/Redux/Action/fleetTypeAction";
 import ListTab from "@/Components/ListTab";
+import { useTranslation } from "react-i18next";
 
 let PageSize = 10;
 
 function Cities() {
+  const {t:translate} = useTranslation()
+
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);

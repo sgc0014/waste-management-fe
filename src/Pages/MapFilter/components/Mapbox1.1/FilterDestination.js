@@ -1,5 +1,4 @@
 import { filterDestinationStart, setAllFilter } from "@/Redux/Action/mapAction";
-import { translate } from "@/helpers/common";
 import {
   CheckCircle,
   Close,
@@ -23,6 +22,7 @@ import Expand from "./components/Expand";
 import Places from "../../../../assets/images/Places.svg";
 import WorkplanTab from "@/Pages/newWorkplan/components/Workplanlist/WorkplanTab";
 import ListTab from "@/Components/ListTab";
+import { useTranslation } from "react-i18next";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -56,6 +56,8 @@ const Typography3 = styled(Typography, {
   lineHeight: "36px",
 }));
 function FilterDestinations({ setZoom }) {
+  const {t:translate} = useTranslation()
+
   const sliderRef = useRef();
   const dispatch = useDispatch();
   const { searchMode, cityData, searchValue,placeActiveTab,  } = useSelector(

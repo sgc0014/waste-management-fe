@@ -1,6 +1,6 @@
 import { toast } from "react-toastify";
 import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
-import { translate } from "../../helpers/common";
+
 import { Button, Col, Form, Modal, Row } from "react-bootstrap";
 import { useState } from "react";
 import {
@@ -19,8 +19,11 @@ import {
   getAllVehicles,
 } from "../../Redux/Action/fleetAction";
 import { CurrencyInput } from "../../Components/Currency";
+import { useTranslation } from "react-i18next";
 
 export const AddDriver = ({ setShowPopup }) => {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);

@@ -1,4 +1,4 @@
-import { translate } from "@/helpers/common";
+
 import {
   Box,
   Checkbox,
@@ -19,6 +19,7 @@ import FilterDestinations from "./FilterDestination";
 import { IOSSwitch } from "@/Components/StyledSwitch";
 import { DateRange, Search } from "@mui/icons-material";
 import Expand from "./components/Expand";
+import { useTranslation } from "react-i18next";
 
 function VehicleRoute({
   vechilesList,
@@ -30,6 +31,8 @@ function VehicleRoute({
   setShowRoute,
   setZoom,
 }) {
+  const {t:translate} = useTranslation()
+
   const [search, setSearch] = useState("");
 
   const { searchValue } = useSelector((state) => state.mapReducer);

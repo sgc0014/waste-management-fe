@@ -58,7 +58,6 @@ import { ErrorCSV } from "../../Components/CSV/ErrorCSV.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import {
   getLanguageBasedAlignmentTable,
-  translate,
 } from "../../helpers/common.js";
 import { Arrow } from "../../Components/Arrow.js";
 import {
@@ -80,6 +79,7 @@ import {
 import { getAllVehicleLimited } from "@/Redux/Action/fleetAction.js";
 import ListTab from "@/Components/ListTab.js";
 import useDocumentGeneration from "@/hooks/useDocumentGeneration.js";
+import { useTranslation } from "react-i18next";
 let PageSize = 10;
 
 function Location() {
@@ -97,6 +97,7 @@ function Location() {
     createdByLocationList,
     allLocationGroup,
   } = useSelector((state) => state.locationReducer);
+  const {t:translate} = useTranslation()
 
   const [typeModalStatus, setTypeModalStatus] = useState(false);
   const [orderByAsc, setOrderByAsc] = useState(false);
