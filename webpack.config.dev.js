@@ -83,11 +83,9 @@ module.exports = {
     devServer: {
         static: [{
             directory: path.resolve(__dirname, 'public'), // Serve static files from the public directory
-            publicPath: '/', // Serve them from the root
         },
         {
             directory: path.resolve(__dirname, 'dist'), // Also serve files from the dist directory
-            publicPath: '/dist', // You can serve them under a specific path
         }],
         port: 3000,
         historyApiFallback: true
