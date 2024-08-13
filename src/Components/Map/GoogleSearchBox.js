@@ -103,7 +103,7 @@ class GoogleSearchBox extends React.Component {
           ref={this.autocompleteInput}
           disabled={this.props.disabled}
           id="autocomplete"
-          placeholder={this.props.translate("Enter_address")}
+          placeholder={this.props.t("Enter_address")}
           type="text"
           value={this.props?.address}
           onChange={(e) => this.props?.setAddress(e.target.value)}
