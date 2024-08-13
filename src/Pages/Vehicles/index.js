@@ -20,6 +20,7 @@ import { HiFilter } from 'react-icons/hi'
 import { FiChevronRight } from 'react-icons/fi'
 import { MdChevronLeft } from 'react-icons/md'
 import ImportCSV from '../../assets/images/Import-CSV.svg'
+
 import {
   getAllVehicles,
   AddVehicle,
@@ -67,7 +68,6 @@ import { allZoneByCustomer } from './../../Redux/Action/zoneAction'
 import { setInitialVal } from './../../Redux/Action/locationAction'
 import {
   getLanguageBasedAlignmentTable,
-  translate
 } from './../../helpers/common'
 import { CSVModule } from '../../Components/CSV/CSVModule'
 import { getLimitedDriver } from '../../Redux/Action/driverAction'
@@ -91,11 +91,13 @@ import useRegionPlaces from '@/hooks/useRegionPlaces'
 import useSitePlaces from '@/hooks/useSitePlaces'
 import ListTab from '@/Components/ListTab'
 import useDocumentGeneration from '@/hooks/useDocumentGeneration'
+import { useTranslation } from 'react-i18next'
 
 let PageSize = 10
 
 function Vehicles () {
   const { generateDoc, pendingProcess } = useDocumentGeneration(`fleet/exportAllVehiclesCsv/`, `fleet/task_status/` ,`fleet/download_file/`);
+  const {t:translate} = useTranslation()
 
   const isExpired = !!(localStorage.getItem('is_expired') === 'true')
   const addAssignCustomerRef = React.createRef(null)

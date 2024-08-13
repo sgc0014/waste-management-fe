@@ -20,12 +20,12 @@ import { Box } from "@mui/system";
 import clsx from "clsx";
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { translate } from "../../../../../../helpers/common";
 import styles from "../../../../layout.module.css";
 import SourceOrigin from "../Source";
 import Wrapper from "../Wrapper";
 import Destination from "./components/Destination";
 import { getLinkedDriver } from "@/Redux/Action/driverAction";
+import { useTranslation } from "react-i18next";
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -59,6 +59,8 @@ function TrashOrigin({
   setStateGroupBy,
   handleFilter,
 }) {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const [search, setSearch] = useState("");
 

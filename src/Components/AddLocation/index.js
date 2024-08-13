@@ -18,7 +18,6 @@ import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSel
 import { SUCCESS_ADD_LOCATION_DETAIL } from "./../../Redux/Action/types";
 import {
   getLanguageBasedAlignmentTable,
-  translate,
 } from "../../helpers/common.js";
 import { allZoneByCustomer, getLinkedZone } from "@/Redux/Action/zoneAction.js";
 import { getAllCitiesByCustomer, getCityLinked } from "@/Redux/Action/cityAction.js";
@@ -31,6 +30,7 @@ import useRegionPlaces from "@/hooks/useRegionPlaces.js";
 import useSitePlaces from "@/hooks/useSitePlaces.js";
 import { getAllVehicleByCustomer } from "@/Redux/Action/fleetAction.js";
 import useVehiclePlaces from "@/hooks/useVehiclePlaces.js";
+import { useTranslation } from "react-i18next";
 
 function AddLocation(props) {
   const dispatch = useDispatch();
@@ -42,6 +42,7 @@ function AddLocation(props) {
   const { Vehicles, allVehicle } = useSelector(
     (state) => state.fleetReducer
   );
+  const {t:translate} = useTranslation()
 
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone ,} = useSelector((state) => state.zoneReducer);

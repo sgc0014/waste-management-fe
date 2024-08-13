@@ -5,10 +5,12 @@ import { useDispatch } from 'react-redux';
 import { useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { useSelector } from 'react-redux';
-import { translate } from '../../helpers/common';
+import { useTranslation } from 'react-i18next';
 
 function DeleteAllLocationTypeGroupModal(props) {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
 
   const { selectedLocationTypeGroup = {} } = props;
 

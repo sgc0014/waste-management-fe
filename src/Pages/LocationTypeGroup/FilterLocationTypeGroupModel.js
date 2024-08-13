@@ -6,10 +6,11 @@ import { useEffect } from 'react';
 import { Row, Col, Form, Button } from 'react-bootstrap';
 import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiSelect';
 import { CheckIsItAccessible } from './../../Helper';
-import { translate } from '../../helpers/common';
+import { useTranslation } from 'react-i18next';
 
 function FilterLocationTypeGroupModel(props) {
     const dispatch = useDispatch();
+    const {t:translate} = useTranslation()
 
     const [locationList, setLocationList] = useState([]);
     const { Locations, createdByLocationGroupList } = useSelector(

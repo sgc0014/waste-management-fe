@@ -2,9 +2,11 @@ import { Box, Collapse, Grid, Typography } from '@mui/material'
 import React from 'react'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
-import { translate } from '@/helpers/common';
+import { useTranslation } from 'react-i18next';
+
 
 function CustomAccordion({ children, title, date, isLast, value, }) {
+  const {t:translate} = useTranslation()
 
   const handleChange = () => {
 

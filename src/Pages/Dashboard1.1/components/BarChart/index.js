@@ -28,7 +28,7 @@ import {
   setFilter,
 } from "../../../../Redux/Action/filterAction";
 import FilterMenu from "./FilterMenu";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Bar2D, FusionTheme);
@@ -55,7 +55,7 @@ function getStyles(name, personName, theme) {
   };
 }
 
-export default function CardOverview({
+ function CardOverview({
   title,
   total,
   filter,
@@ -67,9 +67,10 @@ export default function CardOverview({
   dateFilter = false,
   filterByType = false,
   name,
-  filterType = null
+  filterType = null,
 }) {
   const theme = useTheme();
+  const {t:translate,} = useTranslation()
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [averageOption, setAverageOption] = React.useState("Average Bin");
@@ -229,3 +230,4 @@ export default function CardOverview({
     </Card>
   );
 }
+export default (CardOverview)

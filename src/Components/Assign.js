@@ -19,7 +19,6 @@ import { difference, isEmpty } from "lodash";
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import { translate } from "@/helpers/common";
 import {
   assignWorkplanSave,
   saveWorkplanSave,
@@ -28,6 +27,7 @@ import {
 import WorkplanBtn from "@/assets/images/workplanBtn.svg";
 import FavoriteButton from "./FavoriteButton";
 import SaveWorkplan from "./SaveWorkplan";
+import { useTranslation } from "react-i18next";
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "isFavorite",
@@ -170,6 +170,7 @@ function Assign({
     }
     setOpen(false);
   };
+  const {t:translate} = useTranslation()
 
   return (
     <div>

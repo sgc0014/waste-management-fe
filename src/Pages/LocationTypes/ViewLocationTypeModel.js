@@ -5,10 +5,11 @@ import { Col, Form, Modal, Row, Button } from 'react-bootstrap';
 import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiSelect';
 import FloatingLabel from 'react-bootstrap/FloatingLabel';
 import { CheckIsItAccessible } from './../../Helper';
-import { translate } from '../../helpers/common';
+import { useTranslation } from 'react-i18next';
 
 function ViewLocationTypeModel(props) {
   const { locationTypeDetails } = props;
+  const {t:translate} = useTranslation()
 
   const [locationTypeName, setLocationTypeName] = useState('');
   const [locationDescription, setLocationDescription] = useState('');

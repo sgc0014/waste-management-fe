@@ -42,10 +42,13 @@ import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { GET_SUCCESS_ADDED_CUSTOMER } from "../../Redux/Action/types.js";
-import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common.js";
+import { getLanguageBasedAlignmentTable, } from "@/helpers/common.js";
+import { useTranslation } from "react-i18next";
 
 let PageSize = 10;
 function Customertypes() {
+  const {t:translate} = useTranslation()
+
   const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const browserLocation = useLocation();
   const [show, setShow] = useState(false);

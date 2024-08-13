@@ -2,7 +2,6 @@ import { toast } from "react-toastify";
 import * as alertAction from "./types";
 import axios from "../../axiosConfig1";
 import axios3 from "../../axiosConfig3";
-import { translate } from "@/helpers/common";
 
 export const saveAlertSave =
   ( data,cb) => async (dispatch, getState) => {
@@ -228,7 +227,7 @@ export const deleteAlertSave = (policy, cb) => async (dispatch, getState) => {
     if (error && error?.response && error?.response?.status === 403) {
       toast.error("You do not have permission to perform this action.");
     }
-    toast.error(translate("Something went wrong"));
+    toast.error(("Something went wrong"));
 
     dispatch(deleteAlertFail(error));
   }

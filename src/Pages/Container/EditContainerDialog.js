@@ -12,7 +12,7 @@ import {
   updateSingleContainer,
 } from "../../API/Container/Container";
 import { toast } from "react-toastify";
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable } from "../../helpers/common";
 import {
   ALL_CONTAINER_TYPE,
   Add_CONTAINER,
@@ -49,9 +49,12 @@ import useZonePlaces from "@/hooks/useZonePlaces";
 import useRegionPlaces from "@/hooks/useRegionPlaces";
 import useSitePlaces from "@/hooks/useSitePlaces";
 import useLocationPlaces from "@/hooks/useLocationPlaces";
+import { useTranslation } from "react-i18next";
 
 export const EditContainerDialog = (props) => {
   console.log("props==>", props);
+  const {t:translate} = useTranslation()
+
   const [form, setForm] = useState({
     sensor_gps: props?.singleContainer?.sensor_gps ?? true,
     container_name: props?.singleContainer?.container_name ?? "",

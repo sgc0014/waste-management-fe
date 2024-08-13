@@ -6,10 +6,11 @@ import { deleteLocationType } from '../../Redux/Action/locationAction';
 import { toast } from 'react-toastify';
 import { useEffect } from 'react';
 import { DELETE_LOCATION_TYPE } from './../../Redux/Action/types';
-import { translate } from '../../helpers/common';
+import { useTranslation } from 'react-i18next';
 
 function DeleteLocationTypeModel(props) {
   const { locationTypeDetails } = props;
+  const {t:translate} = useTranslation()
 
   const dispatch = useDispatch();
 

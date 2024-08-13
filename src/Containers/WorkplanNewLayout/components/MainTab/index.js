@@ -10,9 +10,9 @@ import {
   resetFilterAndFilter,
   setFilterTabValue
 } from '../../../../Redux/Action/filterAction';
-import { translate } from '../../../../helpers/common';
 import FavoriteModal from '../FavoriteModal';
 import Filter from './components/Filter';
+import { useTranslation } from 'react-i18next';
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
@@ -82,6 +82,7 @@ function MainTab({
   setSelectedRegion
 }) {
   const [openFavModal, setOpenFavModal] = React.useState(false);
+  const {t:translate} = useTranslation()
 
   const dispatch = useDispatch();
   const router = useLocation();

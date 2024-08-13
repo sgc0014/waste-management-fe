@@ -1,5 +1,5 @@
 import { Form } from "react-bootstrap";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const CurrencyInput = (props) => {
   const currencies = [
@@ -25,6 +25,8 @@ export const CurrencyInput = (props) => {
     "SEK (kr)",
     "NIS (IL)",
   ];
+  const {t:translate} = useTranslation()
+
   return (
     <Form.Select
       aria-label="Default select example"

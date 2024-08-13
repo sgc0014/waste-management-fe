@@ -20,7 +20,8 @@ import "react-toastify/dist/ReactToastify.css";
 
 import { useDispatch, useSelector } from 'react-redux';
 import { favoriteDashboard, filterStart } from '../../../Redux/Action/filterAction';
-import { translate } from '../../../helpers/common';
+import { useTranslation } from 'react-i18next';
+
 
 
 
@@ -33,6 +34,8 @@ const StyledTextField = styled((props) => {
 }));
 
 function SimpleDialog(props) {
+  const {t:translate} = useTranslation()
+
   const { onClose, favoriteName, open, setFavoriteName, sendData, type, loading } = props;
   const handleClose = () => {
     onClose();
@@ -107,6 +110,8 @@ SimpleDialog.propTypes = {
 
 export default function FavoriteModal({ type = "filter", open, setOpen, handleFilter }) {
   const dispatch = useDispatch()
+  const {t:translate} = useTranslation()
+
   const [favoriteName, setFavoriteName] = React.useState('');
   const { favorite, loading } = useSelector(state => state.filterReducer)
 

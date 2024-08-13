@@ -7,7 +7,7 @@ import {
   getAllCustomerNamesList,
   getAllCustomerUsers,
 } from "../../Redux/Action/userAction";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const FilterUserModal = ({
   onHide,
@@ -21,6 +21,8 @@ export const FilterUserModal = ({
   queryString,
   setQueryString,
 }) => {
+  const {t:translate} = useTranslation()
+
   const { getAllCreatedByUser, allRoles, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );

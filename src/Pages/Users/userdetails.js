@@ -31,9 +31,11 @@ import {
 } from "../../Redux/Action/contractAction.js";
 import { useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 const UserDetails = () => {
+  const {t:translate} = useTranslation()
+
   const {
     singleUser,
     allRoles,

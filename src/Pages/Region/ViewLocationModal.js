@@ -16,11 +16,13 @@ import {
   saveLocation
 } from "@/Redux/Action/locationAction.js";
 import { validateLocationDetails } from "@/helpers/Validation.js";
-import { translate } from "@/helpers/common.js";
 import { getRegionTypesList, getSingleRegion, saveRegion, updateSingleRegion } from "@/Redux/Action/regionAction";
 import { isEmpty } from "lodash";
+import { useTranslation } from "react-i18next";
 
 function AddLocation(props) {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const { regionDetails } = props;
 

@@ -13,12 +13,14 @@ import {
   Dropdown,
 } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { translate } from './../../helpers/common';
+import { useTranslation } from "react-i18next";
 // const index = () => {
 //   return <div>index</div>;
 // };
 
 function AddLocationTypeN(props) {
+  const {t:translate} = useTranslation()
+
   const [showDeleteModalLTN, setshowDeleteModalLTN] = useState(false);
   const handleDeleteModalCloseLTN = () => setshowDeleteModalLTN(false);
   if (props.locationType === "addtype") {

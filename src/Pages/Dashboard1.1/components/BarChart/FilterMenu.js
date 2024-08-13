@@ -3,7 +3,8 @@ import { Box, } from '@mui/system';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { filterStart, setFilter } from '../../../../Redux/Action/filterAction';
-import { translate } from '../../../../helpers/common';
+import { useTranslation } from 'react-i18next';
+
 
 
 const ITEM_HEIGHT = 48;
@@ -18,6 +19,7 @@ const MenuProps = {
 };
 
 function FilterMenu({ handleClose, selectedSort, setSelectedSort }) {
+  const {t:translate} = useTranslation()
 
   const [selectedMenu, setSelectedMenu] = useState('')
 

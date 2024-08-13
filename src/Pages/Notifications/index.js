@@ -22,11 +22,11 @@ import bellActiveSvg from "./../../assets/images/bellActiveSvg.svg";
 import bellSvg from "./../../assets/images/bellSvg.svg";
 
 
-import { translate } from "@/helpers/common";
 import { Box, useTheme } from "@mui/material";
 import dropdownSvg from "../../assets/images/dropdown_down_arrow.svg";
 import { Filter } from "./components/Filter";
 import { View } from "./components/View";
+import { useTranslation } from "react-i18next";
 
 
 let PageSize = 10;
@@ -42,6 +42,8 @@ const StyledTypo = styled((props) => {
 }));
 
 const Notifications = () => {
+  const {t:translate} = useTranslation()
+
   // const [editUserShow, editUserSetShow] = useState(false);
   const [currentPage, setcurrentPage] = useState(1);
   const [showSend, setShowSend] = React.useState(false);

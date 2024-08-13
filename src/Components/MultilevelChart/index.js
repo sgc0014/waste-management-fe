@@ -29,8 +29,9 @@ import {
   setAllFilter,
   setFilter,
 } from "../../Redux/Action/filterAction";
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable,  } from "../../helpers/common";
 import { isEmpty } from "lodash";
+import { useTranslation } from 'react-i18next'
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Multilevelpie, FusionTheme)
@@ -90,6 +91,8 @@ export default function MultilevelPieChart ({
   average = null,
   current = null
 }) {
+  const {t:translate} = useTranslation()
+
   const theme = useTheme()
   const dispatch = useDispatch()
   const { group_by, selectedVechile } = useSelector(

@@ -20,13 +20,14 @@ import "../../Css/Dashboard.css";
 import { getPowerAPIToken } from "../../Redux/Action/userAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import LayoutContainer from "../../Containers/LayoutContainer";
-import { translate } from "./../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 // const ReportId = "1b0c79ae-35f2-474a-81bb-150bd23b4971";
 
 function Dashboard() {
   const dispatch = useDispatch();
   const [show, setShow] = useState(false);
+  const {t:translate} = useTranslation()
 
   const handleClose = () => setShow(false);
   const { PowerBIToken } = useSelector((state) => state.userReducer);

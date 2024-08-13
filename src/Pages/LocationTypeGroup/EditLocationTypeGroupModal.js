@@ -16,10 +16,11 @@ import moment from 'moment';
 import { toast } from 'react-toastify';
 import { deleteLocationGroup } from './../../Redux/Action/locationAction';
 import { UPDATE_SINGLE_LOCATION_GROUP } from '../../Redux/Action/types';
-import { translate } from '../../helpers/common';
+import { useTranslation } from 'react-i18next';
 
 function EditLocationTypeGroupModal(props) {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const { locationTypeGroupDetails = {} } = props;
 

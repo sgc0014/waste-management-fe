@@ -1,6 +1,5 @@
 import logicSvg from "@/assets/images/logic.svg";
 import thresholdSvg from "@/assets/images/threshold.svg";
-import { translate } from "@/helpers/common";
 import { Box, Grid, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 
@@ -23,6 +22,7 @@ import { getLinkedContainersGroups } from "@/API/Container/ContainerGroup";
 import { GET_ALL_CONTAINER_GROUP_LIMITED_SUCCESS, GET_ALL_CONTAINER_LIMITED_SUCCESS } from "@/Redux/Action/types";
 import { getLinkedContainers } from "@/API/Container/Container";
 import CustomDialog from "@/Components/CustomDialog";
+import { useTranslation } from "react-i18next";
 
 function PolicyTab({ policy, handleWorkplanPolicy, handleEdit, taskList }) {
   const { selectedZone, selectedCity, selectedRegion, selectedSite } =
@@ -207,6 +207,8 @@ const savePolicy = (updateType)=>{
   }));
 
 }
+const {t:translate} = useTranslation()
+
   return (
     <div>
       {" "}

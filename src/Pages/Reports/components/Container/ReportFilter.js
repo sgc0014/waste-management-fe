@@ -18,13 +18,13 @@ import {
 import { FilterAlt } from '@mui/icons-material';
 
 import { MenuProps } from '@/Helper';
-import { translate } from '@/helpers/common';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   filterReport,
   filterStart,
   setAllFilter
 } from '@/Redux/Action/filterAction';
+import { useTranslation } from 'react-i18next';
 
 function ReportFilter() {
   const {
@@ -52,6 +52,8 @@ function ReportFilter() {
     containerTypeOptions,
     containerFullnessOptions
   } = useSelector((state) => state.filterReducer);
+  const {t:translate} = useTranslation()
+
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Region } = useSelector((state) => state.regionReducer);
 

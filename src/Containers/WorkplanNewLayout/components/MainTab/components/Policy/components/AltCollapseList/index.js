@@ -17,7 +17,7 @@ import ArrowForwardIos from '@mui/icons-material/ArrowForwardIos'
 import DoneIcon from '@mui/icons-material/Done'
 import SearchIcon from '@mui/icons-material/Search'
 import ResetButton from '../../../ResetButton'
-import { translate } from '@/helpers/common';
+import { useTranslation } from 'react-i18next'
 
 
 const Typography1 = styled(MuiTypography, {
@@ -50,6 +50,8 @@ const CollapseList = ({
   handleRemoveParentData,
   parentSelected
 }) => {
+  const {t:translate} = useTranslation()
+
   return (
     <Box>
       {enableTab === activeTab ? (

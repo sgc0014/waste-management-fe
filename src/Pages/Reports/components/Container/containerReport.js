@@ -46,7 +46,6 @@ import axios1, { API } from "../../../../axiosConfig1";
 import CustomSwitch from "../CustomSwitch";
 
 import moment from "moment";
-import { translate } from "../../../../helpers/common";
 import MainReport from "./containerMainReport";
 import DetailedReport from "./containerDetailed";
 import SummaryCityReport from "./ContainerSummaryCityReport";
@@ -59,6 +58,7 @@ import downloadReport from "@/assets/images/downloadReport.svg";
 import { filterHeaderByGroupBy } from "@/Helper";
 import ContainerMainCollection from "./containerMainCollection";
 import FavoriteModal from "@/Containers/DashboardLayout/components/FavoriteModal";
+import { useTranslation } from "react-i18next";
 
 
 const StyledCheckbox = styled((props) => {
@@ -110,6 +110,7 @@ function TabPanel(props) {
 }
 export default function ContainerReport() {
   const [tabValue, setTabValue] = React.useState(0);
+  const {t:translate} = useTranslation()
 
   const {
     zones,
@@ -512,6 +513,8 @@ export function EnhancedTableToolbar(props) {
     hidePageEvents = false,
   } = props;
   console.log("share", page);
+  const {t:translate} = useTranslation()
+
   const [allEvents1, setAllEvents1] = React.useState(true);
   const [allEvents2, setAllEvents2] = React.useState(true);
   const [allEvents3, setAllEvents3] = React.useState(true);
@@ -1021,6 +1024,7 @@ export function TreeTable(props) {
     reportsData,
     noCheckbox,
   } = props;
+  const {t:translate} = useTranslation()
 
   const [expanded, setExpanded] = React.useState(false);
 

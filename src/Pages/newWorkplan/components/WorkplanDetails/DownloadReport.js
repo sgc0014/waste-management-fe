@@ -19,7 +19,6 @@ import printDarkSvg from "../../../../assets/images/printDark.svg";
 import printLightSvg from "../../../../assets/images/printer.svg";
 
 import { OutlinedButton } from "@/Components/Buttons";
-import { translate } from "@/helpers/common";
 import { useSelector } from "react-redux";
 import { Fragment, useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -32,6 +31,7 @@ import {
 } from "@/Components/DatePickers";
 import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import moment from "moment";
+import { useTranslation } from "react-i18next";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -134,6 +134,8 @@ function DownloadReport() {
       toast.error("Please enter a valid email.");
     }
   };
+  const {t:translate} = useTranslation()
+
 
   const reportParams = (dateRange=false) => {
     return {
@@ -344,6 +346,8 @@ function DownloadReport() {
 }
 
 function InnerPopover({ onClick }) {
+  const {t:translate} = useTranslation()
+
   const [anchorEl, setAnchorEl] = useState(null);
   const [date, setDate] = useState([null, null]);
   const { activeWorkplanResult, selectedWorkplan } = useSelector(

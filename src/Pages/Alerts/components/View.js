@@ -4,18 +4,19 @@ import { useDispatch, useSelector } from "react-redux";
 
 import CustomMultiSelect from "../../../Components/CustomMultiSelect/CustomMultiSelect";
 
-import { translate } from "../../../helpers/common";
 
 import { Divider, ClickAwayListener } from "@mui/material";
 
 import { Switch, Checkbox } from "@mui/material";
 import warningSvg from "../../../assets/images/warningSvg.svg";
 import { Edit } from "./Edit";
+import { useTranslation } from "react-i18next";
 
 export const View=({ visibility, onHide }) => {
   const [form, setForm] = useState({
     alert_name: "",
   });
+  const {t:translate} = useTranslation()
 
   const [checked, setChecked] = React.useState(true);
   const [showEditDialog, setShowEditDialog] = useState(false);

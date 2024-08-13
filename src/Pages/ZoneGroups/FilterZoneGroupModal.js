@@ -1,7 +1,7 @@
 import { Col, Form, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { CheckIsItAccessible } from "../../Helper";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const FilterZoneGroupModal = ({
   CustomersOptions,
@@ -16,6 +16,8 @@ export const FilterZoneGroupModal = ({
   setFilterModal,
   applyFilter,
 }) => {
+  const {t:translate} = useTranslation()
+
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header">

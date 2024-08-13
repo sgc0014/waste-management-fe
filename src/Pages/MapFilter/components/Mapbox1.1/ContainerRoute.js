@@ -37,7 +37,6 @@ import CustomCheckbox from "@/Components/CustomCheckbox";
 
 import offlineContainer from "../../../../assets/images/offlineContainer.svg";
 import onlineContainer from "../../../../assets/images/onlineContainer.svg";
-import { translate } from "@/helpers/common";
 import FilterDestinations from "./FilterDestination";
 import { IOSSwitch } from "@/Components/StyledSwitch";
 import {
@@ -53,6 +52,7 @@ import {
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { isArray } from "lodash";
 import Expand from "./components/Expand";
+import { useTranslation } from "react-i18next";
 
 const Typography5 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -80,6 +80,8 @@ function VehicleRoute({
   setShowContainerPins,
   setZoom,
 }) {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const [checked1, setchecked1] = useState(false);
   const [checked2, setchecked2] = useState(false);

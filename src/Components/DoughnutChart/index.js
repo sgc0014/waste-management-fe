@@ -29,10 +29,10 @@ import {
   resetFilterAndFilter,
   setAllFilter,
 } from "../../Redux/Action/filterAction";
-import { translate } from "../../helpers/common";
 import { HiTranslate } from "react-icons/hi";
 import { isEmpty } from "lodash";
 import { MenuProps } from "@/Helper";
+import { useTranslation } from "react-i18next";
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
@@ -107,6 +107,8 @@ export default function CardOverview({
     placeNotCollected,
     workplanPlanned,
   } = useSelector((state) => state.filterReducer);
+  const {t:translate} = useTranslation()
+
   const { allWorkplanList } = useSelector((state) => state.workplanReducer);
   const {
     destinations,

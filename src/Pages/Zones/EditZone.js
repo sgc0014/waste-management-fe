@@ -5,10 +5,11 @@ import { CheckIsItAccessible, containsForbiddenSymbols,  } from '../../Helper';
 import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
 import zoneIcon from '../../assets/images/activity_zone.svg';
 import deleteIcon from '../../assets/images/delete.svg';
-import { translate } from '../../helpers/common';
+
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllCitiesByCustomer } from '@/Redux/Action/cityAction';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 export const EditZone = ({
   EditZoneName,
@@ -41,6 +42,7 @@ export const EditZone = ({
   setEditCities
 }) => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
   const { getAllZoneTypeResponse } = useSelector((state) => state.zoneReducer);

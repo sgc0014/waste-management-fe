@@ -4,7 +4,7 @@ import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSel
 import { useState } from "react";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const FilterCityModal = ({
   onHide,
@@ -17,6 +17,8 @@ export const FilterCityModal = ({
   CreatedByFilter,
   setCreatedByFilter,
 }) => {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const [queryString, setQueryString] = useState("");
   const { allCustomer } = useSelector((state) => state.userReducer);

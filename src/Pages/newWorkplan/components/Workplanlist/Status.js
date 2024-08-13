@@ -15,14 +15,15 @@ import {
 } from "@/Redux/Action/workplanAction";
 import CustomDialog from "@/Components/CustomDialog";
 import { CheckIsItAccessible } from "@/Helper";
-import { translate } from "@/helpers/common";
 import shareSvg from "@/assets/images/share.svg";
 
 import Share from "./Share";
 import ExecutionDialog from "./ExecutionDialog";
+import { useTranslation } from "react-i18next";
 
 export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
   const [pieGrEl, setAnchorpieGrEl] = useState(null);
+  const {t:translate} = useTranslation()
 
   const { AuthData } = useSelector((state) => state.authReducer);
   const { ruleList, workplanType } = useSelector(

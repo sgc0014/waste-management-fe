@@ -3,7 +3,7 @@ import { CheckIsItAccessible } from "../../Helper";
 import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import CustomPagination from "../../CustomPagination";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const ZoneList = ({
   allZone,
@@ -18,6 +18,8 @@ export const ZoneList = ({
   handleChecked,
   setShowMultipleDeleteModal
 }) => {
+  const {t:translate} = useTranslation()
+
   return (
     <>
       <div className="zone-list">

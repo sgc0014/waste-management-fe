@@ -3,9 +3,9 @@ import { Box, Typography, TextField, InputAdornment } from '@mui/material';
 import { styled } from '@mui/system';
 
 import { Search } from '@mui/icons-material';
-import { translate } from '@/helpers/common';
 import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 const Typography1 = styled((props) => {
   const { ...other } = props;
@@ -24,6 +24,7 @@ const SourceOrigin = ({
   setSearch,
   origin
 }) => {
+  const {t:translate} = useTranslation()
 
 
   const onSetDashboard = (data) => {

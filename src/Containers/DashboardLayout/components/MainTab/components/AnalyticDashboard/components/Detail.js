@@ -15,8 +15,8 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import DriverName from "./DriverName";
 import VehiclesComp from "./Vehicles";
-import { translate } from "@/helpers/common";
 import { fetchWorkplanLimited } from "@/Redux/Action/workplanAction";
+import { useTranslation } from "react-i18next";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -109,6 +109,8 @@ function Destinations({
   } = useSelector((state) => state.filterReducer);
   const { allWorkplanList } = useSelector((state) => state.workplanReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
+  const {t:translate} = useTranslation()
+
 
   const [active, setActive] = useState(stateWorkplanMode && stateDashboardType === 'container' ? 'Workplan' : 'Geographic Analysis');
   const [search, setSearch] = useState('');

@@ -1,8 +1,10 @@
 import { Modal } from 'react-bootstrap';
 import { Button } from '@mui/material';
-import { translate } from '../../helpers/common';
+import { useTranslation } from 'react-i18next';
 
 function DeleteLocationModel(props) {
+  const {t:translate} = useTranslation()
+
   return (
     <Modal
       className="delete-location"

@@ -2,11 +2,13 @@ import { Button, ClickAwayListener, Grow, Paper, Popper } from "@mui/material";
 import { Box } from "@mui/system";
 import React from "react";
 import Calendar from "../../../../../Containers/WorkplanLayout/components/MainTab/components/workplan/When/Calendar";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
+
 
 function CalendarComponent({}) {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [selectedOptions, setSelectedOptions] = React.useState([]);
+  const {t:translate} = useTranslation()
 
   const open = Boolean(anchorEl);
 

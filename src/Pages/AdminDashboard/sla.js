@@ -19,9 +19,11 @@ import { BiSearch } from "react-icons/bi";
 import { ToastContainer } from "react-toastify";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { HiFilter } from "react-icons/hi";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 const SLA = () => {
+  const {t:translate} = useTranslation()
+
   const [showEditModal, setshowEditModal] = useState(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const [showViewModal, setshowViewModal] = useState(false);

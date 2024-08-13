@@ -10,7 +10,6 @@ import greenSuccessSvg from "@/assets/images/greenSuccess.svg";
 import pcSuccessSvg from "@/assets/images/pcSuccess.svg";
 import policyImg from "@/assets/images/policy.png";
 import successSvg from "@/assets/images/success.svg";
-import { translate } from "@/helpers/common";
 import { Check, DeleteOutline, Edit } from "@mui/icons-material";
 import { toast } from "react-toastify";
 
@@ -35,6 +34,7 @@ import { getAllContainersCount } from "@/API/Container/Container";
 import { containsForbiddenSymbols } from "@/Helper";
 import ConfrimModal from "@/Components/ConfirmModal/ConfirmModal";
 import CustomDialog from "@/Components/CustomDialog";
+import { useTranslation } from "react-i18next";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -91,6 +91,7 @@ function CreatePolicy({
     policyName: name,
     managedRoute,
   } = useSelector((state) => state.workplanReducer);
+  const {t:translate} = useTranslation()
 
   const { thresholdTab: value, target } = useSelector(
     (state) => state.workplanReducer

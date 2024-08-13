@@ -1,9 +1,12 @@
 import { Col, Form, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { CheckIsItAccessible } from './../../Helper';
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable,  } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 export default function FilterLocationModel(props) {
+  const {t:translate} = useTranslation()
+
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header" style={getLanguageBasedAlignmentTable()}>

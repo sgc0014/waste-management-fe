@@ -96,7 +96,6 @@ import { toast } from "react-toastify";
 import axios from "../../axiosConfig1";
 import axios3 from "../../axiosConfig3";
 import { updateWorkplanListStart } from "./mapAction";
-import { translate } from "@/helpers/common";
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -948,7 +947,7 @@ export const deleteWorkplanRoutesSave =
       if (error && error?.response && error?.response?.status === 403) {
         toast.error("You do not have permission to perform this action.");
       }
-      toast.error(translate("Something went wrong"));
+      toast.error(("Something went wrong"));
 
       dispatch(deleteWorkplanRoutesFail(error));
     }
@@ -1291,7 +1290,7 @@ export const deleteWorkplanPolicySave =
       if (error && error?.response && error?.response?.status === 403) {
         toast.error("You do not have permission to perform this action.");
       }
-      toast.error(translate("Something went wrong"));
+      toast.error(("Something went wrong"));
 
       dispatch(deleteWorkplanPolicyFail(error));
     }

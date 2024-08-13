@@ -7,7 +7,7 @@ import largeContainer from '@/assets/images/largeContainer.png';
 import weight from '@/assets/images/weight.png';
 import container from '@/assets/images/container.png';
 import { Search } from '@mui/icons-material';
-import { translate } from '@/helpers/common';
+import { useTranslation } from 'react-i18next';
 
 const Typography1 = styled((props) => {
   const { ...other } = props;
@@ -27,6 +27,8 @@ const SourceOrigin = ({
   selectedVechile,
   setSelectedVechile,
 }) => {
+  const {t:translate} = useTranslation()
+
   const origin = [
     {
       title: ('Residential Containers'),

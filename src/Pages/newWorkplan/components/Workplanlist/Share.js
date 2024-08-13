@@ -20,7 +20,7 @@ import * as React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import axios3 from "@/axiosConfig3";
 import account from "@/assets/images/account_circle1.svg";
-import { translate } from ".././../../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -38,6 +38,8 @@ const Typo = styled((props) => {
 }));
 
 function SimpleDialog(props) {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const { onClose, email, open, setEmail, type, setType, sendData } = props;
   const [sharedCustomer, setSharedCustomer] = React.useState([]);

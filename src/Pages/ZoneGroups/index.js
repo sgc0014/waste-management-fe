@@ -39,7 +39,7 @@ import { SingleDeleteZoneModal } from "./SingleDeleteZoneModal.js";
 import { MultipleDeleteZoneModal } from "./MultipleDeleteZoneModal.js";
 import { ZoneGroupList } from "./ZoneGroupList.js";
 import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
-import { translate } from "../../helpers/common.js";
+import { useTranslation } from "react-i18next";
 let PageSize = 10;
 
 function ZoneGroup() {
@@ -93,6 +93,7 @@ function ZoneGroup() {
   const [searchString, setSearchString] = useState("")
   const [paginationMode, setPaginationMode] = useState("")
   const debouncedSearch = useDebounce(searchString, 600)
+  const {t:translate} = useTranslation()
 
   const addZoneHandleClose = () => addZonesetShow(false);
   const addZoneHandleShow = () => {

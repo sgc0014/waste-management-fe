@@ -17,11 +17,13 @@ import { toast } from "react-toastify";
 import { validateContainerTypeDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
 import { Col, Form } from "react-bootstrap";
-import { translate } from "../../helpers/common";
 import { CurrencyInput } from "../../Components/Currency";
+import { useTranslation } from "react-i18next";
 
 export const EditContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const [form, setForm] = useState(props?.form);
   const [positionGroups, setPositionGroups] = useState([props?.form?.position]);
   const [customerGroups, setCustomerGroups] = useState(props?.form?.customer);

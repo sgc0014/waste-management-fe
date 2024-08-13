@@ -1,7 +1,7 @@
 import { Button, Col, FloatingLabel, Form, Modal, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { CheckIsItAccessible } from "../../Helper";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const AddZoneGroupModal = ({
   addZoneShow,
@@ -18,6 +18,8 @@ export const AddZoneGroupModal = ({
   setCustomers,
   handleCreateZoneGroup,
 }) => {
+  const {t:translate} = useTranslation()
+
   return (
     <Modal
       show={addZoneShow}

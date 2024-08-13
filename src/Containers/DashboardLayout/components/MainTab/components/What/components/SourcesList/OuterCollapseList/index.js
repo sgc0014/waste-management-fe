@@ -2,7 +2,8 @@ import { Box, IconButton, Typography } from "@mui/material";
 import { BiChevronsDown } from "react-icons/bi";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
+
 export const OuterCollapseList = ({
   children,
   currentTab,
@@ -13,6 +14,8 @@ export const OuterCollapseList = ({
   type,
   setStateDashboardType,
 }) => {
+  const {t:translate} = useTranslation()
+
   return (
     <Box>
       <Box

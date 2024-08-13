@@ -2,8 +2,8 @@ import { Typography as MuiTypography, styled } from '@mui/material';
 import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React from 'react';
-import { translate } from '../../../../../helpers/common';
 import styles from '../../../layout.module.css';
+import { useTranslation } from 'react-i18next';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -29,6 +29,8 @@ function TruckWeight({
   lastOpenActiveMapTab
 }) {
   const anchorRef = React.useRef(null);
+  const {t:translate} = useTranslation()
+
 
   const Icon = (color = '#7239EA') => {
     return (

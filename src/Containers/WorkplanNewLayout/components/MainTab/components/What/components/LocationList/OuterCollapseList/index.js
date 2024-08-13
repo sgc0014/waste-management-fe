@@ -10,6 +10,7 @@ export const OuterCollapseList = ({
   title,
   handleSetTab,
 }) => {
+  
   return (
     <Box>
       <Box

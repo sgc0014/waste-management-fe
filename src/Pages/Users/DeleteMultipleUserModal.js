@@ -1,7 +1,7 @@
 import { Button, Modal } from "react-bootstrap";
 import { useDispatch } from "react-redux";
 import { deleteSelectedUsers } from "../../Redux/Action/userAction";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const DeleteMultipleUserModal = ({
   visibility,
@@ -9,6 +9,8 @@ export const DeleteMultipleUserModal = ({
   SelectedUsers,
 }) => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const handledeleteSelectedUsers = () => {
     const Ids = SelectedUsers.join(",");
     dispatch(deleteSelectedUsers(Ids));

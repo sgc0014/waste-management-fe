@@ -1,11 +1,14 @@
 import { Button, Modal } from "react-bootstrap";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
+
 
 export const DeleteZonesModal = ({
   showDeleteModal,
   handleDeleteModalClose,
   handleDeleteZoneFromModal,
 }) => {
+  const {t:translate} = useTranslation()
+
   return (
     <div className="table-models">
       <Modal

@@ -12,7 +12,7 @@ import {
 import { toast } from "react-toastify";
 import {
   getLanguageBasedAlignmentTable,
-  translate,
+
 } from "../../helpers/common";
 import {
   ALL_CONTAINER_TYPE,
@@ -45,8 +45,11 @@ import useZonePlaces from "@/hooks/useZonePlaces";
 import useRegionPlaces from "@/hooks/useRegionPlaces";
 import useSitePlaces from "@/hooks/useSitePlaces";
 import useLocationPlaces from "@/hooks/useLocationPlaces";
+import { useTranslation } from "react-i18next";
 
 export const AddContainerDialog = (props) => {
+  const {t:translate} = useTranslation()
+
   const [coords, setCoords] = useState({});
   const [form, setForm] = useState({
     sensor_gps: true,

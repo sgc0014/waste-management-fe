@@ -3,7 +3,6 @@ import {
   fetchWorkplanPolicySave,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
-import { translate } from "@/helpers/common";
 import { Search } from "@mui/icons-material";
 import {
   Button,
@@ -21,6 +20,7 @@ import styles from "../../../../layout.module.css";
 import Wrapper from "../Wrapper";
 import CreatePolicy from "./CreatePolicy";
 import { SinglePolicy } from "./SinglePolicy";
+import { useTranslation } from "react-i18next";
 
 const Typography5 = styled((props) => {
   const { ...other } = props;
@@ -88,6 +88,8 @@ function Policy({
   stateSelectedSite,
   selectedZone,
 }) {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const {

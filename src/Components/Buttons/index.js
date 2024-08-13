@@ -1,8 +1,8 @@
 import { Box, Typography } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import { translate } from "@/helpers/common";
 import { ChevronLeft, ChevronRight } from "@mui/icons-material";
+import { useTranslation } from "react-i18next";
 export const ContainedButton = ({
   children,
   showIcon = true,
@@ -12,6 +12,8 @@ export const ContainedButton = ({
   disabled = false,
   onClick,
 }) => {
+  const {t:translate} = useTranslation()
+
   return (
     <Box
       sx={{
@@ -57,6 +59,8 @@ export const ContainedButton = ({
   );
 };
 export const BackButton = ({ onClick }) => {
+  const {t:translate} = useTranslation()
+
   return (
     <Box
       sx={{

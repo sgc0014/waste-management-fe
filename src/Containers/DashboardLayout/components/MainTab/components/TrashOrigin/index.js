@@ -3,7 +3,6 @@ import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
-import { translate } from '../../../../../../helpers/common';
 import styles from '../../../../layout.module.css';
 import SourceOrigin from '../Source';
 import Wrapper from '../Wrapper';
@@ -12,6 +11,7 @@ import Detail from './components/Detail';
 import Vehicles from './components/Vehicles';
 import { ContainedButton } from '@/Components/Buttons';
 import Workplan from './components/Workplan';
+import { useTranslation } from 'react-i18next';
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'active'
@@ -56,6 +56,7 @@ function TrashOrigin({
     selectedZone: storeSelectedZone,
     workplanMode
   } = useSelector((state) => state.filterReducer);
+  const {t:translate} = useTranslation()
 
   const getText = () => {
     const arr = [

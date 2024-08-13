@@ -55,10 +55,13 @@ import {
 import { AddContainerDialog } from "../Container/AddContainerDialog.js";
 import { FilterContainerTypeDialog } from "./FilterContainerTypeDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common.js";
+import { getLanguageBasedAlignmentTable } from "../../helpers/common.js";
 import ListTab from "@/Components/ListTab.js";
+import { useTranslation } from "react-i18next";
 
 const Test = () => {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const [currentPage, setCurrentPage] = useState(1);
   const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);

@@ -13,12 +13,12 @@ import {
   EnhancedTableToolbar,
   TreeTable,
 } from "./containerReport";
-import { translate } from "../../../../helpers/common";
 import {
   filterReport,
   setAllFilter,
 } from "../../../../Redux/Action/filterAction";
 import { conditionForVisibility, updateQueryParam } from "@/Helper";
+import { useTranslation } from "react-i18next";
 
 function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState("desc");
@@ -27,6 +27,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
+  const {t:translate} = useTranslation()
 
   const {
     containerReport: { main: reportsData },

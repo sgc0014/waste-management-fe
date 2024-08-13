@@ -1,8 +1,10 @@
 import { Form } from "react-bootstrap";
 import { CurrencyInput } from "../../Components/Currency";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const ViewContainerTypeDialog = (props) => {
+  const {t:translate} = useTranslation()
+
   return (
     <div
       role="dialog"

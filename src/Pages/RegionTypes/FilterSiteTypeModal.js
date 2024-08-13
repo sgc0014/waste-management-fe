@@ -2,9 +2,12 @@ import { Button, Row, Col, Form } from "react-bootstrap";
 import { HiFilter } from "react-icons/hi";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 function FilterSiteTypeModal(props) {
+  const {t:translate} = useTranslation()
+
   return (
     <div className="filter-box">
       <Button

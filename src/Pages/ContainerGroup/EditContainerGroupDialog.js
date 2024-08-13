@@ -16,7 +16,6 @@ import {
 } from "../../API/Container/ContainerGroup";
 import { toast } from "react-toastify";
 import { CheckIsItAccessible, containsForbiddenSymbols } from "../../Helper";
-import { translate } from "../../helpers/common";
 import { CurrencyInput } from "../../Components/Currency";
 import { Form } from "react-bootstrap";
 import { getContainerTypeLimited } from "@/API/Container/ContainerType";
@@ -40,6 +39,7 @@ import {
 import { getLocationByCustomer } from "@/Redux/Action/locationAction";
 import SelectInput from "@/Components/SelectInput";
 import _ from "lodash";
+import { useTranslation } from "react-i18next";
 
 
 export const EditContainerGroupDialog = (props) => {
@@ -54,6 +54,8 @@ export const EditContainerGroupDialog = (props) => {
     allContainers,
     allContainerType,
   } = useSelector((state) => state.containerReducer);
+  const {t:translate} = useTranslation()
+
   const { allRegion, Region, selectedRegionDetails } = useSelector(
     (state) => state.regionReducer
   );

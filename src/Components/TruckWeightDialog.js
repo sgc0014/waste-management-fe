@@ -9,13 +9,14 @@ import { useDispatch } from 'react-redux';
 import onlineDump from '../assets/images/onlineDump.svg';
 import offlineDump from '../assets/images/offlineDump.svg';
 import { setAllFilter } from '@/Redux/Action/mapAction';
-import { translate } from '@/helpers/common';
 import momentTz from 'moment-timezone'
+import { useTranslation } from 'react-i18next';
 
 
 
 function SimpleDialog(props) {
   const { onClose, open: data, openDialog: setOpenDialog } = props;
+  const {t:translate} = useTranslation()
 
   const isOnline = (data) => (!!data?.latitude);
 

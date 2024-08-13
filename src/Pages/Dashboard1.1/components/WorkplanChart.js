@@ -1,8 +1,8 @@
 import CardOverview from "@/Components/ChartOverview";
-import { translate } from "@/helpers/common";
 import { Grid } from "@mui/material";
 import _ from "lodash";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { BarChart } from "recharts";
 
@@ -16,6 +16,7 @@ function WorkplanChart() {
     collectionReason,
     workplanPlanned,
   } = useSelector((state) => state.filterReducer);
+  const {t:translate} = useTranslation()
 
   const totalPlannedSource = {
     chart: {

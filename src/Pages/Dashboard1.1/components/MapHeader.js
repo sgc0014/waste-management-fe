@@ -37,8 +37,8 @@ import {
   Search,
 } from "@mui/icons-material";
 import { useState } from "react";
-import { translate } from "../../../helpers/common";
 import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
+import { useTranslation } from "react-i18next";
 
 const StyledChip = styled((props) => {
   const { ...other } = props;
@@ -108,6 +108,8 @@ export default function MapHeader() {
 
   } = useSelector((state) => state.filterReducer);
   const filterState = useSelector((state) => state.filterReducer);
+  const {t:translate} = useTranslation()
+
 
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Sites } = useSelector((state) => state.siteReducer);
@@ -521,6 +523,7 @@ export const MultiTabPopover = ({
   filterState,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
+  const {t:translate} = useTranslation()
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -647,6 +650,8 @@ export const PopSearch = ({
   filterName,
   singleSelect,
 }) => {
+  const {t:translate} = useTranslation()
+
   const [searchValue, setSearchValue] = useState("");
   const addValue = (v) => {
     if (!singleSelect) {
@@ -817,6 +822,8 @@ export const WhatPopover = ({
   showSubtitle = false,
 }) => {
   const [anchorEl, setAnchorEl] = useState(null);
+  const {t:translate} = useTranslation()
+
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);

@@ -4,11 +4,12 @@ import { deleteSelectedVehiclesType, setInitialVal } from '../../Redux/Action/fl
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { useEffect } from 'react';
-import { translate } from '../../helpers/common';
 import { DELETE_MULTIPLE_VEHICLES_TYPE } from '@/Redux/Action/types';
+import { useTranslation } from 'react-i18next';
 
 function DeleteAllLocationTypeModel(props) {
   const { selectLocationTypes } = props;
+  const {t:translate} = useTranslation()
 
   const dispatch = useDispatch();
 

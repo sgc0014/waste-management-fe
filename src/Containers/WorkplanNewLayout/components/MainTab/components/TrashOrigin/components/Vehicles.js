@@ -1,4 +1,3 @@
-import { translate } from "@/helpers/common";
 import {
   KeyboardArrowLeft,
   KeyboardArrowRight,
@@ -14,6 +13,7 @@ import {
 } from "@mui/material";
 import { styled } from "@mui/system";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 
 const StyledChip = styled((props) => {
@@ -73,6 +73,7 @@ function Vehicles({
   handleFilter
 }) {
   const sliderRef = useRef();
+  const {t:translate} = useTranslation()
 
   const { inputVechiles } = useSelector((state) => state.filterReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);

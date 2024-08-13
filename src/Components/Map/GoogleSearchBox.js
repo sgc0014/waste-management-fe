@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { translate } from './../../helpers/common';
+import { withTranslation } from "react-i18next";
 
 // const { compose, withProps, lifecycle } = require("recompose");
 // const {
@@ -103,7 +103,7 @@ class GoogleSearchBox extends React.Component {
           ref={this.autocompleteInput}
           disabled={this.props.disabled}
           id="autocomplete"
-          placeholder={translate("Enter_address")}
+          placeholder={this.props.translate("Enter_address")}
           type="text"
           value={this.props?.address}
           onChange={(e) => this.props?.setAddress(e.target.value)}
@@ -126,4 +126,4 @@ class GoogleSearchBox extends React.Component {
   }
 }
 
-export default GoogleSearchBox;
+export default withTranslation()(GoogleSearchBox);

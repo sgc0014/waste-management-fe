@@ -8,13 +8,13 @@ import {
 import { Box } from "@mui/system";
 import clsx from "clsx";
 import React from "react";
-import { translate } from "../../../../../helpers/common";
 import styles from "../../../layout.module.css";
 import Calendar from "./Calendar";
 import ResetButton from "./ResetButton";
 import Wrapper from "./Wrapper";
 import moment from "moment";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -55,6 +55,8 @@ function When({
   stateDashboardType,
 }) {
   const anchorRef = React.useRef(null);
+  const {t:translate} = useTranslation()
+
   const { selectedDate } = useSelector((state) => state.filterReducer);
 
   const getText = () => {

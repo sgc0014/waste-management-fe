@@ -20,7 +20,6 @@ import { getLocationTypesListByCustomer, getSingleLocation } from "../../Redux/A
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 import {
   getLanguageBasedAlignmentTable,
-  translate,
 } from "../../helpers/common";
 import { allRegionByCustomer, getRegionLinked } from "@/Redux/Action/regionAction";
 import { allZoneByCustomer, getLinkedZone } from "@/Redux/Action/zoneAction";
@@ -33,6 +32,7 @@ import useRegionPlaces from "@/hooks/useRegionPlaces";
 import useSitePlaces from "@/hooks/useSitePlaces";
 import { getAllVehicleByCustomer } from "@/Redux/Action/fleetAction";
 import useVehiclePlaces from "@/hooks/useVehiclePlaces";
+import { useTranslation } from "react-i18next";
 
 function EditLocationModel(props) {
   const { locationDetails } = props;
@@ -110,6 +110,7 @@ function EditLocationModel(props) {
     memoizedCustomer
   );
 
+  const {t:translate} = useTranslation()
 
 
   const getAddressFromLatLng = (latitude, longitude) => {

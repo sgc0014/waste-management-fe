@@ -1,4 +1,3 @@
-import { translate } from '@/helpers/common';
 import {
   CheckCircle,
   Close,
@@ -17,6 +16,7 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 const StyledChip = styled((props) => {
@@ -67,6 +67,7 @@ function Destinations({
   handleFilter
 }) {
   const sliderRef = useRef();
+  const {t:translate} = useTranslation()
 
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Sites } = useSelector((state) => state.siteReducer);

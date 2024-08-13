@@ -1,10 +1,12 @@
 import { Button, Modal } from "react-bootstrap";
 import { useDispatch } from "react-redux";
 import { deleteSingleUser } from "../../Redux/Action/userAction";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const DeleteSingleUserModal = ({ userId, visibility, onHide }) => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const handleDeleteUser = () => {
     dispatch(deleteSingleUser(userId));
   };

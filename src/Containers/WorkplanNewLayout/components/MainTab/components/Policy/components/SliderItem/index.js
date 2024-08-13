@@ -9,7 +9,7 @@ import {
 import React, { useState } from "react";
 import CustomSlider from "../Threshold/CustomSlider";
 import { useSelector } from "react-redux";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -32,6 +32,8 @@ function SliderItem({
   onValueChange,
   currentValue = null,
 }) {
+  const {t:translate} = useTranslation()
+
   const [activeText, setActiveText] = useState('num')
   return (
     <div>

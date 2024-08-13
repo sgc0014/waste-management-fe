@@ -8,8 +8,8 @@ import delete_icon from "../../assets/images/delete.svg";
 import { validateCityDetails } from "../../helpers/Validation";
 import { useDispatch, useSelector } from "react-redux";
 import { updateCityDetails } from "../../Redux/Action/cityAction";
-import { translate } from "../../helpers/common";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 export const EditCityModal = ({
   visibility,
@@ -17,6 +17,8 @@ export const EditCityModal = ({
   ActionId,
   cityDetailsForEdit,
 }) => {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const [CityName, setCityName] = useState("");
   const [CityLocation, setCityLocation] = useState("");

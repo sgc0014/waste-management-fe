@@ -10,9 +10,9 @@ import {
   Box,
 } from "@mui/material";
 import { Close, Search } from "@mui/icons-material";
-import { translate } from "@/helpers/common";
 import { isArray } from "lodash";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
+import { useTranslation } from "react-i18next";
 
 const CheckboxLabel = styled((props) => {
   const { ...other } = props;
@@ -41,6 +41,8 @@ function PopoverMenu({
   isOpen,
 setIsOpen
 }) {
+  const {t:translate} = useTranslation()
+
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
 

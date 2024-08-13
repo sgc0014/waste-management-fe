@@ -1,10 +1,13 @@
-import { translate } from "@/helpers/common";
+
 import { Button, Col, Form, Table } from "react-bootstrap";
+import { useTranslation } from "react-i18next";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { MdOutlineAdd } from "react-icons/md";
 
 const DataTable = () => {
+  const {t:translate} = useTranslation()
+
   return (
     <>
       <Col lg={12}>

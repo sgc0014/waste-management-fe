@@ -8,6 +8,7 @@ import styles from '../../../layout.module.css';
 import AnalyticDashboard from './AnalyticDashboard';
 import Where from './TrashOrigin';
 import When from './When';
+import { useTranslation } from 'react-i18next';
 
 function Filter({
   expand,
@@ -55,6 +56,8 @@ function Filter({
   setStateWorkplanMode,
   stateWorkplanMode
 }) {
+  const {t:translate} = useTranslation()
+
   const dispatch = useDispatch();
   const {
     selectedCity,

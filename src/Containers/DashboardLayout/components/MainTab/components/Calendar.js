@@ -32,7 +32,7 @@ import {
 } from "@/Redux/Action/filterAction";
 import moment from "moment";
 import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
-import { translate } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -132,6 +132,8 @@ function Calendar({
   stateDashboardType,
 }) {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const {
     selectedDate: { dateFrom, dateTo, name },
     isFlexible,
@@ -398,6 +400,8 @@ const FlexibleDate = ({
   defaultDateTo,
   stateIsFlexible,
 }) => {
+  const {t:translate} = useTranslation()
+
   const dates = [
     {
       name: "Last Week",

@@ -18,13 +18,13 @@ import {
 import { FilterAlt } from '@mui/icons-material';
 
 import { MenuProps } from '@/Helper';
-import { translate } from '@/helpers/common';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   filterReport,
   filterStart,
   setAllFilter
 } from '@/Redux/Action/filterAction';
+import { useTranslation } from 'react-i18next';
 
 function ReportFilter() {
   const {
@@ -62,6 +62,7 @@ function ReportFilter() {
   const { Region } = useSelector((state) => state.regionReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
 
+  const {t:translate} = useTranslation()
 
   const dispatch = useDispatch();
 

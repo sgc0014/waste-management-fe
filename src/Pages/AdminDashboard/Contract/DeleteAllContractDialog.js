@@ -1,7 +1,10 @@
-import { translate } from "@/helpers/common";
+
 import { Button, Modal } from "react-bootstrap";
+import { useTranslation } from "react-i18next";
 
 export default function DeleteAllContractDialog(props) {
+  const {t:translate} = useTranslation()
+
   return (
     <Modal
       className="delete-location"

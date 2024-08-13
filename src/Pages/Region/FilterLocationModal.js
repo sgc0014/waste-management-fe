@@ -1,10 +1,13 @@
 import { Col, Form, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { CheckIsItAccessible } from '../../Helper';
-import { getLanguageBasedAlignmentTable, translate } from "../../helpers/common";
+import { getLanguageBasedAlignmentTable } from "../../helpers/common";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 export default function FilterLocationModel(props) {
+
+  const {t:translate} = useTranslation()
 
   const { Sites } = useSelector((state) => state.siteReducer);
   const { Locations } = useSelector((state) => state.locationReducer);

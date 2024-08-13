@@ -9,11 +9,13 @@ import { uniq } from 'lodash';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '.';
-import { translate } from '../../../../helpers/common';
 import { filterReport, setAllFilter } from '../../../../Redux/Action/filterAction';
 import { updateQueryParam } from '@/Helper';
+import { useTranslation } from 'react-i18next';
 
 function Summary({ tabValue, setTabValue, filterParamsData }) {
+  const {t:translate} = useTranslation()
+
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('EXIT_TIMESTAMP');
   const [selected, setSelected] = React.useState([]);

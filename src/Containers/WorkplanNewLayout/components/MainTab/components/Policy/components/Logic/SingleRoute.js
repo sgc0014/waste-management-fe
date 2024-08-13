@@ -25,7 +25,6 @@ import pencilSvg from "@/assets/images/pencil-outline.svg";
 import deleteSvg from "@/assets/images/delete-outline.svg";
 import eyeOutlineSvg from "@/assets/images/eye-outline.svg";
 import { ContainedButton } from "@/Components/Buttons";
-import { translate } from "@/helpers/common";
 import { StyledBox, Typography3 } from ".";
 import checkmarkSvg from "@/assets/images/checkmark.svg";
 import { Add, Edit, Remove, Search } from "@mui/icons-material";
@@ -39,6 +38,7 @@ import {
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import CustomDialog from "@/Components/CustomDialog";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -67,6 +67,8 @@ export const SingleRoute = ({ route, setRouteList }) => {
   const { selectedManagedRoute, managedRouteLoading } = useSelector(
     (state) => state.workplanReducer
   );
+  const {t:translate} = useTranslation()
+
 console.log('route1==>',route)
   const dispatch = useDispatch();
   const [editMode, setEditMode] = React.useState(false);
@@ -238,6 +240,8 @@ export const RoutePopper = ({
   setAddress,
   setEditMode,
 }) => {
+  const {t:translate} = useTranslation()
+
   const { Locations } = useSelector((state) => state.locationReducer);
 
   const [route, setRoute] = React.useState(null);
@@ -394,6 +398,7 @@ console.log('route==>',route)
 export const DotPopper = ({ setEditMode, managed_route, handleDeleteNew }) => {
   const anchorElRouteList = React.useRef(null);
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const [openRouteList, setOpenRouteList] = React.useState(false);
   const [route, setRoute] = React.useState(null);

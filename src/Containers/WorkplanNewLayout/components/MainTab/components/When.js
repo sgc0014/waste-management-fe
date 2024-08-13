@@ -10,7 +10,6 @@ import {
 import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React from 'react';
-import { translate } from '../../../../../helpers/common';
 import styles from '../../../layout.module.css';
 import Calendar from './Calendar';
 import ResetButton from './ResetButton';
@@ -20,6 +19,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import charger from '@/assets/images/charger.svg';
 import { useLocation, useNavigate } from "react-router-dom";
 import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
+import { useTranslation } from 'react-i18next';
 
 
 const Typography = styled(MuiTypography, {
@@ -76,6 +76,8 @@ function When({
 }) {
   const navigate = useNavigate()
   const dispatch = useDispatch()
+  const {t:translate} = useTranslation()
+
 
   const anchorRef = React.useRef(null);
   const { selectedDate } = useSelector((state) => state.filterReducer);

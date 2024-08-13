@@ -14,10 +14,11 @@ import { Tooltip } from 'react-bootstrap';
 import { OverlayTrigger } from 'react-bootstrap';
 import { Button } from 'react-bootstrap';
 import { CheckIsItAccessible } from '../../Helper';
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 function ViewLocationTypeGroupModal(props) {
     const dispatch = useDispatch();
+    const {t:translate} = useTranslation()
 
     const { locationTypeGroupDetails = {} } = props;
 

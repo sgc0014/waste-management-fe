@@ -1,10 +1,12 @@
 import { Button, Modal } from "react-bootstrap";
 import { useDispatch } from "react-redux";
 import { deleteCity } from "../../Redux/Action/cityAction";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const DeleteCityModal = ({ visibility, onHide, ActionId }) => {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   const DeleteCity = () => {
     dispatch(deleteCity(ActionId));
   };

@@ -41,13 +41,13 @@ import { AddZoneModal } from "./AddZoneModal.js";
 import { getZoneTypesListByCustomer } from "./../../Redux/Action/zoneAction";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { CustomizedButton } from "../../Components/index.js";
-import { translate } from "../../helpers/common.js";
 import DeleteAllZoneModal from "./DeleteAllZoneModal.js";
 import {
   getAllCitiesByCustomer,
   getAllCitiesWithLimitedData,
 } from "@/Redux/Action/cityAction.js";
 import ListTab from "@/Components/ListTab.js";
+import { useTranslation } from "react-i18next";
 
 const Zones = () => {
   const browserLocation = useLocation();
@@ -123,6 +123,7 @@ const Zones = () => {
   const saveModelHandleShow = () => setModalShow(true);
   const handleDeleteModalClose = () => setshowDeleteModal(false);
   let PageSize = 10;
+  const {t:translate} = useTranslation()
 
   const handleAddZones = () => {
     setAddress("");

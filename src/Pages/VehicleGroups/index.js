@@ -68,7 +68,6 @@ import { setInitialVal } from "./../../Redux/Action/userAction";
 import { GET_SUCCESS_SINGLE_VEHICLE_GROUP } from "../../Redux/Action/types";
 import {
   getLanguageBasedAlignmentTable,
-  translate,
 } from "./../../helpers/common";
 import { getLimitedDriver } from "../../Redux/Action/driverAction";
 import { AddDriver } from "../Drivers/AddDriver";
@@ -89,6 +88,7 @@ import useRegionPlaces from "@/hooks/useRegionPlaces";
 import useZonePlaces from "@/hooks/useZonePlaces";
 import useCityList from "@/hooks/useCityPlaces";
 import ListTab from "@/Components/ListTab";
+import { useTranslation } from "react-i18next";
 
 let PageSize = 10;
 
@@ -124,6 +124,7 @@ function VehicleGroups() {
     vehicleSchedule,
     singleVehicleGroup:storeSingleVehicleGroup
   } = useSelector((state) => state.fleetReducer);
+  const {t:translate} = useTranslation()
 
   const { allRegion, Region,  } = useSelector(
     (state) => state.regionReducer

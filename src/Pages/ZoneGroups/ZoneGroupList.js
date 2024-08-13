@@ -2,7 +2,7 @@ import { Col, Dropdown, Form, Row, Table } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomPagination from "../../CustomPagination";
 import moment from "moment";
-import { translate } from "../../helpers/common";
+import { useTranslation } from "react-i18next";
 
 export const ZoneGroupList = ({
   handleAllChange,
@@ -16,6 +16,8 @@ export const ZoneGroupList = ({
   PageSize,
   hanldePageChange,
 }) => {
+  const {t:translate} = useTranslation()
+
   return (
     <div className="dashboard-table location-type">
       <Table responsive>

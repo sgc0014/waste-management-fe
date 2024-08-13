@@ -63,8 +63,11 @@ import LayoutContainer from "../../Containers/LayoutContainer";
 import { logout } from "../../Redux/Action/authAction";
 import trashsolid from "../../assets/images/trash-solid.svg";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
-import { getLanguageBasedAlignmentTable, translate } from "@/helpers/common";
+import { getLanguageBasedAlignmentTable } from "@/helpers/common";
+import { useTranslation } from "react-i18next";
 function Contracts() {
+  const {t:translate} = useTranslation()
+
   const location = useLocation();
   const dispatch = useDispatch();
   const navigate = useNavigate();

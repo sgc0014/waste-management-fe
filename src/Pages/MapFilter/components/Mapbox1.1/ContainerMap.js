@@ -25,8 +25,6 @@ import {
 import axios1 from "../../../../axiosConfig1";
 import "../custom.css";
 
-// import Test from '../../../../assets/images/Marker.png';
-import { translate } from "@/helpers/common";
 import { CircularProgress } from "@mui/material";
 import { orderBy } from "lodash";
 import moment from "moment";
@@ -45,6 +43,7 @@ import alarmSvg from "../../../../assets/images/alarm.svg";
 import deleteDriver from "../../../../assets/images/deleteDriver.svg";
 import thermostat from "../../../../assets/images/thermostat.svg";
 import Header from "./Header";
+import { useTranslation } from "react-i18next";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -107,6 +106,8 @@ const CustomMarker = (props) => {
   const { selectLiftStatusOptions } = useSelector(
     (state) => state?.filterReducer
   );
+  const {t:translate} = useTranslation()
+
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
   const [finalData, setFinalData] = React.useState(null);
 
@@ -364,6 +365,8 @@ const ContainerMarker = (props) => {
     handleSaveExecuteNext,
     visible = true,
   } = props;
+  const {t:translate} = useTranslation()
+
   const sensorError = (item) =>
     Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999 ? true : false;
 

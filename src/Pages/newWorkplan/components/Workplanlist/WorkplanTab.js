@@ -1,8 +1,9 @@
-import { translate } from "@/helpers/common";
+
 import { onFetchWorkplanStart } from "@/Redux/Action/mapAction";
 import { fetchWorkplan } from "@/Redux/Action/workplanAction";
 import { Box, styled, Typography } from "@mui/material";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 
 const CustomBox = styled((props) => {
@@ -22,6 +23,8 @@ const CustomBox = styled((props) => {
 }));
 function WorkplanTab({ setActive, active, map = false }) {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
+
   useEffect(() => {
     if (map) {
         dispatch(onFetchWorkplanStart(undefined, 1, 10, "All", null, active))

@@ -17,13 +17,14 @@ import leftArrow from "../../assets/images/left-arrow-nav.svg";
 import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
 import serviceIcon from "../../assets/images/service.svg";
 import LayoutContainer from "../../Containers/LayoutContainer";
-import { translate } from './../../helpers/common';
+import { useTranslation } from "react-i18next";
 
 const AdminContract = () => {
   const [showEditModal, setshowEditModal] = useState(false);
   const handleEditModalClose = () => setshowEditModal(false);
   const [showViewModal, setshowViewModal] = useState(false);
   const handleViewModalClose = () => setshowViewModal(false);
+  const {t:translate} = useTranslation()
 
   return (
     <LayoutContainer>

@@ -16,9 +16,9 @@ import MeasuresComponent from './components/Measures';
 import PowerComponent from './components/Power';
 import SourceComponent from './components/SourcesList';
 import Wrapper from '../Wrapper';
-import { translate } from '../../../../../../helpers/common';
 import { useLocation } from 'react-router-dom';
 import {  useSelector } from "react-redux";
+import { useTranslation } from 'react-i18next';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -69,6 +69,8 @@ function What({
   setStateContainerGroup
 }) {
   const anchorRef = React.useRef(null);
+  const {t:translate} = useTranslation()
+
   const {
     selectedPolicy,
   } = useSelector((state) => state.workplanReducer);

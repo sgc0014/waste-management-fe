@@ -2,6 +2,7 @@ import { Box, Collapse, Grid, Typography } from '@mui/material'
 import React from 'react'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
+import { useTranslation } from 'react-i18next';
 
 
 function CustomAccordion({ defaultValue = false, children, title, date, isLast }) {
@@ -10,6 +11,7 @@ function CustomAccordion({ defaultValue = false, children, title, date, isLast }
   const handleChange = () => {
     setChecked((prev) => !prev);
   };
+  const {t:translate} = useTranslation()
 
 
   return (

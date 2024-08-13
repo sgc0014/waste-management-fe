@@ -7,10 +7,12 @@ import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSel
 import { getAllCustomers } from '../../Redux/Action/userAction';
 import { getAllCreatedByLocationTypes } from '../../Redux/Action/locationAction';
 import { CheckIsItAccessible } from '../../Helper';
-import { getLanguageBasedAlignmentTable, translate } from '../../helpers/common';
+import { getLanguageBasedAlignmentTable } from '../../helpers/common';
+import { useTranslation } from 'react-i18next';
 
 export default function FilterLocationTypeModel(props) {
   const dispatch = useDispatch();
+  const {t:translate} = useTranslation()
 
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { createdByLocationTypeList } = useSelector((state) => state.locationReducer);
