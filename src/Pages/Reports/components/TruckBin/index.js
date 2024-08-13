@@ -445,8 +445,8 @@ export function EnhancedTableHead(props) {
                       padding={headCell.disablePadding ? "none" : "normal"}
                       sortDirection={orderBy === headCell.id ? order : false}
                       sx={{
-                        borderLeft: i === 0 ? "1px solid #000" : "none",
-                        borderRight: i === 0 ? "1px solid #000" : "none",
+                        borderLeft: localStorage.getItem("language") === "he" ? (i !== 0 ? "1px solid #000" : "none"): i === 0 ? "1px solid #000" : "none",
+                        borderRight:localStorage.getItem("language") === "he" ? (i !== 0 ? "1px solid #000" : "none"): i === 0 ? "1px solid #000" : "none",
                         borderBottom: "1px solid #000",
                       }}
                     >

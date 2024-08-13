@@ -1087,11 +1087,8 @@ const SideBar = () => {
                                         <li style={{ cursor: "pointer" }}>
                                           <div
                                             onClick={async () => {
-                                              localStorage.setItem(
-                                                "language",
-                                                "he"
-                                              );
-                                              changeLanguage('he')
+toast.info("Switching language")
+                                            
                                               dispatch(
                                                 postLanguage(
                                                   {
@@ -1099,7 +1096,13 @@ const SideBar = () => {
                                                     default_language: "Hebrew",
                                                   },
                                                   () => {
+                                                    localStorage.setItem(
+                                                      "language",
+                                                      "he"
+                                                    );
+                                                    changeLanguage('he')
                                                     window.location.reload();
+                                                   
                                                   }
                                                 )
                                               );
@@ -1111,12 +1114,8 @@ const SideBar = () => {
                                         <li style={{ cursor: "pointer" }}>
                                           <div
                                             onClick={async () => {
-                                              localStorage.setItem(
-                                                "language",
-                                                "en"
-                                              );
-                                              changeLanguage('en')
-
+                                            
+toast.info("Switching language")
                                               dispatch(
                                                 postLanguage(
                                                   {
@@ -1124,7 +1123,13 @@ const SideBar = () => {
                                                     default_language: "English",
                                                   },
                                                   () => {
+                                                    localStorage.setItem(
+                                                      "language",
+                                                      "en"
+                                                    );
+                                                    changeLanguage('en')
                                                     window.location.reload();
+                                                    
                                                   }
                                                 )
                                               );
