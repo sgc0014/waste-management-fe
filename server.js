@@ -3,6 +3,7 @@ const express = require('express');
 const compression = require('compression');
 
 const DIST_DIR = path.join(__dirname, "dist");
+const PUBLIC_DIR = path.join(__dirname, "public");
 const PORT = 3000;
 
 const app = express();
@@ -12,6 +13,9 @@ app.use(compression());
 
 // Serve static files from the 'dist' directory
 app.use(express.static(DIST_DIR));
+
+// Serve static files from the 'public' directory
+app.use(express.static(PUBLIC_DIR)); 
 
 //Send index.html when the user access the web
 app.get("*", function (req, res) {

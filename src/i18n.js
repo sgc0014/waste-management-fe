@@ -8,7 +8,7 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 
 const Languages = ['he', 'en'];
 const getSavedLanguage = () => {
-  return localStorage.getItem('language') || 'en'; // Default to 'en' if no language is saved
+  return localStorage.getItem('language')  // Default to 'en' if no language is saved
 };
 i18n
   // load translation using http -> see /public/locales (i.e. https://github.com/i18next/react-i18next/tree/master/example/react/public/locales)
@@ -24,6 +24,9 @@ i18n
   .init({
     lng: getSavedLanguage(),
     whitelist: Languages,
+    backend: {
+      loadPath: '/locales/{{lng}}/translation.json', // Relative path to the locales folder in public
+    },
     fallbackLng: 'en',
     debug: false,
 
