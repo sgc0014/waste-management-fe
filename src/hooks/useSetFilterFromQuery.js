@@ -34,14 +34,16 @@ export default function useSetFilterFromQuery() {
             return data.split(":");
           }
           if (boolean) {
-            return data === "true" || (data === null && name !== 'workplanMode') ?  true : false;
+            return data === "true" || (data === null) ?  true : false;
           }
 
           return data;
         }
         return null;
       };
-
+console.log('tttt', searchParams.get("workplanMode"),getDataFromQuery("workplanMode", false, true),'wp','selectedDateName',getDataFromQuery("selectedDateName", false),
+'datefrom',getDataFromQuery("dateFrom", false) ,
+'dateto',getDataFromQuery("dateTo", false))
       const queryParams = {
         isDynamicDate: getDataFromQuery("isDynamicDate", false, true),
         isFlexible: searchParams.get("isFlexible") === "true" ? true : false,

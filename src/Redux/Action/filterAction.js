@@ -900,7 +900,8 @@ export const filterQueryParams = (
     selectedRegionId,
     selectedZoneId,
     selectedVehicleId,
-    selectedContainerClass
+    selectedContainerClass,
+    workplanMode
   } = filterState;
   const userCountry = authState?.AuthData?.country;
 
@@ -953,6 +954,7 @@ export const filterQueryParams = (
     selectedMeasures: !!selectedMeasures.length
       ? selectedMeasures.join(":")
       : undefined,
+      workplanMode,
     totalLifts,
     totalSerial,
     totalBins,
@@ -1555,7 +1557,7 @@ export const containerFilterQueryParams = (
     selectedWorkplanId: !!selectedWorkplanId.length
       ? selectedWorkplanId.join(":")
       : undefined,
-      workplanMode,
+      workplanMode : workplanMode ? 'true':'false',
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : `'all'`,
     selectedCity: !!selectedCity.length ? selectedCity.join(":") : `'all'`,
     selectedType: !!selectedType.length ? selectedType.join(":") : `'all'`,
@@ -1648,6 +1650,7 @@ export const containerFilterQueryParams = (
     .filter((key) => queryParams[key] !== undefined)
     .map((key) => key + "=" + queryParams[key])
     .join("&");
+    console.log('queryString',queryString)
   let currentURL =
     window &&
     window.location.protocol +
