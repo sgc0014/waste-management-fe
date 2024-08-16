@@ -230,9 +230,9 @@ setExpand(false)
         
         const finalVehicleId =
         !!stateSelectedVechile.length && !!Vehicles.length
-          ? !!Vehicles.filter((d) => stateSelectedVechile?.includes(d?.vehicle_name))
+          ? !!Vehicles.filter((d) => stateSelectedVechile?.includes(d?.licence_plate))
               .length &&
-            Vehicles.filter((d) => stateSelectedVechile?.includes(d?.vehicle_name)).map(
+            Vehicles.filter((d) => stateSelectedVechile?.includes(d?.licence_plate)).map(
               (el) => el?.id
             )
     
