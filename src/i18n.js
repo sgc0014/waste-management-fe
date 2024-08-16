@@ -30,12 +30,12 @@ i18n
     whitelist: Languages,
     backend: {
       projectId:"f4e7496e-06ee-4d05-bdd5-2a1b91f8bec0",
-      apiKey:"af7ee525-9e8a-49f9-99e5-a700ab261ad6"
-      
+      apiKey:"af7ee525-9e8a-49f9-99e5-a700ab261ad6",
     },
     fallbackLng: 'en',
     debug: false,
-
+    ns: ['pre-qa'], 
+    defaultNS: 'pre-qa',
     interpolation: {
       escapeValue: false // not needed for react as it escapes by default
     }
