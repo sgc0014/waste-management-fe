@@ -1745,6 +1745,7 @@ console.log('searchWorkplanList==>',searchWorkplanList)
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
               plannedContainerCount: data?.data?.count ?? 0,
+              totalContainers: latestWorkplanDetail.number_of_containers ?? 0,
 
               selectWorkplanLoading: false,
               searchWorkplanList:
@@ -1768,7 +1769,7 @@ console.log('searchWorkplanList==>',searchWorkplanList,getState())
             setWorkplanAllFilter({
               selectedWorkplan: latestWorkplanDetail,
               selectedWorkplanCountainers: allContainers,
-              plannedContainerCount:0,
+              plannedContainerCount: 0,
 
               selectWorkplanLoading: false,
               searchWorkplanList: searchWorkplanList && !!searchWorkplanList.length
@@ -1824,8 +1825,8 @@ console.log('searchWorkplanList==>',searchWorkplanList,getState())
             //     ? latestWorkplanDetail.location.map((el) => el?.name)
             //     : []) ?? [],
 
-            totalContainers: latestWorkplanDetail.total_containers
-              ? latestWorkplanDetail.total_containers
+            totalContainers: latestWorkplanDetail.number_of_containers
+              ? latestWorkplanDetail.number_of_containers
               : 0,
             lastExecutionDate: latestWorkplanDetail.last_schedule_date
               ? latestWorkplanDetail.last_schedule_date

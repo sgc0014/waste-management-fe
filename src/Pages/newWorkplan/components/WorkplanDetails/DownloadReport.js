@@ -92,6 +92,7 @@ function DownloadReport() {
     activeWorkplanResult,
     selectedWorkplan,
     selectedWorkplanCountainers,
+    total_containers,
     plannedContainerCount,
     workplanType,
     completedDetails,
@@ -147,7 +148,7 @@ function DownloadReport() {
       to_date: dateRange?.to_date ?? undefined,
       cid: authState?.userProfile?.view_by_customer_id ?? authState?.AuthData?.userDetails?.customer_id ?? undefined,
       country: authState?.userProfile?.country ?? undefined,
-      total_containers: plannedContainerCount,
+      total_containers: total_containers,
     };
   };
   const generateDoc = async (workplan, dateRange) => {
