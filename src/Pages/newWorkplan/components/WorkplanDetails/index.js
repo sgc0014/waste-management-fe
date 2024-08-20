@@ -181,6 +181,7 @@ function WorkplanDetails() {
     activeWorkplanResult,
     selectedWorkplan,
     plannedContainerCount,
+    totalContainers,
     workplanType,
     completedDetails,
     currentWpReportDate,
@@ -823,7 +824,7 @@ function WorkplanDetails() {
             <StyledBox1>
               <StyledTypo1>{translate("Target")}</StyledTypo1>{" "}
               <StyledTypo2>
-                {selectedWorkplan?.target ?? "-"}
+                {selectedWorkplan?.target ? selectedWorkplan?.target + " %" : "-"}
               </StyledTypo2>
             </StyledBox1>
             <Divider />
