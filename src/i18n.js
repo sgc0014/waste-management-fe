@@ -29,8 +29,8 @@ i18n
     lng: getSavedLanguage(),
     whitelist: Languages,
     backend: {
-      projectId:"f4e7496e-06ee-4d05-bdd5-2a1b91f8bec0",
-      apiKey:"af7ee525-9e8a-49f9-99e5-a700ab261ad6",
+      projectId:process.env.REACT_APP_LOCIZE_PROJECT_ID,
+      apiKey:process.env.REACT_APP_LOCIZE_API_KEY,
     },
     fallbackLng: 'en',
     debug: false,
