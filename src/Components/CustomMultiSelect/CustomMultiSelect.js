@@ -8,6 +8,8 @@ import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
 import { Box, Tooltip } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import playlist from "../../assets/images/playlist.svg";
+
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -114,7 +116,11 @@ const CustomMultiSelect = ({
                   background: "#fff",
                   border: "1px solid #E9E9ED",
                 }
-              : { opacity: hideSelect ? 0 : 1 }
+              : { opacity: hideSelect ? 0 : 1,
+              position:'absolute',
+              zIndex:111,
+              bottom:'-2px'
+              }
           }
           className={`${styles.selected_item_list} ${
             onIt && !isUserPage && styles.onit
@@ -221,8 +227,10 @@ const CustomMultiSelect = ({
           disabled={disabled}
           onChange={(e) => setSearchString(e.target.value)}
           onClick={() => setOpenSelectMenu(true)}
+          
         />
       )}
+     {isAssignContainer && <div className={styles.select_icon}><img src={playlist} alt={'ply'}/></div>}
       {openSelectMenu && (
         <>
           <div className={styles.custom_select_items_box} ref={menuRef}>
@@ -251,6 +259,7 @@ const CustomMultiSelect = ({
                     return (
                       <span
                         key={index}
+                        className={selectedValues.find((el) => el?.id === option?.id) ?styles.active:''}
                         onClick={() => {
                           if (isAssignContainer) {
                             if (
@@ -271,7 +280,7 @@ const CustomMultiSelect = ({
                         {isAssignContainer ? (
                           <span style={{ background: "transparent" }}>
                             {option[displayValue]}{" "}
-                            {` (${option?.container_name})`}
+                            
                           </span>
                         ) : (
                           <span style={{ background: "transparent" }}>

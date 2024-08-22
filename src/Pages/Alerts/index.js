@@ -57,6 +57,7 @@ import moment from "moment";
 import CustomDialog from "@/Components/CustomDialog";
 import { IOSSwitch } from "@/Components/StyledSwitch";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 let PageSize = 10;
 
@@ -73,7 +74,7 @@ const StyledTypo = styled((props) => {
 const Alerts = () => {
   const dispatch = useDispatch();
   const {t:translate} = useTranslation()
-
+const navigate = useNavigate()
   // const [editUserShow, editUserSetShow] = useState(false);
   const [currentPage, setcurrentPage] = useState(1);
   const [openDelete, setOpenDelete] = React.useState(false);
@@ -96,11 +97,9 @@ const Alerts = () => {
   };
 
   const handleNotificationDialog = () => {
-    setShowNotificationModal(true);
-  };
+navigate('/alerts/add')  };
   const handleEdit = (data) => {
-    dispatch(fetchSingleAlertSave(data));
-    setShowNotificationModal(true);
+    navigate(`/alerts/add/${data?.id}`) 
   };
   const handleDelete = (data) => {
     setOpenDelete(data);

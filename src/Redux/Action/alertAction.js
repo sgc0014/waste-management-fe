@@ -169,12 +169,12 @@ export const fetchAlertFail = (value) => {
   };
 };
 export const fetchSingleAlertSave =
-  (selected, cb) => async (dispatch, getState) => {
+  (selectedId, cb) => async (dispatch, getState) => {
     try {
       dispatch(fetchSingleAlertStart());
 
       const { data } = await axios3.get(
-        `/alert/accessSingleAlert/${selected?.id}`
+        `/alert/accessSingleAlert/${selectedId}`
       );
 
       dispatch(fetchSingleAlertSuccess(data));
