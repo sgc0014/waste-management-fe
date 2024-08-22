@@ -6,12 +6,9 @@ import CustomMultiSelect from "../../../Components/CustomMultiSelect/CustomMulti
 import { Col, Form } from "react-bootstrap";
 import { toast } from "react-toastify";
 
-import {
-  getLanguageBasedAlignmentTable,
+import { getLanguageBasedAlignmentTable } from "../../../helpers/common";
 
-} from "../../../helpers/common";
-
-import { Divider } from "@mui/material";
+import { Divider, Typography } from "@mui/material";
 
 import {
   Switch,
@@ -41,10 +38,11 @@ import useRegionPlaces from "@/hooks/useRegionPlaces";
 import useSitePlaces from "@/hooks/useSitePlaces";
 import useLocationPlaces from "@/hooks/useLocationPlaces";
 import { useTranslation } from "react-i18next";
+import FormAccordion from "@/Components/FormAccordion";
 
 export const CreateAlert = ({ visibility, onHide }) => {
   const { Vehicles } = useSelector((state) => state.fleetReducer);
-  const {t:translate} = useTranslation()
+  const { t: translate } = useTranslation();
 
   const { alertLoading, selectedAlert, ruleList } = useSelector(
     (state) => state.alertReducer
@@ -108,7 +106,6 @@ export const CreateAlert = ({ visibility, onHide }) => {
     setChecked(event.target.checked);
   };
 
-
   const memoizedZone = useMemo(() => zones || [], [zones]);
   const memoizedSite = useMemo(() => site || [], [site]);
   const memoizedRegion = useMemo(() => region || [], [region]);
@@ -164,40 +161,38 @@ export const CreateAlert = ({ visibility, onHide }) => {
       setUsers(selectedAlert?.user ?? []);
       setRule(selectedAlert?.rule ?? []);
       if (selectedAlert?.period_day) {
-
         setPeriodDate(
           selectedAlert?.period_day
             ? moment(selectedAlert?.period_day).format("YYYY-MM-DD")
             : null
         );
-       
+
         setStartTime({
           hours:
             (selectedAlert?.period_day
-              ? selectedAlert?.period_day
-                  ?.split("T")[1]
-                  ?.split(":")[0]
+              ? selectedAlert?.period_day?.split("T")[1]?.split(":")[0]
               : "12") ?? "12",
           minutes:
             (selectedAlert?.period_day
-              ? selectedAlert?.period_day
-                  ?.split("T")[1]
-                  ?.split(":")[1]
+              ? selectedAlert?.period_day?.split("T")[1]?.split(":")[1]
               : "00") ?? "00",
-              type:'am'
+          type: "am",
         });
       }
-      setRepeat(selectedAlert?.repeat_period_every ? selectedAlert?.repeat_period_every : null)
+      setRepeat(
+        selectedAlert?.repeat_period_every
+          ? selectedAlert?.repeat_period_every
+          : null
+      );
       if (selectedAlert?.start_date && selectedAlert?.end_date) {
-        setDateRange(
-          [
+        setDateRange([
           moment(selectedAlert?.start_date).format("YYYY-MM-DD"),
-          moment(selectedAlert?.end_date).format("YYYY-MM-DD")]
-        );
+          moment(selectedAlert?.end_date).format("YYYY-MM-DD"),
+        ]);
       }
     }
   }, [selectedAlert]);
-  console.log('daterange',dateRange,periodDate,startTime,selectedAlert)
+  console.log("daterange", dateRange, periodDate, startTime, selectedAlert);
 
   /* ========================================= */
   /* Start: handling changes in the form */
@@ -352,7 +347,6 @@ export const CreateAlert = ({ visibility, onHide }) => {
     }
   };
 
-
   return (
     <>
       <Dialog onClose={onHide} open={visibility}>
@@ -378,7 +372,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
           <form className="">
             <div className="row">
               <div className="row">
-                <div className="col-lg-6" style={{ marginBottom: ".6rem" }}>
+                <div className="col-lg-12" style={{ marginBottom: ".6rem" }}>
                   <div className="mb-3">
                     <label className="my-2">Alert Name</label>
                     <input
@@ -393,7 +387,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
                   </div>
                 </div>
 
-                <div className="col-lg-6" style={{ marginBottom: ".6rem" }}>
+                <div className="col-lg-12" style={{ marginBottom: ".6rem" }}>
                   <div className="mb-3">
                     <label className="my-2">Alert Status</label>
 
@@ -421,6 +415,7 @@ export const CreateAlert = ({ visibility, onHide }) => {
                       <span className="require-star">*</span>
                     </Form.Label>
                     <CustomMultiSelect
+                    isAssignContainer={true}
                       options={allCustomerNamesList}
                       displayValue={"customer_name"}
                       selectedValues={customerGroups}
@@ -430,221 +425,300 @@ export const CreateAlert = ({ visibility, onHide }) => {
                   </Col>
                 )}
               </div>
+              <Typography
+                sx={{
+                  color: (theme) => theme.palette.grey3.main,
+                  mb: "5px",
+                  mt: "30px",
+                }}
+                fontSize={"13px"}
+              >
+                SET CITY,ZONE,LOCATION
+              </Typography>
               <Divider />
-              <div className="row py-4">
-                <div className="col-lg-6">
-                  <div
-                    className="mb-3 "
-                    style={getLanguageBasedAlignmentTable()}
-                  >
-                    <Form.Label>{translate("City")}</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={
-                        zones.length !== 0 ||
-                        site.length !== 0 ||
-                        region.length !== 0
-                          ? linkedCity?.results:
-                        customerGroups.length === 0 ? Cities : allCity?.results
-                      }
-                      displayValue={"name"}
-                      selectedValues={cities}
-                      onSelect={(data) => {
-                        if (
-                          CheckIsItAccessible("assignCustomer", "customer") &&
-                          customerGroups.length === 0
-                        ) {
-                          toast.error("Please select a customer.");
-                          return;
-                        }
-                       
-                        handleAssignCities(data);
-                      }}
-                      onRemove={(data) => {
-                        handleAssignCities(data);
-                      }}
-                      onIt={true}
-                    />
-                  </div>
-                </div>
+              <div className="row px-1 py-1">
+                <FormAccordion
+                  title={"Select City"}
+                  ExpandView={
+                    <div className="my-4">
+                      <div
+                        className="mb-3 "
+                        style={getLanguageBasedAlignmentTable()}
+                      >
+                        <Form.Label>{translate("City")}</Form.Label>
+                        <CustomMultiSelect
+                          isAssignContainer={true}
+                          options={
+                            zones.length !== 0 ||
+                            site.length !== 0 ||
+                            region.length !== 0
+                              ? linkedCity?.results
+                              : customerGroups.length === 0
+                              ? Cities
+                              : allCity?.results
+                          }
+                          displayValue={"name"}
+                          selectedValues={cities}
+                          onSelect={(data) => {
+                            if (
+                              CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) &&
+                              customerGroups.length === 0
+                            ) {
+                              toast.error("Please select a customer.");
+                              return;
+                            }
 
-                <div className="col-lg-6">
-                  <div
-                    className="mb-3"
-                    style={getLanguageBasedAlignmentTable()}
-                  >
-                    <Form.Label>{translate("Zone")}</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={
-                        cities.length !== 0 ||
-                        site.length !== 0 ||
-                        region.length !== 0
-                          ? linkedZone?.results
-                          :
-                        customerGroups.length === 0
-                          ? Zones
-                          : allZone
-                      }
-                      displayValue={"name"}
-                      selectedValues={zones}
-                      onSelect={(data) => {
-                        if (
-                          CheckIsItAccessible("assignCustomer", "customer") &&
-                          customerGroups.length === 0
-                        ) {
-                          toast.error("Please select a customer.");
-                          return;
-                        }
-                       
-                        handleAssignZones(data);
-                      }}
-                      onRemove={(data) => {
-                        handleAssignZones(data);
-                      }}
-                      onIt={true}
-                    />
-                  </div>
-                </div>
-                <div className="col-lg-6">
-                  <div
-                    className="mb-3"
-                    style={getLanguageBasedAlignmentTable()}
-                  >
-                    <Form.Label>{translate("Link Region")}</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={
-                        cities.length !== 0 ||
-                        site.length !== 0 ||
-                        zones.length !== 0
-                          ? linkedRegion?.results
-                          : 
-                        customerGroups.length === 0
-                          ? Region
-                          : allRegion?.results
-                      }
-                      displayValue={"name"}
-                      selectedValues={region}
-                      onSelect={(data) => {
-                        if (
-                          CheckIsItAccessible("assignCustomer", "customer") &&
-                          customerGroups.length === 0
-                        ) {
-                          toast.error("Please select a customer.");
-                          return;
-                        }
-                      
-                        handleAssignRegion(data);
-                      }}
-                      onRemove={(data) => {
-                        handleAssignRegion(data);
-                      }}
-                      onIt={true}
-                    />
-                  </div>
-                </div>
-                <div className="col-lg-3">
-                  <div
-                    className="mb-3"
-                    style={getLanguageBasedAlignmentTable()}
-                  >
-                    <Form.Label>{translate("Link Site")}</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={
-                        cities.length !== 0 ||
-                        region.length !== 0 ||
-                        zones.length !== 0
-                          ? linkedSite?.results
-                          :
-                       customerGroups.length === 0
-                          ? Sites
-                          : allSite?.results
-                      }
-                      displayValue={"name"}
-                      selectedValues={site}
-                      onSelect={(data) => {
-                        if (
-                          CheckIsItAccessible("assignCustomer", "customer") &&
-                          customerGroups.length === 0
-                        ) {
-                          toast.error("Please select a customer.");
-                          return;
-                        }
-                        
-                        handleAssignSite(data);
-                      }}
-                      onIt={true}
-                      onRemove={(data) => {
-                        handleAssignSite(data);
-                      }}
-                    />
-                  </div>
-                </div>
-                <div className="col-lg-3">
-                  <div
-                    className="mb-3"
-                    style={getLanguageBasedAlignmentTable()}
-                  >
-                    <Form.Label>{translate("Location")}</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={
-                         customerGroups.length === 0
-                          ? Locations
-                          : allLocationByCustomer
-                      }
-                      displayValue={"name"}
-                      selectedValues={locations}
-                      onSelect={(data) => handleAssignLocations(data)}
-                      onRemove={(data) => handleAssignLocations(data)}
-                      onIt={true}
-                    />
-                  </div>
-                </div>
+                            handleAssignCities(data);
+                          }}
+                          onRemove={(data) => {
+                            handleAssignCities(data);
+                          }}
+                        />
+                      </div>
+                    </div>
+                  }
+                />
+                <Divider />
+
+                <FormAccordion
+                  title={"Select Zone"}
+                  ExpandView={
+                    <div className="col-lg-12">
+                      <div
+                        className="mb-3"
+                        style={getLanguageBasedAlignmentTable()}
+                      >
+                        <Form.Label>{translate("Zone")}</Form.Label>
+                        <CustomMultiSelect
+                          isAssignContainer
+                          singleSelect
+                          options={
+                            cities.length !== 0 ||
+                            site.length !== 0 ||
+                            region.length !== 0
+                              ? linkedZone?.results
+                              : customerGroups.length === 0
+                              ? Zones
+                              : allZone
+                          }
+                          displayValue={"name"}
+                          selectedValues={zones}
+                          onSelect={(data) => {
+                            if (
+                              CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) &&
+                              customerGroups.length === 0
+                            ) {
+                              toast.error("Please select a customer.");
+                              return;
+                            }
+
+                            handleAssignZones(data);
+                          }}
+                          onRemove={(data) => {
+                            handleAssignZones(data);
+                          }}
+                          onIt={true}
+                        />
+                      </div>
+                    </div>
+                  }
+                />
+                <Divider />
+
+                <FormAccordion
+                  title={"Select Region"}
+                  ExpandView={
+                    <div className="col-lg-12">
+                      <div
+                        className="mb-3"
+                        style={getLanguageBasedAlignmentTable()}
+                      >
+                        <Form.Label>{translate("Region")}</Form.Label>
+                        <CustomMultiSelect
+                          singleSelect
+                          options={
+                            cities.length !== 0 ||
+                            site.length !== 0 ||
+                            zones.length !== 0
+                              ? linkedRegion?.results
+                              : customerGroups.length === 0
+                              ? Region
+                              : allRegion?.results
+                          }
+                          displayValue={"name"}
+                          selectedValues={region}
+                          onSelect={(data) => {
+                            if (
+                              CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) &&
+                              customerGroups.length === 0
+                            ) {
+                              toast.error("Please select a customer.");
+                              return;
+                            }
+
+                            handleAssignRegion(data);
+                          }}
+                          onRemove={(data) => {
+                            handleAssignRegion(data);
+                          }}
+                          onIt={true}
+                        />
+                      </div>
+                    </div>
+                  }
+                />
+                <Divider />
+
+                <FormAccordion
+                  title={"Select Site"}
+                  ExpandView={
+                    <div className="col-lg-12">
+                      <div
+                        className="mb-3"
+                        style={getLanguageBasedAlignmentTable()}
+                      >
+                        <Form.Label>{translate("Site")}</Form.Label>
+                        <CustomMultiSelect
+                          singleSelect
+                          options={
+                            cities.length !== 0 ||
+                            region.length !== 0 ||
+                            zones.length !== 0
+                              ? linkedSite?.results
+                              : customerGroups.length === 0
+                              ? Sites
+                              : allSite?.results
+                          }
+                          displayValue={"name"}
+                          selectedValues={site}
+                          onSelect={(data) => {
+                            if (
+                              CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) &&
+                              customerGroups.length === 0
+                            ) {
+                              toast.error("Please select a customer.");
+                              return;
+                            }
+
+                            handleAssignSite(data);
+                          }}
+                          onIt={true}
+                          onRemove={(data) => {
+                            handleAssignSite(data);
+                          }}
+                        />
+                      </div>
+                    </div>
+                  }
+                />
+                <Divider />
+
+                <FormAccordion
+                  title={"Select Location"}
+                  ExpandView={
+                    <div className="col-lg-12">
+                      <div
+                        className="mb-3"
+                        style={getLanguageBasedAlignmentTable()}
+                      >
+                        <Form.Label>{translate("Location")}</Form.Label>
+                        <CustomMultiSelect
+                          singleSelect
+                          options={
+                            customerGroups.length === 0
+                              ? Locations
+                              : allLocationByCustomer
+                          }
+                          displayValue={"name"}
+                          selectedValues={locations}
+                          onSelect={(data) => handleAssignLocations(data)}
+                          onRemove={(data) => handleAssignLocations(data)}
+                          onIt={true}
+                        />
+                      </div>
+                    </div>
+                  }
+                />
               </div>
               <Divider />
+              <Typography
+                sx={{
+                  color: (theme) => theme.palette.grey3.main,
+                  mb: "5px",
+                  mt: "30px",
+                }}
+                fontSize={"13px"}
+              >
+                SET VEHICLES,CONTAINERS
+              </Typography>
+              <Divider />
+              <div className="row px-1 py-1">
+                <FormAccordion
+                  title={"Select Vehicles"}
+                  ExpandView={
+                    <div className="col-lg-12">
+                      <div className="my-4">
+                        <div
+                          className="mb-3 "
+                          style={getLanguageBasedAlignmentTable()}
+                        >
+                          <Form.Label>{translate("Vehicles")}</Form.Label>
+                          <CustomMultiSelect
+                            options={VehicleData}
+                            displayValue="vehicle_name"
+                            selectedValues={Vehicle}
+                            onSelect={(data) => setVehicle(data)}
+                            onRemove={(data) => setVehicle(data)}
+                            isAssignContainer={true}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  }
+                />
+                <Divider />
 
-              <div className="row py-4">
-                <div className="col-lg-6">
-                  <label className="my-3">
-                    Vehicles
-                    <span className="create-notification-switch px-2">
-                      <Switch
-                        inputProps={{
-                          "aria-label": "vehicle_container_switch",
-                        }}
-                        onClick={handleSwitch}
-                        defaultChecked
-                        size="small"
-                      />
-                    </span>
-                    Containers
-                  </label>
-                  {vehicleContainerSwitch === 1 ? (
-                    <CustomMultiSelect
-                      options={allContainersLimited?.map((el) => ({
-                        id: el?.id,
-                        name: el?.container_name,
-                        container_name: el?.container_name,
-                      }))}
-                      displayValue="name"
-                      selectedValues={containers}
-                      onSelect={(data) => setContainers(data)}
-                      onRemove={(data) => setContainers(data)}
-                    />
-                  ) : (
-                    <CustomMultiSelect
-                      options={VehicleData}
-                      displayValue="vehicle_name"
-                      selectedValues={Vehicle}
-                      onSelect={(data) => setVehicle(data)}
-                      onRemove={(data) => setVehicle(data)}
-                    />
-                  )}
-                </div>
-                <div className="col-lg-6">
+                <FormAccordion
+                  title={"Select Containers"}
+                  ExpandView={
+                    <div className="col-lg-12">
+                      <div className="my-4">
+                        <div
+                          className="mb-3 "
+                          style={getLanguageBasedAlignmentTable()}
+                        >
+                          <Form.Label>{translate("Containers")}</Form.Label>
+                          <CustomMultiSelect
+                            options={allContainersLimited?.map((el) => ({
+                              id: el?.id,
+                              name: el?.container_name,
+                              container_name: el?.container_name,
+                            }))}
+                            displayValue="name"
+                            selectedValues={containers}
+                            onSelect={(data) => setContainers(data)}
+                            onRemove={(data) => setContainers(data)}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  }
+                />
+                <Divider />
+
+                <div className="col-lg-12">
                   <label className="my-3">Users (to be notified)</label>
                   <CustomMultiSelect
                     options={allCustomerNamesList}
@@ -652,50 +726,67 @@ export const CreateAlert = ({ visibility, onHide }) => {
                     selectedValues={users}
                     onSelect={(data) => handleAssignUsers(data)}
                     onRemove={(data) => handleAssignUsers(data)}
-                    onIt={true}
-
+                    isAssignContainer={true}
                   />
                 </div>
               </div>
+              <Typography
+                sx={{
+                  color: (theme) => theme.palette.grey3.main,
+                  mb: "5px",
+                  mt: "30px",
+                }}
+                fontSize={"13px"}
+              >
+                SET RULES
+              </Typography>
               <Divider />
               <div className="row py-3">
-                <div className="col-lg-6">
-                  <label className="my-2">Rules</label>
-                  <CustomMultiSelect
-                    singleSelect
-                    options={ruleList ?? []}
-                    displayValue="name"
-                    selectedValues={Rule}
-                    onSelect={(data) => setRule(data)}
-                    onRemove={(data) => setRule(data)}
-                    onIt={true}
-
-                  />
-                </div>
-
-                <div className="col-lg-6">
-                  <label className="my-2">Rule Schedule</label>
-                  <Checkbox
-                    checked={checked}
-                    onChange={handleCheckboxChange}
-                    inputProps={{ "aria-label": "controlled" }}
-                  />
-                  <ClickAwayListener onClickAway={handleClickAway}>
-                    <CalendarDialog
-                      handleClose={handleClickAway}
-                      open={open}
-                      setOpen={setOpen}
-                      periodDate={periodDate}
-                      setPeriodDate={setPeriodDate}
-                      repeat={repeat}
-                      setRepeat={setRepeat}
-                      startTime={startTime}
-                      setStartTime={setStartTime}
-                      dateRange={dateRange}
-                      setDateRange={setDateRange}
-                    />
-                  </ClickAwayListener>
-                </div>
+                <FormAccordion
+                  title={"Select Rules"}
+                  ExpandView={
+                    <div className="col-lg-12">
+                      <label className="my-2">Rules</label>
+                      <CustomMultiSelect
+                        singleSelect
+                        options={ruleList ?? []}
+                        displayValue="name"
+                        selectedValues={Rule}
+                        onSelect={(data) => setRule(data)}
+                        onRemove={(data) => setRule(data)}
+                        onIt={true}
+                      />
+                    </div>
+                  }
+                />
+                <FormAccordion
+                  title={"Select Rule Schedule"}
+                  ExpandView={
+                    <div className="col-lg-12">
+                      <label className="my-2">Rule Schedule</label>
+                      <Checkbox
+                        checked={checked}
+                        onChange={handleCheckboxChange}
+                        inputProps={{ "aria-label": "controlled" }}
+                      />
+                      <ClickAwayListener onClickAway={handleClickAway}>
+                        <CalendarDialog
+                          handleClose={handleClickAway}
+                          open={open}
+                          setOpen={setOpen}
+                          periodDate={periodDate}
+                          setPeriodDate={setPeriodDate}
+                          repeat={repeat}
+                          setRepeat={setRepeat}
+                          startTime={startTime}
+                          setStartTime={setStartTime}
+                          dateRange={dateRange}
+                          setDateRange={setDateRange}
+                        />
+                      </ClickAwayListener>
+                    </div>
+                  }
+                />
               </div>
             </div>
           </form>
