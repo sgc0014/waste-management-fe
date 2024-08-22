@@ -117,7 +117,9 @@ const CustomMultiSelect = ({
                   border: "1px solid #E9E9ED",
                 }
               : { opacity: hideSelect ? 0 : 1,
-              transform:'translate(7px, 49px)'
+              position:'absolute',
+              zIndex:111,
+              bottom:'-2px'
               }
           }
           className={`${styles.selected_item_list} ${
@@ -275,9 +277,16 @@ const CustomMultiSelect = ({
                           alignItems: "center",
                         }}
                       >
-                         <span style={{ background: "transparent" }}>
+                        {isAssignContainer ? (
+                          <span style={{ background: "transparent" }}>
+                            {option[displayValue]}{" "}
+                            
+                          </span>
+                        ) : (
+                          <span style={{ background: "transparent" }}>
                             {option[displayValue]} {``}
                           </span>
+                        )}
                         {isAssignContainer &&
                         selectedValues
                           ?.map((el) => el?.id)

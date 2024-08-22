@@ -49,6 +49,7 @@ import {
 } from '@/Redux/Action/authAction'
 import { Box, Button, Typography } from '@mui/material'
 import ContractList from '@/Pages/AdminDashboard/Contract/ListContract'
+import { CreateAlert } from '@/Pages/Alerts/components/CreateAlert'
 
 const PreviewWorkplan = React.lazy(() =>
   import('@/Pages/newWorkplan/components/previewWorkplan')
@@ -279,6 +280,8 @@ export default function RoutesWrapper() {
           <Route path="/admin/contract/add" element={<AdminContract />} />
           <Route path="/admin/contract/list" element={<ContractList />} />
           <Route path='/alerts' element={<Alerts />} />
+          <Route path='/alerts/add' element={<CreateAlert />} />
+          <Route path='/alerts/add/:id' element={<CreateAlert />} />
           <Route path='/notifications' element={<Notifications />} />
         </Route>
         <Route
